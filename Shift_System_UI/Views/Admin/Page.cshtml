@@ -3,7 +3,7 @@
 
 <div class="card shadow-lg rounded-4">
     <div class="card-header text-white d-flex justify-content-between align-items-center">
-        <h5 class="card-title mb-0">   Admin<i class="fas fa-user-plus"></i>  </h5>
+        <h5 class="card-title mb-0">Admin <i class="fas fa-shield-alt"></i>  </h5>
     </div>
 
     <div class="card-body">
@@ -58,41 +58,64 @@
         {
             <div class="alert alert-warning mt-4">@TempData["Message"]</div>
         }
+
+        <!-- Kullanıcı ve Rollerin Tablosu -->
+
+        <br />
+        <hr />
+
+        <div class="row mb-3">
+            <div class="col">
+                <input type="text" class="form-control" id="adminpageinput1"
+                       placeholder="Tabloda arayın..." />
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table id="usersTable" class="table mt-4 table-hover table-head-bg-primary">
+                <thead>
+                    <tr>
+                        <th>Seç</th>
+                        <th>Kullanıcı Adı</th>
+                        <th>Adı Soyadı</th> <!-- FullName -->
+                        <th>Email</th>
+                        <th>Telefon Numarası</th>
+                        <th>Roller</th>
+                        <th>İşlem</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var userRole in Model.UserRoles)
+                    {
+                        var user = Model.Users.FirstOrDefault(u => u.UserName == userRole.Username);
+                        <!-- Kullanıcıyı bul -->
+                        <tr>
+                            <td class="align-middle text-center">
+                                <input type="checkbox" class="form-check-input" style="font-size:x-large" />
+                            </td>
+                            <td>@userRole.Username</td>
+                            <td>@userRole.FullName</td> <!-- FullName burada gösteriliyor -->
+                            <td>@userRole.Email</td> <!-- Email burada gösteriliyor -->
+                            <td>@userRole.PhoneNumber</td> <!-- Telefon numarası burada gösteriliyor -->
+                            <td>@string.Join(", ", userRole.Roles)</td> <!-- Roller burada gösteriliyor -->
+                            <td>
+                                <a href="/Admin/UserDetails/@user?.Id" class="btn btn-primary">Detay</a> <!-- Kullanıcı detayına yönlendiren buton -->
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <p id="noResultsMessage" class="text-muted text-center mt-3" style="display:none;">
+                Kayıt bulunamadı.
+            </p>
+        </div>
     </div>
-
-    <!-- Kullanıcı ve Rollerin Tablosu -->
-
-    <br />
-    <hr />
-    <table id="shiftsTable" class="table mt-4 table-hover table-head-bg-primary">
-        <thead>
-            <tr>
-                <th>Kullanıcı Adı</th>
-                <th>Adı Soyadı</th> <!-- FullName -->
-                <th>Email</th>
-                <th>Telefon Numarası</th>
-                <th>Roller</th>
-                <th>İşlem</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var userRole in Model.UserRoles)
-            {
-                var user = Model.Users.FirstOrDefault(u => u.UserName == userRole.Username);
-                <!-- Kullanıcıyı bul -->
-                <tr>
-                    <td>@userRole.Username</td>
-                    <td>@userRole.FullName</td> <!-- FullName burada gösteriliyor -->
-                    <td>@userRole.Email</td> <!-- Email burada gösteriliyor -->
-                    <td>@userRole.PhoneNumber</td> <!-- Telefon numarası burada gösteriliyor -->
-                    <td>@string.Join(", ", userRole.Roles)</td> <!-- Roller burada gösteriliyor -->
-                    <td>
-                        <a href="/Admin/UserDetails/@user?.Id" class="btn btn-primary">Detay</a> <!-- Kullanıcı detayına yönlendiren buton -->
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
-
 </div>
 
+
+@section Scripts {
+    <script type="text/javascript">
+        TableFilter('usersTable', 'adminpageinput1');
+
+    </script>
+}
