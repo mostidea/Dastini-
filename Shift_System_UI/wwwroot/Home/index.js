@@ -123,3 +123,4 @@ window.onload = function () {
 };
 
 
+TableFilter('homeindextable1', 'homeindexinput1');

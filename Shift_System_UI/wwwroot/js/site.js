@@ -732,4 +732,39 @@ function printTable(tableId) {
 
 
 
-     
+
+function TableFilter(tableId, inputId) {
+    document.getElementById(inputId).addEventListener("keyup", function () {
+        var input, filter, table, tr, td, i, j, txtValue, visibleRowCount = 0;
+        input = document.getElementById(inputId);
+        filter = input.value.toLowerCase();
+        table = document.getElementById(tableId);
+        tr = table.getElementsByTagName("tr");
+
+        // Tablodaki her satırı dolaş
+        for (i = 1; i < tr.length; i++) {
+            tr[i].style.display = "none"; // Satırı gizle (eğer arama eşleşmezse)
+
+            // Her satırdaki sütunları kontrol et
+            td = tr[i].getElementsByTagName("td");
+            for (j = 0; j < td.length; j++) {
+                if (td[j]) {
+                    txtValue = td[j].textContent || td[j].innerText;
+                    if (txtValue.toLowerCase().indexOf(filter) > -1) {
+                        tr[i].style.display = ""; // Eğer eşleşme varsa satırı göster
+                        visibleRowCount++; // Görünen satır sayısını artır
+                        break; // Eşleşme bulduğunda diğer sütunları kontrol etmeye gerek yok
+                    }
+                }
+            }
+        }
+
+        // Eğer hiçbir satır görünmüyorsa (visibleRowCount 0 ise) kayıt bulunamadı mesajını göster
+        if (visibleRowCount === 0) {
+            document.getElementById("noResultsMessage").style.display = "block";
+        } else {
+            document.getElementById("noResultsMessage").style.display = "none";
+        }
+    });
+
+}
