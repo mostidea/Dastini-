@@ -7,17 +7,15 @@ async function loadShifts(pageNumber = 1) {
     try {
         // API çağrısı
         const response = await fetch(`/Home/GetShiftsWithPagination?pageNumber=${pageNumber}&pageSize=${pageSize}`);
-
         // Hata kontrolü
         if (!response.ok) {
 
             throw new Error('Veri çekme sırasında hata oluştu');
         }
-
         const data = await response.json();
-
-
         originalData = data.data;
+
+        document.getElementById('totalCount').textContent = `Toplam kayıt sayısı : ${originalData.length}`;
 
         if (originalData && originalData.length > 0) {
             renderTable(originalData); // Tabloyu çiz
@@ -39,12 +37,14 @@ function renderTable(data) {
         // Satırları doldurma
         tableBody.innerHTML = data.map(row => `
             <tr>
-                <td>${row.shift_Name}</td>
-                <td>${row.status}</td>
-                <td>${row.isDeleted}</td>
-             
-                <td>${new Date(row.createdDate).toLocaleDateString()}</td>
-                <td>
+                <td class="align-middle text-center">
+                    <input type="checkbox" class="form-check-input" style="font-size:x-large" />
+                </td>
+                <td class="align-middle">${row.shift_Name}</td>
+                <td class="align-middle">${row.status}</td>
+                <td class="align-middle">${row.isDeleted}</td>
+                <td class="align-middle">${new Date(row.createdDate).toLocaleDateString()}</td>
+                <td class="align-middle">
                     <div class="d-flex">
                         <button class="btn btn-primary me-2" onclick="editShift('${row.id}')">
                             <i class="fas fa-edit"></i>
@@ -57,9 +57,10 @@ function renderTable(data) {
             </tr>
         `).join('');
     } else {
-        tableBody.innerHTML = "<tr><td colspan='3'>Kayıt yok</td></tr>";
+        tableBody.innerHTML = "<tr><td colspan='5'>Kayıt yok</td></tr>";
     }
 }
+
 
 // Sayfalama butonlarını oluşturma
 function renderPagination(currentPage, totalPages) {
@@ -67,7 +68,7 @@ function renderPagination(currentPage, totalPages) {
     paginationDiv.innerHTML = '';
 
     for (let i = 1; i <= totalPages; i++) {
-        paginationDiv.innerHTML += `<button class="btn ${i === currentPage ? 'btn-secondary' : 'btn-light'}" onclick="loadShifts(${i})">${i}</button>`;
+        paginationDiv.innerHTML += `<button class="btn ${i === currentPage ? 'btn-primary' : 'btn-light'}" onclick="loadShifts(${i})">${i}</button>`;
     }
 }
 
@@ -122,5 +123,5 @@ window.onload = function () {
     loadShifts(); // Verileri yükler 
 };
 
+TableFilter('shiftsTable', 'shiftsTablefilter');
 
-TableFilter('homeindextable1', 'homeindexinput1');

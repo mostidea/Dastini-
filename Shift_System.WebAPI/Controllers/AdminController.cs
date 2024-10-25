@@ -18,12 +18,9 @@ namespace Shift_System.WebAPI.Controllers
         }
 
 
-
         [HttpPost("GetShiftsWithPagination")]
-        [AllowAnonymous]
         public async Task<IActionResult> GetShiftsWithPagination([FromBody] DynamicQuery query) =>
    Ok(await _mediator.Send(new GetShiftsDinamik(query)));
-
 
     }
 }

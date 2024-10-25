@@ -1,34 +1,22 @@
-﻿using AutoMapper;
-using MediatR;
-using Microsoft.AspNetCore.Authorization;
+﻿using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using Shift_System.Application.Features.Documents.Commands;
-using Shift_System.Application.Features.Teams.Commands;
 using Shift_System.Application.Interfaces;
-using Shift_System.Application.Interfaces.Repositories;
 using Shift_System.Infrastructure.Services;
 using Shift_System.Shared.Helpers;
 
 namespace Shift_System.WebAPI.Controllers
 {
-    [AllowAnonymous]
     [Route("api/[controller]")]
     [ApiController]
     public class FileUploadController : ApiControllerBase
     {
-        private readonly IFileUploadService _fileUploadService;
         private readonly IMediator _mediator;
-        private readonly LoggedUserService _loggedUserService;
 
         public FileUploadController(IMediator mediator, IFileUploadService fileUploadService, LoggedUserService loggedUserService)
         {
-            _fileUploadService = fileUploadService;
             _mediator = mediator;
-            _loggedUserService = loggedUserService;
         }
-
-
-
 
         [HttpPost("Create")]
         public async Task<ActionResult<Result<Guid>>> Create([FromForm] CreateDocumentCommand command, CancellationToken cancellationToken)
@@ -43,15 +31,11 @@ namespace Shift_System.WebAPI.Controllers
             return Ok(result);
         }
 
-
-
         [HttpDelete("{id}")]
         public async Task<ActionResult<Result<Guid>>> Delete(Guid id)
         {
             return await _mediator.Send(new DeleteDocumentsCommand(id));
         }
-
-
 
     }
 }

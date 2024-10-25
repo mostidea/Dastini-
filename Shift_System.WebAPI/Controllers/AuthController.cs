@@ -15,13 +15,11 @@ namespace Shift_System.WebAPI.Controllers
     {
         private readonly IAuthService _AuthService;
         private readonly UserManager<AppUser> _UserManager;
-        private readonly RoleManager<IdentityRole> _RoleManager;
 
-        public AuthController(IAuthService authService, UserManager<AppUser> userManager, RoleManager<IdentityRole> roleManager)
+        public AuthController(IAuthService authService, UserManager<AppUser> userManager)
         {
             _AuthService = authService;
             _UserManager = userManager;
-            _RoleManager = roleManager;
         }
 
         [HttpPost]
@@ -41,7 +39,7 @@ namespace Shift_System.WebAPI.Controllers
             }
             catch (Exception ex)
             {
-                return StatusCode(StatusCodes.Status500InternalServerError, Messages.Unexpected_Error_TR);
+                return StatusCode(StatusCodes.Status500InternalServerError, ex.Message);
             }
         }
 

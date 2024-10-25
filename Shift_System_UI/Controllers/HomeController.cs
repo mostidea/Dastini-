@@ -58,15 +58,6 @@ namespace Shift_System_UI.Controllers
         }
 
 
-
-
-
-
-
-
-
-
-
         [Authorize]
         [HttpGet]
         public async Task<IActionResult> Payment(PaymentCommand command)
@@ -76,7 +67,6 @@ namespace Shift_System_UI.Controllers
             ViewBag.PaymentUrl = getframe.IframeSrc;
             return View();
         }
-
 
 
     }

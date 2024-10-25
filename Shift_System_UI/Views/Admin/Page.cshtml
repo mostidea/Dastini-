@@ -5,7 +5,6 @@
 <hr />
 
 
-
 <div class="container">
     <div class="row">
         <!-- Kullanıcılara Rol Atama Bölümü -->
@@ -60,10 +59,9 @@
 </div>
 
 
-
-
 <!-- Kullanıcı ve Rollerin Tablosu -->
-<table class="table table-striped mt-4">
+
+<table id="shiftsTable" class="table mt-4 table-hover table-head-bg-primary">
     <thead>
         <tr>
             <th>Kullanıcı Adı</th>
@@ -86,9 +84,11 @@
                 <td>@userRole.PhoneNumber</td> <!-- Telefon numarası burada gösteriliyor -->
                 <td>@string.Join(", ", userRole.Roles)</td> <!-- Roller burada gösteriliyor -->
                 <td>
-                    <a href="/Admin/UserDetails/@user?.Id" class="btn btn-info">Detay</a> <!-- Kullanıcı detayına yönlendiren buton -->
+                    <a href="/Admin/UserDetails/@user?.Id" class="btn btn-primary">Detay</a> <!-- Kullanıcı detayına yönlendiren buton -->
                 </td>
             </tr>
         }
     </tbody>
 </table>
+
+
