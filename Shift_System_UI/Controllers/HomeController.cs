@@ -1,6 +1,5 @@
 ﻿using Application.Features.Payment;
 using MediatR;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Shift_System.Application.Features.Shifts.Commands;
@@ -49,7 +48,7 @@ namespace Shift_System_UI.Controllers
             var errorMessages = result.Errors.Select(x => x.ErrorMessage).ToList();
             return BadRequest(errorMessages);
         }
-        
+
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error(ErrorViewModel model)
         {
@@ -58,7 +57,12 @@ namespace Shift_System_UI.Controllers
         }
 
 
-        [Authorize]
+        public IActionResult Profile()
+        {
+            return View();
+        }
+
+
         [HttpGet]
         public async Task<IActionResult> Payment(PaymentCommand command)
         {
