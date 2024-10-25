@@ -13,13 +13,13 @@ namespace Shift_System.WebAPI.Controllers
     {
         private readonly IMediator _mediator;
 
-        public FileUploadController(IMediator mediator, IFileUploadService fileUploadService, LoggedUserService loggedUserService)
+        public FileUploadController(IMediator mediator)
         {
             _mediator = mediator;
         }
 
         [HttpPost("Create")]
-        public async Task<ActionResult<Result<Guid>>> Create([FromForm] CreateDocumentCommand command, CancellationToken cancellationToken)
+        public async Task<ActionResult<Result<Guid>>> Create([FromForm] CreateDocumentCommand command)
         {
             if (command.Files == null || !command.Files.Any())
             {

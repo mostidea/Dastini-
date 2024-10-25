@@ -2,9 +2,9 @@
 {
     public class PaymentNotificationModel
     {
-        public string merchant_oid { get; set; }
-        public string status { get; set; }
-        public string total_amount { get; set; }
-        public string hash { get; set; }
+        public string merchant_oid { get; set; } = string.Empty;
+        public string status { get; set; } = string.Empty;
+        public string total_amount { get; set; } = string.Empty;
+        public string hash { get; set; } = string.Empty;
     }
 }

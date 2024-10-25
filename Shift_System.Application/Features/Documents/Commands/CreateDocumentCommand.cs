@@ -29,14 +29,10 @@ namespace Shift_System.Application.Features.Documents.Commands
     internal class CreateDocumentCommandHandler : IRequestHandler<CreateDocumentCommand, Result<List<FileUploadResult>>>
     {
         private readonly IUnitOfWork _unitOfWork;
-        private readonly IMapper _mapper;
-        //private readonly IFileUploadService _fileUploadService;
 
-        public CreateDocumentCommandHandler(IUnitOfWork unitOfWork, IMapper mapper, IFileUploadService fileUploadService)
+        public CreateDocumentCommandHandler(IUnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
-            _mapper = mapper;
-            //_fileUploadService = fileUploadService;
         }
 
         public async Task<Result<List<FileUploadResult>>> Handle(CreateDocumentCommand command, CancellationToken cancellationToken)
@@ -134,8 +130,8 @@ namespace Shift_System.Application.Features.Documents.Commands
 
     public class FileUploadResult
     {
-        public string FileName { get; set; }
-        public string FilePath { get; set; }
-        public string Message { get; set; }
+        public string FileName { get; set; } = string.Empty;
+        public string FilePath { get; set; } = string.Empty;
+        public string Message { get; set; } = string.Empty;
     }
 }

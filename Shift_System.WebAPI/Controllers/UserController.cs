@@ -1,6 +1,7 @@
 ﻿using Dapper;
 using Microsoft.AspNetCore.Mvc;
 using Shift_System.Persistence.Contexts;
+using Shift_System.Shared.Helpers;
 using System.Security.Claims;
 
 namespace Shift_System.WebAPI.Controllers
@@ -20,23 +21,18 @@ namespace Shift_System.WebAPI.Controllers
             {
                 return Unauthorized("Kullanıcı doğrulanamadı.");
             }
-
-            using (var _cnn = DapperContext.CreateConnection())
+            using var _cnn = DapperContext.CreateConnection(); // Sadeleştirilmiş 'using'
+            string query = @"Update AspNetUsers set TwoFactorEnabled = 1 Where Id = @UserId"; // 1 yaparak etkinleştiriyoruz
+            // Parametreyi ekliyoruz ve sorguyu çalıştırıyoruz
+            var parameters = new { UserId = userId };
+            var affectedRows = _cnn.Execute(query, parameters); // Dapper Execute metodu ile çalıştırıyoruz
+            if (affectedRows > 0)
             {
-                string query = @"Update AspNetUsers set TwoFactorEnabled = 1 Where Id = @UserId"; // 0 yaparak kapatıyoruz
-
-                // Parametreyi ekliyoruz ve sorguyu çalıştırıyoruz
-                var parameters = new { UserId = userId };
-                var affectedRows = _cnn.Execute(query, parameters); // Dapper Execute metodu ile çalıştırıyoruz
-
-                if (affectedRows > 0)
-                {
-                    return Ok(new { success = true, message = "İki faktörlü doğrulama etkinleştirildi" });
-                }
-                else
-                {
-                    return BadRequest("Güncelleme başarısız.");
-                }
+                return Ok(new { success = true, message = Messages.Two_Factor_Enabled_TR});
+            }
+            else
+            {
+                return BadRequest("Güncelleme başarısız.");
             }
         }
 
@@ -51,23 +47,18 @@ namespace Shift_System.WebAPI.Controllers
             {
                 return Unauthorized("Kullanıcı doğrulanamadı.");
             }
-
-            using (var _cnn = DapperContext.CreateConnection())
+            using var _cnn = DapperContext.CreateConnection();
+            string query = @"Update AspNetUsers set TwoFactorEnabled = 0 Where Id = @UserId"; // 0 yaparak kapatıyoruz
+            // Parametreyi ekliyoruz ve sorguyu çalıştırıyoruz
+            var parameters = new { UserId = userId };
+            var affectedRows = _cnn.Execute(query, parameters); // Dapper Execute metodu ile çalıştırıyoruz
+            if (affectedRows > 0)
             {
-                string query = @"Update AspNetUsers set TwoFactorEnabled = 0 Where Id = @UserId"; // 0 yaparak kapatıyoruz
-
-                // Parametreyi ekliyoruz ve sorguyu çalıştırıyoruz
-                var parameters = new { UserId = userId };
-                var affectedRows = _cnn.Execute(query, parameters); // Dapper Execute metodu ile çalıştırıyoruz
-
-                if (affectedRows > 0)
-                {
-                    return Ok(new { success = true, message = "İki faktörlü doğrulama kapatıldı." });
-                }
-                else
-                {
-                    return BadRequest("Güncelleme başarısız.");
-                }
+                return Ok(new { success = true, message =  Messages.Two_Factor_Disabled_TR });
+            }
+            else
+            {
+                return BadRequest("Güncelleme başarısız.");
             }
         }
 
