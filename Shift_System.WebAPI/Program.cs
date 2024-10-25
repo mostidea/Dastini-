@@ -62,51 +62,51 @@ builder.Services.AddSwaggerGen(c =>
     });
 });
 
-// JWT Authentication yapýlandýrmasý
-builder.Services.AddAuthentication(options =>
-{
-    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
-    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
-})
-.AddJwtBearer(options =>
-{
-    options.TokenValidationParameters = new TokenValidationParameters
-    {
-        ValidateIssuer = true,
-        ValidateAudience = true,
-        ValidateLifetime = true,
-        ValidateIssuerSigningKey = true,
-        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["TokenOptions:SecurityKey"])),
-        ValidIssuer = builder.Configuration["TokenOptions:Issuer"],
-        ValidAudience = builder.Configuration["TokenOptions:Audience"],
-        ClockSkew = TimeSpan.Zero // Clock skew varsayýlanýný sýfýra ayarlayarak token geçerliliðini tam olarak kontrol eder
-    };
+//// JWT Authentication yapýlandýrmasý
+//builder.Services.AddAuthentication(options =>
+//{
+//    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+//    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+//})
+//.AddJwtBearer(options =>
+//{
+//    options.TokenValidationParameters = new TokenValidationParameters
+//    {
+//        ValidateIssuer = true,
+//        ValidateAudience = true,
+//        ValidateLifetime = true,
+//        ValidateIssuerSigningKey = true,
+//        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["TokenOptions:SecurityKey"])),
+//        ValidIssuer = builder.Configuration["TokenOptions:Issuer"],
+//        ValidAudience = builder.Configuration["TokenOptions:Audience"],
+//        ClockSkew = TimeSpan.Zero // Clock skew varsayýlanýný sýfýra ayarlayarak token geçerliliðini tam olarak kontrol eder
+//    };
 
-    //JWT doðrulama olaylarýný yönetmek ve loglamak için ekleyin
-    options.Events = new JwtBearerEvents
-    {
-        OnAuthenticationFailed = context =>
-        {
-            Console.WriteLine($"Authentication failed: {context.Exception.Message}");
-            return Task.CompletedTask;
-        },
-        OnTokenValidated = context =>
-        {
-            var userName = context.Principal.Identity?.Name ?? "Unknown";
-            Console.WriteLine($"Token validated for user: {userName}");
-            return Task.CompletedTask;
-        }
-    };
-});
-
+//    //JWT doðrulama olaylarýný yönetmek ve loglamak için ekleyin
+//    options.Events = new JwtBearerEvents
+//    {
+//        OnAuthenticationFailed = context =>
+//        {
+//            Console.WriteLine($"Authentication failed: {context.Exception.Message}");
+//            return Task.CompletedTask;
+//        },
+//        OnTokenValidated = context =>
+//        {
+//            var userName = context.Principal.Identity?.Name ?? "Unknown";
+//            Console.WriteLine($"Token validated for user: {userName}");
+//            return Task.CompletedTask;
+//        }
+//    };
+//});
 // Global Authorization Filter ekleyin
-builder.Services.AddControllers(config =>
-{
-    var policy = new AuthorizationPolicyBuilder()
-        .RequireAuthenticatedUser()
-        .Build();
-    config.Filters.Add(new AuthorizeFilter(policy));
-});
+//builder.Services.AddControllers(config =>
+//{
+//    var policy = new AuthorizationPolicyBuilder()
+//        .RequireAuthenticatedUser()
+//        .Build();
+//    config.Filters.Add(new AuthorizeFilter(policy));
+//});
+builder.Services.AddJwtAuthentication();
 
 var app = builder.Build();
 
