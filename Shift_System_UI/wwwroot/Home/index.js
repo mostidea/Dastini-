@@ -45,6 +45,7 @@ function renderTable(data) {
                 <td class="align-middle">${row.isDeleted}</td>
                 <td class="align-middle">${new Date(row.createdDate).toLocaleDateString()}</td>
                 <td class="align-middle">
+
                     <div class="d-flex">
                         <button class="btn btn-primary me-2" onclick="editShift('${row.id}')">
                             <i class="fas fa-edit"></i>

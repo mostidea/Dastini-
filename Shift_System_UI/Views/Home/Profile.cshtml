@@ -1,4 +1,56 @@
-﻿
+﻿<!-- Password Change Modal -->
+<div class="modal fade"
+     id="passwordChangeModal"
+     tabindex="-1"
+     role="dialog"
+     aria-labelledby="passwordChangeModalLabel"
+     aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-info fw-bolder">Şifre Değiştir</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="passwordChangeForm">
+                    <!-- Eski Şifre -->
+                    <div class="mb-3">
+                        <label for="currentPassword" class="form-label">Eski Şifre</label>
+                        <input type="password"
+                               class="form-control"
+                               id="currentPassword"
+                               placeholder="Eski şifrenizi girin"
+                               required />
+                    </div>
+
+                    <!-- Yeni Şifre -->
+                    <div class="mb-3">
+                        <label for="newPassword" class="form-label">Yeni Şifre</label>
+                        <input type="password"
+                               class="form-control"
+                               id="newPassword"
+                               placeholder="Yeni şifrenizi girin"
+                               required />
+                    </div>
+
+                    <!-- Şifreyi Onayla -->
+                    <div class="mb-3">
+                        <label for="confirmPassword" class="form-label">Yeni Şifre (Tekrar)</label>
+                        <input type="password"
+                               class="form-control"
+                               id="confirmPassword"
+                               placeholder="Yeni şifrenizi tekrar girin"
+                               required />
+                    </div>
+
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-info w-100">Şifreyi Güncelle</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
 
 
 
@@ -8,6 +60,76 @@
     </div>
 
     <div class="card-body">
+        <div class="row">
+            <!-- Sol Taraf: Profil Fotoğrafı ve Toggle Ayarları -->
+            <div class="col-md-4 text-center border-end">
+                <!-- Profil Fotoğrafı -->
+                <img src="https://e7.pngegg.com/pngimages/81/570/png-clipart-profile-logo-computer-icons-user-user-blue-heroes-thumbnail.png" alt="Profil Fotoğrafı" class="rounded-circle shadow" width="200" height="200" />
+                <br /><br />
+                <form method="post" enctype="multipart/form-data">
+                    <input type="file" required class="form-control" />
+                    <button type="submit" class="btn btn-primary mt-2">
+                        Değiştir <i class="fas fa-image"></i>
+                    </button>
+                    <button type="button" class="btn btn-danger mt-2">
+                        Kaldır <i class="fas fa-trash"></i>
+                    </button>
+                </form>
+
+                <hr class="my-4">
+
+
+                <!-- Dark Mode Toggle -->
+                <div class="form-check form-switch d-flex mb-3">
+                    <button data-bs-toggle="modal"
+                            data-bs-target="#passwordChangeModal" type="button" class="btn btn-success mt-2">
+                        Şifre Değiştir <i class="fas fa-key"></i>
+                    </button>
+                    @* <input class="form-check-input" style="font-size:large" type="checkbox" id="darkModeToggle" />
+                    <label class="form-check-label ms-2" for="darkModeToggle">Dark Mode</label> *@
+                </div>
+
+                <!-- Bildirimler Toggle -->
+                <div class="form-check form-switch d-flex">
+                    <input class="form-check-input" style="font-size:large" type="checkbox" id="notificationsToggle" checked />
+                    <label class="form-check-label ms-2" for="notificationsToggle">Bildirimleri Etkinleştir</label>
+                </div>
+            </div>
+
+            <!-- Sağ Taraf: Profil Bilgileri -->
+            <div class="col-md-8">
+                <form>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="firstName" class="form-label">Ad</label>
+                            <input type="text" class="form-control" id="firstName" value="Ahmet" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="lastName" class="form-label">Soyad</label>
+                            <input type="text" class="form-control" id="lastName" value="Yılmaz" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="email" class="form-label">E-posta</label>
+                            <input type="email" class="form-control" id="email" value="ahmet.yilmaz@example.com" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="phone" class="form-label">Telefon</label>
+                            <input type="tel" class="form-control" id="phone" value="+90 555 555 55 55" />
+                        </div>
+
+                        <!-- Kaydet Butonu -->
+                        <div class="col-md-12 text-end">
+                            <button type="submit" class="btn btn-primary">Değişiklikleri Kaydet <i class="fas fa-check"></i> </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
     </div>
+
 </div>
-      
+
+
