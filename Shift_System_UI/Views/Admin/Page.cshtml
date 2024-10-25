@@ -1,94 +1,97 @@
 ﻿ @model RoleAssignmentViewModel
  @using Shift_System.Domain.Entities.Models
 
-<h2> Admin<i class="fas fa-user-plus"></i>  </h2>
-<hr />
-
-
-<div class="container">
-    <div class="row">
-        <!-- Kullanıcılara Rol Atama Bölümü -->
-        <div class="col-md-6 border-end pe-4">
-            <h4>Kullanıcıya Rol Ata</h4>
-            <form action="/Admin/AssignRole" method="post">
-                <div class="mb-3">
-                    <label for="Username" class="form-label">Kullanıcı Seçin:</label>
-                    <select name="Username" id="Username" class="form-control" required>
-                        <option value="">Kullanıcı Seçin</option>
-                        @foreach (var user in Model.Users)
-                        {
-                            <option value="@user.UserName">@user.UserName</option>
-                        }
-                    </select>
-                </div>
-
-                <div class="mb-3">
-                    <label for="RoleName" class="form-label">Rol Seçin:</label>
-                    <select name="RoleName" id="RoleName" class="form-control" required>
-                        <option value="">Rol Seçin</option>
-                        @foreach (var role in Model.Roles)
-                        {
-                            <option value="@role.Name">@role.Name</option>
-                        }
-                    </select>
-                </div>
-
-                <button type="submit" class="btn btn-primary w-100">Rol Ata</button>
-            </form>
-        </div>
-
-        <!-- Yeni Rol Ekleme Bölümü -->
-        <div class="col-md-6 ps-4">
-            <h4>Yeni Rol Oluştur</h4>
-            <form action="/Admin/CreateRole" method="post">
-                <div class="mb-3">
-                    <label for="roleName" class="form-label">Yeni Rol İsmi:</label>
-                    <input type="text" min="3" name="roleName" id="roleName"
-                           class="form-control" placeholder="Rol İsmi" required />
-                </div>
-
-                <button type="submit" class="btn btn-success w-100">Rol Oluştur</button>
-            </form>
-        </div>
+<div class="card shadow-lg rounded-4">
+    <div class="card-header text-white d-flex justify-content-between align-items-center">
+        <h5 class="card-title mb-0">   Admin<i class="fas fa-user-plus"></i>  </h5>
     </div>
 
-    @if (TempData["Message"] != null)
-    {
-        <div class="alert alert-warning mt-4">@TempData["Message"]</div>
-    }
+    <div class="card-body">
+
+        <div class="container">
+            <div class="row">
+                <!-- Kullanıcılara Rol Atama Bölümü -->
+                <div class="col-md-6 border-end pe-4">
+                    <h4>Kullanıcıya Rol Ata</h4>
+                    <form action="/Admin/AssignRole" method="post">
+                        <div class="mb-3">
+                            <label for="Username" class="form-label">Kullanıcı Seçin:</label>
+                            <select name="Username" id="Username" class="form-control" required>
+                                <option value="">Kullanıcı Seçin</option>
+                                @foreach (var user in Model.Users)
+                                {
+                                    <option value="@user.UserName">@user.UserName</option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="RoleName" class="form-label">Rol Seçin:</label>
+                            <select name="RoleName" id="RoleName" class="form-control" required>
+                                <option value="">Rol Seçin</option>
+                                @foreach (var role in Model.Roles)
+                                {
+                                    <option value="@role.Name">@role.Name</option>
+                                }
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">Rol Ata</button>
+                    </form>
+                </div>
+
+                <!-- Yeni Rol Ekleme Bölümü -->
+                <div class="col-md-6 ps-4">
+                    <h4>Yeni Rol Oluştur</h4>
+                    <form action="/Admin/CreateRole" method="post">
+                        <div class="mb-3">
+                            <label for="roleName" class="form-label">Yeni Rol İsmi:</label>
+                            <input type="text" min="3" name="roleName" id="roleName"
+                                   class="form-control" placeholder="Rol İsmi" required />
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100">Rol Oluştur</button>
+                    </form>
+                </div>
+            </div>
+
+            @if (TempData["Message"] != null)
+            {
+                <div class="alert alert-warning mt-4">@TempData["Message"]</div>
+            }
+        </div>
+
+        <!-- Kullanıcı ve Rollerin Tablosu -->
+
+        <table id="shiftsTable" class="table mt-4 table-hover table-head-bg-primary">
+            <thead>
+                <tr>
+                    <th>Kullanıcı Adı</th>
+                    <th>Adı Soyadı</th> <!-- FullName -->
+                    <th>Email</th>
+                    <th>Telefon Numarası</th>
+                    <th>Roller</th>
+                    <th>İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var userRole in Model.UserRoles)
+                {
+                    var user = Model.Users.FirstOrDefault(u => u.UserName == userRole.Username);
+                    <!-- Kullanıcıyı bul -->
+                    <tr>
+                        <td>@userRole.Username</td>
+                        <td>@userRole.FullName</td> <!-- FullName burada gösteriliyor -->
+                        <td>@userRole.Email</td> <!-- Email burada gösteriliyor -->
+                        <td>@userRole.PhoneNumber</td> <!-- Telefon numarası burada gösteriliyor -->
+                        <td>@string.Join(", ", userRole.Roles)</td> <!-- Roller burada gösteriliyor -->
+                        <td>
+                            <a href="/Admin/UserDetails/@user?.Id" class="btn btn-primary">Detay</a> <!-- Kullanıcı detayına yönlendiren buton -->
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+    </div>
 </div>
-
-
-<!-- Kullanıcı ve Rollerin Tablosu -->
-
-<table id="shiftsTable" class="table mt-4 table-hover table-head-bg-primary">
-    <thead>
-        <tr>
-            <th>Kullanıcı Adı</th>
-            <th>Adı Soyadı</th> <!-- FullName -->
-            <th>Email</th>
-            <th>Telefon Numarası</th>
-            <th>Roller</th>
-            <th>İşlem</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var userRole in Model.UserRoles)
-        {
-            var user = Model.Users.FirstOrDefault(u => u.UserName == userRole.Username);
-            <!-- Kullanıcıyı bul -->
-            <tr>
-                <td>@userRole.Username</td>
-                <td>@userRole.FullName</td> <!-- FullName burada gösteriliyor -->
-                <td>@userRole.Email</td> <!-- Email burada gösteriliyor -->
-                <td>@userRole.PhoneNumber</td> <!-- Telefon numarası burada gösteriliyor -->
-                <td>@string.Join(", ", userRole.Roles)</td> <!-- Roller burada gösteriliyor -->
-                <td>
-                    <a href="/Admin/UserDetails/@user?.Id" class="btn btn-primary">Detay</a> <!-- Kullanıcı detayına yönlendiren buton -->
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
-
-

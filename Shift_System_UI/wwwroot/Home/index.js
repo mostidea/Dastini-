@@ -15,7 +15,7 @@ async function loadShifts(pageNumber = 1) {
         const data = await response.json();
         originalData = data.data;
 
-        document.getElementById('totalCount').textContent = `Toplam kayıt sayısı : ${originalData.length}`;
+        document.getElementById('totalCount').textContent = `Toplam kayıt sayısı : ${data.totalCount}`;
 
         if (originalData && originalData.length > 0) {
             renderTable(originalData); // Tabloyu çiz
