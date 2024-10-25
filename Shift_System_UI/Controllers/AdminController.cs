@@ -47,6 +47,12 @@ namespace Shift_System_UI.Controllers
         }
 
         [HttpGet]
+        public IActionResult Settings()
+        {
+            return View();
+        }
+
+        [HttpGet]
         public IActionResult CreateUser()
         {
             // Roller veritabanından alınıyor

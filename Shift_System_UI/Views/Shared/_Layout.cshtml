@@ -124,6 +124,13 @@
                             </a>
                         </li>
 
+                        <li class="nav-item">
+                            <a id="apiBtn" href="/Home/Index/">
+                                <i class="fas fa-users"></i>
+                                <p>Kişiler</p>
+                            </a>
+                        </li>
+
                         @if (isAdmin)
                         {
                             <li class="nav-item">
@@ -136,6 +143,13 @@
                                 <a href="/Admin/CreateUser/">
                                     <i class="fas fa-user-plus"></i>
                                     <p>Kullanıcı Ekle</p>
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a id="apiBtn" href="/Admin/Settings/">
+                                    <i class="fas fa-cog"></i>
+                                    <p>Ayarlar</p>
                                 </a>
                             </li>
                         }
