@@ -97,5 +97,62 @@ namespace Shift_System.Infrastructure.Services
             return tokenHandler.WriteToken(token);
         }
 
+
+        public async Task<(int, string)> UpdateUser(string userId, UpdateUserModel model)
+        {
+            var user = await userManager.FindByIdAsync(userId);
+            if (user == null)
+                return (0, "Kullanıcı bulunamadı!");
+
+            user.FullName = $"{model.FirstName} {model.LastName}";
+            user.Email = model.Email;
+            user.PhoneNumber = model.PhoneNumber;
+
+            var result = await userManager.UpdateAsync(user);
+            if (!result.Succeeded)
+            {
+                var errors = string.Join(", ", result.Errors.Select(e => e.Description));
+                return (0, $"Kullanıcı bilgileri güncellenemedi: {errors}");
+            }
+
+            return (1, "Kullanıcı bilgileri başarıyla güncellendi.");
+        }
+
+
+        public async Task<(int, string)> ChangePassword(string userId, string currentPassword, string newPassword)
+        {
+            var user = await userManager.FindByIdAsync(userId);
+            if (user == null)
+                return (0, "Kullanıcı bulunamadı!");
+
+            var result = await userManager.ChangePasswordAsync(user, currentPassword, newPassword);
+            if (!result.Succeeded)
+            {
+                var errors = string.Join(", ", result.Errors.Select(e => e.Description));
+                return (0, $"Şifre değişikliği başarısız: {errors}");
+            }
+
+            return (1, "Şifre başarıyla değiştirildi!");
+        }
+
+
+
+        public async Task<(int, UserInfoModel)> GetUserInfo(string userId)
+        {
+            var user = await userManager.FindByIdAsync(userId);
+            if (user == null)
+                return (0, null);
+
+            var userInfo = new UserInfoModel
+            {
+                FirstName = user.FullName.Split(' ')[0],
+                LastName = user.FullName.Split(' ')[1],
+                Email = user.Email,
+                PhoneNumber = user.PhoneNumber
+            };
+
+            return (1, userInfo);
+        }
+
     }
 }

@@ -49,6 +49,53 @@ namespace Shift_System_UI.Controllers
 
 
         [HttpGet]
+        public async Task<JsonResult> GetUserInfo()
+        {
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null)
+            {
+                return Json(new { success = false, message = "Kullanıcı bulunamadı." });
+            }
+
+            var userInfo = new
+            {
+                FirstName = user.FullName.Split(' ')[0],
+                LastName = user.FullName.Split(' ')[1],
+                Email = user.Email,
+                PhoneNumber = user.PhoneNumber
+            };
+
+            return Json(new { success = true, data = userInfo });
+        }
+
+        [HttpPost]
+
+        public async Task<JsonResult> UpdateUserInfo(string firstName, string lastName, string email, string phoneNumber)
+        {
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null)
+            {
+                return Json(new { success = false, message = "Kullanıcı bulunamadı." });
+            }
+
+            user.FullName = $"{firstName} {lastName}";
+            user.Email = email;
+            user.PhoneNumber = phoneNumber;
+
+            var result = await _userManager.UpdateAsync(user);
+            if (result.Succeeded)
+            {
+                return Json(new { success = true, message = "Bilgiler başarıyla güncellendi." });
+            }
+
+            var errors = string.Join(", ", result.Errors.Select(e => e.Description));
+            return Json(new { success = false, message = $"Güncelleme işlemi başarısız: {errors}" });
+        }
+
+
+
+
+        [HttpGet]
         [AllowAnonymous]
         [Route("/Account/Login/")]
         public IActionResult Login(string returnUrl = null)

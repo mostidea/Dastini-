@@ -61,3 +61,66 @@ $(document).ready(function () {
 });
 
 
+
+
+
+
+$(document).ready(function () {
+    // Kullanıcı bilgilerini sayfa yüklendiğinde getir
+    getUserInfo();
+    // Form submit işlemi
+    $('#userInfoForm').on('submit', function (e) {
+        e.preventDefault(); // Sayfanın yeniden yüklenmesini engelle
+        updateUserInfo();
+    });
+});
+
+// Kullanıcı bilgilerini getirme fonksiyonu
+function getUserInfo() {
+    $.ajax({
+        url: '/Auth/GetUserInfo',
+        type: 'GET',
+        success: function (response) {
+            if (response.success) {
+                const data = response.data;
+                $('#firstName').val(data.firstName);
+                $('#lastName').val(data.lastName);
+                $('#email').val(data.email);
+                $('#phone').val(data.phoneNumber);
+            } else {
+                swal("Hata", response.message, "error");
+            }
+        },
+        error: function () {
+            swal("Hata", "Kullanıcı bilgileri getirilemedi.", "error");
+        }
+    });
+}
+
+// Kullanıcı bilgilerini güncelleme fonksiyonu
+function updateUserInfo() {
+    const userInfo = {
+        firstName: $('#firstName').val(),
+        lastName: $('#lastName').val(),
+        email: $('#email').val(),
+        phoneNumber: $('#phone').val()
+    };
+
+    $.ajax({
+        url: '/Auth/UpdateUserInfo',
+        type: 'POST',
+        data: userInfo,
+        success: function (response) {
+            if (response.success) {
+                swal("Başarılı", response.message, "success");
+            } else {
+                swal("Hata", response.message, "error");
+            }
+        },
+        error: function () {
+            swal("Hata", "Bilgiler güncellenemedi.", "error");
+        }
+    });
+}
+
+
