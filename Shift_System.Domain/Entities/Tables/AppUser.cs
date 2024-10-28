@@ -14,6 +14,7 @@ namespace Shift_System.Domain.Entities.Tables
         public DateTime? UpdatedDate { get; set; }
         public bool? IsDeleted { get; set; }
         public bool Status { get; set; }
+        public string Picture { get; set; } = string.Empty;
 
         // Relationship: One user can have many payment histories
         public ICollection<PaymentHistory> Payments { get; set; } = new List<PaymentHistory>();

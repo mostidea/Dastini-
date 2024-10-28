@@ -62,7 +62,8 @@ namespace Shift_System_UI.Controllers
                 FirstName = user.FullName.Split(' ')[0],
                 LastName = user.FullName.Split(' ')[1],
                 Email = user.Email,
-                PhoneNumber = user.PhoneNumber
+                PhoneNumber = user.PhoneNumber,
+                Picture = user.Picture
             };
 
             return Json(new { success = true, data = userInfo });
@@ -90,6 +91,84 @@ namespace Shift_System_UI.Controllers
 
             var errors = string.Join(", ", result.Errors.Select(e => e.Description));
             return Json(new { success = false, message = $"Güncelleme işlemi başarısız: {errors}" });
+        }
+
+        [HttpPost]
+        public async Task<JsonResult> UploadUserPicture(IFormFile file)
+        {
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null)
+            {
+                return Json(new { success = false, message = "Kullanıcı bulunamadı." });
+            }
+
+            if (file == null || file.Length == 0)
+            {
+                return Json(new { success = false, message = "Geçerli bir dosya bulunamadı." });
+            }
+
+            var uploadFolderPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Uploads");
+            Directory.CreateDirectory(uploadFolderPath); // Klasör yoksa oluştur
+
+            var fileName = $"{Guid.NewGuid()}_{Path.GetFileName(file.FileName)}";
+            var filePath = Path.Combine(uploadFolderPath, fileName);
+
+            using (var stream = new FileStream(filePath, FileMode.Create))
+            {
+                await file.CopyToAsync(stream);
+            }
+
+            user.Picture = $"/Uploads/{fileName}";
+            var result = await _userManager.UpdateAsync(user);
+
+            if (!result.Succeeded)
+            {
+                var errors = string.Join(", ", result.Errors.Select(e => e.Description));
+                return Json(new { success = false, message = $"Resim yüklenemedi: {errors}" });
+            }
+
+            return Json(new { success = true, message = "Resim başarıyla yüklendi.", path = user.Picture });
+        }
+
+        [HttpPost]
+        public async Task<JsonResult> DeleteUserPicture()
+        {
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null)
+            {
+                return Json(new { success = false, message = "Kullanıcı bulunamadı." });
+            }
+
+            if (string.IsNullOrEmpty(user.Picture))
+            {
+                return Json(new { success = false, message = "Kullanıcı resmi bulunamadı." });
+            }
+
+            // wwwroot/Uploads klasöründeki dosya yolunu belirle
+            var baseDirectory = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Uploads");
+            var filePath = Path.Combine(baseDirectory, Path.GetFileName(user.Picture));
+
+            // Dosyanın gerçekten var olup olmadığını kontrol et ve sil
+            if (System.IO.File.Exists(filePath))
+            {
+                System.IO.File.Delete(filePath); // Dosyayı sil
+            }
+            else
+            {
+                return Json(new { success = false, message = "Dosya bulunamadı." });
+            }
+
+            // Kullanıcı verisini güncelle
+            user.Picture = string.Empty;
+            var result = await _userManager.UpdateAsync(user);
+
+            if (!result.Succeeded)
+            {
+                var errors = string.Join(", ", result.Errors.Select(e => e.Description));
+                return Json(new { success = false, message = $"Resim silinemedi: {errors}" });
+            }
+
+            return Json(new { success = true, message = "Resim başarıyla silindi." });
         }
 
 

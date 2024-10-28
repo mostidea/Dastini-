@@ -65,10 +65,6 @@ namespace Shift_System.WebAPI.Controllers
             }
         }
 
-
-
-
-
         [HttpGet]
         [Route("GetUserInfo")]
         public async Task<IActionResult> GetUserInfo()
@@ -91,8 +87,6 @@ namespace Shift_System.WebAPI.Controllers
                 return StatusCode(StatusCodes.Status500InternalServerError, "Beklenmeyen bir hata oluştu.");
             }
         }
-
-
 
         [HttpPost]
         [Authorize]
@@ -148,6 +142,53 @@ namespace Shift_System.WebAPI.Controllers
             }
         }
 
+
+
+        [HttpPost]
+        [Route("UploadUserPicture")]
+        public async Task<IActionResult> UploadUserPicture(IFormFile file)
+        {
+            try
+            {
+                var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+                if (string.IsNullOrEmpty(userId))
+                    return Unauthorized("Kullanıcı doğrulama hatası!");
+
+                var (status, message, path) = await _AuthService.UploadUserPicture(userId, file);
+
+                if (status == 0)
+                    return BadRequest(message);
+
+                return Ok(new { success = true, message, path });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, $"Beklenmeyen bir hata oluştu: {ex.Message}");
+            }
+        }
+
+        [HttpPost]
+        [Route("DeleteUserPicture")]
+        public async Task<IActionResult> DeleteUserPicture()
+        {
+            try
+            {
+                var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+                if (string.IsNullOrEmpty(userId))
+                    return Unauthorized("Kullanıcı doğrulama hatası!");
+
+                var (status, message) = await _AuthService.DeleteUserPicture(userId);
+
+                if (status == 0)
+                    return BadRequest(message);
+
+                return Ok(new { success = true, message });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, $"Beklenmeyen bir hata oluştu: {ex.Message}");
+            }
+        }
 
 
     }

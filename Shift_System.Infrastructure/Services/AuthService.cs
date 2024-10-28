@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
 using Shift_System.Application.Interfaces;
 using Shift_System.Domain.Entities.Models;
@@ -98,6 +99,86 @@ namespace Shift_System.Infrastructure.Services
         }
 
 
+
+
+        public async Task<(int, string, string)> UploadUserPicture(string userId, IFormFile file)
+        {
+            var user = await userManager.FindByIdAsync(userId);
+            if (user == null)
+                return (0, "Kullanıcı bulunamadı.", null);
+
+            if (file == null || file.Length == 0)
+                return (0, "Geçerli bir dosya bulunamadı.", null);
+
+            var baseDirectory = Directory.GetParent(Directory.GetCurrentDirectory()).FullName;
+            var uploadFolderPath = Path.Combine(baseDirectory, "Shift_System_UI", "wwwroot", "Uploads");
+            Directory.CreateDirectory(uploadFolderPath); // Klasör yoksa oluştur
+
+            // Eski resmi sil
+            if (!string.IsNullOrEmpty(user.Picture))
+            {
+                var oldFilePath = Path.Combine(uploadFolderPath, Path.GetFileName(user.Picture));
+                if (System.IO.File.Exists(oldFilePath))
+                {
+                    System.IO.File.Delete(oldFilePath);
+                }
+            }
+
+            // Yeni dosyayı yükle
+            var fileName = $"{Guid.NewGuid()}_{Path.GetFileName(file.FileName)}";
+            var filePath = Path.Combine(uploadFolderPath, fileName);
+
+            using (var stream = new FileStream(filePath, FileMode.Create))
+            {
+                await file.CopyToAsync(stream);
+            }
+
+            user.Picture = $"/Uploads/{fileName}";
+            var result = await userManager.UpdateAsync(user);
+
+            if (!result.Succeeded)
+            {
+                var errors = string.Join(", ", result.Errors.Select(e => e.Description));
+                return (0, $"Resim güncellenemedi: {errors}", null);
+            }
+
+            return (1, "Resim başarıyla yüklendi.", user.Picture);
+        }
+
+        public async Task<(int, string)> DeleteUserPicture(string userId)
+        {
+            var user = await userManager.FindByIdAsync(userId);
+            if (user == null)
+                return (0, "Kullanıcı bulunamadı.");
+
+            if (string.IsNullOrEmpty(user.Picture))
+                return (0, "Kullanıcı resmi bulunamadı.");
+
+            var baseDirectory = Directory.GetParent(Directory.GetCurrentDirectory()).FullName;
+            var uploadFolderPath = Path.Combine(baseDirectory, "Shift_System_UI", "wwwroot", "Uploads");
+            var filePath = Path.Combine(uploadFolderPath, Path.GetFileName(user.Picture));
+
+            if (System.IO.File.Exists(filePath))
+            {
+                System.IO.File.Delete(filePath);
+            }
+            else
+            {
+                return (0, "Silinecek dosya bulunamadı.");
+            }
+
+            user.Picture = string.Empty;
+            var result = await userManager.UpdateAsync(user);
+
+            if (!result.Succeeded)
+            {
+                var errors = string.Join(", ", result.Errors.Select(e => e.Description));
+                return (0, $"Resim silinemedi: {errors}");
+            }
+
+            return (1, "Resim başarıyla silindi.");
+        }
+
         public async Task<(int, string)> UpdateUser(string userId, UpdateUserModel model)
         {
             var user = await userManager.FindByIdAsync(userId);
@@ -118,7 +199,6 @@ namespace Shift_System.Infrastructure.Services
             return (1, "Kullanıcı bilgileri başarıyla güncellendi.");
         }
 
-
         public async Task<(int, string)> ChangePassword(string userId, string currentPassword, string newPassword)
         {
             var user = await userManager.FindByIdAsync(userId);
@@ -134,8 +214,6 @@ namespace Shift_System.Infrastructure.Services
 
             return (1, "Şifre başarıyla değiştirildi!");
         }
-
-
 
         public async Task<(int, UserInfoModel)> GetUserInfo(string userId)
         {

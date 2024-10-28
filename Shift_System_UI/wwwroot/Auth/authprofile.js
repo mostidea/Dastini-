@@ -1,5 +1,8 @@
-﻿// Şifre değiştirme formunun submit olayı
-$(document).ready(function () {
+﻿$(document).ready(function () {
+    // Sayfa yüklendiğinde kullanıcı bilgilerini getir
+    getUserInfo();
+
+    // Şifre değiştirme işlemi
     $('#passwordChangeForm').on('submit', function (e) {
         e.preventDefault(); // Sayfanın yeniden yüklenmesini engelle
 
@@ -7,7 +10,7 @@ $(document).ready(function () {
         const newPassword = $('#newPassword').val();
         const confirmPassword = $('#confirmPassword').val();
 
-        // Şifrelerin aynı olup olmadığını kontrol et
+        // Yeni şifrelerin aynı olup olmadığını kontrol et
         if (newPassword !== confirmPassword) {
             swal({
                 title: "Hata!",
@@ -18,84 +21,81 @@ $(document).ready(function () {
             return;
         }
 
-        // AJAX isteği gönder
+        // Şifre değiştirme isteği gönder
         $.ajax({
-            url: '/Auth/ChangePassword', // Controller'daki ChangePassword metoduna ulaş
+            url: '/Auth/ChangePassword',
             type: 'POST',
-            data: {
-                currentPassword: currentPassword,
-                newPassword: newPassword
-            },
+            data: { currentPassword, newPassword },
             success: function (response) {
                 if (response.success) {
-                    swal({
-                        title: "Başarılı!",
-                        text: response.message,
-                        icon: "success",
-                        button: "Tamam"
-                    }).then(() => {
-                        // Modal'ı kapat ve formu sıfırla
-                        $('#passwordChangeModal').modal('hide');
-                        $('#passwordChangeForm')[0].reset();
-                        location.reload();
-                    });
+                    swal("Başarılı!", response.message, "success")
+                        .then(() => {
+                            $('#passwordChangeModal').modal('hide');
+                            $('#passwordChangeForm')[0].reset();
+                            location.reload();
+                        });
                 } else {
-                    swal({
-                        title: "Hata!",
-                        text: response.message,
-                        icon: "error",
-                        button: "Tamam"
-                    });
+                    swal("Hata!", response.message, "error");
                 }
             },
             error: function () {
-                swal({
-                    title: "Hata!",
-                    text: "Beklenmeyen bir hata oluştu.",
-                    icon: "error",
-                    button: "Tamam"
-                });
+                swal("Hata!", "Beklenmeyen bir hata oluştu.", "error");
+            }
+        });
+    });
+
+    // Kullanıcı bilgilerini güncelleme formu submit işlemi
+    $('#userInfoForm').on('submit', function (e) {
+        e.preventDefault();
+        updateUserInfo();
+    });
+
+    // Resim yükleme işlemi
+    $('#uploadForm').on('submit', function (e) {
+        e.preventDefault();
+        const formData = new FormData(this);
+
+        $.ajax({
+            url: '/Auth/UploadUserPicture',
+            type: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (response) {
+                if (response.success) {
+                    $('#profilePicture').attr('src', response.path);
+                    $('#deletePicture').prop('disabled', false);
+                    swal("Başarılı", response.message, "success");
+                } else {
+                    swal("Hata", response.message, "error");
+                }
+            },
+            error: function () {
+                swal("Hata", "Resim yükleme işlemi başarısız oldu.", "error");
+            }
+        });
+    });
+
+    // Resim silme işlemi
+    $('#deletePicture').on('click', function () {
+        $.ajax({
+            url: '/Auth/DeleteUserPicture',
+            type: 'POST',
+            success: function (response) {
+                if (response.success) {
+                    $('#profilePicture').attr('src', 'https://www.shutterstock.com/image-vector/picture-icon-vector-photo-gallery-260nw-1908594850.jpg');
+                    $('#deletePicture').prop('disabled', true);
+                    swal("Başarılı", response.message, "success");
+                } else {
+                    swal("Hata", response.message, "error");
+                }
+            },
+            error: function () {
+                swal("Hata", "Resim silme işlemi başarısız oldu.", "error");
             }
         });
     });
 });
-
-
-
-
-
-
-$(document).ready(function () {
-    // Kullanıcı bilgilerini sayfa yüklendiğinde getir
-    getUserInfo();
-    // Form submit işlemi
-    $('#userInfoForm').on('submit', function (e) {
-        e.preventDefault(); // Sayfanın yeniden yüklenmesini engelle
-        updateUserInfo();
-    });
-});
-
-// Kullanıcı bilgilerini getirme fonksiyonu
-function getUserInfo() {
-    $.ajax({
-        url: '/Auth/GetUserInfo',
-        type: 'GET',
-        success: function (response) {
-            if (response.success) {
-                const data = response.data;
-                $('#firstName').val(data.firstName);
-                $('#lastName').val(data.lastName);
-                $('#email').val(data.email);
-                $('#phone').val(data.phoneNumber);
-            } else {
-                swal("Hata", response.message, "error");
-            }
-        },
-        error: function () {
-            swal("Hata", "Kullanıcı bilgileri getirilemedi.", "error");
-        }
-    });
-}
 
 // Kullanıcı bilgilerini güncelleme fonksiyonu
 function updateUserInfo() {
@@ -123,4 +123,31 @@ function updateUserInfo() {
     });
 }
 
+// Kullanıcı bilgilerini getirme fonksiyonu
+function getUserInfo() {
+    $.ajax({
+        url: '/Auth/GetUserInfo',
+        type: 'GET',
+        success: function (response) {
+            if (response.success) {
+                const data = response.data;
+                $('#firstName').val(data.firstName);
+                $('#lastName').val(data.lastName);
+                $('#email').val(data.email);
+                $('#phone').val(data.phoneNumber);
 
+                if (data.picture) {
+                    $('#profilePicture').attr('src', data.picture);
+                    $('#deletePicture').prop('disabled', false);
+                } else {
+                    $('#profilePicture').attr('src', 'https://www.shutterstock.com/image-vector/picture-icon-vector-photo-gallery-260nw-1908594850.jpg');
+                }
+            } else {
+                swal("Hata", response.message, "error");
+            }
+        },
+        error: function () {
+            swal("Hata", "Kullanıcı bilgileri getirilemedi.", "error");
+        }
+    });
+}
