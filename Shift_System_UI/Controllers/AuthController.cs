@@ -24,6 +24,30 @@ namespace Shift_System_UI.Controllers
             _userManager = userManager;
         }
 
+
+        // Yeni Şifre Değiştirme Metodu
+        [HttpPost]
+        [Authorize]
+        public async Task<JsonResult> ChangePassword(string currentPassword, string newPassword)
+        {
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null)
+            {
+                return Json(new { success = false, message = "Kullanıcı bulunamadı." });
+            }
+
+            var result = await _userManager.ChangePasswordAsync(user, currentPassword, newPassword);
+            if (result.Succeeded)
+            {
+                await _signInManager.RefreshSignInAsync(user); // Kullanıcının oturumunu güncelle
+                return Json(new { success = true, message = "Şifre başarıyla değiştirildi." });
+            }
+
+            var errors = string.Join(", ", result.Errors.Select(e => e.Description));
+            return Json(new { success = false, message = $"Şifre değiştirme işlemi başarısız: {errors}" });
+        }
+
+
         [HttpGet]
         [AllowAnonymous]
         [Route("/Account/Login/")]
