@@ -54,7 +54,7 @@ namespace Shift_System_UI.Controllers
             var user = await _userManager.GetUserAsync(User);
             if (user == null)
             {
-                return Json(new { success = false, message = "Kullanıcı bulunamadı." });
+                return Json(new { success = false, message = Messages.User_Not_Found_TR });
             }
 
             var userInfo = new
@@ -76,7 +76,7 @@ namespace Shift_System_UI.Controllers
             var user = await _userManager.GetUserAsync(User);
             if (user == null)
             {
-                return Json(new { success = false, message = "Kullanıcı bulunamadı." });
+                return Json(new { success = false, message = Messages.User_Not_Found_TR });
             }
 
             user.FullName = $"{firstName} {lastName}";
@@ -86,7 +86,7 @@ namespace Shift_System_UI.Controllers
             var result = await _userManager.UpdateAsync(user);
             if (result.Succeeded)
             {
-                return Json(new { success = true, message = "Bilgiler başarıyla güncellendi." });
+                return Json(new { success = true, message = Messages.User_Update_Success_TR });
             }
 
             var errors = string.Join(", ", result.Errors.Select(e => e.Description));
@@ -99,12 +99,12 @@ namespace Shift_System_UI.Controllers
             var user = await _userManager.GetUserAsync(User);
             if (user == null)
             {
-                return Json(new { success = false, message = "Kullanıcı bulunamadı." });
+                return Json(new { success = false, message = Messages.User_Not_Found_TR });
             }
 
             if (file == null || file.Length == 0)
             {
-                return Json(new { success = false, message = "Geçerli bir dosya bulunamadı." });
+                return Json(new { success = false, message = Messages.File_Not_Found_TR });
             }
 
             var uploadFolderPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Uploads");
@@ -127,7 +127,7 @@ namespace Shift_System_UI.Controllers
                 return Json(new { success = false, message = $"Resim yüklenemedi: {errors}" });
             }
 
-            return Json(new { success = true, message = "Resim başarıyla yüklendi.", path = user.Picture });
+            return Json(new { success = true, message = Messages.Image_Upload_Success_TR, path = user.Picture });
         }
 
         [HttpPost]
@@ -136,12 +136,12 @@ namespace Shift_System_UI.Controllers
             var user = await _userManager.GetUserAsync(User);
             if (user == null)
             {
-                return Json(new { success = false, message = "Kullanıcı bulunamadı." });
+                return Json(new { success = false, message = Messages.User_Not_Found_TR });
             }
 
             if (string.IsNullOrEmpty(user.Picture))
             {
-                return Json(new { success = false, message = "Kullanıcı resmi bulunamadı." });
+                return Json(new { success = false, message = Messages.File_Not_Found_TR });
             }
 
             // wwwroot/Uploads klasöründeki dosya yolunu belirle
@@ -155,7 +155,7 @@ namespace Shift_System_UI.Controllers
             }
             else
             {
-                return Json(new { success = false, message = "Dosya bulunamadı." });
+                return Json(new { success = false, message = Messages.File_Not_Found_TR });
             }
 
             // Kullanıcı verisini güncelle
@@ -168,7 +168,7 @@ namespace Shift_System_UI.Controllers
                 return Json(new { success = false, message = $"Resim silinemedi: {errors}" });
             }
 
-            return Json(new { success = true, message = "Resim başarıyla silindi." });
+            return Json(new { success = true, message = Messages.File_Deleted_Success_TR });
         }
 
 

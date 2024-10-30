@@ -4,6 +4,7 @@ using Microsoft.IdentityModel.Tokens;
 using Shift_System.Application.Interfaces;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
+using Shift_System.Shared.Helpers;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
@@ -25,7 +26,7 @@ namespace Shift_System.Infrastructure.Services
         {
             var userExists = await userManager.FindByNameAsync(model.Username);
             if (userExists != null)
-                return (0, "User already exists");
+                return (0, Messages.User_Already_Exists_TR);
 
             AppUser user = new()
             {
@@ -37,7 +38,7 @@ namespace Shift_System.Infrastructure.Services
 
             var createUserResult = await userManager.CreateAsync(user, model.Password);
             if (!createUserResult.Succeeded)
-                return (0, "User creation failed! Please check user details and try again.");
+                return (0, Messages.User_Registration_Failed_TR);
 
             if (!await roleManager.RoleExistsAsync(role))
                 await roleManager.CreateAsync(new IdentityRole(role));
@@ -45,7 +46,7 @@ namespace Shift_System.Infrastructure.Services
             if (await roleManager.RoleExistsAsync(UserRoles.User))
                 await userManager.AddToRoleAsync(user, role);
 
-            return (1, "User created successfully!");
+            return (1, Messages.User_Created_Successfully_TR);
         }
 
         public async Task<(int, string)> Login(LoginModel model)
@@ -53,10 +54,14 @@ namespace Shift_System.Infrastructure.Services
             var user = await userManager.FindByNameAsync(model.Username);
 
             if (user == null)
-                return (0, "Invalid username");
+            {
+                return (0, Messages.User_Not_Found_TR);
+            }
 
             if (!await userManager.CheckPasswordAsync(user, model.Password))
-                return (0, "Invalid password");
+            {
+                return (0, Messages.Password_Failed_TR);
+            }
 
             var userRoles = await userManager.GetRolesAsync(user);
             var authClaims = new List<Claim>
@@ -105,10 +110,14 @@ namespace Shift_System.Infrastructure.Services
         {
             var user = await userManager.FindByIdAsync(userId);
             if (user == null)
-                return (0, "Kullanıcı bulunamadı.", null);
+            {
+                return (0, Messages.User_Not_Found_TR, null);
+            }
 
             if (file == null || file.Length == 0)
-                return (0, "Geçerli bir dosya bulunamadı.", null);
+            {
+                return (0, Messages.File_Not_Found_TR, null);
+            }
 
             var baseDirectory = Directory.GetParent(Directory.GetCurrentDirectory()).FullName;
             var uploadFolderPath = Path.Combine(baseDirectory, "Shift_System_UI", "wwwroot", "Uploads");
@@ -118,9 +127,9 @@ namespace Shift_System.Infrastructure.Services
             if (!string.IsNullOrEmpty(user.Picture))
             {
                 var oldFilePath = Path.Combine(uploadFolderPath, Path.GetFileName(user.Picture));
-                if (System.IO.File.Exists(oldFilePath))
+                if (File.Exists(oldFilePath))
                 {
-                    System.IO.File.Delete(oldFilePath);
+                    File.Delete(oldFilePath);
                 }
             }
 
@@ -141,30 +150,33 @@ namespace Shift_System.Infrastructure.Services
                 var errors = string.Join(", ", result.Errors.Select(e => e.Description));
                 return (0, $"Resim güncellenemedi: {errors}", null);
             }
-
-            return (1, "Resim başarıyla yüklendi.", user.Picture);
+            //Resim başarıyla yüklendi.
+            return (1, Messages.Image_Upload_Success_TR, user.Picture);
         }
 
         public async Task<(int, string)> DeleteUserPicture(string userId)
         {
             var user = await userManager.FindByIdAsync(userId);
             if (user == null)
-                return (0, "Kullanıcı bulunamadı.");
-
+            {
+                return (0, Messages.User_Not_Found_TR);
+            }
             if (string.IsNullOrEmpty(user.Picture))
-                return (0, "Kullanıcı resmi bulunamadı.");
+            {
+                return (0, Messages.File_Not_Found_TR);
+            }
 
             var baseDirectory = Directory.GetParent(Directory.GetCurrentDirectory()).FullName;
             var uploadFolderPath = Path.Combine(baseDirectory, "Shift_System_UI", "wwwroot", "Uploads");
             var filePath = Path.Combine(uploadFolderPath, Path.GetFileName(user.Picture));
 
-            if (System.IO.File.Exists(filePath))
+            if (File.Exists(filePath))
             {
-                System.IO.File.Delete(filePath);
+                File.Delete(filePath);
             }
             else
             {
-                return (0, "Silinecek dosya bulunamadı.");
+                return (0, Messages.File_Not_Found_TR);
             }
 
             user.Picture = string.Empty;
@@ -176,14 +188,16 @@ namespace Shift_System.Infrastructure.Services
                 return (0, $"Resim silinemedi: {errors}");
             }
 
-            return (1, "Resim başarıyla silindi.");
+            return (1, Messages.File_Deleted_Success_TR);
         }
 
         public async Task<(int, string)> UpdateUser(string userId, UpdateUserModel model)
         {
             var user = await userManager.FindByIdAsync(userId);
             if (user == null)
-                return (0, "Kullanıcı bulunamadı!");
+            {
+                return (0, Messages.User_Not_Found_TR);
+            }
 
             user.FullName = $"{model.FirstName} {model.LastName}";
             user.Email = model.Email;
@@ -196,14 +210,14 @@ namespace Shift_System.Infrastructure.Services
                 return (0, $"Kullanıcı bilgileri güncellenemedi: {errors}");
             }
 
-            return (1, "Kullanıcı bilgileri başarıyla güncellendi.");
+            return (1, Messages.User_Update_Success_TR);
         }
 
         public async Task<(int, string)> ChangePassword(string userId, string currentPassword, string newPassword)
         {
             var user = await userManager.FindByIdAsync(userId);
             if (user == null)
-                return (0, "Kullanıcı bulunamadı!");
+                return (0, Messages.User_Not_Found_TR);
 
             var result = await userManager.ChangePasswordAsync(user, currentPassword, newPassword);
             if (!result.Succeeded)
@@ -212,7 +226,7 @@ namespace Shift_System.Infrastructure.Services
                 return (0, $"Şifre değişikliği başarısız: {errors}");
             }
 
-            return (1, "Şifre başarıyla değiştirildi!");
+            return (1, Messages.Password_Change_Success_TR);
         }
 
         public async Task<(int, UserInfoModel)> GetUserInfo(string userId)

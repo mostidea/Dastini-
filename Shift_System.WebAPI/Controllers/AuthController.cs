@@ -138,7 +138,7 @@ namespace Shift_System.WebAPI.Controllers
             }
             catch (Exception ex)
             {
-                return StatusCode(StatusCodes.Status500InternalServerError, "Beklenmeyen bir hata oluştu.");
+                return StatusCode(StatusCodes.Status500InternalServerError, ex.Message);
             }
         }
 
