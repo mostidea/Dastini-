@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using Shift_System.Application.Interfaces;
 using Shift_System.Domain.Entities.Models;
@@ -15,11 +16,13 @@ namespace Shift_System.Infrastructure.Services
     {
         private readonly UserManager<AppUser> userManager;
         private readonly RoleManager<IdentityRole> roleManager;
+        private readonly IConfiguration _configuration;
 
-        public AuthService(UserManager<AppUser> userManager, RoleManager<IdentityRole> roleManager)
+        public AuthService(UserManager<AppUser> userManager, RoleManager<IdentityRole> roleManager, IConfiguration configuration)
         {
             this.userManager = userManager;
             this.roleManager = roleManager;
+            _configuration = configuration;
         }
 
         public async Task<(int, string)> Registeration(RegistrationModel model, string role)
@@ -85,19 +88,22 @@ namespace Shift_System.Infrastructure.Services
             return (1, token);
         }
 
+
         private string GenerateToken(IEnumerable<Claim> claims)
         {
-            var authSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes("ByYM000OLlMQG6VVVp1OH7Xzyr7gHuw1qvUC5dcGt3SNM"));
+            // appsettings.json'dan TokenOptions değerlerini alma
+            var tokenOptions = _configuration.GetSection("TokenOptions").Get<TokenOptionsModel>();
+
+            var authSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(tokenOptions.SecurityKey));
             var tokenDescriptor = new SecurityTokenDescriptor
             {
-                //Issuer = "https://localhost:7157",
-                //Audience = "https://localhost:7157",
-                Issuer = "http://104.247.163.183:7080",
-                Audience = "http://104.247.163.183:7080",
-                Expires = DateTime.UtcNow.AddMinutes(30),
+                Issuer = tokenOptions.Issuer,
+                Audience = tokenOptions.Audience,
+                Expires = DateTime.UtcNow.AddMinutes(tokenOptions.AccessTokenExpiration),
                 SigningCredentials = new SigningCredentials(authSigningKey, SecurityAlgorithms.HmacSha256),
                 Subject = new ClaimsIdentity(claims)
             };
+
             var tokenHandler = new JwtSecurityTokenHandler();
             var token = tokenHandler.CreateToken(tokenDescriptor);
             return tokenHandler.WriteToken(token);

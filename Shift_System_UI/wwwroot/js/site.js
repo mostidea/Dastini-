@@ -782,6 +782,7 @@ window.setupTableSorting = function (sortDropdownId, tableId, dateColumnIndex) {
         if (event.target.matches(".dropdown-item")) {
             const sortOrder = event.target.getAttribute("data-value");
             sortTable(tableBody, sortOrder, dateColumnIndex);
+            JustTextWithTimerSwal("Sıralandı");
         }
     });
 };
@@ -816,4 +817,5 @@ function sortTable(tableBody, order, columnIndex) {
     tableBody.innerHTML = "";
     rows.forEach(row => tableBody.appendChild(row));
 }
+
 

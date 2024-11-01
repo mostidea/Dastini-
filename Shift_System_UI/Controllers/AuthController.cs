@@ -27,7 +27,6 @@ namespace Shift_System_UI.Controllers
 
         // Yeni Şifre Değiştirme Metodu
         [HttpPost]
-        [Authorize]
         public async Task<JsonResult> ChangePassword(string currentPassword, string newPassword)
         {
             var user = await _userManager.GetUserAsync(User);
@@ -56,18 +55,17 @@ namespace Shift_System_UI.Controllers
             {
                 return Json(new { success = false, message = Messages.User_Not_Found_TR });
             }
-
             var userInfo = new
             {
-                FirstName = user.FullName.Split(' ')[0],
-                LastName = user.FullName.Split(' ')[1],
-                Email = user.Email,
-                PhoneNumber = user.PhoneNumber,
+                FirstName = user.FullName.Split(' ').FirstOrDefault(),
+                LastName = user.FullName.Contains(" ") ? user.FullName.Split(' ').LastOrDefault() : "",
+                Email = user.Email ?? string.Empty,
+                PhoneNumber = user.PhoneNumber ?? string.Empty,
                 Picture = user.Picture
             };
-
             return Json(new { success = true, data = userInfo });
         }
+
 
         [HttpPost]
 
