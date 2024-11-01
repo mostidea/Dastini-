@@ -33,14 +33,14 @@ namespace Shift_System_UI.Controllers
             var user = await _userManager.GetUserAsync(User);
             if (user == null)
             {
-                return Json(new { success = false, message = "Kullanıcı bulunamadı." });
+                return Json(new { success = false, message = Messages.User_Not_Found_TR });
             }
 
             var result = await _userManager.ChangePasswordAsync(user, currentPassword, newPassword);
             if (result.Succeeded)
             {
                 await _signInManager.RefreshSignInAsync(user); // Kullanıcının oturumunu güncelle
-                return Json(new { success = true, message = "Şifre başarıyla değiştirildi." });
+                return Json(new { success = true, message = Messages.Password_Change_Success_TR });
             }
 
             var errors = string.Join(", ", result.Errors.Select(e => e.Description));
@@ -170,6 +170,7 @@ namespace Shift_System_UI.Controllers
 
             return Json(new { success = true, message = Messages.File_Deleted_Success_TR });
         }
+
 
 
 
