@@ -38,16 +38,21 @@ namespace Shift_System_UI.Controllers
         [HttpGet]
         public async Task<ActionResult<PaginatedResult<GetAllShiftsDto>>> GetShiftsWithPagination([FromQuery] GetShiftsWithPaginationQuery query)
         {
-            var validator = new GetShiftsWithPaginationValidator();
-            var result = validator.Validate(query);
-            if (result.IsValid)
-            {
-                var resultdata = await _mediator.Send(query);
-                return Json(resultdata);
-            }
-            var errorMessages = result.Errors.Select(x => x.ErrorMessage).ToList();
-            return BadRequest(errorMessages);
+            var result = new GetShiftsWithPaginationValidator().Validate(query);
+            return result.IsValid
+                ? Json(await _mediator.Send(query))
+                : BadRequest(result.Errors.Select(x => x.ErrorMessage).ToList());
         }
+
+
+
+        [HttpPost("GetShiftsWithPaginationDynamic")]
+        public async Task<IActionResult> GetShiftsWithPaginationDynamic([FromBody] DynamicQuery query) =>
+ Json(await _mediator.Send(new GetShiftsDinamik(query)));
+
+
+
+
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error(ErrorViewModel model)
@@ -55,7 +60,6 @@ namespace Shift_System_UI.Controllers
             return View(new ErrorViewModel { Message = model.Message, RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
             //return View(new ErrorViewModel { Message = h,RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
         }
-
 
         public IActionResult Profile()
         {

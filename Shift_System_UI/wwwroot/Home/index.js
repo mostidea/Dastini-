@@ -126,3 +126,10 @@ window.onload = function () {
 
 TableFilter('shiftsTable', 'shiftsTablefilter');
 
+
+
+
+
+
+//site.js tableSorting
+setupTableSorting("sortDropdown", "shiftsTable", 4);

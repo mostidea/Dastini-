@@ -2,6 +2,7 @@
 {
     public static class Messages
     {
+        public const string File_Upload_Completed_TR = "Dosya yükleme işlemi tamamlandı";
         public const string User_Update_Success_TR = "Kullanıcı bilgileri başarıyla güncellendi";
         public const string User_Update_Failed_TR = "Kullanıcı bilgileri güncellenemedi";
         public const string Two_Factor_Enabled_TR = "İki faktörlü doğrulama etkinleştirildi";

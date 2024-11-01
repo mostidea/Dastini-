@@ -1,9 +1,7 @@
-﻿using AutoMapper;
-using MediatR;
+﻿using MediatR;
 using Microsoft.AspNetCore.Http;
 using Shift_System.Application.Common.Mappings;
 using Shift_System.Application.Features.Documents.Events;
-using Shift_System.Application.Interfaces;
 using Shift_System.Application.Interfaces.Repositories;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Shared.Helpers;
@@ -43,7 +41,7 @@ namespace Shift_System.Application.Features.Documents.Commands
 
             if (command.Files == null || !command.Files.Any())
             {
-                return await Result<List<FileUploadResult>>.FailureAsync("Dosya bulunamadı.");
+                return await Result<List<FileUploadResult>>.FailureAsync(Messages.File_Not_Found_TR);
             }
 
             foreach (var file in command.Files)
@@ -53,7 +51,7 @@ namespace Shift_System.Application.Features.Documents.Commands
                 // Geçerli dosya kontrolü
                 if (!FileConverter.IsValidFile(file))
                 {
-                    fileResult.Message = "Geçersiz dosya türü veya boyutu.";
+                    fileResult.Message = Messages.Invalid_File_Type_OR_Size_TR;
                     uploadResults.Add(fileResult);
                     continue;
                 }
@@ -74,7 +72,7 @@ namespace Shift_System.Application.Features.Documents.Commands
                     // Dosyanın başarıyla kaydedildiğini kontrol et
                     if (!File.Exists(filePath))
                     {
-                        fileResult.Message = "Dosya kaydedilemedi.";
+                        fileResult.Message = Messages.File_Not_Save_TR;
                         uploadResults.Add(fileResult);
                         continue;
                     }
@@ -112,7 +110,7 @@ namespace Shift_System.Application.Features.Documents.Commands
                     await _unitOfWork.Repository<DocumentInfo>().AddAsync(document);
                     document.AddDomainEvent(new DocumentCreatedEvent(document));
 
-                    fileResult.Message = "Dosya başarıyla yüklendi.";
+                    fileResult.Message = Messages.File_Upload_Success_EN;
                 }
                 catch (Exception ex)
                 {
@@ -124,7 +122,7 @@ namespace Shift_System.Application.Features.Documents.Commands
 
             await _unitOfWork.Save(cancellationToken);
 
-            return Result<List<FileUploadResult>>.Success(uploadResults, "Dosya yükleme işlemi tamamlandı.");
+            return Result<List<FileUploadResult>>.Success(uploadResults, Messages.File_Upload_Completed_TR);
         }
     }
 

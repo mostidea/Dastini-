@@ -733,6 +733,7 @@ function printTable(tableId) {
 
 
 
+
 function TableFilter(tableId, inputId) {
     document.getElementById(inputId).addEventListener("keyup", function () {
         var input, filter, table, tr, td, i, j, txtValue, visibleRowCount = 0;
@@ -768,3 +769,51 @@ function TableFilter(tableId, inputId) {
     });
 
 }
+
+
+
+
+//table sorting
+window.setupTableSorting = function (sortDropdownId, tableId, dateColumnIndex) {
+    const sortDropdown = document.getElementById(sortDropdownId);
+    const tableBody = document.getElementById(tableId).querySelector("tbody");
+
+    sortDropdown.addEventListener("click", function (event) {
+        if (event.target.matches(".dropdown-item")) {
+            const sortOrder = event.target.getAttribute("data-value");
+            sortTable(tableBody, sortOrder, dateColumnIndex);
+        }
+    });
+};
+
+// Tarih formatını dönüştürme fonksiyonu
+function parseDate(dateString) {
+    const [day, month, year] = dateString.trim().split(".");
+    return new Date(year, month - 1, day);
+}
+
+// Genel sıralama fonksiyonu
+function sortTable(tableBody, order, columnIndex) {
+    const rows = Array.from(tableBody.rows);
+
+    rows.sort((rowA, rowB) => {
+        let valueA = rowA.cells[columnIndex].textContent.trim();
+        let valueB = rowB.cells[columnIndex].textContent.trim();
+
+        // Tarih veya sayı varsa dönüştür, aksi halde metin karşılaştırması yap
+        if (!isNaN(Date.parse(parseDate(valueA)))) {
+            valueA = parseDate(valueA);
+            valueB = parseDate(valueB);
+            return order === "asc" ? valueA - valueB : valueB - valueA;
+        } else if (!isNaN(valueA) && !isNaN(valueB)) {
+            return order === "asc" ? valueA - valueB : valueB - valueA;
+        } else {
+            return order === "asc" ? valueA.localeCompare(valueB) : valueB.localeCompare(valueA);
+        }
+    });
+
+    // Sıralanmış satırları yeniden tabloya ekle
+    tableBody.innerHTML = "";
+    rows.forEach(row => tableBody.appendChild(row));
+}
+

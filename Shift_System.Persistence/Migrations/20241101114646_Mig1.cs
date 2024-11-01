@@ -37,6 +37,7 @@ namespace Shift_System.Persistence.Migrations
                     UpdatedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
                     IsDeleted = table.Column<bool>(type: "bit", nullable: true),
                     Status = table.Column<bool>(type: "bit", nullable: false),
+                    Picture = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     UserName = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
                     NormalizedUserName = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
                     Email = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
@@ -82,7 +83,7 @@ namespace Shift_System.Persistence.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Employees",
+                name: "Employee",
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
@@ -104,7 +105,7 @@ namespace Shift_System.Persistence.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Employees", x => x.Id);
+                    table.PrimaryKey("PK_Employee", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -129,27 +130,6 @@ namespace Shift_System.Persistence.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Products",
-                columns: table => new
-                {
-                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Category = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Stock = table.Column<int>(type: "int", nullable: false),
-                    Price = table.Column<float>(type: "real", nullable: false),
-                    CreatedBy = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
-                    CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    UpdatedBy = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
-                    UpdatedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    Status = table.Column<bool>(type: "bit", nullable: true),
-                    IsDeleted = table.Column<bool>(type: "bit", nullable: true)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Products", x => x.Id);
-                });
-
-            migrationBuilder.CreateTable(
                 name: "ShiftLists",
                 columns: table => new
                 {
@@ -168,7 +148,7 @@ namespace Shift_System.Persistence.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Teams",
+                name: "Team",
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
@@ -183,7 +163,7 @@ namespace Shift_System.Persistence.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Teams", x => x.Id);
+                    table.PrimaryKey("PK_Team", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -321,12 +301,12 @@ namespace Shift_System.Persistence.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "AssignLists",
+                name: "AssignList",
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Shift_Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Team_Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    ShiftId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                    TeamId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                     CreatedBy = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
                     UpdatedBy = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
@@ -336,29 +316,27 @@ namespace Shift_System.Persistence.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_AssignLists", x => x.Id);
+                    table.PrimaryKey("PK_AssignList", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Assignments_Shifts",
-                        column: x => x.Shift_Id,
+                        name: "FK_AssignList_ShiftLists_ShiftId",
+                        column: x => x.ShiftId,
                         principalTable: "ShiftLists",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumn: "Id");
                     table.ForeignKey(
-                        name: "FK_Assignments_Teams",
-                        column: x => x.Team_Id,
-                        principalTable: "Teams",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        name: "FK_AssignList_Team_TeamId",
+                        column: x => x.TeamId,
+                        principalTable: "Team",
+                        principalColumn: "Id");
                 });
 
             migrationBuilder.CreateTable(
-                name: "TeamEmployees",
+                name: "TeamEmployee",
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Employee_Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Team_Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    isLeader = table.Column<bool>(type: "bit", nullable: true),
+                    EmployeeId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                    TeamId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                    IsLeader = table.Column<bool>(type: "bit", nullable: true),
                     CreatedBy = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
                     UpdatedBy = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
@@ -368,19 +346,17 @@ namespace Shift_System.Persistence.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_TeamEmployees", x => x.Id);
+                    table.PrimaryKey("PK_TeamEmployee", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_TeamEmployees_Employees",
-                        column: x => x.Employee_Id,
-                        principalTable: "Employees",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        name: "FK_TeamEmployee_Employee_EmployeeId",
+                        column: x => x.EmployeeId,
+                        principalTable: "Employee",
+                        principalColumn: "Id");
                     table.ForeignKey(
-                        name: "FK_TeamEmployees_Teams",
-                        column: x => x.Team_Id,
-                        principalTable: "Teams",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        name: "FK_TeamEmployee_Team_TeamId",
+                        column: x => x.TeamId,
+                        principalTable: "Team",
+                        principalColumn: "Id");
                 });
 
             migrationBuilder.CreateIndex(
@@ -423,14 +399,14 @@ namespace Shift_System.Persistence.Migrations
                 filter: "[NormalizedUserName] IS NOT NULL");
 
             migrationBuilder.CreateIndex(
-                name: "IX_AssignLists_Shift_Id",
-                table: "AssignLists",
-                column: "Shift_Id");
+                name: "IX_AssignList_ShiftId",
+                table: "AssignList",
+                column: "ShiftId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_AssignLists_Team_Id",
-                table: "AssignLists",
-                column: "Team_Id");
+                name: "IX_AssignList_TeamId",
+                table: "AssignList",
+                column: "TeamId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_PaymentHistories_UserId",
@@ -438,14 +414,14 @@ namespace Shift_System.Persistence.Migrations
                 column: "UserId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_TeamEmployees_Employee_Id",
-                table: "TeamEmployees",
-                column: "Employee_Id");
+                name: "IX_TeamEmployee_EmployeeId",
+                table: "TeamEmployee",
+                column: "EmployeeId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_TeamEmployees_Team_Id",
-                table: "TeamEmployees",
-                column: "Team_Id");
+                name: "IX_TeamEmployee_TeamId",
+                table: "TeamEmployee",
+                column: "TeamId");
         }
 
         /// <inheritdoc />
@@ -467,7 +443,7 @@ namespace Shift_System.Persistence.Migrations
                 name: "AspNetUserTokens");
 
             migrationBuilder.DropTable(
-                name: "AssignLists");
+                name: "AssignList");
 
             migrationBuilder.DropTable(
                 name: "DocumentInfos");
@@ -479,10 +455,7 @@ namespace Shift_System.Persistence.Migrations
                 name: "PaymentHistories");
 
             migrationBuilder.DropTable(
-                name: "Products");
-
-            migrationBuilder.DropTable(
-                name: "TeamEmployees");
+                name: "TeamEmployee");
 
             migrationBuilder.DropTable(
                 name: "AspNetRoles");
@@ -494,10 +467,10 @@ namespace Shift_System.Persistence.Migrations
                 name: "AspNetUsers");
 
             migrationBuilder.DropTable(
-                name: "Employees");
+                name: "Employee");
 
             migrationBuilder.DropTable(
-                name: "Teams");
+                name: "Team");
         }
     }
 }
