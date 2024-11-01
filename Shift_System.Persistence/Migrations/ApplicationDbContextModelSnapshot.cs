@@ -263,17 +263,13 @@ namespace Shift_System.Persistence.Migrations
                         .HasColumnType("bit");
 
                     b.Property<Guid?>("ShiftId")
-                        .IsRequired()
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("Shift_Id");
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<bool?>("Status")
                         .HasColumnType("bit");
 
                     b.Property<Guid?>("TeamId")
-                        .IsRequired()
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("Team_Id");
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid?>("UpdatedBy")
                         .HasColumnType("uniqueidentifier");
@@ -287,7 +283,7 @@ namespace Shift_System.Persistence.Migrations
 
                     b.HasIndex("TeamId");
 
-                    b.ToTable("AssignLists");
+                    b.ToTable("AssignList");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.DocumentInfo", b =>
@@ -401,7 +397,7 @@ namespace Shift_System.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Employees");
+                    b.ToTable("Employee");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.MenuSearchBar", b =>
@@ -493,49 +489,6 @@ namespace Shift_System.Persistence.Migrations
                     b.ToTable("PaymentHistories");
                 });
 
-            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Product", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("Category")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<Guid?>("CreatedBy")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTime?>("CreatedDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<bool?>("IsDeleted")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<float>("Price")
-                        .HasColumnType("real");
-
-                    b.Property<bool?>("Status")
-                        .HasColumnType("bit");
-
-                    b.Property<int>("Stock")
-                        .HasColumnType("int");
-
-                    b.Property<Guid?>("UpdatedBy")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTime?>("UpdatedDate")
-                        .HasColumnType("datetime2");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Products");
-                });
-
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.ShiftList", b =>
                 {
                     b.Property<Guid>("Id")
@@ -604,7 +557,7 @@ namespace Shift_System.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Teams");
+                    b.ToTable("Team");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.TeamEmployee", b =>
@@ -620,24 +573,19 @@ namespace Shift_System.Persistence.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<Guid?>("EmployeeId")
-                        .IsRequired()
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("Employee_Id");
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<bool?>("IsDeleted")
                         .HasColumnType("bit");
 
                     b.Property<bool?>("IsLeader")
-                        .HasColumnType("bit")
-                        .HasColumnName("isLeader");
+                        .HasColumnType("bit");
 
                     b.Property<bool?>("Status")
                         .HasColumnType("bit");
 
                     b.Property<Guid?>("TeamId")
-                        .IsRequired()
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("Team_Id");
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid?>("UpdatedBy")
                         .HasColumnType("uniqueidentifier");
@@ -651,7 +599,7 @@ namespace Shift_System.Persistence.Migrations
 
                     b.HasIndex("TeamId");
 
-                    b.ToTable("TeamEmployees");
+                    b.ToTable("TeamEmployee");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -709,17 +657,11 @@ namespace Shift_System.Persistence.Migrations
                 {
                     b.HasOne("Shift_System.Domain.Entities.Tables.ShiftList", "Shift")
                         .WithMany("_Assignments")
-                        .HasForeignKey("ShiftId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_Assignments_Shifts");
+                        .HasForeignKey("ShiftId");
 
                     b.HasOne("Shift_System.Domain.Entities.Tables.Team", "Team")
                         .WithMany("_Assignments")
-                        .HasForeignKey("TeamId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_Assignments_Teams");
+                        .HasForeignKey("TeamId");
 
                     b.Navigation("Shift");
 
@@ -741,17 +683,11 @@ namespace Shift_System.Persistence.Migrations
                 {
                     b.HasOne("Shift_System.Domain.Entities.Tables.Employee", "Employee")
                         .WithMany("_TeamEmployees")
-                        .HasForeignKey("EmployeeId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_TeamEmployees_Employees");
+                        .HasForeignKey("EmployeeId");
 
                     b.HasOne("Shift_System.Domain.Entities.Tables.Team", "Team")
                         .WithMany("_TeamEmployees")
-                        .HasForeignKey("TeamId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_TeamEmployees_Teams");
+                        .HasForeignKey("TeamId");
 
                     b.Navigation("Employee");
 
