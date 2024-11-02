@@ -98,9 +98,14 @@
                             <td>@userRole.Email</td> <!-- Email burada gösteriliyor -->
                             <td>@userRole.PhoneNumber</td> <!-- Telefon numarası burada gösteriliyor -->
                             <td>@string.Join(", ", userRole.Roles)</td> <!-- Roller burada gösteriliyor -->
+
                             <td>
-                                <a href="/Admin/UserDetails/@user?.Id" class="btn btn-primary">Detay</a> <!-- Kullanıcı detayına yönlendiren buton -->
+                                <div class="btn-group" role="group">
+                                    <a href="/Admin/UserEditRoles/@user?.Id" class="btn btn-secondary me-2">Roller</a>
+                                    <a href="/Admin/UserDetails/@user?.Id" class="btn btn-primary">Detay</a>
+                                </div>
                             </td>
+
                         </tr>
                     }
                 </tbody>

@@ -16,9 +16,10 @@ namespace Shift_System_UI.Controllers
         private readonly HttpClient _httpClient;
         private readonly IHttpContextAccessor _httpContextAccessor;
 
+
         public AuthController(SignInManager<AppUser> signInManager, IHttpClientFactory httpClientFactory, IHttpContextAccessor httpContextAccessor, UserManager<AppUser> userManager)
         {
-            _signInManager = signInManager;
+            _signInManager = signInManager; 
             _httpClient = httpClientFactory.CreateClient("ApiClient");
             _httpContextAccessor = httpContextAccessor;
             _userManager = userManager;
@@ -173,6 +174,11 @@ namespace Shift_System_UI.Controllers
 
 
 
+
+
+
+
+
         [HttpGet]
         [AllowAnonymous]
         [Route("/Account/Login/")]
@@ -233,17 +239,16 @@ namespace Shift_System_UI.Controllers
         [Authorize]
         public async Task<JsonResult> ApiLogin(string password)
         {
-            string username = User.Identity.Name;
-            if (string.IsNullOrEmpty(username))
+            if (string.IsNullOrEmpty(User.Identity.Name))
             {
                 return Json(new { success = false, message = Messages.Login_Failed_TR });
             }
 
             // Kimlik doğrulama başarılıysa, API'ye login isteği yap
-            var loginModel = new LoginModel(username, password);
-            var content = new StringContent(JsonConvert.SerializeObject(loginModel), Encoding.UTF8, "application/json");
+            var loginModel = new LoginModel(User.Identity.Name, password);
+            var content = new StringContent(JsonConvert.SerializeObject(loginModel), Encoding.UTF8, StaticValueHelpers.ContentType);
 
-            var response = await _httpClient.PostAsync(ApiEndPoints.ApiLoginEnddpoint, content);
+            var response = await _httpClient.PostAsync(ApiEndPoints.LoginEnddpoint, content);
             if (!response.IsSuccessStatusCode)
             {
                 return Json(new { success = false, message = Messages.Login_Failed_TR });
@@ -254,18 +259,18 @@ namespace Shift_System_UI.Controllers
             var loginResponse = JsonConvert.DeserializeObject<dynamic>(responseContent);
 
             // Token'ı al
-            string token = loginResponse?.token?.ToString();
+            string _token = loginResponse?.token?.ToString();
 
-            if (string.IsNullOrEmpty(token))
+            if (string.IsNullOrEmpty(_token))
             {
                 return Json(new { success = false, message = Messages.Token_Could_Not_Be_Received_TR });
             }
 
             // Token'ı session'a kaydet
-            _httpContextAccessor.HttpContext.Session.SetString("JWTToken", token);
+            _httpContextAccessor.HttpContext.Session.SetString(StaticValueHelpers.CookieTokenName, _token);
 
             // Token'ı cookie'ye kaydet
-            _httpContextAccessor.HttpContext.Response.Cookies.Append("JWTToken", token, new CookieOptions
+            _httpContextAccessor.HttpContext.Response.Cookies.Append(StaticValueHelpers.CookieTokenName, _token, new CookieOptions
             {
                 HttpOnly = true,
                 Secure = true,
@@ -273,19 +278,19 @@ namespace Shift_System_UI.Controllers
             });
 
             // Token'ın başarıyla kaydedilip kaydedilmediğini kontrol et
-            var testToken = _httpContextAccessor.HttpContext.Session.GetString("JWTToken");
+            var testToken = _httpContextAccessor.HttpContext.Session.GetString(StaticValueHelpers.CookieTokenName);
             if (string.IsNullOrEmpty(testToken))
             {
                 return Json(new { success = false, message = Messages.Jwt_Token_Storage_Failed_TR });
             }
 
             // Mesaj yoksa varsayılan başarı mesajı gönder
-            return Json(new { success = true, message = loginResponse?.message?.ToString() ?? Messages.Token_Created_Success_TR, token = token });
+            return Json(new { success = true, message = loginResponse?.message?.ToString() ?? Messages.Token_Created_Success_TR, token = _token });
         }
 
         public JsonResult ApiConnectionStatus()
         {
-            var testToken = _httpContextAccessor.HttpContext.Session.GetString("JWTToken");
+            var testToken = _httpContextAccessor.HttpContext.Session.GetString(StaticValueHelpers.CookieTokenName);
             if (string.IsNullOrEmpty(testToken))
             {
                 return Json(new { success = false, message = Messages.Jwt_Token_Storage_Failed_TR });
