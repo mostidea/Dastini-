@@ -782,7 +782,10 @@ window.setupTableSorting = function (sortDropdownId, tableId, dateColumnIndex) {
         if (event.target.matches(".dropdown-item")) {
             const sortOrder = event.target.getAttribute("data-value");
             sortTable(tableBody, sortOrder, dateColumnIndex);
-            JustTextWithTimerSwal("Sıralandı");
+            swal("Sıralandı!", {
+                buttons: false,
+                timer: 1500,
+            }); 
         }
     });
 };

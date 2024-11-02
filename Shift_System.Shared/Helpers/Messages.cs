@@ -2,6 +2,8 @@
 {
     public static class Messages
     {
+        public const string Invalid_TwoFactor_Code_TR = "Doğrulama kodu yanlış";
+        public const string TwoFactor_Code_Sent_TR = "Doğrulama kodu gönderildi";
         public const string Role_User_Created_Failed_TR = "Rol ve kullanıcı oluşturulurken bir hata oluştu";
         public const string File_Upload_Completed_TR = "Dosya yükleme işlemi tamamlandı";
         public const string User_Update_Success_TR = "Kullanıcı bilgileri başarıyla güncellendi";

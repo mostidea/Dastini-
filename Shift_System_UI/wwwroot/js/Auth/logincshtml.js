@@ -2,6 +2,7 @@
 
 $("#loginBtn").on("click", function (event) {
 
+    document.getElementById("loginBtn").disabled = true;
     document.getElementById("spinnerlogin").style.display = "block";
 
     let _data = {
@@ -27,6 +28,7 @@ $("#loginBtn").on("click", function (event) {
                     },
                 });
                 document.getElementById("spinnerlogin").style.display = "none";
+                document.getElementById("loginBtn").disabled = false;
             }
         },
         error: function (xhr, textStatus, errorThrown) {
@@ -39,6 +41,7 @@ $("#loginBtn").on("click", function (event) {
                 },
             });
             document.getElementById("spinnerlogin").style.display = "none";
+            document.getElementById("loginBtn").disabled = false;
         }
     });
 });

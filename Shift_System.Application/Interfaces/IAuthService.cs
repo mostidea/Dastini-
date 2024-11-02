@@ -5,7 +5,8 @@ namespace Shift_System.Application.Interfaces
 {
     public interface IAuthService
     {
-        Task<(int, string)> Registeration(RegistrationModel model, string role);
+        //Task<(int, string)> Registeration(RegistrationModel model, string role);
+        Task<(int, string)> Registeration(RegistrationModel model);
         Task<(int, string)> Login(LoginModel model);
         Task<(int, UserInfoModel)> GetUserInfo(string userId);
         Task<(int, string)> ChangePassword(string userId, string currentPassword, string newPassword);
