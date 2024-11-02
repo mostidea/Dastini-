@@ -193,5 +193,93 @@ namespace Shift_System_UI.Controllers
             return RedirectToAction("Page");
         }
 
+
+
+
+
+
+
+
+
+
+
+
+        [HttpGet]
+        public async Task<IActionResult> UserEditRoles(Guid id)
+        {
+            var user = await _userManager.FindByIdAsync(id.ToString());
+            if (user == null)
+            {
+                TempData["Message"] = Messages.User_Not_Found_TR;
+                return RedirectToAction("Page");
+            }
+
+            var userRoles = await _userManager.GetRolesAsync(user);
+            var allRoles = _roleManager.Roles.ToList();
+
+            var model = new UserRolesEditViewModelForWeb
+            {
+                UserId = Guid.Parse(user.Id),
+                Username = user.UserName,
+                Roles = allRoles.Select(role => new RoleSelectionViewModelforWeb
+                {
+                    RoleName = role.Name,
+                    IsSelected = userRoles.Contains(role.Name)
+                }).ToList()
+            };
+
+            return View(model);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> UserEditRoles(UserRolesEditViewModelForWeb model)
+        {
+            var user = await _userManager.FindByIdAsync(model.UserId.ToString());
+            if (user == null)
+            {
+                TempData["Message"] = Messages.User_Not_Found_TR;
+                return RedirectToAction("Page");
+            }
+
+            if (model.Roles == null)
+            {
+                TempData["Message"] = Messages.Invalid_Input_TR; // Uygun bir hata mesajı verin
+                return RedirectToAction("Page");
+            }
+
+            var userRoles = await _userManager.GetRolesAsync(user);
+            var selectedRoles = model.Roles.Where(r => r.IsSelected).Select(r => r.RoleName).ToList();
+            var rolesToAdd = selectedRoles.Except(userRoles).ToList();
+            var rolesToRemove = userRoles.Except(selectedRoles).ToList();
+
+            var addResult = await _userManager.AddToRolesAsync(user, rolesToAdd);
+            var removeResult = await _userManager.RemoveFromRolesAsync(user, rolesToRemove);
+
+            if (addResult.Succeeded && removeResult.Succeeded)
+            {
+                TempData["Message"] = Messages.Role_Assigned_Successfully_TR;
+            }
+            else
+            {
+                TempData["Message"] = Messages.Role_Assignment_Failed_TR;
+            }
+
+            return RedirectToAction("Page");
+        }
+
     }
+
+    public class UserRolesEditViewModelForWeb
+    {
+        public Guid UserId { get; set; }
+        public string Username { get; set; }
+        public List<RoleSelectionViewModelforWeb> Roles { get; set; }
+    }
+
+    public class RoleSelectionViewModelforWeb
+    {
+        public string RoleName { get; set; }
+        public bool IsSelected { get; set; }
+    }
+
 }
