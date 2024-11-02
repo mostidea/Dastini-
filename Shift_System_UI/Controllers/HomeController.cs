@@ -28,6 +28,24 @@ namespace Shift_System_UI.Controllers
         }
 
 
+
+        [HttpGet]
+        public IActionResult Dashboard()
+        {
+            return View();
+        }
+
+
+
+
+
+
+
+
+
+
+
+
         [HttpGet]
         public async Task<ActionResult> Deleteshift(Guid id)
         {
