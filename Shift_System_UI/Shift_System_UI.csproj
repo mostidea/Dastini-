@@ -42,6 +42,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="wwwroot\Tema\charts\" />
+    <Folder Include="wwwroot\Tema\forms\" />
+    <Folder Include="wwwroot\Tema\tables\" />
     <Folder Include="wwwroot\Uploads\" />
   </ItemGroup>
 

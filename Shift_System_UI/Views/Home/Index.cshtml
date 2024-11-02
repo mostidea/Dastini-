@@ -25,10 +25,10 @@
             </div>
 
             <div class="col-md-6 d-flex justify-content-end">
-                <button class="btn btn-primary me-2" onclick="exportTableToPDF('shiftsTable')">
+                <button disabled class="btn btn-primary me-2" onclick="exportTableToPDF('shiftsTable')">
                     <i class="bi bi-file-earmark-pdf"></i> PDF
                 </button>
-                <button class="btn btn-success me-2" onclick="exportTableToExcel('shiftsTable')">
+                <button disabled class="btn btn-success me-2" onclick="exportTableToExcel('shiftsTable')">
                     <i class="bi bi-file-earmark-excel"></i> Excel
                 </button>
                 <button class="btn btn-warning" onclick="printTable('shiftsTable')">
@@ -87,5 +87,5 @@
 
 @section Scripts {
 
-    <script src="~/home/index.js"></script>
+    <script src="~/js/home/index.js"></script>
 }
