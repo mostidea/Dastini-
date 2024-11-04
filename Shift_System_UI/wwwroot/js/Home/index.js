@@ -30,22 +30,88 @@ async function loadShifts(pageNumber = 1) {
     }
 }
 
+
+
+
+// Seçili öğelerin ID'lerini al ve silme işlemi yap
+function deleteforSelected(tableId) {
+    const selectedIds = [];
+    const checkboxes = document.querySelectorAll(`#${tableId} tbody input[type="checkbox"]:checked`);
+
+    checkboxes.forEach(checkbox => {
+        selectedIds.push(checkbox.dataset.id); // Checkbox'a veri-id özelliği ekliyoruz
+    });
+
+    if (selectedIds.length === 0) {
+        swal({
+            title: "Uyarı!",
+            text: "Lütfen silmek için en az bir kayıt seçin.",
+            icon: "warning",
+            button: "Tamam"
+        });
+        return;
+    }
+
+    // Seçili kayıt sayısını belirtmek için swal çağrısı
+    swal({
+        title: "Onayla",
+        text: `${selectedIds.length} adet kaydı silmek istediğinizden emin misiniz?`,
+        icon: "warning",
+        buttons: ["İptal", "Evet, Sil"],
+        dangerMode: true
+    }).then((isConfirmed) => {
+        if (isConfirmed) {
+            fetch('/home/deleteforselected', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(selectedIds)
+            })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Toplu silme işlemi sırasında hata oluştu');
+                    }
+                    return response.json();
+                })
+                .then(() => {
+                    swal({
+                        title: "Başarılı!",
+                        text: "Seçili kayıtlar başarıyla silindi.",
+                        icon: "success",
+                        button: "Tamam"
+                    });
+                    loadShifts(); // Tabloyu yeniden yükle
+                })
+                .catch(() => {
+                    swal({
+                        title: "Hata!",
+                        text: "Bir hata oluştu. Lütfen tekrar deneyin.",
+                        icon: "error",
+                        button: "Tamam"
+                    });
+                });
+        }
+    });
+}
+
+// Checkbox'a veri-id özelliği eklenmeli
 function renderTable(data) {
     const tableBody = document.querySelector("#shiftsTable tbody");
 
     if (data.length > 0) {
-        // Satırları doldurma
         tableBody.innerHTML = data.map(row => `
             <tr>
                 <td class="align-middle text-center">
-                    <input type="checkbox" class="form-check-input" style="font-size:x-large" />
+                    <input type="checkbox" class="form-check-input" style="font-size:x-large" data-id="${row.id}" />
                 </td>
+                <td class="align-middle">${row.shift_Name}</td>
+                <td class="align-middle">${row.shift_Name}</td>
                 <td class="align-middle">${row.shift_Name}</td>
                 <td class="align-middle">${row.status}</td>
                 <td class="align-middle">${row.isDeleted}</td>
                 <td class="align-middle">${new Date(row.createdDate).toLocaleDateString()}</td>
                 <td class="align-middle">
-
                     <div class="d-flex">
                         <button class="btn btn-primary me-2" onclick="editShift('${row.id}')">
                             <i class="fas fa-edit"></i>
@@ -58,9 +124,11 @@ function renderTable(data) {
             </tr>
         `).join('');
     } else {
-        tableBody.innerHTML = "<tr><td colspan='5'>Kayıt yok</td></tr>";
+        tableBody.innerHTML = "<tr><td colspan='6'>Kayıt yok</td></tr>";
     }
 }
+
+
 
 
 // Sayfalama butonlarını oluşturma

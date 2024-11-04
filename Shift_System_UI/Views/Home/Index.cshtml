@@ -3,8 +3,14 @@
     <div class="card-header text-white d-flex justify-content-between align-items-center">
         <h5 class="card-title mb-0">Kişiler Tablosu  <i class="fas fa-users"></i>  </h5>
     </div>
-
     <div class="card-body">
+
+        <div class="card-sub">
+            Alt Başlık
+            <code class="highlighter-rouge">.table-responsive</code>
+            <code class="highlighter-rouge">DIV</code>
+        </div>
+
         <!-- Filtre ve Dış İşlemler -->
         <div class="row g-3 align-items-center mb-4">
             <div class="col-md-6 d-flex align-items-center">
@@ -25,29 +31,39 @@
             </div>
 
             <div class="col-md-6 d-flex justify-content-end">
-                <button disabled class="btn btn-primary me-2" onclick="exportTableToPDF('shiftsTable')">
-                    <i class="bi bi-file-earmark-pdf"></i> PDF
+                <button class="btn btn-danger" onclick="deleteforSelected('shiftsTable')">
+                    <i class="fas fa-trash"></i> Seçilen Kayıtları Sil
                 </button>
-                <button disabled class="btn btn-success me-2" onclick="exportTableToExcel('shiftsTable')">
-                    <i class="bi bi-file-earmark-excel"></i> Excel
+
+                &nbsp;
+                <button class="btn btn-secondary" onclick="exportTableToExcel('shiftsTable')">
+                    <i class="fas fa-file-excel"></i> Excel
                 </button>
+
+                &nbsp;
                 <button class="btn btn-warning" onclick="printTable('shiftsTable')">
-                    <i class="bi bi-printer"></i> Yazdır
+                    <i class="fas fa-print"></i> Yazdır
                 </button>
+
             </div>
         </div>
-
 
         <div class="row mb-3">
             <div class="col d-flex align-items-center">
                 <div class="btn-group me-3 col-md-3">
-                    <button type="button" class="btn btn-secondary">Sıralama Ölçütü</button>
+                    <button type="button" class="btn btn-secondary ">
+                        Sıralama Ölçütü <i class="fas fa-sort-amount-down"></i>
+                    </button>
                     <button type="button" class="btn btn-secondary dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                         <span class="sr-only">Toggle Dropdown</span>
                     </button>
                     <div class="dropdown-menu" id="sortDropdown">
-                        <a class="dropdown-item" href="#" data-value="asc">Tarihe Göre Artan</a>
-                        <a class="dropdown-item" href="#" data-value="desc">Tarihe Göre Azalan</a>
+                        <a class="dropdown-item" href="#" data-value="asc">
+                            Tarihe Göre Artan <i class="far fa-arrow-alt-circle-up"></i>
+                        </a>
+                        <a class="dropdown-item" href="#" data-value="desc">
+                            Tarihe Göre Azalan  <i class="far fa-arrow-alt-circle-down"></i>
+                        </a>
                     </div>
                 </div>
                 <input type="text" class="form-control" id="shiftsTablefilter" placeholder="Tabloda arayın..." />
@@ -59,6 +75,8 @@
                 <thead>
                     <tr>
                         <th class="text-center">Seç</th>
+                        <th>Adı Soyadı</th>
+                        <th>Adı Soyadı</th>
                         <th>Adı Soyadı</th>
                         <th>Durum</th>
                         <th>Silindi Mi?</th>
@@ -74,18 +92,15 @@
             </p>
         </div>
 
-
         <hr />
-        <label id="totalCount" class="form-label me-2">   </label>
+        <label id="totalCount" style="font-size:large" class="form-label me-2">   </label>
         <div class="d-flex justify-content-center mt-4">
             <div id="pagination"></div>
         </div>
     </div>
-
 </div>
 
-
 @section Scripts {
-
     <script src="~/js/home/index.js"></script>
 }
+

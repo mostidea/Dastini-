@@ -27,21 +27,11 @@ namespace Shift_System_UI.Controllers
             return View();
         }
 
-
-
         [HttpGet]
         public IActionResult Dashboard()
         {
             return View();
         }
-
-
-
-
-
-
-
-
 
 
 
@@ -53,6 +43,26 @@ namespace Shift_System_UI.Controllers
             return Json(result);
         }
 
+        [HttpPost]
+        public async Task<ActionResult> DeleteForSelected([FromBody] List<Guid> ids)
+        {
+            var results = new List<object>();
+            foreach (var id in ids)
+            {
+                var result = await _mediator.Send(new DeleteShiftCommand(id));
+
+                // Eğer result bir metodsa, sonucu almak için metodu çağırmalısınız.
+                results.Add(new
+                {
+                    Id = id,
+                    Success = result.Succeeded, // Örnek metod çağrısı, doğru metodu ekleyin.
+                    Message = result.Message // Örnek metod çağrısı, doğru metodu ekleyin.
+                });
+            }
+
+            return Json(new { success = true, results });
+        }
+
         [HttpGet]
         public async Task<ActionResult<PaginatedResult<GetAllShiftsDto>>> GetShiftsWithPagination([FromQuery] GetShiftsWithPaginationQuery query)
         {
@@ -62,11 +72,10 @@ namespace Shift_System_UI.Controllers
                 : BadRequest(result.Errors.Select(x => x.ErrorMessage).ToList());
         }
 
-
-
         [HttpPost("GetShiftsWithPaginationDynamic")]
         public async Task<IActionResult> GetShiftsWithPaginationDynamic([FromBody] DynamicQuery query) =>
  Json(await _mediator.Send(new GetShiftsDinamik(query)));
+
 
 
 
@@ -84,7 +93,6 @@ namespace Shift_System_UI.Controllers
             return View();
         }
 
-
         [HttpGet]
         public async Task<IActionResult> Payment(PaymentCommand command)
         {
@@ -93,7 +101,6 @@ namespace Shift_System_UI.Controllers
             ViewBag.PaymentUrl = getframe.IframeSrc;
             return View();
         }
-
 
     }
 }

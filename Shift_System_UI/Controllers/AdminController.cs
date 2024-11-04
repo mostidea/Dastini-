@@ -3,7 +3,8 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
-using Shift_System.Shared.Helpers; // Messages sınıfını kullanmak için ekliyoruz
+using Shift_System.Shared.Helpers;
+using Shift_System_UI.Models; // Messages sınıfını kullanmak için ekliyoruz
 
 namespace Shift_System_UI.Controllers
 {
@@ -203,7 +204,7 @@ namespace Shift_System_UI.Controllers
 
 
 
-
+        [Authorize(Roles = "Admin")]
         [HttpGet]
         public async Task<IActionResult> UserEditRoles(Guid id)
         {
@@ -231,20 +232,19 @@ namespace Shift_System_UI.Controllers
             return View(model);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<IActionResult> UserEditRoles(UserRolesEditViewModelForWeb model)
         {
             var user = await _userManager.FindByIdAsync(model.UserId.ToString());
             if (user == null)
             {
-                TempData["Message"] = Messages.User_Not_Found_TR;
-                return RedirectToAction("Page");
+                return Json(new { success = false, message = Messages.User_Not_Found_TR });
             }
 
             if (model.Roles == null)
             {
-                TempData["Message"] = Messages.Invalid_Input_TR; // Uygun bir hata mesajı verin
-                return RedirectToAction("Page");
+                return Json(new { success = false, message = Messages.Invalid_Input_TR });
             }
 
             var userRoles = await _userManager.GetRolesAsync(user);
@@ -257,29 +257,13 @@ namespace Shift_System_UI.Controllers
 
             if (addResult.Succeeded && removeResult.Succeeded)
             {
-                TempData["Message"] = Messages.Role_Assigned_Successfully_TR;
+                return Json(new { success = true, message = Messages.Role_Assigned_Successfully_TR });
             }
             else
             {
-                TempData["Message"] = Messages.Role_Assignment_Failed_TR;
+                return Json(new { success = false, message = Messages.Role_Assignment_Failed_TR });
             }
-
-            return RedirectToAction("Page");
         }
 
     }
-
-    public class UserRolesEditViewModelForWeb
-    {
-        public Guid UserId { get; set; }
-        public string Username { get; set; }
-        public List<RoleSelectionViewModelforWeb> Roles { get; set; }
-    }
-
-    public class RoleSelectionViewModelforWeb
-    {
-        public string RoleName { get; set; }
-        public bool IsSelected { get; set; }
-    }
-
 }
