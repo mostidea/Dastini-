@@ -21,7 +21,6 @@ async function loadShifts(pageNumber = 1) {
             renderTable(originalData); // Tabloyu çiz
             renderPagination(data.currentPage, data.totalPages); // Sayfalamayı oluştur
         } else {
-
             document.querySelector("#shiftsTable tbody").innerHTML = "<tr><td colspan='3'>Kayıt yok</td></tr>";
         }
 
@@ -29,9 +28,6 @@ async function loadShifts(pageNumber = 1) {
 
     }
 }
-
-
-
 
 // Seçili öğelerin ID'lerini al ve silme işlemi yap
 function deleteforSelected(tableId) {
@@ -106,19 +102,20 @@ function renderTable(data) {
                     <input type="checkbox" class="form-check-input" style="font-size:x-large" data-id="${row.id}" />
                 </td>
                 <td class="align-middle">${row.shift_Name}</td>
-                <td class="align-middle">${row.shift_Name}</td>
-                <td class="align-middle">${row.shift_Name}</td>
                 <td class="align-middle">${row.status}</td>
                 <td class="align-middle">${row.isDeleted}</td>
                 <td class="align-middle">${new Date(row.createdDate).toLocaleDateString()}</td>
                 <td class="align-middle">
                     <div class="d-flex">
-                        <button class="btn btn-primary me-2" onclick="editShift('${row.id}')">
-                            <i class="fas fa-edit"></i>
-                        </button>
-                        <button class="btn btn-danger" onclick="deleteShift('${row.id}')">
+                        <button class="btn btn-primary btn-icon" onclick="editShift('${row.id}')">
+                            <i class="fas fa-pen"></i>
+                        </button> 
+                        &nbsp; 
+                        &nbsp; 
+                        <button class="btn btn-danger btn-icon" onclick="deleteShift('${row.id}')">
                             <i class="fas fa-trash"></i>
                         </button>
+                                               
                     </div>
                 </td>
             </tr>
@@ -127,9 +124,6 @@ function renderTable(data) {
         tableBody.innerHTML = "<tr><td colspan='6'>Kayıt yok</td></tr>";
     }
 }
-
-
-
 
 // Sayfalama butonlarını oluşturma
 function renderPagination(currentPage, totalPages) {
@@ -194,10 +188,141 @@ window.onload = function () {
 
 TableFilter('shiftsTable', 'shiftsTablefilter');
 
-
-
-
-
-
 //site.js tableSorting
 setupTableSorting("sortDropdown", "shiftsTable", 4);
+
+
+
+// Tüm checkbox'ları seçen veya seçimi kaldıran fonksiyon
+function toggleSelectAll(source) {
+    const checkboxes = document.querySelectorAll('#shiftsTable tbody input[type="checkbox"]');
+    checkboxes.forEach(checkbox => {
+        checkbox.checked = source.checked;
+    });
+}
+
+
+
+// Düzenleme işlemi için modalı aç ve verileri yükle
+function editShift(id) {
+    fetch(`/home/getshift/${id}`)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Veri getirme sırasında hata oluştu');
+            }
+            return response.json();
+        })
+        .then(data => {
+            // Modal içini doldur
+            document.getElementById('shiftId').value = data.id;
+            document.getElementById('shiftName').value = data.shift_Name;
+            document.getElementById('shiftStatus').value = data.status;
+
+            // Modalı göster
+            new bootstrap.Modal(document.getElementById('editShiftModal')).show();
+        })
+        .catch(() => {
+            swal({
+                title: "Hata!",
+                text: "Vardiya bilgileri alınırken hata oluştu.",
+                icon: "error",
+                button: "Tamam"
+            });
+        });
+}
+
+// Güncelleme formu submit işlemi
+document.getElementById('editShiftForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const shiftId = document.getElementById('shiftId').value;
+    const shiftName = document.getElementById('shiftName').value;
+    const shiftStatus = document.getElementById('shiftStatus').value === 'true';
+
+    const command = {
+        id: shiftId,
+        shift_Name: shiftName,
+        status: shiftStatus
+    };
+
+    fetch('/home/updateshift', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(command)
+    })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Güncelleme sırasında hata oluştu');
+            }
+            return response.json();
+        })
+        .then(() => {
+            swal({
+                title: "Başarılı!",
+                text: "Vardiya başarıyla güncellendi.",
+                icon: "success",
+                button: "Tamam"
+            }).then(() => {
+                // Sayfayı yenile
+                location.reload();
+            });
+        })
+        .catch(() => {
+            swal({
+                title: "Hata!",
+                text: "Güncelleme işlemi sırasında hata oluştu.",
+                icon: "error",
+                button: "Tamam"
+            });
+        });
+});
+
+// Yeni kayıt ekleme formunu dinleyip gönderme işlemi
+document.getElementById('addShiftForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const shiftName = document.getElementById('newShiftName').value;
+    const shiftStatus = document.getElementById('newShiftStatus').value === 'true';
+
+    const command = {
+        shift_Name: shiftName,
+        status: shiftStatus
+    };
+
+    fetch('/home/addshift', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(command)
+    })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Kayıt ekleme sırasında hata oluştu');
+            }
+            return response.json();
+        })
+        .then(() => {
+            swal({
+                title: "Başarılı!",
+                text: "Yeni kayıt başarıyla eklendi.",
+                icon: "success",
+                button: "Tamam"
+            }).then(() => {
+                // Sayfayı yenile
+                location.reload();
+            });
+        })
+        .catch(() => {
+            swal({
+                title: "Hata!",
+                text: "Kayıt ekleme işlemi sırasında hata oluştu.",
+                icon: "error",
+                button: "Tamam"
+            });
+        });
+});
+
+

@@ -66,18 +66,22 @@
     </style>
 
 </head>
+
 <body>
-    <div class="wrapper sidebar_minimize">
+    <div class="wrapper">
         <!-- Sidebar -->
-        <div class="sidebar" data-background-color="dark">
+        <div class="sidebar" data-background-color="white">
             <div class="sidebar-logo">
                 <!-- Logo Header -->
-                <div class="logo-header" data-background-color="dark">
-                    <a href="/Home/Index/" class="logo">
-                        <img src="~/tema/assets/img/kaiadmin/logo_light.svg" alt="navbar brand" class="navbar-brand" height="20" />
+                <div class="logo-header" data-background-color="white">
+                    <a href="index.html" class="logo">
+                        <img src="~/Tema/assets/img/kaiadmin/logo_dark.svg"
+                             alt="navbar brand"
+                             class="navbar-brand"
+                             height="20" />
                     </a>
                     <div class="nav-toggle">
-                        <button class="btn btn-toggle toggle-sidebar toggled">
+                        <button class="btn btn-toggle toggle-sidebar">
                             <i class="gg-menu-right"></i>
                         </button>
                         <button class="btn btn-toggle sidenav-toggler">
@@ -90,6 +94,7 @@
                 </div>
                 <!-- End Logo Header -->
             </div>
+
             <div class="sidebar-wrapper scrollbar scrollbar-inner">
                 <div class="sidebar-content">
                     <ul class="nav nav-secondary">
@@ -126,9 +131,9 @@
                         </li>
 
                         <li class="nav-item">
-                            <a id="apiBtn" href="/Home/Index/">
-                                <i class="fas fa-users"></i>
-                                <p>Kişiler</p>
+                            <a id="apiBtn" href="/Home/Payment/">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <p>Ödeme Yap</p>
                             </a>
                         </li>
 
@@ -141,12 +146,21 @@
 
                         @if (isAdmin)
                         {
+
+                            <li class="nav-item">
+                                <a id="apiBtn" href="/Home/Index/">
+                                    <i class="fas fa-users"></i>
+                                    <p>Kişiler</p>
+                                </a>
+                            </li>
+
                             <li class="nav-item">
                                 <a href="/Admin/Page/">
                                     <i class="fas fa-shield-alt"></i>
                                     <p>Yetkiler</p>
                                 </a>
                             </li>
+
                             <li class="nav-item">
                                 <a href="/Admin/CreateUser/">
                                     <i class="fas fa-user-plus"></i>
@@ -166,12 +180,12 @@
                 </div>
             </div>
         </div>
-        <!-- End Sidebar -->
+
 
         <div class="main-panel">
             <div class="main-header">
                 <!-- Navbar Header -->
-                <nav data-background-color="dark" class="navbar navbar-header navbar-header-transparent navbar-expand-lg border-bottom">
+                <nav data-background-color="white" class="navbar navbar-header navbar-header-transparent navbar-expand-lg border-bottom">
                     <div class="container-fluid">
                         <nav class="navbar navbar-header-left navbar-expand-lg navbar-form nav-search p-0 d-none d-lg-flex">
                             <div class="input-group">

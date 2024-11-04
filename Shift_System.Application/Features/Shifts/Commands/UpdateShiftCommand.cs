@@ -10,7 +10,8 @@ namespace Shift_System.Application.Features.Shifts.Commands
     public record UpdateShiftCommand : IRequest<Result<Guid>>
     {
         public Guid Id { get; set; }
-        public string Shift_Name { get; set; }
+        public string Shift_Name { get; set; } = string.Empty;
+        public bool Status { get; set; }
     }
 
 
@@ -30,6 +31,7 @@ namespace Shift_System.Application.Features.Shifts.Commands
             if (_shift != null)
             {
                 _shift.Shift_Name = command.Shift_Name;
+                _shift.Status = command.Status;
                 _shift.UpdatedDate = DateTime.Now;
 
                 await _unitOfWork.Repository<ShiftList>().UpdateAsync(_shift);

@@ -199,7 +199,12 @@ namespace Shift_System_UI.Controllers
 
 
 
+        [HttpGet]
+        public IActionResult MyUsersForAdmin()
+        {
 
+            return View();
+        }
 
 
 

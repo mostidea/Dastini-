@@ -1,9 +1,11 @@
 ﻿using Application.Features.Payment;
+using AutoMapper;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Shift_System.Application.Features.Shifts.Commands;
 using Shift_System.Application.Features.Shifts.Queries;
+using Shift_System.Application.Interfaces.Repositories;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Shared.Helpers;
@@ -15,34 +17,62 @@ namespace Shift_System_UI.Controllers
     {
         private readonly IMediator _mediator;
         private readonly UserManager<AppUser> _UserManager;
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly IMapper _mapper;
 
-        public HomeController(IMediator mediator, UserManager<AppUser> userManager)
+        public HomeController(IMediator mediator, UserManager<AppUser> userManager, IMapper mapper, IUnitOfWork unitOfWork)
         {
             _mediator = mediator;
             _UserManager = userManager;
+            _mapper = mapper;
+            _unitOfWork = unitOfWork;
         }
 
         public IActionResult Index()
         {
             return View();
         }
-
         [HttpGet]
         public IActionResult Dashboard()
+        {
+            return View();
+        }
+        [HttpGet]
+        public IActionResult Profile()
         {
             return View();
         }
 
 
 
-
+        [HttpPost]
+        public async Task<IActionResult> AddShift([FromBody] CreateShiftCommand command)
+        {
+            var result = await _mediator.Send(command);
+            return Json(result);
+        }
+        [HttpGet]
+        public async Task<IActionResult> GetShift(Guid id)
+        {
+            var _shift = await _unitOfWork.Repository<ShiftList>().GetByIdAsync(id);
+            if (_shift != null)
+            {
+                return Json(_shift);
+            }
+            return View();
+        }
+        [HttpPost]
+        public async Task<IActionResult> UpdateShift([FromBody] UpdateShiftCommand command)
+        {
+            var result = await _mediator.Send(command);
+            return Json(result);
+        }
         [HttpGet]
         public async Task<ActionResult> Deleteshift(Guid id)
         {
             var result = await _mediator.Send(new DeleteShiftCommand(id));
             return Json(result);
         }
-
         [HttpPost]
         public async Task<ActionResult> DeleteForSelected([FromBody] List<Guid> ids)
         {
@@ -62,7 +92,6 @@ namespace Shift_System_UI.Controllers
 
             return Json(new { success = true, results });
         }
-
         [HttpGet]
         public async Task<ActionResult<PaginatedResult<GetAllShiftsDto>>> GetShiftsWithPagination([FromQuery] GetShiftsWithPaginationQuery query)
         {
@@ -71,14 +100,30 @@ namespace Shift_System_UI.Controllers
                 ? Json(await _mediator.Send(query))
                 : BadRequest(result.Errors.Select(x => x.ErrorMessage).ToList());
         }
-
         [HttpPost("GetShiftsWithPaginationDynamic")]
         public async Task<IActionResult> GetShiftsWithPaginationDynamic([FromBody] DynamicQuery query) =>
- Json(await _mediator.Send(new GetShiftsDinamik(query)));
+Json(await _mediator.Send(new GetShiftsDinamik(query)));
 
 
 
 
+
+
+
+
+
+        [HttpGet]
+        public async Task<IActionResult> Payment()
+        {
+            //PaymentCommand command
+            //command.UserId = Guid.Parse(_UserManager.GetUserAsync(User).Result.Id);
+            //var getframe = await _mediator.Send(command);
+            //ViewBag.PaymentUrl = getframe.IframeSrc;
+            // ViewBag.PaymentUrl için örnek bir URL
+            // Ödeme formu için örnek bir test URL'si
+            ViewBag.PaymentUrl = "https://www.sandbox.paypal.com/checkoutnow?token=TESTTOKEN12345";
+            return View();
+        }
 
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
@@ -86,20 +131,6 @@ namespace Shift_System_UI.Controllers
         {
             return View(new ErrorViewModel { Message = model.Message, RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
             //return View(new ErrorViewModel { Message = h,RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
-        }
-
-        public IActionResult Profile()
-        {
-            return View();
-        }
-
-        [HttpGet]
-        public async Task<IActionResult> Payment(PaymentCommand command)
-        {
-            command.UserId = Guid.Parse(_UserManager.GetUserAsync(User).Result.Id);
-            var getframe = await _mediator.Send(command);
-            ViewBag.PaymentUrl = getframe.IframeSrc;
-            return View();
         }
 
     }

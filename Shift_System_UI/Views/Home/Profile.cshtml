@@ -78,59 +78,47 @@
 
 </div>
 
-<!-- Password Change Modal -->
-<div class="modal fade"
-     id="passwordChangeModal"
-     tabindex="-1"
-     role="dialog"
-     aria-labelledby="passwordChangeModalLabel"
-     aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered" role="document">
+
+<div class="modal fade" id="passwordChangeModal" tabindex="-1" role="dialog" aria-labelledby="passwordChangeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-md" role="document">
         <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title text-info fw-bolder">Şifre Değiştir</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <form id="passwordChangeForm">
-                    <!-- Eski Şifre -->
-                    <div class="mb-3">
-                        <label for="currentPassword" class="form-label">Eski Şifre</label>
-                        <input type="password"
-                               class="form-control"
-                               id="currentPassword"
-                               placeholder="Eski şifrenizi girin"
-                               required />
+            <div class="modal-body p-0">
+                <div class="card mb-0">
+                    <div class="card-header text-left">
+                        <h3 class="fw-bolder text-info">Şifre Değiştir <i class="fas fa-key"></i></h3>
                     </div>
+                    <div class="card-body">
+                        <form id="passwordChangeForm" role="form text-left">
+                            <!-- Eski Şifre -->
+                            <label for="currentPassword">Eski Şifre</label>
+                            <div class="input-group mb-3">
+                                <input type="password" class="form-control" id="currentPassword" placeholder="Eski şifrenizi girin" required>
+                            </div>
 
-                    <!-- Yeni Şifre -->
-                    <div class="mb-3">
-                        <label for="newPassword" class="form-label">Yeni Şifre</label>
-                        <input type="password"
-                               class="form-control"
-                               id="newPassword"
-                               placeholder="Yeni şifrenizi girin"
-                               required />
-                    </div>
+                            <!-- Yeni Şifre -->
+                            <label for="newPassword">Yeni Şifre</label>
+                            <div class="input-group mb-3">
+                                <input type="password" class="form-control" id="newPassword" placeholder="Yeni şifrenizi girin" required>
+                            </div>
 
-                    <!-- Şifreyi Onayla -->
-                    <div class="mb-3">
-                        <label for="confirmPassword" class="form-label">Yeni Şifre (Tekrar)</label>
-                        <input type="password"
-                               class="form-control"
-                               id="confirmPassword"
-                               placeholder="Yeni şifrenizi tekrar girin"
-                               required />
-                    </div>
+                            <!-- Şifreyi Onayla -->
+                            <label for="confirmPassword">Yeni Şifre (Tekrar)</label>
+                            <div class="input-group mb-3">
+                                <input type="password" class="form-control" id="confirmPassword" placeholder="Yeni şifrenizi tekrar girin" required>
+                            </div>
 
-                    <div class="text-center">
-                        <button type="submit" class="btn btn-info w-100">Şifreyi Güncelle</button>
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-info btn-lg w-100 mt-4 mb-0">Şifreyi Güncelle <i class="fas fa-check"></i></button>
+                            </div>
+                        </form>
                     </div>
-                </form>
+                </div>
             </div>
         </div>
     </div>
 </div>
+
+
 
 
 @section Scripts {

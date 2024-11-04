@@ -8,8 +8,6 @@
 
     <div class="card-body">
 
-
-
         <div class="row">
             <!-- Kullanıcılara Rol Atama Bölümü -->
             <div class="col-md-6 border-end pe-4">
@@ -36,8 +34,9 @@
                             }
                         </select>
                     </div>
-
-                    <button type="submit" class="btn btn-primary w-100">Rol Ata</button>
+                    <button type="submit" class="btn btn-primary w-100">
+                        Rol Ata  <i class="fas fa-user-shield"></i>
+                    </button>
                 </form>
             </div>
 
@@ -50,8 +49,9 @@
                         <input type="text" min="3" name="roleName" id="roleName"
                                class="form-control" placeholder="Rol İsmi" required />
                     </div>
-
-                    <button type="submit" class="btn btn-success w-100">Rol Oluştur</button>
+                    <button type="submit" class="btn btn-success w-100">
+                        Rol Oluştur  <i class="fas fa-plus-circle"></i>
+                    </button>
                 </form>
             </div>
         </div>
@@ -103,8 +103,12 @@
 
                             <td>
                                 <div class="btn-group" role="group">
-                                    <a href="/Admin/UserEditRoles/@user?.Id" class="btn btn-secondary me-2">Roller</a>
-                                    <a href="/Admin/UserDetails/@user?.Id" class="btn btn-primary">Detay</a>
+                                    <a href="/Admin/UserEditRoles/@user?.Id" class="btn btn-secondary me-2">
+                                        Roller <i class="fas fa-user-shield"></i>
+                                    </a>
+                                    <a href="/Admin/UserDetails/@user?.Id" class="btn btn-primary">
+                                        Detay  <i class="fas fa-eye-dropper"></i>
+                                    </a>
                                 </div>
                             </td>
 
