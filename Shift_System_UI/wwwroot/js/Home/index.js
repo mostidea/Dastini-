@@ -266,7 +266,9 @@ document.getElementById('editShiftForm').addEventListener('submit', function (e)
                 button: "Tamam"
             }).then(() => {
                 // Sayfayı yenile
-                location.reload();
+                document.getElementById('editShiftForm').reset();
+                $('#editShiftModal').modal('hide'); // Modalı gizle
+                loadShifts(); // Tabloyu yeniden yükle
             });
         })
         .catch(() => {
@@ -312,7 +314,9 @@ document.getElementById('addShiftForm').addEventListener('submit', function (e) 
                 button: "Tamam"
             }).then(() => {
                 // Sayfayı yenile
-                location.reload();
+                document.getElementById('addShiftForm').reset();
+                $('#addShiftModal').modal('hide'); // Modalı gizle
+                loadShifts(); // Tabloyu yeniden yükle
             });
         })
         .catch(() => {
@@ -325,4 +329,22 @@ document.getElementById('addShiftForm').addEventListener('submit', function (e) 
         });
 });
 
+
+
+
+
+// Fonksiyonu tanımla
+function toggleCheckboxOnInputChange() {
+    const inputField = document.getElementById('shiftsTablefilter');
+    const selectAllCheckbox = document.getElementById('selectAll');
+    // Input alanına bir şeyler yazılmışsa checkbox'ı pasif yap
+    if (inputField.value.trim().length > 0) {
+        selectAllCheckbox.disabled = true;
+    } else {
+        selectAllCheckbox.disabled = false;
+    }
+}
+
+// "shiftsTablefilter" input alanına change event listener ekle
+document.getElementById('shiftsTablefilter').addEventListener('change', toggleCheckboxOnInputChange);
 

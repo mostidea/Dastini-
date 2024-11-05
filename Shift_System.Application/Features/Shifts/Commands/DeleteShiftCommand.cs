@@ -1,5 +1,4 @@
-﻿using AutoMapper;
-using MediatR;
+﻿using MediatR;
 using Shift_System.Application.Common.Mappings;
 using Shift_System.Application.Features.Shifts.Events;
 using Shift_System.Application.Interfaces.Repositories;
@@ -22,12 +21,9 @@ namespace Shift_System.Application.Features.Shifts.Commands
     internal class DeleteShiftCommandHandler : IRequestHandler<DeleteShiftCommand, Result<Guid>>
     {
         private readonly IUnitOfWork _unitOfWork;
-        private readonly IMapper _mapper;
-
-        public DeleteShiftCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+        public DeleteShiftCommandHandler(IUnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
-            _mapper = mapper;
         }
         public async Task<Result<Guid>> Handle(DeleteShiftCommand command, CancellationToken cancellationToken)
         {
@@ -36,14 +32,12 @@ namespace Shift_System.Application.Features.Shifts.Commands
             {
                 await _unitOfWork.Repository<ShiftList>().DeleteAsync(_shiftList);
                 _shiftList.AddDomainEvent(new ShiftListDeletedEvent(_shiftList));
-
                 await _unitOfWork.Save(cancellationToken);
-
-                return await Result<Guid>.SuccessAsync(_shiftList.Id, "ShiftList_Deleted");
+                return await Result<Guid>.SuccessAsync(_shiftList.Id, Messages.Deleted_Success_TR);
             }
             else
             {
-                return await Result<Guid>.FailureAsync("ShiftList_Not_Found");
+                return await Result<Guid>.FailureAsync(Messages.Data_Not_Found_TR);
             }
         }
     }

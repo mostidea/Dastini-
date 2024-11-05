@@ -1,5 +1,4 @@
-﻿using AutoMapper;
-using MediatR;
+﻿using MediatR;
 using Shift_System.Application.Features.Shifts.Events;
 using Shift_System.Application.Interfaces.Repositories;
 using Shift_System.Domain.Entities.Tables;
@@ -18,12 +17,10 @@ namespace Shift_System.Application.Features.Shifts.Commands
     internal class UpdateShiftCommandHandler : IRequestHandler<UpdateShiftCommand, Result<Guid>>
     {
         private readonly IUnitOfWork _unitOfWork;
-        private readonly IMapper _mapper;
 
-        public UpdateShiftCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+        public UpdateShiftCommandHandler(IUnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
-            _mapper = mapper;
         }
         public async Task<Result<Guid>> Handle(UpdateShiftCommand command, CancellationToken cancellationToken)
         {
@@ -33,17 +30,14 @@ namespace Shift_System.Application.Features.Shifts.Commands
                 _shift.Shift_Name = command.Shift_Name;
                 _shift.Status = command.Status;
                 _shift.UpdatedDate = DateTime.Now;
-
                 await _unitOfWork.Repository<ShiftList>().UpdateAsync(_shift);
                 _shift.AddDomainEvent(new ShiftUpdatedEvent(_shift));
-
                 await _unitOfWork.Save(cancellationToken);
-
-                return await Result<Guid>.SuccessAsync(_shift.Id, "Shift_Updated");
+                return await Result<Guid>.SuccessAsync(_shift.Id, Messages.Updated_Success_TR);
             }
             else
             {
-                return await Result<Guid>.FailureAsync("Shift_Not_Found");
+                return await Result<Guid>.FailureAsync(Messages.Data_Not_Found_TR);
             }
         }
     }

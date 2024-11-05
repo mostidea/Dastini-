@@ -9,7 +9,7 @@ namespace Shift_System.Application.Features.Shifts.Commands
 {
     public record CreateShiftCommand : IRequest<Result<Guid>>, IMapFrom<ShiftList>
     {
-        public string Shift_Name { get; set; }
+        public string Shift_Name { get; set; } = string.Empty;
         public bool Status { get; set; }
     }
 
@@ -30,13 +30,10 @@ namespace Shift_System.Application.Features.Shifts.Commands
                 CreatedDate = DateTime.Now,
                 Status = command.Status,
             };
-
             await _unitOfWork.Repository<ShiftList>().AddAsync(_shift);
             _shift.AddDomainEvent(new ShiftCreatedEvent(_shift));
-
             await _unitOfWork.Save(cancellationToken);
-
-            return await Result<Guid>.SuccessAsync(_shift.Id, "Shift_Created");
+            return await Result<Guid>.SuccessAsync(_shift.Id, Messages.Added_Success_TR);
         }
     }
 }

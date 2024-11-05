@@ -1,5 +1,4 @@
-﻿using Application.Features.Payment;
-using AutoMapper;
+﻿using AutoMapper;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -59,7 +58,7 @@ namespace Shift_System_UI.Controllers
             {
                 return Json(_shift);
             }
-            return View();
+            return BadRequest();
         }
         [HttpPost]
         public async Task<IActionResult> UpdateShift([FromBody] UpdateShiftCommand command)
@@ -92,6 +91,7 @@ namespace Shift_System_UI.Controllers
 
             return Json(new { success = true, results });
         }
+
         [HttpGet]
         public async Task<ActionResult<PaginatedResult<GetAllShiftsDto>>> GetShiftsWithPagination([FromQuery] GetShiftsWithPaginationQuery query)
         {
@@ -100,11 +100,10 @@ namespace Shift_System_UI.Controllers
                 ? Json(await _mediator.Send(query))
                 : BadRequest(result.Errors.Select(x => x.ErrorMessage).ToList());
         }
-        [HttpPost("GetShiftsWithPaginationDynamic")]
+
+        [HttpPost]
         public async Task<IActionResult> GetShiftsWithPaginationDynamic([FromBody] DynamicQuery query) =>
-Json(await _mediator.Send(new GetShiftsDinamik(query)));
-
-
+        Json(await _mediator.Send(new GetShiftsDinamik(query)));
 
 
 

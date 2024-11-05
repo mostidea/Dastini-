@@ -209,35 +209,28 @@ namespace Shift_System_UI.Controllers
 
 
 
-        [Authorize(Roles = "Admin")]
         [HttpGet]
         public async Task<IActionResult> UserEditRoles(Guid id)
         {
             var user = await _userManager.FindByIdAsync(id.ToString());
             if (user == null)
             {
-                TempData["Message"] = Messages.User_Not_Found_TR;
-                return RedirectToAction("Page");
+                return Json(new { success = false, message = "Kullanıcı bulunamadı." });
             }
 
             var userRoles = await _userManager.GetRolesAsync(user);
             var allRoles = _roleManager.Roles.ToList();
 
-            var model = new UserRolesEditViewModelForWeb
+            var roles = allRoles.Select(role => new
             {
-                UserId = Guid.Parse(user.Id),
-                Username = user.UserName,
-                Roles = allRoles.Select(role => new RoleSelectionViewModelforWeb
-                {
-                    RoleName = role.Name,
-                    IsSelected = userRoles.Contains(role.Name)
-                }).ToList()
-            };
+                roleName = role.Name,
+                isSelected = userRoles.Contains(role.Name)
+            }).ToList();
 
-            return View(model);
+            return Json(new { userId = user.Id, roles = roles });
         }
 
-        [Authorize(Roles = "Admin")]
+
         [HttpPost]
         public async Task<IActionResult> UserEditRoles(UserRolesEditViewModelForWeb model)
         {
