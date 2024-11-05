@@ -163,22 +163,21 @@
                                     <p>Kullanıcılarım</p>
                                 </a>
                             </li>
-                        }
-
-                        @if (isSuperAdmin)
-                        {
-                                                     
-                            <li class="nav-item">
-                                <a href="/Admin/Page/">
-                                    <i class="fas fa-shield-alt"></i>
-                                    <p>Yetkiler</p>
-                                </a>
-                            </li>
-
                             <li class="nav-item">
                                 <a href="/Admin/CreateUser/">
                                     <i class="fas fa-user-plus"></i>
                                     <p>Kullanıcı Ekle</p>
+                                </a>
+                            </li>
+                        }
+
+                        @if (isSuperAdmin)
+                        {
+
+                            <li class="nav-item">
+                                <a href="/Admin/Page/">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <p>Yetkiler</p>
                                 </a>
                             </li>
 

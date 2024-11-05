@@ -23,6 +23,7 @@ namespace Shift_System_UI.Controllers
         }
 
 
+        [Authorize(Roles = "SuperAdmin")]
         [HttpGet]
         public async Task<IActionResult> Page()
         {
@@ -50,7 +51,7 @@ namespace Shift_System_UI.Controllers
             return View(model);
         }
 
-
+        [Authorize(Roles = "SuperAdmin")]
         [HttpGet]
         public IActionResult Settings()
         {
@@ -58,8 +59,9 @@ namespace Shift_System_UI.Controllers
         }
 
 
+
         [HttpGet]
-        public IActionResult CreateUser()
+        public async Task<IActionResult> CreateUser()
         {
             // Roller veritabanından alınıyor
             var roles = _roleManager.Roles.ToList();
@@ -70,6 +72,10 @@ namespace Shift_System_UI.Controllers
                 return RedirectToAction("Page");
             }
 
+            var isNormalAdmin = await _userManager.GetUserAsync(User);
+            bool isUserInRole = await _userManager.IsInRoleAsync(isNormalAdmin, "SuperAdmin");
+            ViewBag.IsSuperAdmin = isUserInRole;
+
             var model = new CreateUserViewModel
             {
                 Roles = roles // Rolleri modele ekliyoruz
@@ -78,10 +84,14 @@ namespace Shift_System_UI.Controllers
             return View(model);
         }
 
-
         [HttpPost]
         public async Task<IActionResult> CreateUser(CreateUserViewModel model)
         {
+            var isNormalAdmin = _userManager.GetUserAsync(User).Result;
+            var getCreatedByForAdmin = _userManager.GetUserAsync(User).Result.Id;
+            bool normaladin = isNormalAdmin.UserName != "useradmin";
+
+
             // Kullanıcı adı veya e-posta kontrolü
             var existingUserByUsername = await _userManager.FindByNameAsync(model.Username);
             var existingUserByEmail = await _userManager.FindByEmailAsync(model.Email);
@@ -99,6 +109,7 @@ namespace Shift_System_UI.Controllers
             // Yeni kullanıcı oluşturma
             var user = new AppUser
             {
+                CreatedBy = normaladin ? Guid.Parse(getCreatedByForAdmin) : null,
                 Status = true,
                 UserName = model.Username,
                 Email = model.Email,
@@ -134,6 +145,9 @@ namespace Shift_System_UI.Controllers
             }
         }
 
+
+
+        [Authorize(Roles = "SuperAdmin")]
         [HttpPost]
         public async Task<IActionResult> AssignRole(RoleAssignmentModel model)
         {
@@ -176,7 +190,7 @@ namespace Shift_System_UI.Controllers
             return RedirectToAction("Page");
         }
 
-
+        [Authorize(Roles = "SuperAdmin")]
         [HttpPost]
         public async Task<IActionResult> CreateRole(string roleName)
         {
@@ -206,7 +220,7 @@ namespace Shift_System_UI.Controllers
             return RedirectToAction("Page");
         }
 
-
+        [Authorize(Roles = "SuperAdmin")]
         [HttpPost]
         public async Task<IActionResult> DeleteRole(string roleToDelete)
         {
@@ -237,13 +251,14 @@ namespace Shift_System_UI.Controllers
         }
 
 
+
+
         [HttpGet]
         public IActionResult MyUsersForAdmin()
         {
 
             return View();
         }
-
 
         [HttpPost]
         public async Task<IActionResult> ToggleUserStatus(Guid id, bool status)
@@ -266,8 +281,6 @@ namespace Shift_System_UI.Controllers
                 return Json(new { success = false, message = Messages.User_Update_Failed_TR });
             }
         }
-
-
 
         [HttpGet]
         public async Task<IActionResult> UserEditRoles(Guid id)
@@ -321,9 +334,6 @@ namespace Shift_System_UI.Controllers
                 return Json(new { success = false, message = Messages.Role_Assignment_Failed_TR });
             }
         }
-
-
-
 
         [HttpGet]
         public async Task<IActionResult> UsersOfAdmin()

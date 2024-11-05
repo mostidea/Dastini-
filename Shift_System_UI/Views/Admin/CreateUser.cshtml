@@ -49,10 +49,24 @@
                     {
                         <select name="RoleName" id="RoleName" class="form-control">
                             <option value="">Rol Seçin</option>
+
                             @foreach (var role in Model.Roles)
                             {
-                                <option value="@role.Name">@role.Name</option>
+                                if (ViewBag.IsSuperAdmin)
+                                {
+                                    // Tüm rollerin listelenmesi
+                                    <option value="@role.Name">@role.Name</option>
+                                }
+                                else
+                                {
+                                    // "Admin" ve "SuperAdmin" rolleri listeleme dışı bırakılıyor
+                                    if (role.Name != "Admin" && role.Name != "SuperAdmin")
+                                    {
+                                        <option value="@role.Name">@role.Name</option>
+                                    }
+                                }
                             }
+
                         </select>
                     }
                     else
@@ -79,43 +93,5 @@
 
 
 @section Scripts {
-    <script type="text/javascript">
-        $(document).ready(function () {
-            $('#submitButton').on('click', function () {
-                var formData = $('#createUserForm').serialize();
-                $.ajax({
-                    url: '/Admin/CreateUser', // Backend URL
-                    type: 'POST',
-                    data: formData,
-                    success: function (response) {
-                        if (response.success) {
-                            swal({
-                                title: "Başarılı!",
-                                text: response.message,
-                                icon: "success",
-                                button: "Tamam"
-                            }).then(() => {
-                                window.location.reload();
-                            });
-                        } else {
-                            swal({
-                                title: "Hata!",
-                                text: response.message,
-                                icon: "error",
-                                button: "Tamam"
-                            });
-                        }
-                    },
-                    error: function () {
-                        swal({
-                            title: "Hata!",
-                            text: "Bir hata oluştu. Lütfen tekrar deneyin.",
-                            icon: "error",
-                            button: "Tamam"
-                        });
-                    }
-                });
-            });
-        });
-    </script>
+    <script src="~/js/admin/createuser.js"></script>
 }
