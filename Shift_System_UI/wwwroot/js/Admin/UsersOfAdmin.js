@@ -63,7 +63,11 @@ function loadUserEditRolesModal(userId) {
     });
 }
 
-TableFilter('usersTable', 'adminpageinput1');
+
+$(document).ready(function () {
+    $('#usersTable').DataTable({
+    });
+});
 
 
 function toggleStatus(userId, status) {
