@@ -199,26 +199,32 @@ namespace Shift_System_UI.Controllers
         {
             // Kullanıcıyı kontrol et ve statüsünü kontrol et
             var user = await _userManager.FindByNameAsync(username);
-            if (user != null && !user.Status)
+            if (user == null)
             {
-                return Json(Messages.Account_Not_Activated_TR);
+                return Json(Messages.User_Not_Found_TR); // Kullanıcı bulunamadı
+            }
+
+            if (!user.Status)
+            {
+                return Json(Messages.Account_Not_Activated_TR); // Hesap aktif değil
             }
 
             var result = await _signInManager.PasswordSignInAsync(username, password, true, true);
             if (!result.Succeeded)
             {
-                return Json(Messages.Login_Failed_TR);
+                return Json(Messages.Login_Failed_TR); // Giriş başarısız
             }
 
             try
             {
-                return Json(true);
+                return Json(true); // Giriş başarılı
             }
             catch (Exception ex)
             {
-                return Json(Messages.Operation_Failed_TR + ex.Message);
+                return Json(Messages.Operation_Failed_TR + " " + ex.Message); // Beklenmeyen hata
             }
         }
+
 
 
 

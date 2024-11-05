@@ -39,20 +39,30 @@ namespace Shift_System.WebAPI.Controllers
                 {
                     return BadRequest(Messages.Invalid_Input_TR);
                 }
-                var (status, response) = await _AuthService.Login(model);
-                if (status == 0)
-                {
-                    return BadRequest(Messages.Login_Failed_TR);
-                }
 
-                return Ok(new { message = Messages.Token_Created_Success_TR, success = true, token = response });
+                var (status, response) = await _AuthService.Login(model);
+
+                switch (status)
+                {
+                    case 0:
+                        return BadRequest(new { success = false, message = Messages.User_Not_Found_TR }); // Kullanıcı bulunamadı
+                    case 1:
+                        return BadRequest(new { success = false, message = Messages.Account_Not_Activated_TR }); // Hesap aktif değil
+                    case 2:
+                        return BadRequest(new { success = false, message = Messages.Password_Failed_TR }); // Şifre yanlış
+                    case 3:
+                        return Ok(new { success = true, message = Messages.TwoFactor_Code_Sent_TR }); // İki faktörlü kod gönderildi
+                    case 4:
+                        return Ok(new { success = true, message = Messages.Token_Created_Success_TR, token = response }); // Token oluşturuldu
+                    default:
+                        return BadRequest(Messages.Login_Failed_TR); // Genel hata durumu
+                }
             }
             catch (Exception ex)
             {
-                return StatusCode(StatusCodes.Status500InternalServerError, ex.Message);
+                return StatusCode(StatusCodes.Status500InternalServerError, new { success = false, message = ex.Message });
             }
         }
-
 
 
         [HttpPost]
@@ -121,19 +131,35 @@ namespace Shift_System.WebAPI.Controllers
             try
             {
                 if (!ModelState.IsValid)
-                    return BadRequest(Messages.Invalid_Input_TR);
+                {
+                    return BadRequest(new { success = false, message = Messages.Invalid_Input_TR });
+                }
 
                 var (status, message) = await _AuthService.Registeration(model);
-                if (status == 0)
-                    return BadRequest(Messages.User_Registration_Failed_TR);
 
-                return CreatedAtAction(nameof(Register), new { message = Messages.User_Registered_Successfully_TR });
+                switch (status)
+                {
+                    case 0:
+                        return BadRequest(new { success = false, message = Messages.User_Already_Exists_TR }); // Kullanıcı adı zaten var
+                    case 1:
+                        return BadRequest(new { success = false, message = Messages.Email_Already_Exists_TR }); // E-posta zaten var
+                    case 2:
+                        return BadRequest(new { success = false, message = Messages.Phone_Already_Exists_TR }); // Telefon numarası zaten var
+                    case 3:
+                        return BadRequest(new { success = false, message = message }); // Kullanıcı oluşturma başarısız
+                    case 4:
+                        return CreatedAtAction(nameof(Register), new { success = true, message = Messages.User_Created_Successfully_TR }); // Başarılı kayıt
+                    default:
+                        return BadRequest(new { success = false, message = Messages.User_Registration_Failed_TR }); // Genel hata durumu
+                }
             }
             catch (Exception ex)
             {
-                return StatusCode(StatusCodes.Status500InternalServerError, Messages.Unexpected_Error_TR);
+                return StatusCode(StatusCodes.Status500InternalServerError, new { success = false, message = Messages.Unexpected_Error_TR });
             }
         }
+
+
 
         [HttpGet]
         [Route("GetUserInfo")]

@@ -25,54 +25,52 @@ namespace Shift_System.Infrastructure.Services
             _configuration = configuration;
         }
 
-        //public async Task<(int, string)> Registeration(RegistrationModel model, string role)
-        //{
-        //    var userExists = await userManager.FindByNameAsync(model.Username);
-        //    if (userExists != null)
-        //        return (0, Messages.User_Already_Exists_TR);
 
-        //    AppUser user = new()
-        //    {
-        //        Email = model.Email,
-        //        SecurityStamp = Guid.NewGuid().ToString(),
-        //        UserName = model.Username,
-        //        FullName = model.Name
-        //    };
 
-        //    var createUserResult = await userManager.CreateAsync(user, model.Password);
-        //    if (!createUserResult.Succeeded)
-        //        return (0, Messages.User_Registration_Failed_TR);
-
-        //    if (!await roleManager.RoleExistsAsync(role))
-        //        await roleManager.CreateAsync(new IdentityRole(role));
-
-        //    if (await roleManager.RoleExistsAsync(UserRoles.User))
-        //        await userManager.AddToRoleAsync(user, role);
-
-        //    return (1, Messages.User_Created_Successfully_TR);
-        //}
 
 
         public async Task<(int, string)> Registeration(RegistrationModel model)
         {
+            // Kullanıcı adı kontrolü
             var userExists = await _userManager.FindByNameAsync(model.Username);
             if (userExists != null)
+            {
                 return (0, Messages.User_Already_Exists_TR);
+            }
+
+            // E-posta kontrolü
+            var emailExists = await _userManager.FindByEmailAsync(model.Email);
+            if (emailExists != null)
+            {
+                return (1, Messages.Email_Already_Exists_TR);
+            }
+
+            // Telefon numarası kontrolü (custom query)
+            var phoneNumberExists = _userManager.Users.FirstOrDefault(u => u.PhoneNumber == model.PhoneNumber);
+            if (phoneNumberExists != null)
+            {
+                return (2, Messages.Phone_Already_Exists_TR);
+            }
 
             AppUser user = new()
             {
                 Email = model.Email,
                 SecurityStamp = Guid.NewGuid().ToString(),
                 UserName = model.Username,
-                FullName = model.Name
+                FullName = model.Name,
+                PhoneNumber = model.PhoneNumber
             };
 
             var createUserResult = await _userManager.CreateAsync(user, model.Password);
             if (!createUserResult.Succeeded)
-                return (0, Messages.User_Registration_Failed_TR);
+            {
+                var errors = string.Join(", ", createUserResult.Errors.Select(e => e.Description));
+                return (3, $"{Messages.User_Registration_Failed_TR}: {errors}");
+            }
 
-            return (1, Messages.User_Created_Successfully_TR);
+            return (4, Messages.User_Created_Successfully_TR);
         }
+
 
 
 
@@ -83,27 +81,25 @@ namespace Shift_System.Infrastructure.Services
 
             if (user == null)
             {
-                return (0, Messages.User_Not_Found_TR);
+                return (0, Messages.User_Not_Found_TR); // Kullanıcı bulunamadı
             }
 
             // Kullanıcının hesabı aktif mi kontrol et
             if (!user.Status)
             {
-                return (0, Messages.Account_Not_Activated_TR);
+                return (1, Messages.Account_Not_Activated_TR); // Hesap aktif değil
             }
 
             if (!await _userManager.CheckPasswordAsync(user, model.Password))
             {
-                return (0, Messages.Password_Failed_TR);
+                return (2, Messages.Password_Failed_TR); // Şifre yanlış
             }
 
             // Kullanıcının iki faktörlü kimlik doğrulaması etkin mi kontrol et
             if (user.TwoFactorEnabled)
             {
-                // İki faktörlü kimlik doğrulama etkinse, doğrulama kodu gönder
-                string verificationCode = await _userManager.GenerateTwoFactorTokenAsync(user, "Email"); // "Email" yerine doğrulama sağlayıcınızı kullanabilirsiniz
-                                                                                                         // Burada doğrulama kodunu kullanıcıya gönderme işlemini yapmalısınız (e-posta veya SMS ile)
-                return (2, Messages.TwoFactor_Code_Sent_TR);
+                string verificationCode = await _userManager.GenerateTwoFactorTokenAsync(user, "Email"); // Doğrulama sağlayıcısı
+                return (3, Messages.TwoFactor_Code_Sent_TR); // İki faktörlü kod gönderildi
             }
 
             // İki faktörlü kimlik doğrulama kapalıysa, token üret
@@ -123,7 +119,7 @@ namespace Shift_System.Infrastructure.Services
             }
 
             string token = GenerateToken(authClaims);
-            return (1, token);
+            return (4, token); // Token oluşturuldu
         }
 
         private string GenerateToken(IEnumerable<Claim> claims)
@@ -150,12 +146,7 @@ namespace Shift_System.Infrastructure.Services
 
 
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="userId"></param>
-        /// <param name="file"></param>
-        /// <returns></returns>
+
 
         public async Task<(int, string, string)> UploadUserPicture(string userId, IFormFile file)
         {
