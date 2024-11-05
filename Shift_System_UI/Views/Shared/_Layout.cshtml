@@ -9,6 +9,7 @@
     string fullname = null;
     string usermail = null;
     List<string> roles = new List<string>();
+    bool isSuperAdmin = false;
     bool isAdmin = false;
 
     if (user != null) // Eğer kullanıcı null değilse
@@ -17,6 +18,8 @@
         usermail = user.Email;
         roles = (await UserManager.GetRolesAsync(user)).ToList(); // Rolleri al
         isAdmin = roles.Contains("Admin");
+        isSuperAdmin = roles.Contains("SuperAdmin");
+
     }
     else
     {
@@ -68,6 +71,7 @@
 </head>
 
 <body>
+    @*  *@
     <div class="wrapper sidebar_minimize">
         <!-- Sidebar -->
         <div class="sidebar" data-background-color="white">
@@ -131,6 +135,13 @@
                         </li>
 
                         <li class="nav-item">
+                            <a id="apiBtn" href="/Home/Index/">
+                                <i class="fas fa-infinity"></i>
+                                <p>Deneme</p>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
                             <a id="apiBtn" href="/Home/Payment/">
                                 <i class="fas fa-money-bill-wave"></i>
                                 <p>Ödeme Yap</p>
@@ -144,16 +155,19 @@
                             </a>
                         </li>
 
-                        @if (isAdmin)
+                        @if (isAdmin || isSuperAdmin)
                         {
-
                             <li class="nav-item">
-                                <a id="apiBtn" href="/Home/Index/">
+                                <a id="apiBtn" href="/Admin/UsersOfAdmin/">
                                     <i class="fas fa-users"></i>
-                                    <p>Kişiler</p>
+                                    <p>Kullanıcılarım</p>
                                 </a>
                             </li>
+                        }
 
+                        @if (isSuperAdmin)
+                        {
+                                                     
                             <li class="nav-item">
                                 <a href="/Admin/Page/">
                                     <i class="fas fa-shield-alt"></i>

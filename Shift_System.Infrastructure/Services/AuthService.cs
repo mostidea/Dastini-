@@ -54,6 +54,7 @@ namespace Shift_System.Infrastructure.Services
 
             AppUser user = new()
             {
+                Status = false,
                 Email = model.Email,
                 SecurityStamp = Guid.NewGuid().ToString(),
                 UserName = model.Username,

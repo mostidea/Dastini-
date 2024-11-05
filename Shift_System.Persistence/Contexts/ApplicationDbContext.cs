@@ -34,8 +34,6 @@ namespace Shift_System.Persistence.Contexts
                 .HasForeignKey(p => p.UserId); // Foreign key olarak UserId kullanıyoruz (string türünde)
 
 
-
-
             //modelBuilder.Entity<AssignList>(entity =>
             //{
             //    entity.Property(e => e.ShiftId).HasColumnName("Shift_Id");

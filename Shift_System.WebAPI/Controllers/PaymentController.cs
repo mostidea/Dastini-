@@ -1,9 +1,6 @@
 ﻿using Application.Features.Payment;
 using MediatR;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Shift_System.Application.Features.Assignments.Queries;
-using Shift_System.Shared.Helpers;
 using System.Security.Claims;
 
 namespace Shift_System.WebAPI.Controllers
@@ -18,7 +15,6 @@ namespace Shift_System.WebAPI.Controllers
             _Mediator = mediator;
         }
 
-        [Authorize]
         [HttpPost("MakePay")]
         public async Task<IActionResult> MakePay(PaymentCommand command)
         {

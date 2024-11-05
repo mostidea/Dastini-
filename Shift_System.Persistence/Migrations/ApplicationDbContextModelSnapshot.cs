@@ -602,6 +602,47 @@ namespace Shift_System.Persistence.Migrations
                     b.ToTable("TeamEmployee");
                 });
 
+            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.UserAssign", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool?>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("OwnerUserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<bool?>("Status")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OwnerUserId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("UserAssign");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -694,8 +735,29 @@ namespace Shift_System.Persistence.Migrations
                     b.Navigation("Team");
                 });
 
+            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.UserAssign", b =>
+                {
+                    b.HasOne("Shift_System.Domain.Entities.Tables.AppUser", "OwnerUser")
+                        .WithMany("OwnedUsers")
+                        .HasForeignKey("OwnerUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Shift_System.Domain.Entities.Tables.AppUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("OwnerUser");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.AppUser", b =>
                 {
+                    b.Navigation("OwnedUsers");
+
                     b.Navigation("Payments");
                 });
 

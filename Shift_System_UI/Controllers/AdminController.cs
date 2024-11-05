@@ -1,23 +1,26 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
+using Shift_System.Persistence.Contexts;
 using Shift_System.Shared.Helpers;
 using Shift_System_UI.Models; // Messages sınıfını kullanmak için ekliyoruz
 
 namespace Shift_System_UI.Controllers
 {
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "SuperAdmin")]
     public class AdminController : Controller
     {
         private readonly UserManager<AppUser> _userManager;
         private readonly RoleManager<IdentityRole> _roleManager;
-
-        public AdminController(UserManager<AppUser> userManager, RoleManager<IdentityRole> roleManager)
+        private readonly ApplicationDbContext _dbContext;
+        public AdminController(UserManager<AppUser> userManager, RoleManager<IdentityRole> roleManager, ApplicationDbContext dbContext)
         {
             _userManager = userManager;
             _roleManager = roleManager;
+            _dbContext = dbContext;
         }
 
         [HttpGet]
@@ -83,17 +86,18 @@ namespace Shift_System_UI.Controllers
 
             if (existingUserByUsername != null)
             {
-                return Json(new { success = false, message = "Bu kullanıcı adı zaten kullanılıyor." });
+                return Json(new { success = false, message = Messages.User_Already_Exists_TR });
             }
 
             if (existingUserByEmail != null)
             {
-                return Json(new { success = false, message = "Bu e-posta adresi zaten kullanılıyor." });
+                return Json(new { success = false, message = Messages.Email_Already_Exists_TR });
             }
 
             // Yeni kullanıcı oluşturma
             var user = new AppUser
             {
+                Status = true,
                 UserName = model.Username,
                 Email = model.Email,
                 PhoneNumber = model.PhoneNumber,
@@ -109,16 +113,16 @@ namespace Shift_System_UI.Controllers
                     if (roleExists)
                     {
                         await _userManager.AddToRoleAsync(user, model.RoleName);
-                        return Json(new { success = true, message = "Kullanıcı başarıyla kaydedildi ve rol atandı." });
+                        return Json(new { success = true, message = Messages.User_Created_Successfully_TR + Messages.Role_Assigned_Successfully_TR });
                     }
                     else
                     {
-                        return Json(new { success = true, message = "Kullanıcı başarıyla kaydedildi ancak rol bulunamadı." });
+                        return Json(new { success = true, message = Messages.User_Created_Successfully_TR + Messages.Role_Not_Found_TR });
                     }
                 }
                 else
                 {
-                    return Json(new { success = true, message = "Kullanıcı başarıyla kaydedildi." });
+                    return Json(new { success = true, message = Messages.User_Created_Successfully_TR });
                 }
             }
             else
@@ -199,8 +203,6 @@ namespace Shift_System_UI.Controllers
 
             return RedirectToAction("Page");
         }
-
-
 
 
         [HttpPost]
@@ -317,6 +319,43 @@ namespace Shift_System_UI.Controllers
                 return Json(new { success = false, message = Messages.Role_Assignment_Failed_TR });
             }
         }
+
+
+
+
+        [HttpGet]
+        public async Task<IActionResult> UsersOfAdmin()
+        {
+            var userid = _userManager.GetUserAsync(User).Result?.Id;
+            //var result = await _dbContext.Users.Where(x => x.CreatedBy == Guid.Parse(userid)).ToListAsync();
+            //return View(result);
+
+            // Kullanıcılar ve onların rollerini içeren bir model oluşturuyoruz
+            var model = new RoleAssignmentViewModel
+            {
+                Users = _userManager.Users.Where(x => x.CreatedBy == Guid.Parse(userid)).ToList(),
+                Roles = _roleManager.Roles.ToList(),
+                UserRoles = new List<UserRolesViewModel>()
+            };
+
+            // Kullanıcıların rolleri için bir liste dolduruyoruz
+            foreach (var user in model.Users)
+            {
+                var roles = await _userManager.GetRolesAsync(user);
+                model.UserRoles.Add(new UserRolesViewModel
+                {
+                    Username = user.UserName,
+                    FullName = user.FullName,      // FullName burada alınıyor
+                    Email = user.Email,            // Email burada alınıyor
+                    PhoneNumber = user.PhoneNumber, // PhoneNumber burada alınıyor
+                    Roles = roles.ToList()
+                });
+            }
+            return View(model);
+
+        }
+
+
 
     }
 }

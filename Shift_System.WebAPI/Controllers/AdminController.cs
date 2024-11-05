@@ -8,7 +8,7 @@ namespace Shift_System.WebAPI.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Roles = "SuperAdmin,Manager,Admin")]
+    [Authorize(Roles = "SuperAdmin,Admin")]
     public class AdminController : ApiControllerBase
     {
         private readonly IMediator _mediator;

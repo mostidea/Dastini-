@@ -173,12 +173,6 @@ namespace Shift_System_UI.Controllers
 
 
 
-
-
-
-
-
-
         [HttpGet]
         [AllowAnonymous]
         [Route("/Account/Login/")]
@@ -191,7 +185,6 @@ namespace Shift_System_UI.Controllers
             ViewData["ReturnUrl"] = returnUrl;
             return View();
         }
-
 
         [HttpPost]
         [AllowAnonymous]
@@ -212,7 +205,7 @@ namespace Shift_System_UI.Controllers
             var result = await _signInManager.PasswordSignInAsync(username, password, true, true);
             if (!result.Succeeded)
             {
-                return Json(Messages.Login_Failed_TR); // Giriş başarısız
+                return Json(Messages.Password_Failed_TR); // Giriş başarısız
             }
 
             try
@@ -224,9 +217,6 @@ namespace Shift_System_UI.Controllers
                 return Json(Messages.Operation_Failed_TR + " " + ex.Message); // Beklenmeyen hata
             }
         }
-
-
-
 
         [HttpPost]
         [AllowAnonymous]
@@ -256,6 +246,7 @@ namespace Shift_System_UI.Controllers
             // Yeni kullanıcı oluşturma
             var user = new AppUser
             {
+                Status = false,
                 UserName = model.Username,
                 FullName = model.Name + " " + model.Surname,
                 Email = model.Email,
