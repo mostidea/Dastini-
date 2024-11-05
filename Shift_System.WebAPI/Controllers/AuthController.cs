@@ -1,7 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using Shift_System.Application.Interfaces;
 using Shift_System.Domain.Entities.Models;
@@ -39,9 +38,7 @@ namespace Shift_System.WebAPI.Controllers
                 {
                     return BadRequest(Messages.Invalid_Input_TR);
                 }
-
                 var (status, response) = await _AuthService.Login(model);
-
                 switch (status)
                 {
                     case 0:
@@ -119,10 +116,6 @@ namespace Shift_System.WebAPI.Controllers
             return tokenHandler.WriteToken(token);
         }
 
-
-
-
-
         [HttpPost]
         [Route("Register")]
         [AllowAnonymous]
@@ -159,8 +152,6 @@ namespace Shift_System.WebAPI.Controllers
             }
         }
 
-
-
         [HttpGet]
         [Route("GetUserInfo")]
         public async Task<IActionResult> GetUserInfo()
@@ -169,18 +160,18 @@ namespace Shift_System.WebAPI.Controllers
             {
                 var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
                 if (string.IsNullOrEmpty(userId))
-                    return Unauthorized("Kullanıcı doğrulama hatası!");
+                    return Unauthorized(Messages.User_Verification_Error_TR);
 
                 var (status, userInfo) = await _AuthService.GetUserInfo(userId);
 
                 if (status == 0)
-                    return NotFound("Kullanıcı bulunamadı!");
+                    return NotFound(Messages.User_Not_Found_TR);
 
                 return Ok(new { success = true, data = userInfo });
             }
             catch (Exception)
             {
-                return StatusCode(StatusCodes.Status500InternalServerError, "Beklenmeyen bir hata oluştu.");
+                return StatusCode(StatusCodes.Status500InternalServerError, Messages.Unexpected_Error_TR);
             }
         }
 
@@ -238,8 +229,6 @@ namespace Shift_System.WebAPI.Controllers
             }
         }
 
-
-
         [HttpPost]
         [Route("UploadUserPicture")]
         public async Task<IActionResult> UploadUserPicture(IFormFile file)
@@ -285,7 +274,6 @@ namespace Shift_System.WebAPI.Controllers
                 return StatusCode(StatusCodes.Status500InternalServerError, $"Beklenmeyen bir hata oluştu: {ex.Message}");
             }
         }
-
 
     }
 }

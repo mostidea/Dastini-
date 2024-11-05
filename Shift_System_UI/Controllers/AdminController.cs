@@ -1,7 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Persistence.Contexts;
@@ -10,7 +9,7 @@ using Shift_System_UI.Models; // Messages sınıfını kullanmak için ekliyoruz
 
 namespace Shift_System_UI.Controllers
 {
-    [Authorize(Roles = "SuperAdmin")]
+    [Authorize(Roles = "SuperAdmin,Admin")]
     public class AdminController : Controller
     {
         private readonly UserManager<AppUser> _userManager;
@@ -23,13 +22,14 @@ namespace Shift_System_UI.Controllers
             _dbContext = dbContext;
         }
 
+
         [HttpGet]
         public async Task<IActionResult> Page()
         {
             // Kullanıcılar ve onların rollerini içeren bir model oluşturuyoruz
             var model = new RoleAssignmentViewModel
             {
-                Users = _userManager.Users.ToList(),
+                Users = _userManager.Users.Where(x => x.UserName != "useradmin").ToList(),
                 Roles = _roleManager.Roles.ToList(),
                 UserRoles = new List<UserRolesViewModel>()
             };
@@ -50,11 +50,13 @@ namespace Shift_System_UI.Controllers
             return View(model);
         }
 
+
         [HttpGet]
         public IActionResult Settings()
         {
             return View();
         }
+
 
         [HttpGet]
         public IActionResult CreateUser()
@@ -132,7 +134,6 @@ namespace Shift_System_UI.Controllers
             }
         }
 
-
         [HttpPost]
         public async Task<IActionResult> AssignRole(RoleAssignmentModel model)
         {
@@ -174,6 +175,7 @@ namespace Shift_System_UI.Controllers
 
             return RedirectToAction("Page");
         }
+
 
         [HttpPost]
         public async Task<IActionResult> CreateRole(string roleName)
@@ -242,6 +244,7 @@ namespace Shift_System_UI.Controllers
             return View();
         }
 
+
         [HttpPost]
         public async Task<IActionResult> ToggleUserStatus(Guid id, bool status)
         {
@@ -272,7 +275,7 @@ namespace Shift_System_UI.Controllers
             var user = await _userManager.FindByIdAsync(id.ToString());
             if (user == null)
             {
-                return Json(new { success = false, message = "Kullanıcı bulunamadı." });
+                return Json(new { success = false, message = Messages.User_Not_Found_TR });
             }
 
             var userRoles = await _userManager.GetRolesAsync(user);
@@ -286,7 +289,6 @@ namespace Shift_System_UI.Controllers
 
             return Json(new { userId = user.Id, roles = roles });
         }
-
 
         [HttpPost]
         public async Task<IActionResult> UserEditRoles(UserRolesEditViewModelForWeb model)
@@ -327,8 +329,6 @@ namespace Shift_System_UI.Controllers
         public async Task<IActionResult> UsersOfAdmin()
         {
             var userid = _userManager.GetUserAsync(User).Result?.Id;
-            //var result = await _dbContext.Users.Where(x => x.CreatedBy == Guid.Parse(userid)).ToListAsync();
-            //return View(result);
 
             // Kullanıcılar ve onların rollerini içeren bir model oluşturuyoruz
             var model = new RoleAssignmentViewModel
@@ -354,7 +354,6 @@ namespace Shift_System_UI.Controllers
             return View(model);
 
         }
-
 
 
     }

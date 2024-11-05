@@ -2,6 +2,8 @@
 {
     public static class Messages
     {
+
+        public const string User_Verification_Error_TR= "Kullanıcı doğrulama hatası!";
         public const string Account_Not_Activated_TR= "Hesabınız aktif değil. Lütfen destek ile iletişime geçin!";
         public const string Phone_Already_Exists_TR = "Bu telefon numarası zaten kullanılıyor!";
         public const string Email_Already_Exists_TR = "E-Mail zaten kayıtlı!";

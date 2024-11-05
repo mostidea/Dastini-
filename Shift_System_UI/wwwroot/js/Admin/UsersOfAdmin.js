@@ -50,11 +50,10 @@ function loadUserEditRolesModal(userId) {
         <input style="font-size:x-large" type="checkbox" class="form-check-input me-2"
                name="Roles[${index}].IsSelected" value="true" ${checked} 
                ${role.roleName === 'Admin' || role.roleName === 'SuperAdmin' ? 'disabled' : ''} />
-        <label class="form-check-label me-2" style="margin-bottom: 0;">${role.roleName}</label>
+        <label class="form-check-label me-2" style="margin-bottom: 0; ${role.roleName === 'Admin' || role.roleName === 'SuperAdmin' ? 'text-decoration: line-through; color: red !important;' : ''}">${role.roleName}</label>
         <input type="hidden" name="Roles[${index}].RoleName" value="${role.roleName}" />
     </div>
 `);
-
 
             });
         },
