@@ -73,22 +73,33 @@ namespace Shift_System_UI.Controllers
             return View(model);
         }
 
+
         [HttpPost]
         public async Task<IActionResult> CreateUser(CreateUserViewModel model)
         {
-            //if (!ModelState.IsValid)
-            //{
-            //    model.Roles = _roleManager.Roles.ToList();
-            //    TempData["Message"] = Messages.Invalid_Input_TR;
-            //    return View(model);
-            //}
+            // Kullanıcı adı veya e-posta kontrolü
+            var existingUserByUsername = await _userManager.FindByNameAsync(model.Username);
+            var existingUserByEmail = await _userManager.FindByEmailAsync(model.Email);
+
+            if (existingUserByUsername != null)
+            {
+                return Json(new { success = false, message = "Bu kullanıcı adı zaten kullanılıyor." });
+            }
+
+            if (existingUserByEmail != null)
+            {
+                return Json(new { success = false, message = "Bu e-posta adresi zaten kullanılıyor." });
+            }
+
+            // Yeni kullanıcı oluşturma
             var user = new AppUser
             {
                 UserName = model.Username,
                 Email = model.Email,
-                PhoneNumber = model.PhoneNumber,  // Cep telefonu bilgisi burada ekleniyor
-                FullName = model.FullName // Önceki eklemede FullName de var
+                PhoneNumber = model.PhoneNumber,
+                FullName = model.FullName
             };
+
             var result = await _userManager.CreateAsync(user, model.Password);
             if (result.Succeeded)
             {
@@ -98,30 +109,25 @@ namespace Shift_System_UI.Controllers
                     if (roleExists)
                     {
                         await _userManager.AddToRoleAsync(user, model.RoleName);
-                        TempData["Message"] = Messages.User_Registered_Successfully_TR + Messages.Role_Assigned_Successfully_TR;
+                        return Json(new { success = true, message = "Kullanıcı başarıyla kaydedildi ve rol atandı." });
                     }
                     else
                     {
-                        TempData["Message"] = Messages.Role_Not_Found_TR;
+                        return Json(new { success = true, message = "Kullanıcı başarıyla kaydedildi ancak rol bulunamadı." });
                     }
                 }
                 else
                 {
-                    TempData["Message"] = Messages.User_Registered_Successfully_TR;
+                    return Json(new { success = true, message = "Kullanıcı başarıyla kaydedildi." });
                 }
-                return RedirectToAction("Page");
             }
             else
             {
-                model.Roles = _roleManager.Roles.ToList();
-                TempData["Message"] = Messages.User_Registration_Failed_TR;
-                foreach (var error in result.Errors)
-                {
-                    TempData["Message"] += error.Description;
-                }
-                return View(model);
+                var errorMessages = string.Join(" ", result.Errors.Select(e => e.Description));
+                return Json(new { success = false, message = "Kullanıcı kaydedilemedi: " + errorMessages });
             }
         }
+
 
         [HttpPost]
         public async Task<IActionResult> AssignRole(RoleAssignmentModel model)
@@ -197,6 +203,34 @@ namespace Shift_System_UI.Controllers
 
 
 
+        [HttpPost]
+        public async Task<IActionResult> DeleteRole(string roleToDelete)
+        {
+            if (string.IsNullOrEmpty(roleToDelete))
+            {
+                TempData["Message"] = "Rol seçilmedi.";
+                return RedirectToAction("Page"); // Yönlendirme işlemini güncelleyin.
+            }
+
+            var role = await _roleManager.FindByNameAsync(roleToDelete);
+            if (role == null)
+            {
+                TempData["Message"] = "Rol bulunamadı.";
+                return RedirectToAction("Page");
+            }
+
+            var result = await _roleManager.DeleteAsync(role);
+            if (result.Succeeded)
+            {
+                TempData["Message"] = "Rol başarıyla silindi.";
+            }
+            else
+            {
+                TempData["Message"] = "Rol silinirken bir hata oluştu.";
+            }
+
+            return RedirectToAction("Page");
+        }
 
 
         [HttpGet]
@@ -206,6 +240,27 @@ namespace Shift_System_UI.Controllers
             return View();
         }
 
+        [HttpPost]
+        public async Task<IActionResult> ToggleUserStatus(Guid id, bool status)
+        {
+            var user = await _userManager.FindByIdAsync(id.ToString());
+            if (user == null)
+            {
+                return Json(new { success = false, message = Messages.User_Not_Found_TR });
+            }
+
+            user.Status = status;
+            var result = await _userManager.UpdateAsync(user);
+
+            if (result.Succeeded)
+            {
+                return Json(new { success = true });
+            }
+            else
+            {
+                return Json(new { success = false, message = Messages.User_Update_Failed_TR });
+            }
+        }
 
 
 

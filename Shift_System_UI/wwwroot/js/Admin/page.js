@@ -62,3 +62,45 @@ function loadUserEditRolesModal(userId) {
 }
 
 TableFilter('usersTable', 'adminpageinput1');
+
+
+function toggleStatus(userId, status) {
+    $.ajax({
+        url: `/Admin/ToggleUserStatus`, // Bu endpoint'i controller'da oluşturmalısınız
+        type: 'POST',
+        data: {
+            id: userId,
+            status: status
+        },
+        success: function (response) {
+            if (response.success) {
+                swal({
+                    title: "Başarılı!",
+                    text: "Kullanıcı durumu güncellendi.",
+                    icon: "success",
+                    button: "Tamam"
+                }).then(() => {
+                    window.location.reload();
+                });
+            } else {
+                swal({
+                    title: "Hata!",
+                    text: 'Durum güncellenemedi: ' + response.message,
+                    icon: "error",
+                    button: "Tamam"
+                });
+            }
+        },
+        error: function () {
+            swal({
+                title: "Uyarı!",
+                text: "Bir hata oluştu. Lütfen tekrar deneyin.",
+                icon: "error",
+                button: "Tamam"
+            });
+        }
+    });
+}
+
+
+

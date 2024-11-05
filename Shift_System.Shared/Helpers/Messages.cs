@@ -2,6 +2,9 @@
 {
     public static class Messages
     {
+        public const string Account_Not_Activated_TR= "Hesabınız aktif değil. Lütfen destek ile iletişime geçin!";
+        public const string Phone_Already_Exists_TR = "Bu telefon numarası zaten kullanılıyor!";
+        public const string Email_Already_Exists_TR = "E-Mail zaten kayıtlı!";
         public const string Added_Success_TR = "Ekleme işlemi başarılı!";
         public const string Updated_Success_TR = "Güncelleme işlemi başarılı!";
         public const string Updated_Failed_TR = "Güncelleme sırasında hata oluştu!";

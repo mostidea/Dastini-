@@ -47,3 +47,59 @@ $("#loginBtn").on("click", function (event) {
 });
 
 
+$("#registerBtn").on("click", function (event) {
+    event.preventDefault();
+
+    let _data = {
+        Username: $("#usernamereq").val(),
+        Name: $("#name").val(),
+        Surname: $("#surname").val(),
+        Email: $("#email").val(),
+        Password: $("#passwordsignin").val(),
+        PhoneNumber: $("#phoneNumber").val() // Telefon numarası alanı
+    };
+
+    // Şifre doğrulama kontrolü
+    if ($("#passwordsignin").val() !== $("#confirmpassword").val()) {
+        swal("Hata!", "Şifreler uyuşmuyor!", "warning");
+        return;
+    }
+
+    if (!$("#agree").is(":checked")) {
+        swal("Hata!", "Şartlar ve koşulları kabul etmelisiniz.", "warning");
+        return;
+    }
+
+    $.ajax({
+        type: "POST",
+        url: "/Auth/Register/",
+        data: _data,
+        success: function (response) {
+            if (response.success) {
+                swal({
+                    title: "Başarılı!",
+                    text: response.message,
+                    icon: "success",
+                    button: "Tamam"
+                }).then(() => {
+                    window.location.href = "/Home/Index"; // Giriş sonrası yönlendirme
+                });
+            } else {
+                swal({
+                    title: "Hata!",
+                    text: response.message,
+                    icon: "error",
+                    button: "Tamam"
+                });
+            }
+        },
+        error: function (xhr, textStatus, errorThrown) {
+            swal({
+                title: "Hata!",
+                text: "Bir hata oluştu. Lütfen tekrar deneyin.",
+                icon: "error",
+                button: "Tamam"
+            });
+        }
+    });
+});

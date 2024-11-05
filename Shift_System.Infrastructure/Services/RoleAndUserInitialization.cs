@@ -28,6 +28,7 @@ namespace Shift_System.Infrastructure.Services
             // SuperAdmin kullanıcı bilgilerini oluştur
             var superAdminUser = new AppUser
             {
+                Status = true,
                 UserName = superAdminSettings["Username"],
                 Email = superAdminSettings["Email"],
                 PhoneNumber = superAdminSettings["Phone"],

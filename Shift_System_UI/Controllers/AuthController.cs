@@ -19,7 +19,7 @@ namespace Shift_System_UI.Controllers
 
         public AuthController(SignInManager<AppUser> signInManager, IHttpClientFactory httpClientFactory, IHttpContextAccessor httpContextAccessor, UserManager<AppUser> userManager)
         {
-            _signInManager = signInManager; 
+            _signInManager = signInManager;
             _httpClient = httpClientFactory.CreateClient("ApiClient");
             _httpContextAccessor = httpContextAccessor;
             _userManager = userManager;
@@ -192,15 +192,24 @@ namespace Shift_System_UI.Controllers
             return View();
         }
 
+
         [HttpPost]
         [AllowAnonymous]
         public async Task<JsonResult> Login(string username, string password)
         {
+            // Kullanıcıyı kontrol et ve statüsünü kontrol et
+            var user = await _userManager.FindByNameAsync(username);
+            if (user != null && !user.Status)
+            {
+                return Json(Messages.Account_Not_Activated_TR);
+            }
+
             var result = await _signInManager.PasswordSignInAsync(username, password, true, true);
             if (!result.Succeeded)
             {
                 return Json(Messages.Login_Failed_TR);
             }
+
             try
             {
                 return Json(true);
@@ -211,29 +220,57 @@ namespace Shift_System_UI.Controllers
             }
         }
 
+
+
         [HttpPost]
+        [AllowAnonymous]
         public async Task<JsonResult> Register(RegistrationModel model)
         {
-            // Yeni bir kullanıcı oluşturuyoruz
+            // Kullanıcı adı kontrolü
+            var existingUserByUsername = await _userManager.FindByNameAsync(model.Username);
+            if (existingUserByUsername != null)
+            {
+                return Json(new { success = false, message = Messages.User_Already_Exists_TR });
+            }
+
+            // E-posta kontrolü
+            var existingUserByEmail = await _userManager.FindByEmailAsync(model.Email);
+            if (existingUserByEmail != null)
+            {
+                return Json(new { success = false, message = Messages.Email_Already_Exists_TR });
+            }
+
+            // Telefon numarası kontrolü (custom query)
+            var existingUserByPhoneNumber = _userManager.Users.FirstOrDefault(u => u.PhoneNumber == model.PhoneNumber);
+            if (existingUserByPhoneNumber != null)
+            {
+                return Json(new { success = false, message = Messages.Phone_Already_Exists_TR });
+            }
+
+            // Yeni kullanıcı oluşturma
             var user = new AppUser
             {
                 UserName = model.Username,
-                FullName = model.Name + model.Surname,
+                FullName = model.Name + " " + model.Surname,
                 Email = model.Email,
                 PhoneNumber = model.PhoneNumber,
             };
-            // Kullanıcıyı oluşturmaya çalışıyoruz
+
+            // Kullanıcıyı oluşturma
             var result = await _userManager.CreateAsync(user, model.Password);
             if (result.Succeeded)
             {
-                // Eğer başarılıysa, otomatik olarak giriş yapabiliriz
+                // Başarılı kayıt sonrası giriş yapma
                 await _signInManager.SignInAsync(user, isPersistent: false);
-                return Json(new { success = true, message = "Kullanıcı başarıyla kaydedildi ve giriş yapıldı." });
+                return Json(new { success = true, message = Messages.User_Created_Successfully_TR });
             }
-            // Eğer hata oluşursa, hata mesajlarını geri döndürüyoruz
+
+            // Hata mesajlarını döndürme
             var errors = string.Join(", ", result.Errors.Select(e => e.Description));
             return Json(new { success = false, message = $"Kayıt işlemi başarısız: {errors}" });
         }
+
+
 
         [HttpPost]
         [Authorize]

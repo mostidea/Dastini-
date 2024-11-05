@@ -3,13 +3,12 @@
 
 <div class="card shadow-lg rounded-4">
     <div class="card-header text-white d-flex justify-content-between align-items-center">
-        <h5 class="card-title mb-0">Yeni Kullanıcı Oluşturma Formu <i class="fas fa-user-plus"></i>  </h5>
+        <h5 class="card-title mb-0">Yeni Kullanıcı Oluşturma Formu <i class="fas fa-user-plus"></i></h5>
     </div>
 
     <div class="card-body">
-
         <!-- Yeni Kullanıcı Ekleme Formu -->
-        <form asp-action="CreateUser" method="post">
+        <form id="createUserForm">
             <div class="row">
                 <!-- Kullanıcı Adı -->
                 <div class="col-md-4 mb-3">
@@ -66,22 +65,57 @@
             <div class="row">
                 <!-- Submit Butonu -->
                 <div class="col-md-12 d-flex justify-content-end">
-
-                    <button type="submit" class="btn btn-primary">
+                    <button type="button" id="submitButton" class="btn btn-primary">
                         Kullanıcı Oluştur
                         <span class="btn-label">
                             <i class="fas fa-user-plus"></i>
                         </span>
                     </button>
-
                 </div>
             </div>
         </form>
-
     </div>
 </div>
 
-@if (TempData["Message"] != null)
-{
-    <div class="alert alert-warning mt-3 col-lg-6">@TempData["Message"]</div>
+
+@section Scripts {
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#submitButton').on('click', function () {
+                var formData = $('#createUserForm').serialize();
+                $.ajax({
+                    url: '/Admin/CreateUser', // Backend URL
+                    type: 'POST',
+                    data: formData,
+                    success: function (response) {
+                        if (response.success) {
+                            swal({
+                                title: "Başarılı!",
+                                text: response.message,
+                                icon: "success",
+                                button: "Tamam"
+                            }).then(() => {
+                                window.location.reload();
+                            });
+                        } else {
+                            swal({
+                                title: "Hata!",
+                                text: response.message,
+                                icon: "error",
+                                button: "Tamam"
+                            });
+                        }
+                    },
+                    error: function () {
+                        swal({
+                            title: "Hata!",
+                            text: "Bir hata oluştu. Lütfen tekrar deneyin.",
+                            icon: "error",
+                            button: "Tamam"
+                        });
+                    }
+                });
+            });
+        });
+    </script>
 }

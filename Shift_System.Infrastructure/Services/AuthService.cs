@@ -86,6 +86,12 @@ namespace Shift_System.Infrastructure.Services
                 return (0, Messages.User_Not_Found_TR);
             }
 
+            // Kullanıcının hesabı aktif mi kontrol et
+            if (!user.Status)
+            {
+                return (0, Messages.Account_Not_Activated_TR);
+            }
+
             if (!await _userManager.CheckPasswordAsync(user, model.Password))
             {
                 return (0, Messages.Password_Failed_TR);
@@ -97,7 +103,6 @@ namespace Shift_System.Infrastructure.Services
                 // İki faktörlü kimlik doğrulama etkinse, doğrulama kodu gönder
                 string verificationCode = await _userManager.GenerateTwoFactorTokenAsync(user, "Email"); // "Email" yerine doğrulama sağlayıcınızı kullanabilirsiniz
                                                                                                          // Burada doğrulama kodunu kullanıcıya gönderme işlemini yapmalısınız (e-posta veya SMS ile)
-                                                                                                         // Doğrulama kodunu gönderdikten sonra, uygun mesajla dönün
                 return (2, Messages.TwoFactor_Code_Sent_TR);
             }
 
@@ -105,19 +110,16 @@ namespace Shift_System.Infrastructure.Services
             var userRoles = await _userManager.GetRolesAsync(user);
             var authClaims = new List<Claim>
     {
-        new (ClaimTypes.NameIdentifier, user.Id),
-        new (ClaimTypes.Name, user.UserName),
-        new (ClaimTypes.Email, user.Email),
-        new (ClaimTypes.GivenName, user.FullName),
-        new (JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
+        new(ClaimTypes.NameIdentifier, user.Id),
+        new(ClaimTypes.Name, user.UserName),
+        new(ClaimTypes.Email, user.Email),
+        new(ClaimTypes.GivenName, user.FullName),
+        new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
     };
 
             foreach (var userRole in userRoles)
             {
                 authClaims.Add(new(ClaimTypes.Role, userRole));
-                //authClaims.Add(new Claim(ClaimTypes.Role, userRole));
-                //MicroService role bazlı erişim için
-                //authClaims.Add(new Claim("Role", userRole));
             }
 
             string token = GenerateToken(authClaims);
