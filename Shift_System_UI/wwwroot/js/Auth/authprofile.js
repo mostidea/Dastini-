@@ -112,7 +112,10 @@ function updateUserInfo() {
         data: userInfo,
         success: function (response) {
             if (response.success) {
-                swal("Başarılı", response.message, "success");
+                swal("Başarılı", response.message, "success")
+                    .then(() => {
+                        location.reload(); // Sayfa yenile
+                    });
             } else {
                 swal("Hata", response.message, "error");
             }
@@ -122,6 +125,7 @@ function updateUserInfo() {
         }
     });
 }
+
 
 // Kullanıcı bilgilerini getirme fonksiyonu
 function getUserInfo() {

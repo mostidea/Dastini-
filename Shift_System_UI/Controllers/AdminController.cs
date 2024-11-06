@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Newtonsoft.Json.Linq;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Persistence.Contexts;
@@ -51,12 +52,57 @@ namespace Shift_System_UI.Controllers
             return View(model);
         }
 
+
+
         [Authorize(Roles = "SuperAdmin")]
         [HttpGet]
         public IActionResult Settings()
         {
-            return View();
+            var webFilePath = Path.Combine(Directory.GetCurrentDirectory(), "appsettings.json"); // Web Projesi
+            var apiFilePath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System.WebAPI", "appsettings.json"); // API Projesi
+
+            var model = new SettingsViewModel
+            {
+                WebJsonContent = System.IO.File.ReadAllText(webFilePath),
+                ApiJsonContent = System.IO.File.ReadAllText(apiFilePath)
+            };
+
+            return View(model);
         }
+
+        [Authorize(Roles = "SuperAdmin")]
+        [HttpPost]
+        public IActionResult SaveSettings(SettingsViewModel model)
+        {
+            try
+            {
+                var webFilePath = Path.Combine(Directory.GetCurrentDirectory(), "appsettings.json"); // Web Projesi
+                var apiFilePath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System.WebAPI", "appsettings.json"); // API Projesi
+
+                // JSON formatında olduklarını doğrulamak için kontrol ediyoruz
+                if (!string.IsNullOrEmpty(model.WebJsonContent))
+                {
+                    JObject.Parse(model.WebJsonContent);
+                    System.IO.File.WriteAllText(webFilePath, model.WebJsonContent);
+                }
+
+                if (!string.IsNullOrEmpty(model.ApiJsonContent))
+                {
+                    JObject.Parse(model.ApiJsonContent);
+                    System.IO.File.WriteAllText(apiFilePath, model.ApiJsonContent);
+                }
+
+                TempData["SuccessMessage"] = "Ayarlar başarıyla kaydedildi.";
+            }
+            catch (Exception ex)
+            {
+                TempData["ErrorMessage"] = $"Bir hata oluştu: {ex.Message}";
+            }
+
+            return RedirectToAction("Settings");
+        }
+
+
 
 
 
