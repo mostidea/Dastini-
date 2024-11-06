@@ -52,7 +52,6 @@ namespace Shift_System.Persistence.Contexts
             //});
 
 
-
             modelBuilder.Entity<ShiftList>(entity =>
             {
                 entity.Property(e => e.Shift_Name)

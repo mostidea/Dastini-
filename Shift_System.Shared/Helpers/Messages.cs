@@ -3,8 +3,11 @@
     public static class Messages
     {
 
-        public const string User_Verification_Error_TR= "Kullanıcı doğrulama hatası!";
-        public const string Account_Not_Activated_TR= "Hesabınız aktif değil. Lütfen destek ile iletişime geçin!";
+        public const string Assign_Success_To_Admin = "Admin kullanıcısı başarıyla atandı!";
+        public const string All_Users_DeActive = "Tüm kullanıcılar başarıyla pasif yapıldı!";
+        public const string All_User_Roles_Deleted = "Tüm kullanıcılara ait roller başarıyla kaldırıldı!";
+        public const string User_Verification_Error_TR = "Kullanıcı doğrulama hatası!";
+        public const string Account_Not_Activated_TR = "Hesabınız aktif değil. Lütfen destek ile iletişime geçin!";
         public const string Phone_Already_Exists_TR = "Bu telefon numarası zaten kullanılıyor!";
         public const string Email_Already_Exists_TR = "E-Mail zaten kayıtlı!";
         public const string Added_Success_TR = "Ekleme işlemi başarılı!";

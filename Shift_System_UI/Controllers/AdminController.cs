@@ -28,10 +28,11 @@ namespace Shift_System_UI.Controllers
         [HttpGet]
         public async Task<IActionResult> Page()
         {
+            var superadmin = _userManager.GetUserAsync(User).Result?.UserName;
             // Kullanıcılar ve onların rollerini içeren bir model oluşturuyoruz
             var model = new RoleAssignmentViewModel
             {
-                Users = _userManager.Users.Where(x => x.UserName != "useradmin").ToList(),
+                Users = _userManager.Users.Where(x => x.UserName != superadmin).ToList(),
                 Roles = _roleManager.Roles.ToList(),
                 UserRoles = new List<UserRolesViewModel>()
             };
@@ -103,6 +104,96 @@ namespace Shift_System_UI.Controllers
         }
 
 
+        [Authorize(Roles = "SuperAdmin")]
+        [HttpPost]
+        public IActionResult DeleteAllUserRoles()
+        {
+            try
+            {
+                var superadmin = _userManager.GetUserAsync(User).Result?.Id;
+                var userRoles = _dbContext.UserRoles.Where(x => x.UserId != superadmin).ToList();
+                _dbContext.UserRoles.RemoveRange(userRoles);
+                _dbContext.SaveChanges();
+
+                return Json(new { success = true, message = Messages.All_User_Roles_Deleted });
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = $"Bir hata oluştu: {ex.Message}" });
+            }
+        }
+
+        [Authorize(Roles = "SuperAdmin")]
+        [HttpPost]
+        public IActionResult DeactivateAllUsers()
+        {
+            try
+            {
+                var superadmin = _userManager.GetUserAsync(User).Result?.UserName;
+                var users = _dbContext.Users.Where(x => x.UserName != superadmin).ToList();
+                foreach (var user in users)
+                {
+                    user.Status = false;
+                }
+                _dbContext.SaveChanges();
+
+                return Json(new { success = true, message = Messages.All_Users_DeActive });
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = $"Bir hata oluştu: {ex.Message}" });
+            }
+        }
+
+
+
+        [Authorize(Roles = "SuperAdmin")]
+        [HttpGet]
+        public JsonResult GetAdminUsers()
+        {
+            var superadmin = _userManager.GetUserAsync(User).Result?.UserName;
+            var adminUsers = _userManager.GetUsersInRoleAsync("Admin").Result
+                .Select(u => new { u.Id, u.UserName }).Where(x => x.UserName != superadmin)
+                .ToList();
+
+            return Json(adminUsers);
+        }
+        [Authorize(Roles = "SuperAdmin")]
+        [HttpGet]
+        public JsonResult GetUsersWithoutCreatedBy()
+        {
+            var superadmin = _userManager.GetUserAsync(User).Result?.UserName;
+            var users = _dbContext.Users
+                .Where(u => u.CreatedBy == null && u.UserName != superadmin)
+                .Select(u => new { u.Id, u.UserName })
+                .ToList();
+
+            return Json(users);
+        }
+        [Authorize(Roles = "SuperAdmin")]
+        [HttpPost]
+        public JsonResult AssignAdminToUser(string adminUserId, string targetUserId)
+        {
+            try
+            {
+                var targetUser = _dbContext.Users.FirstOrDefault(u => u.Id == targetUserId);
+                if (targetUser != null)
+                {
+                    targetUser.CreatedBy = Guid.Parse(adminUserId);
+                    _dbContext.SaveChanges();
+                    return Json(new { success = true, message = Messages.Assign_Success_To_Admin });
+                }
+                else
+                {
+                    return Json(new { success = false, message = Messages.User_Not_Found_TR });
+                }
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = $"Bir hata oluştu: {ex.Message}" });
+            }
+        }
+
 
 
 
@@ -133,10 +224,10 @@ namespace Shift_System_UI.Controllers
         [HttpPost]
         public async Task<IActionResult> CreateUser(CreateUserViewModel model)
         {
+            var superadmin = _userManager.GetUserAsync(User).Result?.UserName;
             var isNormalAdmin = _userManager.GetUserAsync(User).Result;
             var getCreatedByForAdmin = _userManager.GetUserAsync(User).Result.Id;
-            bool normaladin = isNormalAdmin.UserName != "useradmin";
-
+            bool normaladin = isNormalAdmin.UserName != superadmin;
 
             // Kullanıcı adı veya e-posta kontrolü
             var existingUserByUsername = await _userManager.FindByNameAsync(model.Username);

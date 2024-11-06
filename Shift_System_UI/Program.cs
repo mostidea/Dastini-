@@ -16,7 +16,7 @@ builder.Services.AddHttpClient("ApiClient", client =>
 {
     client.BaseAddress = new Uri(builder.Configuration["TokenOptions:BaseApiUrl"]); // API'nin temel adresini buraya yazýn
     client.DefaultRequestHeaders.Add("Accept", "application/json");
-    
+
     // Örneðin, burada Bearer token'ý da ekleyebilirsiniz, ancak token dinamik olarak deðiþeceði için
     // her bir istek öncesinde token'ý eklemek daha doðru olur
 });
@@ -61,6 +61,22 @@ builder.Services.ConfigureApplicationCookie(options =>
 builder.Services.AddScoped<IFileUploadService, FileUploadService>();
 
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+    try
+    {
+        // Rolleri ve SuperAdmin'i kontrol et ve oluþtur
+        await RoleAndUserInitialization.InitializeRolesAndSuperAdminAsync(services, builder.Configuration);
+    }
+    catch (Exception ex)
+    {
+        // Eðer hata oluþursa logla
+        var logger = services.GetRequiredService<ILogger<Program>>();
+        logger.LogError(ex, "An error occurred while initializing roles and super admin.");
+    }
+}
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

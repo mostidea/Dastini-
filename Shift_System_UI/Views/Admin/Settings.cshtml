@@ -1,4 +1,4 @@
-﻿@model Shift_System_UI.Models.SettingsViewModel
+﻿ @model Shift_System_UI.Models.SettingsViewModel
 
 <div class="card shadow-lg rounded-4">
     <div class="card-header text-white d-flex justify-content-between align-items-center">
@@ -22,9 +22,13 @@
                 <li class="nav-item">
                     <a class="nav-link" id="pills-profile-tab-nobd" data-bs-toggle="pill" href="#pills-profile-nobd" role="tab" aria-controls="pills-profile-nobd" aria-selected="false">API Project</a>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="pills-roles-tab-nobd" data-bs-toggle="pill" href="#pills-roles-nobd" role="tab" aria-controls="pills-roles-nobd" aria-selected="false">Kullanıcı İşlemleri</a>
+                </li>
             </ul>
 
             <div class="tab-content mt-2 mb-3" id="pills-without-border-tabContent">
+                <!-- Web Project İçeriği -->
                 <div class="tab-pane fade show active" id="pills-home-nobd" role="tabpanel" aria-labelledby="pills-home-tab-nobd">
                     <div class="form-group">
                         <label for="webJsonContent">Web Project appsettings.json İçeriği:</label>
@@ -32,15 +36,52 @@
                     </div>
                 </div>
 
+                <!-- API Project İçeriği -->
                 <div class="tab-pane fade" id="pills-profile-nobd" role="tabpanel" aria-labelledby="pills-profile-tab-nobd">
                     <div class="form-group">
                         <label for="apiJsonContent">API Project appsettings.json İçeriği:</label>
                         <textarea id="apiJsonContent" name="ApiJsonContent" class="form-control" rows="20">@Model.ApiJsonContent</textarea>
                     </div>
                 </div>
+
+                <!-- Kullanıcı İşlemleri Sekmesi -->
+                <div class="tab-pane fade" id="pills-roles-nobd" role="tabpanel" aria-labelledby="pills-roles-tab-nobd">
+                    <div class="row">
+                        <div class="col-md-5">
+                            <label class="form-control-lg" for="adminUserDropdown">Admin Kullanıcılar:</label>
+                            <select id="adminUserDropdown" class="form-control">
+                                <option value="">Seçiniz</option>
+                            </select>
+                        </div>
+                        <div class="col-md-5">
+                            <label class="form-control-lg" for="targetUserDropdown">Admine sahip olmayan kullanıcılar:</label>
+                            <select id="targetUserDropdown" class="form-control">
+                                <option value="">Seçiniz</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2 d-flex align-items-end">
+                            <button type="button" id="assignAdminBtn" class="btn btn-primary">Atama Yap <i class="fas fa-user-plus"></i></button>
+                        </div>
+                    </div>
+
+                    <br />
+                    <button type="button" class="btn btn-danger mt-3" id="deleteUserRolesBtn">
+                        Kullanıcılara Atanan Tüm Yetkileri Kaldır <i class="fas fa-trash-alt"></i>
+                    </button>
+                    <button type="button" class="btn btn-warning mt-3" id="deactivateAllUsersBtn">
+                        Tüm Kullanıcıları Pasif Yap <i class="fas fa-user-slash"></i>
+                    </button>
+                </div>
             </div>
 
-            <button type="submit" class="btn btn-primary mt-3">Kaydet</button>
+            <!-- Tek bir Kaydet butonu, Kullanıcı İşlemleri sekmesinde görünmemesi için -->
+            <button type="submit" class="btn btn-primary mt-3" id="saveSettingsBtn">
+                Kaydet <i class="fas fa-check"></i>
+            </button>
         </form>
     </div>
 </div>
+
+@section Scripts {
+    <script src="~/js/admin/settings.js"></script>
+   }
