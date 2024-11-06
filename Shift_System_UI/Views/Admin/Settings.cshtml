@@ -1,4 +1,4 @@
-﻿@model Shift_System_UI.Models.SettingsViewModel
+﻿ @model Shift_System_UI.Models.SettingsViewModel
 
 
 <div class="modal fade" id="emailTemplatePreviewModal" tabindex="-1" role="dialog" aria-labelledby="emailTemplatePreviewModalLabel" aria-hidden="true">
@@ -9,13 +9,13 @@
                     <div class="card-header text-left">
                         <h3 class="fw-bolder">E-Posta Şablonu Önizleme <i class="fas fa-eye"></i></h3>
                     </div>
-                    <div class="card-body">
+                    <div class="card-body" style="max-height: 80vh; overflow-y: auto;">
                         <div id="emailTemplatePreviewContent">
                             <!-- E-Posta Şablonu İçeriği burada görüntülenecek -->
                         </div>
                     </div>
                     <div class="card-footer text-center">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Kapat</button>
                     </div>
                 </div>
             </div>
@@ -40,7 +40,8 @@
         }
 
         <form asp-action="SaveSettings" method="post">
-            <ul style="font-size:large" class="nav nav-pills nav-secondary nav-pills-no-bd" id="pills-tab-without-border" role="tablist">
+           
+            <ul style="font-size:large" class="nav nav-pills nav-primary nav-pills-no-bd" id="pills-tab-without-border" role="tablist">
                 <li class="nav-item">
                     <a class="nav-link active" id="pills-home-tab-nobd" data-bs-toggle="pill" href="#pills-home-nobd" role="tab" aria-controls="pills-home-nobd" aria-selected="true">Web Project</a>
                 </li>
@@ -56,7 +57,11 @@
                 <li class="nav-item">
                     <a class="nav-link" id="pills-email-template-tab-nobd" data-bs-toggle="pill" href="#pills-email-template-nobd" role="tab" aria-controls="pills-email-template-nobd" aria-selected="false">E-Posta Şablonu</a>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="pills-sms-tab-nobd" data-bs-toggle="pill" href="#pills-sms-nobd" role="tab" aria-controls="pills-sms-nobd" aria-selected="false">SMS Gönderimi</a>
+                </li>
             </ul>
+
 
             <div class="tab-content mt-2 mb-3" id="pills-without-border-tabContent">
                 <!-- Web Project İçeriği -->
@@ -77,7 +82,30 @@
 
                 <!-- Kullanıcı İşlemleri Sekmesi -->
                 <div class="tab-pane fade" id="pills-roles-nobd" role="tabpanel" aria-labelledby="pills-roles-tab-nobd">
-                    <!-- Kullanıcı işlemleri içeriği burada olacak -->
+                    <div class="row">
+                        <div class="col-md-5">
+                            <label class="form-control-lg" for="adminUserDropdown">Admin Kullanıcılar:</label>
+                            <select id="adminUserDropdown" class="form-control">
+                                <option value="">Seçiniz</option>
+                            </select>
+                        </div>
+                        <div class="col-md-5">
+                            <label class="form-control-lg" for="targetUserDropdown">Admine sahip olmayan kullanıcılar:</label>
+                            <select id="targetUserDropdown" class="form-control">
+                                <option value="">Seçiniz</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2 d-flex align-items-end">
+                            <button type="button" id="assignAdminBtn" class="btn btn-primary">Atama Yap <i class="fas fa-user-plus"></i></button>
+                        </div>
+                    </div>
+                    <br />
+                    <button type="button" class="btn btn-danger mt-3" id="deleteUserRolesBtn">
+                        Kullanıcılara Atanan Tüm Yetkileri Kaldır <i class="fas fa-trash-alt"></i>
+                    </button>
+                    <button type="button" class="btn btn-warning mt-3" id="deactivateAllUsersBtn">
+                        Tüm Kullanıcıları Pasif Yap <i class="fas fa-user-slash"></i>
+                    </button>
                 </div>
 
                 <!-- E-Posta Gönderme Sekmesi -->
@@ -137,6 +165,47 @@
                     </button>
                 </div>
 
+                <div class="tab-pane fade" id="pills-sms-nobd" role="tabpanel" aria-labelledby="pills-sms-tab-nobd">
+                    <br />
+                    <div class="row">
+                        <!-- Tek Bir Kullanıcıya SMS Gönderme -->
+                        <div class="col-md-5">
+                            <div class="form-group">
+                                <h6><i class="fas fa-user"></i> Tek Bir Kullanıcıya SMS Gönder</h6>
+                                <label for="singleSmsPhoneNumber"><i class="fas fa-phone"></i> Alıcı Telefon Numarası:</label>
+                                <input type="tel" id="singleSmsPhoneNumber" class="form-control" placeholder="Telefon Numarası" />
+                                <label for="singleSmsContent">
+                                    <i class="fas fa-comment-dots"></i> Mesaj:
+                                </label>
+                                <textarea id="singleSmsContent" class="form-control" rows="5" placeholder="Mesajınızı yazınız..."></textarea>
+                                <button type="button" class="btn btn-primary mt-3" id="sendSingleSmsBtn">
+                                    <i class="fas fa-paper-plane"></i> Gönder
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Dikey Bölme Çizgisi -->
+                        <div class="col-md-1 d-flex align-items-center justify-content-center">
+                            <div class="vr" style="height: 100%; border-left: 1px solid #ccc;"></div>
+                        </div>
+
+                        <!-- Tüm Kullanıcılara SMS Gönderme -->
+                        <div class="col-md-5">
+                            <div class="form-group">
+                                <h6><i class="fas fa-users"></i> Tüm Kullanıcılara SMS Gönder</h6>
+                                <label for="allSmsContent">
+                                    <i class="fas fa-comment-dots"></i> Mesaj:
+                                </label>
+                                <textarea id="allSmsContent" class="form-control" rows="5" placeholder="Mesajınızı yazınız..."></textarea>
+                                <button type="button" class="btn btn-primary mt-3" id="sendAllSmsBtn">
+                                    <i class="fas fa-paper-plane"></i> Tüm Kullanıcılara Gönder
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
             </div>
 
             <!-- Kaydet butonu -->
@@ -148,7 +217,7 @@
 </div>
 
 
-
 @section Scripts {
     <script src="~/js/admin/settings.js"></script>
 }
+

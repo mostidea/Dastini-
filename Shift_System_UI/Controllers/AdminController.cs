@@ -70,7 +70,7 @@ namespace Shift_System_UI.Controllers
         {
             var webFilePath = Path.Combine(Directory.GetCurrentDirectory(), "appsettings.json");
             var apiFilePath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System.WebAPI", "appsettings.json");
-            var emailTemplatePath = Path.Combine(Directory.GetCurrentDirectory(), "Views", "Shared", "EmailTemplate.html");
+            var emailTemplatePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "EmailTemplate.html");
 
             var model = new SettingsViewModel
             {
@@ -90,7 +90,7 @@ namespace Shift_System_UI.Controllers
             {
                 var webFilePath = Path.Combine(Directory.GetCurrentDirectory(), "appsettings.json");
                 var apiFilePath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System.WebAPI", "appsettings.json");
-                var emailTemplatePath = Path.Combine(Directory.GetCurrentDirectory(), "Views", "Shared", "EmailTemplate.html");
+                var emailTemplatePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "EmailTemplate.html");
 
                 if (!string.IsNullOrEmpty(model.WebJsonContent))
                 {
@@ -109,7 +109,7 @@ namespace Shift_System_UI.Controllers
                     System.IO.File.WriteAllText(emailTemplatePath, model.EmailTemplateContent);
                 }
 
-                TempData["SuccessMessage"] = "Ayarlar başarıyla kaydedildi.";
+                TempData["SuccessMessage"] = Messages.Data_Saved_Successfully_TR;
             }
             catch (Exception ex)
             {
@@ -168,6 +168,7 @@ namespace Shift_System_UI.Controllers
 
 
 
+
         [Authorize(Roles = "SuperAdmin")]
         [HttpGet]
         public JsonResult GetAdminUsers()
@@ -179,6 +180,7 @@ namespace Shift_System_UI.Controllers
 
             return Json(adminUsers);
         }
+
         [Authorize(Roles = "SuperAdmin")]
         [HttpGet]
         public JsonResult GetUsersWithoutCreatedBy()
@@ -191,6 +193,7 @@ namespace Shift_System_UI.Controllers
 
             return Json(users);
         }
+
         [Authorize(Roles = "SuperAdmin")]
         [HttpPost]
         public JsonResult AssignAdminToUser(string adminUserId, string targetUserId)
@@ -264,7 +267,6 @@ namespace Shift_System_UI.Controllers
                 return Json(new { success = false, message = Messages.Email_Sent_Failed_TR });
             }
         }
-
 
 
 
@@ -359,6 +361,7 @@ namespace Shift_System_UI.Controllers
                 return Json(new { success = false, message = "Kullanıcı kaydedilemedi: " + errorMessages });
             }
         }
+
 
 
 
@@ -468,12 +471,6 @@ namespace Shift_System_UI.Controllers
 
 
 
-        [HttpGet]
-        public IActionResult MyUsersForAdmin()
-        {
-
-            return View();
-        }
 
         [HttpPost]
         public async Task<IActionResult> ToggleUserStatus(Guid id, bool status)
@@ -577,7 +574,6 @@ namespace Shift_System_UI.Controllers
                 });
             }
             return View(model);
-
         }
 
 

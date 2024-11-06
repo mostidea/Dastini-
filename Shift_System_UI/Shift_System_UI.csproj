@@ -22,6 +22,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Include="wwwroot\EmailTemplate.html" />
     <None Include="wwwroot\js\layout.js" />
   </ItemGroup>
 

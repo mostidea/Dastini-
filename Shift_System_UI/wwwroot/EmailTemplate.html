@@ -43,6 +43,7 @@
 
             .content p {
                 margin: 0 0 15px;
+                text-align: left;
             }
 
         .button {
@@ -61,8 +62,15 @@
             padding: 15px;
             font-size: 13px;
             color: #888;
-            text-align: center;
+            text-align: left;
             border-top: 1px solid #ddd;
+        }
+
+        .signature {
+            text-align: left;
+            font-size: 14px;
+            color: #555;
+            margin-top: 20px;
         }
 
         /* Responsive adjustments */
@@ -77,7 +85,7 @@
                 padding: 15px;
             }
 
-            .content, .footer {
+            .content, .footer, .signature {
                 padding: 15px;
             }
 
@@ -91,18 +99,37 @@
 <body>
     <center>
         <div class="container">
+            <!-- Başlık Kısmı -->
             <div class="header">
                 {{ Subject }}
             </div>
+
+            <!-- İçerik Kısmı -->
             <div class="content">
+                <p>Merhaba,</p>
                 <p>{{ Body }}</p>
                 <a href="{{ ActionLink }}" class="button">İşlemi Tamamla</a>
-            </div>
-            <div class="footer">
+       <br /> <br />
                 <p>Bu e-posta otomatik olarak gönderilmiştir, lütfen yanıtlamayın.</p>
-                <p>&copy; 2023 Şirketiniz. Tüm hakları saklıdır.</p>
             </div>
+
+            <!-- İmza ve İletişim Bilgileri Kısmı -->
+            <div class="signature">
+                <p>Saygılarımızla,</p>
+                <p>{{ NameSurname }}</p>
+                <p>{{ Title }}</p>
+                <p>Telefon: {{ PhoneNumber }}</p>
+            </div>
+
+            &copy; 2024 COMPANY . Tüm hakları saklıdır.
+
+            <!-- Alt Bilgi Kısmı -->
+            <!--<div class="footer">
+    </div>-->
         </div>
     </center>
 </body>
 </html>
+                        
+                        
+                        
