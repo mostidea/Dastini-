@@ -1,4 +1,29 @@
-﻿ @model Shift_System_UI.Models.SettingsViewModel
+﻿@model Shift_System_UI.Models.SettingsViewModel
+
+
+<div class="modal fade" id="emailTemplatePreviewModal" tabindex="-1" role="dialog" aria-labelledby="emailTemplatePreviewModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-body p-0">
+                <div class="card mb-0">
+                    <div class="card-header text-left">
+                        <h3 class="fw-bolder">E-Posta Şablonu Önizleme <i class="fas fa-eye"></i></h3>
+                    </div>
+                    <div class="card-body">
+                        <div id="emailTemplatePreviewContent">
+                            <!-- E-Posta Şablonu İçeriği burada görüntülenecek -->
+                        </div>
+                    </div>
+                    <div class="card-footer text-center">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
 
 <div class="card shadow-lg rounded-4">
     <div class="card-header text-white d-flex justify-content-between align-items-center">
@@ -25,6 +50,12 @@
                 <li class="nav-item">
                     <a class="nav-link" id="pills-roles-tab-nobd" data-bs-toggle="pill" href="#pills-roles-nobd" role="tab" aria-controls="pills-roles-nobd" aria-selected="false">Kullanıcı İşlemleri</a>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="pills-email-tab-nobd" data-bs-toggle="pill" href="#pills-email-nobd" role="tab" aria-controls="pills-email-nobd" aria-selected="false">E-Posta İşlemleri</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="pills-email-template-tab-nobd" data-bs-toggle="pill" href="#pills-email-template-nobd" role="tab" aria-controls="pills-email-template-nobd" aria-selected="false">E-Posta Şablonu</a>
+                </li>
             </ul>
 
             <div class="tab-content mt-2 mb-3" id="pills-without-border-tabContent">
@@ -46,35 +77,69 @@
 
                 <!-- Kullanıcı İşlemleri Sekmesi -->
                 <div class="tab-pane fade" id="pills-roles-nobd" role="tabpanel" aria-labelledby="pills-roles-tab-nobd">
+                    <!-- Kullanıcı işlemleri içeriği burada olacak -->
+                </div>
+
+                <!-- E-Posta Gönderme Sekmesi -->
+                <div class="tab-pane fade" id="pills-email-nobd" role="tabpanel" aria-labelledby="pills-email-tab-nobd">
+                    <br />
                     <div class="row">
                         <div class="col-md-5">
-                            <label class="form-control-lg" for="adminUserDropdown">Admin Kullanıcılar:</label>
-                            <select id="adminUserDropdown" class="form-control">
-                                <option value="">Seçiniz</option>
-                            </select>
+                            <div class="form-group">
+                                <h6><i class="fas fa-user"></i> Tek Bir Kullanıcıya E-Posta Gönder</h6>
+                                <label for="singleEmailAddress"><i class="fas fa-at"></i> Alıcı E-Posta Adresi:</label>
+                                <input type="email" id="singleEmailAddress" class="form-control" placeholder="E-Posta Adresi" />
+                                <label for="singleEmailSubject"><i class="fas fa-book"></i> Konu:</label>
+                                <input type="text" id="singleEmailSubject" class="form-control" placeholder="E-Posta Konusu" />
+                                <label for="singleEmailContent">
+                                    <i class="fas fa-comment-dots"></i> Mesaj:
+                                </label>
+                                <textarea id="singleEmailContent" class="form-control" rows="5" placeholder="Mesajınızı yazınız..."></textarea>
+                                <button type="button" class="btn btn-primary mt-3" id="sendSingleEmailBtn">
+                                    <i class="fas fa-paper-plane"></i> Gönder
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-1 d-flex align-items-center justify-content-center">
+                            <div class="vr" style="height: 100%; border-left: 1px solid #ccc;"></div>
                         </div>
                         <div class="col-md-5">
-                            <label class="form-control-lg" for="targetUserDropdown">Admine sahip olmayan kullanıcılar:</label>
-                            <select id="targetUserDropdown" class="form-control">
-                                <option value="">Seçiniz</option>
-                            </select>
-                        </div>
-                        <div class="col-md-2 d-flex align-items-end">
-                            <button type="button" id="assignAdminBtn" class="btn btn-primary">Atama Yap <i class="fas fa-user-plus"></i></button>
+                            <div class="form-group">
+                                <h6><i class="fas fa-users"></i> Tüm Kullanıcılara E-Posta Gönder</h6>
+                                <label for="allEmailSubject"><i class="fas fa-book"></i> Konu:</label>
+                                <input type="text" id="allEmailSubject" class="form-control" placeholder="E-Posta Konusu" />
+                                <label for="allEmailContent">
+                                    <i class="fas fa-comment-dots"></i> Mesaj:
+                                </label>
+                                <textarea id="allEmailContent" class="form-control" rows="5" placeholder="Mesajınızı yazınız..."></textarea>
+                                <button type="button" class="btn btn-primary mt-3" id="sendAllEmailBtn">
+                                    <i class="fas fa-paper-plane"></i> Tüm Kullanıcılara Gönder
+                                </button>
+                            </div>
                         </div>
                     </div>
+                </div>
 
-                    <br />
-                    <button type="button" class="btn btn-danger mt-3" id="deleteUserRolesBtn">
-                        Kullanıcılara Atanan Tüm Yetkileri Kaldır <i class="fas fa-trash-alt"></i>
-                    </button>
-                    <button type="button" class="btn btn-warning mt-3" id="deactivateAllUsersBtn">
-                        Tüm Kullanıcıları Pasif Yap <i class="fas fa-user-slash"></i>
+                <!-- E-Posta Şablonu Sekmesi -->
+                <div class="tab-pane fade" id="pills-email-template-nobd" role="tabpanel" aria-labelledby="pills-email-template-tab-nobd">
+                    <div class="form-group">
+                        <label for="emailTemplateContent">E-Posta Şablonu İçeriği:</label>
+                        <textarea id="emailTemplateContent"
+                                  name="EmailTemplateContent"
+                                  class="form-control"
+                                  rows="30"
+                                  style="width: 100%; min-height: 600px; resize: both;">
+                            @Model.EmailTemplateContent
+                        </textarea>
+                    </div>
+                    <button type="button" class="btn btn-secondary mt-3" id="previewEmailTemplateBtn" data-bs-toggle="modal" data-bs-target="#previewEmailTemplateModal">
+                        Önizleme <i class="fas fa-eye"></i>
                     </button>
                 </div>
+
             </div>
 
-            <!-- Tek bir Kaydet butonu, Kullanıcı İşlemleri sekmesinde görünmemesi için -->
+            <!-- Kaydet butonu -->
             <button type="submit" class="btn btn-primary mt-3" id="saveSettingsBtn">
                 Kaydet <i class="fas fa-check"></i>
             </button>
@@ -82,6 +147,8 @@
     </div>
 </div>
 
+
+
 @section Scripts {
     <script src="~/js/admin/settings.js"></script>
-   }
+}

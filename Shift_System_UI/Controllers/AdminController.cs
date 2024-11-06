@@ -2,8 +2,11 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json.Linq;
+using Shift_System.Application.DTOs.Email;
+using Shift_System.Application.Interfaces;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
+using Shift_System.Infrastructure.Services;
 using Shift_System.Persistence.Contexts;
 using Shift_System.Shared.Helpers;
 using Shift_System_UI.Models; // Messages sınıfını kullanmak için ekliyoruz
@@ -16,11 +19,16 @@ namespace Shift_System_UI.Controllers
         private readonly UserManager<AppUser> _userManager;
         private readonly RoleManager<IdentityRole> _roleManager;
         private readonly ApplicationDbContext _dbContext;
-        public AdminController(UserManager<AppUser> userManager, RoleManager<IdentityRole> roleManager, ApplicationDbContext dbContext)
+        private readonly IEmailService _emailService;
+        private readonly IConfiguration _configuration;
+
+        public AdminController(UserManager<AppUser> userManager, RoleManager<IdentityRole> roleManager, ApplicationDbContext dbContext, IEmailService emailService, IConfiguration configuration)
         {
             _userManager = userManager;
             _roleManager = roleManager;
             _dbContext = dbContext;
+            _emailService = emailService;
+            _configuration = configuration;
         }
 
 
@@ -55,17 +63,20 @@ namespace Shift_System_UI.Controllers
 
 
 
+
         [Authorize(Roles = "SuperAdmin")]
         [HttpGet]
         public IActionResult Settings()
         {
-            var webFilePath = Path.Combine(Directory.GetCurrentDirectory(), "appsettings.json"); // Web Projesi
-            var apiFilePath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System.WebAPI", "appsettings.json"); // API Projesi
+            var webFilePath = Path.Combine(Directory.GetCurrentDirectory(), "appsettings.json");
+            var apiFilePath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System.WebAPI", "appsettings.json");
+            var emailTemplatePath = Path.Combine(Directory.GetCurrentDirectory(), "Views", "Shared", "EmailTemplate.html");
 
             var model = new SettingsViewModel
             {
                 WebJsonContent = System.IO.File.ReadAllText(webFilePath),
-                ApiJsonContent = System.IO.File.ReadAllText(apiFilePath)
+                ApiJsonContent = System.IO.File.ReadAllText(apiFilePath),
+                EmailTemplateContent = System.IO.File.Exists(emailTemplatePath) ? System.IO.File.ReadAllText(emailTemplatePath) : ""
             };
 
             return View(model);
@@ -77,10 +88,10 @@ namespace Shift_System_UI.Controllers
         {
             try
             {
-                var webFilePath = Path.Combine(Directory.GetCurrentDirectory(), "appsettings.json"); // Web Projesi
-                var apiFilePath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System.WebAPI", "appsettings.json"); // API Projesi
+                var webFilePath = Path.Combine(Directory.GetCurrentDirectory(), "appsettings.json");
+                var apiFilePath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System.WebAPI", "appsettings.json");
+                var emailTemplatePath = Path.Combine(Directory.GetCurrentDirectory(), "Views", "Shared", "EmailTemplate.html");
 
-                // JSON formatında olduklarını doğrulamak için kontrol ediyoruz
                 if (!string.IsNullOrEmpty(model.WebJsonContent))
                 {
                     JObject.Parse(model.WebJsonContent);
@@ -93,6 +104,11 @@ namespace Shift_System_UI.Controllers
                     System.IO.File.WriteAllText(apiFilePath, model.ApiJsonContent);
                 }
 
+                if (!string.IsNullOrEmpty(model.EmailTemplateContent))
+                {
+                    System.IO.File.WriteAllText(emailTemplatePath, model.EmailTemplateContent);
+                }
+
                 TempData["SuccessMessage"] = "Ayarlar başarıyla kaydedildi.";
             }
             catch (Exception ex)
@@ -102,6 +118,11 @@ namespace Shift_System_UI.Controllers
 
             return RedirectToAction("Settings");
         }
+
+
+
+
+
 
 
         [Authorize(Roles = "SuperAdmin")]
@@ -193,6 +214,63 @@ namespace Shift_System_UI.Controllers
                 return Json(new { success = false, message = $"Bir hata oluştu: {ex.Message}" });
             }
         }
+
+
+
+
+
+
+
+
+
+
+
+
+        [HttpPost]
+        public async Task<IActionResult> SendSingleEmail(string emailAddress, string subject, string content)
+        {
+            var request = new EmailRequestDto
+            {
+                From = _configuration["SmtpSettings:SendMailFromAddress"],
+                To = emailAddress,
+                Subject = subject,
+                Body = content
+            };
+
+            try
+            {
+                await _emailService.SendAsync(request);
+                return Json(new { success = true, message = Messages.Email_Sent_Success_TR });
+            }
+            catch
+            {
+                return Json(new { success = false, message = Messages.Email_Sent_Failed_TR });
+            }
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> SendAllEmails(string subject, string content)
+        {
+            var allUsers = _userManager.Users.Select(u => u.Email).ToList();
+            var fromAddress = _configuration["SmtpSettings:SendMailFromAddress"];
+
+            try
+            {
+                await _emailService.SendToMultipleAsync(allUsers, subject, content, fromAddress);
+                return Json(new { success = true, message = Messages.Email_Sent_Success_TR });
+            }
+            catch
+            {
+                return Json(new { success = false, message = Messages.Email_Sent_Failed_TR });
+            }
+        }
+
+
+
+
+
+
+
 
 
 

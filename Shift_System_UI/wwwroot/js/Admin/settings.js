@@ -1,4 +1,5 @@
-﻿$(document).ready(function () {
+﻿
+$(document).ready(function () {
     console.log("Settings page loaded.");
 
     // Admin kullanıcıları dropdown'a yükle
@@ -46,7 +47,7 @@
                     success: function (response) {
                         if (response.success) {
                             swal("Başarılı!", response.message, "success");
-                            $('#targetUserDropdown').find('option:selected').remove(); // Atama yapılan kullanıcıyı listeden kaldır
+                            $('#targetUserDropdown').find('option:selected').remove();
                         } else {
                             swal("Hata!", response.message, "error");
                         }
@@ -114,15 +115,74 @@
             }
         });
     });
-});
 
-$(document).ready(function () {
-    // Kullanıcı İşlemleri sekmesindeyken Kaydet butonunu gizle
+    // Belirli sekmelerde Kaydet butonunu göster/gizle
     $('#pills-tab-without-border a').on('shown.bs.tab', function (event) {
-        if ($(event.target).attr('id') === 'pills-roles-tab-nobd') {
-            $('#saveSettingsBtn').hide();
-        } else {
+        const visibleTabs = ['pills-home-tab-nobd', 'pills-profile-tab-nobd', 'pills-email-template-tab-nobd'];
+        const currentTab = $(event.target).attr('id');
+
+        if (visibleTabs.includes(currentTab)) {
             $('#saveSettingsBtn').show();
+        } else {
+            $('#saveSettingsBtn').hide();
         }
     });
+
+    // Tek kullanıcıya e-posta gönderme işlemi
+    $('#sendSingleEmailBtn').on('click', function () {
+        var emailAddress = $('#singleEmailAddress').val();
+        var subject = $('#singleEmailSubject').val();
+        var content = $('#singleEmailContent').val();
+
+        $.ajax({
+            url: '/Admin/SendSingleEmail',
+            type: 'POST',
+            data: { emailAddress: emailAddress, subject: subject, content: content },
+            success: function (response) {
+                if (response.success) {
+                    swal("Başarılı!", "E-posta başarıyla gönderildi.", "success");
+                } else {
+                    swal("Hata!", response.message, "error");
+                }
+            },
+            error: function () {
+                swal("Hata!", "Bir hata oluştu. E-posta gönderilemedi.", "error");
+            }
+        });
+    });
+
+    // Tüm kullanıcılara e-posta gönderme işlemi
+    $('#sendAllEmailBtn').on('click', function () {
+        var subject = $('#allEmailSubject').val();
+        var content = $('#allEmailContent').val();
+
+        $.ajax({
+            url: '/Admin/SendAllEmails',
+            type: 'POST',
+            data: { subject: subject, content: content },
+            success: function (response) {
+                if (response.success) {
+                    swal("Başarılı!", "Tüm kullanıcılara e-posta başarıyla gönderildi.", "success");
+                } else {
+                    swal("Hata!", response.message, "error");
+                }
+            },
+            error: function () {
+                swal("Hata!", "Bir hata oluştu. E-posta gönderilemedi.", "error");
+            }
+        });
+    });
+
+    // Önizleme butonuna tıklanınca modal içeriğini ayarla ve göster
+    $('#previewEmailTemplateBtn').on('click', function () {
+        var emailTemplateContent = $('#emailTemplateContent').val();
+
+        // Modal içeriğini ayarla
+        $('#emailTemplatePreviewContent').html(emailTemplateContent);
+
+        // Modal'ı aç
+        $('#emailTemplatePreviewModal').modal('show');
+    });
 });
+
+

@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Shift_System.Application.DTOs.Email;
 using Shift_System.Application.Interfaces.Repositories;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Persistence.Contexts;
@@ -18,9 +19,12 @@ namespace Shift_System.Persistence.Extensions
             services.AddRepositories();
         }
 
-        public static void AddDbContext(this IServiceCollection services, IConfiguration configuration)
+        public static void AddDbContext(this IServiceCollection services, IConfiguration _configuration)
         {
-            var connectionString = configuration["ConnectionStrings:Ms_Sql_Conn"];
+
+            services.Configure<SmtpSettings>(_configuration.GetSection("SmtpSettings"));
+
+            var connectionString = _configuration["ConnectionStrings:Ms_Sql_Conn"];
             DapperContext.MyConnect = connectionString;
             services.AddDbContext<ApplicationDbContext>(options => options.UseSqlServer(connectionString,
       builder => builder.MigrationsAssembly(typeof(ApplicationDbContext).Assembly.FullName)));

@@ -2,7 +2,8 @@
 {
     public class SettingsViewModel
     {
-        public string WebJsonContent { get; set; } // Web Projesi için içerik
-        public string ApiJsonContent { get; set; } // API Projesi için içerik
+        public string WebJsonContent { get; set; }
+        public string ApiJsonContent { get; set; }
+        public string EmailTemplateContent { get; set; }  // Email template içeriği için
     }
 }
