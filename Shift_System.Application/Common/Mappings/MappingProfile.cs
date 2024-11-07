@@ -1,6 +1,4 @@
 ﻿using AutoMapper;
-using Shift_System.Application.Features.Assignments.Queries;
-using Shift_System.Domain.Entities.Tables;
 using System.Reflection;
 
 namespace Shift_System.Application.Common.Mappings

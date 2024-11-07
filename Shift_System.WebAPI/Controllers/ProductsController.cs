@@ -1,14 +1,13 @@
 ﻿using MediatR;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Shift_System.Application.Features.Products.Commands;
+using Shift_System.Application.Features.Products.Queries;
 using System.Security.Claims;
 
 namespace Shift_System.WebAPI.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [AllowAnonymous]
     public class ProductsController : ControllerBase
     {
         private readonly IMediator _mediator;
@@ -16,6 +15,25 @@ namespace Shift_System.WebAPI.Controllers
         {
             _mediator = mediator;
         }
+
+
+        [HttpGet("GetProducts")]
+        public async Task<IActionResult> GetProducts()
+        {
+            var getAllProductsQuery = new GetAllProductsQuery();
+            var resultData = await _mediator.Send(getAllProductsQuery);
+            return Ok(resultData);
+        }
+
+
+        [HttpGet("GetProductsWithPage")]
+        public async Task<IActionResult> GetProductsWithPage()
+        {
+            var getAllProductsQuery = new GetAllProductsQueryWithPagination();
+            var resultData = await _mediator.Send(getAllProductsQuery);
+            return Ok(resultData);
+        }
+
 
 
         [HttpPost("AddProduct")]

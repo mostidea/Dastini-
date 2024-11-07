@@ -3,6 +3,7 @@
     public static class Messages
     {
 
+        public const string Data_Listed = "Veriler listelendi!";
         public const string Assign_Success_To_Admin = "Admin kullanıcısı başarıyla atandı!";
         public const string All_Users_DeActive = "Tüm kullanıcılar başarıyla pasif yapıldı!";
         public const string All_User_Roles_Deleted = "Tüm kullanıcılara ait roller başarıyla kaldırıldı!";
