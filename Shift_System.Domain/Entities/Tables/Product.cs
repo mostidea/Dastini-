@@ -4,11 +4,15 @@ namespace Shift_System.Domain.Entities.Tables
 {
     public class Product : BaseAuditableEntity
     {
-
         public string Name { get; set; }
-        public string Category { get; set; }
         public int Stock { get; set; }
         public float Price { get; set; }
 
+        // SubCategory ile ilişki
+        public Guid SubCategoryId { get; set; }
+        public SubCategory SubCategory { get; set; }
+
+        // ProductImages ile ilişki
+        public ICollection<ProductImage> ProductImages { get; set; } = new List<ProductImage>();
     }
 }

@@ -36,7 +36,7 @@ namespace Shift_System.WebAPI.Controllers
 
 
 
-        [HttpPost]
+        [HttpPost("SendSingleEmail")]
         public async Task<IActionResult> SendSingleEmail(string emailAddress, string subject, string content)
         {
             var request = new EmailRequestDto
@@ -58,7 +58,7 @@ namespace Shift_System.WebAPI.Controllers
             }
         }
 
-        [HttpPost]
+        [HttpPost("SendAllEmails")]
         public async Task<IActionResult> SendAllEmails(string subject, string content)
         {
             var allUsers = _userManager.Users.Select(u => u.Email).ToList();

@@ -1,0 +1,106 @@
+﻿using MediatR;
+using Microsoft.AspNetCore.Http;
+using Shift_System.Application.Common.Mappings;
+using Shift_System.Application.Features.Products.Events;
+using Shift_System.Application.Interfaces.Repositories;
+using Shift_System.Domain.Entities.Tables;
+using Shift_System.Shared.Helpers;
+
+namespace Shift_System.Application.Features.Products.Commands
+{
+    public record CreateProductCommand : IRequest<Result<Guid>>, IMapFrom<Product>
+    {
+        public string Name { get; set; }
+        public int Stock { get; set; }
+        public float Price { get; set; }
+        public Guid? UserId { get; set; }
+        public Guid SubCategoryId { get; set; }
+        public List<IFormFile>? ImageUrls { get; set; } = new List<IFormFile>();
+    }
+
+    internal class CreateProductCommandHandler : IRequestHandler<CreateProductCommand, Result<Guid>>
+    {
+        private readonly IUnitOfWork _unitOfWork;
+        private static readonly string[] AllowedImageExtensions = { ".jpg", ".jpeg", ".png", ".gif" };
+
+        public CreateProductCommandHandler(IUnitOfWork unitOfWork)
+        {
+            _unitOfWork = unitOfWork;
+        }
+
+        public async Task<Result<Guid>> Handle(CreateProductCommand command, CancellationToken cancellationToken)
+        {
+            // Alt kategori kontrolü
+            var subCategoryExists = _unitOfWork.Repository<SubCategory>().Entities.Any(x => x.Id == command.SubCategoryId);
+            if (!subCategoryExists)
+            {
+                return Result<Guid>.Failure("Geçersiz Alt Kategori ID.");
+            }
+
+            // Ürün adı kontrolü
+            var productNameExists = _unitOfWork.Repository<Product>().Entities.Any(x => x.Name == command.Name && x.IsDeleted != true);
+            if (productNameExists)
+            {
+                return Result<Guid>.Failure("Bu isimde zaten bir ürün mevcut.");
+            }
+
+            // Ürün oluşturma
+            var product = new Product
+            {
+                Name = command.Name,
+                Stock = command.Stock,
+                Price = command.Price,
+                SubCategoryId = command.SubCategoryId,
+                CreatedBy = command.UserId,
+                CreatedDate = DateTime.Now
+            };
+            await _unitOfWork.Repository<Product>().AddAsync(product);
+
+            // Resim dosyalarını kaydetme
+            if (command.ImageUrls != null && command.ImageUrls.Any())
+            {
+                var uploadFolderPath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System_UI", "wwwroot", "Uploads");
+                Directory.CreateDirectory(uploadFolderPath);
+
+                foreach (var imageFile in command.ImageUrls)
+                {
+                    var fileExtension = Path.GetExtension(imageFile.FileName).ToLowerInvariant();
+                    if (!AllowedImageExtensions.Contains(fileExtension))
+                    {
+                        continue; // Resim formatında olmayan dosyalar atlanır
+                    }
+
+                    var uniqueFileName = $"{Guid.NewGuid()}_{imageFile.FileName}";
+                    var filePath = Path.Combine(uploadFolderPath, uniqueFileName);
+
+                    try
+                    {
+                        using (var stream = new FileStream(filePath, FileMode.Create))
+                        {
+                            await imageFile.CopyToAsync(stream, cancellationToken);
+                        }
+
+                        var productImage = new ProductImage
+                        {
+                            ProductId = product.Id,
+                            ImageUrl = uniqueFileName,
+                            CreatedBy = command.UserId,
+                            CreatedDate = DateTime.Now
+                        };
+                        await _unitOfWork.Repository<ProductImage>().AddAsync(productImage);
+                    }
+                    catch (Exception ex)
+                    {
+                        // Dosya işlenirken bir hata oluşursa, hata mesajı loglanabilir veya gösterilebilir.
+                        Console.WriteLine($"Dosya işlenirken hata oluştu: {ex.Message}");
+                    }
+                }
+            }
+
+            product.AddDomainEvent(new ProductCreatedEvent(product));
+            await _unitOfWork.Save(cancellationToken);
+
+            return Result<Guid>.Success(product.Id, Messages.Added_Success_TR);
+        }
+    }
+}
