@@ -8,6 +8,7 @@
     var user = await UserManager.GetUserAsync(User); // Kullanıcıyı al
     string fullname = null;
     string usermail = null;
+    string picturepath = null;
     List<string> roles = new List<string>();
     bool isSuperAdmin = false;
     bool isAdmin = false;
@@ -16,16 +17,16 @@
     {
         fullname = user.FullName;
         usermail = user.Email;
+        picturepath = user.Picture;
         roles = (await UserManager.GetRolesAsync(user)).ToList(); // Rolleri al
         isAdmin = roles.Contains("Admin");
         isSuperAdmin = roles.Contains("SuperAdmin");
-
     }
     else
     {
         // Eğer kullanıcı null ise, JavaScript ile yönlendir
         <script>
-            window.location.href = '/Account/Login';
+            window.location.href = '/Auth/Login/';
         </script>
     }
 }
@@ -74,12 +75,12 @@
     @*  *@
     <div class="wrapper sidebar_minimize">
         <!-- Sidebar -->
-        <div class="sidebar" data-background-color="white">
+        <div class="sidebar" data-background-color="dark2">
             <div class="sidebar-logo">
                 <!-- Logo Header -->
-                <div class="logo-header" data-background-color="white">
+                <div class="logo-header" data-background-color="blue2">
                     <a href="index.html" class="logo">
-                        <img src="~/Tema/assets/img/kaiadmin/logo_dark.svg"
+                        <img src="~/Tema/assets/img/kaiadmin/logo_light.svg"
                              alt="navbar brand"
                              class="navbar-brand"
                              height="20" />
@@ -198,7 +199,7 @@
         <div class="main-panel">
             <div class="main-header">
                 <!-- Navbar Header -->
-                <nav data-background-color="white" class="navbar navbar-header navbar-header-transparent navbar-expand-lg border-bottom">
+                <nav data-background-color="blue2" class="navbar navbar-header navbar-header-transparent navbar-expand-lg border-bottom">
                     <div class="container-fluid">
                         <nav class="navbar navbar-header-left navbar-expand-lg navbar-form nav-search p-0 d-none d-lg-flex">
                             <div class="input-group">
@@ -228,19 +229,19 @@
                             <li class="nav-item topbar-user dropdown hidden-caret">
                                 <a class="dropdown-toggle profile-pic" data-bs-toggle="dropdown" href="#" aria-expanded="false">
                                     <div class="avatar-sm">
-                                        <img src="~/tema/assets/img/profile.jpg" alt="..." class="avatar-img rounded-circle" />
+                                        <img src="@picturepath" alt="..." class="avatar-img rounded-circle" />
                                     </div>
                                     <span class="profile-username">
-                                        <span class="op-7">Hoşgeldin</span>
-                                        <span class="fw-bold">@fullname</span>
+                                        <span class="op-7">Hoşgeldiniz</span>
+                                        @* <span class="fw-bold">@fullname</span> *@
                                     </span>
                                 </a>
                                 <ul class="dropdown-menu dropdown-user animated fadeIn">
-                                    @* <div class="dropdown-user-scroll scrollbar-outer"> *@
+                                    @* <div class="dropdown-user-scroll scrollbar-outer">  *@
                                     <li>
                                         <div class="user-box">
                                             <div class="avatar-lg">
-                                                <img src="~/tema/assets/img/profile.jpg" alt="image profile" class="avatar-img rounded" />
+                                                <img src="@picturepath" alt="image profile" class="avatar-img rounded" />
                                             </div>
                                             <div class="u-text">
                                                 <h4 style="font-size:small">@fullname</h4>
@@ -260,7 +261,7 @@
                         </ul>
                     </div>
                 </nav>
-                <!-- End Navbar -->
+
             </div>
 
             <div class="container">

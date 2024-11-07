@@ -497,6 +497,10 @@ namespace Shift_System_UI.Controllers
         [HttpGet]
         public async Task<IActionResult> UserEditRoles(Guid id)
         {
+            var getMe = await _userManager.GetUserAsync(User);
+            var getRoles = await _userManager.GetRolesAsync(getMe);
+            bool isSuperAdmin = getRoles.Contains("SuperAdmin");
+
             var user = await _userManager.FindByIdAsync(id.ToString());
             if (user == null)
             {
@@ -504,7 +508,18 @@ namespace Shift_System_UI.Controllers
             }
 
             var userRoles = await _userManager.GetRolesAsync(user);
-            var allRoles = _roleManager.Roles.ToList();
+
+            // allRoles değişkenini if-else bloğu dışında tanımlıyoruz
+            List<IdentityRole> allRoles;
+
+            if (!isSuperAdmin)
+            {
+                allRoles = _roleManager.Roles.Where(x => x.Name != "Admin" && x.Name != "SuperAdmin").ToList();
+            }
+            else
+            {
+                allRoles = _roleManager.Roles.ToList();
+            }
 
             var roles = allRoles.Select(role => new
             {
@@ -514,6 +529,7 @@ namespace Shift_System_UI.Controllers
 
             return Json(new { userId = user.Id, roles = roles });
         }
+
 
         [HttpPost]
         public async Task<IActionResult> UserEditRoles(UserRolesEditViewModelForWeb model)
