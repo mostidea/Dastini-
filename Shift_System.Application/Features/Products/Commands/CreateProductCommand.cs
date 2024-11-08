@@ -1,5 +1,6 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Shift_System.Application.Common.Mappings;
 using Shift_System.Application.Features.Products.Events;
 using Shift_System.Application.Interfaces.Repositories;
@@ -11,8 +12,10 @@ namespace Shift_System.Application.Features.Products.Commands
     public record CreateProductCommand : IRequest<Result<Guid>>, IMapFrom<Product>
     {
         public string Name { get; set; }
+        public string? Description { get; set; }
         public int Stock { get; set; }
         public float Price { get; set; }
+        [BindNever]
         public Guid? UserId { get; set; }
         public Guid SubCategoryId { get; set; }
         public List<IFormFile>? ImageUrls { get; set; } = new List<IFormFile>();
@@ -21,7 +24,7 @@ namespace Shift_System.Application.Features.Products.Commands
     internal class CreateProductCommandHandler : IRequestHandler<CreateProductCommand, Result<Guid>>
     {
         private readonly IUnitOfWork _unitOfWork;
-        private static readonly string[] AllowedImageExtensions = { ".jpg", ".jpeg", ".png", ".gif" };
+        private static readonly string[] AllowedImageExtensions = { ".jpg", ".jpeg", ".png", ".gif", ".bmp", ".tiff", ".webp", ".svg", ".ico" };
 
         public CreateProductCommandHandler(IUnitOfWork unitOfWork)
         {
@@ -34,14 +37,15 @@ namespace Shift_System.Application.Features.Products.Commands
             var subCategoryExists = _unitOfWork.Repository<SubCategory>().Entities.Any(x => x.Id == command.SubCategoryId);
             if (!subCategoryExists)
             {
-                return Result<Guid>.Failure("Geçersiz Alt Kategori ID.");
+                return Result<Guid>.Failure(Messages.Invalid_ID_TR);
             }
 
             // Ürün adı kontrolü
             var productNameExists = _unitOfWork.Repository<Product>().Entities.Any(x => x.Name == command.Name && x.IsDeleted != true);
             if (productNameExists)
             {
-                return Result<Guid>.Failure("Bu isimde zaten bir ürün mevcut.");
+                //return Result<Guid>.Failure("Bu isimde zaten bir ürün mevcut.");
+                return Result<Guid>.Failure(Messages.Data_Already_Exists);
             }
 
             // Ürün oluşturma
@@ -50,6 +54,7 @@ namespace Shift_System.Application.Features.Products.Commands
                 Name = command.Name,
                 Stock = command.Stock,
                 Price = command.Price,
+                Description = command.Description,
                 SubCategoryId = command.SubCategoryId,
                 CreatedBy = command.UserId,
                 CreatedDate = DateTime.Now
@@ -93,6 +98,7 @@ namespace Shift_System.Application.Features.Products.Commands
                     {
                         // Dosya işlenirken bir hata oluşursa, hata mesajı loglanabilir veya gösterilebilir.
                         Console.WriteLine($"Dosya işlenirken hata oluştu: {ex.Message}");
+                        throw new Exception(Messages.Unexpected_Error_TR, ex); // İç istisna bilgisi eklenmiş olur
                     }
                 }
             }

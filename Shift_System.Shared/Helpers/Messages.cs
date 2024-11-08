@@ -3,6 +3,8 @@
     public static class Messages
     {
 
+        public const string Invalid_ID_TR = "Geçersiz ID girişi!";
+        public const string Data_Already_Exists = "Kayıt zaten mevcut!";
         public const string Data_Listed = "Veriler listelendi!";
         public const string Assign_Success_To_Admin = "Admin kullanıcısı başarıyla atandı!";
         public const string All_Users_DeActive = "Tüm kullanıcılar başarıyla pasif yapıldı!";

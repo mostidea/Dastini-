@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Shift_System.Application.Features.Products.Events;
 using Shift_System.Application.Interfaces.Repositories;
 using Shift_System.Domain.Entities.Tables;
@@ -9,6 +10,7 @@ namespace Shift_System.Application.Features.Products.Commands
     public record DeleteProductCommand : IRequest<Result<Guid>>
     {
         public Guid Id { get; set; }
+        [BindNever]
         public Guid? UserId { get; set; }
     }
 

@@ -1,27 +1,56 @@
 ﻿using MediatR;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Shift_System.Application.Features.Products.Commands;
 using Shift_System.Application.Features.Products.Queries;
+using Shift_System.Application.Interfaces.Repositories;
+using Shift_System.Domain.Entities.Tables;
+using System.Security.Claims;
 
 namespace Shift_System_UI.Controllers
 {
     public class ProductsController : Controller
     {
         private readonly IMediator _mediator;
-        public ProductsController(IMediator mediator)
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly UserManager<AppUser> _UserManager;
+        public ProductsController(IMediator mediator, IUnitOfWork unitOfWork, UserManager<AppUser> userManager)
         {
             _mediator = mediator;
+            _unitOfWork = unitOfWork;
+            _UserManager = userManager;
         }
 
 
         [HttpGet]
         public async Task<IActionResult> Index()
         {
-            var getAllProductsQuery = new GetAllProductsQuery();
-            var resultData = await _mediator.Send(getAllProductsQuery);
-            return View(resultData.Data); // Sadece `Data` kısmını `View`'ye gönderiyoruz
+            var _subCategorylist = _unitOfWork.Repository<SubCategory>().Entities.ToList();
+            ViewBag.SubCategoryList = _subCategorylist;
+            var _getAllProductsQuery = new GetAllProductsQuery();
+            var _resultData = await _mediator.Send(_getAllProductsQuery);
+            return View(_resultData.Data); // Sadece `Data` kısmını `View`'ye gönderiyoruz
         }
 
 
+
+        [HttpPost]
+        public async Task<IActionResult> AddProduct([FromForm] CreateProductCommand command)
+        {
+            command.UserId = Guid.Parse(_UserManager.GetUserAsync(User).Result.Id);
+            var _resultdata = await _mediator.Send(command);
+            return Json(_resultdata);
+        }
+
+
+        [HttpGet]
+        public async Task<IActionResult> DeleteProduct(Guid id)
+        {
+            var command = new DeleteProductCommand { Id = id };
+            command.UserId = Guid.Parse(_UserManager.GetUserAsync(User).Result.Id);
+            var _resultdata = await _mediator.Send(command);
+            return Json(_resultdata);
+        }
 
 
 

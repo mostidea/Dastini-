@@ -7,8 +7,11 @@ namespace Shift_System.Application.Features.Products.Queries
     public class GetAllProductsDto : IMapFrom<Product>
     {
         public string Name { get; set; }
+        public string Description { get; set; }
         public int Stock { get; set; }
         public float Price { get; set; }
+        public bool? Status { get; set; }
+        public bool? IsDeleted { get; set; }
 
         // Ürün ID
         public Guid Id { get; set; }
