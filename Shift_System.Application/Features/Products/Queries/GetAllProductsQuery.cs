@@ -2,6 +2,7 @@
 using AutoMapper.QueryableExtensions;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Shift_System.Application.Interfaces.Repositories;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Shared.Helpers;
@@ -14,23 +15,35 @@ namespace Shift_System.Application.Features.Products.Queries
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
+        private readonly string _baseUrl;
 
-        public GetAllProductsQueryHandler(IUnitOfWork unitOfWork, IMapper mapper)
+        public GetAllProductsQueryHandler(IUnitOfWork unitOfWork, IMapper mapper, IConfiguration configuration)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
+            _baseUrl = configuration["BaseUIUrl"]; // appsettings.json dosyasından BaseApiUrl değerini alıyoruz
         }
 
         public async Task<Result<List<GetAllProductsDto>>> Handle(GetAllProductsQuery query, CancellationToken cancellationToken)
         {
             var products = await _unitOfWork.Repository<Product>()
-                .Entities.ProjectTo<GetAllProductsDto>(_mapper.ConfigurationProvider)
+                .Entities
+                //.Include(p => p.ProductImages) // ProductImages ilişkisini dahil ediyoruz
+                .ProjectTo<GetAllProductsDto>(_mapper.ConfigurationProvider)
                 .ToListAsync(cancellationToken);
 
             // Eğer ürün listesi boşsa "Kayıt bulunamadı" mesajı döndür
             if (products == null || !products.Any())
             {
                 return await Result<List<GetAllProductsDto>>.FailureAsync(Messages.Data_Not_Found_TR);
+            }
+
+            // ProductImages'i tam URL ile güncelle
+            foreach (var product in products)
+            {
+                product.ProductImages = product.ProductImages
+                    .Select(imageUrl => $"{_baseUrl}{imageUrl}")
+                    .ToList();
             }
 
             return await Result<List<GetAllProductsDto>>.SuccessAsync(products, Messages.Data_Listed);
