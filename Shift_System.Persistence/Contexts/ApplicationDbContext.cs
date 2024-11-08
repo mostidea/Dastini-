@@ -22,15 +22,17 @@ namespace Shift_System.Persistence.Contexts
         public DbSet<MenuSearchBar> MenuSearchBars => Set<MenuSearchBar>();
         public DbSet<DocumentInfo> DocumentInfos => Set<DocumentInfo>();
         public DbSet<PaymentHistory> PaymentHistories => Set<PaymentHistory>();
-
-        ////////////////////////////////////////////
+        //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         public DbSet<SubCategory> SubCategories => Set<SubCategory>();
         public DbSet<Category> Categories => Set<Category>();
         public DbSet<Product> Products => Set<Product>();
         public DbSet<ProductImage> ProductImages => Set<ProductImage>();
-        ///////////////////////////////////////////
-
-
+        /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        public DbSet<Order> Orders => Set<Order>();
+        public DbSet<OrderDetail> OrderDetails => Set<OrderDetail>();
+        public DbSet<PaymentMethod> PaymentMethods => Set<PaymentMethod>();
+        public DbSet<Cargo> Cargos => Set<Cargo>();
+        /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.HasAnnotation("Relational:Collation", "Turkish_CI_AS");
@@ -64,8 +66,20 @@ namespace Shift_System.Persistence.Contexts
             ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 
+            // PaymentMethod ile Order arasındaki ilişki
+            modelBuilder.Entity<Order>()
+                .HasOne(o => o.PaymentMethod)
+                .WithMany(pm => pm.Orders)
+                .HasForeignKey(o => o.PaymentMethodId)
+                .OnDelete(DeleteBehavior.Restrict); // Silme davranışını ayarladık
 
-
+            // AppUser ile Order arasındaki ilişki
+            modelBuilder.Entity<Order>()
+                .HasOne(o => o.AppUser)
+                .WithMany(u => u.Orders)
+                .HasForeignKey(o => o.UserId)
+                .OnDelete(DeleteBehavior.Restrict);
+            ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 
 

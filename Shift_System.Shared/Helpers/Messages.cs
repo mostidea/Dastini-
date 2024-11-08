@@ -3,6 +3,7 @@
     public static class Messages
     {
 
+        public const string Invalid_Payment_Type_TR = "Geçersiz ödeme yöntemi!";
         public const string Invalid_ID_TR = "Geçersiz ID girişi!";
         public const string Data_Already_Exists = "Kayıt zaten mevcut!";
         public const string Data_Listed = "Veriler listelendi!";

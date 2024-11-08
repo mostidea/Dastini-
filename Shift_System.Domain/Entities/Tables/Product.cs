@@ -14,5 +14,8 @@ namespace Shift_System.Domain.Entities.Tables
 
         // ProductImages ile ilişki
         public ICollection<ProductImage> ProductImages { get; set; } = new List<ProductImage>();
+
+        // OrderDetail ile ilişki
+        public ICollection<OrderDetail> OrderDetails { get; set; } = new List<OrderDetail>();
     }
 }

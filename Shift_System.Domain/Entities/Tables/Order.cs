@@ -4,13 +4,17 @@ namespace Shift_System.Domain.Entities.Tables
 {
     public class Order : BaseAuditableEntity
     {
-
         public decimal TotalPrice { get; set; }
         public Guid PaymentMethodId { get; set; }
+        public PaymentMethod PaymentMethod { get; set; } // Navigasyon özelliği
 
 
+        // AppUser ile ilişki
+        public string UserId { get; set; } // AppUser tablosundaki Id ile ilişkilendirilecek
+        public AppUser AppUser { get; set; } // Navigasyon özelliği
 
 
-
+        // OrderDetails ile ilişki
+        public ICollection<OrderDetail> OrderDetails { get; set; } = new List<OrderDetail>();
     }
 }
