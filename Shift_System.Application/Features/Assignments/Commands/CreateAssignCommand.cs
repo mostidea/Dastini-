@@ -1,5 +1,4 @@
-﻿using AutoMapper;
-using MediatR;
+﻿using MediatR;
 using Shift_System.Application.Common.Mappings;
 using Shift_System.Application.Features.Assignments.Events;
 using Shift_System.Application.Interfaces.Repositories;
@@ -18,14 +17,10 @@ namespace Shift_System.Application.Features.Assignments.Commands
     internal class CreateAssignCommandHandler : IRequestHandler<CreateAssignCommand, Result<Guid>>
     {
         private readonly IUnitOfWork _unitOfWork;
-        private readonly IMapper _mapper;
-
-        public CreateAssignCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+        public CreateAssignCommandHandler(IUnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
-            _mapper = mapper;
         }
-
         public async Task<Result<Guid>> Handle(CreateAssignCommand command, CancellationToken cancellationToken)
         {
             var _assign = new AssignList()
@@ -37,7 +32,7 @@ namespace Shift_System.Application.Features.Assignments.Commands
             await _unitOfWork.Repository<AssignList>().AddAsync(_assign);
             _assign.AddDomainEvent(new AssignCreatedEvent(_assign));
             await _unitOfWork.Save(cancellationToken);
-            return await Result<Guid>.SuccessAsync(_assign.Id, "Assign_Created");
+            return await Result<Guid>.SuccessAsync(_assign.Id, Messages.Added_Success_TR);
         }
 
     }

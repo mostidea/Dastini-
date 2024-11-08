@@ -5,11 +5,11 @@ namespace Shift_System.Application.Features.Shifts.Events
 {
     public class ShiftCreatedEvent : BaseEvent
     {
-        public ShiftList _shiftList { get; }
+        public ShiftList ShiftList { get; }
 
         public ShiftCreatedEvent(ShiftList shift)
         {
-            _shiftList = shift;
+            ShiftList = shift;
         }
 
     }

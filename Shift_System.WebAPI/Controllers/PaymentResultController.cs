@@ -15,7 +15,6 @@ namespace Shift_System.WebAPI.Controllers
             _configuration = configuration;
         }
 
-
         [HttpPost]
         public IActionResult ReceiveNotification([FromForm] PaymentNotificationModel model)
         {
@@ -38,5 +37,6 @@ namespace Shift_System.WebAPI.Controllers
             }
             return Ok("OK");
         }
+    
     }
 }

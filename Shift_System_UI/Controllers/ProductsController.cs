@@ -5,7 +5,6 @@ using Shift_System.Application.Features.Products.Commands;
 using Shift_System.Application.Features.Products.Queries;
 using Shift_System.Application.Interfaces.Repositories;
 using Shift_System.Domain.Entities.Tables;
-using System.Security.Claims;
 
 namespace Shift_System_UI.Controllers
 {
@@ -21,7 +20,6 @@ namespace Shift_System_UI.Controllers
             _UserManager = userManager;
         }
 
-
         [HttpGet]
         public async Task<IActionResult> Index()
         {
@@ -32,8 +30,6 @@ namespace Shift_System_UI.Controllers
             return View(_resultData.Data); // Sadece `Data` kısmını `View`'ye gönderiyoruz
         }
 
-
-
         [HttpPost]
         public async Task<IActionResult> AddProduct([FromForm] CreateProductCommand command)
         {
@@ -41,7 +37,6 @@ namespace Shift_System_UI.Controllers
             var _resultdata = await _mediator.Send(command);
             return Json(_resultdata);
         }
-
 
         [HttpGet]
         public async Task<IActionResult> DeleteProduct(Guid id)
@@ -51,8 +46,6 @@ namespace Shift_System_UI.Controllers
             var _resultdata = await _mediator.Send(command);
             return Json(_resultdata);
         }
-
-
 
     }
 }

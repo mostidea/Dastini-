@@ -364,7 +364,6 @@ namespace Shift_System_UI.Controllers
 
 
 
-
         [Authorize(Roles = "SuperAdmin")]
         [HttpPost]
         public async Task<IActionResult> AssignRole(RoleAssignmentModel model)
@@ -467,9 +466,6 @@ namespace Shift_System_UI.Controllers
 
             return RedirectToAction("Page");
         }
-
-
-
 
 
         [HttpPost]

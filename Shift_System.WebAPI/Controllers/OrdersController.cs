@@ -16,8 +16,6 @@ namespace Shift_System.WebAPI.Controllers
             _mediator = mediator;
         }
 
-
-
         [HttpPost("AddOrder")]
         public async Task<IActionResult> AddOrder([FromBody] CreateOrderCommand command)
         {
@@ -25,8 +23,6 @@ namespace Shift_System.WebAPI.Controllers
             var _resultdata = await _mediator.Send(command);
             return Ok(_resultdata);
         }
-
-
 
     }
 }
