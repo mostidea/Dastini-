@@ -1,6 +1,20 @@
-﻿
-$(document).ready(function () {
+﻿$(document).ready(function () {
     console.log("Settings page loaded.");
+
+
+
+    // Belirli sekmelerde Kaydet butonunu göster/gizle
+    $('#pills-tab-without-border a').on('shown.bs.tab', function (event) {
+        const visibleTabs = ['pills-home-tab-nobd', 'pills-profile-tab-nobd', 'pills-email-template-tab-nobd'];
+        const currentTab = $(event.target).attr('id');
+
+        if (visibleTabs.includes(currentTab)) {
+            $('#saveSettingsBtn').show();
+        } else {
+            $('#saveSettingsBtn').hide();
+        }
+    });
+
 
     // Admin kullanıcıları dropdown'a yükle
     $.getJSON('/Admin/GetAdminUsers', function (data) {
@@ -22,43 +36,79 @@ $(document).ready(function () {
         });
     });
 
-    // Atama yapma işlemi
-    $('#assignAdminBtn').on('click', function () {
-        var adminUserId = $('#adminUserDropdown').val();
-        var targetUserId = $('#targetUserDropdown').val();
+    $(document).ready(function () {
+        // Admin kullanıcıları tabloya yükle
+        $.getJSON('/Admin/GetAdminUsers', function (data) {
+            var adminUserTable = $('#adminUserTable');
+            adminUserTable.empty();
+            $.each(data, function (index, user) {
+                adminUserTable.append(`
+                <tr>
+                    <td><input type="radio" name="adminUser" value="${user.id}"></td>
+                    <td>${user.userName}</td>
+                </tr>
+            `);
+            });
+        });
 
-        if (adminUserId === "" || targetUserId === "") {
-            swal("Hata!", "Lütfen her iki kullanıcıyı da seçiniz.", "error");
-            return;
-        }
+        // Normal kullanıcıları tabloya yükle
+        $.getJSON('/Admin/GetUsersWithoutCreatedBy', function (data) {
+            var normalUserTable = $('#normalUserTable');
+            normalUserTable.empty();
+            $.each(data, function (index, user) {
+                normalUserTable.append(`
+                <tr>
+                    <td><input type="radio" name="targetUser" value="${user.id}"></td>
+                    <td>${user.userName}</td>
+                </tr>
+            `);
+            });
+        });
 
-        swal({
-            title: "Emin misiniz?",
-            text: "Bu kullanıcıya seçilen Admin atanacak.",
-            icon: "warning",
-            buttons: ["İptal", "Evet, ata!"],
-            dangerMode: true,
-        }).then((willAssign) => {
-            if (willAssign) {
-                $.ajax({
-                    url: '/Admin/AssignAdminToUser',
-                    type: 'POST',
-                    data: { adminUserId: adminUserId, targetUserId: targetUserId },
-                    success: function (response) {
-                        if (response.success) {
-                            swal("Başarılı!", response.message, "success");
-                            $('#targetUserDropdown').find('option:selected').remove();
-                        } else {
-                            swal("Hata!", response.message, "error");
-                        }
-                    },
-                    error: function () {
-                        swal("Hata!", "Bir hata oluştu. İşlem gerçekleştirilemedi.", "error");
-                    }
-                });
+        // Atama yapma işlemi
+        $('#assignAdminBtn').on('click', function () {
+            var adminUserId = $('input[name="adminUser"]:checked').val();
+            var targetUserId = $('input[name="targetUser"]:checked').val();
+
+            if (!adminUserId || !targetUserId) {
+                swal("Hata!", "Lütfen her iki kullanıcıyı da seçiniz.", "error");
+                return;
             }
+
+            if (adminUserId == targetUserId) {
+                swal("Uyarı!", "Kullanıcıya kendisi atanamaz", "warning");
+                return;
+            }
+
+            swal({
+                title: "Emin misiniz?",
+                text: "Bu kullanıcıya seçilen Admin atanacak.",
+                icon: "warning",
+                buttons: ["İptal", "Evet, ata!"],
+                dangerMode: true,
+            }).then((willAssign) => {
+                if (willAssign) {
+                    $.ajax({
+                        url: '/Admin/AssignAdminToUser',
+                        type: 'POST',
+                        data: { adminUserId: adminUserId, targetUserId: targetUserId },
+                        success: function (response) {
+                            if (response.success) {
+                                swal("Başarılı!", response.message, "success");
+                                $('input[name="targetUser"]:checked').closest('tr').remove(); // Seçilen kullanıcıyı listeden kaldır
+                            } else {
+                                swal("Hata!", response.message, "error");
+                            }
+                        },
+                        error: function () {
+                            swal("Hata!", "Bir hata oluştu. İşlem gerçekleştirilemedi.", "error");
+                        }
+                    });
+                }
+            });
         });
     });
+
 
     // Tüm UserRoles kayıtlarını silme işlemi
     $('#deleteUserRolesBtn').on('click', function () {
@@ -116,18 +166,6 @@ $(document).ready(function () {
         });
     });
 
-    // Belirli sekmelerde Kaydet butonunu göster/gizle
-    $('#pills-tab-without-border a').on('shown.bs.tab', function (event) {
-        const visibleTabs = ['pills-home-tab-nobd', 'pills-profile-tab-nobd', 'pills-email-template-tab-nobd'];
-        const currentTab = $(event.target).attr('id');
-
-        if (visibleTabs.includes(currentTab)) {
-            $('#saveSettingsBtn').show();
-        } else {
-            $('#saveSettingsBtn').hide();
-        }
-    });
-
     // Tek kullanıcıya e-posta gönderme işlemi
     $('#sendSingleEmailBtn').on('click', function () {
         var emailAddress = $('#singleEmailAddress').val();
@@ -183,6 +221,85 @@ $(document).ready(function () {
         // Modal'ı aç
         $('#emailTemplatePreviewModal').modal('show');
     });
+
+    // Klasör izinlerini ayarlama
+    $('#setFolderPermissionBtn').click(function () {
+        const folderPath = $('#folderPathInput').val();
+        const user = $('#userInput').val();
+
+        if (folderPath === "" || user === "") {
+            swal({
+                title: "Uyarı",
+                text: "Klasör yolu ve kullanıcı grubu gereklidir.",
+                icon: "warning",
+                button: "Tamam",
+            });
+            return;
+        }
+
+        $.ajax({
+            url: '/Admin/SetFolderPermission/',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify({ user: user, folder: folderPath }),
+            success: function (response) {
+                swal({
+                    title: "Başarılı",
+                    text: response,
+                    icon: "success",
+                    button: "Tamam",
+                });
+            },
+            error: function (xhr) {
+                swal({
+                    title: "Hata",
+                    text: "Hata: " + xhr.responseText,
+                    icon: "error",
+                    button: "Tamam",
+                });
+            }
+        });
+    });
+
+    // Klasör izinlerini kaldırma
+    $('#removeFolderPermissionBtn').click(function () {
+        const folderPath = $('#folderPathInput').val();
+        const user = $('#userInput').val();
+
+        if (folderPath === "" || user === "") {
+            swal({
+                title: "Uyarı",
+                text: "Klasör yolu ve kullanıcı grubu gereklidir.",
+                icon: "warning",
+                button: "Tamam",
+            });
+            return;
+        }
+
+        $.ajax({
+            url: '/Admin/RemoveFolderPermission/',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify({ user: user, folder: folderPath }),
+            success: function (response) {
+                swal({
+                    title: "Başarılı",
+                    text: response,
+                    icon: "success",
+                    button: "Tamam",
+                });
+            },
+            error: function (xhr) {
+                swal({
+                    title: "Hata",
+                    text: "Hata: " + xhr.responseText,
+                    icon: "error",
+                    button: "Tamam",
+                });
+            }
+        });
+    });
 });
 
 
+ 

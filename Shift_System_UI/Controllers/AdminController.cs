@@ -9,7 +9,8 @@ using Shift_System.Domain.Entities.Tables;
 using Shift_System.Infrastructure.Services;
 using Shift_System.Persistence.Contexts;
 using Shift_System.Shared.Helpers;
-using Shift_System_UI.Models; // Messages sınıfını kullanmak için ekliyoruz
+using Shift_System_UI.Models;
+using System.Security.AccessControl; // Messages sınıfını kullanmak için ekliyoruz
 
 namespace Shift_System_UI.Controllers
 {
@@ -22,13 +23,22 @@ namespace Shift_System_UI.Controllers
         private readonly IEmailService _emailService;
         private readonly IConfiguration _configuration;
 
-        public AdminController(UserManager<AppUser> userManager, RoleManager<IdentityRole> roleManager, ApplicationDbContext dbContext, IEmailService emailService, IConfiguration configuration)
+        private readonly IWebHostEnvironment _env;
+
+        //public AdminController(IWebHostEnvironment env)
+        //{
+        //    _env = env;
+        //}
+
+        public AdminController(UserManager<AppUser> userManager, RoleManager<IdentityRole> roleManager, ApplicationDbContext dbContext, IEmailService emailService,
+            IConfiguration configuration, IWebHostEnvironment env)
         {
             _userManager = userManager;
             _roleManager = roleManager;
             _dbContext = dbContext;
             _emailService = emailService;
             _configuration = configuration;
+            _env = env;
         }
 
 
@@ -118,6 +128,107 @@ namespace Shift_System_UI.Controllers
 
             return RedirectToAction("Settings");
         }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        [HttpPost]
+        public IActionResult SetFolderPermission([FromBody] PermissionRequest request)
+        {
+            try
+            {
+                string folderPath = Path.Combine(_env.WebRootPath, request.Folder);
+
+                if (!Directory.Exists(folderPath))
+                {
+                    Directory.CreateDirectory(folderPath);
+                }
+
+                AddFolderPermissions(folderPath, request.User, FileSystemRights.Modify);
+
+                return Json("İzinler başarıyla eklendi.");
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, "Beklenmeyen bir hata oluştu: " + ex.Message);
+            }
+        }
+
+        [HttpPost]
+        public IActionResult RemoveFolderPermission([FromBody] PermissionRequest request)
+        {
+            try
+            {
+                string folderPath = Path.Combine(_env.WebRootPath, request.Folder);
+
+                if (!Directory.Exists(folderPath))
+                {
+                    return NotFound("Belirtilen klasör bulunamadı.");
+                }
+
+                RemoveFolderPermissions(folderPath, request.User);
+
+                return Json("İzinler başarıyla kaldırıldı.");
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, "Beklenmeyen bir hata oluştu: " + ex.Message);
+            }
+        }
+
+        private void AddFolderPermissions(string folderPath, string user, FileSystemRights rights)
+        {
+            DirectoryInfo directoryInfo = new DirectoryInfo(folderPath);
+            DirectorySecurity directorySecurity = directoryInfo.GetAccessControl();
+
+            FileSystemAccessRule accessRule = new FileSystemAccessRule(
+                user,
+                rights,
+                InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit,
+                PropagationFlags.None,
+                AccessControlType.Allow
+            );
+
+            directorySecurity.AddAccessRule(accessRule);
+            directoryInfo.SetAccessControl(directorySecurity);
+        }
+
+        private void RemoveFolderPermissions(string folderPath, string user)
+        {
+            DirectoryInfo directoryInfo = new DirectoryInfo(folderPath);
+            DirectorySecurity directorySecurity = directoryInfo.GetAccessControl();
+
+            FileSystemAccessRule accessRule = new FileSystemAccessRule(
+                user,
+                FileSystemRights.Modify,
+                InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit,
+                PropagationFlags.None,
+                AccessControlType.Allow
+            );
+
+            directorySecurity.RemoveAccessRuleSpecific(accessRule);
+            directoryInfo.SetAccessControl(directorySecurity);
+        }
+
+        public class PermissionRequest
+        {
+            public string User { get; set; }
+            public string Folder { get; set; }
+        }
+
+
+
+
 
 
 
