@@ -40,11 +40,14 @@ namespace Shift_System_UI.Controllers
 
 
         [HttpGet]
-        public async Task<IActionResult> GetProductsById([FromQuery] GetProductsByIdQuery query)
+        public async Task<IActionResult> GetProductsById(GetProductsByIdQuery query)
         {
+            var _subCategorylist = _unitOfWork.Repository<SubCategory>().Entities.ToList();
+            ViewBag.SubCategoryList = _subCategorylist;
             var _result = await _mediator.Send(query);
-            return Json(_result);
+            return View(_result.Data.FirstOrDefault());
         }
+
 
 
 

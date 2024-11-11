@@ -1,0 +1,115 @@
+﻿@using Shift_System.Application.Features.Products.Queries
+@model GetAllProductsDto
+
+
+<style>
+    .hover-zoom:hover {
+        transform: scale(2.0);
+    }
+</style>
+
+
+<div class="card shadow-lg rounded-4">
+    <div class="card-header text-white d-flex justify-content-between align-items-center">
+        <h5 class="card-title mb-0"> @Model.Name / Ürün Detayları  <i class="fas fa-eye"></i></h5>
+    </div>
+   <div class="container">
+    <div class="row">
+        <!-- Sol Sütun Başlangıcı -->
+        <div class="card-body col-md-6">
+            <form method="post" action="">
+                <div class="row mb-3">
+                    <div class="col-md-3 fw-bold">Görseller:</div>
+                    <div class="col-md-9">
+                        @if (Model.ProductImages.Any())
+                        {
+                            @foreach (var imageUrl in Model.ProductImages)
+                            {
+                                <img class="hover-zoom" src="@imageUrl" width="70" height="70" style="margin-right: 10px;" />
+                            }
+                        }
+                        else
+                        {
+                            <span>Görsel Yok</span>
+                        }
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-3 fw-bold">Ürün Adı:</div>
+                    <div class="col-md-9">
+                        <input type="text" class="form-control" id="productName" name="Name" value="@Model.Name" required />
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-3 fw-bold">Stok:</div>
+                    <div class="col-md-9">
+                        <input type="number" class="form-control" id="productStock" name="Stock" value="@Model.Stock" required />
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-3 fw-bold">Fiyat:</div>
+                    <div class="col-md-9">
+                        <input type="text" class="form-control" id="productPrice" name="Price" value="@Model.Price.ToString("F2")" required />
+                    </div>
+                </div>
+            </form>
+        </div>
+        <!-- Sol Sütun Bitişi -->
+
+        <!-- Sağ Sütun Başlangıcı -->
+        <div class="card-body col-md-6">
+            <form method="post" action="">
+                <div class="row mb-3">
+                    <div class="col-md-3 fw-bold">Durum:</div>
+                    <div class="col-md-9">
+                         
+                            <span style="font-size:large" class="badge @(Model.Status == true ? "badge-success" : Model.Status == false ? "badge-danger" : "badge-count")">
+                                @(Model.Status == true ? "Aktif" : Model.Status == false ? "Pasif" : "-")
+                            </span>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-3 fw-bold">Silindi:</div>
+                    <div class="col-md-9">
+                            <span style="font-size:large" class="badge @(Model.IsDeleted == true ? "badge-success" : Model.IsDeleted == false ? "badge-danger" : "badge-count")">
+                                @(Model.IsDeleted == true ? "Evet" : Model.IsDeleted == false ? "Hayır" : "-")
+                            </span>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-3 fw-bold">Açıklama:</div>
+                    <div class="col-md-9">
+                        <textarea class="form-control" id="productDescription" name="Description" rows="3">
+                            @if (!string.IsNullOrEmpty(Model.Description))
+                            {
+                                @Model.Description
+                            }
+                        </textarea>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-3 fw-bold">Alt Kategori:</div>
+                    <div class="col-md-9">
+                        <select class="form-select" id="productSubCategory" name="SubCategoryId" required>
+                            @foreach (var subCategory in ViewBag.SubCategoryList)
+                            {
+                                <option value="@subCategory.Id"  >
+                                    @subCategory.Name
+                                </option>
+                            }
+                        </select>
+                    </div>
+                </div>
+
+                <a href="/Products/GetProductsById/@Model.Id" class="btn btn-primary me-2">
+                    <i class="fas fa-check"></i> Kaydet
+                </a>
+            </form>
+        </div>
+        <!-- Sağ Sütun Bitişi -->
+    </div>
+</div>
+
+</div>

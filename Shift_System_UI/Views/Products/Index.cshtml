@@ -216,9 +216,9 @@
 
                                 <td>
                                     <div class="btn-group" role="group">
-                                        <button type="button" class="btn btn-primary me-2" data-bs-toggle="modal" data-bs-target="#productEditModal" onclick="loadProductEditModal('@product.Id')">
+                                        <a type="button" class="btn btn-primary me-2" href="/Products/GetProductsById/@product.Id">
                                             <i class="fas fa-edit"></i>
-                                        </button>
+                                        </a>
                                         <button type="button" class="btn btn-danger" onclick="deleteProduct('@product.Id')">
                                             <i class="fas fa-trash-alt"></i>
                                         </button>
@@ -242,44 +242,5 @@
 
 
 @section Scripts {
-        <script type="text/javascript">
-        function loadProductEditModal(productId) {
-            $.ajax({
-                url: '/Products/GetProductsById', // Controller'daki GetProductsById API endpoint'ine gidiyor
-                type: 'GET',
-                data: { id: productId },
-                success: function (response) {
-                    if (response && response.success) {
-                        const product = response.data[0];
-
-                        $('#productName').val(product.Name);
-                        $('#productStock').val(product.stock);
-                        $('#productPrice').val(product.price);
-                        $('#productStatus').val(product.status);
-                        $('#productDescription').val(product.description);
-
-                        // Görselleri modal içinde listeleme
-                        $('#productImages').empty();
-                        if (product.productImages && product.productImages.length > 0) {
-                            product.productImages.forEach(imageUrl => {
-                                $('#productImages').append(`<img src="${imageUrl}" width="50" height="50" class="me-2" />`);
-                            });
-                        } else {
-                            $('#productImages').append('<span>Görsel Yok</span>');
-                        }
-
-                        // Modalı göster
-                        $('#productEditModal').modal('show');
-                    } else {
-                        alert(response.message || 'Ürün bilgileri alınamadı.');
-                    }
-                },
-                error: function () {
-                    alert('Bir hata oluştu.');
-                }
-            });
-        }
-
-    </script>
     <script src="~/js/products/index.js"></script>
 }
