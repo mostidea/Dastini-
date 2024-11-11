@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using AutoMapper.QueryableExtensions;
 using MediatR;
+using Microsoft.Extensions.Configuration;
 using Shift_System.Application.Extensions;
 using Shift_System.Application.Interfaces.Repositories;
 using Shift_System.Domain.Entities.Tables;
@@ -20,35 +21,43 @@ namespace Shift_System.Application.Features.Products.Queries
             PageNumber = pageNumber;
             PageSize = pageSize;
         }
-
     }
+
     internal class GetAllProductsQueryWithPaginationHandler : IRequestHandler<GetAllProductsQueryWithPagination, PaginatedResult<GetAllProductsDto>>
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
+        private readonly string _baseUrl;
 
-        public GetAllProductsQueryWithPaginationHandler(IUnitOfWork unitOfWork, IMapper mapper)
+        public GetAllProductsQueryWithPaginationHandler(IUnitOfWork unitOfWork, IMapper mapper, IConfiguration configuration)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
+            _baseUrl = configuration["BaseUIUrl"]; // appsettings.json dosyasından BaseUIUrl değerini alıyoruz
         }
 
         public async Task<PaginatedResult<GetAllProductsDto>> Handle(GetAllProductsQueryWithPagination query, CancellationToken cancellationToken)
         {
-            var _shifts = await _unitOfWork.Repository<Product>().Entities
-        .OrderBy(x => x.CreatedDate)
-        .ProjectTo<GetAllProductsDto>(_mapper.ConfigurationProvider)
-        .ToPaginatedListAsync(query.PageNumber, query.PageSize, cancellationToken);
+            var products = await _unitOfWork.Repository<Product>().Entities
+                .OrderBy(x => x.CreatedDate)
+                .ProjectTo<GetAllProductsDto>(_mapper.ConfigurationProvider)
+                .ToPaginatedListAsync(query.PageNumber, query.PageSize, cancellationToken);
+
+            // ProductImages'i tam URL ile güncelle
+            foreach (var product in products.Data)
+            {
+                product.ProductImages = product.ProductImages
+                    .Select(imageUrl => $"{_baseUrl}{imageUrl}")
+                    .ToList();
+            }
 
             return PaginatedResult<GetAllProductsDto>.SuccessAsync(
-                _shifts.Data,
-                _shifts.TotalCount,
-                _shifts.CurrentPage,
-                _shifts.PageSize,
+                products.Data,
+                products.TotalCount,
+                products.CurrentPage,
+                products.PageSize,
                 Messages.Data_Listed
             );
         }
-
     }
-
 }

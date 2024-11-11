@@ -39,9 +39,9 @@ namespace Shift_System_UI.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> DeleteProduct(Guid id)
+        public async Task<IActionResult> DeleteProduct(DeleteProductCommand command)
         {
-            var command = new DeleteProductCommand { Id = id };
+            //var command = new DeleteProductCommand { Id = id };
             command.UserId = Guid.Parse(_UserManager.GetUserAsync(User).Result.Id);
             var _resultdata = await _mediator.Send(command);
             return Json(_resultdata);

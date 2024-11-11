@@ -26,9 +26,8 @@ namespace Shift_System.WebAPI.Controllers
         }
 
         [HttpGet("GetProductsWithPage")]
-        public async Task<IActionResult> GetProductsWithPage(GetAllProductsQueryWithPagination queryWithPagination)
+        public async Task<IActionResult> GetProductsWithPage([FromQuery] GetAllProductsQueryWithPagination queryWithPagination)
         {
-            //var getAllProductsQuery = new GetAllProductsQueryWithPagination();
             var resultData = await _mediator.Send(queryWithPagination);
             return Ok(resultData);
         }
@@ -49,7 +48,6 @@ namespace Shift_System.WebAPI.Controllers
         }
 
         [HttpPost("UpdateProduct")]
-        [AllowAnonymous]
         public async Task<IActionResult> UpdateProduct([FromQuery] UpdateProductsCommand command)
         {
             var _result = await _mediator.Send(command);
