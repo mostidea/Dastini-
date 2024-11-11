@@ -38,6 +38,16 @@ namespace Shift_System_UI.Controllers
             return Json(_resultdata);
         }
 
+
+        [HttpGet]
+        public async Task<IActionResult> GetProductsById([FromQuery] GetProductsByIdQuery query)
+        {
+            var _result = await _mediator.Send(query);
+            return Json(_result);
+        }
+
+
+
         [HttpGet]
         public async Task<IActionResult> DeleteProduct(DeleteProductCommand command)
         {
@@ -46,6 +56,7 @@ namespace Shift_System_UI.Controllers
             var _resultdata = await _mediator.Send(command);
             return Json(_resultdata);
         }
+
 
 
     }

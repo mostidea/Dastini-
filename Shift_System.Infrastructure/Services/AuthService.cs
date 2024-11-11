@@ -76,58 +76,42 @@ namespace Shift_System.Infrastructure.Services
 
 
 
+
+        // Login ve diğer metodlar `GenerateToken` metodunu çağırarak token oluşturur
         public async Task<(int, string)> Login(LoginModel model)
         {
             var user = await _userManager.FindByNameAsync(model.Username);
+            if (user == null) return (0, Messages.User_Not_Found_TR);
 
-            if (user == null)
-            {
-                return (0, Messages.User_Not_Found_TR); // Kullanıcı bulunamadı
-            }
+            if (!user.Status) return (1, Messages.Account_Not_Activated_TR);
+            if (!await _userManager.CheckPasswordAsync(user, model.Password)) return (2, Messages.Password_Failed_TR);
 
-            // Kullanıcının hesabı aktif mi kontrol et
-            if (!user.Status)
-            {
-                return (1, Messages.Account_Not_Activated_TR); // Hesap aktif değil
-            }
-
-            if (!await _userManager.CheckPasswordAsync(user, model.Password))
-            {
-                return (2, Messages.Password_Failed_TR); // Şifre yanlış
-            }
-
-            // Kullanıcının iki faktörlü kimlik doğrulaması etkin mi kontrol et
             if (user.TwoFactorEnabled)
             {
-                string verificationCode = await _userManager.GenerateTwoFactorTokenAsync(user, "Email"); // Doğrulama sağlayıcısı
-                return (3, Messages.TwoFactor_Code_Sent_TR); // İki faktörlü kod gönderildi
+                string verificationCode = await _userManager.GenerateTwoFactorTokenAsync(user, "Email");
+                return (3, Messages.TwoFactor_Code_Sent_TR);
             }
 
-            // İki faktörlü kimlik doğrulama kapalıysa, token üret
             var userRoles = await _userManager.GetRolesAsync(user);
             var authClaims = new List<Claim>
-    {
-        new(ClaimTypes.NameIdentifier, user.Id),
-        new(ClaimTypes.Name, user.UserName),
-        new(ClaimTypes.Email, user.Email),
-        new(ClaimTypes.GivenName, user.FullName),
-        new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
-    };
-
-            foreach (var userRole in userRoles)
             {
-                authClaims.Add(new(ClaimTypes.Role, userRole));
-            }
+                new(ClaimTypes.NameIdentifier, user.Id),
+                new(ClaimTypes.Name, user.UserName),
+                new(ClaimTypes.Email, user.Email),
+                new(ClaimTypes.GivenName, user.FullName),
+                new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
+            };
+            authClaims.AddRange(userRoles.Select(userRole => new Claim(ClaimTypes.Role, userRole)));
 
             string token = GenerateToken(authClaims);
-            return (4, token); // Token oluşturuldu
+            return (4, token);
         }
 
-        private string GenerateToken(IEnumerable<Claim> claims)
-        {
-            // appsettings.json'dan TokenOptions değerlerini alma
-            var tokenOptions = _configuration.GetSection("TokenOptions").Get<TokenOptionsModel>();
 
+        // Token oluşturma metodu
+        public string GenerateToken(IEnumerable<Claim> claims)
+        {
+            var tokenOptions = _configuration.GetSection("TokenOptions").Get<TokenOptionsModel>();
             var authSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(tokenOptions.SecurityKey));
             var tokenDescriptor = new SecurityTokenDescriptor
             {
@@ -142,8 +126,6 @@ namespace Shift_System.Infrastructure.Services
             var token = tokenHandler.CreateToken(tokenDescriptor);
             return tokenHandler.WriteToken(token);
         }
-
-
 
 
 

@@ -76,6 +76,56 @@
 
 
 
+<div class="modal fade" id="productEditModal" tabindex="-1" role="dialog" aria-labelledby="productEditModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="productEditModalLabel">Ürün Düzenle</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="productEditForm">
+                    <div class="mb-3">
+                        <label for="productName" class="form-label">Ürün Adı</label>
+                        <input type="text" class="form-control" id="productName" name="productName" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="productStock" class="form-label">Stok</label>
+                        <input type="number" class="form-control" id="productStock" name="productStock" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="productPrice" class="form-label">Fiyat</label>
+                        <input type="text" class="form-control" id="productPrice" name="productPrice" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="productStatus" class="form-label">Durum</label>
+                        <select class="form-select" id="productStatus" name="productStatus">
+                            <option value="true">Aktif</option>
+                            <option value="false">Pasif</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="productDescription" class="form-label">Açıklama</label>
+                        <textarea class="form-control" id="productDescription" name="productDescription" rows="3"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="productImages" class="form-label">Görseller</label>
+                        <div id="productImages" class="d-flex flex-wrap gap-2">
+                            <!-- Görseller burada gösterilecek -->
+                        </div>
+                    </div>
+                    <div class="text-end">
+                        <button type="submit" class="btn btn-primary">Kaydet</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
 <div class="card shadow-lg rounded-4">
     <div class="card-header text-white d-flex justify-content-between align-items-center">
         <h5 class="card-title mb-0">Ürünler <i class="fas fa-cube"></i></h5>
@@ -192,5 +242,44 @@
 
 
 @section Scripts {
+        <script type="text/javascript">
+        function loadProductEditModal(productId) {
+            $.ajax({
+                url: '/Products/GetProductsById', // Controller'daki GetProductsById API endpoint'ine gidiyor
+                type: 'GET',
+                data: { id: productId },
+                success: function (response) {
+                    if (response && response.success) {
+                        const product = response.data[0];
+
+                        $('#productName').val(product.Name);
+                        $('#productStock').val(product.stock);
+                        $('#productPrice').val(product.price);
+                        $('#productStatus').val(product.status);
+                        $('#productDescription').val(product.description);
+
+                        // Görselleri modal içinde listeleme
+                        $('#productImages').empty();
+                        if (product.productImages && product.productImages.length > 0) {
+                            product.productImages.forEach(imageUrl => {
+                                $('#productImages').append(`<img src="${imageUrl}" width="50" height="50" class="me-2" />`);
+                            });
+                        } else {
+                            $('#productImages').append('<span>Görsel Yok</span>');
+                        }
+
+                        // Modalı göster
+                        $('#productEditModal').modal('show');
+                    } else {
+                        alert(response.message || 'Ürün bilgileri alınamadı.');
+                    }
+                },
+                error: function () {
+                    alert('Bir hata oluştu.');
+                }
+            });
+        }
+
+    </script>
     <script src="~/js/products/index.js"></script>
 }

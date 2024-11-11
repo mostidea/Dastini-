@@ -41,6 +41,7 @@ namespace Shift_System.WebAPI.Controllers
         }
 
         [HttpGet("GetProductsById")]
+        [AllowAnonymous]
         public async Task<IActionResult> GetProductsById([FromQuery] GetProductsByIdQuery query)
         {
             var _result = await _mediator.Send(query);
