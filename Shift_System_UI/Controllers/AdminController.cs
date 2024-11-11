@@ -188,10 +188,10 @@ namespace Shift_System_UI.Controllers
 
         private void AddFolderPermissions(string folderPath, string user, FileSystemRights rights)
         {
-            DirectoryInfo directoryInfo = new DirectoryInfo(folderPath);
+            DirectoryInfo directoryInfo = new(folderPath);
             DirectorySecurity directorySecurity = directoryInfo.GetAccessControl();
 
-            FileSystemAccessRule accessRule = new FileSystemAccessRule(
+            FileSystemAccessRule accessRule = new(
                 user,
                 rights,
                 InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit,
@@ -205,10 +205,10 @@ namespace Shift_System_UI.Controllers
 
         private void RemoveFolderPermissions(string folderPath, string user)
         {
-            DirectoryInfo directoryInfo = new DirectoryInfo(folderPath);
+            DirectoryInfo directoryInfo = new(folderPath);
             DirectorySecurity directorySecurity = directoryInfo.GetAccessControl();
 
-            FileSystemAccessRule accessRule = new FileSystemAccessRule(
+            FileSystemAccessRule accessRule = new(
                 user,
                 FileSystemRights.Modify,
                 InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit,

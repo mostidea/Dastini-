@@ -32,7 +32,7 @@ namespace Shift_System.Infrastructure.Services
                 UserName = superAdminSettings["Username"],
                 Email = superAdminSettings["Email"],
                 PhoneNumber = superAdminSettings["Phone"],
-                FullName = superAdminSettings["Name"] + superAdminSettings["Surname"]
+                FullName = superAdminSettings["Name"] + " " + superAdminSettings["Surname"]
             };
 
             // SuperAdmin kullanıcıyı kontrol et ve oluştur

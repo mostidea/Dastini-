@@ -176,13 +176,14 @@ namespace Shift_System_UI.Controllers
         [HttpGet]
         [AllowAnonymous]
         [Route("/Account/Login/")]
-        public IActionResult Login(string returnUrl = null)
+        public IActionResult Login()
         {
-            if (!string.IsNullOrEmpty(returnUrl) && returnUrl.Length > 2000)
-            {
-                return RedirectToAction("Index", "Home");
-            }
-            ViewData["ReturnUrl"] = returnUrl;
+            //string returnUrl = null
+            //if (!string.IsNullOrEmpty(returnUrl) && returnUrl.Length > 2000)
+            //{
+            //    return RedirectToAction("Index", "Home");
+            //}
+            //ViewData["ReturnUrl"] = returnUrl;
             return View();
         }
 

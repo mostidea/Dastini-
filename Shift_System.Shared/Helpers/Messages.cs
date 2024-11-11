@@ -2,7 +2,8 @@
 {
     public static class Messages
     {
-
+        public const string Sub_Category_Not_Found = "Alt kategori bulunamadı!";
+        public const string Data_Fetched = "Veriler getirildi!";
         public const string Permissions_Removed_Successfully = "İzinler başarıyla kaldırıldı!";
         public const string Permissions_Added_Successfully = "İzinler başarıyla eklendi!";
         public const string Invalid_Payment_Type_TR = "Geçersiz ödeme yöntemi!";
@@ -13,7 +14,7 @@
         public const string All_Users_DeActive = "Tüm kullanıcılar başarıyla pasif yapıldı!";
         public const string All_User_Roles_Deleted = "Tüm kullanıcılara ait roller başarıyla kaldırıldı!";
         public const string User_Verification_Error_TR = "Kullanıcı doğrulama hatası!";
-        public const string Account_Not_Activated_TR = "Hesabınız aktif değil. Lütfen destek ile iletişime geçin!";
+        public const string Account_Not_Activated_TR = "Hesabınız aktif değil!";
         public const string Phone_Already_Exists_TR = "Bu telefon numarası zaten kullanılıyor!";
         public const string Email_Already_Exists_TR = "E-Mail zaten kayıtlı!";
         public const string Added_Success_TR = "Ekleme işlemi başarılı!";
@@ -23,8 +24,6 @@
         public const string Deleted_Success_TR = "Silme işlemi başarılı!";
         public const string Deleted_Failed_TR = "Kayıt silinemedi!";
         public const string Data_Not_Found_TR = "Kayıt bulunamadı!";
-
-
         public const string Invalid_TwoFactor_Code_TR = "Doğrulama kodu yanlış";
         public const string TwoFactor_Code_Sent_TR = "Doğrulama kodu gönderildi";
         public const string Role_User_Created_Failed_TR = "Rol ve kullanıcı oluşturulurken bir hata oluştu";
@@ -50,9 +49,9 @@
         public const string No_Files_Uploaded_TR = "Hiçbir dosya yüklenemedi";
         public const string All_Files_Uploaded_Success_TR = "Tüm dosyalar başarıyla yüklendi";
         public const string Some_Files_Failed_TR = "Bazı dosyalar yüklenemedi";
-        public const string Login_Failed_TR = "Kullanıcı | Şifre Yanlış";
+        public const string Login_Failed_TR = "Kullanıcı veya Şifre Yanlış";
         public const string Password_Failed_TR = "Şifre Yanlış";
-        public const string Token_Created_Success_TR = "Jeton Başarıyla Oluşturuldu";
+        public const string Token_Created_Success_TR = "Jeton başarıyla oluşturuldu";
         public const string User_Registered_Successfully_TR = "Kullanıcı başarıyla kaydedildi";
         public const string User_Registration_Failed_TR = "Kullanıcı kaydı başarısız";
         public const string Role_Assigned_Successfully_TR = "Rol başarıyla kullanıcıya atandı";
@@ -62,16 +61,15 @@
         public const string Invalid_Input_TR = "Geçersiz giriş";
         public const string Required_Field_Missing_TR = "Gerekli alan eksik";
         public const string Unexpected_Error_TR = "Beklenmeyen bir hata oluştu";
-        public const string Token_Could_Not_Be_Received_TR = "Jeton Alınamadı";
+        public const string Token_Could_Not_Be_Received_TR = "Jeton alınamadı";
         public const string Jwt_Token_Storage_Failed_TR = "Jwt Jetonu Saklama Başarısız Oldu";
-        public const string Teams_Listed_TR = "Takımlar Listelendi";
         public const string Data_Saved_Successfully_TR = "Veri başarıyla kaydedildi";
         public const string Data_Deletion_Confirmed_TR = "Veri silme işlemi onaylandı";
         public const string Operation_Failed_TR = "İşlem başarısız oldu";
         public const string Operation_Success_TR = "İşlem başarıyla tamamlandı";
         public const string New_Message_Notification_TR = "Yeni Mesaj Bildirimi";
         public const string Api_Unauthorized_Access_TR = "Yetkisiz Erişim";
-        public const string Api_Resource_Not_Found_TR = "Kaynak Bulunamadı";
+        public const string Api_Resource_Not_Found_TR = "Kaynak bulunamadı";
         public const string Api_Bad_Request_TR = "Geçersiz İstek";
         public const string Api_Internal_Server_Error_TR = "Sunucu hatası oluştu";
         public const string Api_Forbidden_TR = "Erişim reddedildi";

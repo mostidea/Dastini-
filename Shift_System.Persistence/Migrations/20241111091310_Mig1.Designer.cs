@@ -12,7 +12,7 @@ using Shift_System.Persistence.Contexts;
 namespace Shift_System.Persistence.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20241108122655_Mig1")]
+    [Migration("20241111091310_Mig1")]
     partial class Mig1
     {
         /// <inheritdoc />

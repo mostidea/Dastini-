@@ -47,5 +47,6 @@ namespace Shift_System_UI.Controllers
             return Json(_resultdata);
         }
 
+
     }
 }

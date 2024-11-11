@@ -302,4 +302,5 @@
 });
 
 
- 
+//$('#AdminKullanıcılartable').DataTable();
+//$('#normalKullanıcılartable').DataTable();

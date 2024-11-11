@@ -65,7 +65,7 @@ namespace Shift_System.Application.Features.Shifts.Queries
                 paginatedList.TotalCount,
                 paginatedList.CurrentPage,
                 paginatedList.PageSize,
-                Messages.Teams_Listed_TR
+                Messages.Data_Listed
             );
         }
     }

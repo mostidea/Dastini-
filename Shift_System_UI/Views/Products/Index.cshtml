@@ -2,6 +2,13 @@
 @using Shift_System.Domain.Entities.Tables
 @model IEnumerable<GetAllProductsDto>
 
+<style>
+    .hover-zoom:hover {
+        transform: scale(2.0);
+    }
+</style>
+
+
 <!-- Ürün Ekleme Modal -->
 <div class="modal fade" id="addProductModal" tabindex="-1" role="dialog" aria-labelledby="addProductModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
@@ -89,7 +96,7 @@
                 <thead>
                     <tr>
                         <th>Seç</th>
-                        <th>Görseller</th>
+                        <th> Görseller</th>
                         <th>Ürün Adı</th>
                         <th>Stok</th>
                         <th>Fiyat</th>
@@ -113,7 +120,7 @@
                                     {
                                         @foreach (var imageUrl in product.ProductImages)
                                         {
-                                            <img src="@imageUrl" width="50" height="50" style="margin-right: 5px;" />
+                                            <img class="hover-zoom" src="@imageUrl" width="40" height="40" style="margin-right: 5px;" />
                                         }
                                     }
                                     else
@@ -138,8 +145,25 @@
                                 </td>
 
                                 <td>
-                                    @product.Description
+                                    @if (!string.IsNullOrEmpty(product.Description))
+                                    {
+                                        @if (product.Description.Length > 50) // 50 karakterden uzunsa kısalt
+                                        {
+                                            <span title="@product.Description">
+                                                @product.Description.Substring(0, 50)... <!-- İlk 50 karakteri göster -->
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            @product.Description <!-- Kısa açıklamayı olduğu gibi göster -->
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <span> - </span> <!-- Açıklama yoksa boş gösterim -->
+                                    }
                                 </td>
+
                                 <td>
                                     <div class="btn-group" role="group">
                                         <button type="button" class="btn btn-primary me-2" data-bs-toggle="modal" data-bs-target="#productEditModal" onclick="loadProductEditModal('@product.Id')">

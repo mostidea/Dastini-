@@ -45,7 +45,7 @@ namespace Shift_System.Application.Features.Shifts.Queries
                 _shifts.TotalCount,
                 _shifts.CurrentPage,
                 _shifts.PageSize,
-                Messages.Teams_Listed_TR
+                Messages.Data_Listed
             );
         }
 

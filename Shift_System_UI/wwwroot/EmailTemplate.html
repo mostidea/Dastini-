@@ -17,7 +17,7 @@
 
         .container {
             max-width: 600px;
-            margin: 20px auto;
+            margin: 10px auto;
             padding: 0;
             background-color: #ffffff;
             border-radius: 8px;
@@ -27,15 +27,15 @@
 
         .header {
             background-color: #4CAF50;
-            padding: 20px;
+            padding: 10px;
             text-align: center;
             color: #ffffff;
-            font-size: 24px;
+            font-size: 17px;
             font-weight: bold;
         }
 
         .content {
-            padding: 20px;
+            padding: 5px;
             font-size: 16px;
             color: #555;
             text-align: center;
@@ -46,20 +46,20 @@
                 text-align: left;
             }
 
-        .button {
+        /*.button {
             display: inline-block;
-            padding: 10px 20px;
+            padding: 5px 3px;
             margin-top: 20px;
             background-color: #4CAF50;
             color: #ffffff;
             text-decoration: none;
             border-radius: 5px;
             font-size: 16px;
-        }
+        }*/
 
         .footer {
             background-color: #f9f9f9;
-            padding: 15px;
+            padding: 5px;
             font-size: 13px;
             color: #888;
             text-align: left;
@@ -70,7 +70,7 @@
             text-align: left;
             font-size: 14px;
             color: #555;
-            margin-top: 20px;
+            margin-top: 5px;
         }
 
         /* Responsive adjustments */
@@ -81,55 +81,50 @@
             }
 
             .header {
-                font-size: 20px;
-                padding: 15px;
+                font-size: 15px;
+                padding: 3px;
             }
 
             .content, .footer, .signature {
-                padding: 15px;
+                padding: 10px;
             }
 
             .button {
-                padding: 8px 16px;
+                padding: 3px 3px;
                 font-size: 14px;
             }
         }
     </style>
 </head>
 <body>
-    <center>
-        <div class="container">
-            <!-- Başlık Kısmı -->
-            <div class="header">
-                {{ Subject }}
-            </div>
-
-            <!-- İçerik Kısmı -->
-            <div class="content">
-                <p>Merhaba,</p>
-                <p>{{ Body }}</p>
-                <a href="{{ ActionLink }}" class="button">İşlemi Tamamla</a>
-       <br /> <br />
-                <p>Bu e-posta otomatik olarak gönderilmiştir, lütfen yanıtlamayın.</p>
-            </div>
-
-            <!-- İmza ve İletişim Bilgileri Kısmı -->
-            <div class="signature">
-                <p>Saygılarımızla,</p>
-                <p>{{ NameSurname }}</p>
-                <p>{{ Title }}</p>
-                <p>Telefon: {{ PhoneNumber }}</p>
-            </div>
-
-            &copy; 2024 COMPANY . Tüm hakları saklıdır.
-
-            <!-- Alt Bilgi Kısmı -->
-            <!--<div class="footer">
-    </div>-->
+    <!--<center>-->
+    <div class="container">
+        <!-- Başlık Kısmı -->
+        <div class="header">
+            {{ Subject }}
         </div>
-    </center>
+
+        <!-- İçerik Kısmı -->
+        <div class="content">
+            <p>Merhaba,</p>
+            <p>{{ Body }}</p>
+            <!--<a href="{{ ActionLink }}" class="button">İşlemi Tamamla</a>-->
+            <p><!--Bu e-posta otomatik olarak gönderilmiştir, lütfen yanıtlamayın.--></p>
+        </div>
+
+        <!-- İmza ve İletişim Bilgileri Kısmı -->
+        <div class="signature">
+            <p>Saygılarımızla,</p>
+            <p>{{ NameSurname }} / {{ Title }} </p>
+            <p>Telefon: {{ PhoneNumber }}  </p>
+        </div>
+
+        &copy; 2024 COMPANY . Tüm hakları saklıdır.
+
+        <!-- Alt Bilgi Kısmı -->
+        <!--<div class="footer">
+        </div>-->
+    </div>
+    <!--</center>-->
 </body>
 </html>
-                        
-                        
-                        

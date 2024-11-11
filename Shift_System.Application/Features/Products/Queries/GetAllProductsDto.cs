@@ -25,11 +25,14 @@ namespace Shift_System.Application.Features.Products.Queries
         public void Mapping(Profile profile)
         {
             profile.CreateMap<Product, GetAllProductsDto>()
-                   .ForMember(dest => dest.ProductImages, opt => opt.MapFrom(src => src.ProductImages.Select(pi => $"/Uploads/{pi.ImageUrl}")));
+                   .ForMember(dest => dest.ProductImages, opt => opt.MapFrom(src =>
+                       src.ProductImages
+                           .Where(pi => pi.IsDeleted != true) // Sadece IsDeleted=false olanları seç
+                           .Select(pi => $"/Uploads/{pi.ImageUrl}") // URL oluştur
+                   ));
         }
     }
 }
-
 
 
 

@@ -27,7 +27,7 @@ namespace Shift_System.Application.Features.Teams_Employees.Queries
                    .ProjectTo<GetAllTeams_EmployeesDto>(_mapper.ConfigurationProvider)
                    .ToListAsync(cancellationToken);
 
-            return await Result<List<GetAllTeams_EmployeesDto>>.SuccessAsync(_teamsEmp, Messages.Teams_Listed_TR);
+            return await Result<List<GetAllTeams_EmployeesDto>>.SuccessAsync(_teamsEmp, Messages.Data_Listed);
 
         }
     }
