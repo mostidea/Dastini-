@@ -1,5 +1,4 @@
 ﻿using MediatR;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Shift_System.Application.Features.Products.Commands;
 using Shift_System.Application.Features.Products.Queries;
@@ -9,7 +8,6 @@ namespace Shift_System.WebAPI.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [AllowAnonymous]
     public class ProductsController : ControllerBase
     {
         private readonly IMediator _mediator;
@@ -42,7 +40,6 @@ namespace Shift_System.WebAPI.Controllers
         }
 
         [HttpGet("GetProductsById")]
-        [AllowAnonymous]
         public async Task<IActionResult> GetProductsById([FromQuery] GetProductsByIdQuery query)
         {
             var _result = await _mediator.Send(query);
