@@ -186,3 +186,57 @@ $(document).ready(function () {
         });
     });
 });
+
+
+
+
+
+
+function setShowCaseImage(button) {
+    const url = button.getAttribute("data-url"); // Silme URL'sini al
+
+    swal({
+        title: "Onayla",
+        text: "Bu resmi vitrin görseli yapmak istiyor musunuz?",
+        icon: "warning",
+        buttons: ["İptal", "Evet"],
+        dangerMode: false
+    }).then((isConfirmed) => {
+        if (isConfirmed) {
+            // Kullanıcı onay verdiyse AJAX isteğini gönder
+            fetch(url, {
+                method: 'GET'
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.succeeded) {
+                        swal({
+                            title: "Bilgi",
+                            text: data.message,
+                            icon: "success",
+                            button: "Tamam"
+                        }).then(() => {
+                            window.location.reload();
+                        });
+                    } else {
+                        swal({
+                            title: "Hata!",
+                            text: "Resim silinirken bir hata oluştu: " + data.message,
+                            icon: "error",
+                            button: "Tamam"
+                        });
+                    }
+                })
+                .catch(error => {
+                    console.error('Hata:', error);
+                    swal({
+                        title: "Hata!",
+                        text: "Beklenmeyen bir hata oluştu.",
+                        icon: "error",
+                        button: "Tamam"
+                    });
+                });
+        }
+    });
+}
+

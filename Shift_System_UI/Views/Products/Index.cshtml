@@ -168,11 +168,10 @@
                                 <td>
                                     @if (product.ProductImages.Any())
                                     {
-                                        <span>  @product.ProductImages.Count() adet  </span>
-                                        @*    @foreach (var imageUrl in product.ProductImages)
-                            {
-                            <img class="hover-zoom" src="@imageUrl.ImageUrl" width="40" height="40" style="margin-right: 5px;" />
-                            } *@
+                                        @foreach (var imageUrl in product.ProductImages.Where(x => x.ShowCase == true))
+                                        {
+                                            <img class="hover-zoom" src="@imageUrl.ImageUrl" width="40" height="40" style="margin-right: 5px;" />
+                                        }
                                     }
                                     else
                                     {

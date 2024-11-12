@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Shift_System.Application.Features.Products.Commands;
 using Shift_System.Application.Features.Products.Queries;
@@ -8,6 +9,7 @@ namespace Shift_System.WebAPI.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [AllowAnonymous]
     public class ProductsController : ControllerBase
     {
         private readonly IMediator _mediator;
@@ -67,6 +69,15 @@ namespace Shift_System.WebAPI.Controllers
             var _resultdata = await _mediator.Send(command);
             return Ok(_resultdata);
         }
+
+
+        [HttpGet("SetShowCaseCommand")]
+        public async Task<IActionResult> SetShowCaseCommand([FromQuery] SetShowCaseCommand command)
+        {
+            var _resultdata = await _mediator.Send(command);
+            return Ok(_resultdata);
+        }
+
 
     }
 }

@@ -45,6 +45,7 @@ namespace Shift_System.Application.Features.Products.Queries
                 product.ProductImages = product.ProductImages
                     .Select(image => new ProductImageDto
                     {
+                        ShowCase = image.ShowCase,
                         Id = image.Id, // Id'yi aynen tut
                         ImageUrl = $"{_baseUrl}{image.ImageUrl}" // Base URL ile tam yolu oluştur
                     })

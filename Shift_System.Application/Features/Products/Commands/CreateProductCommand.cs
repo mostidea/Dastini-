@@ -25,6 +25,7 @@ namespace Shift_System.Application.Features.Products.Commands
     {
         private readonly IUnitOfWork _unitOfWork;
         private static readonly string[] AllowedImageExtensions = { ".jpg", ".jpeg", ".png", ".gif", ".bmp", ".tiff", ".webp", ".svg", ".ico" };
+        private const int MaxImageCount = 8; // Maksimum resim sayısı
 
         public CreateProductCommandHandler(IUnitOfWork unitOfWork)
         {
@@ -44,7 +45,6 @@ namespace Shift_System.Application.Features.Products.Commands
             var productNameExists = _unitOfWork.Repository<Product>().Entities.Any(x => x.Name == command.Name && x.IsDeleted != true);
             if (productNameExists)
             {
-                //return Result<Guid>.Failure("Bu isimde zaten bir ürün mevcut.");
                 return Result<Guid>.Failure(Messages.Data_Already_Exists);
             }
 
@@ -61,9 +61,18 @@ namespace Shift_System.Application.Features.Products.Commands
             };
             await _unitOfWork.Repository<Product>().AddAsync(product);
 
-            // Resim dosyalarını kaydetme
+            // Mevcut resim sayısını kontrol etme (sadece IsDeleted == false olanları sayar)
+            int existingImageCount = _unitOfWork.Repository<ProductImage>().Entities
+                .Count(x => x.ProductId == product.Id && x.IsDeleted != true);
+            int remainingImageSlots = MaxImageCount - existingImageCount;
+
             if (command.ImageUrls != null && command.ImageUrls.Any())
             {
+                if (command.ImageUrls.Count > remainingImageSlots)
+                {
+                    return Result<Guid>.Failure($"Toplam resim sayısı en fazla '{MaxImageCount}' olabilir. Kalan hak : {remainingImageSlots}");
+                }
+
                 var uploadFolderPath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System_UI", "wwwroot", "Uploads");
                 Directory.CreateDirectory(uploadFolderPath);
 

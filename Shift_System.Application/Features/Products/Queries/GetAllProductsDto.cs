@@ -8,6 +8,7 @@ namespace Shift_System.Application.Features.Products.Queries
     {
         public Guid Id { get; set; }
         public string ImageUrl { get; set; }
+        public bool ShowCase { get; set; }
     }
 
     public class GetAllProductsDto : IMapFrom<Product>
@@ -32,6 +33,7 @@ namespace Shift_System.Application.Features.Products.Queries
                            .Where(pi => pi.IsDeleted != true) // Sadece IsDeleted=false olanları seç
                            .Select(pi => new ProductImageDto
                            {
+                               ShowCase = pi.Showcase ?? false,
                                Id = pi.Id, // Id alanını ekle
                                ImageUrl = $"/Uploads/{pi.ImageUrl}" // URL oluştur
                            })

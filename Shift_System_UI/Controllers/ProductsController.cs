@@ -76,5 +76,11 @@ namespace Shift_System_UI.Controllers
             return Json(_resultdata);
         }
 
+        [HttpGet]
+        public async Task<IActionResult> SetShowCaseCommand([FromQuery] SetShowCaseCommand command)
+        {
+            var _resultdata = await _mediator.Send(command);
+            return Ok(_resultdata);
+        }
     }
 }

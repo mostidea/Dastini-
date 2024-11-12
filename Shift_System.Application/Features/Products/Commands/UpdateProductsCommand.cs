@@ -22,6 +22,7 @@ namespace Shift_System.Application.Features.Products.Commands
     {
         private readonly IUnitOfWork _unitOfWork;
         private static readonly string[] AllowedImageExtensions = { ".jpg", ".jpeg", ".png", ".gif", ".bmp", ".tiff", ".webp", ".svg", ".ico" };
+        private const int MaxImageCount = 8; // Maksimum resim sayısı
 
         public UpdateProductsCommandHandler(IUnitOfWork unitOfWork)
         {
@@ -46,6 +47,17 @@ namespace Shift_System.Application.Features.Products.Commands
                 if (!subCategoryExists)
                 {
                     return Result<Guid>.Failure(Messages.Invalid_ID_TR);
+                }
+
+                // Mevcut resim sayısını kontrol etme (sadece IsDeleted == false olanları sayar)
+                int existingImageCount = _unitOfWork.Repository<ProductImage>().Entities
+                    .Count(x => x.ProductId == _products.Id && x.IsDeleted != true);
+                int remainingImageSlots = MaxImageCount - existingImageCount;
+
+                // Yeni eklenen resimlerle toplamın 7'yi aşmaması için kontrol
+                if (command.ImageUrls != null && command.ImageUrls.Count > remainingImageSlots)
+                {
+                    return Result<Guid>.Failure($"Toplam resim sayısı en fazla '{MaxImageCount}' olabilir. Kalan hak : {remainingImageSlots}");
                 }
 
                 // Resim dosyalarını kaydetme ve ProductImages tablosuna yeni kayıt ekleme
