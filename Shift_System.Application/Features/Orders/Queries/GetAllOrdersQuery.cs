@@ -49,6 +49,7 @@ namespace Shift_System.Application.Features.Orders.Queries
     {
         public Guid Id { get; set; }
         public string ImageUrl { get; set; }
+        public bool Showcase { get; set; }
     }
 
     public record GetAllOrdersQuery : IRequest<Result<List<GetAllOrdersDto>>>
@@ -94,6 +95,7 @@ namespace Shift_System.Application.Features.Orders.Queries
                         .Select(image => new ProductImageDto
                         {
                             Id = image.Id,
+                            Showcase = image.Showcase,
                             ImageUrl = $"{_baseUrl}{image.ImageUrl}" // Tam URL'yi oluştur
                         })
                         .ToList();

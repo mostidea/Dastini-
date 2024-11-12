@@ -29,8 +29,6 @@ namespace Shift_System.WebAPI.Controllers
         }
 
 
-
-
         [HttpGet("GetOrders")]
         public async Task<IActionResult> GetOrders()
         {
