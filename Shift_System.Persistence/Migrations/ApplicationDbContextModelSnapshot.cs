@@ -545,6 +545,12 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<bool?>("IsDeleted")
                         .HasColumnType("bit");
 
+                    b.Property<bool?>("IsPaid")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Merchant_oid")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<Guid>("PaymentMethodId")
                         .HasColumnType("uniqueidentifier");
 
@@ -778,6 +784,9 @@ namespace Shift_System.Persistence.Migrations
 
                     b.Property<Guid>("ProductId")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool?>("Showcase")
+                        .HasColumnType("bit");
 
                     b.Property<bool?>("Status")
                         .HasColumnType("bit");
