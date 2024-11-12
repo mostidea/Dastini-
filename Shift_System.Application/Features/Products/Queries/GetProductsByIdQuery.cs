@@ -43,8 +43,12 @@ namespace Shift_System.Application.Features.Products.Queries
             foreach (var product in _products)
             {
                 product.ProductImages = product.ProductImages
-                    .Select(imageUrl => $"{_baseUrl}{imageUrl}")
-                   .ToList();
+                    .Select(image => new ProductImageDto
+                    {
+                        Id = image.Id, // Id'yi aynen tut
+                        ImageUrl = $"{_baseUrl}{image.ImageUrl}" // Base URL ile tam yolu oluştur
+                    })
+                    .ToList();
             }
 
             return await Result<List<GetAllProductsDto>>.SuccessAsync(_products, Messages.Data_Fetched);

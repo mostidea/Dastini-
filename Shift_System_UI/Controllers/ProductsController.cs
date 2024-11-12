@@ -38,18 +38,20 @@ namespace Shift_System_UI.Controllers
             return Json(_resultdata);
         }
 
-
         [HttpGet]
         public async Task<IActionResult> GetProductsById(GetProductsByIdQuery query)
         {
-            var _subCategorylist = _unitOfWork.Repository<SubCategory>().Entities.ToList();
-            ViewBag.SubCategoryList = _subCategorylist;
-            var _result = await _mediator.Send(query);
-            return View(_result.Data.FirstOrDefault());
+            var userid = Guid.Parse(_UserManager.GetUserAsync(User).Result.Id);
+            var productControl = _unitOfWork.Repository<Product>().Entities.Where(x => x.CreatedBy == userid).ToList().Count();
+            if (productControl != 0)
+            {
+                var _subCategorylist = _unitOfWork.Repository<SubCategory>().Entities.ToList();
+                ViewBag.SubCategoryList = _subCategorylist;
+                var _result = await _mediator.Send(query);
+                return View(_result.Data.FirstOrDefault());
+            }
+            return Redirect("/Auth/AccessDenied/");
         }
-
-
-
 
         [HttpGet]
         public async Task<IActionResult> DeleteProduct(DeleteProductCommand command)
@@ -60,7 +62,19 @@ namespace Shift_System_UI.Controllers
             return Json(_resultdata);
         }
 
+        [HttpPost]
+        public async Task<IActionResult> UpdateProduct([FromForm] UpdateProductsCommand command)
+        {
+            var _result = await _mediator.Send(command);
+            return Json(_result);
+        }
 
+        [HttpGet]
+        public async Task<IActionResult> DeleteProductImage([FromQuery] DeleteProductImageCommand command)
+        {
+            var _resultdata = await _mediator.Send(command);
+            return Json(_resultdata);
+        }
 
     }
 }

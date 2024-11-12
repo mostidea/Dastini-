@@ -42,7 +42,11 @@ namespace Shift_System.Application.Features.Products.Queries
             foreach (var product in products)
             {
                 product.ProductImages = product.ProductImages
-                    .Select(imageUrl => $"{_baseUrl}{imageUrl}")
+                    .Select(image => new ProductImageDto
+                    {
+                        Id = image.Id, // Mevcut Id'yi koruyoruz
+                        ImageUrl = $"{_baseUrl}{image.ImageUrl}" // Base URL ile tam URL oluşturuyoruz
+                    })
                     .ToList();
             }
 

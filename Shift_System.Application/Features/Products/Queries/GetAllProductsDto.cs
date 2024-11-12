@@ -4,6 +4,12 @@ using Shift_System.Domain.Entities.Tables;
 
 namespace Shift_System.Application.Features.Products.Queries
 {
+    public class ProductImageDto
+    {
+        public Guid Id { get; set; }
+        public string ImageUrl { get; set; }
+    }
+
     public class GetAllProductsDto : IMapFrom<Product>
     {
         public string Name { get; set; }
@@ -12,15 +18,11 @@ namespace Shift_System.Application.Features.Products.Queries
         public float Price { get; set; }
         public bool? Status { get; set; }
         public bool? IsDeleted { get; set; }
-
-        // Ürün ID
         public Guid Id { get; set; }
-
-        // SubCategory ile ilişki
         public Guid SubCategoryId { get; set; }
 
         // Görsellerin tam URL'leri
-        public List<string> ProductImages { get; set; } = new List<string>();
+        public List<ProductImageDto> ProductImages { get; set; } = new List<ProductImageDto>();
 
         public void Mapping(Profile profile)
         {
@@ -28,7 +30,11 @@ namespace Shift_System.Application.Features.Products.Queries
                    .ForMember(dest => dest.ProductImages, opt => opt.MapFrom(src =>
                        src.ProductImages
                            .Where(pi => pi.IsDeleted != true) // Sadece IsDeleted=false olanları seç
-                           .Select(pi => $"/Uploads/{pi.ImageUrl}") // URL oluştur
+                           .Select(pi => new ProductImageDto
+                           {
+                               Id = pi.Id, // Id alanını ekle
+                               ImageUrl = $"/Uploads/{pi.ImageUrl}" // URL oluştur
+                           })
                    ));
         }
     }
