@@ -9,7 +9,6 @@ namespace Shift_System.WebAPI.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [AllowAnonymous]
     public class ProductsController : ControllerBase
     {
         private readonly IMediator _mediator;
@@ -21,7 +20,9 @@ namespace Shift_System.WebAPI.Controllers
         [HttpGet("GetProducts")]
         public async Task<IActionResult> GetProducts()
         {
+            var _UserId = Guid.Parse(HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value);
             var getAllProductsQuery = new GetAllProductsQuery();
+            getAllProductsQuery.UserId = _UserId;
             var resultData = await _mediator.Send(getAllProductsQuery);
             return Ok(resultData);
         }
@@ -44,6 +45,7 @@ namespace Shift_System.WebAPI.Controllers
         [HttpGet("GetProductsById")]
         public async Task<IActionResult> GetProductsById([FromQuery] GetProductsByIdQuery query)
         {
+            query.UserId = Guid.Parse(HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value);
             var _result = await _mediator.Send(query);
             return Ok(_result);
         }
@@ -70,14 +72,12 @@ namespace Shift_System.WebAPI.Controllers
             return Ok(_resultdata);
         }
 
-
         [HttpGet("SetShowCaseCommand")]
         public async Task<IActionResult> SetShowCaseCommand([FromQuery] SetShowCaseCommand command)
         {
             var _resultdata = await _mediator.Send(command);
             return Ok(_resultdata);
         }
-
 
     }
 }

@@ -13,7 +13,6 @@ namespace Shift_System.Application.Features.Orders.Commands
         [JsonIgnore]
         public string UserId { get; set; } = string.Empty;
 
-        [JsonIgnore]
         public Guid PaymentMethodId { get; set; }
 
         public List<CreateOrderDetailDto>? OrderDetails { get; set; } = new List<CreateOrderDetailDto>();

@@ -75,12 +75,12 @@
     @* sidebar_minimize *@
     <div class="wrapper ">
         <!-- Sidebar -->
-        <div class="sidebar" data-background-color="dark2">
+        <div class="sidebar" data-background-color="white">
             <div class="sidebar-logo">
                 <!-- Logo Header -->
-                <div class="logo-header" data-background-color="blue2">
+                <div class="logo-header" data-background-color="white">
                     <a href="#" class="logo">
-                        <img src="~/Tema/assets/img/kaiadmin/logo_light.svg"
+                        <img src="~/Tema/assets/img/kaiadmin/logo_dark.png"
                              alt="navbar brand"
                              class="navbar-brand"
                              height="20" />
@@ -130,8 +130,14 @@
                             <a id="apiBtn" href="#">
                                 <i class="fas fa-link"></i>
                                 <p>Servise Bağlan</p>
-                                @* <span class="badge badge-secondary">  1  </span> *@
-                                @* <i class="fas fa-angle-double-right"> </i> *@
+                                <span class="badge badge-secondary">  *  </span>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a id="apiBtn" href="/Products/List/">
+                                <i class="fas fa-shopping-cart"></i>
+                                <p>Siteye Git</p>
                             </a>
                         </li>
 
@@ -196,7 +202,6 @@
                                 </a>
                             </li>
                         }
-
                     </ul>
                 </div>
             </div>
@@ -205,8 +210,8 @@
 
         <div class="main-panel">
             <div class="main-header">
-                <!-- Navbar Header -->
-                <nav data-background-color="blue2" class="navbar navbar-header navbar-header-transparent navbar-expand-lg border-bottom">
+                <!-- blue2 -->
+                <nav data-background-color="white" class="navbar navbar-header navbar-header-transparent navbar-expand-lg border-bottom">
                     <div class="container-fluid">
                         <nav class="navbar navbar-header-left navbar-expand-lg navbar-form nav-search p-0 d-none d-lg-flex">
                             <div class="input-group">
@@ -233,6 +238,13 @@
                                 </ul>
                             </li>
 
+                            <!-- Sepetim Butonu -->
+                            <li class="nav-item">
+                                <a href="/Basket/Index" class="btn btn-outline-primary " style="margin-left: 10px;">
+                                    <i class="fas fa-shopping-cart"></i> Sepetim
+                                </a>
+                            </li>
+
                             <li class="nav-item topbar-user dropdown hidden-caret">
                                 <a class="dropdown-toggle profile-pic" data-bs-toggle="dropdown" href="#" aria-expanded="false">
                                     <div class="avatar-sm">
@@ -244,7 +256,6 @@
                                     </span>
                                 </a>
                                 <ul class="dropdown-menu dropdown-user animated fadeIn">
-                                    @* <div class="dropdown-user-scroll scrollbar-outer">  *@
                                     <li>
                                         <div class="user-box">
                                             <div class="avatar-lg">
@@ -255,14 +266,13 @@
                                                 <p style="font-size:small" class="">@usermail</p>
                                                 @if (isAdmin)
                                                 {
-                                                    <p style="font-size:small" class="">  Admin  </p>
+                                                    <p style="font-size:small" class="">Admin</p>
                                                 }
                                                 <button style="font-size:small" id="logoutbtn" class="btn btn-xs btn-secondary btn-sm">Çıkış Yap</button>
                                             </div>
                                         </div>
                                     </li>
                                 </ul>
-
                             </li>
 
                         </ul>

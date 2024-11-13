@@ -105,6 +105,4 @@ namespace Shift_System.Application.Features.Orders.Queries
             return await Result<List<GetAllOrdersDto>>.SuccessAsync(_getorders, Messages.Data_Listed);
         }
     }
-
-
 }

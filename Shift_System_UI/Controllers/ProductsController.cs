@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Shift_System.Application.Features.Products.Commands;
@@ -23,11 +24,10 @@ namespace Shift_System_UI.Controllers
         [HttpGet]
         public async Task<IActionResult> Index()
         {
-            var _subCategorylist = _unitOfWork.Repository<SubCategory>().Entities.ToList();
-            ViewBag.SubCategoryList = _subCategorylist;
-            var _getAllProductsQuery = new GetAllProductsQuery();
-            var _resultData = await _mediator.Send(_getAllProductsQuery);
-            return View(_resultData.Data); // Sadece `Data` kısmını `View`'ye gönderiyoruz
+            var userId = Guid.Parse((await _UserManager.GetUserAsync(User)).Id);
+            ViewBag.SubCategoryList = _unitOfWork.Repository<SubCategory>().Entities.ToList();
+            var resultData = await _mediator.Send(new GetAllProductsQuery { UserId = userId });
+            return View(resultData.Data);
         }
 
         [HttpPost]
@@ -41,22 +41,15 @@ namespace Shift_System_UI.Controllers
         [HttpGet]
         public async Task<IActionResult> GetProductsById(GetProductsByIdQuery query)
         {
-            var userid = Guid.Parse(_UserManager.GetUserAsync(User).Result.Id);
-            var productControl = _unitOfWork.Repository<Product>().Entities.Where(x => x.CreatedBy == userid).ToList().Count();
-            if (productControl != 0)
-            {
-                var _subCategorylist = _unitOfWork.Repository<SubCategory>().Entities.ToList();
-                ViewBag.SubCategoryList = _subCategorylist;
-                var _result = await _mediator.Send(query);
-                return View(_result.Data.FirstOrDefault());
-            }
-            return Redirect("/Auth/AccessDenied/");
+            query.UserId = Guid.Parse((await _UserManager.GetUserAsync(User)).Id);
+            ViewBag.SubCategoryList = _unitOfWork.Repository<SubCategory>().Entities.ToList();
+            var _result = await _mediator.Send(query);
+            return View(_result.Data?.FirstOrDefault());
         }
 
         [HttpGet]
         public async Task<IActionResult> DeleteProduct(DeleteProductCommand command)
         {
-            //var command = new DeleteProductCommand { Id = id };
             command.UserId = Guid.Parse(_UserManager.GetUserAsync(User).Result.Id);
             var _resultdata = await _mediator.Send(command);
             return Json(_resultdata);
@@ -82,5 +75,36 @@ namespace Shift_System_UI.Controllers
             var _resultdata = await _mediator.Send(command);
             return Ok(_resultdata);
         }
+
+
+
+
+
+
+
+
+
+        //////////////////////////////////////////////////////////////////////////////////////////////////////////////////// BURASI MARTKET BÖLÜMÜ
+        [AllowAnonymous]
+        [HttpGet]
+        public async Task<IActionResult> Details(GetProductsByIdQuery query)
+        {
+            query.UserId = Guid.Parse((await _UserManager.GetUserAsync(User)).Id);
+            query.IsMarket = true;
+            ViewBag.SubCategoryList = _unitOfWork.Repository<SubCategory>().Entities.ToList();
+            var _result = await _mediator.Send(query);
+            return View(_result.Data?.FirstOrDefault());
+        }
+
+
+        [HttpGet]
+        public async Task<IActionResult> List()
+        {
+            var userId = Guid.Parse((await _UserManager.GetUserAsync(User)).Id);
+            ViewBag.SubCategoryList = _unitOfWork.Repository<SubCategory>().Entities.ToList();
+            var resultData = await _mediator.Send(new GetAllProductsQuery { UserId = userId, IsMarket = true });
+            return View(resultData.Data);
+        }
+        //////////////////////////////////////////////////////////////////////////////////////////////////////////////////// BURASI MARTKET BÖLÜMÜ
     }
 }

@@ -1,0 +1,100 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Shift_System.Shared.Helpers;
+using Shift_System_UI.Models;
+
+namespace Shift_System_UI.Controllers
+{
+    public class BasketController : Controller
+    {
+        private const string BasketSessionKey = "Basket";
+
+
+        [HttpGet]
+        public IActionResult Index()
+        {
+            return View();
+        }
+        // Sepete ürün ekleme
+        [HttpPost]
+        public IActionResult AddToBasket(Guid productId, string productName, decimal price, int quantity = 1, string productimage = null)
+        {
+            var basket = HttpContext.Session.GetObjectFromJson<List<BasketItem>>(BasketSessionKey) ?? new List<BasketItem>();
+
+            var existingItem = basket.FirstOrDefault(i => i.ProductId == productId);
+            if (existingItem != null)
+            {
+                // Ürün zaten varsa, miktarı güncelle
+                existingItem.Quantity += quantity;
+            }
+            else
+            {
+                // Yeni bir ürün ekle
+                basket.Add(new BasketItem
+                {
+                    ImageUrl = productimage,
+                    ProductId = productId,
+                    ProductName = productName,
+                    Price = price,
+                    Quantity = quantity
+                });
+            }
+
+            HttpContext.Session.SetObjectAsJson(BasketSessionKey, basket);
+            return Json(new { success = true, message = "Ürün sepete eklendi!" });
+        }
+
+        // Sepetteki ürünleri listeleme
+        [HttpGet]
+        public IActionResult GetBasket()
+        {
+            var basket = HttpContext.Session.GetObjectFromJson<List<BasketItem>>(BasketSessionKey) ?? new List<BasketItem>();
+            return Json(new { success = true, data = basket });
+        }
+
+        // Sepetteki ürün miktarını güncelleme
+        [HttpPost]
+        public IActionResult UpdateQuantity(Guid productId, int quantity)
+        {
+            var basket = HttpContext.Session.GetObjectFromJson<List<BasketItem>>(BasketSessionKey);
+            if (basket == null)
+                return Json(new { success = false, message = "Sepetiniz boş." });
+
+            var item = basket.FirstOrDefault(i => i.ProductId == productId);
+            if (item != null)
+            {
+                item.Quantity = quantity;
+                HttpContext.Session.SetObjectAsJson(BasketSessionKey, basket);
+                return Json(new { success = true, message = "Ürün miktarı güncellendi." });
+            }
+
+            return Json(new { success = false, message = "Ürün bulunamadı." });
+        }
+
+        // Sepetten ürün silme
+        [HttpPost]
+        public IActionResult RemoveFromBasket(Guid productId)
+        {
+            var basket = HttpContext.Session.GetObjectFromJson<List<BasketItem>>(BasketSessionKey);
+            if (basket == null)
+                return Json(new { success = false, message = "Sepetiniz boş." });
+
+            var item = basket.FirstOrDefault(i => i.ProductId == productId);
+            if (item != null)
+            {
+                basket.Remove(item);
+                HttpContext.Session.SetObjectAsJson(BasketSessionKey, basket);
+                return Json(new { success = true, message = "Ürün sepetten kaldırıldı." });
+            }
+
+            return Json(new { success = false, message = "Ürün bulunamadı." });
+        }
+
+        // Sepeti tamamen boşaltma
+        [HttpPost]
+        public IActionResult ClearBasket()
+        {
+            HttpContext.Session.Remove(BasketSessionKey);
+            return Json(new { success = true, message = "Sepet temizlendi." });
+        }
+    }
+}

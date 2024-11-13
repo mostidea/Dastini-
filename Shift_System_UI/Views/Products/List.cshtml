@@ -1,0 +1,259 @@
+﻿@using Shift_System.Application.Features.Products.Queries
+@using Shift_System.Domain.Entities.Tables
+@model IEnumerable<GetAllProductsDto>
+
+@{
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<style>
+    .hover-zoom:hover {
+        transform: scale(1.1);
+    }
+</style>
+
+
+<!-- Product Section Begin -->
+<section class="product spad" style="margin-top:-75px">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3 col-md-5">
+                <div class="sidebar">
+                    <div class="sidebar__item">
+                        <h4>Filtreler</h4>
+                        <ul>
+                            @foreach (var item in ViewBag.SubCategoryList)
+                            {
+                                <li><a href="#">@item.Name</a></li>
+                            }
+                        </ul>
+                    </div>
+                    <div class="sidebar__item">
+                        <h4>Fiyat</h4>
+                        <div class="price-range-wrap">
+                            <div class="price-range ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content"
+                                 data-min="10" data-max="540">
+                                <div class="ui-slider-range ui-corner-all ui-widget-header"></div>
+                                <span tabindex="0" class="ui-slider-handle ui-corner-all ui-state-default"></span>
+                                <span tabindex="0" class="ui-slider-handle ui-corner-all ui-state-default"></span>
+                            </div>
+                            <div class="range-slider">
+                                <div class="price-input">
+                                    <input type="text" id="minamount">
+                                    <input type="text" id="maxamount">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sidebar__item sidebar__item__color--option">
+                        <h4>Colors</h4>
+                        <div class="sidebar__item__color sidebar__item__color--white">
+                            <label for="white">
+                                White
+                                <input type="radio" id="white">
+                            </label>
+                        </div>
+
+                    </div>
+                    <div class="sidebar__item">
+                        <h4>Popular Size</h4>
+                        <div class="sidebar__item__size">
+                            <label for="large">
+                                Large
+                                <input type="radio" id="large">
+                            </label>
+                        </div>
+                        <div class="sidebar__item__size">
+                            <label for="medium">
+                                Medium
+                                <input type="radio" id="medium">
+                            </label>
+                        </div>
+
+                    </div>
+                    <div class="sidebar__item">
+                        <div class="latest-product__text">
+                            <h4>Son Görüntülenenler</h4>
+                            <div class="latest-product__slider owl-carousel">
+                                @foreach (var item in Model)
+                                {
+                                    <div class="latest-prdouct__slider__item ">
+                                        <a href="#" class="latest-product__item ">
+                                            <div class="latest-product__item__pic">
+
+                                                @foreach (var item2 in item.ProductImages.Where(x => x.ShowCase == true))
+                                                {
+                                                    <img src="@item2.ImageUrl" alt="">
+                                                }
+                                            </div>
+                                            <div class="latest-product__item__text">
+                                                <h6>   @item.Name  </h6>
+                                                <span> @item.Price.ToString("F2") ₺  </span>
+                                            </div>
+                                        </a>
+                                    </div>
+                                }
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-9 col-md-7">
+                @*   <div class="product__discount">
+                <div class="section-title product__discount__title">
+                <h2>İndirimdekiler</h2>
+                </div>
+                <div class="row">
+                <div class="product__discount__slider owl-carousel">
+
+                @foreach (var item in Model)
+                {
+                <div class="col-lg-4">
+                <div class="product__discount__item">
+                <div class="product__discount__item__pic set-bg"
+                data-setbg="img/product/discount/pd-1.jpg">
+                <div class="product__discount__percent">-20%</div>
+                <ul class="product__item__pic__hover">
+                <li><a href="#"><i class="fa fa-heart"></i></a></li>
+                <li><a href="#"><i class="fa fa-retweet"></i></a></li>
+                <li><a href="#"><i class="fa fa-shopping-cart"></i></a></li>
+                </ul>
+                </div>
+                <div class="product__discount__item__text">
+                <span>Dried Fruit</span>
+                <h5><a href="#">  @item.Name  </a></h5>
+                <div class="product__item__price">$30.00 <span>  @item.Price TL  </span></div>
+                </div>
+                </div>
+                </div>
+                }
+                </div>
+                </div>
+                </div> *@
+
+
+                <div class="filter__item">
+                    <div class="row">
+                        <div class="col-lg-4 col-md-5">
+                            <div class="filter__sort">
+                                <span>Sıralama Ölçütü </span>
+                                <select>
+                                    <option value="0">A dan Z ye</option>
+                                    <option value="0">Z den A ya</option>
+                                    <option value="0">Fiyat artan</option>
+                                    <option value="0">Fiyat azalan</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4">
+                            <div class="filter__found">
+                                <h6><span>  16  </span> ürün listeleniyor</h6>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-3">
+                            <div class="filter__option">
+                                <span class="icon_grid-2x2"></span>
+                                <span class="icon_ul"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    @foreach (var item in Model)
+                    {
+                        <div class="col-lg-4 col-md-6 col-sm-6" id="btnProductid" data-id="@item.Id">
+                            <div class="product__item hover-zoom">
+                                @foreach (var image in item.ProductImages.Where(x => x.ShowCase == true))
+                                {
+                                    <div class="product__item__pic set-bg" data-setbg="@image.ImageUrl">
+
+                                        <ul class="product__item__pic__hover">
+                                            <li><a href="#"><i class="fa fa-heart"></i></a></li>
+                                            <li><a href="/Products/Details/@item.Id"><i class="fa fa-retweet"></i></a></li>
+                                            <li>
+                                                <a class="add-to-basket" data-imageurl="@image.ImageUrl" data-product-id="@item.Id"
+                                                   data-product-name="@item.Name"
+                                                   data-product-price="@item.Price"><i class="fa fa-shopping-cart"></i></a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                }
+                                <div class="product__item__text">
+                                    <h6><a href="#">  @item.Name  </a></h6>
+                                    <h5> @item.Price.ToString("F2") ₺ </h5>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+                <div class="product__pagination">
+                    <a href="#">1</a>
+                    <a href="#">2</a>
+                    <a href="#">3</a>
+                    <a href="#"><i class="fa fa-long-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+@section Scripts {
+    <script type="text/javascript">
+        $(document).ready(function () {
+            // Sepete ekle butonuna tıklandığında AJAX isteği gönder
+            $('.add-to-basket').on('click', function (e) {
+                e.preventDefault(); // Sayfa yenilenmesini engelle
+
+                // Ürün bilgilerini butondan al
+                var productId = $(this).data('product-id');
+                var productName = $(this).data('product-name');
+                var productPrice = $(this).data('product-price');
+                var productPrice = $(this).data('product-price');
+                var productImage = $(this).data('imageurl');
+
+                $.ajax({
+                    url: '/Basket/AddToBasket',
+                    type: 'POST',
+                    data: {
+                        productimage: productImage,
+                        productId: productId,
+                        productName: productName,
+                        price: productPrice,
+                        quantity: 1
+                    },
+                    success: function (response) {
+                        if (response.success) {
+                            // SweetAlert ile başarı mesajını göster
+                            swal({
+                                icon: 'success',
+                                title: 'Başarılı!',
+                                text: response.message,
+                                confirmButtonText: 'Tamam'
+                            });
+                        } else {
+                            // Başarısız durumlarda uyarı ver
+                            swal({
+                                icon: 'error',
+                                title: 'Hata!',
+                                text: 'Ürün sepete eklenemedi.',
+                                confirmButtonText: 'Tamam'
+                            });
+                        }
+                    },
+                    error: function () {
+                        swal({
+                            icon: 'error',
+                            title: 'Hata!',
+                            text: 'Bir hata oluştu, lütfen tekrar deneyin.',
+                            confirmButtonText: 'Tamam'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+}

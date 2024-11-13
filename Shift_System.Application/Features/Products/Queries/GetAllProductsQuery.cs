@@ -9,7 +9,11 @@ using Shift_System.Shared.Helpers;
 
 namespace Shift_System.Application.Features.Products.Queries
 {
-    public record GetAllProductsQuery : IRequest<Result<List<GetAllProductsDto>>>;
+    public record GetAllProductsQuery : IRequest<Result<List<GetAllProductsDto>>>
+    {
+        public Guid UserId { get; set; }
+        public bool IsMarket { get; set; }
+    }
 
     internal class GetAllProductsQueryHandler : IRequestHandler<GetAllProductsQuery, Result<List<GetAllProductsDto>>>
     {
@@ -26,27 +30,31 @@ namespace Shift_System.Application.Features.Products.Queries
 
         public async Task<Result<List<GetAllProductsDto>>> Handle(GetAllProductsQuery query, CancellationToken cancellationToken)
         {
-            var products = await _unitOfWork.Repository<Product>()
-                .Entities
-                //.Include(p => p.ProductImages) // ProductImages ilişkisini dahil ediyoruz
+            var productsQuery = _unitOfWork.Repository<Product>().Entities;
+
+            if (!query.IsMarket)
+            {
+                // ForShop false ise CreatedBy filtresini ekle
+                productsQuery = productsQuery.Where(x => x.CreatedBy == query.UserId);
+            }
+
+            var products = await productsQuery
                 .ProjectTo<GetAllProductsDto>(_mapper.ConfigurationProvider)
                 .ToListAsync(cancellationToken);
 
-            // Eğer ürün listesi boşsa "Kayıt bulunamadı" mesajı döndür
             if (products == null || !products.Any())
             {
                 return await Result<List<GetAllProductsDto>>.FailureAsync(Messages.Data_Not_Found_TR);
             }
 
-            // ProductImages'i tam URL ile güncelle
             foreach (var product in products)
             {
                 product.ProductImages = product.ProductImages
                     .Select(image => new ProductImageDto
                     {
                         ShowCase = image.ShowCase,
-                        Id = image.Id, // Mevcut Id'yi koruyoruz
-                        ImageUrl = $"{_baseUrl}{image.ImageUrl}" // Base URL ile tam URL oluşturuyoruz
+                        Id = image.Id,
+                        ImageUrl = $"{_baseUrl}{image.ImageUrl}"
                     })
                     .ToList();
             }
