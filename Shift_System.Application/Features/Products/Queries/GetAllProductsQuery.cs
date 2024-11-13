@@ -25,28 +25,25 @@ namespace Shift_System.Application.Features.Products.Queries
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
-            _baseUrl = configuration["BaseUIUrl"]; // appsettings.json dosyasından BaseApiUrl değerini alıyoruz
+            _baseUrl = configuration["BaseUIUrl"];
         }
 
         public async Task<Result<List<GetAllProductsDto>>> Handle(GetAllProductsQuery query, CancellationToken cancellationToken)
         {
             var productsQuery = _unitOfWork.Repository<Product>().Entities;
-
             if (!query.IsMarket)
             {
-                // ForShop false ise CreatedBy filtresini ekle
                 productsQuery = productsQuery.Where(x => x.CreatedBy == query.UserId);
             }
-
-            var products = await productsQuery
-                .ProjectTo<GetAllProductsDto>(_mapper.ConfigurationProvider)
-                .ToListAsync(cancellationToken);
-
+            else
+            {
+                productsQuery = productsQuery.Where(x => x.Status == true);
+            }
+            var products = await productsQuery.ProjectTo<GetAllProductsDto>(_mapper.ConfigurationProvider).ToListAsync(cancellationToken);
             if (products == null || !products.Any())
             {
                 return await Result<List<GetAllProductsDto>>.FailureAsync(Messages.Data_Not_Found_TR);
             }
-
             foreach (var product in products)
             {
                 product.ProductImages = product.ProductImages
@@ -58,8 +55,8 @@ namespace Shift_System.Application.Features.Products.Queries
                     })
                     .ToList();
             }
-
             return await Result<List<GetAllProductsDto>>.SuccessAsync(products, Messages.Data_Listed);
         }
+
     }
 }

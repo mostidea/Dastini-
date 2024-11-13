@@ -8,7 +8,6 @@ namespace Shift_System_UI.Controllers
     {
         private const string BasketSessionKey = "Basket";
 
-
         [HttpGet]
         public IActionResult Index()
         {
