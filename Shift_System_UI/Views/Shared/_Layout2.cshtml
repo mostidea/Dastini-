@@ -1,4 +1,37 @@
-﻿<!DOCTYPE html>
+﻿@using Shift_System.Domain.Entities.Tables
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<AppUser> SignInManager
+@inject UserManager<AppUser> UserManager
+
+@{
+    // Giriş yapan kullanıcının kimlik doğrulamasını kontrol edin
+    var user = await UserManager.GetUserAsync(User); // Kullanıcıyı al
+    string fullname = null;
+    string usermail = null;
+    string picturepath = null;
+    List<string> roles = new List<string>();
+    bool isSuperAdmin = false;
+    bool isAdmin = false;
+
+    if (user != null) // Eğer kullanıcı null değilse
+    {
+        fullname = user.FullName;
+        usermail = user.Email;
+        picturepath = user.Picture;
+        roles = (await UserManager.GetRolesAsync(user)).ToList(); // Rolleri al
+        isAdmin = roles.Contains("Admin");
+        isSuperAdmin = roles.Contains("SuperAdmin");
+    }
+    else
+    {
+        // // Eğer kullanıcı null ise, JavaScript ile yönlendir
+        // <script>
+        //     window.location.href = '/Products/List/';
+        // </script>
+    }
+}
+
+<!DOCTYPE html>
 <html lang="zxx">
 
 <head>
@@ -101,6 +134,12 @@
                     <div class="col-lg-6">
                         <div class="header__top__right">
                             <div class="header__top__right__social">
+
+                                @if (isAdmin || isSuperAdmin)
+                                {
+                                    <a class="btn btn-info text-white" href="/Home/Index/"> PANEL İŞLEMLERİ <i class="fa fa-cog"></i> </a>
+                                }
+
                                 <a href="#"><i class="fa fa-facebook"></i></a>
                                 <a href="#"><i class="fa fa-twitter"></i></a>
                                 <a href="#"><i class="fa fa-linkedin"></i></a>
@@ -115,9 +154,20 @@
                                     <li><a href="#">English</a></li>
                                 </ul>
                             </div>
-                            <div class="header__top__right__auth">
-                                <a href="#"><i class="fa fa-user"></i> Login</a>
-                            </div>
+
+                            @if (user != null)
+                            {
+                                <div class="header__top__right__auth">
+                                    <button id="logoutbtn" class="btn btn-danger"><i class="fa fa-sign-out"></i> Çıkış Yap</button>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="header__top__right__auth">
+                                    <a class="btn btn-success text-white" href="/Auth/Login_Market/"><i class="fa fa-user"></i> GİRİŞ YAP</a>
+                                </div>
+                            }
+
                         </div>
                     </div>
                 </div>
@@ -127,29 +177,36 @@
             <div class="row">
                 <div class="col-lg-3">
                     <div class="header__logo">
-                        <a href="./index.html"><img src="~/Tema2/img/logo.png" alt=""></a>
+                        <a href=""><img src="~/Tema2/img/logo.png" alt=""></a>
                     </div>
                 </div>
                 <div class="col-lg-6">
                     <nav class="header__menu">
                         <ul>
+                            @* class="active" *@
                             <li><a href="/Products/List/">Anasayfa</a></li>
-                            <li class="active"><a href="./shop-grid.html">Siparişlerim</a></li>
-                            <li>
-                                <a href="#">İşlemler</a>
-                                <ul class="header__menu__dropdown">
-                                    <li><a href="./shop-details.html">Adreslerim</a></li>
-                                    <li><a href="./shop-details.html">Siparişlerim</a></li>
-                                </ul>
-                            </li>
+                            
+                            @if (user != null)
+                            {
+                                <li><a href="/Orders/List/">SİPARİŞLERİM</a></li>
+
+                                <li>
+                                    <a href="#">HESABIM</a>
+                                    <ul class="header__menu__dropdown">
+                                        <li><a href="">Adreslerim</a></li>
+                                        <li><a href="">Profilim</a></li>
+                                    </ul>
+                                </li>
+                            }
+
                         </ul>
                     </nav>
                 </div>
                 <div class="col-lg-3">
                     <div class="header__cart">
                         <ul>
-                            <li><a href="/Products/Favourite/"><i class="fa fa-heart"></i> <span>1</span></a></li>
-                            <li><a href="/Basket/Index/"><i class="fa fa-shopping-bag"></i> <span>3</span></a></li>
+                            <li><a class="btn btn-outline-success" href="/Products/Favourite/">  <span>1</span>  <i class="fa fa-heart"></i>  </a></li>
+                            <li><a class="btn btn-outline-success" href="/Basket/Index/">  <span>3</span>  <i class="fa fa-shopping-bag"></i>   </a></li>
                         </ul>
                         <div class="header__cart__price">item: <span>   $150.00  </span></div>
                     </div>
@@ -186,8 +243,8 @@
                                     All Categories
                                     <span class="arrow_carrot-down"></span>
                                 </div>
-                                <input type="text" placeholder="What do yo u need?">
-                                <button type="submit" class="site-btn">SEARCH</button>
+                                <input type="text" placeholder="İstediğiniz nedir?">
+                                <button type="submit" class="btn btn-info">ARA</button>
                             </form>
                         </div>
                         <div class="hero__search__phone">
@@ -271,7 +328,7 @@
                         <p>Get E-mail updates about our latest shop and special offers.</p>
                         <form action="#">
                             <input type="text" placeholder="Mail adresiniz...">
-                            <button type="submit" class="site-btn">Kaydet</button>
+                            <button type="submit" class="btn btn-info">Kaydet</button>
                         </form>
                         <div class="footer__widget__social">
                             <a href="#"><i class="fa fa-facebook"></i></a>
@@ -310,6 +367,10 @@
     <script src="~/Tema2/js/main.js"></script>
 
     <script src="~/Tema/assets/js/plugin/sweetalert/sweetalert.min.js"></script>
+
+    <script src="~/tema/assets/js/plugin/bootstrap-notify/bootstrap-notify.min.js"></script>
+
+    <script src="~/js/layout.js"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
 </body>

@@ -1,9 +1,11 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Shift_System.Shared.Helpers;
 using Shift_System_UI.Models;
 
 namespace Shift_System_UI.Controllers
 {
+    [AllowAnonymous]
     public class BasketController : Controller
     {
         private const string BasketSessionKey = "Basket";

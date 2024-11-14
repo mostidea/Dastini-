@@ -2,34 +2,72 @@
     Layout = "~/Views/Shared/_Layout2.cshtml";
 }
 
+<!-- Ödeme Modalı -->
+<div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="paymentModalLabel">Ödeme İşlemi</h5>
+                @* <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button> *@
+            </div>
+            <div class="modal-body">
+                <!-- Ödeme iframe burada yüklenecek -->
+                <iframe id="paymentIframe" src="" style="width: 100%; height: 500px; border: none;"></iframe>
+            </div>
+            @*   <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+            </div> *@
+        </div>
+    </div>
+</div>
 
-<section class="shoping-cart spad" style="margin-top:-45px">
+<section class="shoping-cart spad" style="margin-top:-75px">
     <div class="container">
         <div class="row">
-            <div class="col-lg-12">
-                <div class="shoping__cart__table" id="basket-content">
-                    <!-- Sepet içeriği buraya AJAX ile yüklenecek -->
+            <div class="col-lg-8">
+                <div class="shoping__cart__table">
+                    <table style="color:black;font-size:large;" class="table">
+                        <thead>
+                            <tr>
+                                <th>Ürün</th>
+                                <th>Fiyat</th>
+                                <th>Adet</th>
+                                <th>Ara Toplam</th>
+                                <th> </th>
+                            </tr>
+                        </thead>
+                        <tbody id="basket-content">
+                            <!-- Sepet içeriği buraya AJAX ile JavaScript ile yüklenecek -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="col-lg-4 d-flex justify-content-end " style="margin-top:-45px">
+                <div class="shoping__checkout" style="width: 100%;">
+                    <h5 class="text-center">Ödeme Özeti</h5>
+                    <ul>
+                        <li>Alt Toplam <span id="subtotal">₺0.00</span></li>
+                        <li>Tutar <span id="total">₺0.00</span></li>
+                    </ul>
+                    <a href="#" id="btnPayment" class="btn btn-success">Ödemeyi Tamamla  ₺  </a>
                 </div>
             </div>
         </div>
+
         <div class="row mt-3" id="basket-actions">
             <div class="col-lg-12 d-flex justify-content-between">
-                <a href="#" class="primary-btn cart-btn">ALIŞVERİŞE DEVAM ET</a>
-                <button class="primary-btn cart-btn cart-btn-right" id="clear-basket">Sepeti Temizle</button>
+                <a href="/Products/List/" class="btn btn-info cart-btn">ALIŞVERİŞE DEVAM ET</a>
+                <button class="btn btn-info cart-btn cart-btn-right" id="clear-basket">Sepeti Temizle</button>
             </div>
         </div>
     </div>
 </section>
 
-
-
-
 @section Scripts {
     <script src="~/js/basket/index.js"></script>
 }
 
-
-@*     // $(document).ready(function () {
+@* // $(document).ready(function () {
         //     swal("Siparişiniz başarıyla alındı!", "", {
         //         icon: "warning",
         //         buttons: {

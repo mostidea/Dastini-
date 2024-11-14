@@ -156,6 +156,44 @@ namespace Shift_System.Persistence.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Address", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool?>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("Status")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Addresses");
+                });
+
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.AppUser", b =>
                 {
                     b.Property<string>("Id")
@@ -533,6 +571,9 @@ namespace Shift_System.Persistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid>("AddressId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<Guid?>("CreatedBy")
                         .HasColumnType("uniqueidentifier");
 
@@ -571,6 +612,9 @@ namespace Shift_System.Persistence.Migrations
                         .HasColumnType("nvarchar(450)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("AddressId")
+                        .IsUnique();
 
                     b.HasIndex("PaymentMethodId");
 
@@ -1017,6 +1061,17 @@ namespace Shift_System.Persistence.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Address", b =>
+                {
+                    b.HasOne("Shift_System.Domain.Entities.Tables.AppUser", "AppUser")
+                        .WithMany("Addresses")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("AppUser");
+                });
+
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.AssignList", b =>
                 {
                     b.HasOne("Shift_System.Domain.Entities.Tables.ShiftList", "Shift")
@@ -1034,6 +1089,12 @@ namespace Shift_System.Persistence.Migrations
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Order", b =>
                 {
+                    b.HasOne("Shift_System.Domain.Entities.Tables.Address", "Address")
+                        .WithOne("Order")
+                        .HasForeignKey("Shift_System.Domain.Entities.Tables.Order", "AddressId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("Shift_System.Domain.Entities.Tables.PaymentMethod", "PaymentMethod")
                         .WithMany("Orders")
                         .HasForeignKey("PaymentMethodId")
@@ -1045,6 +1106,8 @@ namespace Shift_System.Persistence.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("Address");
 
                     b.Navigation("AppUser");
 
@@ -1129,8 +1192,16 @@ namespace Shift_System.Persistence.Migrations
                     b.Navigation("Team");
                 });
 
+            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Address", b =>
+                {
+                    b.Navigation("Order")
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.AppUser", b =>
                 {
+                    b.Navigation("Addresses");
+
                     b.Navigation("Orders");
 
                     b.Navigation("Payments");

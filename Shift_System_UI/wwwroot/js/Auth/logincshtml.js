@@ -16,7 +16,7 @@ $("#loginBtn").on("click", function (event) {
         data: _data,
         success: function (response) {
             if (response == true) {
-                window.location.href = "/Home/Index";
+                window.location.href = "/Products/List/";
             } else {
                 // Hata mesajını swal ile göster
                 swal(response, "", {
@@ -82,7 +82,7 @@ $("#registerBtn").on("click", function (event) {
                     icon: "success",
                     button: "Tamam"
                 }).then(() => {
-                    window.location.href = "/Home/Index"; // Giriş sonrası yönlendirme
+                    window.location.href = "/Products/List/"; // Giriş sonrası yönlendirme
                 });
             } else {
                 swal({
@@ -103,3 +103,4 @@ $("#registerBtn").on("click", function (event) {
         }
     });
 });
+

@@ -1,4 +1,5 @@
-﻿$(document).ready(function () {
+﻿
+$(document).ready(function () {
     loadBasket();
 
     // Sepeti yükleyen fonksiyon
@@ -9,7 +10,7 @@
             success: function (response) {
                 if (response.success) {
                     if (response.data.length === 0) {
-                        $('#basket-content').html('<p>Sepetiniz boş</p>');
+                        $('#basket-content').html('<tr><td colspan="5">Sepetiniz boş</td></tr>');
                         $('#basket-actions').hide();
                     } else {
                         renderBasketTable(response.data);
@@ -25,63 +26,43 @@
 
     // Sepet içeriğini tabloda gösteren fonksiyon
     function renderBasketTable(items) {
-        let html = `
-                                    <table class="table">
-                                        <thead>
-                                            <tr>
-                                                <th>Ürün</th>
-                                                <th>Fiyat</th>
-                                                <th>Adet</th>
-                                                <th>Ara Toplam</th>
-                                                <th>İşlemler</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                `;
-
+        let html = '';
         let total = 0;
+
         items.forEach(item => {
             let subTotal = item.price * item.quantity;
             total += subTotal;
 
             html += `
-                                        <tr>
-                                            <td class="shoping__cart__item">
-                                                        <img src="${item.imageUrl || ''}" alt="${item.productName}" class="rounded" width="50" height="50" style="margin-right: 10px;">
-                                                <span>${item.productName}</span>
-                                            </td>
-                                            <td class="shoping__cart__price">
-                                                ₺${item.price.toFixed(2)}
-                                            </td>
-                                            <td class="shoping__cart__quantity">
-                                                <div class="quantity">
-                                                    <input type="number" value="${item.quantity}" min="1" class="form-control form-control-sm update-quantity" style="width: 70px;" data-product-id="${item.productId}">
-                                                </div>
-                                            </td>
-                                            <td class="shoping__cart__total">
-                                                ₺${subTotal.toFixed(2)}
-                                            </td>
-                                            <td class="shoping__cart__item__close">
-                                                <button class="btn btn-danger btn-sm remove-item" data-product-id="${item.productId}">Sil</button>
-                                            </td>
-                                        </tr>
-                                    `;
+                <tr>
+                    <td class="shoping__cart__item">
+                        <img src="${item.imageUrl || ''}" alt="${item.productName}" class="rounded" width="50" height="50" style="margin-right: 10px;">
+                        <a style="color:black;" href="/Products/Details/${item.productId}">${item.productName}</a>
+                    </td>
+                    <td class="shoping__cart__price">
+                        ₺${item.price.toFixed(2)}
+                    </td>
+                    <td class="shoping__cart__quantity">
+                        <div class="quantity">
+                            <input type="number" value="${item.quantity}" min="1" class="form-control form-control-sm update-quantity" style="width: 70px;" data-product-id="${item.productId}">
+                        </div>
+                    </td>
+                    <td class="shoping__cart__total">
+                        ₺${subTotal.toFixed(2)}
+                    </td>
+                    <td class="shoping__cart__item__close">
+                        <button class="btn btn-danger btn-sm remove-item" data-product-id="${item.productId}">Sil</button>
+                    </td>
+                </tr>
+            `;
         });
 
-        html += `
-                                        </tbody>
-                                    </table>
-                                    <div class="shoping__checkout">
-                                        <h5>Ödeme Özeti</h5>
-                                        <ul>
-                                            <li>Alt Toplam <span>₺${total.toFixed(2)}</span></li>
-                                            <li>Tutar <span>₺${total.toFixed(2)}</span></li>
-                                        </ul>
-                                        <a href="#" class="primary-btn">Ödemeyi Tamamla</a>
-                                    </div>
-                                `;
-
+        // Tablodaki verileri güncelle
         $('#basket-content').html(html);
+
+        // Ödeme özetini güncelle
+        $('#subtotal').text(`₺${total.toFixed(2)}`);
+        $('#total').text(`₺${total.toFixed(2)}`);
     }
 
     // Miktarı güncelleme işlemi
@@ -95,7 +76,7 @@
             data: { productId: productId, quantity: quantity },
             success: function (response) {
                 if (response.success) {
-                    swal('Başarılı', response.message, 'success');
+                    //swal('Başarılı', response.message, 'success');
                     loadBasket();
                 } else {
                     swal('Hata', response.message, 'error');
@@ -117,7 +98,7 @@
             data: { productId: productId },
             success: function (response) {
                 if (response.success) {
-                    swal('Başarılı', response.message, 'success');
+                    //swal('Başarılı', response.message, 'success');
                     loadBasket();
                 } else {
                     swal('Hata', response.message, 'error');
@@ -136,7 +117,7 @@
             type: 'POST',
             success: function (response) {
                 if (response.success) {
-                    swal('Başarılı', response.message, 'success');
+                    //swal('Başarılı', response.message, 'success');
                     loadBasket();
                 } else {
                     swal('Hata', response.message, 'error');
@@ -148,3 +129,78 @@
         });
     });
 });
+
+
+
+$(document).ready(function () {
+    //// Bildirimin görünüm ayarları:
+    //var placementFrom = "top"; // "top" veya "bottom" konumlandırma
+    //var placementAlign = "center"; // "left", "center", veya "right" hizalama
+    //var state = "success"; // Bildirim türü: "default", "primary", "secondary", "info", "success", "warning", "danger"
+    //var style = "withicon"; // Bildirim stili: "plain" (ikonsuz) veya "withicon" (ikonlu)
+
+    //var content = {
+    //    title: "Ürün Sepete Eklendi!", // Bildirim başlığı
+    //    message: "Sepete gitmek için lütfen tıklayın.", // Bildirim mesajı
+    //    icon: style == "withicon" ? "fa fa-check" : "none", // İkon (yalnızca "withicon" seçiliyse gösterilir)
+    //    url: "/Basket/Index/", // Tıklanabilir URL (isteğe bağlı)
+    //    target: "_blank" // URL hedefi (isteğe bağlı)
+    //};
+
+    //// Örnek bildirim gösterimi
+    //$.notify(content, {
+    //    type: state,
+    //    placement: {
+    //        from: placementFrom,
+    //        align: placementAlign,
+    //    },
+    //    time: 5000, // Bildirim görünür kalma süresi (milisaniye cinsinden)
+    //    delay: 5000, // Gecikme süresi, bildirim ne kadar süre sonra otomatik kaybolacak
+    //});
+});
+
+
+
+
+$(document).ready(function () {
+    // Ödeme tamamlama butonuna tıklama işlemi
+    $('#btnPayment').on('click', function (e) {
+        e.preventDefault();
+
+        // Toplam tutarı al
+        const totalAmount = $('#total').text().replace('₺', '').trim();
+
+        // AJAX isteği ile Payment aksiyonunu çağır
+        $.ajax({
+            url: '/Home/Payment',
+            type: 'GET',
+            data: { total: totalAmount }, // toplam tutarı gönder
+            success: function (response) {
+                if (response.isAuthenticated === false) {
+                    // Kullanıcı oturum açmamışsa swal ile mesaj göster
+                    //swal('Uyarı', response.message, 'warning');
+                    swal(response.message, "", {
+                        icon: "warning",
+                        buttons: {
+                            confirm: {
+                                className: "btn btn-warning",
+                            },
+                        },
+                    });
+                } else if (response.paymentUrl) {
+                    // Dönen iframe URL'sini modal içindeki iframe'e yerleştir
+                    $('#paymentIframe').attr('src', response.paymentUrl);
+
+                    // Modal'ı aç
+                    $('#paymentModal').modal('show');
+                } else {
+                    swal('Hata', 'Ödeme işlemi başlatılamadı. Lütfen tekrar deneyin.', 'error');
+                }
+            },
+            error: function () {
+                swal('Hata', 'Ödeme işlemi sırasında bir hata oluştu. Lütfen tekrar deneyin.', 'error');
+            }
+        });
+    });
+});
+

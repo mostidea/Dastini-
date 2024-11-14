@@ -23,11 +23,35 @@
             success: function (response) {
                 if (response.success) {
                     // SweetAlert ile başarı mesajını göster
-                    swal({
-                        icon: 'success',
-                        title: 'Başarılı!',
-                        text: response.message,
-                        confirmButtonText: 'Tamam'
+                    //swal({
+                    //    icon: 'success',
+                    //    title: 'Başarılı!',
+                    //    text: response.message,
+                    //    confirmButtonText: 'Tamam'
+                    //});
+                    // Bildirimin görünüm ayarları:
+                    var placementFrom = "top"; // "top" veya "bottom" konumlandırma
+                    var placementAlign = "center"; // "left", "center", veya "right" hizalama
+                    var state = "success"; // Bildirim türü: "default", "primary", "secondary", "info", "success", "warning", "danger"
+                    var style = "withicon"; // Bildirim stili: "plain" (ikonsuz) veya "withicon" (ikonlu)
+
+                    var content = {
+                        title: "Ürün Sepete Eklendi!", // Bildirim başlığı
+                        message: "Sepete gitmek için lütfen tıklayın.", // Bildirim mesajı
+                        icon: style == "withicon" ? "fa fa-check" : "none", // İkon (yalnızca "withicon" seçiliyse gösterilir)
+                        url: "/Basket/Index/", // Tıklanabilir URL (isteğe bağlı)
+                        target: "_blank" // URL hedefi (isteğe bağlı)
+                    };
+
+                    // Örnek bildirim gösterimi
+                    $.notify(content, {
+                        type: state,
+                        placement: {
+                            from: placementFrom,
+                            align: placementAlign,
+                        },
+                        time: 5000, // Bildirim görünür kalma süresi (milisaniye cinsinden)
+                        delay: 5000, // Gecikme süresi, bildirim ne kadar süre sonra otomatik kaybolacak
                     });
                 } else {
                     // Başarısız durumlarda uyarı ver

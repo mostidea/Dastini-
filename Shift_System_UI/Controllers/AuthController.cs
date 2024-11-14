@@ -173,6 +173,9 @@ namespace Shift_System_UI.Controllers
 
 
 
+
+
+
         [HttpGet]
         [AllowAnonymous]
         [Route("/Account/Login/")]
@@ -186,6 +189,15 @@ namespace Shift_System_UI.Controllers
             //ViewData["ReturnUrl"] = returnUrl;
             return View();
         }
+
+        [HttpGet]
+        [AllowAnonymous]
+        //[Route("/Account/Login/")]
+        public IActionResult Login_Market()
+        {
+            return View();
+        }
+
 
         [HttpPost]
         [AllowAnonymous]

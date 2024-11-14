@@ -14,7 +14,7 @@ namespace Shift_System.Application.Features.Orders.Queries
     {
         public Guid Id { get; set; }
         public string UserId { get; set; }
-        public float Price { get; set; }
+        public decimal TotalPrice { get; set; }
         public DateTime CreatedDate { get; set; }
 
         // Sipariş detayları
@@ -27,6 +27,7 @@ namespace Shift_System.Application.Features.Orders.Queries
         public int Quantity { get; set; }
         public decimal UnitPrice { get; set; }
         public string ProductName { get; set; }
+        public bool Status { get; set; }
 
         // Ürün görselleri
         public List<ProductImageDto> ProductImages { get; set; } = new List<ProductImageDto>();

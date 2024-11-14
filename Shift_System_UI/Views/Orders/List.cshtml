@@ -1,0 +1,71 @@
+﻿@using Shift_System.Application.Features.Orders.Queries
+@using Shift_System.Shared.Helpers
+@model IEnumerable<GetAllOrdersDto>
+
+@{
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<div class="container" style="">
+    <h2 class="mb-4">Siparişlerim</h2>
+
+    @if (!Model.Any())
+    {
+        <p>Henüz siparişiniz bulunmamaktadır.</p>
+    }
+    else
+    {
+        @foreach (var order in Model)
+        {
+            <div class="card mb-4">
+                <div class="card-header">
+                    <strong>Sipariş No:</strong> @order.Id <br />
+                    <strong>Sipariş Tarihi:</strong> @order.CreatedDate.ToString("dd/MM/yyyy") <br />
+                    <strong>Toplam Fiyat:</strong> ₺@order.TotalPrice
+                </div>
+                <div class="card-body">
+                    <h5>Sipariş Detayları:</h5>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Ürün</th>
+                                <th>Adet</th>
+                                <th>Birim Fiyat</th>
+                                <th>Toplam Fiyat</th>
+                                <th>Görsel</th>
+                                <th>Durum</th>
+                                <th>Fatura</th>
+                                <th>Detay</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var detail in order.OrderDetails)
+                            {
+                                <tr>
+                                    <td>@detail.ProductName</td>
+                                    <td>@detail.Quantity</td>
+                                    <td>₺@detail.UnitPrice</td>
+                                    <td>₺@(detail.UnitPrice * detail.Quantity)</td>
+                                    <td>
+                                        @if (detail.ProductImages != null && detail.ProductImages.Any())
+                                        {
+                                            <img src="@detail.ProductImages.First().ImageUrl" alt="@detail.ProductName" width="80" height="80" class="img-thumbnail" />
+                                        }
+                                        else
+                                        {
+                                            <span>Görsel Yok</span>
+                                        }
+                                    </td>
+                                    <td>  <span>  @detail.Status </span>  </td>
+                                    <td>  <button class="btn btn-success">  Görüntüle </button>   </td>
+                                    <td>  <button class="btn btn-info">  Detay  </button>   </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+    }
+</div>
+

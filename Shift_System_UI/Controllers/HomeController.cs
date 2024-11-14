@@ -1,5 +1,7 @@
-﻿using AutoMapper;
+﻿using Application.Features.Payment;
+using AutoMapper;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Shift_System.Application.Features.Shifts.Commands;
@@ -112,17 +114,23 @@ namespace Shift_System_UI.Controllers
 
 
         [HttpGet]
-        public async Task<IActionResult> Payment()
+        [AllowAnonymous]
+        public async Task<IActionResult> Payment(decimal total)
         {
-            //PaymentCommand command
-            //command.UserId = Guid.Parse(_UserManager.GetUserAsync(User).Result.Id);
-            //var getframe = await _mediator.Send(command);
-            //ViewBag.PaymentUrl = getframe.IframeSrc;
-            // ViewBag.PaymentUrl için örnek bir URL
-            // Ödeme formu için örnek bir test URL'si
-            ViewBag.PaymentUrl = "https://www.sandbox.paypal.com/checkoutnow?token=TESTTOKEN12345";
-            return View();
+            if (!User.Identity.IsAuthenticated)
+            {
+                return Json(new { isAuthenticated = false, message = "Lütfen ödeme yapmak için giriş yapın." });
+            }
+            var command = new PaymentCommand
+            {
+                UserId = Guid.Parse(_UserManager.GetUserAsync(User).Result.Id),
+                Price = (int)total // Toplam tutarı PaymentCommand içine Price olarak gönderiyoruz
+            };
+            var _paymentUrl = "https://www.sandbox.paypal.com/checkoutnow?token=TESTTOKEN12345";
+            return Json(new { isAuthenticated = true, paymentUrl = _paymentUrl });
         }
+
+
 
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

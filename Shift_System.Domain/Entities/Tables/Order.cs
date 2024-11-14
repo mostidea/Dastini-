@@ -18,6 +18,13 @@ namespace Shift_System.Domain.Entities.Tables
         public AppUser AppUser { get; set; } // Navigasyon özelliği
 
 
+
+        // Siparişin Adres bilgisi ile ilişki
+        public Guid AddressId { get; set; } // Adres tablosundaki Id ile ilişkilendirilecek
+        public Address Address { get; set; } // Navigasyon özelliği
+
+
+
         // OrderDetails ile ilişki
         public ICollection<OrderDetail> OrderDetails { get; set; } = new List<OrderDetail>();
     }

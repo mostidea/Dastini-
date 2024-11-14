@@ -32,6 +32,7 @@ namespace Shift_System.Persistence.Contexts
         public DbSet<OrderDetail> OrderDetails => Set<OrderDetail>();
         public DbSet<PaymentMethod> PaymentMethods => Set<PaymentMethod>();
         public DbSet<Cargo> Cargos => Set<Cargo>();
+        public DbSet<Address> Addresses => Set<Address>();
         /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -79,6 +80,20 @@ namespace Shift_System.Persistence.Contexts
                 .WithMany(u => u.Orders)
                 .HasForeignKey(o => o.UserId)
                 .OnDelete(DeleteBehavior.Restrict);
+            ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+            // AppUser ile Order arasındaki ilişki
+            modelBuilder.Entity<Address>()
+                .HasOne(o => o.AppUser)
+                .WithMany(u => u.Addresses)
+                .HasForeignKey(o => o.UserId)
+                .OnDelete(DeleteBehavior.Restrict);
+            ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+            //siparişe ait adres bilgisi
+            modelBuilder.Entity<Order>()
+      .HasOne(o => o.Address)
+      .WithOne(a => a.Order)
+      .HasForeignKey<Order>(o => o.AddressId)
+      .OnDelete(DeleteBehavior.Restrict);
             ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 
