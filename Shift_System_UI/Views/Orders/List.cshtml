@@ -15,9 +15,9 @@
 <div class="container">
     <h2 class="mb-4">Siparişlerim</h2>
 
-    @if (!Model.Any())
+    @if (Model == null || !Model.Any())
     {
-        <p>Henüz siparişiniz bulunmamaktadır.</p>
+        <h6>Henüz siparişiniz bulunmamaktadır.</h6>
     }
     else
     {
@@ -40,7 +40,10 @@
                     @if (order.Status)
                     {
                         <div class="text-success d-flex align-items-center">
-                            <strong>Tamamlandı  </strong>   <i class="fa fa-check me-2"></i>
+                            <strong>Tamamlandı  </strong>   <i class="fa fa-check me-2"></i> &nbsp;
+                        </div>
+                        <div class="text-success d-flex align-items-center">
+                            <button type="submit" class="btn btn-info">Tekrarla   <i class="fa fa-refresh me-2"></i></button>
                         </div>
                     }
                     else
@@ -96,3 +99,6 @@
         }
     }
 </div>
+<br />
+<br />
+<br />

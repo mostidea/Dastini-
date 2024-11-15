@@ -46,22 +46,32 @@
                     <p>
                         @Model.Description
                     </p>
-                    <div class="product__details__quantity">
-                        <div class="quantity">
-                            <div class="pro-qty">
-                                <input type="text" value="1">
-                            </div>
-                        </div>
+
+                    @*    <div class="product__details__quantity">
+                    <div class="quantity">
+                    <div class="pro-qty">
+                    <input type="text" value="1">
+                    </div>
+                    </div>
+                    </div> *@
+
+                    <div class="row col-md-12 d-flex align-items-center">
+                        @if (Model.Stock > 0)
+                        {
+                            <a href="#"
+                               data-product-id="@Model.Id"
+                               data-product-name="@Model.Name"
+                               data-product-price="@Model.Price"
+                               data-imageurl="@Model.ProductImages.Where(x => x.ShowCase == true).FirstOrDefault()?.ImageUrl"
+                               class="btn btn-success add-to-basket  btn-lg me-2">Sepete Ekle <i class="fa fa-shopping-cart"></i>  </a>
+                        }
+                        else
+                        {
+                            <span>Stokta yok</span>
+                        }&nbsp;
+                        <a href="#" class="btn btn-lg btn-info">Favorilere Ekle &nbsp; <i class="fa fa-heart"></i>  </a>
                     </div>
 
-                    <a href="#"
-                       data-product-id="@Model.Id"
-                       data-product-name="@Model.Name"
-                       data-product-price="@Model.Price"
-                       data-imageurl="@Model.ProductImages.Where(x => x.ShowCase == true).FirstOrDefault()?.ImageUrl"
-                       class="btn btn-success btn-lg add-to-basket">Sepete Ekle</a>
-
-                    <a href="#" class="heart-icon"><span class="icon_heart_alt"></span></a>
                     <ul>
                         <li><b>Availability</b> <span>Stokta var</span></li>
                         <li><b>Shipping</b> <span>01 day shipping. <samp>Free pickup today</samp></span></li>

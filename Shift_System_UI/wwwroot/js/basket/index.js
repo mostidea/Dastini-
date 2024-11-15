@@ -128,6 +128,58 @@ $(document).ready(function () {
             }
         });
     });
+
+
+
+    // Ödeme tamamlama butonuna tıklama işlemi
+    $('#btnPayment').on('click', function (e) {
+        e.preventDefault();
+
+        // Toplam tutarı al
+        const totalAmount = $('#total').text().replace('₺', '').trim();
+
+        // AJAX isteği ile Payment aksiyonunu çağır
+        $.ajax({
+            url: '/Home/Payment',
+            type: 'GET',
+            data: { total: totalAmount }, // toplam tutarı gönder
+            success: function (response) {
+                if (response.succeeded === false) {
+                    //swal('Uyarı', response.message, 'warning');
+                    swal(response.message, "", {
+                        icon: "warning",
+                        buttons: {
+                            confirm: {
+                                className: "btn btn-warning",
+                            },
+                        },
+                    });
+                }
+                else if (response.succeeded === true) {
+                    // Dönen iframe URL'sini modal içindeki iframe'e yerleştir
+                    //$('#paymentIframe').attr('src', response.paymentUrl);
+                    //$('#paymentModal').modal('show');
+                    loadBasket();
+                    location.href = "/Home/PaymentSuccess/";
+                    //swal(response.message, "", {
+                    //    icon: "success",
+                    //    buttons: {
+                    //        confirm: {
+                    //            className: "btn btn-warning",
+                    //        },
+                    //    },
+                    //});
+                } else {
+                    //swal('Hata', 'Ödeme işlemi başlatılamadı. Lütfen tekrar deneyin.', 'error');
+                    location.href = "/Home/PaymentFailed/";
+                }
+            },
+            error: function () {
+                //swal('Hata', 'Ödeme işlemi sırasında bir hata oluştu. Lütfen tekrar deneyin.', 'error');
+                location.href = "/Home/PaymentFailed/";
+            }
+        });
+    });
 });
 
 
@@ -159,48 +211,4 @@ $(document).ready(function () {
     //});
 });
 
-
-
-
-$(document).ready(function () {
-    // Ödeme tamamlama butonuna tıklama işlemi
-    $('#btnPayment').on('click', function (e) {
-        e.preventDefault();
-
-        // Toplam tutarı al
-        const totalAmount = $('#total').text().replace('₺', '').trim();
-
-        // AJAX isteği ile Payment aksiyonunu çağır
-        $.ajax({
-            url: '/Home/Payment',
-            type: 'GET',
-            data: { total: totalAmount }, // toplam tutarı gönder
-            success: function (response) {
-                if (response.isAuthenticated === false) {
-                    // Kullanıcı oturum açmamışsa swal ile mesaj göster
-                    //swal('Uyarı', response.message, 'warning');
-                    swal(response.message, "", {
-                        icon: "warning",
-                        buttons: {
-                            confirm: {
-                                className: "btn btn-warning",
-                            },
-                        },
-                    });
-                } else if (response.paymentUrl) {
-                    // Dönen iframe URL'sini modal içindeki iframe'e yerleştir
-                    $('#paymentIframe').attr('src', response.paymentUrl);
-
-                    // Modal'ı aç
-                    $('#paymentModal').modal('show');
-                } else {
-                    swal('Hata', 'Ödeme işlemi başlatılamadı. Lütfen tekrar deneyin.', 'error');
-                }
-            },
-            error: function () {
-                swal('Hata', 'Ödeme işlemi sırasında bir hata oluştu. Lütfen tekrar deneyin.', 'error');
-            }
-        });
-    });
-});
 

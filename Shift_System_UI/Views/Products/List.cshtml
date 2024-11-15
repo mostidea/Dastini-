@@ -11,9 +11,7 @@
         transform: scale(1.1);
     }
 </style>
-
-
-<!-- Product Section Begin -->
+ 
 <section class="product spad" style="margin-top:-75px">
     <div class="container">
         <div class="row">
@@ -95,6 +93,7 @@
                                             <div class="latest-product__item__text">
                                                 <h6>   @item.Name  </h6>
                                                 <span> @item.Price.ToString("F2") ₺  </span>
+                                                <span> Stok : @item.Stock   </span>
                                             </div>
                                         </a>
                                     </div>
@@ -138,7 +137,6 @@
                 </div>
                 </div>
                 </div> *@
-
 
                 <div class="filter__item">
                     <div class="row">
@@ -189,6 +187,7 @@
                                 <div class="product__item__text">
                                     <h6><a href="#">  @item.Name  </a></h6>
                                     <h5> @item.Price.ToString("F2") ₺ </h5>
+                                    <span> Stok : @item.Stock  </span>
                                 </div>
                             </div>
                         </div>
@@ -204,6 +203,7 @@
         </div>
     </div>
 </section>
+
 
 @section Scripts {
     <script src="~/js/products/list.js"></script>

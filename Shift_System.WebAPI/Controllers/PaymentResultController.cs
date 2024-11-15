@@ -1,8 +1,6 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Mvc;
-using Shift_System.Application.Features.Orders.Commands;
 using Shift_System.Domain.Entities.Models;
-using Shift_System.Shared.Helpers;
 using System.Security.Cryptography;
 using System.Text;
 
@@ -41,37 +39,30 @@ namespace Shift_System.WebAPI.Controllers
 
             if (model.status == "success")
             {
-                string _UserId = HttpContext.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
-
-                var basket = HttpContext.Session.GetObjectFromJson<List<BasketItem>>("Basket");
-
-                if (basket == null || !basket.Any())
-                {
-                    return BadRequest("Sepet boş.");
-                }
-
-                // Sipariş komutu hazırlanır
-                var createOrderCommand = new CreateOrderCommand
-                {
-                    UserId = _UserId,
-                    PaymentMethodId = Guid.Parse("76EE731B-55B0-4876-9FAD-D3308477F26D"), // Örnek ödeme yöntemi
-                    OrderDetails = basket.Select(item => new CreateOrderDetailDto
-                    {
-                        ProductId = item.ProductId,
-                        Quantity = item.Quantity
-                    }).ToList()
-                };
-
-                var result = await _mediator.Send(createOrderCommand);
-
-                if (!result.Succeeded)
-                {
-                    return BadRequest(result);
-                }
-
-                HttpContext.Session.Remove("Basket");
-
-                return Ok(result);
+                //string _UserId = HttpContext.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+                //var basket = HttpContext.Session.GetObjectFromJson<List<BasketItem>>("Basket");
+                //if (basket == null || !basket.Any())
+                //{
+                //    return BadRequest("Sepet boş.");
+                //}
+                //// Sipariş komutu hazırlanır
+                //var createOrderCommand = new CreateOrderCommand
+                //{
+                //    UserId = _UserId,
+                //    PaymentMethodId = Guid.Parse("76EE731B-55B0-4876-9FAD-D3308477F26D"), // Örnek ödeme yöntemi
+                //    OrderDetails = basket.Select(item => new CreateOrderDetailDto
+                //    {
+                //        ProductId = item.ProductId,
+                //        Quantity = item.Quantity
+                //    }).ToList()
+                //};
+                //var result = await _mediator.Send(createOrderCommand);
+                //if (!result.Succeeded)
+                //{
+                //    return BadRequest(result);
+                //}
+                //HttpContext.Session.Remove("Basket");
+                //return Ok(result);
             }
 
             return Ok("OK");

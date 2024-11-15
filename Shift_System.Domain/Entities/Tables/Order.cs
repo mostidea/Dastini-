@@ -5,7 +5,7 @@ namespace Shift_System.Domain.Entities.Tables
     public class Order : BaseAuditableEntity
     {
         public decimal TotalPrice { get; set; }
-        public Guid PaymentMethodId { get; set; }
+        public Guid? PaymentMethodId { get; set; }
         public PaymentMethod PaymentMethod { get; set; } // Navigasyon özelliği
 
 

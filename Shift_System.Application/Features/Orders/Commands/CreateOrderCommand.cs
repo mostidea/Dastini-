@@ -12,7 +12,7 @@ namespace Shift_System.Application.Features.Orders.Commands
     {
         [JsonIgnore]
         public string UserId { get; set; } = string.Empty;
-        public string Merchant_oid { get; set; } = string.Empty;
+        public string? Merchant_oid { get; set; } = string.Empty;
 
         public Guid PaymentMethodId { get; set; }
         public Guid AddressId { get; set; }
@@ -110,6 +110,7 @@ namespace Shift_System.Application.Features.Orders.Commands
             }
             catch (Exception ex)
             {
+                Console.Write(ex.ToString());
                 await _unitOfWork.Repository<Order>().DeleteAsync(order);
                 await _unitOfWork.Save(cancellationToken);
                 return Result<Guid>.Failure($"Sipariş kaydedilirken bir hata oluştu: {ex.Message}");

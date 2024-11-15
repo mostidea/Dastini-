@@ -4,6 +4,7 @@ using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Shift_System.Application.Features.Orders.Commands;
 using Shift_System.Application.Features.Shifts.Commands;
 using Shift_System.Application.Features.Shifts.Queries;
 using Shift_System.Application.Interfaces.Repositories;
@@ -138,8 +139,43 @@ namespace Shift_System_UI.Controllers
                 UserId = Guid.Parse(_UserManager.GetUserAsync(User).Result.Id),
                 Price = (int)total // Toplam tutarı PaymentCommand içine Price olarak gönderiyoruz
             };
-            var _paymentUrl = "https://www.sandbox.paypal.com/checkoutnow?token=TESTTOKEN12345";
-            return Json(new { isAuthenticated = true, paymentUrl = _paymentUrl });
+            //var result = await _mediator.Send(command);
+
+
+            //DENEME KAYIT
+            string _UserId = HttpContext.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+            var basket = HttpContext.Session.GetObjectFromJson<List<BasketItem>>("Basket");
+            if (basket == null || !basket.Any())
+            {
+                return BadRequest("Sepet boş.");
+            }
+            // Sipariş komutu hazırlanır
+            var createOrderCommand = new CreateOrderCommand
+            {
+                Merchant_oid= "76ee731b-55b0",
+                AddressId = Guid.Parse("76ee731b-55b0-4876-9fad-d3308477f26d"),
+                UserId = _UserId,
+                PaymentMethodId = Guid.Parse("76EE731B-55B0-4876-9FAD-D3308477F26D"), // Örnek ödeme yöntemi
+                OrderDetails = basket.Select(item => new CreateOrderDetailDto
+                {
+                    ProductId = item.ProductId,
+                    Quantity = item.Quantity
+                }).ToList()
+            };
+            var result = await _mediator.Send(createOrderCommand);
+            if (!result.Succeeded)
+            {
+                return Json(result);
+            }
+            else
+            {
+                HttpContext.Session.Remove("Basket");
+                return Json(result);
+            }
+            //DENEME KAYIT
+
+            //var _paymentUrl = "https://www.sandbox.paypal.com/checkoutnow?token=TESTTOKEN12345";
+            //return Json(new { isAuthenticated = true, paymentUrl = _paymentUrl });
         }
 
 

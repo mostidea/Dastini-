@@ -88,14 +88,24 @@ namespace Shift_System.Persistence.Contexts
                 .HasForeignKey(o => o.UserId)
                 .OnDelete(DeleteBehavior.Restrict);
             ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-            //siparişe ait adres bilgisi
+            // Address ve Order arasındaki bire çok ilişki
             modelBuilder.Entity<Order>()
-      .HasOne(o => o.Address)
-      .WithOne(a => a.Order)
-      .HasForeignKey<Order>(o => o.AddressId)
-      .OnDelete(DeleteBehavior.Restrict);
+                .HasOne(o => o.Address) // Order bir Address'e bağlı
+                .WithMany(a => a.Orders) // Address birden fazla Order'a sahip olabilir
+                .HasForeignKey(o => o.AddressId) // Yabancı anahtar
+                .OnDelete(DeleteBehavior.Restrict); // Silme davranışı
+
             ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
+
+            // Cargo ve CargoTracking ilişkisi (her Cargo için birden fazla CargoTracking)
+            // OrderDetail ve Cargo ilişkisi
+            modelBuilder.Entity<OrderDetail>()
+                .HasOne(od => od.Cargo)
+                .WithMany()
+                .HasForeignKey(od => od.CarrierId)
+                .OnDelete(DeleteBehavior.Restrict); // Car
+            ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 
             //modelBuilder.Entity<AssignList>(entity =>

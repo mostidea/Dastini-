@@ -76,7 +76,7 @@ namespace Shift_System.Application.Features.Orders.Queries
         public async Task<Result<List<GetAllOrdersDto>>> Handle(GetAllOrdersQuery query, CancellationToken cancellationToken)
         {
             var _getorders = await _unitOfWork.Repository<Order>()
-               .Entities.Where(x => x.UserId == query.UserId)
+               .Entities.Where(x => x.UserId == query.UserId).OrderByDescending(x => x.CreatedDate)
                .Include(o => o.OrderDetails)
                .ThenInclude(od => od.Product) // Sipariş detaylarını ve ürünleri dahil ediyoruz
                .ThenInclude(p => p.ProductImages) // Ürünlerin görsellerini de dahil ediyoruz

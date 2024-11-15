@@ -56,7 +56,7 @@
     <link rel="stylesheet" href="~/Tema2/css/style.css" type="text/css">
 </head>
 
-<body>
+<body style="font-size:x-large">
     <!-- Page Preloder -->
     <div id="preloder">
         <div class="loader"></div>
@@ -86,7 +86,7 @@
                 </ul>
             </div>
             <div class="header__top__right__auth">
-                <a href="#"><i class="fa fa-user"></i> Giriş Yap</a>
+                <a style="font-size:large" href="#"><i class="fa fa-user"></i> Giriş Yap</a>
             </div>
         </div>
         <nav class="humberger__menu__nav mobile-menu">
@@ -137,7 +137,7 @@
 
                                 @if (isAdmin || isSuperAdmin)
                                 {
-                                    <a class="btn btn-info text-white" href="/Home/Index/"> PANEL İŞLEMLERİ <i class="fa fa-cog"></i> </a>
+                                    <a style="font-size:large" class="btn btn-info text-white" href="/Home/Index/"> PANEL İŞLEMLERİ <i class="fa fa-cog"></i> </a>
                                 }
 
                                 <a href="#"><i class="fa fa-facebook"></i></a>
@@ -158,13 +158,13 @@
                             @if (user != null)
                             {
                                 <div class="header__top__right__auth">
-                                    <button id="logoutbtn" class="btn btn-danger"><i class="fa fa-sign-out"></i> Çıkış Yap</button>
+                                    <button style="font-size:large" id="logoutbtn" class="btn btn-danger"><i class="fa fa-sign-out"></i> Çıkış Yap</button>
                                 </div>
                             }
                             else
                             {
                                 <div class="header__top__right__auth">
-                                    <a class="btn btn-success text-white" href="/Auth/Login_Market/"><i class="fa fa-user"></i> GİRİŞ YAP</a>
+                                    <a style="font-size:large" class="btn btn-success text-white" href="/Auth/Login_Market/"><i class="fa fa-user"></i> GİRİŞ YAP</a>
                                 </div>
                             }
 
@@ -185,7 +185,7 @@
                         <ul>
                             @* class="active" *@
                             <li><a href="/Products/List/">Anasayfa</a></li>
-                            
+
                             @if (user != null)
                             {
                                 <li><a href="/Orders/List/">SİPARİŞLERİM</a></li>
