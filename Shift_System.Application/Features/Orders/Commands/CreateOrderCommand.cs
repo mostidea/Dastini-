@@ -12,8 +12,10 @@ namespace Shift_System.Application.Features.Orders.Commands
     {
         [JsonIgnore]
         public string UserId { get; set; } = string.Empty;
+        public string Merchant_oid { get; set; } = string.Empty;
 
         public Guid PaymentMethodId { get; set; }
+        public Guid AddressId { get; set; }
 
         public List<CreateOrderDetailDto>? OrderDetails { get; set; } = new List<CreateOrderDetailDto>();
     }
@@ -71,6 +73,9 @@ namespace Shift_System.Application.Features.Orders.Commands
 
             var order = new Order
             {
+                AddressId = command.AddressId,
+                Merchant_oid = command.Merchant_oid,
+                IsPaid = true,
                 UserId = command.UserId,
                 TotalPrice = totalPrice,
                 PaymentMethodId = command.PaymentMethodId,

@@ -110,7 +110,19 @@ namespace Shift_System_UI.Controllers
 
 
 
+        [HttpGet]
+        [AllowAnonymous]
+        public IActionResult PaymentSuccess()
+        {
+            return View();
+        }
 
+        [AllowAnonymous]
+        [HttpGet]
+        public IActionResult PaymentFailed()
+        {
+            return View();
+        }
 
 
         [HttpGet]
@@ -119,7 +131,7 @@ namespace Shift_System_UI.Controllers
         {
             if (!User.Identity.IsAuthenticated)
             {
-                return Json(new { isAuthenticated = false, message = "Lütfen ödeme yapmak için giriş yapın." });
+                return Json(new { isAuthenticated = false, message = Messages.Login_For_Payment });
             }
             var command = new PaymentCommand
             {

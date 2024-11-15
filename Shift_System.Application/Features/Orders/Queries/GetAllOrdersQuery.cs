@@ -14,8 +14,10 @@ namespace Shift_System.Application.Features.Orders.Queries
     {
         public Guid Id { get; set; }
         public string UserId { get; set; }
+        public string Merchant_oid { get; set; }
         public decimal TotalPrice { get; set; }
         public DateTime CreatedDate { get; set; }
+        public bool Status { get; set; }
 
         // Sipariş detayları
         public List<OrderDetailDto> OrderDetails { get; set; } = new List<OrderDetailDto>();

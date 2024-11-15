@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Shift_System.Domain.Entities.Models;
 using Shift_System.Shared.Helpers;
-using Shift_System_UI.Models;
 
 namespace Shift_System_UI.Controllers
 {
