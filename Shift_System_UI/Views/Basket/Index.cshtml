@@ -5,23 +5,9 @@
 @using Shift_System.Application.Features.Addresses.Queries
 @model IEnumerable<GetUserAddressesDto>
 
-
 <style type="text/css">
-    .card {
-        border-radius: 10px;
-        overflow: hidden;
-    }
-
-    .card-body {
-        padding: 20px;
-    }
-
-    .btn-select-address {
-        width: 100%;
-        margin-top: 10px;
-    }
+   
 </style>
-
 
 <!-- Ödeme Modalı -->
 <div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
@@ -45,70 +31,63 @@
 <section class="shoping-cart spad" style="margin-top:-75px;font-size:large;">
     <div class="container">
 
-        <div class="row">
+        <div class="row col-lg-12" style="background-color:ghostwhite">
             @foreach (var item in Model)
             {
-                <div class="col-md-4 mb-3">
-                    <div class="card shadow-sm">
-                        <div class="card-body">
-                            <h6 class="card-subtitle mb-2 text-muted">@item.Title</h6>
-                            <p class="card-text">
-                                <strong>Adres:</strong> @item.AddressLine1<br />
-                                @if (!string.IsNullOrEmpty(item.AddressLine2))
-                                {
-                                    <strong>Adres Satırı 2:</strong> @item.AddressLine2
-
-                                    <br />
-                                }
-                                <strong>Posta Kodu:</strong> @item.ZipCode<br />
-                                <strong>Şehir:</strong> @item.City<br />
-                                <strong>Ülke:</strong> @item.Country
-                            </p>
-                            <button class="btn btn-primary btn-select-address" data-id="@item.Title">Seç</button>
-                        </div>
-                    </div>
+                <div class="col-md-4 col-xxl-4">
+                    <label class="btn btn-outline btn-outline-dashed btn-outline-default d-flex text-start p-6 order-type active">
+                        <span class="form-check form-check-custom form-check-solid form-check-sm align-items-start mt-1">
+                            <input class="form-check-input orderType" type="radio" name="usage" value="1" checked="checked">
+                        </span>
+                        <span class="ms-5">
+                            <span class="fs-4 fw-bolder mb-1 d-block"> <b>  @item.Title </b> </span>
+                            <span class="fw-bold fs-7 text-gray-600"> @item.AddressLine1 </span>
+                            <span class="fw-bold fs-7 text-gray-600"> @item.AddressLine2 </span>
+                            <span class="fw-bold fs-7 text-gray-600"> @item.City </span>
+                           
+                        </span>
+                    </label>
                 </div>
             }
         </div>
-
-
-        <div class="row">
-            <div class="col-lg-8">
-                <div class="shoping__cart__table">
-                    <table style="color:black;font-size:large;" class="table">
-                        <thead>
-                            <tr>
-                                <th>Ürün</th>
-                                <th>Fiyat</th>
-                                <th>Adet</th>
-                                <th>Ara Toplam</th>
-                                <th> </th>
-                            </tr>
-                        </thead>
-                        <tbody id="basket-content">
-                            <!-- Sepet içeriği buraya AJAX ile JavaScript ile yüklenecek -->
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-            <div class="col-lg-4 d-flex justify-content-end " style="margin-top:-45px">
-                <div class="shoping__checkout" style="width: 100%;">
-                    <h5 class="text-center">Ödeme Özeti</h5>
-                    <ul>
-                        <li>Alt Toplam <span id="subtotal">₺0.00</span></li>
-                        <li>Tutar <span id="total">₺0.00</span></li>
-                    </ul>
-                    <a href="#" id="btnPayment" class="btn btn-success">Ödemeyi Tamamla  ₺  </a>
-                </div>
+ 
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="shoping__cart__table">
+                <table style="color:black;font-size:large;" class="table">
+                    <thead>
+                        <tr>
+                            <th>Ürün</th>
+                            <th>Fiyat</th>
+                            <th>Adet</th>
+                            <th>Ara Toplam</th>
+                            <th> </th>
+                        </tr>
+                    </thead>
+                    <tbody id="basket-content">
+                        <!-- Sepet içeriği buraya AJAX ile JavaScript ile yüklenecek -->
+                    </tbody>
+                </table>
             </div>
         </div>
-
-        <div class="row mt-3" id="basket-actions">
-            <div class="col-lg-12 d-flex justify-content-between">
-                <a href="/Products/List/" class="btn btn-info cart-btn">ALIŞVERİŞE DEVAM ET</a>
-                <button class="btn btn-info cart-btn cart-btn-right" id="clear-basket">Sepeti Temizle</button>
+        <div class="col-lg-4 d-flex justify-content-end " style="margin-top:-45px">
+            <div class="shoping__checkout" style="width: 100%;">
+                <h5 class="text-center">Ödeme Özeti</h5>
+                <ul>
+                    <li>Alt Toplam <span id="subtotal">₺0.00</span></li>
+                    <li>Tutar <span id="total">₺0.00</span></li>
+                </ul>
+                <a href="#" id="btnPayment" class="btn btn-success">Ödemeyi Tamamla  ₺  </a>
             </div>
         </div>
+    </div>
+
+    <div class="row mt-3" id="basket-actions">
+        <div class="col-lg-12 d-flex justify-content-between">
+            <a href="/Products/List/" class="btn btn-info cart-btn">ALIŞVERİŞE DEVAM ET</a>
+            <button class="btn btn-info cart-btn cart-btn-right" id="clear-basket">Sepeti Temizle</button>
+        </div>
+    </div>
     </div>
 </section>
 
@@ -116,16 +95,7 @@
     <script src="~/js/basket/index.js"></script>
 
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            const buttons = document.querySelectorAll(".btn-select-address");
-            buttons.forEach(button => {
-                button.addEventListener("click", function () {
-                    const addressId = this.getAttribute("data-id");
-                    alert(`Seçilen adres: ${addressId}`);
-                    // Burada seçilen adresi bir API'ye gönderebilir veya form verisi olarak işleyebilirsiniz.
-                });
-            });
-        });
+      
     </script>
 }
 
