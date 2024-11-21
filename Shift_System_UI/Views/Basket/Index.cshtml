@@ -2,6 +2,26 @@
     Layout = "~/Views/Shared/_Layout2.cshtml";
 }
 
+@using Shift_System.Application.Features.Addresses.Queries
+@model IEnumerable<GetUserAddressesDto>
+
+
+<style type="text/css">
+    .card {
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .card-body {
+        padding: 20px;
+    }
+
+    .btn-select-address {
+        width: 100%;
+        margin-top: 10px;
+    }
+</style>
+
 
 <!-- Ödeme Modalı -->
 <div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
@@ -24,6 +44,34 @@
 
 <section class="shoping-cart spad" style="margin-top:-75px;font-size:large;">
     <div class="container">
+
+        <div class="row">
+            @foreach (var item in Model)
+            {
+                <div class="col-md-4 mb-3">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h6 class="card-subtitle mb-2 text-muted">@item.Title</h6>
+                            <p class="card-text">
+                                <strong>Adres:</strong> @item.AddressLine1<br />
+                                @if (!string.IsNullOrEmpty(item.AddressLine2))
+                                {
+                                    <strong>Adres Satırı 2:</strong> @item.AddressLine2
+
+                                    <br />
+                                }
+                                <strong>Posta Kodu:</strong> @item.ZipCode<br />
+                                <strong>Şehir:</strong> @item.City<br />
+                                <strong>Ülke:</strong> @item.Country
+                            </p>
+                            <button class="btn btn-primary btn-select-address" data-id="@item.Title">Seç</button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+
         <div class="row">
             <div class="col-lg-8">
                 <div class="shoping__cart__table">
@@ -66,6 +114,19 @@
 
 @section Scripts {
     <script src="~/js/basket/index.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const buttons = document.querySelectorAll(".btn-select-address");
+            buttons.forEach(button => {
+                button.addEventListener("click", function () {
+                    const addressId = this.getAttribute("data-id");
+                    alert(`Seçilen adres: ${addressId}`);
+                    // Burada seçilen adresi bir API'ye gönderebilir veya form verisi olarak işleyebilirsiniz.
+                });
+            });
+        });
+    </script>
 }
 
 @* // $(document).ready(function () {

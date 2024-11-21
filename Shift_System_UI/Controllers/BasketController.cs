@@ -1,6 +1,11 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using MediatR;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Shift_System.Application.Features.Addresses.Queries;
+using Shift_System.Application.Interfaces.Repositories;
 using Shift_System.Domain.Entities.Models;
+using Shift_System.Domain.Entities.Tables;
 using Shift_System.Shared.Helpers;
 
 namespace Shift_System_UI.Controllers
@@ -8,12 +13,28 @@ namespace Shift_System_UI.Controllers
     [AllowAnonymous]
     public class BasketController : Controller
     {
-        private const string BasketSessionKey = "Basket";
+        private readonly IUnitOfWork _UnitOfWork;
+        private readonly UserManager<AppUser> _userManager;
+        private readonly IMediator _Mediator;
+
+
+        public BasketController(IUnitOfWork unitOfWork, UserManager<AppUser> userManager, IMediator mediator)
+        {
+            _UnitOfWork = unitOfWork;
+            _userManager = userManager;
+            _Mediator = mediator;
+        }
+
+        private const string BasketSessionKey = "Basket"; 
 
         [HttpGet]
         public IActionResult Index()
         {
-            return View();
+            var _userid = _userManager.GetUserAsync(User).Result.Id;
+            GetUserAddressesQuery getUserAddressesQuery = new();
+            getUserAddressesQuery.UserId = Guid.Parse(_userid);
+            var getaddress = _Mediator.Send(getUserAddressesQuery);
+            return View(getaddress.Result.Data);
         }
         // Sepete ürün ekleme
         [HttpPost]

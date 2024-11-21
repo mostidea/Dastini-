@@ -128,7 +128,7 @@ namespace Shift_System_UI.Controllers
 
         [HttpGet]
         [AllowAnonymous]
-        public async Task<IActionResult> Payment(decimal total)
+        public async Task<IActionResult> Payment(decimal total, Guid addressid)
         {
             if (!User.Identity.IsAuthenticated)
             {
@@ -141,8 +141,6 @@ namespace Shift_System_UI.Controllers
             };
             //var result = await _mediator.Send(command);
 
-
-            //DENEME KAYIT
             string _UserId = HttpContext.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
             var basket = HttpContext.Session.GetObjectFromJson<List<BasketItem>>("Basket");
             if (basket == null || !basket.Any())
@@ -152,10 +150,10 @@ namespace Shift_System_UI.Controllers
             // Sipariş komutu hazırlanır
             var createOrderCommand = new CreateOrderCommand
             {
-                Merchant_oid= "76ee731b-55b0",
-                AddressId = Guid.Parse("76ee731b-55b0-4876-9fad-d3308477f26d"),
+                Merchant_oid = "76ee731b-55b0",
+                AddressId = addressid,
                 UserId = _UserId,
-                PaymentMethodId = Guid.Parse("76EE731B-55B0-4876-9FAD-D3308477F26D"), // Örnek ödeme yöntemi
+                PaymentMethodId = Guid.Parse("2bb81f31-01e4-4c2a-09ce-08dd079bb185"),
                 OrderDetails = basket.Select(item => new CreateOrderDetailDto
                 {
                     ProductId = item.ProductId,
@@ -172,7 +170,6 @@ namespace Shift_System_UI.Controllers
                 HttpContext.Session.Remove("Basket");
                 return Json(result);
             }
-            //DENEME KAYIT
 
             //var _paymentUrl = "https://www.sandbox.paypal.com/checkoutnow?token=TESTTOKEN12345";
             //return Json(new { isAuthenticated = true, paymentUrl = _paymentUrl });

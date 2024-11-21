@@ -1,4 +1,6 @@
 ﻿using AutoMapper;
+using Shift_System.Application.Features.Addresses.Queries;
+using Shift_System.Domain.Entities.Tables;
 using System.Reflection;
 
 namespace Shift_System.Application.Common.Mappings
@@ -7,7 +9,7 @@ namespace Shift_System.Application.Common.Mappings
     {
         public MappingProfile()
         {
-            //CreateMap<AssignList, AssignList>();
+            CreateMap<Address, GetUserAddressesDto>();
             //CreateMap<AssignList, GetAllAssignsDto>();
             //CreateMap<GetAllAssignsDto, AssignList>();
             ApplyMappingsFromAssembly(Assembly.GetExecutingAssembly());

@@ -66,7 +66,6 @@ namespace Shift_System.Persistence.Contexts
                 .OnDelete(DeleteBehavior.Cascade);
             ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-
             // PaymentMethod ile Order arasındaki ilişki
             modelBuilder.Entity<Order>()
                 .HasOne(o => o.PaymentMethod)
@@ -82,11 +81,11 @@ namespace Shift_System.Persistence.Contexts
                 .OnDelete(DeleteBehavior.Restrict);
             ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
             // AppUser ile Order arasındaki ilişki
-            modelBuilder.Entity<Address>()
-                .HasOne(o => o.AppUser)
-                .WithMany(u => u.Addresses)
-                .HasForeignKey(o => o.UserId)
-                .OnDelete(DeleteBehavior.Restrict);
+            //modelBuilder.Entity<Address>()
+            //    .HasOne(o => o.AppUser)
+            //    .WithMany(u => u.Addresses)
+            //    .HasForeignKey(o => o.UserId)
+            //    .OnDelete(DeleteBehavior.Restrict);
             ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
             // Address ve Order arasındaki bire çok ilişki
             modelBuilder.Entity<Order>()
@@ -94,9 +93,7 @@ namespace Shift_System.Persistence.Contexts
                 .WithMany(a => a.Orders) // Address birden fazla Order'a sahip olabilir
                 .HasForeignKey(o => o.AddressId) // Yabancı anahtar
                 .OnDelete(DeleteBehavior.Restrict); // Silme davranışı
-
             ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
 
             // Cargo ve CargoTracking ilişkisi (her Cargo için birden fazla CargoTracking)
             // OrderDetail ve Cargo ilişkisi
