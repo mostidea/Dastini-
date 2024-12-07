@@ -30,7 +30,7 @@ namespace Shift_System.Application.Features.Teams.Commands
             var _team = new Team()
             {
                 Id = new Guid(),
-                TeamName = command.TeamName,
+                Name = command.TeamName,
                 FileName = command.FileName, // Dosya adı burada kaydediliyor
                 CreatedDate = DateTime.Now,
             };

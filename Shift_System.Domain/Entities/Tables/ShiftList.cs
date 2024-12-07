@@ -11,7 +11,7 @@ namespace Shift_System.Domain.Entities.Tables
         }
 
         [Required]
-        public string Shift_Name { get; set; }
+        //public string Shift_Name { get; set; }
         public virtual ICollection<AssignList> _Assignments { get; set; }
     }
 }

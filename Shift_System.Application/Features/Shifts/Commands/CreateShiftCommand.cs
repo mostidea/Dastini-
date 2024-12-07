@@ -26,7 +26,7 @@ namespace Shift_System.Application.Features.Shifts.Commands
         {
             var _shift = new ShiftList()
             {
-                Shift_Name = command.Shift_Name,
+                Name = command.Shift_Name,
                 CreatedDate = DateTime.Now,
                 Status = command.Status,
             };

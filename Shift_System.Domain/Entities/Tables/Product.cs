@@ -4,7 +4,7 @@ namespace Shift_System.Domain.Entities.Tables
 {
     public class Product : BaseAuditableEntity
     {
-        public string Name { get; set; } = string.Empty;
+        //public string Name { get; set; } = string.Empty;
         public int Stock { get; set; }
         public float Price { get; set; }
 

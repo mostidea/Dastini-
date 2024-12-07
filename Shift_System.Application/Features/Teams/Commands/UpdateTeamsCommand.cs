@@ -27,7 +27,7 @@ namespace Shift_System.Application.Features.Teams.Commands
             var _team = await _unitOfWork.Repository<Team>().GetByIdAsync(command.Id);
             if (_team != null)
             {
-                _team.TeamName = command.TeamName;
+                _team.Name = command.TeamName;
                 _team.UpdatedDate = DateTime.Now;
 
                 await _unitOfWork.Repository<Team>().UpdateAsync(_team);

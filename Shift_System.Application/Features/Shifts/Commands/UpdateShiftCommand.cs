@@ -27,7 +27,7 @@ namespace Shift_System.Application.Features.Shifts.Commands
             var _shift = await _unitOfWork.Repository<ShiftList>().GetByIdAsync(command.Id);
             if (_shift != null)
             {
-                _shift.Shift_Name = command.Shift_Name;
+                _shift.Name = command.Shift_Name;
                 _shift.Status = command.Status;
                 _shift.UpdatedDate = DateTime.Now;
                 await _unitOfWork.Repository<ShiftList>().UpdateAsync(_shift);

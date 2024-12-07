@@ -36,7 +36,7 @@ namespace Shift_System.Application.Features.Shifts.Queries
         public async Task<PaginatedResult<GetAllShiftsDto>> Handle(GetShiftsWithPaginationQuery query, CancellationToken cancellationToken)
         {
             var _shifts = await _unitOfWork.Repository<ShiftList>().Entities
-        .OrderBy(x => x.Shift_Name)
+        .OrderBy(x => x.Name)
         .ProjectTo<GetAllShiftsDto>(_mapper.ConfigurationProvider)
         .ToPaginatedListAsync(query.PageNumber, query.PageSize, cancellationToken);
 

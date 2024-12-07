@@ -4,7 +4,7 @@ namespace Shift_System.Domain.Entities.Tables
 {
     public class SubCategory : BaseAuditableEntity
     {
-        public string Name { get; set; }
+        //public string Name { get; set; }
 
         // Category ile ilişki
         public Guid CategoryId { get; set; }
