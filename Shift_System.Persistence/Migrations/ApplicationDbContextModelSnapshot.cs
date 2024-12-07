@@ -189,6 +189,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<bool?>("IsDeleted")
                         .HasColumnType("bit");
 
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("State")
                         .HasColumnType("nvarchar(max)");
 
@@ -204,16 +207,10 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<DateTime?>("UpdatedDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("UserId")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(450)");
-
                     b.Property<string>("ZipCode")
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("UserId");
 
                     b.ToTable("Addresses");
                 });
@@ -327,6 +324,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<bool?>("IsDeleted")
                         .HasColumnType("bit");
 
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<Guid?>("ShiftId")
                         .HasColumnType("uniqueidentifier");
 
@@ -357,6 +357,22 @@ namespace Shift_System.Persistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("ApiBaseUrl")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ApiKey")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ApiSecret")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<Guid?>("CreatedBy")
                         .HasColumnType("uniqueidentifier");
 
@@ -369,7 +385,8 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<bool?>("IsDeleted")
                         .HasColumnType("bit");
 
-                    b.Property<string>("Location")
+                    b.Property<string>("Name")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool?>("Status")
@@ -405,7 +422,6 @@ namespace Shift_System.Persistence.Migrations
                         .HasColumnType("bit");
 
                     b.Property<string>("Name")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool?>("Status")
@@ -458,6 +474,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<bool?>("IsDeleted")
                         .HasColumnType("bit");
 
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<bool?>("Status")
                         .HasColumnType("bit");
 
@@ -509,7 +528,6 @@ namespace Shift_System.Persistence.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Name")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Phone")
@@ -569,6 +587,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<string>("MenuName")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<bool?>("Status")
                         .HasColumnType("bit");
 
@@ -613,6 +634,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<string>("Merchant_oid")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<Guid?>("PaymentMethodId")
                         .IsRequired()
                         .HasColumnType("uniqueidentifier");
@@ -651,12 +675,14 @@ namespace Shift_System.Persistence.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid?>("CargoId")
-                        .IsRequired()
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("CargoTrackingNo")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("CarrierId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid?>("CreatedBy")
                         .HasColumnType("uniqueidentifier");
@@ -669,6 +695,9 @@ namespace Shift_System.Persistence.Migrations
 
                     b.Property<bool?>("IsDeleted")
                         .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<Guid>("OrderId")
                         .HasColumnType("uniqueidentifier");
@@ -694,6 +723,8 @@ namespace Shift_System.Persistence.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("CargoId");
+
+                    b.HasIndex("CarrierId");
 
                     b.HasIndex("OrderId");
 
@@ -725,6 +756,9 @@ namespace Shift_System.Persistence.Migrations
 
                     b.Property<bool>("IsPaid")
                         .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("PayMethod")
                         .IsRequired()
@@ -807,7 +841,6 @@ namespace Shift_System.Persistence.Migrations
                         .HasColumnType("bit");
 
                     b.Property<string>("Name")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<float>("Price")
@@ -857,6 +890,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<bool?>("IsDeleted")
                         .HasColumnType("bit");
 
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<Guid>("ProductId")
                         .HasColumnType("uniqueidentifier");
 
@@ -897,8 +933,7 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<bool?>("IsDeleted")
                         .HasColumnType("bit");
 
-                    b.Property<string>("Shift_Name")
-                        .IsRequired()
+                    b.Property<string>("Name")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool?>("Status")
@@ -937,7 +972,6 @@ namespace Shift_System.Persistence.Migrations
                         .HasColumnType("bit");
 
                     b.Property<string>("Name")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool?>("Status")
@@ -978,12 +1012,11 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<bool?>("IsDeleted")
                         .HasColumnType("bit");
 
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<bool?>("Status")
                         .HasColumnType("bit");
-
-                    b.Property<string>("TeamName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
 
                     b.Property<Guid?>("UpdatedBy")
                         .HasColumnType("uniqueidentifier");
@@ -1019,6 +1052,9 @@ namespace Shift_System.Persistence.Migrations
 
                     b.Property<bool?>("IsLeader")
                         .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<bool?>("Status")
                         .HasColumnType("bit");
@@ -1092,17 +1128,6 @@ namespace Shift_System.Persistence.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Address", b =>
-                {
-                    b.HasOne("Shift_System.Domain.Entities.Tables.AppUser", "AppUser")
-                        .WithMany("Addresses")
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("AppUser");
-                });
-
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.AssignList", b =>
                 {
                     b.HasOne("Shift_System.Domain.Entities.Tables.ShiftList", "Shift")
@@ -1147,10 +1172,14 @@ namespace Shift_System.Persistence.Migrations
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.OrderDetail", b =>
                 {
-                    b.HasOne("Shift_System.Domain.Entities.Tables.Cargo", "Cargo")
+                    b.HasOne("Shift_System.Domain.Entities.Tables.Cargo", null)
                         .WithMany("OrderDetails")
-                        .HasForeignKey("CargoId")
-                        .OnDelete(DeleteBehavior.NoAction)
+                        .HasForeignKey("CargoId");
+
+                    b.HasOne("Shift_System.Domain.Entities.Tables.Cargo", "Cargo")
+                        .WithMany()
+                        .HasForeignKey("CarrierId")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Shift_System.Domain.Entities.Tables.Order", "Order")
@@ -1238,8 +1267,6 @@ namespace Shift_System.Persistence.Migrations
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.AppUser", b =>
                 {
-                    b.Navigation("Addresses");
-
                     b.Navigation("Orders");
 
                     b.Navigation("Payments");
