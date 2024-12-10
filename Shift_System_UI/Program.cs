@@ -53,8 +53,8 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.Cookie.HttpOnly = true;
     options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest; // Geliþtirme için uygun. Yayýn aþamasýnda sadece https istekler için Always yap
     options.ExpireTimeSpan = TimeSpan.FromMinutes(30);
-    //options.LoginPath = "/Account/Login/";
-    options.LoginPath = "/Products/List/";
+    options.LoginPath = "/Account/Login/";
+    //options.LoginPath = "/Products/List/";
     options.AccessDeniedPath = "/Auth/AccessDenied/";
     options.SlidingExpiration = true; // Her istekle birlikte süresini uzat
 });

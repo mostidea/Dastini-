@@ -16,7 +16,7 @@ $("#loginBtn").on("click", function (event) {
         data: _data,
         success: function (response) {
             if (response == true) {
-                window.location.href = "/Products/List/";
+                window.location.href = "/Home/Index/";
             } else {
                 // Hata mesajını swal ile göster
                 swal(response, "", {
