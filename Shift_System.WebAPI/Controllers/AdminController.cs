@@ -27,14 +27,9 @@ namespace Shift_System.WebAPI.Controllers
             _configuration = configuration;
         }
 
-
         [HttpPost("GetShiftsWithPagination")]
         public async Task<IActionResult> GetShiftsWithPagination([FromBody] DynamicQuery query) =>
    Ok(await _mediator.Send(new GetShiftsDinamik(query)));
-
-
-
-
 
         [HttpPost("SendSingleEmail")]
         public async Task<IActionResult> SendSingleEmail(string emailAddress, string subject, string content)
@@ -74,7 +69,6 @@ namespace Shift_System.WebAPI.Controllers
                 return Ok(new { success = false, message = Messages.Email_Sent_Failed_TR });
             }
         }
-
 
     }
 }

@@ -6,8 +6,6 @@ using Shift_System.Persistence.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddScoped<LoggedUserService>();
-
 // CORS yapýlandýrmasý
 builder.Services.AddCors(options =>
 {

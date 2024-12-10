@@ -13,29 +13,33 @@ namespace Shift_System_UI.Controllers
     [AllowAnonymous]
     public class BasketController : Controller
     {
-        private readonly IUnitOfWork _UnitOfWork;
         private readonly UserManager<AppUser> _userManager;
         private readonly IMediator _Mediator;
 
-
-        public BasketController(IUnitOfWork unitOfWork, UserManager<AppUser> userManager, IMediator mediator)
+        public BasketController(UserManager<AppUser> userManager, IMediator mediator)
         {
-            _UnitOfWork = unitOfWork;
             _userManager = userManager;
             _Mediator = mediator;
         }
 
-        private const string BasketSessionKey = "Basket"; 
+        private const string BasketSessionKey = "Basket";
+
 
         [HttpGet]
         public IActionResult Index()
         {
-            var _userid = _userManager.GetUserAsync(User).Result.Id;
+            var user = _userManager.GetUserAsync(User).Result;
+            if (user == null || string.IsNullOrEmpty(user.Id))
+            {
+                return View(null);
+            }
+            var _userid = user.Id;
             GetUserAddressesQuery getUserAddressesQuery = new();
             getUserAddressesQuery.UserId = Guid.Parse(_userid);
             var getaddress = _Mediator.Send(getUserAddressesQuery);
             return View(getaddress.Result.Data);
         }
+
         // Sepete ürün ekleme
         [HttpPost]
         public IActionResult AddToBasket(Guid productId, string productName, decimal price, int quantity = 1, string productimage = null)
