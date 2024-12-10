@@ -1,6 +1,4 @@
-﻿using Shift_System_UI.Controllers;
-
-namespace Shift_System_UI.Models
+﻿namespace Shift_System_UI.Models
 {
     public class UserRolesEditViewModelForWeb
     {
