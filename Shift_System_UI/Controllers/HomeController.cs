@@ -20,13 +20,11 @@ namespace Shift_System_UI.Controllers
         private readonly IMediator _mediator;
         private readonly UserManager<AppUser> _UserManager;
         private readonly IUnitOfWork _unitOfWork;
-        private readonly IMapper _mapper;
 
-        public HomeController(IMediator mediator, UserManager<AppUser> userManager, IMapper mapper, IUnitOfWork unitOfWork)
+        public HomeController(IMediator mediator, UserManager<AppUser> userManager, IUnitOfWork unitOfWork)
         {
             _mediator = mediator;
             _UserManager = userManager;
-            _mapper = mapper;
             _unitOfWork = unitOfWork;
         }
 
@@ -44,8 +42,6 @@ namespace Shift_System_UI.Controllers
         {
             return View();
         }
-
-
 
         [HttpPost]
         public async Task<IActionResult> AddShift([FromBody] CreateShiftCommand command)
@@ -108,9 +104,6 @@ namespace Shift_System_UI.Controllers
         public async Task<IActionResult> GetShiftsWithPaginationDynamic([FromBody] DynamicQuery query) =>
         Json(await _mediator.Send(new GetShiftsDinamik(query)));
 
-
-
-
         [HttpGet]
         [AllowAnonymous]
         public IActionResult PaymentSuccess()
@@ -124,7 +117,6 @@ namespace Shift_System_UI.Controllers
         {
             return View();
         }
-
 
         [HttpGet]
         [AllowAnonymous]
@@ -174,9 +166,6 @@ namespace Shift_System_UI.Controllers
             //var _paymentUrl = "https://www.sandbox.paypal.com/checkoutnow?token=TESTTOKEN12345";
             //return Json(new { isAuthenticated = true, paymentUrl = _paymentUrl });
         }
-
-
-
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error(ErrorViewModel model)

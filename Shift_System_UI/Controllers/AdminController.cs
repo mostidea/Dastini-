@@ -6,7 +6,6 @@ using Shift_System.Application.DTOs.Email;
 using Shift_System.Application.Interfaces;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
-using Shift_System.Infrastructure.Services;
 using Shift_System.Persistence.Contexts;
 using Shift_System.Shared.Helpers;
 using Shift_System_UI.Models;
@@ -25,11 +24,6 @@ namespace Shift_System_UI.Controllers
 
         private readonly IWebHostEnvironment _env;
 
-        //public AdminController(IWebHostEnvironment env)
-        //{
-        //    _env = env;
-        //}
-
         public AdminController(UserManager<AppUser> userManager, RoleManager<IdentityRole> roleManager, ApplicationDbContext dbContext, IEmailService emailService,
             IConfiguration configuration, IWebHostEnvironment env)
         {
@@ -40,7 +34,6 @@ namespace Shift_System_UI.Controllers
             _configuration = configuration;
             _env = env;
         }
-
 
         [Authorize(Roles = "SuperAdmin")]
         [HttpGet]
@@ -70,9 +63,6 @@ namespace Shift_System_UI.Controllers
             }
             return View(model);
         }
-
-
-
 
         [Authorize(Roles = "SuperAdmin")]
         [HttpGet]
@@ -128,19 +118,6 @@ namespace Shift_System_UI.Controllers
 
             return RedirectToAction("Settings");
         }
-
-
-
-
-
-
-
-
-
-
-
-
-
 
         [HttpPost]
         public IActionResult SetFolderPermission([FromBody] PermissionRequest request)
@@ -226,16 +203,6 @@ namespace Shift_System_UI.Controllers
             public string Folder { get; set; }
         }
 
-
-
-
-
-
-
-
-
-
-
         [Authorize(Roles = "SuperAdmin")]
         [HttpPost]
         public IActionResult DeleteAllUserRoles()
@@ -276,9 +243,6 @@ namespace Shift_System_UI.Controllers
                 return Json(new { success = false, message = $"Bir hata oluştu: {ex.Message}" });
             }
         }
-
-
-
 
         [Authorize(Roles = "SuperAdmin")]
         [HttpGet]
@@ -329,17 +293,6 @@ namespace Shift_System_UI.Controllers
             }
         }
 
-
-
-
-
-
-
-
-
-
-
-
         [HttpPost]
         public async Task<IActionResult> SendSingleEmail(string emailAddress, string subject, string content)
         {
@@ -378,15 +331,6 @@ namespace Shift_System_UI.Controllers
                 return Json(new { success = false, message = Messages.Email_Sent_Failed_TR });
             }
         }
-
-
-
-
-
-
-
-
-
 
         [HttpGet]
         public async Task<IActionResult> CreateUser()
@@ -472,8 +416,6 @@ namespace Shift_System_UI.Controllers
                 return Json(new { success = false, message = "Kullanıcı kaydedilemedi: " + errorMessages });
             }
         }
-
-
 
         [Authorize(Roles = "SuperAdmin")]
         [HttpPost]
@@ -578,7 +520,6 @@ namespace Shift_System_UI.Controllers
             return RedirectToAction("Page");
         }
 
-
         [HttpPost]
         public async Task<IActionResult> ToggleUserStatus(Guid id, bool status)
         {
@@ -636,7 +577,6 @@ namespace Shift_System_UI.Controllers
 
             return Json(new { userId = user.Id, roles = roles });
         }
-
 
         [HttpPost]
         public async Task<IActionResult> UserEditRoles(UserRolesEditViewModelForWeb model)
@@ -698,7 +638,6 @@ namespace Shift_System_UI.Controllers
             }
             return View(model);
         }
-
 
     }
 }

@@ -2,7 +2,6 @@
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using Shift_System.Application.Features.Addresses.Queries;
-using Shift_System.Application.Features.Products.Queries;
 using Shift_System.Persistence.Contexts;
 using Shift_System.Shared.Helpers;
 using System.Security.Claims;
@@ -14,9 +13,7 @@ namespace Shift_System.WebAPI.Controllers
     public class UserController : ApiControllerBase
     {
 
-
         private readonly IMediator _Mediator;
-
 
         public UserController(IMediator mediator)
         {
@@ -33,7 +30,6 @@ namespace Shift_System.WebAPI.Controllers
             return Ok(_result);
         }
 
-
         //[HttpGet("GetProducts")]
         //public async Task<IActionResult> GetProducts()
         //{
@@ -43,7 +39,6 @@ namespace Shift_System.WebAPI.Controllers
         //    var resultData = await _mediator.Send(getAllProductsQuery);
         //    return Ok(resultData);
         //}
-
 
         [HttpGet]
         [Route("TwoFactorEnabled")]

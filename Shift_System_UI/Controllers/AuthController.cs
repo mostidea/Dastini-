@@ -16,7 +16,6 @@ namespace Shift_System_UI.Controllers
         private readonly HttpClient _httpClient;
         private readonly IHttpContextAccessor _httpContextAccessor;
 
-
         public AuthController(SignInManager<AppUser> signInManager, IHttpClientFactory httpClientFactory, IHttpContextAccessor httpContextAccessor, UserManager<AppUser> userManager)
         {
             _signInManager = signInManager;
@@ -24,7 +23,6 @@ namespace Shift_System_UI.Controllers
             _httpContextAccessor = httpContextAccessor;
             _userManager = userManager;
         }
-
 
         // Yeni Şifre Değiştirme Metodu
         [HttpPost]
@@ -47,7 +45,6 @@ namespace Shift_System_UI.Controllers
             return Json(new { success = false, message = $"Şifre değiştirme işlemi başarısız: {errors}" });
         }
 
-
         [HttpGet]
         public async Task<JsonResult> GetUserInfo()
         {
@@ -66,7 +63,6 @@ namespace Shift_System_UI.Controllers
             };
             return Json(new { success = true, data = userInfo });
         }
-
 
         [HttpPost]
 
@@ -170,12 +166,6 @@ namespace Shift_System_UI.Controllers
             return Json(new { success = true, message = Messages.File_Deleted_Success_TR });
         }
 
-
-
-
-
-
-
         [HttpGet]
         [AllowAnonymous]
         [Route("/Account/Login/")]
@@ -197,7 +187,6 @@ namespace Shift_System_UI.Controllers
         {
             return View();
         }
-
 
         [HttpPost]
         [AllowAnonymous]
@@ -279,8 +268,6 @@ namespace Shift_System_UI.Controllers
             var errors = string.Join(", ", result.Errors.Select(e => e.Description));
             return Json(new { success = false, message = $"Kayıt işlemi başarısız: {errors}" });
         }
-
-
 
         [HttpPost]
         [Authorize]

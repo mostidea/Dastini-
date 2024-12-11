@@ -35,7 +35,5 @@ namespace Shift_System.WebAPI.Controllers
             return Ok(resultData);
         }
 
-
-
     }
 }

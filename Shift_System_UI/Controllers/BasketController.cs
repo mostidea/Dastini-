@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Shift_System.Application.Features.Addresses.Queries;
-using Shift_System.Application.Interfaces.Repositories;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Shared.Helpers;
@@ -23,7 +22,6 @@ namespace Shift_System_UI.Controllers
         }
 
         private const string BasketSessionKey = "Basket";
-
 
         [HttpGet]
         public IActionResult Index()

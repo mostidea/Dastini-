@@ -25,9 +25,6 @@ namespace Shift_System.WebAPI.Controllers
             _configuration = configuration;
         }
 
-
-
-
         [HttpPost]
         [Route("Login")]
         [AllowAnonymous]
@@ -72,11 +69,6 @@ namespace Shift_System.WebAPI.Controllers
             string token = _AuthService.GenerateToken(authClaims);
             return Ok(new { message = Messages.Token_Created_Success_TR, success = true, token });
         }
-
-
-
-
-
 
         [HttpPost]
         [Route("Register")]

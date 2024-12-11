@@ -76,7 +76,6 @@ namespace Shift_System_UI.Controllers
             return Ok(_resultdata);
         }
 
-
         //////////////////////////////////////////////////////////////////////////////////////////////////////////////////// BURASI MARTKET BÖLÜMÜ
         [AllowAnonymous]
         [HttpGet]
