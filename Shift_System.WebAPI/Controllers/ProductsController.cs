@@ -20,8 +20,10 @@ namespace Shift_System.WebAPI.Controllers
         public async Task<IActionResult> GetProducts()
         {
             var _UserId = Guid.Parse(HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value);
-            var getAllProductsQuery = new GetAllProductsQuery();
-            getAllProductsQuery.UserId = _UserId;
+            var getAllProductsQuery = new GetAllProductsQuery
+            {
+                UserId = _UserId
+            };
             var resultData = await _mediator.Send(getAllProductsQuery);
             return Ok(resultData);
         }

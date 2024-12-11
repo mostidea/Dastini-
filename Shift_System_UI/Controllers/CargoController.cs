@@ -13,7 +13,7 @@ namespace Shift_System_UI.Controllers
         }
 
         [HttpGet("{orderDetailId}/cargo-status")]
-        public async Task<IActionResult> GetCargoStatus(Guid orderDetailId)
+        public IActionResult GetCargoStatus(Guid orderDetailId)
         {
             // OrderDetail kaydını ve kargo takip numarası ile kargo firmasını al
             //var orderDetail = await _orderDetailRepository.GetByIdAsync(orderDetailId);

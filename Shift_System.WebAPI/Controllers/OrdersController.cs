@@ -29,11 +29,14 @@ namespace Shift_System.WebAPI.Controllers
         [HttpGet("GetOrders")]
         public async Task<IActionResult> GetOrders()
         {
-            var _GetAllOrdersQuery = new GetAllOrdersQuery();
-            _GetAllOrdersQuery.UserId = HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            var _GetAllOrdersQuery = new GetAllOrdersQuery
+            {
+                UserId = HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value
+            };
             var resultData = await _mediator.Send(_GetAllOrdersQuery);
             return Ok(resultData);
         }
+
 
     }
 }

@@ -71,24 +71,22 @@ namespace Shift_System_UI.Controllers
             var result = await _mediator.Send(new DeleteShiftCommand(id));
             return Json(result);
         }
+
         [HttpPost]
         public async Task<ActionResult> DeleteForSelected([FromBody] List<Guid> ids)
         {
-            var results = new List<object>();
-            foreach (var id in ids)
+            var results = ids.Select(async id =>
             {
                 var result = await _mediator.Send(new DeleteShiftCommand(id));
-
-                // Eğer result bir metodsa, sonucu almak için metodu çağırmalısınız.
-                results.Add(new
+                return new
                 {
                     Id = id,
-                    Success = result.Succeeded, // Örnek metod çağrısı, doğru metodu ekleyin.
-                    Message = result.Message // Örnek metod çağrısı, doğru metodu ekleyin.
-                });
-            }
-
-            return Json(new { success = true, results });
+                    Success = result.Succeeded, // Result'ın metotlarını burada kullanın
+                    Message = result.Message    // Metod veya özellik
+                };
+            }).ToList();
+            var resolvedResults = await Task.WhenAll(results);
+            return Json(new { success = true, results = resolvedResults });
         }
 
         [HttpGet]

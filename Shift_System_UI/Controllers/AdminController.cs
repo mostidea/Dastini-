@@ -163,7 +163,7 @@ namespace Shift_System_UI.Controllers
             }
         }
 
-        private void AddFolderPermissions(string folderPath, string user, FileSystemRights rights)
+        public void AddFolderPermissions(string folderPath, string user, FileSystemRights rights)
         {
             DirectoryInfo directoryInfo = new(folderPath);
             DirectorySecurity directorySecurity = directoryInfo.GetAccessControl();
@@ -180,7 +180,7 @@ namespace Shift_System_UI.Controllers
             directoryInfo.SetAccessControl(directorySecurity);
         }
 
-        private void RemoveFolderPermissions(string folderPath, string user)
+        public void RemoveFolderPermissions(string folderPath, string user)
         {
             DirectoryInfo directoryInfo = new(folderPath);
             DirectorySecurity directorySecurity = directoryInfo.GetAccessControl();
@@ -548,18 +548,14 @@ namespace Shift_System_UI.Controllers
             var getMe = await _userManager.GetUserAsync(User);
             var getRoles = await _userManager.GetRolesAsync(getMe);
             bool isSuperAdmin = getRoles.Contains("SuperAdmin");
-
             var user = await _userManager.FindByIdAsync(id.ToString());
             if (user == null)
             {
                 return Json(new { success = false, message = Messages.User_Not_Found_TR });
             }
-
             var userRoles = await _userManager.GetRolesAsync(user);
-
             // allRoles değişkenini if-else bloğu dışında tanımlıyoruz
             List<IdentityRole> allRoles;
-
             if (!isSuperAdmin)
             {
                 allRoles = _roleManager.Roles.Where(x => x.Name != "Admin" && x.Name != "SuperAdmin").ToList();
@@ -568,14 +564,12 @@ namespace Shift_System_UI.Controllers
             {
                 allRoles = _roleManager.Roles.ToList();
             }
-
-            var roles = allRoles.Select(role => new
+            var _roles = allRoles.Select(role => new
             {
                 roleName = role.Name,
                 isSelected = userRoles.Contains(role.Name)
             }).ToList();
-
-            return Json(new { userId = user.Id, roles = roles });
+            return Json(new { userId = user.Id, roles = _roles });
         }
 
         [HttpPost]

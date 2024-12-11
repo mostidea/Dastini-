@@ -20,8 +20,10 @@ namespace Shift_System_UI.Controllers
         [HttpGet]
         public async Task<IActionResult> List()
         {
-            var _GetAllOrdersQuery = new GetAllOrdersQuery();
-            _GetAllOrdersQuery.UserId = _UserManager.GetUserAsync(User).Result.Id;
+            var _GetAllOrdersQuery = new GetAllOrdersQuery
+            {
+                UserId = _UserManager.GetUserAsync(User).Result.Id
+            };
             var resultData = await _mediator.Send(_GetAllOrdersQuery);
             return View(resultData.Data);
         }

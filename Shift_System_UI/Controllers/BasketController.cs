@@ -24,19 +24,21 @@ namespace Shift_System_UI.Controllers
         private const string BasketSessionKey = "Basket";
 
         [HttpGet]
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            var user = _userManager.GetUserAsync(User).Result;
+            var user = await _userManager.GetUserAsync(User);
             if (user == null || string.IsNullOrEmpty(user.Id))
             {
                 return View(null);
             }
-            var _userid = user.Id;
-            GetUserAddressesQuery getUserAddressesQuery = new();
-            getUserAddressesQuery.UserId = Guid.Parse(_userid);
-            var getaddress = _Mediator.Send(getUserAddressesQuery);
-            return View(getaddress.Result.Data);
+            var getUserAddressesQuery = new GetUserAddressesQuery
+            {
+                UserId = Guid.Parse(user.Id)
+            };
+            var getAddress = await _Mediator.Send(getUserAddressesQuery);
+            return View(getAddress.Data);
         }
+
 
         // Sepete ürün ekleme
         [HttpPost]

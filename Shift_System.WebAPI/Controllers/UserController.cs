@@ -24,11 +24,14 @@ namespace Shift_System.WebAPI.Controllers
         public async Task<IActionResult> GetUserAddresses()
         {
             var _UserId = HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-            GetUserAddressesQuery addressesQuery = new();
-            addressesQuery.UserId = Guid.Parse(_UserId);
+            var addressesQuery = new GetUserAddressesQuery
+            {
+                UserId = Guid.Parse(_UserId)
+            };
             var _result = await _Mediator.Send(addressesQuery);
             return Ok(_result);
         }
+
 
         //[HttpGet("GetProducts")]
         //public async Task<IActionResult> GetProducts()

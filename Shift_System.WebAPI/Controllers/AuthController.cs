@@ -82,7 +82,7 @@ namespace Shift_System.WebAPI.Controllers
                     return BadRequest(new { success = false, message = Messages.Invalid_Input_TR });
                 }
 
-                var (status, message) = await _AuthService.Registeration(model);
+                var (status, _message) = await _AuthService.Registeration(model);
 
                 switch (status)
                 {
@@ -93,7 +93,7 @@ namespace Shift_System.WebAPI.Controllers
                     case 2:
                         return BadRequest(new { success = false, message = Messages.Phone_Already_Exists_TR }); // Telefon numarası zaten var
                     case 3:
-                        return BadRequest(new { success = false, message = message }); // Kullanıcı oluşturma başarısız
+                        return BadRequest(new { success = false, message = _message }); // Kullanıcı oluşturma başarısız
                     case 4:
                         return CreatedAtAction(nameof(Register), new { success = true, message = Messages.User_Created_Successfully_TR }); // Başarılı kayıt
                     default:
