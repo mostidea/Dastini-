@@ -2,6 +2,7 @@
 {
     public static class Messages
     {
+        public const string Sms_Sended = "SMS Gönderildi!";
         public const string Login_For_Payment = "Ödeme yapmak için lütfen giriş yapın!";
         public const string Sub_Category_Not_Found = "Alt kategori bulunamadı!";
         public const string Data_Fetched = "Veriler getirildi!";

@@ -89,17 +89,18 @@ namespace Shift_System.WebAPI.Controllers
         //string password = _configuration["SmsSettings:Password"];
 
         [AllowAnonymous]
-        [HttpPost("SendDynamicSms")]
-        public async Task<IActionResult> SendDynamicSms([FromQuery] CreateAssignCommand command)
+        [HttpPost("SendSms")]
+        //public async Task<IActionResult> SendDynamicSms([FromQuery] CreateAssignCommand command)
+        public async Task<IActionResult> SendSms()
         {
             var _Smsmodel = new SmsSendModel()
             {
-                PhoneNumber = "5344608091",
-                Message = "DASFSDLŞFJDSGKDFJHDFKDJFDK",
+                PhoneNumber = "5331998729",
+                Message = "Siparis Olusturuldu!",
             };
             await _SmsService.SendSmsAsync(_Smsmodel);
-            var response = await _mediator.Send(command);
-            return Ok(response);
+            //var response = await _mediator.Send(command);
+            return Ok(Messages.New_Message_Notification_TR);
         }
 
     }
