@@ -3,9 +3,11 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Shift_System.Application.DTOs.Email;
+using Shift_System.Application.Features.Assignments.Commands;
 using Shift_System.Application.Features.Shifts.Queries;
 using Shift_System.Application.Interfaces;
 using Shift_System.Domain.Entities.Tables;
+using Shift_System.Infrastructure.Services;
 using Shift_System.Shared.Helpers;
 
 namespace Shift_System.WebAPI.Controllers
@@ -16,6 +18,7 @@ namespace Shift_System.WebAPI.Controllers
     public class AdminController : ApiControllerBase
     {
         private readonly IEmailService _emailService;
+
         private readonly IMediator _mediator;
         private readonly UserManager<AppUser> _userManager;
         private readonly IConfiguration _configuration;
@@ -68,6 +71,38 @@ namespace Shift_System.WebAPI.Controllers
                 return Ok(new { success = false, message = Messages.Email_Sent_Failed_TR });
             }
         }
+
+
+
+        //[AllowAnonymous]
+        //[HttpPost("SendDynamicSms")]
+        //public async Task<IActionResult> SendDynamicSms([FromBody] List<SmsMessage> messages)
+        //{
+        //    var result = await _SmsService.SendDynamicSmsAsync(messages);
+        //    if (result)
+        //    {
+        //        return Ok(new { success = true, message = "SMS başarıyla gönderildi." });
+        //    }
+        //    return Ok("HATALI.");
+        //}
+
+
+
+
+
+        //string user = _configuration["SmsSettings:User"];
+        //string password = _configuration["SmsSettings:Password"];
+
+
+
+        [AllowAnonymous]
+        [HttpPost("SendDynamicSms")]
+        public async Task<IActionResult> SendDynamicSms([FromQuery] CreateAssignCommand command)
+        {
+            var response = await _mediator.Send(command);
+            return Ok(response);
+        }
+
 
     }
 }

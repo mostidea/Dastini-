@@ -13,7 +13,6 @@ namespace Shift_System.Infrastructure.Extensions
         {
             services.AddServices();
         }
-
         private static void AddServices(this IServiceCollection services)
         {
             services
@@ -21,7 +20,8 @@ namespace Shift_System.Infrastructure.Extensions
                 .AddTransient<IDomainEventDispatcher, DomainEventDispatcher>()
                 .AddTransient<IDateTimeService, DateTimeService>()
                 .AddTransient<IEmailService, EmailService>()
-           //
+                .AddScoped<ISmsService, SmsService>()
+           ////////////////////////////////////////////////////////////////////////////////
            .AddTransient<IAuthService, AuthService>()
            .AddScoped<IFileUploadService, FileUploadService>();
         }
