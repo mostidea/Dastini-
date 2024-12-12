@@ -95,6 +95,8 @@ namespace Shift_System.WebAPI.Controllers
 
 
 
+
+
         [AllowAnonymous]
         [HttpPost("SendDynamicSms")]
         public async Task<IActionResult> SendDynamicSms([FromQuery] CreateAssignCommand command)

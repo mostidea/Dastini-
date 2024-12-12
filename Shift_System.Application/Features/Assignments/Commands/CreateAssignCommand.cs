@@ -1,5 +1,6 @@
 ﻿using MediatR;
 using Shift_System.Application.Common.Mappings;
+using Shift_System.Application.Features.Assignments.Events;
 using Shift_System.Application.Interfaces;
 using Shift_System.Application.Interfaces.Repositories;
 using Shift_System.Domain.Entities.Tables;
@@ -31,13 +32,11 @@ namespace Shift_System.Application.Features.Assignments.Commands
                 TeamId = command.TeamId,
                 CreatedDate = DateTime.Now,
             };
-            //await _unitOfWork.Repository<AssignList>().AddAsync(_assign);
-            //_assign.AddDomainEvent(new AssignCreatedEvent(_assign));
-            //await _unitOfWork.Save(cancellationToken);
+            await _unitOfWork.Repository<AssignList>().AddAsync(_assign);
+            _assign.AddDomainEvent(new AssignCreatedEvent(_assign));
+            await _unitOfWork.Save(cancellationToken);
 
             var response = await _SmsService.SendSmsAsync("5344608091", "sdadasasd");
-
-
 
             return await Result<Guid>.SuccessAsync(_assign.Id, Messages.Added_Success_TR);
         }
