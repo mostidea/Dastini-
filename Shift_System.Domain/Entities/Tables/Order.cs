@@ -6,7 +6,7 @@ namespace Shift_System.Domain.Entities.Tables
     {
         public decimal TotalPrice { get; set; }
         public Guid? PaymentMethodId { get; set; }
-        public PaymentMethod PaymentMethod { get; set; } // Navigasyon özelliği
+        public PaymentMethod? PaymentMethod { get; set; } // Navigasyon özelliği
 
 
         public string? Merchant_oid { get; set; }
@@ -14,18 +14,18 @@ namespace Shift_System.Domain.Entities.Tables
 
 
         // AppUser ile ilişki
-        public string UserId { get; set; } // AppUser tablosundaki Id ile ilişkilendirilecek
-        public AppUser AppUser { get; set; } // Navigasyon özelliği
+        public string? UserId { get; set; } // AppUser tablosundaki Id ile ilişkilendirilecek
+        public AppUser? AppUser { get; set; } // Navigasyon özelliği
 
 
 
         // Siparişin Adres bilgisi ile ilişki
-        public Guid AddressId { get; set; } // Adres tablosundaki Id ile ilişkilendirilecek
-        public Address Address { get; set; } // Navigasyon özelliği
+        public Guid? AddressId { get; set; } // Adres tablosundaki Id ile ilişkilendirilecek
+        public Address? Address { get; set; } // Navigasyon özelliği
 
 
 
         // OrderDetails ile ilişki
-        public ICollection<OrderDetail> OrderDetails { get; set; } = new List<OrderDetail>();
+        public ICollection<OrderDetail>? OrderDetails { get; set; } = new List<OrderDetail>();
     }
 }

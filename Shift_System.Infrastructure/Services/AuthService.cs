@@ -15,18 +15,13 @@ namespace Shift_System.Infrastructure.Services
     public class AuthService : IAuthService
     {
         private readonly UserManager<AppUser> _userManager;
-        private readonly RoleManager<IdentityRole> _roleManager;
         private readonly IConfiguration _configuration;
 
-        public AuthService(UserManager<AppUser> userManager, RoleManager<IdentityRole> roleManager, IConfiguration configuration)
+        public AuthService(UserManager<AppUser> userManager, IConfiguration configuration)
         {
             _userManager = userManager;
-            _roleManager = roleManager;
             _configuration = configuration;
         }
-
-
-
 
 
         public async Task<(int, string)> Registeration(RegistrationModel model)
@@ -71,11 +66,6 @@ namespace Shift_System.Infrastructure.Services
 
             return (4, Messages.User_Created_Successfully_TR);
         }
-
-
-
-
-
 
         // Login ve diğer metodlar `GenerateToken` metodunu çağırarak token oluşturur
         public async Task<(int, string)> Login(LoginModel model)
@@ -126,9 +116,6 @@ namespace Shift_System.Infrastructure.Services
             var token = tokenHandler.CreateToken(tokenDescriptor);
             return tokenHandler.WriteToken(token);
         }
-
-
-
 
 
         public async Task<(int, string, string)> UploadUserPicture(string userId, IFormFile file)

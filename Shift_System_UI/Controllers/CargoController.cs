@@ -5,15 +5,14 @@ namespace Shift_System_UI.Controllers
 {
     public class CargoController : Controller
     {
-        private readonly ICargoService _cargoService;
-
-        public CargoController(ICargoService cargoService)
-        {
-            _cargoService = cargoService;
-        }
+        //private readonly ICargoService _cargoService;
+        //public CargoController(ICargoService cargoService)
+        //{
+        //    //_cargoService = cargoService;
+        //}
 
         [HttpGet("{orderDetailId}/cargo-status")]
-        public IActionResult GetCargoStatus(Guid orderDetailId)
+        public IActionResult GetCargoStatus()
         {
             // OrderDetail kaydını ve kargo takip numarası ile kargo firmasını al
             //var orderDetail = await _orderDetailRepository.GetByIdAsync(orderDetailId);

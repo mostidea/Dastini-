@@ -16,13 +16,13 @@ namespace Shift_System.Infrastructure.Services
             var superAdminSettings = configuration.GetSection("SuperAdminConfig");
 
             string roleName = superAdminSettings["Role"]; // appsettings.json'dan Role bilgisini al
-            IdentityResult roleResult;
+            IdentityResult _RoleResult;
 
             // Rolün var olup olmadığını kontrol et, yoksa oluştur
             var roleExist = await roleManager.RoleExistsAsync(roleName);
             if (!roleExist)
             {
-                roleResult = await roleManager.CreateAsync(new IdentityRole(roleName));
+                _RoleResult = await roleManager.CreateAsync(new IdentityRole(roleName));
             }
 
             // SuperAdmin kullanıcı bilgilerini oluştur

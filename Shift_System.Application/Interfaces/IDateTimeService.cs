@@ -2,6 +2,6 @@
 {
    public interface IDateTimeService
    {
-      DateTime _DateTime { get; }
+      DateTime DateTime { get; }
    }
 }

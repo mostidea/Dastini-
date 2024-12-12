@@ -58,7 +58,6 @@ namespace Shift_System.WebAPI.Controllers
         {
             var allUsers = _userManager.Users.Select(u => u.Email).ToList();
             var fromAddress = _configuration["SmtpSettings:SendMailFromAddress"];
-
             try
             {
                 await _emailService.SendToMultipleAsync(allUsers, subject, content, fromAddress);

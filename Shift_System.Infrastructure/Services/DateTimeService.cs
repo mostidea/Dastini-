@@ -4,6 +4,6 @@ namespace Shift_System.Infrastructure.Services
 {
    public class DateTimeService : IDateTimeService
    {
-      public DateTime _DateTime => DateTime.Now;
+      public DateTime DateTime => DateTime.Now;
    }
 }

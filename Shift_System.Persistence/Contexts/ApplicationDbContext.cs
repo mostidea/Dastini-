@@ -42,9 +42,8 @@ namespace Shift_System.Persistence.Contexts
                 .HasOne(p => p.User) // Her PaymentHistory'nin bir kullanıcısı var
                 .WithMany(u => u.Payments) // Her AppUser'in birçok ödeme geçmişi olabilir
                 .HasForeignKey(p => p.UserId); // Foreign key olarak UserId kullanıyoruz (string türünde)
-            ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-            // Category ve SubCategory arasındaki ilişki
+                                               ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+                                               // Category ve SubCategory arasındaki ilişki
             modelBuilder.Entity<SubCategory>()
                 .HasOne(sc => sc.Category)
                 .WithMany(c => c.SubCategories)
@@ -103,7 +102,6 @@ namespace Shift_System.Persistence.Contexts
                 .HasForeignKey(od => od.CarrierId)
                 .OnDelete(DeleteBehavior.Restrict); // Car
             ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
 
             //modelBuilder.Entity<AssignList>(entity =>
             //{
