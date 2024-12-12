@@ -35,11 +35,8 @@ namespace Shift_System.Application.Features.Assignments.Commands
             await _unitOfWork.Repository<AssignList>().AddAsync(_assign);
             _assign.AddDomainEvent(new AssignCreatedEvent(_assign));
             await _unitOfWork.Save(cancellationToken);
-
-            var response = await _SmsService.SendSmsAsync("5344608091", "sdadasasd");
-
+            await _SmsService.SendSmsAsync("5555555555", "QWERTY");
             return await Result<Guid>.SuccessAsync(_assign.Id, Messages.Added_Success_TR);
         }
-
     }
 }

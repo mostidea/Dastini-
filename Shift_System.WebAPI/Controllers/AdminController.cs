@@ -7,7 +7,6 @@ using Shift_System.Application.Features.Assignments.Commands;
 using Shift_System.Application.Features.Shifts.Queries;
 using Shift_System.Application.Interfaces;
 using Shift_System.Domain.Entities.Tables;
-using Shift_System.Infrastructure.Services;
 using Shift_System.Shared.Helpers;
 
 namespace Shift_System.WebAPI.Controllers
@@ -18,16 +17,17 @@ namespace Shift_System.WebAPI.Controllers
     public class AdminController : ApiControllerBase
     {
         private readonly IEmailService _emailService;
-
+        private readonly ISmsService _SmsService;
         private readonly IMediator _mediator;
         private readonly UserManager<AppUser> _userManager;
         private readonly IConfiguration _configuration;
-        public AdminController(IMediator mediator, IEmailService emailService, UserManager<AppUser> userManager, IConfiguration configuration)
+        public AdminController(IMediator mediator, IEmailService emailService, UserManager<AppUser> userManager, IConfiguration configuration, ISmsService smsService)
         {
             _mediator = mediator;
             _emailService = emailService;
             _userManager = userManager;
             _configuration = configuration;
+            _SmsService = smsService;
         }
 
         [HttpPost("GetShiftsWithPagination")]
@@ -72,8 +72,6 @@ namespace Shift_System.WebAPI.Controllers
             }
         }
 
-
-
         //[AllowAnonymous]
         //[HttpPost("SendDynamicSms")]
         //public async Task<IActionResult> SendDynamicSms([FromBody] List<SmsMessage> messages)
@@ -86,25 +84,17 @@ namespace Shift_System.WebAPI.Controllers
         //    return Ok("HATALI.");
         //}
 
-
-
-
-
         //string user = _configuration["SmsSettings:User"];
         //string password = _configuration["SmsSettings:Password"];
-
-
-
-
 
         [AllowAnonymous]
         [HttpPost("SendDynamicSms")]
         public async Task<IActionResult> SendDynamicSms([FromQuery] CreateAssignCommand command)
         {
+            await _SmsService.SendSmsAsync("5344608091", "QWERTY");
             var response = await _mediator.Send(command);
             return Ok(response);
         }
-
 
     }
 }
