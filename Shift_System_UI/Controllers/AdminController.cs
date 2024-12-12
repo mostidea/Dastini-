@@ -21,11 +21,10 @@ namespace Shift_System_UI.Controllers
         private readonly ApplicationDbContext _dbContext;
         private readonly IEmailService _emailService;
         private readonly IConfiguration _configuration;
-
+        private readonly ISmsService _SmsService;
         private readonly IWebHostEnvironment _env;
-
         public AdminController(UserManager<AppUser> userManager, RoleManager<IdentityRole> roleManager, ApplicationDbContext dbContext, IEmailService emailService,
-            IConfiguration configuration, IWebHostEnvironment env)
+    IConfiguration configuration, IWebHostEnvironment env, ISmsService smsService)
         {
             _userManager = userManager;
             _roleManager = roleManager;
@@ -33,6 +32,7 @@ namespace Shift_System_UI.Controllers
             _emailService = emailService;
             _configuration = configuration;
             _env = env;
+            _SmsService = smsService;
         }
 
         [Authorize(Roles = "SuperAdmin")]
@@ -331,6 +331,17 @@ namespace Shift_System_UI.Controllers
                 return Json(new { success = false, message = Messages.Email_Sent_Failed_TR });
             }
         }
+
+
+
+        [HttpPost]
+        public async Task<IActionResult> SmsSend(SmsSendModel model)
+        {
+            await _SmsService.SendSmsAsync(model);
+            return Json(true);
+        }
+
+
 
         [HttpGet]
         public async Task<IActionResult> CreateUser()

@@ -6,6 +6,7 @@ using Shift_System.Application.DTOs.Email;
 using Shift_System.Application.Features.Assignments.Commands;
 using Shift_System.Application.Features.Shifts.Queries;
 using Shift_System.Application.Interfaces;
+using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Shared.Helpers;
 
@@ -91,7 +92,12 @@ namespace Shift_System.WebAPI.Controllers
         [HttpPost("SendDynamicSms")]
         public async Task<IActionResult> SendDynamicSms([FromQuery] CreateAssignCommand command)
         {
-            await _SmsService.SendSmsAsync("5344608091", "QWERTY");
+            var _Smsmodel = new SmsSendModel()
+            {
+                PhoneNumber = "5344608091",
+                Message = "DASFSDLŞFJDSGKDFJHDFKDJFDK",
+            };
+            await _SmsService.SendSmsAsync(_Smsmodel);
             var response = await _mediator.Send(command);
             return Ok(response);
         }

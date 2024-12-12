@@ -3,6 +3,7 @@ using Shift_System.Application.Common.Mappings;
 using Shift_System.Application.Features.Assignments.Events;
 using Shift_System.Application.Interfaces;
 using Shift_System.Application.Interfaces.Repositories;
+using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Shared.Helpers;
 
@@ -35,7 +36,13 @@ namespace Shift_System.Application.Features.Assignments.Commands
             await _unitOfWork.Repository<AssignList>().AddAsync(_assign);
             _assign.AddDomainEvent(new AssignCreatedEvent(_assign));
             await _unitOfWork.Save(cancellationToken);
-            await _SmsService.SendSmsAsync("5555555555", "QWERTY");
+
+            var _Smsmodel = new SmsSendModel()
+            {
+                PhoneNumber = "5344608091",
+                Message = "DASFSDLŞFJDSGKDFJHDFKDJFDK",
+            };
+            await _SmsService.SendSmsAsync(_Smsmodel);
             return await Result<Guid>.SuccessAsync(_assign.Id, Messages.Added_Success_TR);
         }
     }
