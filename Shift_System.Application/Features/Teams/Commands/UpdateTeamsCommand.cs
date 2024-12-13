@@ -15,12 +15,10 @@ namespace Shift_System.Application.Features.Teams.Commands
     internal class UpdateTeamsCommandHandler : IRequestHandler<UpdateTeamsCommand, Result<Guid>>
     {
         private readonly IUnitOfWork _unitOfWork;
-        private readonly IMapper _mapper;
 
-        public UpdateTeamsCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+        public UpdateTeamsCommandHandler(IUnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
-            _mapper = mapper;
         }
         public async Task<Result<Guid>> Handle(UpdateTeamsCommand command, CancellationToken cancellationToken)
         {

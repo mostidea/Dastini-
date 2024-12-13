@@ -6,9 +6,9 @@
 @{
     // Giriş yapan kullanıcının kimlik doğrulamasını kontrol edin
     var user = await UserManager.GetUserAsync(User); // Kullanıcıyı al
-    string fullname = null;
-    string usermail = null;
-    string picturepath = null;
+    string fullname = "";
+    string usermail = "";
+    string picturepath = "";
     List<string> roles = new List<string>();
     bool isSuperAdmin = false;
     bool isAdmin = false;

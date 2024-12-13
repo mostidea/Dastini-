@@ -13,7 +13,6 @@ public class EmailService : IEmailService
         _configuration = configuration;
     }
 
-
     private string GetEmailTemplate(string subject, string body)
     {
         // Proje kök dizinini alır

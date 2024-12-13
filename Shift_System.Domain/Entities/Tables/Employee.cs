@@ -6,7 +6,7 @@ namespace Shift_System.Domain.Entities.Tables
     {
         public Employee()
         {
-            _TeamEmployees = new HashSet<TeamEmployee>();
+            TeamEmployees_T = new HashSet<TeamEmployee>();
         }
         public int? EmployeeCode { get; set; }
         //public string Name { get; set; }
@@ -17,6 +17,6 @@ namespace Shift_System.Domain.Entities.Tables
         public string? Address { get; set; }
         public string? Title { get; set; }
         public bool? Activity { get; set; }
-        public virtual ICollection<TeamEmployee> _TeamEmployees { get; set; }
+        public virtual ICollection<TeamEmployee> TeamEmployees_T { get; set; }
     }
 }

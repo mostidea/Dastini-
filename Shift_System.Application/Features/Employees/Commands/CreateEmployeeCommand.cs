@@ -1,5 +1,4 @@
-﻿using AutoMapper;
-using MediatR;
+﻿using MediatR;
 using Shift_System.Application.Common.Mappings;
 using Shift_System.Application.Features.Employees.Events;
 using Shift_System.Application.Interfaces.Repositories;
@@ -25,12 +24,10 @@ namespace Shift_System.Application.Features.Employees.Commands
     internal class CreateEmployeeCommandHandler : IRequestHandler<CreateEmployeeCommand, Result<Guid>>
     {
         private readonly IUnitOfWork _unitOfWork;
-        private readonly IMapper _mapper;
 
-        public CreateEmployeeCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+        public CreateEmployeeCommandHandler(IUnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
-            _mapper = mapper;
         }
 
         public async Task<Result<Guid>> Handle(CreateEmployeeCommand command, CancellationToken cancellationToken)
