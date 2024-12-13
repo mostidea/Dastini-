@@ -17,8 +17,8 @@
         public const string All_User_Roles_Deleted = "Tüm kullanıcılara ait roller başarıyla kaldırıldı!";
         public const string User_Verification_Error_TR = "Kullanıcı doğrulama hatası!";
         public const string Account_Not_Activated_TR = "Hesabınız aktif değil!";
-        public const string Phone_Already_Exists_TR = "Bu telefon numarası zaten kullanılıyor!";
-        public const string Email_Already_Exists_TR = "E-mail zaten kayıtlı!";
+        public const string Phone_Already_Exists_TR = "Telefon numarası zaten kullanılıyor!";
+        public const string Email_Already_Exists_TR = "E-mail zaten kullanılıyor!";
         public const string Added_Success_TR = "Ekleme işlemi başarılı!";
         public const string Updated_Success_TR = "Güncelleme işlemi başarılı!";
         public const string Updated_Failed_TR = "Güncelleme sırasında hata oluştu!";
@@ -43,10 +43,10 @@
         public const string Image_Upload_Success_TR = "Resim başarıyla yüklendi!";
         public const string User_Created_Successfully_TR = "Kullanıcı başarıyla oluşturuldu!";
         public const string Role_Created_Successfully_TR = "Rol başarıyla oluşturuldu!";
-        public const string User_Already_Exists_TR = "Bu isimde bir kullanıcı zaten mevcut!";
+        public const string User_Already_Exists_TR = "Kullanıcı adı zaten kullanılıyor!";
         public const string Role_Already_Exists_TR = "Bu isimde bir rol zaten mevcut!";
         public const string Role_Creation_Failed_TR = "Rol oluşturma başarısız!";
-        public const string File_Upload_Failed_TR = "Dosya yükleme başarısız oldu!";
+        public const string File_Upload_Failed_TR = "Dosya yükleme işlemi başarısız!";
         public const string File_Deleted_Success_TR = "Dosya başarıyla silindi!";
         public const string No_Files_Uploaded_TR = "Hiçbir dosya yüklenemedi!";
         public const string All_Files_Uploaded_Success_TR = "Tüm dosyalar başarıyla yüklendi!";

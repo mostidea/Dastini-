@@ -78,21 +78,16 @@ namespace Shift_System.WebAPI.Controllers
                     return BadRequest(new { success = false, message = Messages.Invalid_Input_TR });
                 }
                 var (status, _message) = await _AuthService.Registeration(model);
-                switch (status)
+                IActionResult response = status switch
                 {
-                    case 0:
-                        return BadRequest(new { success = false, message = Messages.User_Already_Exists_TR }); // Kullanıcı adı zaten var
-                    case 1:
-                        return BadRequest(new { success = false, message = Messages.Email_Already_Exists_TR }); // E-posta zaten var
-                    case 2:
-                        return BadRequest(new { success = false, message = Messages.Phone_Already_Exists_TR }); // Telefon numarası zaten var
-                    case 3:
-                        return BadRequest(new { success = false, message = _message }); // Kullanıcı oluşturma başarısız
-                    case 4:
-                        return CreatedAtAction(nameof(Register), new { success = true, message = Messages.User_Created_Successfully_TR }); // Başarılı kayıt
-                    default:
-                        return BadRequest(new { success = false, message = Messages.User_Registration_Failed_TR }); // Genel hata durumu
-                }
+                    0 => BadRequest(new { success = false, message = Messages.User_Already_Exists_TR }),
+                    1 => BadRequest(new { success = false, message = Messages.Email_Already_Exists_TR }),
+                    2 => BadRequest(new { success = false, message = Messages.Phone_Already_Exists_TR }),
+                    3 => BadRequest(new { success = false, message = _message }),
+                    4 => CreatedAtAction(nameof(Register), new { success = true, message = Messages.User_Created_Successfully_TR }),
+                    _ => BadRequest(new { success = false, message = Messages.User_Registration_Failed_TR })
+                };
+                return response;
             }
             catch (Exception ex)
             {

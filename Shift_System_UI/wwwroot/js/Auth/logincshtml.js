@@ -66,7 +66,7 @@ $("#registerBtn").on("click", function (event) {
     }
 
     if (!$("#agree").is(":checked")) {
-        swal("Hata!", "Şartlar ve koşulları kabul etmelisiniz.", "warning");
+        swal("Uyarı!", "Şartlar ve koşulları kabul etmelisiniz.", "warning");
         return;
     }
 
@@ -82,13 +82,13 @@ $("#registerBtn").on("click", function (event) {
                     icon: "success",
                     button: "Tamam"
                 }).then(() => {
-                    window.location.href = "/Products/List/"; // Giriş sonrası yönlendirme
+                    window.location.href = "/Home/Index/"; // Giriş sonrası yönlendirme
                 });
             } else {
                 swal({
-                    title: "Hata!",
+                    title: "Uyarı!",
                     text: response.message,
-                    icon: "error",
+                    icon: "warning",
                     button: "Tamam"
                 });
             }

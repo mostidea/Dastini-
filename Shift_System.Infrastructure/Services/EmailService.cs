@@ -49,40 +49,37 @@ public class EmailService : IEmailService
     {
         var emailContent = GetEmailTemplate(request.Subject, request.Body);
 
-        using (var message = new MailMessage())
+        using var message = new MailMessage
         {
-            message.From = new MailAddress(request.From);
-            message.To.Add(new MailAddress(request.To));
-            message.Subject = request.Subject;
-            message.Body = emailContent;
-            message.IsBodyHtml = true;
+            From = new MailAddress(request.From),
+            Subject = request.Subject,
+            Body = emailContent,
+            IsBodyHtml = true
+        };
+        message.To.Add(new MailAddress(request.To));
 
-            using (var smtpClient = ConfigureSmtpClient())
-            {
-                await smtpClient.SendMailAsync(message);
-            }
-        }
+        using var smtpClient = ConfigureSmtpClient();
+        await smtpClient.SendMailAsync(message);
     }
 
     public async Task SendToMultipleAsync(IEnumerable<string> recipients, string subject, string body, string fromAddress)
     {
         var emailContent = GetEmailTemplate(subject, body);
 
-        using (var smtpClient = ConfigureSmtpClient())
-        {
-            foreach (var recipient in recipients)
-            {
-                using (var message = new MailMessage())
-                {
-                    message.From = new MailAddress(fromAddress);
-                    message.To.Add(new MailAddress(recipient));
-                    message.Subject = subject;
-                    message.Body = emailContent;
-                    message.IsBodyHtml = true;
+        using var smtpClient = ConfigureSmtpClient();
 
-                    await smtpClient.SendMailAsync(message);
-                }
-            }
+        foreach (var recipient in recipients)
+        {
+            using var message = new MailMessage
+            {
+                From = new MailAddress(fromAddress),
+                Subject = subject,
+                Body = emailContent,
+                IsBodyHtml = true
+            };
+            message.To.Add(new MailAddress(recipient));
+
+            await smtpClient.SendMailAsync(message);
         }
     }
 }

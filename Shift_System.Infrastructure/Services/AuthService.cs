@@ -53,7 +53,8 @@ namespace Shift_System.Infrastructure.Services
                 SecurityStamp = Guid.NewGuid().ToString(),
                 UserName = model.Username,
                 FullName = model.Name,
-                PhoneNumber = model.PhoneNumber
+                PhoneNumber = model.PhoneNumber,
+                Picture = ""
             };
 
             var createUserResult = await _userManager.CreateAsync(user, model.Password);

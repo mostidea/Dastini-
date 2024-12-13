@@ -56,7 +56,7 @@ namespace Shift_System_UI.Controllers
             var userInfo = new
             {
                 FirstName = user.FullName.Split(' ').FirstOrDefault(),
-                LastName = user.FullName.Contains(" ") ? user.FullName.Split(' ').LastOrDefault() : "",
+                LastName = user.FullName.Contains(' ') ? user.FullName.Split(' ').LastOrDefault() : "",
                 Email = user.Email ?? string.Empty,
                 PhoneNumber = user.PhoneNumber ?? string.Empty,
                 Picture = user.Picture,
@@ -248,13 +248,14 @@ namespace Shift_System_UI.Controllers
                 FullName = model.Name + " " + model.Surname,
                 Email = model.Email,
                 PhoneNumber = model.PhoneNumber,
+                Picture = ""
             };
 
             var result = await _userManager.CreateAsync(user, model.Password);
             if (result.Succeeded)
             {
                 // Başarılı kayıt sonrası giriş yapma
-                await _signInManager.SignInAsync(user, isPersistent: false);
+                //await _signInManager.SignInAsync(user, isPersistent: false);
                 return Json(new { success = true, message = Messages.User_Created_Successfully_TR });
             }
             var errors = string.Join(", ", result.Errors.Select(e => e.Description));
