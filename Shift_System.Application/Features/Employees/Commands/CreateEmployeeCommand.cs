@@ -12,13 +12,13 @@ namespace Shift_System.Application.Features.Employees.Commands
     public record CreateEmployeeCommand : IRequest<Result<Guid>>, IMapFrom<Employee>
     {
         public int EmployeeCode { get; set; }
-        public string Name { get; set; }
-        public string SurName { get; set; }
-        public string UserName { get; set; }
-        public string Mail { get; set; }
-        public string Phone { get; set; }
-        public string Address { get; set; }
-        public string Title { get; set; }
+        public string? Name { get; set; }
+        public string? SurName { get; set; }
+        public string? UserName { get; set; }
+        public string? Mail { get; set; }
+        public string? Phone { get; set; }
+        public string? Address { get; set; }
+        public string? Title { get; set; }
         public bool Activity { get; set; }
     }
 

@@ -192,31 +192,27 @@ namespace Shift_System_UI.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> Login(string username, string password)
         {
-            // Kullanıcıyı kontrol et ve statüsünü kontrol et
             var user = await _userManager.FindByNameAsync(username);
             if (user == null)
             {
-                return Json(Messages.User_Not_Found_TR); // Kullanıcı bulunamadı
+                return Json(Messages.User_Not_Found_TR);
             }
-
             if (!user.Status)
             {
-                return Json(Messages.Account_Not_Activated_TR); // Hesap aktif değil
+                return Json(Messages.Account_Not_Activated_TR);
             }
-
             var result = await _signInManager.PasswordSignInAsync(username, password, true, true);
             if (!result.Succeeded)
             {
-                return Json(Messages.Password_Failed_TR); // Giriş başarısız
+                return Json(Messages.Password_Failed_TR);
             }
-
             try
             {
-                return Json(true); // Giriş başarılı
+                return Json(true);
             }
             catch (Exception ex)
             {
-                return Json(Messages.Operation_Failed_TR + " " + ex.Message); // Beklenmeyen hata
+                return Json(Messages.Operation_Failed_TR + " " + ex.Message);
             }
         }
 
@@ -245,7 +241,6 @@ namespace Shift_System_UI.Controllers
                 return Json(new { success = false, message = Messages.Phone_Already_Exists_TR });
             }
 
-            // Yeni kullanıcı oluşturma
             var user = new AppUser
             {
                 Status = false,
@@ -255,7 +250,6 @@ namespace Shift_System_UI.Controllers
                 PhoneNumber = model.PhoneNumber,
             };
 
-            // Kullanıcıyı oluşturma
             var result = await _userManager.CreateAsync(user, model.Password);
             if (result.Succeeded)
             {
@@ -263,8 +257,6 @@ namespace Shift_System_UI.Controllers
                 await _signInManager.SignInAsync(user, isPersistent: false);
                 return Json(new { success = true, message = Messages.User_Created_Successfully_TR });
             }
-
-            // Hata mesajlarını döndürme
             var errors = string.Join(", ", result.Errors.Select(e => e.Description));
             return Json(new { success = false, message = $"Kayıt işlemi başarısız: {errors}" });
         }

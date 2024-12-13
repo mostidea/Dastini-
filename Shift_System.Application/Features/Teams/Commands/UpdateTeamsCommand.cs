@@ -10,7 +10,7 @@ namespace Shift_System.Application.Features.Teams.Commands
     public record UpdateTeamsCommand : IRequest<Result<Guid>>
     {
         public Guid Id { get; set; }
-        public string TeamName { get; set; }
+        public string? TeamName { get; set; }
     }
     internal class UpdateTeamsCommandHandler : IRequestHandler<UpdateTeamsCommand, Result<Guid>>
     {

@@ -23,7 +23,6 @@ namespace Shift_System.Infrastructure.Services
             _configuration = configuration;
         }
 
-
         public async Task<(int, string)> Registeration(RegistrationModel model)
         {
             // Kullanıcı adı kontrolü
@@ -63,8 +62,10 @@ namespace Shift_System.Infrastructure.Services
                 var errors = string.Join(", ", createUserResult.Errors.Select(e => e.Description));
                 return (3, $"{Messages.User_Registration_Failed_TR}: {errors}");
             }
-
-            return (4, Messages.User_Created_Successfully_TR);
+            else
+            {
+                return (4, Messages.User_Created_Successfully_TR);
+            }
         }
 
         // Login ve diğer metodlar `GenerateToken` metodunu çağırarak token oluşturur
@@ -97,7 +98,6 @@ namespace Shift_System.Infrastructure.Services
             return (4, token);
         }
 
-
         // Token oluşturma metodu
         public string GenerateToken(IEnumerable<Claim> claims)
         {
@@ -116,7 +116,6 @@ namespace Shift_System.Infrastructure.Services
             var token = tokenHandler.CreateToken(tokenDescriptor);
             return tokenHandler.WriteToken(token);
         }
-
 
         public async Task<(int, string, string)> UploadUserPicture(string userId, IFormFile file)
         {
