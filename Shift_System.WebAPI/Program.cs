@@ -11,8 +11,8 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowSpecificOrigins", builder =>
     {
-        //builder.WithOrigins("http://localhost:7280", "https://localhost:7280") // Web uygulamanýzýn URL'sini buraya yazýn
-        builder.WithOrigins("http://104.247.163.183:7081", "https://104.247.163.183:7081") // Web uygulamanýzýn URL'sini buraya yazýn
+        builder.WithOrigins("http://localhost:7280", "https://localhost:7280") // Web uygulamanýzýn URL'sini buraya yazýn
+        //builder.WithOrigins("http://104.247.163.183:7081", "https://104.247.163.183:7081") // Web uygulamanýzýn URL'sini buraya yazýn
                .AllowAnyHeader()
                .AllowAnyMethod()
                .AllowCredentials(); // Kimlik bilgileri gönderimine izin ver

@@ -36,7 +36,7 @@ namespace Shift_System.Application.Extensions
                 };
             });
 
-            services.AddControllers(config =>
+            services.AddControllersWithViews(config =>
             {
                 var policy = new AuthorizationPolicyBuilder()
                     .RequireAuthenticatedUser()
