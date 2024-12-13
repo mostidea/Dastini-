@@ -29,21 +29,21 @@ public class PaymentCommand : IRequest<PayResponse>
         public async Task<PayResponse> Handle(PaymentCommand request, CancellationToken cancellationToken)
         {
             int price = request.Price * 100; // Kuruşa çevriliyor
-            string merchant_id = _configuration["PaymentConfig:MerchantId"];
-            string merchant_key = _configuration["PaymentConfig:MerchantKey"];
-            string merchant_salt = _configuration["PaymentConfig:MerchantSalt"];
-            string emailstr = _configuration["PaymentConfig:Email"];
-            string merchant_oid = GenerateUniqueOrderNumber();
-            string merchant_ok_url = "http://yourdomain.com/PaymentSuccess";
-            string merchant_fail_url = "http://yourdomain.com/PaymentError";
-            string user_ip = _httpContextAccessor.HttpContext?.Connection.RemoteIpAddress?.ToString() ?? "127.0.0.1";
+            string? merchant_id = _configuration["PaymentConfig:MerchantId"];
+            string? merchant_key = _configuration["PaymentConfig:MerchantKey"];
+            string? merchant_salt = _configuration["PaymentConfig:MerchantSalt"];
+            string? emailstr = _configuration["PaymentConfig:Email"];
+            string? merchant_oid = GenerateUniqueOrderNumber();
+            string? merchant_ok_url = "http://yourdomain.com/PaymentSuccess";
+            string? merchant_fail_url = "http://yourdomain.com/PaymentError";
+            string? user_ip = _httpContextAccessor.HttpContext?.Connection.RemoteIpAddress?.ToString() ?? "127.0.0.1";
 
             object[][] user_basket = {
                 new object[] {"Service Description", request.Price.ToString(), 1},
             };
 
-            string user_basket_json = System.Text.Json.JsonSerializer.Serialize(user_basket);
-            string user_basketstr = Convert.ToBase64String(Encoding.UTF8.GetBytes(user_basket_json));
+            string? user_basket_json = System.Text.Json.JsonSerializer.Serialize(user_basket);
+            string? user_basketstr = Convert.ToBase64String(Encoding.UTF8.GetBytes(user_basket_json));
 
             NameValueCollection data = new NameValueCollection
             {
@@ -67,20 +67,20 @@ public class PaymentCommand : IRequest<PayResponse>
                 ["lang"] = "tr"
             };
 
-            string _compare = string.Concat(merchant_id, user_ip, merchant_oid, emailstr, price.ToString(), user_basketstr, "1", "0", "TL", "1", merchant_salt);
+            string? _compare = string.Concat(merchant_id, user_ip, merchant_oid, emailstr, price.ToString(), user_basketstr, "1", "0", "TL", "1", merchant_salt);
             HMACSHA256 hmac = new(Encoding.UTF8.GetBytes(merchant_key));
             byte[] tokenBytes = hmac.ComputeHash(Encoding.UTF8.GetBytes(_compare));
             data["Payment_token"] = Convert.ToBase64String(tokenBytes);
 
-            using (WebClient client = new())
+            using (WebClient client = new WebClient())
             {
                 client.Headers.Add("Content-Type", "application/x-www-form-urlencoded");
                 byte[] result = await client.UploadValuesTaskAsync("https://www.payment.com/odeme/api/get-token", "POST", data);
-                string resultString = Encoding.UTF8.GetString(result);
+                string? resultString = Encoding.UTF8.GetString(result);
                 dynamic json = JValue.Parse(resultString);
                 if (json.status == "success")
                 {
-                    string _iframeSrc = "https://www.payment.com/odeme/guvenli/" + json.token;
+                    string? _iframeSrc = "https://www.payment.com/odeme/guvenli/" + json.token;
                     return new PayResponse
                     {
                         IframeSrc = _iframeSrc
@@ -95,7 +95,7 @@ public class PaymentCommand : IRequest<PayResponse>
 
         private string GenerateUniqueOrderNumber()
         {
-            const string chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+            const string? chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
             Random random = new Random();
             return new string(Enumerable.Repeat(chars, 20)
                 .Select(s => s[random.Next(s.Length)]).ToArray());

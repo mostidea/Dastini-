@@ -59,7 +59,7 @@ namespace Shift_System_UI.Controllers
                 LastName = user.FullName.Contains(' ') ? user.FullName.Split(' ').LastOrDefault() : "",
                 Email = user.Email ?? string.Empty,
                 PhoneNumber = user.PhoneNumber ?? string.Empty,
-                Picture = user.Picture,
+                Picture = user.Picture.ToString()
             };
             return Json(new { success = true, data = userInfo });
         }

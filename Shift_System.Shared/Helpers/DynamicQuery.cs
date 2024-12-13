@@ -12,7 +12,7 @@
     {
         public string Field { get; set; } = string.Empty;
         public string Operator { get; set; } = "eq"; // eq, contains, gt, lt vb.
-        public object Value { get; set; }
+        public object? Value { get; set; }
     }
 
     public class Sort

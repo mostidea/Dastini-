@@ -13,9 +13,9 @@ namespace Shift_System.Application.Features.Orders.Queries
     public class GetAllOrdersDto : IMapFrom<Order>
     {
         public Guid Id { get; set; }
-        public string UserId { get; set; }
-        public string Merchant_oid { get; set; }
-        public decimal TotalPrice { get; set; }
+        public string? UserId { get; set; }
+        public string? Merchant_oid { get; set; }
+        public decimal? TotalPrice { get; set; }
         public DateTime CreatedDate { get; set; }
         public bool Status { get; set; }
 
@@ -26,10 +26,10 @@ namespace Shift_System.Application.Features.Orders.Queries
     public class OrderDetailDto : IMapFrom<OrderDetail>
     {
         public Guid ProductId { get; set; }
-        public int Quantity { get; set; }
-        public decimal UnitPrice { get; set; }
-        public string ProductName { get; set; }
-        public bool Status { get; set; }
+        public int? Quantity { get; set; }
+        public decimal? UnitPrice { get; set; }
+        public string? ProductName { get; set; }
+        public bool? Status { get; set; }
 
         // Ürün görselleri
         public List<ProductImageDto> ProductImages { get; set; } = new List<ProductImageDto>();
@@ -51,36 +51,36 @@ namespace Shift_System.Application.Features.Orders.Queries
     public class ProductImageDto : IMapFrom<ProductImage>
     {
         public Guid Id { get; set; }
-        public string ImageUrl { get; set; }
+        public string? ImageUrl { get; set; }
         public bool Showcase { get; set; }
     }
 
     public record GetAllOrdersQuery : IRequest<Result<List<GetAllOrdersDto>>>
     {
-        public string UserId { get; set; }
+        public string? UserId { get; set; }
     }
 
     internal class GetAllOrdersQueryHandler : IRequestHandler<GetAllOrdersQuery, Result<List<GetAllOrdersDto>>>
     {
-        private readonly IUnitOfWork _unitOfWork;
-        private readonly IMapper _mapper;
-        private readonly string _baseUrl;
+        private readonly IUnitOfWork _UnitOfWork;
+        private readonly IMapper _Mapper;
+        private readonly string _BaseUrl;
 
         public GetAllOrdersQueryHandler(IUnitOfWork unitOfWork, IMapper mapper, IConfiguration configuration)
         {
-            _unitOfWork = unitOfWork;
-            _mapper = mapper;
-            _baseUrl = configuration["BaseUIUrl"]; // appsettings.json dosyasından BaseApiUrl değerini alıyoruz
+            _UnitOfWork = unitOfWork;
+            _Mapper = mapper;
+            _BaseUrl = configuration["BaseUIUrl"]; // appsettings.json dosyasından BaseApiUrl değerini alıyoruz
         }
 
         public async Task<Result<List<GetAllOrdersDto>>> Handle(GetAllOrdersQuery query, CancellationToken cancellationToken)
         {
-            var _getorders = await _unitOfWork.Repository<Order>()
+            var _getorders = await _UnitOfWork.Repository<Order>()
                .Entities.Where(x => x.UserId == query.UserId).OrderByDescending(x => x.CreatedDate)
                .Include(o => o.OrderDetails)
                .ThenInclude(od => od.Product) // Sipariş detaylarını ve ürünleri dahil ediyoruz
                .ThenInclude(p => p.ProductImages) // Ürünlerin görsellerini de dahil ediyoruz
-               .ProjectTo<GetAllOrdersDto>(_mapper.ConfigurationProvider)
+               .ProjectTo<GetAllOrdersDto>(_Mapper.ConfigurationProvider)
                .ToListAsync(cancellationToken);
 
             // Eğer sipariş listesi boşsa "Kayıt bulunamadı" mesajı döndür
@@ -99,7 +99,7 @@ namespace Shift_System.Application.Features.Orders.Queries
                         {
                             Id = image.Id,
                             Showcase = image.Showcase,
-                            ImageUrl = $"{_baseUrl}{image.ImageUrl}" // Tam URL'yi oluştur
+                            ImageUrl = $"{_BaseUrl}{image.ImageUrl}" // Tam URL'yi oluştur
                         })
                         .ToList();
                 }

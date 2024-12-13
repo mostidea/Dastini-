@@ -32,7 +32,6 @@ namespace Shift_System.WebAPI.Controllers
             return Ok(_result);
         }
 
-
         //[HttpGet("GetProducts")]
         //public async Task<IActionResult> GetProducts()
         //{

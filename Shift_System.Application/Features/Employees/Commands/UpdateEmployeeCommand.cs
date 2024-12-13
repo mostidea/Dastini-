@@ -10,26 +10,24 @@ namespace Shift_System.Application.Features.Employees.Commands
     public record UpdateEmployeeCommand : IRequest<Result<Guid>>
     {
         public Guid Id { get; set; }
-        public int EmployeeCode { get; set; }
-        public string Name { get; set; }
-        public string SurName { get; set; }
-        public string UserName { get; set; }
-        public string Mail { get; set; }
-        public string Phone { get; set; }
-        public string Address { get; set; }
-        public string Title { get; set; }
-        public bool Activity { get; set; }
+        public int? EmployeeCode { get; set; }
+        public string? Name { get; set; }
+        public string? SurName { get; set; }
+        public string? UserName { get; set; }
+        public string? Mail { get; set; }
+        public string? Phone { get; set; }
+        public string? Address { get; set; }
+        public string? Title { get; set; }
+        public bool? Activity { get; set; }
     }
 
     internal class UpdateEmployeeCommandHandler : IRequestHandler<UpdateEmployeeCommand, Result<Guid>>
     {
         private readonly IUnitOfWork _unitOfWork;
-        private readonly IMapper _mapper;
 
-        public UpdateEmployeeCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+        public UpdateEmployeeCommandHandler(IUnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
-            _mapper = mapper;
         }
         public async Task<Result<Guid>> Handle(UpdateEmployeeCommand command, CancellationToken cancellationToken)
         {

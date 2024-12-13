@@ -9,16 +9,16 @@ namespace Shift_System.Application.Interfaces
     }
     public class SmsService : ISmsService
     {
-        private readonly string _apiUrl;
-        private readonly string _user;
-        private readonly string _password;
+        private readonly string _ApiUrl;
+        private readonly string _User;
+        private readonly string _Password;
 
         public SmsService(IConfiguration configuration)
         {
             var smsSettings = configuration.GetSection("SmsSettings");
-            _apiUrl = smsSettings.GetValue<string>("ApiUrl");
-            _user = smsSettings.GetValue<string>("User");
-            _password = smsSettings.GetValue<string>("Password");
+            _ApiUrl = smsSettings.GetValue<string>("ApiUrl");
+            _User = smsSettings.GetValue<string>("User");
+            _Password = smsSettings.GetValue<string>("Password");
         }
 
         public async Task<string> SendSmsAsync(SmsSendModel model)
@@ -28,7 +28,7 @@ namespace Shift_System.Application.Interfaces
                 return "Telefon numarası ve mesaj metni boş olamaz.";
             }
             string encodedMessage = Uri.EscapeDataString(model.Message);
-            string requestUrl = $"{_apiUrl}?user={_user}&password={_password}&gsm={model.PhoneNumber}&text={encodedMessage}";
+            string requestUrl = $"{_ApiUrl}?user={_User}&password={_Password}&gsm={model.PhoneNumber}&text={encodedMessage}";
             using var client = new HttpClient();
             HttpResponseMessage response = await client.GetAsync(requestUrl);
             if (response.IsSuccessStatusCode)

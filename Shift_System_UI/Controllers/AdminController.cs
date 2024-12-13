@@ -199,8 +199,8 @@ namespace Shift_System_UI.Controllers
 
         public class PermissionRequest
         {
-            public string User { get; set; }
-            public string Folder { get; set; }
+            public string? User { get; set; }
+            public string? Folder { get; set; }
         }
 
         [Authorize(Roles = "SuperAdmin")]

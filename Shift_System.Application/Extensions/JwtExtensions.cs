@@ -27,11 +27,11 @@ namespace Shift_System.Application.Extensions
                 {
                     ValidateIssuer = true, // Issuer doğrulaması etkin
                     ValidateAudience = true, // Audience doğrulaması etkin
-                    ValidAudience = tokenOptions.Audience,
-                    ValidIssuer = tokenOptions.Issuer,
+                    ValidAudience = tokenOptions?.Audience,
+                    ValidIssuer = tokenOptions?.Issuer,
                     ValidateLifetime = true, // Token süresinin kontrolü etkin
                     ValidateIssuerSigningKey = true,
-                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(tokenOptions.SecurityKey)),
+                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(tokenOptions?.SecurityKey)),
                     ClockSkew = TimeSpan.Zero
                 };
             });
