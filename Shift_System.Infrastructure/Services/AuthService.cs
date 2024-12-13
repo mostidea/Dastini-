@@ -243,7 +243,7 @@ namespace Shift_System.Infrastructure.Services
         public async Task<(int, UserInfoModel)> GetUserInfo(string userId)
         {
             var baseUrl = _configuration.GetValue<string>("BaseUIUrl");
-            
+
             var user = await _userManager.FindByIdAsync(userId);
             if (user == null)
                 return (0, null);
@@ -254,7 +254,6 @@ namespace Shift_System.Infrastructure.Services
                 LastName = user.FullName.Split(' ')[1],
                 Email = user.Email,
                 PhoneNumber = user.PhoneNumber,
-                //ProfilePicture = "http://104.247.163.183:7081" + user.Picture,
                 ProfilePicture = $"{baseUrl}{user.Picture}"
             };
 
