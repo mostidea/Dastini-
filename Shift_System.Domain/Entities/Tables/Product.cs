@@ -4,8 +4,7 @@ namespace Shift_System.Domain.Entities.Tables
 {
     public class Product : BaseAuditableEntity
     {
-        //public string Name { get; set; } = string.Empty;
-        public int Stock { get; set; }
+
         public float Price { get; set; }
 
         // SubCategory ile ilişki
@@ -17,5 +16,7 @@ namespace Shift_System.Domain.Entities.Tables
 
         // OrderDetail ile ilişki
         public ICollection<OrderDetail> OrderDetails { get; set; } = new List<OrderDetail>();
+
+        public ICollection<ProductStock> ProductStocks { get; set; } = new List<ProductStock>();
     }
 }

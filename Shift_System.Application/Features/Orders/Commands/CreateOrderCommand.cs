@@ -63,10 +63,10 @@ namespace Shift_System.Application.Features.Orders.Commands
                     return Result<Guid>.Failure($"Ürün bulunamadı veya silinmiş: {detailDto.ProductId}");
                 }
 
-                if (product.Stock < detailDto.Quantity)
-                {
-                    return Result<Guid>.Failure($"Stok yetersiz: {product.Name}");
-                }
+                //if (product.Stock < detailDto.Quantity)
+                //{
+                //    return Result<Guid>.Failure($"Stok yetersiz: {product.Name}");
+                //}
 
                 totalPrice += (decimal)product.Price * detailDto.Quantity;
             }
@@ -101,7 +101,7 @@ namespace Shift_System.Application.Features.Orders.Commands
                     };
                     await _unitOfWork.Repository<OrderDetail>().AddAsync(orderDetail);
 
-                    product.Stock -= detailDto.Quantity;
+                   // product.Stock -= detailDto.Quantity;
                     await _unitOfWork.Repository<Product>().UpdateAsync(product);
                 }
 

@@ -36,7 +36,7 @@ namespace Shift_System.Application.Features.Products.Commands
             {
                 // Ürün bilgilerini güncelleme
                 _products.Price = command.Price;
-                _products.Stock = command.Stock;
+               // _products.Stock = command.Stock;
                 _products.Name = command.Name;
                 _products.Description = command.Description;
                 _products.SubCategoryId = command.SubCategoryId;

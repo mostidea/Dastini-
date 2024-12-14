@@ -52,7 +52,7 @@ namespace Shift_System.Application.Features.Products.Commands
             var product = new Product
             {
                 Name = command.Name,
-                Stock = command.Stock,
+               // Stock = command.Stock,
                 Price = command.Price,
                 Description = command.Description,
                 SubCategoryId = command.SubCategoryId,
