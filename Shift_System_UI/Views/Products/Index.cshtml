@@ -146,13 +146,13 @@
                 <thead>
                     <tr>
                         <th>Seç</th>
-                        <th> Görseller</th>
+                        <th> Görsel</th>
                         <th>Ürün Adı</th>
                         <th>Stok</th>
                         <th>Fiyat</th>
                         <th>Durum</th>
                         <th>SİLİNDİ Mİ?</th>
-                        <th>Açıklama</th>
+                        @* <th>Açıklama</th> *@
                         <th>İşlemler</th>
                     </tr>
                 </thead>
@@ -194,7 +194,7 @@
                                     </span>
                                 </td>
 
-                                <td>
+                             @*    <td>
                                     @if (!string.IsNullOrEmpty(product.Description))
                                     {
                                         @if (product.Description.Length > 50) // 50 karakterden uzunsa kısalt
@@ -212,7 +212,7 @@
                                     {
                                         <span> - </span> <!-- Açıklama yoksa boş gösterim -->
                                     }
-                                </td>
+                                </td> *@
 
                                 <td>
                                     <div class="btn-group" role="group">

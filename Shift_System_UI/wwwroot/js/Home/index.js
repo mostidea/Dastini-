@@ -101,7 +101,7 @@ function renderTable(data) {
                 <td class="align-middle text-center">
                     <input type="checkbox" class="form-check-input" style="font-size:x-large" data-id="${row.id}" />
                 </td>
-                <td class="align-middle">${row.shift_Name}</td>
+                <td class="align-middle">${row.name}</td>
                 <td class="align-middle">${row.status}</td>
                 <td class="align-middle">${row.isDeleted}</td>
                 <td class="align-middle">${new Date(row.createdDate).toLocaleDateString()}</td>
@@ -215,7 +215,7 @@ function editShift(id) {
         .then(data => {
             // Modal içini doldur
             document.getElementById('shiftId').value = data.id;
-            document.getElementById('shiftName').value = data.shift_Name;
+            document.getElementById('shiftName').value = data.name;
             document.getElementById('shiftStatus').value = data.status;
 
             // Modalı göster
@@ -289,7 +289,7 @@ document.getElementById('addShiftForm').addEventListener('submit', function (e) 
     const shiftStatus = document.getElementById('newShiftStatus').value === 'true';
 
     const command = {
-        shift_Name: shiftName,
+        name: shiftName,
         status: shiftStatus
     };
 

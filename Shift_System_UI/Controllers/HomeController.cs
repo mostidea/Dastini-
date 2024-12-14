@@ -141,9 +141,9 @@ namespace Shift_System_UI.Controllers
             var createOrderCommand = new CreateOrderCommand
             {
                 Merchant_oid = "76ee731b-55b0",
-                AddressId = addressid,
+                AddressId = Guid.Parse("46dc3eaf-4c75-4655-ad98-91bff4e469c3"),
                 UserId = _UserId,
-                PaymentMethodId = Guid.Parse("2bb81f31-01e4-4c2a-09ce-08dd079bb185"),
+                PaymentMethodId = Guid.Parse("ef577a22-779a-49f6-d9cf-08dd19d7f04b"),
                 OrderDetails = basket.Select(item => new CreateOrderDetailDto
                 {
                     ProductId = item.ProductId,

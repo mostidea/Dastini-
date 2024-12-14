@@ -96,11 +96,12 @@ namespace Shift_System.Persistence.Contexts
 
             // Cargo ve CargoTracking ilişkisi (her Cargo için birden fazla CargoTracking)
             // OrderDetail ve Cargo ilişkisi
-            modelBuilder.Entity<OrderDetail>()
-                .HasOne(od => od.Cargo)
-                .WithMany()
-                .HasForeignKey(od => od.CarrierId)
-                .OnDelete(DeleteBehavior.Restrict); // Car
+            //modelBuilder.Entity<OrderDetail>()
+            //    .HasOne(od => od.Cargo)
+            //    .WithMany()
+            //    .HasForeignKey(od => od.CarrierId)
+            //    .OnDelete(DeleteBehavior.Restrict);
+            // OrderDetail ve Cargo ilişkisi
             ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
             //modelBuilder.Entity<AssignList>(entity =>

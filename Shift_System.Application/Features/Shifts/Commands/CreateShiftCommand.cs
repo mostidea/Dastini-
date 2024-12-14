@@ -9,7 +9,7 @@ namespace Shift_System.Application.Features.Shifts.Commands
 {
     public record CreateShiftCommand : IRequest<Result<Guid>>, IMapFrom<ShiftList>
     {
-        public string Shift_Name { get; set; } = string.Empty;
+        public string Name { get; set; } = string.Empty;
         public bool Status { get; set; }
     }
 
@@ -26,7 +26,7 @@ namespace Shift_System.Application.Features.Shifts.Commands
         {
             var _shift = new ShiftList()
             {
-                Name = command.Shift_Name,
+                Name = command.Name,
                 CreatedDate = DateTime.Now,
                 Status = command.Status,
             };
