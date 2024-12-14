@@ -208,9 +208,9 @@ namespace Shift_System.Shared.Helpers
 
         public T Data { get; set; }
 
-        public Exception Exception { get; set; }
+    //    public Exception Exception { get; set; }
 
-        public int Code { get; set; }
+       // public int Code { get; set; }
 
         #region Non Async Methods 
 
@@ -297,7 +297,7 @@ namespace Shift_System.Shared.Helpers
             return new Result<T>
             {
                 Succeeded = false,
-                Exception = exception
+             //   Exception = exception
             };
         }
 

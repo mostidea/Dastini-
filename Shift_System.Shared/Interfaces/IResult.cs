@@ -20,7 +20,7 @@ namespace Shift_System.Shared.Interfaces
         string Message { get; set; } // Liste yerine tek bir mesaj string olarak kullanılıyor
         bool Succeeded { get; set; }
         T Data { get; set; }
-        Exception Exception { get; set; }
-        int Code { get; set; }
+     //   Exception Exception { get; set; }
+     //   int Code { get; set; }
     }
 }

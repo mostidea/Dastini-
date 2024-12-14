@@ -24,9 +24,15 @@ namespace Shift_System_UI.Controllers
         [HttpGet]
         public async Task<IActionResult> Index()
         {
-            var userId = Guid.Parse((await _UserManager.GetUserAsync(User)).Id);
+            var user = await _UserManager.GetUserAsync(User);
+            var userId = Guid.Parse(user.Id);
+            var isSuperAdmin = await _UserManager.IsInRoleAsync(user, "SuperAdmin");
             ViewBag.SubCategoryList = _unitOfWork.Repository<SubCategory>().Entities.ToList();
-            var resultData = await _mediator.Send(new GetAllProductsQuery { UserId = userId });
+            var resultData = await _mediator.Send(new GetAllProductsQuery
+            {
+                UserId = userId,
+                IsSuperAdmin = isSuperAdmin
+            });
             return View(resultData.Data);
         }
 
@@ -41,7 +47,10 @@ namespace Shift_System_UI.Controllers
         [HttpGet]
         public async Task<IActionResult> GetProductsById(GetProductsByIdQuery query)
         {
-            query.UserId = Guid.Parse((await _UserManager.GetUserAsync(User)).Id);
+            var user = await _UserManager.GetUserAsync(User);
+            query.UserId = Guid.Parse(user.Id);
+            query.IsSuperAdmin = await _UserManager.IsInRoleAsync(user, "SuperAdmin");
+
             ViewBag.SubCategoryList = _unitOfWork.Repository<SubCategory>().Entities.ToList();
             var _result = await _mediator.Send(query);
             return View(_result.Data?.FirstOrDefault());

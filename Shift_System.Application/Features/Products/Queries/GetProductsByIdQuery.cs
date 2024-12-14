@@ -16,11 +16,11 @@ namespace Shift_System.Application.Features.Products.Queries
         [BindNever]
         public Guid? UserId { get; set; }
         public bool IsMarket { get; set; }
+        public bool IsSuperAdmin { get; set; } // Yeni Özellik
     }
 
     internal class GetProductsByIdQueryHandler : IRequestHandler<GetProductsByIdQuery, Result<List<GetAllProductsDto>>>
     {
-
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
         private readonly string _baseUrl;
@@ -36,16 +36,15 @@ namespace Shift_System.Application.Features.Products.Queries
         {
             var productsQuery = _unitOfWork.Repository<Product>().Entities.Where(p => p.Id == query.Id);
 
-            if (!query.IsMarket)
+            if (!query.IsMarket && !query.IsSuperAdmin)
             {
-                // ForShop false ise CreatedBy filtresini ekle
+                // SuperAdmin değilse CreatedBy filtresi eklenir
                 productsQuery = productsQuery.Where(p => p.CreatedBy == query.UserId);
             }
 
             var _products = await productsQuery
                 .ProjectTo<GetAllProductsDto>(_mapper.ConfigurationProvider)
                 .ToListAsync(cancellationToken);
-
 
             if (_products == null || !_products.Any())
             {
@@ -65,7 +64,7 @@ namespace Shift_System.Application.Features.Products.Queries
             }
 
             return await Result<List<GetAllProductsDto>>.SuccessAsync(_products, Messages.Data_Fetched);
-
         }
     }
+
 }

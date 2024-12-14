@@ -13,6 +13,7 @@ namespace Shift_System.Application.Features.Products.Queries
     {
         public Guid UserId { get; set; }
         public bool IsMarket { get; set; }
+        public bool IsSuperAdmin { get; set; }
     }
 
     internal class GetAllProductsQueryHandler : IRequestHandler<GetAllProductsQuery, Result<List<GetAllProductsDto>>>
@@ -31,19 +32,25 @@ namespace Shift_System.Application.Features.Products.Queries
         public async Task<Result<List<GetAllProductsDto>>> Handle(GetAllProductsQuery query, CancellationToken cancellationToken)
         {
             var productsQuery = _unitOfWork.Repository<Product>().Entities;
-            if (!query.IsMarket)
+
+            if (!query.IsMarket && !query.IsSuperAdmin)
             {
                 productsQuery = productsQuery.Where(x => x.CreatedBy == query.UserId);
             }
-            else
+            else if (query.IsMarket)
             {
                 productsQuery = productsQuery.Where(x => x.Status == true);
             }
-            var products = await productsQuery.ProjectTo<GetAllProductsDto>(_mapper.ConfigurationProvider).ToListAsync(cancellationToken);
+
+            var products = await productsQuery
+                .ProjectTo<GetAllProductsDto>(_mapper.ConfigurationProvider)
+                .ToListAsync(cancellationToken);
+
             if (products == null || !products.Any())
             {
                 return await Result<List<GetAllProductsDto>>.FailureAsync(Messages.Data_Not_Found_TR);
             }
+
             foreach (var product in products)
             {
                 product.ProductImages = product.ProductImages
@@ -55,6 +62,7 @@ namespace Shift_System.Application.Features.Products.Queries
                     })
                     .ToList();
             }
+
             return await Result<List<GetAllProductsDto>>.SuccessAsync(products, Messages.Data_Listed);
         }
 
