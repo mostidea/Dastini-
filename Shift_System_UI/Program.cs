@@ -25,7 +25,7 @@ builder.Services.AddHttpClient("ApiClient", client =>
 builder.Services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
 builder.Services.AddSession(options =>
 {
-    options.IdleTimeout = TimeSpan.FromMinutes(15); // Oturum süresi, 15 dakika
+    options.IdleTimeout = TimeSpan.FromMinutes(99999); // Oturum süresi, 15 dakika
     options.Cookie.HttpOnly = true; // Sadece HTTP istekleriyle eriþim
     options.Cookie.IsEssential = true; // GDPR uyumluluðu için gerekli
     options.Cookie.SecurePolicy = CookieSecurePolicy.Always; // Sadece HTTPS üzerinden gönder
@@ -52,7 +52,7 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.Cookie.SameSite = SameSiteMode.Strict;
     options.Cookie.HttpOnly = true;
     options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest; // Geliþtirme için uygun. Yayýn aþamasýnda sadece https istekler için Always yap
-    options.ExpireTimeSpan = TimeSpan.FromMinutes(30);
+    options.ExpireTimeSpan = TimeSpan.FromMinutes(99999);
     options.LoginPath = "/Account/Login/";
     //options.LoginPath = "/Products/List/";
     options.AccessDeniedPath = "/Auth/AccessDenied/";
