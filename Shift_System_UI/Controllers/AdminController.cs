@@ -9,7 +9,7 @@ using Shift_System.Domain.Entities.Tables;
 using Shift_System.Persistence.Contexts;
 using Shift_System.Shared.Helpers;
 using Shift_System_UI.Models;
-using System.Security.AccessControl; // Messages sınıfını kullanmak için ekliyoruz
+using System.Security.AccessControl;
 
 namespace Shift_System_UI.Controllers
 {
@@ -332,16 +332,12 @@ namespace Shift_System_UI.Controllers
             }
         }
 
-
-
         [HttpPost]
         public async Task<IActionResult> SmsSend(SmsSendModel model)
         {
             await _SmsService.SendSmsAsync(model);
             return Json(true);
         }
-
-
 
         [HttpGet]
         public async Task<IActionResult> CreateUser()
@@ -375,7 +371,6 @@ namespace Shift_System_UI.Controllers
             var getCreatedByForAdmin = _userManager.GetUserAsync(User).Result.Id;
             bool normaladin = isNormalAdmin.UserName != superadmin;
 
-            // Kullanıcı adı veya e-posta kontrolü
             var existingUserByUsername = await _userManager.FindByNameAsync(model.Username);
             var existingUserByEmail = await _userManager.FindByEmailAsync(model.Email);
 
@@ -618,29 +613,35 @@ namespace Shift_System_UI.Controllers
         [HttpGet]
         public async Task<IActionResult> UsersOfAdmin()
         {
-            var userid = _userManager.GetUserAsync(User).Result?.Id;
+            var currentUser = await _userManager.GetUserAsync(User);
+            var isSuperAdmin = await _userManager.IsInRoleAsync(currentUser, "SuperAdmin");
 
-            // Kullanıcılar ve onların rollerini içeren bir model oluşturuyoruz
+            var usersQuery = _userManager.Users.Where(x => x.UserName != "superadmin_User").AsQueryable();
+            if (!isSuperAdmin)
+            {
+                usersQuery = usersQuery.Where(x => x.CreatedBy == Guid.Parse(currentUser.Id));
+            }
+
             var model = new RoleAssignmentViewModel
             {
-                Users = _userManager.Users.Where(x => x.CreatedBy == Guid.Parse(userid)).ToList(),
+                Users = usersQuery.ToList(),
                 Roles = _roleManager.Roles.ToList(),
                 UserRoles = new List<UserRolesViewModel>()
             };
 
-            // Kullanıcıların rolleri için bir liste dolduruyoruz
             foreach (var user in model.Users)
             {
                 var roles = await _userManager.GetRolesAsync(user);
                 model.UserRoles.Add(new UserRolesViewModel
                 {
                     Username = user.UserName,
-                    FullName = user.FullName,      // FullName burada alınıyor
-                    Email = user.Email,            // Email burada alınıyor
-                    PhoneNumber = user.PhoneNumber, // PhoneNumber burada alınıyor
+                    FullName = user.FullName,
+                    Email = user.Email,
+                    PhoneNumber = user.PhoneNumber,
                     Roles = roles.ToList()
                 });
             }
+
             return View(model);
         }
 
