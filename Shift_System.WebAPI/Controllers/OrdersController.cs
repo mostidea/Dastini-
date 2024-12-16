@@ -21,7 +21,7 @@ namespace Shift_System.WebAPI.Controllers
         public async Task<IActionResult> AddOrder([FromBody] CreateOrderCommand command)
         {
             command.UserId = HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-            //command.PaymentMethodId = Guid.Parse("76EE731B-55B0-4876-9FAD-D3308477F26D");
+            command.PaymentMethodId = Guid.Parse("FD7807E5-D6E3-4368-A314-D26898045012");
             var _resultdata = await _mediator.Send(command);
             return Ok(_resultdata);
         }
