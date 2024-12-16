@@ -143,7 +143,7 @@ namespace Shift_System_UI.Controllers
                 Merchant_oid = "76ee731b-55b0",
                 AddressId = Guid.Parse("46dc3eaf-4c75-4655-ad98-91bff4e469c3"),
                 UserId = _UserId,
-                PaymentMethodId = Guid.Parse("ef577a22-779a-49f6-d9cf-08dd19d7f04b"),
+                PaymentMethodId = Guid.Parse("fd7807e5-d6e3-4368-a314-d26898045012"),
                 OrderDetails = basket.Select(item => new CreateOrderDetailDto
                 {
                     ProductId = item.ProductId,

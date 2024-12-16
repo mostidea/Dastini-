@@ -17,5 +17,11 @@ namespace Shift_System.Domain.Entities.Tables
         //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         public int? Quantity { get; set; }
         public decimal? UnitPrice { get; set; }
+
+        // Warehouse ile ilişki
+        public Guid? WarehouseId { get; set; } // Nullable Foreign Key
+        public Warehouse? Warehouse { get; set; } // Navigation Property
     }
 }
+
+

@@ -114,6 +114,17 @@ namespace Shift_System.Persistence.Contexts
                 .HasForeignKey(ps => ps.WarehouseId)
                 .OnDelete(DeleteBehavior.Restrict);
             ////////////////////////////////////////////////////////////////////////////////////////////////////
+            // OrderDetail -> Warehouse ilişkisi
+            modelBuilder.Entity<OrderDetail>()
+                .HasOne(od => od.Warehouse) // OrderDetail'in Warehouse ile ilişkisi
+                .WithMany(w => w.OrderDetails) // Warehouse'dan OrderDetail'e ters ilişki
+                .HasForeignKey(od => od.WarehouseId) // Foreign Key
+                .OnDelete(DeleteBehavior.Restrict); // Silme davranışı: Cascade değil, Restrict
+                                                    // Nullable özellik ayarı
+            modelBuilder.Entity<OrderDetail>()
+                .Property(od => od.WarehouseId)
+                .IsRequired(false); // WarehouseId nullable olabilir
+                                    ////////////////////////////////////////////////////////////////////////////////////////////////////
 
 
 

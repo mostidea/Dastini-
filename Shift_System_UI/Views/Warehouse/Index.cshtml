@@ -20,7 +20,7 @@
                 <div class="col-md-4" style="border: 2px;">
                     <div class="card card-pricing card-pricing-focus" style="border:groove;">
                         <h4 class="card-title d-flex align-items-center" style="margin-top: -20px;">
-                            <span class="flex-grow-1">@item.Name</span>
+                            <span class="flex-grow-1"> <b>@item.Name</b>   </span>
                             <button class="btn btn-secondary">
                                 <i class="fas fa-edit"></i>
                             </button>
@@ -33,21 +33,21 @@
                                     <span class="status-specification">  @item.ProductCount </span>
                                 </li>
                                 <li style="font-size:large">
-                                    <span class="name-specification">Açıklama </span>
-                                    <span class="status-specification">  @item.Description</span>
+                                    <span class="name-specification">Toplam Satış</span>
+                                    <span class="status-specification">  @item.OrderCount </span>
                                 </li>
                             </ul>
                         </div>
                         <div class="d-flex justify-content-center">
-                            <a href="/Warehouse/GetProductsOfWarehouse?warehouseid=@item.Id"
+                            <a href="/Warehouse/ProductsOfWarehouse?warehouseid=@item.Id"
                                class="btn btn-primary me-2"
-                               style="width: 150px;">
+                               style="width: 100%;">
                                 <b>Ürünler</b>
                             </a>
-                            <button class="btn btn-success"
-                                    style="width: 150px;">
+                            <a href="/Warehouse/OrdersOfWarehouse?warehouseid=@item.Id" class="btn btn-success"
+                               style="width: 100%;">
                                 <b>Satışlar</b>
-                            </button>
+                            </a>
                         </div>
                     </div>
                 </div>

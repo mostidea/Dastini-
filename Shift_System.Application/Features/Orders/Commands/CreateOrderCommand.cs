@@ -101,7 +101,7 @@ namespace Shift_System.Application.Features.Orders.Commands
                     };
                     await _unitOfWork.Repository<OrderDetail>().AddAsync(orderDetail);
 
-                   // product.Stock -= detailDto.Quantity;
+                    // product.Stock -= detailDto.Quantity;
                     await _unitOfWork.Repository<Product>().UpdateAsync(product);
                 }
 

@@ -43,6 +43,7 @@ namespace Shift_System_UI.Controllers
         warehouse.Name,
         warehouse.Description,
         ProductCount = warehouse.ProductStocks.Count(),
+        OrderCount = warehouse.OrderDetails.Count(),
         CreatedBy = warehouse.CreatedBy
     })
     .AsQueryable();
@@ -57,7 +58,9 @@ namespace Shift_System_UI.Controllers
                 Id = x.Id,
                 Name = x.Name,
                 Description = x.Description,
-                ProductCount = x.ProductCount
+                ProductCount = x.ProductCount,
+                OrderCount = x.OrderCount,
+
             }).ToList();
             return View(warehouseViewModels);
         }
@@ -81,7 +84,7 @@ namespace Shift_System_UI.Controllers
 
 
         [HttpGet]
-        public async Task<IActionResult> GetProductsOfWarehouse([FromQuery] Guid warehouseid)
+        public async Task<IActionResult> ProductsOfWarehouse([FromQuery] Guid warehouseid)
         {
             var urunler = await _DbContext.ProductStocks
                 .Where(ps => ps.WarehouseId == warehouseid)
@@ -114,5 +117,23 @@ namespace Shift_System_UI.Controllers
         }
 
 
+        [HttpGet]
+        public async Task<IActionResult> OrdersOfWarehouse([FromQuery] Guid warehouseid)
+        {
+            var _Userid = Guid.Parse(_UserManager.GetUserAsync(User).Result.Id);
+            var _WarehouseControl = await _DbContext.Warehouses.Where(x => x.CreatedBy == _Userid && x.Id == warehouseid).FirstOrDefaultAsync();
+            if (_WarehouseControl != null)
+            {
+                var getorders = await _DbContext.OrderDetails.Include(x => x.Warehouse).Include(x => x.Product).Where(x => x.WarehouseId == warehouseid).ToListAsync();
+                var findwarehousename = _DbContext.Warehouses.FirstOrDefaultAsync(x => x.Id == warehouseid).Result.Name;
+                ViewBag.FindWarehouseName = findwarehousename;
+                return View(getorders);
+            }
+            else
+            {
+                return View();
+            }
+
+        }
     }
 }

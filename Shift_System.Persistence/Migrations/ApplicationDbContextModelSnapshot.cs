@@ -697,6 +697,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<DateTime?>("UpdatedDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<Guid?>("WarehouseId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
 
                     b.HasIndex("CargoId");
@@ -704,6 +707,8 @@ namespace Shift_System.Persistence.Migrations
                     b.HasIndex("OrderId");
 
                     b.HasIndex("ProductId");
+
+                    b.HasIndex("WarehouseId");
 
                     b.ToTable("OrderDetails");
                 });
@@ -1233,9 +1238,16 @@ namespace Shift_System.Persistence.Migrations
                         .WithMany("OrderDetails")
                         .HasForeignKey("ProductId");
 
+                    b.HasOne("Shift_System.Domain.Entities.Tables.Warehouse", "Warehouse")
+                        .WithMany("OrderDetails")
+                        .HasForeignKey("WarehouseId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.Navigation("Order");
 
                     b.Navigation("Product");
+
+                    b.Navigation("Warehouse");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.PaymentHistory", b =>
@@ -1379,6 +1391,8 @@ namespace Shift_System.Persistence.Migrations
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Warehouse", b =>
                 {
+                    b.Navigation("OrderDetails");
+
                     b.Navigation("ProductStocks");
                 });
 #pragma warning restore 612, 618
