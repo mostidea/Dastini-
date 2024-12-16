@@ -1,17 +1,15 @@
-﻿@using Shift_System.Domain.Entities.Tables
-@using static Shift_System_UI.Controllers.WarehouseController
+﻿@using Shift_System_UI.Models
 @model IEnumerable<WarehouseViewModel>
 
 <div class="card shadow-lg rounded-4">
     <div class="card-header text-white d-flex justify-content-between align-items-center">
         <h5 class="card-title mb-0"> Depolar <i class="fas fa-building"></i>   </h5>
     </div>
-
     <div class="card-body">
         <p> Toplam Depo Sayınız : @Model.Count()  </p>
         <div class="row g-3 align-items-center mb-4">
             <div class="col-md-5 d-flex align-items-center">
-                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addProductModal">
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addWarehouseModal">
                     <i class="fas fa-plus-circle"></i> Yeni Depo Kaydı
                 </button>
             </div>
@@ -21,13 +19,13 @@
             {
                 <div class="col-md-4" style="border: 2px;">
                     <div class="card card-pricing card-pricing-focus" style="border:groove;">
-                        @* <div class="card-header"> *@
-                        <h4 class="card-title" style="margin-top:-20px"> @item.Name  </h4><hr />
-                        @*     <div class="card-price">
-                    <span class="price">$25</span>
-                    <span class="text">/mo</span>
-                    </div>  *@
-                        @* </div> *@
+                        <h4 class="card-title d-flex align-items-center" style="margin-top: -20px;">
+                            <span class="flex-grow-1">@item.Name</span>
+                            <button class="btn btn-secondary">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                        </h4>
+                        <hr />
                         <div class="card-body">
                             <ul class="specification-list">
                                 <li style="font-size:large">
@@ -40,14 +38,14 @@
                                 </li>
                             </ul>
                         </div>
-                        <div class="d-flex justify-content-between">
-                            <a href="/Warehouse/GetProductsOfWarehouse/@item.Id" class="btn btn-primary flex-grow-1 me-2">
+                        <div class="d-flex justify-content-center">
+                            <a href="/Warehouse/GetProductsOfWarehouse?warehouseid=@item.Id"
+                               class="btn btn-primary me-2"
+                               style="width: 150px;">
                                 <b>Ürünler</b>
                             </a>
-                            <button class="btn btn-secondary flex-grow-1 me-2">
-                                <b>Düzenle</b>
-                            </button>
-                            <button class="btn btn-success flex-grow-1">
+                            <button class="btn btn-success"
+                                    style="width: 150px;">
                                 <b>Satışlar</b>
                             </button>
                         </div>

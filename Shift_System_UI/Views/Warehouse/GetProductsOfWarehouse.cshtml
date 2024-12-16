@@ -1,14 +1,80 @@
-﻿@using Shift_System.Domain.Entities.Tables
-@model IEnumerable<productstock>
-
+﻿@using Shift_System.Application.Features.Products.Queries
+@model IEnumerable<GetAllProductsDto>
 
 <div class="card shadow-lg rounded-4">
     <div class="card-header text-white d-flex justify-content-between align-items-center">
-        <h5 class="card-title mb-0"> Deposundaki Ürünler <i class="fas fa-box"></i>   </h5>
+        <h5 class="card-title mb-0"> Depodaki Ürünler (@ViewBag.WarehouseName) <i class="fas fa-box"></i></h5>
     </div>
 
     <div class="card-body">
-
-
+        <div class="table-responsive">
+            <table id="productsTable" class="table mt-4 table-hover table-head-bg-primary">
+                <thead>
+                    <tr>
+                        <th>Seç</th>
+                        <th>GÖrsel</th>
+                        <th>ÜrÜn Adı</th>
+                        <th>Stok Mİktarı</th>
+                        <th>Fİyat</th>
+                        <th>Durum</th>
+                        <th>Sİlİndİ mİ?</th>
+                        <th>İŞlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        @foreach (var product in Model)
+                        {
+                            <tr>
+                                <td class="align-middle text-center">
+                                    <input type="checkbox" class="form-check-input" />
+                                </td>
+                                <td>
+                                    @if (product.ProductImages != null && product.ProductImages.Any())
+                                    {
+                                        var showcaseImage = product.ProductImages.FirstOrDefault(img => img.ShowCase);
+                                        var imageUrl = showcaseImage?.ImageUrl ?? product.ProductImages.First().ImageUrl;
+                                        <img src="@imageUrl" width="60" height="60" alt="Ürün Görseli" class="rounded" />
+                                    }
+                                    else
+                                    {
+                                        <span>Görsel Yok</span>
+                                    }
+                                </td>
+                                <td>@product.Name</td>
+                                <td>@product.Stock</td> <!-- Stok miktarını burada göster -->
+                                <td>@product.Price.ToString("C")</td>
+                                <td>
+                                    <span style="font-size:large" class="badge @(product.Status == true ? "badge-success" : "badge-danger")">
+                                        @(product.Status == true ? "Aktif" : "Pasif")
+                                    </span>
+                                </td>
+                                <td>
+                                    <span style="font-size:large" class="badge @(product.IsDeleted == true ? "badge-danger" : "badge-success")">
+                                        @(product.IsDeleted == true ? "Evet" : "Hayır")
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="btn-group">
+                                        <a href="/Products/GetProductsById/@product.Id" class="btn btn-primary me-2">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center text-muted">Kayıt bulunamadı.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
     </div>
+
 </div>
+

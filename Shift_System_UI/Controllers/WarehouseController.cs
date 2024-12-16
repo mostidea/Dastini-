@@ -1,11 +1,14 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using AutoMapper;
+using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Shift_System.Application.Interfaces;
+using Shift_System.Application.Features.Products.Queries;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Persistence.Contexts;
+using Shift_System_UI.Models;
 
 namespace Shift_System_UI.Controllers
 {
@@ -13,30 +16,18 @@ namespace Shift_System_UI.Controllers
     public class WarehouseController : Controller
     {
         private readonly UserManager<AppUser> _UserManager;
-        private readonly RoleManager<IdentityRole> _RoleManager;
+        private readonly IMapper _Mapper;
+        private readonly IMediator _Mediator;
         private readonly ApplicationDbContext _DbContext;
-        private readonly IEmailService _EmailService;
-        private readonly IConfiguration _Configuration;
-        private readonly ISmsService _SmsService;
-        public WarehouseController(UserManager<AppUser> userManager, RoleManager<IdentityRole> roleManager, ApplicationDbContext dbContext, ISmsService smsService, IEmailService emailService, IConfiguration configuration)
+
+        public WarehouseController(UserManager<AppUser> userManager, ApplicationDbContext dbContext, IMediator mediator, IMapper mapper)
         {
             _UserManager = userManager;
-            _RoleManager = roleManager;
             _DbContext = dbContext;
-            _SmsService = smsService;
-            _EmailService = emailService;
-            _Configuration = configuration;
+            _Mediator = mediator;
+            _Mapper = mapper;
         }
 
-
-
-        public class WarehouseViewModel
-        {
-            public Guid Id { get; set; }
-            public string? Name { get; set; }
-            public string? Description { get; set; }
-            public int ProductCount { get; set; }
-        }
 
         [HttpGet]
         public async Task<IActionResult> Index()
@@ -72,7 +63,6 @@ namespace Shift_System_UI.Controllers
         }
 
 
-
         [HttpPost]
         public async Task<IActionResult> AddWarehouse(WarehouseAddModel _warehouse)
         {
@@ -89,19 +79,39 @@ namespace Shift_System_UI.Controllers
             return Json(true);
         }
 
-        [HttpGet]
-        public async Task<IActionResult> GetProductsOfWarehouse(Guid warehouseid)
-        {
-            var user = await _UserManager.GetUserAsync(User);
-            var isAdmin = (await _UserManager.GetRolesAsync(user)).Contains("Admin");
-            var getproducts = await _DbContext.Warehouses
-     .Include(x => x.ProductStocks)
-     .ThenInclude(x => x.Product)
-     .Where(x => x.Id == warehouseid && (isAdmin || x.CreatedBy == Guid.Parse(user.Id)))
-     .ToListAsync();
-            return View(getproducts);
-        }
 
+        [HttpGet]
+        public async Task<IActionResult> GetProductsOfWarehouse([FromQuery] Guid warehouseid)
+        {
+            var urunler = await _DbContext.ProductStocks
+                .Where(ps => ps.WarehouseId == warehouseid)
+                .Include(ps => ps.Product)
+                .Include(ps => ps.Product.ProductImages)
+                .Select(ps => new GetAllProductsDto
+                {
+                    Id = ps.Product.Id,
+                    Name = ps.Product.Name,
+                    Description = ps.Product.Description,
+                    Price = ps.Product.Price,
+                    Status = ps.Product.Status,
+                    IsDeleted = ps.Product.IsDeleted,
+                    Stock = ps.Quantity,
+                    ProductImages = ps.Product.ProductImages
+                        .Where(pi => pi.IsDeleted != true)
+                        .Select(pi => new ProductImageDto
+                        {
+                            Id = pi.Id,
+                            ImageUrl = $"/Uploads/{pi.ImageUrl}",
+                            ShowCase = pi.Showcase ?? false
+                        }).ToList()
+                })
+                .ToListAsync();
+            var getwarehoustname = await _DbContext.Warehouses
+    .Where(x => x.Id == warehouseid)
+    .FirstOrDefaultAsync();
+            ViewBag.WarehouseName = getwarehoustname?.Name ?? "Depo İsmi Bulunamadı";
+            return View(urunler);
+        }
 
 
     }
