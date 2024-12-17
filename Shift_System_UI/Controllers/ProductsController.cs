@@ -45,7 +45,7 @@ namespace Shift_System_UI.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> GetProductsById(GetProductsByIdQuery query)
+        public async Task<IActionResult> ProductsById(GetProductsByIdQuery query)
         {
             var user = await _UserManager.GetUserAsync(User);
             query.UserId = Guid.Parse(user.Id);

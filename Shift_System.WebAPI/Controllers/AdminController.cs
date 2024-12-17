@@ -91,7 +91,6 @@ namespace Shift_System.WebAPI.Controllers
         //string user = _configuration["SmsSettings:User"];
         //string password = _configuration["SmsSettings:Password"];
 
-        [AllowAnonymous]
         [HttpPost("SendSms")]
         //public async Task<IActionResult> SendDynamicSms([FromQuery] CreateAssignCommand command)
         public async Task<IActionResult> SendSms()
@@ -99,51 +98,12 @@ namespace Shift_System.WebAPI.Controllers
             var _Smsmodel = new SmsSendModel()
             {
                 PhoneNumber = "5331998729",
-                Message = "Siparis Olusturuldu!",
+                Message = "deneme!",
             };
             await _SmsService.SendSmsAsync(_Smsmodel);
             //var response = await _mediator.Send(command);
             return Ok(Messages.New_Message_Notification_TR);
         }
-
-
-
-
-        [HttpGet("Index")]
-        [AllowAnonymous]
-        public async Task<IActionResult> Index()
-        {
-            var getWarehouse = await _DbContext.Warehouses.Select(x => new
-            {
-                x.Id,
-                x.Name,
-                x.Status,
-                x.IsDeleted,
-                x.Description
-            })
-    .ToListAsync();
-            return Ok(getWarehouse);
-        }
-
-        [HttpPost("AddWarehouse")]
-        [AllowAnonymous]
-        public async Task<IActionResult> AddWarehouse(WarehouseAddModel _warehouse)
-        {
-            //var userid = Guid.Parse(_UserManager.GetUserAsync(User).Result.Id);
-            var userid = Guid.Parse("f4bc4cca-05a0-425d-ac3c-61f471673417");
-            var warehouse = new Warehouse
-            {
-                Name = _warehouse.Name,
-                CreatedBy = userid,
-                Description = _warehouse.Description,
-            };
-            await _DbContext.Warehouses.AddAsync(warehouse);
-            await _DbContext.SaveChangesAsync();
-            return Ok(true);
-        }
-
-
-
 
     }
 }
