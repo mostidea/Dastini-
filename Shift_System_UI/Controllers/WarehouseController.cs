@@ -28,7 +28,6 @@ namespace Shift_System_UI.Controllers
             _Mapper = mapper;
         }
 
-
         [HttpGet]
         public async Task<IActionResult> Index()
         {
@@ -65,7 +64,6 @@ namespace Shift_System_UI.Controllers
             return View(warehouseViewModels);
         }
 
-
         [HttpPost]
         public async Task<IActionResult> AddWarehouse(WarehouseAddModel _warehouse)
         {
@@ -81,7 +79,6 @@ namespace Shift_System_UI.Controllers
             await _DbContext.SaveChangesAsync();
             return Json(true);
         }
-
 
         [HttpGet]
         public async Task<IActionResult> ProductsOfWarehouse([FromQuery] Guid warehouseid)
@@ -101,7 +98,7 @@ namespace Shift_System_UI.Controllers
                     Stock = ps.Quantity,
                     ProductImages = ps.Product.ProductImages
                         .Where(pi => pi.IsDeleted != true)
-                        .Select(pi => new ProductImageDto
+                        .Select(pi => new Shift_System.Application.Features.Products.Queries.ProductImageDto
                         {
                             Id = pi.Id,
                             ImageUrl = $"/Uploads/{pi.ImageUrl}",
@@ -116,18 +113,43 @@ namespace Shift_System_UI.Controllers
             return View(urunler);
         }
 
-
         [HttpGet]
         public async Task<IActionResult> OrdersOfWarehouse([FromQuery] Guid warehouseid)
         {
-            var _Userid = Guid.Parse(_UserManager.GetUserAsync(User).Result.Id);
-            var _WarehouseControl = await _DbContext.Warehouses.Where(x => x.CreatedBy == _Userid && x.Id == warehouseid).FirstOrDefaultAsync();
-            if (_WarehouseControl != null)
+            var userId = Guid.Parse(_UserManager.GetUserAsync(User)?.Result?.Id);
+            var warehouseControl = await _DbContext.Warehouses
+                .Where(x => x.CreatedBy == userId && x.Id == warehouseid)
+                .FirstOrDefaultAsync();
+
+            if (warehouseControl != null)
             {
-                var getorders = await _DbContext.OrderDetails.Include(x => x.Warehouse).Include(x => x.Product).Where(x => x.WarehouseId == warehouseid).ToListAsync();
-                var findwarehousename = _DbContext.Warehouses.FirstOrDefaultAsync(x => x.Id == warehouseid).Result.Name;
-                ViewBag.FindWarehouseName = findwarehousename;
-                return View(getorders);
+                var orders = await _DbContext.OrderDetails
+            .Include(x => x.Product.ProductImages)
+            .Include(x => x.OperationType)
+            .Where(x => x.WarehouseId == warehouseid)
+            .Select(order => new OrderDetailModel
+            {
+                CreatedDate = order.CreatedDate,
+                ProductId = order.Product.Id,
+                ProductName = order.Product.Name,
+                Quantity = order.Quantity.Value,
+                UnitPrice = order.UnitPrice.Value,
+                OperationTypeName = order.OperationType.Name,
+                ImageUrl = order.Product.ProductImages
+                            .FirstOrDefault(x => x.Showcase == true) != null
+                            ? $"/Uploads/{order.Product.ProductImages.FirstOrDefault(x => x.Showcase == true).ImageUrl}"
+                            : "/images/default-product.png"
+            })
+            .ToListAsync();
+
+                var warehouseName = await _DbContext.Warehouses
+                    .Where(x => x.Id == warehouseid)
+                    .Select(x => x.Name)
+                    .FirstOrDefaultAsync();
+
+                ViewBag.FindWarehouseName = warehouseName ?? "Depo İsmi Bulunamadı";
+
+                return View(orders);
             }
             else
             {
@@ -135,5 +157,6 @@ namespace Shift_System_UI.Controllers
             }
 
         }
+
     }
 }

@@ -21,6 +21,11 @@ namespace Shift_System.Domain.Entities.Tables
         // Warehouse ile ilişki
         public Guid? WarehouseId { get; set; } // Nullable Foreign Key
         public Warehouse? Warehouse { get; set; } // Navigation Property
+
+        // İşlem Tipi ile ilişki
+        public Guid? OperationTypeId { get; set; } // Nullable Foreign Key
+        public OperationType? OperationType { get; set; } // Navigation Property
+
     }
 }
 

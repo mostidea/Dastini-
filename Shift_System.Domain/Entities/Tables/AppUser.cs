@@ -18,6 +18,8 @@ namespace Shift_System.Domain.Entities.Tables
         // Relationship: One user can have many payment histories and orders
         public ICollection<PaymentHistory> Payments { get; set; } = new List<PaymentHistory>();
         public ICollection<Order> Orders { get; set; } = new List<Order>();
+        public ICollection<Notification> Notifications { get; set; } = new List<Notification>();
+
         //public ICollection<Address>   Addresses { get; set; } = new List<Address>();
     }
 }

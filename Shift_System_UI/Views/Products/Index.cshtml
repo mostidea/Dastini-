@@ -2,11 +2,14 @@
 @using Shift_System.Domain.Entities.Tables
 @model IEnumerable<GetAllProductsDto>
 
+
+@* List elenen ürünlerin görselinin üzerine geldiğinde büyüt
+    class="hover-zoom"
 <style>
     .hover-zoom:hover {
         transform: scale(2.0);
     }
-</style>
+</style> *@
 
 
 <!-- Ürün Ekleme Modal -->
@@ -170,7 +173,7 @@
                                     {
                                         @foreach (var imageUrl in product.ProductImages.Where(x => x.ShowCase == true))
                                         {
-                                            <img class="hover-zoom" src="@imageUrl.ImageUrl" width="40" height="40" style="margin-right: 5px;" />
+                                            <img src="@imageUrl.ImageUrl" width="40" height="40" style="margin-right: 5px;" />
                                         }
                                     }
                                     else
@@ -194,25 +197,25 @@
                                     </span>
                                 </td>
 
-                             @*    <td>
-                                    @if (!string.IsNullOrEmpty(product.Description))
-                                    {
-                                        @if (product.Description.Length > 50) // 50 karakterden uzunsa kısalt
-                                        {
-                                            <span title="@product.Description">
-                                                @product.Description.Substring(0, 50)... <!-- İlk 50 karakteri göster -->
-                                            </span>
-                                        }
-                                        else
-                                        {
-                                            @product.Description <!-- Kısa açıklamayı olduğu gibi göster -->
-                                        }
-                                    }
-                                    else
-                                    {
-                                        <span> - </span> <!-- Açıklama yoksa boş gösterim -->
-                                    }
-                                </td> *@
+                                @*    <td>
+                        @if (!string.IsNullOrEmpty(product.Description))
+                        {
+                        @if (product.Description.Length > 50) // 50 karakterden uzunsa kısalt
+                        {
+                        <span title="@product.Description">
+                        @product.Description.Substring(0, 50)... <!-- İlk 50 karakteri göster -->
+                        </span>
+                        }
+                        else
+                        {
+                        @product.Description <!-- Kısa açıklamayı olduğu gibi göster -->
+                        }
+                        }
+                        else
+                        {
+                        <span> - </span> <!-- Açıklama yoksa boş gösterim -->
+                        }
+                        </td> *@
 
                                 <td>
                                     <div class="btn-group" role="group">

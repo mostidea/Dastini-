@@ -1,0 +1,9 @@
+﻿using Shift_System.Domain.Common;
+
+namespace Shift_System.Domain.Entities.Tables
+{
+    public class OperationType : BaseAuditableEntity
+    {
+        public ICollection<OrderDetail> OrderDetails { get; set; } = new List<OrderDetail>();
+    }
+}
