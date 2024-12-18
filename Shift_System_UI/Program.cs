@@ -65,18 +65,18 @@ var app = builder.Build();
 
 //Eðer deðer true ise çalýþacak false ise sayfa yönlendirmesi yapacak ve hiçbir yere eriþemeyecek.
 // Eðer WebProjectEnabled false ise, özel sayfaya yönlendir
-if (!webProjectEnabled)
-{
-    app.Use(async (context, next) =>
-    {
-        if (!context.Request.Path.StartsWithSegments("/Auth/PageCare"))
-        {
-            context.Response.Redirect("/Auth/PageCare/");
-            return;
-        }
-        await next();
-    });
-}
+//if (!webProjectEnabled)
+//{
+//    app.Use(async (context, next) =>
+//    {
+//        if (!context.Request.Path.StartsWithSegments("/Auth/PageCare"))
+//        {
+//            context.Response.Redirect("/Auth/PageCare/");
+//            return;
+//        }
+//        await next();
+//    });
+//}
 
 using (var scope = app.Services.CreateScope())
 {
