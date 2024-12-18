@@ -33,7 +33,7 @@ namespace Shift_System.Application.Features.Warehouse.Queries
                 .Where(x => x.Id == query.WarehouseId);
 
             // Eğer kullanıcı admin değilse CreatedBy filtrelemesi yap
-            if (!query.IsAdmin)
+            if (query.IsAdmin)
             {
                 warehousesQuery = warehousesQuery.Where(x => x.CreatedBy == query.UserId);
             }
@@ -70,7 +70,7 @@ namespace Shift_System.Application.Features.Warehouse.Queries
                 return await Result<List<GetAllProductsDto>>.FailureAsync(Messages.Data_Not_Found_TR);
             }
 
-            return Result<List<GetAllProductsDto>>.Success(warehouseData.Products, "Ürünler başarıyla getirildi.");
+            return Result<List<GetAllProductsDto>>.Success(warehouseData.Products, Messages.Data_Listed);
         }
     }
 }

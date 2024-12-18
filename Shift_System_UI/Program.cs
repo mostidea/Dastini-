@@ -1,7 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc.Authorization;
 using Shift_System.Application.Extensions;
-using Shift_System.Application.Interfaces;
 using Shift_System.Infrastructure.Extensions;
 using Shift_System.Infrastructure.Services;
 using Shift_System.Persistence.Extensions;
@@ -58,8 +57,6 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.AccessDeniedPath = "/Auth/AccessDenied/";
     options.SlidingExpiration = true; // Her istekle birlikte süresini uzat
 });
-
-builder.Services.AddScoped<IFileUploadService, FileUploadService>();
 
 var app = builder.Build();
 

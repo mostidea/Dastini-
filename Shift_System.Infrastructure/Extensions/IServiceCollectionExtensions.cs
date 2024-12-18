@@ -23,8 +23,7 @@ namespace Shift_System.Infrastructure.Extensions
                 .AddScoped<ISmsService, SmsService>()
                 .AddScoped<IWarehouseSalesReportService, WarehouseSalesReportService>()
            ////////////////////////////////////////////////////////////////////////////////
-           .AddTransient<IAuthService, AuthService>()
-           .AddScoped<IFileUploadService, FileUploadService>();
+           .AddTransient<IAuthService, AuthService>();
         }
     }
 }

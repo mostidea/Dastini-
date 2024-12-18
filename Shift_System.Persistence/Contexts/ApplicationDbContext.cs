@@ -20,7 +20,6 @@ namespace Shift_System.Persistence.Contexts
 
         public DbSet<ShiftList> ShiftLists => Set<ShiftList>();
         public DbSet<MenuSearchBar> MenuSearchBars => Set<MenuSearchBar>();
-        public DbSet<DocumentInfo> DocumentInfos => Set<DocumentInfo>();
         public DbSet<PaymentHistory> PaymentHistories => Set<PaymentHistory>();
         //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         public DbSet<SubCategory> SubCategories => Set<SubCategory>();

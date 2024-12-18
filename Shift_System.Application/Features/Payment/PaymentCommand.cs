@@ -96,7 +96,7 @@ public class PaymentCommand : IRequest<PayResponse>
         private string GenerateUniqueOrderNumber()
         {
             const string? chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-            Random random = new Random();
+            Random random = new();
             return new string(Enumerable.Repeat(chars, 20)
                 .Select(s => s[random.Next(s.Length)]).ToArray());
         }
