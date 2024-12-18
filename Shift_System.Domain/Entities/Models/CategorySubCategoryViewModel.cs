@@ -1,6 +1,6 @@
 ﻿using Shift_System.Domain.Entities.Tables;
 
-namespace Shift_System_UI.Models
+namespace Shift_System.Domain.Entities.Models
 {
     public class CategorySubCategoryViewModel
     {

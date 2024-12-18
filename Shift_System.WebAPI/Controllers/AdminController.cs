@@ -94,6 +94,16 @@ namespace Shift_System.WebAPI.Controllers
         //}
 
 
+        //[HttpGet("GetProducts")]
+        //public async Task<IActionResult> GetProducts()
+        //{
+        //    var _UserId = Guid.Parse(HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value);
+        //    var getAllProductsQuery = new GetAllProductsQuery();
+        //    getAllProductsQuery.UserId = _UserId;
+        //    var resultData = await _mediator.Send(getAllProductsQuery);
+        //    return Ok(resultData);
+        //}
+
 
         [HttpPost]
         public async Task<IActionResult> AddWarehouse(WarehouseAddModel _warehouse)

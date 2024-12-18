@@ -32,16 +32,6 @@ namespace Shift_System.WebAPI.Controllers
             return Ok(_result);
         }
 
-        //[HttpGet("GetProducts")]
-        //public async Task<IActionResult> GetProducts()
-        //{
-        //    var _UserId = Guid.Parse(HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value);
-        //    var getAllProductsQuery = new GetAllProductsQuery();
-        //    getAllProductsQuery.UserId = _UserId;
-        //    var resultData = await _mediator.Send(getAllProductsQuery);
-        //    return Ok(resultData);
-        //}
-
         [HttpGet]
         [Route("TwoFactorEnabled")]
         public IActionResult TwoFactorEnabled()
