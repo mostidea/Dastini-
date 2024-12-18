@@ -361,5 +361,13 @@ namespace Shift_System_UI.Controllers
         {
             return View();
         }
+
+        [AllowAnonymous]
+        [HttpGet]
+        public IActionResult PageCare()
+        {
+            return View();
+        }
+
     }
 }

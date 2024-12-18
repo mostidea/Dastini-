@@ -7,6 +7,9 @@ using Shift_System.Persistence.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// appsettings.json'daki WebProjectEnabled deðerini okuma
+var webProjectEnabled = builder.Configuration.GetValue<bool>("WebProjectEnabled");
+
 // IHttpContextAccessor ekleyin
 builder.Services.AddHttpContextAccessor();
 
@@ -59,6 +62,21 @@ builder.Services.ConfigureApplicationCookie(options =>
 });
 
 var app = builder.Build();
+
+//Eðer deðer true ise çalýþacak false ise sayfa yönlendirmesi yapacak ve hiçbir yere eriþemeyecek.
+// Eðer WebProjectEnabled false ise, özel sayfaya yönlendir
+if (!webProjectEnabled)
+{
+    app.Use(async (context, next) =>
+    {
+        if (!context.Request.Path.StartsWithSegments("/Auth/PageCare"))
+        {
+            context.Response.Redirect("/Auth/PageCare/");
+            return;
+        }
+        await next();
+    });
+}
 
 using (var scope = app.Services.CreateScope())
 {
