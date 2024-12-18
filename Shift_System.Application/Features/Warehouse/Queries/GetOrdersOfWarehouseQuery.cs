@@ -37,7 +37,7 @@ namespace Shift_System.Application.Features.Warehouse.Queries
             var warehouseControl = await warehouseQuery.FirstOrDefaultAsync(cancellationToken);
             if (warehouseControl == null)
             {
-                return await Result<List<OrderDetailModel>>.FailureAsync("Depo bulunamadı veya erişim yetkiniz yok.");
+                return await Result<List<OrderDetailModel>>.FailureAsync(Messages.Data_Not_Found_TR);
             }
             // Siparişleri getir
             var orders = await _UnitOfWork.Repository<Domain.Entities.Tables.OrderDetail>().Entities
@@ -58,7 +58,7 @@ namespace Shift_System.Application.Features.Warehouse.Queries
                                     : $"{_baseUrl}/images/default-product.png"
                 })
                 .ToListAsync(cancellationToken);
-            return Result<List<OrderDetailModel>>.Success(orders, "Siparişler başarıyla getirildi.");
+            return Result<List<OrderDetailModel>>.Success(orders, Messages.Data_Listed);
         }
     }
 }
