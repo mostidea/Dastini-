@@ -1,12 +1,6 @@
-﻿using MediatR;
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using Shift_System.Application.DTOs.Email;
-using Shift_System.Application.Features.Assignments.Commands;
-using Shift_System.Application.Features.Shifts.Queries;
-using Shift_System.Application.Interfaces;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Persistence.Contexts;
@@ -19,62 +13,56 @@ namespace Shift_System.WebAPI.Controllers
     [Authorize(Roles = "SuperAdmin,Admin")]
     public class AdminController : ApiControllerBase
     {
-        private readonly IEmailService _emailService;
-        private readonly ISmsService _SmsService; private readonly ApplicationDbContext _DbContext;
-        private readonly IMediator _mediator;
-        private readonly UserManager<AppUser> _userManager;
-        private readonly IConfiguration _configuration;
-        public AdminController(IMediator mediator, IEmailService emailService, UserManager<AppUser> userManager, IConfiguration configuration, ISmsService smsService, ApplicationDbContext dbContext)
+        private readonly ApplicationDbContext _DbContext;
+        private readonly UserManager<AppUser> _UserManager;
+
+        public AdminController(UserManager<AppUser> userManager, ApplicationDbContext dbContext)
         {
-            _mediator = mediator;
-            _emailService = emailService;
-            _userManager = userManager;
-            _configuration = configuration;
-            _SmsService = smsService;
+            _UserManager = userManager;
             _DbContext = dbContext;
         }
 
-        [HttpPost("GetShiftsWithPagination")]
-        public async Task<IActionResult> GetShiftsWithPagination([FromBody] DynamicQuery query) =>
-   Ok(await _mediator.Send(new GetShiftsDinamik(query)));
+        //     [HttpPost("GetShiftsWithPagination")]
+        //     public async Task<IActionResult> GetShiftsWithPagination([FromBody] DynamicQuery query) =>
+        //Ok(await _Mediator.Send(new GetShiftsDinamik(query)));
 
-        [HttpPost("SendSingleEmail")]
-        public async Task<IActionResult> SendSingleEmail(string emailAddress, string subject, string content)
-        {
-            var request = new EmailRequestDto
-            {
-                From = _configuration["SmtpSettings:SendMailFromAddress"],
-                To = emailAddress,
-                Subject = subject,
-                Body = content
-            };
+        //[HttpPost("SendSingleEmail")]
+        //public async Task<IActionResult> SendSingleEmail(string emailAddress, string subject, string content)
+        //{
+        //    var request = new EmailRequestDto
+        //    {
+        //        From = _Configuration["SmtpSettings:SendMailFromAddress"],
+        //        To = emailAddress,
+        //        Subject = subject,
+        //        Body = content
+        //    };
 
-            try
-            {
-                await _emailService.SendAsync(request);
-                return Ok(new { success = true, message = Messages.Email_Sent_Success_TR });
-            }
-            catch
-            {
-                return Ok(new { success = false, message = Messages.Email_Sent_Failed_TR });
-            }
-        }
+        //    try
+        //    {
+        //        await _EmailService.SendAsync(request);
+        //        return Ok(new { success = true, message = Messages.Email_Sent_Success_TR });
+        //    }
+        //    catch
+        //    {
+        //        return Ok(new { success = false, message = Messages.Email_Sent_Failed_TR });
+        //    }
+        //}
 
-        [HttpPost("SendAllEmails")]
-        public async Task<IActionResult> SendAllEmails(string subject, string content)
-        {
-            var allUsers = _userManager.Users.Select(u => u.Email).ToList();
-            var fromAddress = _configuration["SmtpSettings:SendMailFromAddress"];
-            try
-            {
-                await _emailService.SendToMultipleAsync(allUsers, subject, content, fromAddress);
-                return Ok(new { success = true, message = Messages.Email_Sent_Success_TR });
-            }
-            catch
-            {
-                return Ok(new { success = false, message = Messages.Email_Sent_Failed_TR });
-            }
-        }
+        //[HttpPost("SendAllEmails")]
+        //public async Task<IActionResult> SendAllEmails(string subject, string content)
+        //{
+        //    var allUsers = _UserManager.Users.Select(u => u.Email).ToList();
+        //    var fromAddress = _Configuration["SmtpSettings:SendMailFromAddress"];
+        //    try
+        //    {
+        //        await _EmailService.SendToMultipleAsync(allUsers, subject, content, fromAddress);
+        //        return Ok(new { success = true, message = Messages.Email_Sent_Success_TR });
+        //    }
+        //    catch
+        //    {
+        //        return Ok(new { success = false, message = Messages.Email_Sent_Failed_TR });
+        //    }
+        //}
 
         //[AllowAnonymous]
         //[HttpPost("SendDynamicSms")]
@@ -91,19 +79,39 @@ namespace Shift_System.WebAPI.Controllers
         //string user = _configuration["SmsSettings:User"];
         //string password = _configuration["SmsSettings:Password"];
 
-        [HttpPost("SendSms")]
-        //public async Task<IActionResult> SendDynamicSms([FromQuery] CreateAssignCommand command)
-        public async Task<IActionResult> SendSms()
+        //[HttpPost("SendSms")]
+        ////public async Task<IActionResult> SendDynamicSms([FromQuery] CreateAssignCommand command)
+        //public async Task<IActionResult> SendSms()
+        //{
+        //    var _Smsmodel = new SmsSendModel()
+        //    {
+        //        PhoneNumber = "5331998729",
+        //        Message = "deneme!",
+        //    };
+        //    await _SmsService.SendSmsAsync(_Smsmodel);
+        //    //var response = await _mediator.Send(command);
+        //    return Ok(Messages.New_Message_Notification_TR);
+        //}
+
+
+
+        [HttpPost]
+        public async Task<IActionResult> AddWarehouse(WarehouseAddModel _warehouse)
         {
-            var _Smsmodel = new SmsSendModel()
+            var user = await _UserManager.GetUserAsync(User);
+            var isAdmin = (await _UserManager.GetRolesAsync(user)).Contains("Admin");
+            var warehouse = new Warehouse
             {
-                PhoneNumber = "5331998729",
-                Message = "deneme!",
+                Name = _warehouse.Name,
+                CreatedBy = isAdmin ? Guid.Parse(user.Id) : null,
+                Description = _warehouse.Description,
             };
-            await _SmsService.SendSmsAsync(_Smsmodel);
-            //var response = await _mediator.Send(command);
-            return Ok(Messages.New_Message_Notification_TR);
+            await _DbContext.Warehouses.AddAsync(warehouse);
+            await _DbContext.SaveChangesAsync();
+            return Ok(Messages.Added_Success_TR);
         }
+
+
 
     }
 }

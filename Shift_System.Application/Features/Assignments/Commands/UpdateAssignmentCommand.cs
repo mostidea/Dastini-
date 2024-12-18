@@ -1,5 +1,4 @@
-﻿using AutoMapper;
-using MediatR;
+﻿using MediatR;
 using Shift_System.Application.Features.Assignments.Events;
 using Shift_System.Application.Interfaces.Repositories;
 using Shift_System.Domain.Entities.Tables;
@@ -17,12 +16,10 @@ namespace Shift_System.Application.Features.Assignments.Commands
     internal class UpdateAssignmentCommandHandler : IRequestHandler<UpdateAssignmentCommand, Result<Guid>>
     {
         private readonly IUnitOfWork _unitOfWork;
-        private readonly IMapper _mapper;
 
-        public UpdateAssignmentCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
+        public UpdateAssignmentCommandHandler(IUnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
-            _mapper = mapper;
         }
 
         public async Task<Result<Guid>> Handle(UpdateAssignmentCommand command, CancellationToken cancellationToken)

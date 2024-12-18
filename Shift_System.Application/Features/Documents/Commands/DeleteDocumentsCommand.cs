@@ -24,13 +24,11 @@ namespace Shift_System.Application.Features.Documents.Commands
     internal class DeleteDocumentsCommandHandler : IRequestHandler<DeleteDocumentsCommand, Result<Guid>>
     {
         private readonly IUnitOfWork _unitOfWork;
-        private readonly IMapper _mapper;
         private readonly IFileUploadService _fileUploadService; // FileUploadService'i ekliyoruz
 
-        public DeleteDocumentsCommandHandler(IUnitOfWork unitOfWork, IMapper mapper, IFileUploadService fileUploadService)
+        public DeleteDocumentsCommandHandler(IUnitOfWork unitOfWork, IFileUploadService fileUploadService)
         {
             _unitOfWork = unitOfWork;
-            _mapper = mapper;
             _fileUploadService = fileUploadService; // Inject edilen servisi kullanacağız
         }
 

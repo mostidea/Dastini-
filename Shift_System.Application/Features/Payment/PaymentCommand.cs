@@ -72,7 +72,7 @@ public class PaymentCommand : IRequest<PayResponse>
             byte[] tokenBytes = hmac.ComputeHash(Encoding.UTF8.GetBytes(_compare));
             data["Payment_token"] = Convert.ToBase64String(tokenBytes);
 
-            using (WebClient client = new WebClient())
+            using (WebClient client = new())
             {
                 client.Headers.Add("Content-Type", "application/x-www-form-urlencoded");
                 byte[] result = await client.UploadValuesTaskAsync("https://www.payment.com/odeme/api/get-token", "POST", data);
