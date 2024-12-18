@@ -27,16 +27,18 @@ namespace Shift_System.Application.Features.Warehouse.Queries
 
         public async Task<Result<List<OrderDetailModel>>> Handle(GetOrdersOfWarehouseQuery query, CancellationToken cancellationToken)
         {
-            // Depo kontrolü (Admin değilse CreatedBy kontrolü yap)
-            var warehouseControl = await _UnitOfWork.Repository<Domain.Entities.Tables.Warehouse>().Entities
-                .Where(x => x.Id == query.WarehouseId && (query.IsAdmin || x.CreatedBy == query.UserId))
-                .FirstOrDefaultAsync(cancellationToken);
-
+            // Depo kontrolü (Admin için CreatedBy kontrolü yapılır)
+            var warehouseQuery = _UnitOfWork.Repository<Domain.Entities.Tables.Warehouse>().Entities
+                .Where(x => x.Id == query.WarehouseId);
+            if (query.IsAdmin)
+            {
+                warehouseQuery = warehouseQuery.Where(x => x.CreatedBy == query.UserId);
+            }
+            var warehouseControl = await warehouseQuery.FirstOrDefaultAsync(cancellationToken);
             if (warehouseControl == null)
             {
                 return await Result<List<OrderDetailModel>>.FailureAsync("Depo bulunamadı veya erişim yetkiniz yok.");
             }
-
             // Siparişleri getir
             var orders = await _UnitOfWork.Repository<Domain.Entities.Tables.OrderDetail>().Entities
                 .Include(x => x.Product.ProductImages)
@@ -56,7 +58,6 @@ namespace Shift_System.Application.Features.Warehouse.Queries
                                     : $"{_baseUrl}/images/default-product.png"
                 })
                 .ToListAsync(cancellationToken);
-
             return Result<List<OrderDetailModel>>.Success(orders, "Siparişler başarıyla getirildi.");
         }
     }

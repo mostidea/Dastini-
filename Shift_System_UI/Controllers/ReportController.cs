@@ -10,7 +10,6 @@ namespace Shift_System_UI.Controllers
     public class ReportController : Controller
     {
         private readonly UserManager<AppUser> _UserManager;
-
         private readonly IWarehouseSalesReportService _salesReportService;
 
         public ReportController(UserManager<AppUser> userManager, IWarehouseSalesReportService salesReportService)
@@ -26,11 +25,11 @@ namespace Shift_System_UI.Controllers
             var userId = Guid.Parse(user.Id);
             var isAdmin = (await _UserManager.GetRolesAsync(user)).Contains("Admin");
             var result = await _salesReportService.GetWarehouseSalesReportAsync(userId, isAdmin);
-            if (!result.Succeeded)
+            if (result.Succeeded)
             {
-                return View("Error", result);
+                return View(result.Data);
             }
-            return View(result.Data);
+            return View();
         }
 
     }

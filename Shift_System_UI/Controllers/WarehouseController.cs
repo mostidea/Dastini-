@@ -104,7 +104,7 @@ namespace Shift_System_UI.Controllers
             var result = await _Mediator.Send(query);
             if (!result.Succeeded)
             {
-                return View("Error", result);
+                return View(result.Data);
             }
             var warehouseName = await _DbContext.Warehouses
     .Where(x => x.Id == warehouseid)
