@@ -28,9 +28,9 @@ builder.Services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
 builder.Services.AddSession(options =>
 {
     options.IdleTimeout = TimeSpan.FromMinutes(99999); // Oturum süresi, 15 dakika
-    options.Cookie.HttpOnly = true; // Sadece HTTP istekleriyle eriþim
+    options.Cookie.HttpOnly = false; // Sadece HTTP istekleriyle eriþim
     options.Cookie.IsEssential = true; // GDPR uyumluluðu için gerekli
-    options.Cookie.SecurePolicy = CookieSecurePolicy.Always; // Sadece HTTPS üzerinden gönder
+    options.Cookie.SecurePolicy = CookieSecurePolicy.None; // Sadece HTTPS üzerinden gönder
 });
 
 builder.Services.AddScoped<ApiService>();
@@ -52,8 +52,8 @@ builder.Services.AddPersistenceLayer(builder.Configuration);
 builder.Services.ConfigureApplicationCookie(options =>
 {
     options.Cookie.SameSite = SameSiteMode.Strict;
-    options.Cookie.HttpOnly = true;
-    options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest; // Geliþtirme için uygun. Yayýn aþamasýnda sadece https istekler için Always yap
+    options.Cookie.HttpOnly = false;
+    options.Cookie.SecurePolicy = CookieSecurePolicy.None; // Geliþtirme için uygun. Yayýn aþamasýnda sadece https istekler için Always yap
     options.ExpireTimeSpan = TimeSpan.FromMinutes(99999);
     options.LoginPath = "/Account/Login/";
     options.AccessDeniedPath = "/Auth/AccessDenied/";

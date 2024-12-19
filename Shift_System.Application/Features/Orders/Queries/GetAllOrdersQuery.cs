@@ -83,13 +83,11 @@ namespace Shift_System.Application.Features.Orders.Queries
                .ProjectTo<GetAllOrdersDto>(_Mapper.ConfigurationProvider)
                .ToListAsync(cancellationToken);
 
-            // Eğer sipariş listesi boşsa "Kayıt bulunamadı" mesajı döndür
             if (_getorders == null || !_getorders.Any())
             {
                 return await Result<List<GetAllOrdersDto>>.FailureAsync(Messages.Data_Not_Found_TR);
             }
 
-            // ProductImages'i tam URL ile güncelle
             foreach (var order in _getorders)
             {
                 foreach (var detail in order.OrderDetails)
@@ -99,7 +97,7 @@ namespace Shift_System.Application.Features.Orders.Queries
                         {
                             Id = image.Id,
                             Showcase = image.Showcase,
-                            ImageUrl = $"{_BaseUrl}{image.ImageUrl}" // Tam URL'yi oluştur
+                            ImageUrl = $"{_BaseUrl}{image.ImageUrl}"
                         })
                         .ToList();
                 }

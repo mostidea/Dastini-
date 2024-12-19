@@ -10,12 +10,13 @@ namespace Shift_System.Application.Features.Addresses.Queries
 {
     public class GetUserAddressesDto
     {
-        public string? Title { get; set; } 
-        public string? AddressLine1 { get; set; } 
-        public string? AddressLine2 { get; set; } 
-        public string? ZipCode { get; set; } 
-        public string? Country { get; set; } 
-        public string? City { get; set; } 
+        public Guid? Id { get; set; }
+        public string? Title { get; set; }
+        public string? AddressLine1 { get; set; }
+        public string? AddressLine2 { get; set; }
+        public string? ZipCode { get; set; }
+        public string? Country { get; set; }
+        public string? City { get; set; }
     }
 
     public class GetUserAddressesQuery : IRequest<Result<List<GetUserAddressesDto>>>
@@ -38,7 +39,6 @@ namespace Shift_System.Application.Features.Addresses.Queries
         {
             var _addressQuery = _unitOfWork.Repository<Address>().Entities.AsQueryable();
 
-            // Kullanıcı parametresi null değilse filtre uygula
             if (query.UserId != null)
             {
                 _addressQuery = _addressQuery.Where(x => x.CreatedBy == query.UserId);

@@ -115,7 +115,7 @@ namespace Shift_System_UI.Controllers
 
         [HttpGet]
         [AllowAnonymous]
-        public async Task<IActionResult> Payment([FromQuery] decimal total)
+        public async Task<IActionResult> Payment([FromQuery] decimal total, [FromQuery] Guid addressId)
         {
             if (!User.Identity.IsAuthenticated)
             {
@@ -126,18 +126,16 @@ namespace Shift_System_UI.Controllers
                 UserId = Guid.Parse(_UserManager.GetUserAsync(User).Result.Id),
                 Price = (int)total
             };
-
-            string _UserId = HttpContext.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+            string _UserId = _UserManager.GetUserAsync(User).Result?.Id;
             var basket = HttpContext.Session.GetObjectFromJson<List<BasketItem>>("Basket");
             if (basket == null || !basket.Any())
             {
                 return BadRequest("Sepet boş.");
             }
-
             var createOrderCommand = new CreateOrderCommand
             {
                 Merchant_oid = "76ee731b-55b0",
-                AddressId = Guid.Parse("46dc3eaf-4c75-4655-ad98-91bff4e469c3"),
+                AddressId = addressId,
                 UserId = _UserId,
                 PaymentMethodId = Guid.Parse("fd7807e5-d6e3-4368-a314-d26898045012"),
                 OrderDetails = basket.Select(item => new CreateOrderDetailDto

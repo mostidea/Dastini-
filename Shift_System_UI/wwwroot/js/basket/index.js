@@ -34,8 +34,12 @@ $(document).ready(function () {
                 <tr>
                     <td class="shoping__cart__item">
                         <img src="${item.imageUrl || ''}" alt="${item.productName}" class="rounded" width="50" height="50" style="margin-right: 10px;">
+                    
+                    </td>
+                       <td class="shoping__cart__price">
                         <a style="color:black;" href="/Products/Details/${item.productId}">${item.productName}</a>
                     </td>
+                       
                     <td class="shoping__cart__price">
                         ₺${item.price.toFixed(2)}
                     </td>
@@ -128,12 +132,17 @@ $(document).ready(function () {
         e.preventDefault();
         // Toplam tutarı al
         const totalAmount = $('#total').text().replace('₺', '').trim();
+        var _addressId = $("input[name='usage']:checked").val();
+        if (!_addressId) {
+            swal("Lütfen bir adres seçiniz!","");
+            return;
+        }
 
         // AJAX isteği ile Payment aksiyonunu çağır
         $.ajax({
             url: '/Home/Payment',
             type: 'GET',
-            data: { total: totalAmount }, // toplam tutarı gönder
+            data: { total: totalAmount, addressId: _addressId }, // toplam tutarı ve adres ID'sini gönder
             success: function (response) {
                 if (response.succeeded === false) {
                     //swal('Uyarı', response.message, 'warning');
