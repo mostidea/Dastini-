@@ -6,35 +6,44 @@
     </div>
     <div class="card-body">
         <div class="table-responsive">
-            <table id="ordersReportOfWarehouseTable" class="table mt-4 table-hover table-head-bg-primary">
-                <thead>
-                    <tr>
-                        <th>Görsel</th>
-                        <th>Depo Adı</th>
-                        <th>Ürün Adı</th>
-                        <th>Satış Tarihi</th>
-                        <th>Toplam Adet</th>
-                        <th>Toplam Tutar</th>
-                        <th>İşlem</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var item in Model)
-                    {
+
+            @if (Model != null)
+            {
+                <table id="ordersReportOfWarehouseTable" class="table mt-4 table-hover table-head-bg-primary">
+                    <thead>
                         <tr>
-                            <td>
-                                <img src="@item.ImageUrl" alt="Ürün Görseli" width="50" height="50" class="rounded" />
-                            </td>
-                            <td>@item.WarehouseName</td>
-                            <td>@item.ProductName</td>
-                            <td>@item.SaleDate.ToString("yyyy-MM-dd")</td>
-                            <td>@item.TotalSold</td>
-                            <td>@item.TotalSalesAmount.ToString("C")</td>
-                            <td><a class="btn btn-primary" href="#">Detay</a></td>
+                            <th>Görsel</th>
+                            <th>Depo Adı</th>
+                            <th>Ürün Adı</th>
+                            <th>Satış Tarihi</th>
+                            <th>Toplam Adet</th>
+                            <th>Toplam Tutar</th>
+                            <th>İşlem</th>
                         </tr>
-                    }
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <img src="@item.ImageUrl" alt="Ürün Görseli" width="50" height="50" class="rounded" />
+                                </td>
+                                <td>@item.WarehouseName</td>
+                                <td>@item.ProductName</td>
+                                <td>@item.SaleDate.ToString("yyyy-MM-dd")</td>
+                                <td>@item.TotalSold</td>
+                                <td>@item.TotalSalesAmount.ToString("C")</td>
+                                <td><a class="btn btn-primary" href="#">Detay</a></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <span style="font-size:large" class="badge badge-warning">Depolara ait sipariş kaydı bulunamadı</span>
+            }
+
         </div>
     </div>
 </div>

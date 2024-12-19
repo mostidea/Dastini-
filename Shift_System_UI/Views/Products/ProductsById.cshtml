@@ -33,15 +33,16 @@
                             <div class="card card-stats card-round" style="border:3px,  groove;">
                                 <div class="card-body">
                                     <div class="row">
-                                        <div class="col-5">
-                                            <div class="icon-big text-center">
+                                        <div class="col-md-3">
+                                            @* icon-big *@
+                                            <div class=" text-left">
                                                 <i class="btn btn-primary fas fa-edit"></i>
                                             </div>
                                         </div>
-                                        <div class="col-7 col-stats">
+                                        <div class="col-md-7 col-stats">
                                             <div class="numbers">
-                                                <p class="card-title ">@item.WarehouseName</p>
-                                                <h4 class="card-category text-black"> @item.Quantity adet </h4>
+                                                @* class="" card-title *@  <p> @item.WarehouseName </p>
+                                                <h4 class="card-category">   @item.Quantity adet   </h4>
                                             </div>
                                         </div>
                                     </div>

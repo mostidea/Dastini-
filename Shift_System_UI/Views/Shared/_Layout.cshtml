@@ -148,12 +148,6 @@
                             </a>
                         </li>
 
-                        <li class="nav-item">
-                            <a id="apiBtn" href="/Products/Index/">
-                                <i class="fas fa-cube"></i>
-                                <p>Ürünler</p>
-                            </a>
-                        </li>
 
                         <li class="nav-item">
                             <a id="apiBtn" href="/Home/Payment/">
@@ -171,6 +165,14 @@
 
                         @if (isAdmin || isSuperAdmin)
                         {
+
+                            <li class="nav-item">
+                                <a id="apiBtn" href="/Products/Index/">
+                                    <i class="fas fa-cube"></i>
+                                    <p>Ürünler</p>
+                                </a>
+                            </li>
+
                             <li class="nav-item">
                                 <a href="/Orders/List/">
                                     <i class="fas fa-receipt"></i>
