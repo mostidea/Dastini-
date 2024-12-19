@@ -5,6 +5,5 @@ namespace Shift_System_UI.Controllers
     public class OrdersController : Controller
     {
 
-
     }
 }

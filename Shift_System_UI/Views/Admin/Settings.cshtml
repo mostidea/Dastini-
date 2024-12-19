@@ -1,4 +1,4 @@
-﻿@model Shift_System_UI.Models.SettingsViewModel
+﻿@model SettingsViewModel
 
 <div class="modal fade" id="emailTemplatePreviewModal" tabindex="-1" role="dialog" aria-labelledby="emailTemplatePreviewModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
@@ -27,8 +27,8 @@
         <h5 class="card-title mb-0">Ayarlar <i class="fas fa-cog"></i></h5>
     </div>
     <div class="card-body">
-    
-        
+
+
         @if (TempData["SuccessMessage"] != null)
         {
             <div style="font-size:large" class="alert alert-success">@TempData["SuccessMessage"]</div>

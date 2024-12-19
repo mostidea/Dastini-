@@ -8,7 +8,6 @@ using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Persistence.Contexts;
 using Shift_System.Shared.Helpers;
-using Shift_System_UI.Models;
 using System.Security.AccessControl;
 
 namespace Shift_System_UI.Controllers
