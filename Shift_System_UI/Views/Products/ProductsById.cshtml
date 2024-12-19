@@ -17,8 +17,42 @@
         </div>
         <div class="card-body">
 
-            <button class="btn btn-secondary"> Stok İşlemleri <i class="fas fa-edit"></i> </button>
+            <button class="btn btn-primary"> Stok İşlemleri <i class="fas fa-edit"></i> </button>
             <hr />
+
+            @if (Model.WarehouseStocks == null)
+            {
+                <span class="badge badge-warning">Stok bilgisi yok</span>
+            }
+            else
+            {
+                <div class="row">
+                    @foreach (var item in Model.WarehouseStocks)
+                    {
+                        <div class="col-sm-6 col-md-4">
+                            <div class="card card-stats card-round" style="border:3px,  groove;">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-5">
+                                            <div class="icon-big text-center">
+                                                <i class="btn btn-primary fas fa-edit"></i>
+                                            </div>
+                                        </div>
+                                        <div class="col-7 col-stats">
+                                            <div class="numbers">
+                                                <p class="card-title ">@item.WarehouseName</p>
+                                                <h4 class="card-category text-black"> @item.Quantity adet </h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+            }
+
             <form id="productUpdateForm" method="post" enctype="multipart/form-data" action="/Products/UpdateProduct/">
                 <input type="hidden" name="Id" id="Id" value="@Model.Id" />
                 <div class="row">
@@ -37,7 +71,10 @@
                                                 <img src="@image.ImageUrl" width="90" height="90" />
                                                 <div style="display: flex; flex-direction: row; gap: 5px; margin-top: 5px;">
                                                     <button type="button" class="btn border-0 btn-sm btn-outline-danger"
-                                                            data-url="@Url.Action("DeleteProductImage", "Products", new { ProductImageId = image.Id })"
+                                                            data-url="@Url.Action("DeleteProductImage", "Products", new
+                                                        {
+                                                            ProductImageId = image.Id
+                                                        })"
                                                             onclick="deleteImage(this)">
                                                         <i class="fas fa-trash"></i>
                                                     </button>

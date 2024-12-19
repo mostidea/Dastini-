@@ -15,8 +15,7 @@ namespace Shift_System.Application.Features.Products.Queries
         public Guid Id { get; set; }
         [BindNever]
         public Guid? UserId { get; set; }
-        public bool IsMarket { get; set; }
-        public bool IsSuperAdmin { get; set; } // Yeni Özellik
+        public bool IsSuperAdmin { get; set; } 
     }
 
     internal class GetProductsByIdQueryHandler : IRequestHandler<GetProductsByIdQuery, Result<List<GetAllProductsDto>>>
@@ -36,7 +35,7 @@ namespace Shift_System.Application.Features.Products.Queries
         {
             var productsQuery = _unitOfWork.Repository<Product>().Entities.Where(p => p.Id == query.Id);
 
-            if (!query.IsMarket && !query.IsSuperAdmin)
+            if (!query.IsSuperAdmin)
             {
                 // SuperAdmin değilse CreatedBy filtresi eklenir
                 productsQuery = productsQuery.Where(p => p.CreatedBy == query.UserId);

@@ -12,7 +12,6 @@ namespace Shift_System.Application.Features.Products.Queries
     public record GetAllProductsQuery : IRequest<Result<List<GetAllProductsDto>>>
     {
         public Guid UserId { get; set; }
-        public bool IsMarket { get; set; }
         public bool IsSuperAdmin { get; set; }
     }
 
@@ -31,15 +30,14 @@ namespace Shift_System.Application.Features.Products.Queries
 
         public async Task<Result<List<GetAllProductsDto>>> Handle(GetAllProductsQuery query, CancellationToken cancellationToken)
         {
-            var productsQuery = _unitOfWork.Repository<Product>().Entities;
+            var productsQuery = _unitOfWork.Repository<Product>().Entities
+                .Include(p => p.ProductStocks) // Stok bilgilerini yükle
+                    .ThenInclude(ps => ps.Warehouse) // İlgili depoları yükle
+                .Include(p => p.ProductImages).AsQueryable(); // Görselleri yükle
 
-            if (!query.IsMarket && !query.IsSuperAdmin)
+            if (!query.IsSuperAdmin)
             {
                 productsQuery = productsQuery.Where(x => x.CreatedBy == query.UserId);
-            }
-            else if (query.IsMarket)
-            {
-                productsQuery = productsQuery.Where(x => x.Status == true);
             }
 
             var products = await productsQuery
