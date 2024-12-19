@@ -8,18 +8,22 @@
 
   <ItemGroup>
     <Compile Remove="NewFolder\**" />
+    <Compile Remove="wwwroot\Tema2\**" />
     <Compile Remove="wwwroot\Tema\charts\**" />
     <Compile Remove="wwwroot\Tema\forms\**" />
     <Compile Remove="wwwroot\Tema\tables\**" />
     <Content Remove="NewFolder\**" />
+    <Content Remove="wwwroot\Tema2\**" />
     <Content Remove="wwwroot\Tema\charts\**" />
     <Content Remove="wwwroot\Tema\forms\**" />
     <Content Remove="wwwroot\Tema\tables\**" />
     <EmbeddedResource Remove="NewFolder\**" />
+    <EmbeddedResource Remove="wwwroot\Tema2\**" />
     <EmbeddedResource Remove="wwwroot\Tema\charts\**" />
     <EmbeddedResource Remove="wwwroot\Tema\forms\**" />
     <EmbeddedResource Remove="wwwroot\Tema\tables\**" />
     <None Remove="NewFolder\**" />
+    <None Remove="wwwroot\Tema2\**" />
     <None Remove="wwwroot\Tema\charts\**" />
     <None Remove="wwwroot\Tema\forms\**" />
     <None Remove="wwwroot\Tema\tables\**" />
@@ -36,43 +40,6 @@
   <ItemGroup>
     <None Include="wwwroot\EmailTemplate.html" />
     <None Include="wwwroot\js\layout.js" />
-    <None Include="wwwroot\Tema2\fonts\ElegantIcons.svg" />
-    <None Include="wwwroot\Tema2\fonts\fontawesome-webfont.svg" />
-    <None Include="wwwroot\Tema2\fonts\fontawesome-webfont.woff2" />
-    <None Include="wwwroot\Tema2\js\bootstrap.min.js" />
-    <None Include="wwwroot\Tema2\js\jquery-3.3.1.min.js" />
-    <None Include="wwwroot\Tema2\js\jquery-ui.min.js" />
-    <None Include="wwwroot\Tema2\js\jquery.nice-select.min.js" />
-    <None Include="wwwroot\Tema2\js\jquery.slicknav.js" />
-    <None Include="wwwroot\Tema2\js\main.js" />
-    <None Include="wwwroot\Tema2\js\mixitup.min.js" />
-    <None Include="wwwroot\Tema2\js\owl.carousel.min.js" />
-    <None Include="wwwroot\Tema2\sass\style.scss" />
-    <None Include="wwwroot\Tema2\sass\_base.scss" />
-    <None Include="wwwroot\Tema2\sass\_blog-details.scss" />
-    <None Include="wwwroot\Tema2\sass\_blog-sidebar.scss" />
-    <None Include="wwwroot\Tema2\sass\_blog.scss" />
-    <None Include="wwwroot\Tema2\sass\_breadcrumb.scss" />
-    <None Include="wwwroot\Tema2\sass\_checkout.scss" />
-    <None Include="wwwroot\Tema2\sass\_contact.scss" />
-    <None Include="wwwroot\Tema2\sass\_footer.scss" />
-    <None Include="wwwroot\Tema2\sass\_header.scss" />
-    <None Include="wwwroot\Tema2\sass\_hero.scss" />
-    <None Include="wwwroot\Tema2\sass\_home-page.scss" />
-    <None Include="wwwroot\Tema2\sass\_mixins.scss" />
-    <None Include="wwwroot\Tema2\sass\_responsive.scss" />
-    <None Include="wwwroot\Tema2\sass\_shop-details.scss" />
-    <None Include="wwwroot\Tema2\sass\_shop-grid.scss" />
-    <None Include="wwwroot\Tema2\sass\_shoping-cart.scss" />
-    <None Include="wwwroot\Tema2\sass\_sidebar.scss" />
-    <None Include="wwwroot\Tema2\sass\_variable.scss" />
-    <None Include="wwwroot\Tema2\Source\bootstrap-4.4.1-dist.zip" />
-    <None Include="wwwroot\Tema2\Source\font-awesome-4.7.0.zip" />
-    <None Include="wwwroot\Tema2\Source\jquery-nice-select-1.1.0.zip" />
-    <None Include="wwwroot\Tema2\Source\jquery-ui-1.12.1.zip" />
-    <None Include="wwwroot\Tema2\Source\OwlCarousel2-2.3.4.zip" />
-    <None Include="wwwroot\Tema2\Source\sass.zip" />
-    <None Include="wwwroot\Tema2\Source\SlickNav-master.zip" />
   </ItemGroup>
 
   <ItemGroup>

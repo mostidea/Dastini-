@@ -71,14 +71,12 @@ namespace Shift_System_UI.Controllers
             var webFilePath = Path.Combine(Directory.GetCurrentDirectory(), "appsettings.json");
             var apiFilePath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System.WebAPI", "appsettings.json");
             var emailTemplatePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "EmailTemplate.html");
-
             var model = new SettingsViewModel
             {
                 WebJsonContent = System.IO.File.ReadAllText(webFilePath),
                 ApiJsonContent = System.IO.File.ReadAllText(apiFilePath),
                 EmailTemplateContent = System.IO.File.Exists(emailTemplatePath) ? System.IO.File.ReadAllText(emailTemplatePath) : ""
             };
-
             return View(model);
         }
 
@@ -120,7 +118,7 @@ namespace Shift_System_UI.Controllers
         }
 
         [HttpPost]
-        public IActionResult SetFolderPermission([FromBody] PermissionRequest request)
+        public IActionResult SetFolderPermission([FromBody] PermissionRequestModel request)
         {
             try
             {
@@ -142,7 +140,7 @@ namespace Shift_System_UI.Controllers
         }
 
         [HttpPost]
-        public IActionResult RemoveFolderPermission([FromBody] PermissionRequest request)
+        public IActionResult RemoveFolderPermission([FromBody] PermissionRequestModel request)
         {
             try
             {
@@ -195,12 +193,6 @@ namespace Shift_System_UI.Controllers
 
             directorySecurity.RemoveAccessRuleSpecific(accessRule);
             directoryInfo.SetAccessControl(directorySecurity);
-        }
-
-        public class PermissionRequest
-        {
-            public string? User { get; set; }
-            public string? Folder { get; set; }
         }
 
         [Authorize(Roles = "SuperAdmin")]

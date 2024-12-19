@@ -38,8 +38,7 @@ namespace Shift_System_UI.Controllers
             {
                 return Json(new { success = false, message = Messages.Required_Field_Missing_TR });
             }
-
-            var existingCategory = await _dbContext.Categories.FirstOrDefaultAsync(c => c.Name == category.Name);
+                        var existingCategory = await _dbContext.Categories.FirstOrDefaultAsync(c => c.Name == category.Name);
             if (existingCategory != null)
             {
                 return Json(new { success = false, message = Messages.Data_Already_Exists });

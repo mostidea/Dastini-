@@ -129,8 +129,6 @@ $(document).ready(function () {
         });
     });
 
-
-
     // Ödeme tamamlama butonuna tıklama işlemi
     $('#btnPayment').on('click', function (e) {
         e.preventDefault();

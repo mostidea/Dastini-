@@ -1,5 +1,4 @@
-﻿using AutoMapper;
-using MediatR;
+﻿using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -16,16 +15,14 @@ namespace Shift_System_UI.Controllers
     public class WarehouseController : Controller
     {
         private readonly UserManager<AppUser> _UserManager;
-        private readonly IMapper _Mapper;
         private readonly IMediator _Mediator;
         private readonly ApplicationDbContext _DbContext;
 
-        public WarehouseController(UserManager<AppUser> userManager, ApplicationDbContext dbContext, IMediator mediator, IMapper mapper)
+        public WarehouseController(UserManager<AppUser> userManager, ApplicationDbContext dbContext, IMediator mediator)
         {
             _UserManager = userManager;
             _DbContext = dbContext;
             _Mediator = mediator;
-            _Mapper = mapper;
         }
 
         [HttpGet]
@@ -40,13 +37,12 @@ namespace Shift_System_UI.Controllers
                 IsAdmin = isAdmin
             };
             var result = await _Mediator.Send(query);
-            if (!result.Succeeded)
+            if (result.Succeeded)
             {
-                return View("Error", result.Data);
+                return View(result.Data);
             }
-            return View(result.Data);
+            return View();
         }
-
 
         [HttpPost]
         public async Task<IActionResult> AddWarehouse(WarehouseAddModel _warehouse)
@@ -63,7 +59,6 @@ namespace Shift_System_UI.Controllers
             await _DbContext.SaveChangesAsync();
             return Json(new { success = true, message = Messages.Added_Success_TR });
         }
-
 
         [HttpGet]
         public async Task<IActionResult> ProductsOfWarehouse([FromQuery] Guid warehouseid)
@@ -82,9 +77,7 @@ namespace Shift_System_UI.Controllers
             {
                 return View("Error", result);
             }
-            var warehouse = await _DbContext.Warehouses
-    .Where(x => x.Id == warehouseid)
-    .FirstOrDefaultAsync();
+            var warehouse = await _DbContext.Warehouses.Where(x => x.Id == warehouseid).FirstOrDefaultAsync();
             ViewBag.WarehouseName = warehouse?.Name ?? Messages.Data_Not_Found_TR;
             return View(result.Data);
         }

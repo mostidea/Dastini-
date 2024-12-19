@@ -1,10 +1,5 @@
 ﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Shift_System.Domain.Entities.Models;
-using Shift_System.Domain.Entities.Tables;
-using Shift_System.Persistence.Contexts;
-using Shift_System.Shared.Helpers;
 
 namespace Shift_System.WebAPI.Controllers
 {
@@ -13,14 +8,6 @@ namespace Shift_System.WebAPI.Controllers
     [Authorize(Roles = "SuperAdmin,Admin")]
     public class AdminController : ApiControllerBase
     {
-        private readonly ApplicationDbContext _DbContext;
-        private readonly UserManager<AppUser> _UserManager;
-
-        public AdminController(UserManager<AppUser> userManager, ApplicationDbContext dbContext)
-        {
-            _UserManager = userManager;
-            _DbContext = dbContext;
-        }
 
         //     [HttpPost("GetShiftsWithPagination")]
         //     public async Task<IActionResult> GetShiftsWithPagination([FromBody] DynamicQuery query) =>
@@ -93,7 +80,6 @@ namespace Shift_System.WebAPI.Controllers
         //    return Ok(Messages.New_Message_Notification_TR);
         //}
 
-
         //[HttpGet("GetProducts")]
         //public async Task<IActionResult> GetProducts()
         //{
@@ -104,24 +90,21 @@ namespace Shift_System.WebAPI.Controllers
         //    return Ok(resultData);
         //}
 
-
-        [HttpPost]
-        public async Task<IActionResult> AddWarehouse(WarehouseAddModel _warehouse)
-        {
-            var user = await _UserManager.GetUserAsync(User);
-            var isAdmin = (await _UserManager.GetRolesAsync(user)).Contains("Admin");
-            var warehouse = new Warehouse
-            {
-                Name = _warehouse.Name,
-                CreatedBy = isAdmin ? Guid.Parse(user.Id) : null,
-                Description = _warehouse.Description,
-            };
-            await _DbContext.Warehouses.AddAsync(warehouse);
-            await _DbContext.SaveChangesAsync();
-            return Ok(Messages.Added_Success_TR);
-        }
-
-
+        //[HttpPost]
+        //public async Task<IActionResult> AddWarehouse(WarehouseAddModel _warehouse)
+        //{
+        //    var user = await _UserManager.GetUserAsync(User);
+        //    var isAdmin = (await _UserManager.GetRolesAsync(user)).Contains("Admin");
+        //    var warehouse = new Warehouse
+        //    {
+        //        Name = _warehouse.Name,
+        //        CreatedBy = isAdmin ? Guid.Parse(user.Id) : null,
+        //        Description = _warehouse.Description,
+        //    };
+        //    await _DbContext.Warehouses.AddAsync(warehouse);
+        //    await _DbContext.SaveChangesAsync();
+        //    return Ok(Messages.Added_Success_TR);
+        //}
 
     }
 }

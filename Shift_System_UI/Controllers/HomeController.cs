@@ -1,5 +1,4 @@
 ﻿using Application.Features.Payment;
-using AutoMapper;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -26,17 +25,15 @@ namespace Shift_System_UI.Controllers
             _mediator = mediator;
             _UserManager = userManager;
             _unitOfWork = unitOfWork;
+
         }
 
+        [HttpGet]
         public IActionResult Index()
         {
             return View();
         }
-        [HttpGet]
-        public IActionResult Dashboard()
-        {
-            return View();
-        }
+
         [HttpGet]
         public IActionResult Profile()
         {
@@ -81,8 +78,8 @@ namespace Shift_System_UI.Controllers
                 return new
                 {
                     Id = id,
-                    Success = result.Succeeded, // Result'ın metotlarını burada kullanın
-                    Message = result.Message    // Metod veya özellik
+                    Success = result.Succeeded,
+                    Message = result.Message
                 };
             }).ToList();
             var resolvedResults = await Task.WhenAll(results);
@@ -118,7 +115,7 @@ namespace Shift_System_UI.Controllers
 
         [HttpGet]
         [AllowAnonymous]
-        public async Task<IActionResult> Payment(decimal total, Guid addressid)
+        public async Task<IActionResult> Payment([FromQuery] decimal total)
         {
             if (!User.Identity.IsAuthenticated)
             {
@@ -127,9 +124,8 @@ namespace Shift_System_UI.Controllers
             var command = new PaymentCommand
             {
                 UserId = Guid.Parse(_UserManager.GetUserAsync(User).Result.Id),
-                Price = (int)total // Toplam tutarı PaymentCommand içine Price olarak gönderiyoruz
+                Price = (int)total
             };
-            //var result = await _mediator.Send(command);
 
             string _UserId = HttpContext.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
             var basket = HttpContext.Session.GetObjectFromJson<List<BasketItem>>("Basket");
@@ -137,7 +133,7 @@ namespace Shift_System_UI.Controllers
             {
                 return BadRequest("Sepet boş.");
             }
-            // Sipariş komutu hazırlanır
+
             var createOrderCommand = new CreateOrderCommand
             {
                 Merchant_oid = "76ee731b-55b0",

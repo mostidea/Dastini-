@@ -24,7 +24,6 @@ namespace Shift_System_UI.Controllers
             _userManager = userManager;
         }
 
-        // Yeni Şifre Değiştirme Metodu
         [HttpPost]
         public async Task<JsonResult> ChangePassword(string currentPassword, string newPassword)
         {
@@ -177,14 +176,6 @@ namespace Shift_System_UI.Controllers
             //    return RedirectToAction("Index", "Home");
             //}
             //ViewData["ReturnUrl"] = returnUrl;
-            return View();
-        }
-
-        [HttpGet]
-        [AllowAnonymous]
-        //[Route("/Account/Login/")]
-        public IActionResult Login_Market()
-        {
             return View();
         }
 

@@ -1,5 +1,4 @@
 ﻿using MediatR;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Shift_System.Application.Features.Products.Commands;
@@ -85,49 +84,5 @@ namespace Shift_System_UI.Controllers
             return Ok(_resultdata);
         }
 
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////////// BURASI MARTKET BÖLÜMÜ
-        [AllowAnonymous]
-        [HttpGet]
-        public async Task<IActionResult> Details(GetProductsByIdQuery query)
-        {
-            // Kullanıcı oturum açmışsa userId'yi al, değilse null bırak
-            if (User.Identity.IsAuthenticated)
-            {
-                var user = await _UserManager.GetUserAsync(User);
-                if (user != null)
-                {
-                    query.UserId = Guid.Parse(user.Id);
-                }
-            }
-            query.IsMarket = true;
-            // Alt kategori listesini ViewBag ile geç
-            ViewBag.SubCategoryList = _unitOfWork.Repository<SubCategory>().Entities.ToList();
-            // Ürün detayını getir
-            var _result = await _mediator.Send(query);
-            return View(_result.Data?.FirstOrDefault());
-        }
-
-        [HttpGet]
-        [AllowAnonymous]
-        public async Task<IActionResult> List()
-        {
-            Guid userId = Guid.Empty;
-            // Kullanıcı oturum açmışsa userId'yi al, yoksa null bırak
-            if (User.Identity.IsAuthenticated)
-            {
-                var user = await _UserManager.GetUserAsync(User);
-                if (user != null)
-                {
-                    userId = Guid.Parse(user.Id);
-                }
-            }
-            // Alt kategori listesini ViewBag ile geç
-            ViewBag.SubCategoryList = _unitOfWork.Repository<SubCategory>().Entities.ToList();
-            // userId'yi null geçerek ya da oturum açmış kullanıcı olarak ürünü listele
-            var resultData = await _mediator.Send(new GetAllProductsQuery { UserId = userId, IsMarket = true });
-            return View(resultData.Data);
-        }
-
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////////////// BURASI MARTKET BÖLÜMÜ
     }
 }
