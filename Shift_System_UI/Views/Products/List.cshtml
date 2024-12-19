@@ -1,0 +1,44 @@
+﻿@using Shift_System.Application.Features.Products.Queries
+@model IEnumerable<GetAllProductsDto>
+
+
+<div>
+    @if (Model != null)
+    {
+        @foreach (var item in Model)
+        {
+            <div class="col-lg-4 col-md-6 col-sm-6" id="btnProductid" data-id="@item.Id">
+
+                @foreach (var image in item.ProductImages.Where(x => x.ShowCase == true))
+                {
+                    <img src="@image.ImageUrl" width="200" height="200" />
+                    <ul>
+                        <li><a href="#"><i class="btn btn-primary fas fa-heart"></i></a></li>
+                        <li><a href="/Products/Details/@item.Id"><i class="btn btn-primary fas fa-retweet"></i></a></li>
+                        <li>
+                            <a class="add-to-basket btn btn-primary" data-imageurl="@image.ImageUrl" data-product-id="@item.Id"
+                               data-product-name="@item.Name"
+                               data-product-price="@item.Price"> <i class="fas fa-shopping-cart"></i>  </a>
+                        </li>
+                    </ul>
+                }
+                <div class="product__item__text">
+                    <h6><a href="#">  @item.Name  </a></h6>
+                    <h5> @item.Price.ToString("F2") ₺ </h5>
+                    @* <span> Stok : @item.Stock  </span> *@
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <h4>
+            Şuan yayında herhangi bir ürün yok
+        </h4>
+    }
+</div>
+
+
+@section Scripts {
+    <script src="~/js/products/list.js"></script>
+}

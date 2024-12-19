@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Shift_System.Application.Features.Products.Commands;
@@ -32,6 +33,25 @@ namespace Shift_System_UI.Controllers
                 UserId = userId,
                 IsSuperAdmin = isSuperAdmin
             });
+            return View(resultData.Data);
+        }
+
+        [HttpGet]
+        [AllowAnonymous]
+        public async Task<IActionResult> List()
+        {
+            Guid userId = Guid.Empty;
+            // Kullanıcı oturum açmışsa userId'yi al, yoksa null bırak
+            if (User.Identity.IsAuthenticated)
+            {
+                var user = await _UserManager.GetUserAsync(User);
+                if (user != null)
+                {
+                    userId = Guid.Parse(user.Id);
+                }
+            }
+            // userId'yi null geçerek ya da oturum açmış kullanıcı olarak ürünü listele
+            var resultData = await _mediator.Send(new GetAllProductsQuery { UserId = userId });
             return View(resultData.Data);
         }
 

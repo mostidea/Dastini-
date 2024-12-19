@@ -1,7 +1,6 @@
 ﻿
 $(document).ready(function () {
     loadBasket();
-
     // Sepeti yükleyen fonksiyon
     function loadBasket() {
         $.ajax({
@@ -11,10 +10,10 @@ $(document).ready(function () {
                 if (response.success) {
                     if (response.data.length === 0) {
                         $('#basket-content').html('<tr><td colspan="5">Sepetiniz boş</td></tr>');
-                        $('#basket-actions').hide();
+                        //$('#basket-actions').hide();
                     } else {
                         renderBasketTable(response.data);
-                        $('#basket-actions').show();
+                        //$('#basket-actions').show();
                     }
                 }
             },
@@ -28,11 +27,9 @@ $(document).ready(function () {
     function renderBasketTable(items) {
         let html = '';
         let total = 0;
-
         items.forEach(item => {
             let subTotal = item.price * item.quantity;
             total += subTotal;
-
             html += `
                 <tr>
                     <td class="shoping__cart__item">
@@ -44,22 +41,20 @@ $(document).ready(function () {
                     </td>
                     <td class="shoping__cart__quantity">
                         <div class="quantity">
-                            <input type="number" value="${item.quantity}" min="1" class="form-control form-control-sm update-quantity" style="width: 70px;" data-product-id="${item.productId}">
+                            <input type="number" value="${item.quantity}" min="1" class="form-control update-quantity" style="width: 70px;" data-product-id="${item.productId}">
                         </div>
                     </td>
                     <td class="shoping__cart__total">
                         ₺${subTotal.toFixed(2)}
                     </td>
                     <td class="shoping__cart__item__close">
-                        <button class="btn btn-danger btn-sm remove-item" data-product-id="${item.productId}">Sil</button>
+                        <button class="btn btn-danger remove-item" data-product-id="${item.productId}">  <i class="fas fa-times"></i>   </button>
                     </td>
                 </tr>
             `;
         });
-
         // Tablodaki verileri güncelle
         $('#basket-content').html(html);
-
         // Ödeme özetini güncelle
         $('#subtotal').text(`₺${total.toFixed(2)}`);
         $('#total').text(`₺${total.toFixed(2)}`);
@@ -69,7 +64,6 @@ $(document).ready(function () {
     $(document).on('change', '.update-quantity', function () {
         let productId = $(this).data('product-id');
         let quantity = parseInt($(this).val());
-
         $.ajax({
             url: '/Basket/UpdateQuantity',
             type: 'POST',
@@ -91,7 +85,6 @@ $(document).ready(function () {
     // Ürünü sepetten kaldırma işlemi
     $(document).on('click', '.remove-item', function () {
         let productId = $(this).data('product-id');
-
         $.ajax({
             url: '/Basket/RemoveFromBasket',
             type: 'POST',
@@ -119,6 +112,7 @@ $(document).ready(function () {
                 if (response.success) {
                     //swal('Başarılı', response.message, 'success');
                     loadBasket();
+                    swal("Temizlendi!");
                 } else {
                     swal('Hata', response.message, 'error');
                 }
@@ -132,7 +126,6 @@ $(document).ready(function () {
     // Ödeme tamamlama butonuna tıklama işlemi
     $('#btnPayment').on('click', function (e) {
         e.preventDefault();
-
         // Toplam tutarı al
         const totalAmount = $('#total').text().replace('₺', '').trim();
 
