@@ -2,7 +2,7 @@
 
 namespace Shift_System.Domain.Entities.Models
 {
-    public record LoginModel
+    public class LoginModel
     {
         public LoginModel(string username, string password)
         {

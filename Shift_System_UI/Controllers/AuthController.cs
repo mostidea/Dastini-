@@ -257,7 +257,7 @@ namespace Shift_System_UI.Controllers
         [Authorize]
         public async Task<JsonResult> ApiLogin(string password)
         {
-            if (string.IsNullOrEmpty(User.Identity.Name))
+            if (string.IsNullOrEmpty(User.Identity?.Name))
             {
                 return Json(new { success = false, message = Messages.Login_Failed_TR });
             }

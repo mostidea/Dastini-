@@ -28,7 +28,7 @@ namespace Shift_System.WebAPI.Controllers
         [HttpPost]
         [Route("Login")]
         [AllowAnonymous]
-        public async Task<IActionResult> Login(LoginModel model)
+        public async Task<IActionResult> Login([FromQuery] LoginModel model)
         {
             if (!ModelState.IsValid) return BadRequest(Messages.Invalid_Input_TR);
             var (status, response) = await _AuthService.Login(model);
@@ -69,7 +69,7 @@ namespace Shift_System.WebAPI.Controllers
         [HttpPost]
         [Route("Register")]
         [AllowAnonymous]
-        public async Task<IActionResult> Register(RegistrationModel model)
+        public async Task<IActionResult> Register([FromQuery] RegistrationModel model)
         {
             try
             {
@@ -118,7 +118,7 @@ namespace Shift_System.WebAPI.Controllers
         [HttpPost]
         [Authorize]
         [Route("ChangePassword")]
-        public async Task<IActionResult> ChangePassword(ChangePasswordModel model)
+        public async Task<IActionResult> ChangePassword([FromQuery] ChangePasswordModel model)
         {
             try
             {
@@ -141,7 +141,7 @@ namespace Shift_System.WebAPI.Controllers
         [HttpPut]
         [Authorize]
         [Route("UpdateUser")]
-        public async Task<IActionResult> UpdateUser(UpdateUserModel model)
+        public async Task<IActionResult> UpdateUser([FromQuery] UpdateUserModel model)
         {
             try
             {
