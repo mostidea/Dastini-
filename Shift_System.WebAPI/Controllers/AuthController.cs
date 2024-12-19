@@ -28,7 +28,7 @@ namespace Shift_System.WebAPI.Controllers
         [HttpPost]
         [Route("Login")]
         [AllowAnonymous]
-        public async Task<IActionResult> Login([FromQuery] LoginModel model)
+        public async Task<IActionResult> Login(LoginModel model)
         {
             if (!ModelState.IsValid) return BadRequest(Messages.Invalid_Input_TR);
             var (status, response) = await _AuthService.Login(model);
