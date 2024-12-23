@@ -26,5 +26,6 @@ namespace Shift_System_UI.Controllers
             var resultData = await _mediator.Send(_GetAllOrdersQuery);
             return View(resultData.Data);
         }
+
     }
 }
