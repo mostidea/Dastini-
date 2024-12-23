@@ -67,7 +67,7 @@
         public const string Jwt_Token_Storage_Failed_TR = "Jwt jetonu saklama başarısız oldu!";
         public const string Data_Saved_Successfully_TR = "Veri başarıyla kaydedildi!";
         public const string Data_Deletion_Confirmed_TR = "Veri silme işlemi onaylandı!";
-        public const string Operation_Failed_TR = "İşlem başarısız oldu!";
+        public const string Operation_Failed_TR = "İşlem başarısız!";
         public const string Operation_Success_TR = "İşlem başarıyla tamamlandı!";
         public const string New_Message_Notification_TR = "Yeni mesaj bildirimi!";
         public const string Api_Unauthorized_Access_TR = "Yetkisiz erişim!";

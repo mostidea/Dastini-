@@ -123,10 +123,10 @@ namespace Shift_System.WebAPI.Controllers
             try
             {
                 if (!ModelState.IsValid)
-                    return BadRequest("Geçersiz giriş!");
+                    return BadRequest(Messages.Invalid_Input_TR);
                 var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
                 if (string.IsNullOrEmpty(userId))
-                    return Unauthorized("Kullanıcı doğrulama hatası!");
+                    return Unauthorized(Messages.User_Verification_Error_TR);
                 var result = await _AuthService.ChangePassword(userId, model.CurrentPassword, model.NewPassword);
                 if (result.Item1 == 0)
                     return BadRequest(result.Item2);
@@ -146,10 +146,10 @@ namespace Shift_System.WebAPI.Controllers
             try
             {
                 if (!ModelState.IsValid)
-                    return BadRequest("Geçersiz giriş!");
+                    return BadRequest(Messages.Invalid_Input_TR);
                 var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
                 if (string.IsNullOrEmpty(userId))
-                    return Unauthorized("Kullanıcı doğrulama hatası!");
+                    return Unauthorized(Messages.User_Verification_Error_TR);
                 var (status, message) = await _AuthService.UpdateUser(userId, model);
                 if (status == 0)
                     return BadRequest(message);
@@ -169,7 +169,7 @@ namespace Shift_System.WebAPI.Controllers
             {
                 var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
                 if (string.IsNullOrEmpty(userId))
-                    return Unauthorized("Kullanıcı doğrulama hatası!");
+                    return Unauthorized(Messages.User_Verification_Error_TR);
                 var (status, message, path) = await _AuthService.UploadUserPicture(userId, file);
                 if (status == 0)
                     return BadRequest(message);
@@ -189,7 +189,7 @@ namespace Shift_System.WebAPI.Controllers
             {
                 var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
                 if (string.IsNullOrEmpty(userId))
-                    return Unauthorized("Kullanıcı doğrulama hatası!");
+                    return Unauthorized(Messages.User_Verification_Error_TR);
                 var (status, message) = await _AuthService.DeleteUserPicture(userId);
                 if (status == 0)
                     return BadRequest(message);

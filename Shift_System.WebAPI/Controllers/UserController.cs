@@ -54,7 +54,7 @@ namespace Shift_System.WebAPI.Controllers
             }
             else
             {
-                return BadRequest("Güncelleme başarısız.");
+                return BadRequest(Messages.Operation_Failed_TR);
             }
         }
 
@@ -67,7 +67,7 @@ namespace Shift_System.WebAPI.Controllers
 
             if (userId == null)
             {
-                return Unauthorized("Kullanıcı doğrulanamadı.");
+                return Unauthorized(Messages.User_Not_Found_TR);
             }
             using var _cnn = DapperContext.CreateConnection();
             string query = @"Update AspNetUsers set TwoFactorEnabled = 0 Where Id = @UserId"; // 0 yaparak kapatıyoruz
@@ -80,7 +80,7 @@ namespace Shift_System.WebAPI.Controllers
             }
             else
             {
-                return BadRequest("Güncelleme başarısız.");
+                return BadRequest(Messages.Updated_Failed_TR);
             }
         }
 
