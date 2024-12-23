@@ -25,7 +25,6 @@ namespace Shift_System_UI.Controllers
             _mediator = mediator;
             _UserManager = userManager;
             _unitOfWork = unitOfWork;
-
         }
 
         [HttpGet]

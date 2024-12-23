@@ -9,28 +9,36 @@ namespace Shift_System_UI.Controllers
     [Authorize(Roles = "SuperAdmin,Admin")]
     public class ReportController : Controller
     {
-        private readonly UserManager<AppUser> _UserManager;
+        private readonly UserManager<AppUser> _userManager;
         private readonly IWarehouseSalesReportService _salesReportService;
 
         public ReportController(UserManager<AppUser> userManager, IWarehouseSalesReportService salesReportService)
         {
-            _UserManager = userManager;
+            _userManager = userManager;
             _salesReportService = salesReportService;
         }
 
         [HttpGet]
         public async Task<IActionResult> Index()
         {
-            var user = await _UserManager.GetUserAsync(User);
-            var userId = Guid.Parse(user.Id);
-            var isAdmin = (await _UserManager.GetRolesAsync(user)).Contains("Admin");
-            var result = await _salesReportService.GetWarehouseSalesReportAsync(userId, isAdmin);
-            if (result.Succeeded)
-            {
-                return View(result.Data);
-            }
-            return View();
+            var user = await GetCurrentUserAsync();
+            var isSuperAdmin = await IsUserSuperAdminAsync(user);
+            var isAdmin = await IsUserAdminAsync(user);
+            var result = await _salesReportService.GetWarehouseSalesReportAsync(Guid.Parse(user.Id), isAdmin);
+            return result.Succeeded ? View(result.Data) : View();
         }
 
+        private async Task<AppUser> GetCurrentUserAsync()
+        {
+            return await _userManager.GetUserAsync(User);
+        }
+        private async Task<bool> IsUserAdminAsync(AppUser user)
+        {
+            return (await _userManager.GetRolesAsync(user)).Contains("Admin");
+        }
+        private async Task<bool> IsUserSuperAdminAsync(AppUser user)
+        {
+            return (await _userManager.GetRolesAsync(user)).Contains("SuperAdmin");
+        }
     }
 }
