@@ -78,7 +78,7 @@ namespace Shift_System_UI.Controllers
                 {
                     Id = id,
                     Success = result.Succeeded,
-                    Message = result.Message
+                    Message = result.Message,
                 };
             }).ToList();
             var resolvedResults = await Task.WhenAll(results);

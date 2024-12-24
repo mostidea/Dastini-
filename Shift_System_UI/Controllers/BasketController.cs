@@ -40,7 +40,7 @@ namespace Shift_System_UI.Controllers
         }
 
         [HttpPost]
-        public IActionResult AddToBasket(Guid productId, string productName, decimal price, int quantity = 1, string productimage = null)
+        public IActionResult AddToBasket(Guid productId, string productName, decimal price, int quantity = 1, string? productimage = null)
         {
             var basket = HttpContext.Session.GetObjectFromJson<List<BasketItem>>(BasketSessionKey) ?? new List<BasketItem>();
             var existingItem = basket.FirstOrDefault(i => i.ProductId == productId);

@@ -1,7 +1,5 @@
 ﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Shift_System.Domain.Entities.Tables;
 
 namespace Shift_System.WebAPI.Controllers
 {
@@ -11,26 +9,21 @@ namespace Shift_System.WebAPI.Controllers
     public class AdminController : ApiControllerBase
     {
 
-        private readonly UserManager<AppUser> _UserManager;
-        public AdminController(UserManager<AppUser> userManager)
-        {
-            _UserManager = userManager;
-        }
-
-        [HttpGet]
-        public async Task<IActionResult> Get()
-        {
-            var user = await _UserManager.GetUserAsync(User);
-            var isAdmin = (await _UserManager.GetRolesAsync(user)).Contains("SuperAdmin");
-            if (isAdmin)
-            {
-                return Ok("admin");
-            }
-            return Ok("değil");
-        }
     }
 }
 
+
+//[HttpGet]
+//public async Task<IActionResult> Get()
+//{
+//    var user = await _UserManager.GetUserAsync(User);
+//    var isAdmin = (await _UserManager.GetRolesAsync(user)).Contains("SuperAdmin");
+//    if (isAdmin)
+//    {
+//        return Ok("SuperAdmin");
+//    }
+//    return Ok("not");
+//}
 
 //     [HttpPost("GetShiftsWithPagination")]
 //     public async Task<IActionResult> GetShiftsWithPagination([FromBody] DynamicQuery query) =>
