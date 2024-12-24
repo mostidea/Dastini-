@@ -1252,7 +1252,7 @@ namespace Shift_System.Persistence.Migrations
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.AssignList", b =>
                 {
                     b.HasOne("Shift_System.Domain.Entities.Tables.ShiftList", "Shift")
-                        .WithMany("_Assignments")
+                        .WithMany("Assignments")
                         .HasForeignKey("ShiftId");
 
                     b.HasOne("Shift_System.Domain.Entities.Tables.Team", "Team")
@@ -1474,7 +1474,7 @@ namespace Shift_System.Persistence.Migrations
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.ShiftList", b =>
                 {
-                    b.Navigation("_Assignments");
+                    b.Navigation("Assignments");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.SubCategory", b =>
