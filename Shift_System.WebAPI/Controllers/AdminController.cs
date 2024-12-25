@@ -1,5 +1,8 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Shift_System.Application.Features.Shifts.Queries;
+using Shift_System.Shared.Helpers;
 
 namespace Shift_System.WebAPI.Controllers
 {
@@ -8,6 +11,19 @@ namespace Shift_System.WebAPI.Controllers
     [Authorize(Roles = "SuperAdmin,Admin")]
     public class AdminController : ApiControllerBase
     {
+        private readonly IMediator _Mediator;
+
+        public AdminController(IMediator mediator)
+        {
+            _Mediator = mediator;
+        }
+
+        [HttpPost("GetShiftsWithPagination")]
+        public async Task<IActionResult> GetShiftsWithPagination([FromBody] DynamicQuery query)
+        {
+            return Ok(await _Mediator.Send(new GetShiftsDinamik(query)));
+        }
+
 
     }
 }
@@ -25,9 +41,7 @@ namespace Shift_System.WebAPI.Controllers
 //    return Ok("not");
 //}
 
-//     [HttpPost("GetShiftsWithPagination")]
-//     public async Task<IActionResult> GetShiftsWithPagination([FromBody] DynamicQuery query) =>
-//Ok(await _Mediator.Send(new GetShiftsDinamik(query)));
+
 
 //[HttpPost("SendSingleEmail")]
 //public async Task<IActionResult> SendSingleEmail(string emailAddress, string subject, string content)
