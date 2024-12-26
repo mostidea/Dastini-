@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Shift_System.Application.Interfaces;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
+using Shift_System.Persistence.Contexts;
 using Shift_System.Shared.Helpers;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
@@ -17,12 +18,13 @@ namespace Shift_System.WebAPI.Controllers
         private readonly IAuthService _AuthService;
         private readonly UserManager<AppUser> _UserManager;
         private readonly IConfiguration _configuration;
-
-        public AuthController(IAuthService authService, UserManager<AppUser> userManager, IConfiguration configuration)
+        private readonly ApplicationDbContext _dbContext;
+        public AuthController(IAuthService authService, UserManager<AppUser> userManager, IConfiguration configuration, ApplicationDbContext dbContext)
         {
             _AuthService = authService;
             _UserManager = userManager;
             _configuration = configuration;
+            _dbContext = dbContext;
         }
 
         [HttpPost]
