@@ -49,9 +49,17 @@ namespace Shift_System.WebAPI.Controllers
         public async Task<IActionResult> VerifyTwoFactorToken(string username, string code)
         {
             var user = await _UserManager.FindByNameAsync(username);
-            if (user == null) return BadRequest(Messages.User_Not_Found_TR);
+            if (user == null)
+            {
+                return BadRequest(Messages.User_Not_Found_TR);
+            }
+            //burada gönderilen sms in doğruluğu kontrol edilecek (tabloda tutulabilir)
             var isValid = await _UserManager.VerifyTwoFactorTokenAsync(user, "Email", code);
-            if (!isValid) return BadRequest(Messages.Invalid_TwoFactor_Code_TR);
+            if (!isValid)
+            {
+                return BadRequest(Messages.Invalid_TwoFactor_Code_TR);
+            }
+
             var userRoles = await _UserManager.GetRolesAsync(user);
             var authClaims = new List<Claim>
             {

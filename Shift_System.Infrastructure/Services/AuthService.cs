@@ -16,11 +16,12 @@ namespace Shift_System.Infrastructure.Services
     {
         private readonly UserManager<AppUser> _userManager;
         private readonly IConfiguration _configuration;
-
-        public AuthService(UserManager<AppUser> userManager, IConfiguration configuration)
+        private readonly ISmsService _SmsService;
+        public AuthService(UserManager<AppUser> userManager, IConfiguration configuration, ISmsService smsService)
         {
             _userManager = userManager;
             _configuration = configuration;
+            _SmsService = smsService;
         }
 
         public async Task<(int, string)> Registeration(RegistrationModel model)
@@ -78,9 +79,16 @@ namespace Shift_System.Infrastructure.Services
             if (!user.Status) return (1, Messages.Account_Not_Activated_TR);
             if (!await _userManager.CheckPasswordAsync(user, model.Password)) return (2, Messages.Password_Failed_TR);
 
+            Random rnd = new();
+            var _SmsModel = new SmsSendModel
+            {
+                PhoneNumber = user.PhoneNumber,
+                Message = rnd.Next(0, 999).ToString(),
+            };
             if (user.TwoFactorEnabled)
             {
-                string verificationCode = await _userManager.GenerateTwoFactorTokenAsync(user, "Email");
+                //string verificationCode = await _userManager.GenerateTwoFactorTokenAsync(user, "Email");
+                await _SmsService.SendSmsAsync(_SmsModel);
                 return (3, Messages.TwoFactor_Code_Sent_TR);
             }
 
@@ -94,7 +102,6 @@ namespace Shift_System.Infrastructure.Services
                 new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
             };
             authClaims.AddRange(userRoles.Select(userRole => new Claim(ClaimTypes.Role, userRole)));
-
             string token = GenerateToken(authClaims);
             return (4, token);
         }
