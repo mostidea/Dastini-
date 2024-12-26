@@ -2,10 +2,16 @@
 {
     public class DynamicQuery
     {
-        public List<Filter> Filter { get; set; } = new(); // Çoklu filtreler için liste
+        public FilterGroup? Filter { get; set; } // AND/OR destekli grup
         public List<Sort> Sort { get; set; } = new();
         public int PageIndex { get; set; } = 1;
         public int PageSize { get; set; } = 100;
+    }
+
+    public class FilterGroup
+    {
+        public string Logic { get; set; } = "and"; // "and" veya "or"
+        public List<Filter> Filters { get; set; } = new(); // Düz liste
     }
 
     public class Filter

@@ -8,7 +8,8 @@ namespace Shift_System.WebAPI.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Roles = "SuperAdmin,Admin")]
+    //[Authorize(Roles = "SuperAdmin,Admin")]
+    [AllowAnonymous]
     public class AdminController : ApiControllerBase
     {
         private readonly IMediator _Mediator;
@@ -24,10 +25,8 @@ namespace Shift_System.WebAPI.Controllers
             return Ok(await _Mediator.Send(new GetShiftsDinamik(query)));
         }
 
-
     }
 }
-
 
 //[HttpGet]
 //public async Task<IActionResult> Get()

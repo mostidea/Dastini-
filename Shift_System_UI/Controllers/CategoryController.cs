@@ -11,18 +11,18 @@ namespace Shift_System_UI.Controllers
     [Authorize(Roles = "SuperAdmin")]
     public class CategoryController : Controller
     {
-        private readonly ApplicationDbContext _dbContext;
+        private readonly ApplicationDbContext _DbContext;
 
         public CategoryController(ApplicationDbContext dbContext)
         {
-            _dbContext = dbContext;
+            _DbContext = dbContext;
         }
 
         [HttpGet]
         public async Task<IActionResult> Index()
         {
-            var catlist = await _dbContext.Categories.ToListAsync();
-            var subcatlist = await _dbContext.SubCategories.Include(x => x.Category).ToListAsync();
+            var catlist = await _DbContext.Categories.ToListAsync();
+            var subcatlist = await _DbContext.SubCategories.Include(x => x.Category).ToListAsync();
             var viewModel = new CategorySubCategoryViewModel
             {
                 Categories = catlist,
@@ -38,15 +38,15 @@ namespace Shift_System_UI.Controllers
             {
                 return Json(new { success = false, message = Messages.Required_Field_Missing_TR });
             }
-                        var existingCategory = await _dbContext.Categories.FirstOrDefaultAsync(c => c.Name == category.Name);
+                        var existingCategory = await _DbContext.Categories.FirstOrDefaultAsync(c => c.Name == category.Name);
             if (existingCategory != null)
             {
                 return Json(new { success = false, message = Messages.Data_Already_Exists });
             }
             category.Id = Guid.NewGuid();
             category.CreatedDate = DateTime.Now;
-            _dbContext.Categories.Add(category);
-            await _dbContext.SaveChangesAsync();
+            _DbContext.Categories.Add(category);
+            await _DbContext.SaveChangesAsync();
             return Json(new { success = true, category });
         }
 
@@ -57,7 +57,7 @@ namespace Shift_System_UI.Controllers
             {
                 return Json(new { success = false, message = Messages.Required_Field_Missing_TR });
             }
-            var existingSubCategory = await _dbContext.SubCategories
+            var existingSubCategory = await _DbContext.SubCategories
     .FirstOrDefaultAsync(sc => sc.Name == subCategory.Name && sc.CategoryId == subCategory.CategoryId);
             if (existingSubCategory != null)
             {
@@ -65,34 +65,34 @@ namespace Shift_System_UI.Controllers
             }
             subCategory.Id = Guid.NewGuid();
             subCategory.CreatedDate = DateTime.Now;
-            _dbContext.SubCategories.Add(subCategory);
-            await _dbContext.SaveChangesAsync();
+            _DbContext.SubCategories.Add(subCategory);
+            await _DbContext.SaveChangesAsync();
             return Json(new { success = true, subCategory });
         }
 
         [HttpPost]
         public async Task<IActionResult> ToggleCategoryStatus([FromBody] StatusUpdateModel model)
         {
-            var category = await _dbContext.Categories.FindAsync(model.Id);
+            var category = await _DbContext.Categories.FindAsync(model.Id);
             if (category == null)
             {
                 return Json(new { success = false });
             }
             category.Status = model.Status;
-            await _dbContext.SaveChangesAsync();
+            await _DbContext.SaveChangesAsync();
             return Json(new { success = true });
         }
 
         [HttpPost]
         public async Task<IActionResult> ToggleSubCategoryStatus([FromBody] StatusUpdateModel model)
         {
-            var subCategory = await _dbContext.SubCategories.FindAsync(model.Id);
+            var subCategory = await _DbContext.SubCategories.FindAsync(model.Id);
             if (subCategory == null)
             {
                 return Json(new { success = false });
             }
             subCategory.Status = model.Status;
-            await _dbContext.SaveChangesAsync();
+            await _DbContext.SaveChangesAsync();
             return Json(new { success = true });
         }
 

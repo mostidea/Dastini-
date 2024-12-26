@@ -4,39 +4,64 @@ namespace Shift_System.Shared.Helpers
 {
     public static class QueryFilterHelper
     {
-        public static IQueryable<T> ApplyFilter<T>(IQueryable<T> query, List<Filter> filters)
+        public static IQueryable<T> ApplyFilter<T>(IQueryable<T> query, FilterGroup filterGroup)
         {
-            foreach (var filter in filters)
-            {
-                var parameter = Expression.Parameter(typeof(T), "e");
-                var property = Expression.Property(parameter, filter.Field);
+            if (filterGroup == null || !filterGroup.Filters.Any())
+                return query;
 
-                object value = ConvertValue(filter.Value, property.Type);
+            var parameter = Expression.Parameter(typeof(T), "e");
+            var expression = BuildExpression<T>(filterGroup, parameter);
+
+            if (expression != null)
+            {
+                var lambda = Expression.Lambda<Func<T, bool>>(expression, parameter);
+                query = query.Where(lambda);
+            }
+
+            return query;
+        }
+
+        private static Expression? BuildExpression<T>(FilterGroup filterGroup, ParameterExpression parameter)
+        {
+            Expression? combinedExpression = null;
+
+            foreach (var simpleFilter in filterGroup.Filters)
+            {
+                // field değeri boşsa veya null ise anlamlı bir hata fırlat
+                if (string.IsNullOrWhiteSpace(simpleFilter.Field))
+                {
+                    throw new ArgumentException($"Field cannot be null or empty in filter: {simpleFilter}");
+                }
+
+                // Özelliğin modelde olup olmadığını kontrol edin
+                var propertyInfo = typeof(T).GetProperty(simpleFilter.Field);
+                if (propertyInfo == null)
+                {
+                    throw new ArgumentException($"Field '{simpleFilter.Field}' is not defined for type '{typeof(T).Name}'");
+                }
+
+                var property = Expression.Property(parameter, simpleFilter.Field);
+                object value = ConvertValue(simpleFilter.Value, property.Type);
                 var constant = Expression.Constant(value, Nullable.GetUnderlyingType(property.Type) ?? property.Type);
 
                 Expression comparison;
 
-                switch (filter.Operator.ToLower())
+                switch (simpleFilter.Operator.ToLower())
                 {
                     case "eq":
-                        if (Nullable.GetUnderlyingType(property.Type) != null)
-                        {
-                            // Nullable<bool> karşılaştırması
-                            var hasValueExpression = Expression.Property(property, "HasValue");
-                            var valueExpression = Expression.Property(property, "Value");
-                            var equalExpression = Expression.Equal(valueExpression, constant);
-
-                            comparison = Expression.AndAlso(hasValueExpression, equalExpression);
-                        }
-                        else
-                        {
-                            comparison = Expression.Equal(property, constant);
-                        }
+                        comparison = BuildEqualityExpression(property, constant);
                         break;
 
                     case "contains":
-                        var containsMethod = typeof(string).GetMethod("Contains", new[] { typeof(string) });
-                        comparison = Expression.Call(property, containsMethod!, constant);
+                        if (property.Type == typeof(string))
+                        {
+                            var containsMethod = typeof(string).GetMethod("Contains", new[] { typeof(string) });
+                            comparison = Expression.Call(property, containsMethod!, constant);
+                        }
+                        else
+                        {
+                            throw new NotSupportedException($"'Contains' operator is only supported for string type.");
+                        }
                         break;
 
                     case "gt":
@@ -48,14 +73,39 @@ namespace Shift_System.Shared.Helpers
                         break;
 
                     default:
-                        throw new NotSupportedException($"Operator '{filter.Operator}' is not supported.");
+                        throw new NotSupportedException($"Operator '{simpleFilter.Operator}' is not supported.");
                 }
 
-                var lambda = Expression.Lambda<Func<T, bool>>(comparison, parameter);
-                query = query.Where(lambda);
+                combinedExpression = CombineExpressions(combinedExpression, comparison, filterGroup.Logic);
             }
 
-            return query;
+            return combinedExpression;
+        }
+
+        private static Expression CombineExpressions(Expression? left, Expression? right, string logic)
+        {
+            if (left == null) return right!;
+            if (right == null) return left;
+
+            return logic.ToLower() == "or"
+                ? Expression.OrElse(left, right)
+                : Expression.AndAlso(left, right);
+        }
+
+        private static Expression BuildEqualityExpression(MemberExpression property, ConstantExpression constant)
+        {
+            if (Nullable.GetUnderlyingType(property.Type) != null)
+            {
+                var hasValueExpression = Expression.Property(property, "HasValue");
+                var valueExpression = Expression.Property(property, "Value");
+                var equalExpression = Expression.Equal(valueExpression, constant);
+
+                return Expression.AndAlso(hasValueExpression, equalExpression);
+            }
+            else
+            {
+                return Expression.Equal(property, constant);
+            }
         }
 
         private static object ConvertValue(object value, Type targetType)
@@ -63,39 +113,28 @@ namespace Shift_System.Shared.Helpers
             if (value == null)
                 throw new ArgumentNullException(nameof(value), "Value cannot be null.");
 
-            // Eğer hedef tür Nullable bir türse, gerçek tipi çıkarıyoruz
             var underlyingType = Nullable.GetUnderlyingType(targetType) ?? targetType;
 
-            // Eğer değer zaten doğru türdeyse dönüşüm yapmadan geri döndür
             if (value.GetType() == underlyingType)
                 return value;
 
             try
             {
+                if (underlyingType == typeof(string))
+                    return value.ToString() ?? throw new InvalidOperationException("Value cannot be null or empty.");
+
                 if (underlyingType == typeof(bool))
-                {
-                    if (value is bool boolValue)
-                        return boolValue;
-
                     return bool.Parse(value.ToString() ?? throw new InvalidOperationException());
-                }
+
                 if (underlyingType == typeof(DateTime))
-                {
                     return DateTime.Parse(value.ToString() ?? throw new InvalidOperationException());
-                }
+
                 if (underlyingType == typeof(Guid))
-                {
-                    if (Guid.TryParse(value.ToString(), out var guidValue))
-                        return guidValue;
+                    return Guid.Parse(value.ToString() ?? throw new InvalidOperationException());
 
-                    throw new InvalidCastException($"Failed to convert '{value}' to type 'Guid'.");
-                }
                 if (underlyingType.IsEnum)
-                {
                     return Enum.Parse(underlyingType, value.ToString() ?? throw new InvalidOperationException());
-                }
 
-                // Genel dönüşüm işlemi
                 return Convert.ChangeType(value, underlyingType);
             }
             catch (Exception ex)

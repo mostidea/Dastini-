@@ -31,12 +31,11 @@ namespace Shift_System.Application.Features.Shifts.Queries
             return CreatePaginatedResult(paginatedList);
         }
 
-        // Filtreli ve sıralı sorgu oluştur
         private IQueryable<ShiftList> BuildFilteredQuery(GetShiftsDinamik request)
         {
             var query = _unitOfWork.Repository<ShiftList>().Entities.AsQueryable();
 
-            if (request.Query.Filter?.Any() == true)
+            if (request.Query.Filter?.Filters.Any() == true)
                 query = QueryFilterHelper.ApplyFilter(query, request.Query.Filter);
 
             if (request.Query.Sort?.Any() == true)

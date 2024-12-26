@@ -32,14 +32,12 @@ namespace Shift_System_UI.Controllers
             {
                 return Json(new { success = false, message = Messages.User_Not_Found_TR });
             }
-
             var result = await _userManager.ChangePasswordAsync(user, currentPassword, newPassword);
             if (result.Succeeded)
             {
                 await _signInManager.RefreshSignInAsync(user); // Kullanıcının oturumunu güncelle
                 return Json(new { success = true, message = Messages.Password_Change_Success_TR });
             }
-
             var errors = string.Join(", ", result.Errors.Select(e => e.Description));
             return Json(new { success = false, message = $"Şifre değiştirme işlemi başarısız: {errors}" });
         }
@@ -72,17 +70,14 @@ namespace Shift_System_UI.Controllers
             {
                 return Json(new { success = false, message = Messages.User_Not_Found_TR });
             }
-
             user.FullName = $"{firstName} {lastName}";
             user.Email = email;
             user.PhoneNumber = phoneNumber;
-
             var result = await _userManager.UpdateAsync(user);
             if (result.Succeeded)
             {
                 return Json(new { success = true, message = Messages.User_Update_Success_TR });
             }
-
             var errors = string.Join(", ", result.Errors.Select(e => e.Description));
             return Json(new { success = false, message = $"Güncelleme işlemi başarısız: {errors}" });
         }
@@ -95,32 +90,25 @@ namespace Shift_System_UI.Controllers
             {
                 return Json(new { success = false, message = Messages.User_Not_Found_TR });
             }
-
             if (file == null || file.Length == 0)
             {
                 return Json(new { success = false, message = Messages.File_Not_Found_TR });
             }
-
             var uploadFolderPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Uploads");
             Directory.CreateDirectory(uploadFolderPath); // Klasör yoksa oluştur
-
             var fileName = $"{Guid.NewGuid()}_{Path.GetFileName(file.FileName)}";
             var filePath = Path.Combine(uploadFolderPath, fileName);
-
             using (var stream = new FileStream(filePath, FileMode.Create))
             {
                 await file.CopyToAsync(stream);
             }
-
             user.Picture = $"/Uploads/{fileName}";
             var result = await _userManager.UpdateAsync(user);
-
             if (!result.Succeeded)
             {
                 var errors = string.Join(", ", result.Errors.Select(e => e.Description));
                 return Json(new { success = false, message = $"Resim yüklenemedi: {errors}" });
             }
-
             return Json(new { success = true, message = Messages.Image_Upload_Success_TR, path = user.Picture });
         }
 
@@ -132,16 +120,13 @@ namespace Shift_System_UI.Controllers
             {
                 return Json(new { success = false, message = Messages.User_Not_Found_TR });
             }
-
             if (string.IsNullOrEmpty(user.Picture))
             {
                 return Json(new { success = false, message = Messages.File_Not_Found_TR });
             }
-
             // wwwroot/Uploads klasöründeki dosya yolunu belirle
             var baseDirectory = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Uploads");
             var filePath = Path.Combine(baseDirectory, Path.GetFileName(user.Picture));
-
             // Dosyanın gerçekten var olup olmadığını kontrol et ve sil
             if (System.IO.File.Exists(filePath))
             {
@@ -151,17 +136,14 @@ namespace Shift_System_UI.Controllers
             {
                 return Json(new { success = false, message = Messages.File_Not_Found_TR });
             }
-
             // Kullanıcı verisini güncelle
             user.Picture = string.Empty;
             var result = await _userManager.UpdateAsync(user);
-
             if (!result.Succeeded)
             {
                 var errors = string.Join(", ", result.Errors.Select(e => e.Description));
                 return Json(new { success = false, message = $"Resim silinemedi: {errors}" });
             }
-
             return Json(new { success = true, message = Messages.File_Deleted_Success_TR });
         }
 
@@ -172,9 +154,7 @@ namespace Shift_System_UI.Controllers
         {
             //string returnUrl = null
             //if (!string.IsNullOrEmpty(returnUrl) && returnUrl.Length > 2000)
-            //{
-            //    return RedirectToAction("Index", "Home");
-            //}
+            //{ return RedirectToAction("Index", "Home"); //}
             //ViewData["ReturnUrl"] = returnUrl;
             return View();
         }
@@ -217,21 +197,18 @@ namespace Shift_System_UI.Controllers
             {
                 return Json(new { success = false, message = Messages.User_Already_Exists_TR });
             }
-
             // E-posta kontrolü
             var existingUserByEmail = await _userManager.FindByEmailAsync(model.Email);
             if (existingUserByEmail != null)
             {
                 return Json(new { success = false, message = Messages.Email_Already_Exists_TR });
             }
-
             // Telefon numarası kontrolü (custom query)
             var existingUserByPhoneNumber = _userManager.Users.FirstOrDefault(u => u.PhoneNumber == model.PhoneNumber);
             if (existingUserByPhoneNumber != null)
             {
                 return Json(new { success = false, message = Messages.Phone_Already_Exists_TR });
             }
-
             var user = new AppUser
             {
                 Status = false,
@@ -241,7 +218,6 @@ namespace Shift_System_UI.Controllers
                 PhoneNumber = model.PhoneNumber,
                 Picture = ""
             };
-
             var result = await _userManager.CreateAsync(user, model.Password);
             if (result.Succeeded)
             {
@@ -261,32 +237,25 @@ namespace Shift_System_UI.Controllers
             {
                 return Json(new { success = false, message = Messages.Login_Failed_TR });
             }
-
             // Kimlik doğrulama başarılıysa, API'ye login isteği yap
             var loginModel = new LoginModel(User.Identity.Name, password);
             var content = new StringContent(JsonConvert.SerializeObject(loginModel), Encoding.UTF8, StaticValueHelpers.ContentType);
-
             var response = await _httpClient.PostAsync(ApiEndPoints.LoginEnddpoint, content);
             if (!response.IsSuccessStatusCode)
             {
                 return Json(new { success = false, message = Messages.Login_Failed_TR });
             }
-
             // Yanıtı JSON olarak deserializ edelim
             var responseContent = await response.Content.ReadAsStringAsync();
             var loginResponse = JsonConvert.DeserializeObject<dynamic>(responseContent);
-
             // Token'ı al
             string _token = loginResponse?.token?.ToString();
-
             if (string.IsNullOrEmpty(_token))
             {
                 return Json(new { success = false, message = Messages.Token_Could_Not_Be_Received_TR });
             }
-
             // Token'ı session'a kaydet
             _httpContextAccessor.HttpContext.Session.SetString(StaticValueHelpers.CookieTokenName, _token);
-
             // Token'ı cookie'ye kaydet
             _httpContextAccessor.HttpContext.Response.Cookies.Append(StaticValueHelpers.CookieTokenName, _token, new CookieOptions
             {
@@ -294,14 +263,12 @@ namespace Shift_System_UI.Controllers
                 Secure = true,
                 SameSite = SameSiteMode.Strict
             });
-
             // Token'ın başarıyla kaydedilip kaydedilmediğini kontrol et
             var testToken = _httpContextAccessor.HttpContext.Session.GetString(StaticValueHelpers.CookieTokenName);
             if (string.IsNullOrEmpty(testToken))
             {
                 return Json(new { success = false, message = Messages.Jwt_Token_Storage_Failed_TR });
             }
-
             // Mesaj yoksa varsayılan başarı mesajı gönder
             return Json(new { success = true, message = loginResponse?.message?.ToString() ?? Messages.Token_Created_Success_TR, token = _token });
         }

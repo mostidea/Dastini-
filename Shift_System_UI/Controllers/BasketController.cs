@@ -75,7 +75,9 @@ namespace Shift_System_UI.Controllers
         {
             var basket = HttpContext.Session.GetObjectFromJson<List<BasketItem>>(BasketSessionKey);
             if (basket == null)
+            {
                 return Json(new { success = false, message = "Sepetiniz boş." });
+            }
             var item = basket.FirstOrDefault(i => i.ProductId == productId);
             if (item != null)
             {
@@ -83,7 +85,10 @@ namespace Shift_System_UI.Controllers
                 HttpContext.Session.SetObjectAsJson(BasketSessionKey, basket);
                 return Json(new { success = true, message = "Ürün miktarı güncellendi." });
             }
-            return Json(new { success = false, message = "Ürün bulunamadı." });
+            else
+            {
+                return Json(new { success = false, message = "Ürün bulunamadı." });
+            }
         }
 
         [HttpPost]
@@ -91,7 +96,9 @@ namespace Shift_System_UI.Controllers
         {
             var basket = HttpContext.Session.GetObjectFromJson<List<BasketItem>>(BasketSessionKey);
             if (basket == null)
+            {
                 return Json(new { success = false, message = "Sepetiniz boş." });
+            }
             var item = basket.FirstOrDefault(i => i.ProductId == productId);
             if (item != null)
             {
@@ -99,7 +106,10 @@ namespace Shift_System_UI.Controllers
                 HttpContext.Session.SetObjectAsJson(BasketSessionKey, basket);
                 return Json(new { success = true, message = "Ürün sepetten kaldırıldı." });
             }
-            return Json(new { success = false, message = "Ürün bulunamadı." });
+            else
+            {
+                return Json(new { success = false, message = "Ürün bulunamadı." });
+            }
         }
 
         [HttpPost]

@@ -29,7 +29,10 @@ namespace Shift_System_UI.Controllers
             {
                 return View(result.Data);
             }
-            return View();
+            else
+            {
+                return View();
+            }
         }
 
     }

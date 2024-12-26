@@ -4,7 +4,6 @@ using Microsoft.AspNetCore.Mvc;
 using Shift_System.Application.Interfaces;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
-using Shift_System.Persistence.Contexts;
 using Shift_System.Shared.Helpers;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
@@ -17,14 +16,11 @@ namespace Shift_System.WebAPI.Controllers
     {
         private readonly IAuthService _AuthService;
         private readonly UserManager<AppUser> _UserManager;
-        private readonly IConfiguration _configuration;
-        private readonly ApplicationDbContext _dbContext;
-        public AuthController(IAuthService authService, UserManager<AppUser> userManager, IConfiguration configuration, ApplicationDbContext dbContext)
+
+        public AuthController(IAuthService authService, UserManager<AppUser> userManager)
         {
             _AuthService = authService;
             _UserManager = userManager;
-            _configuration = configuration;
-            _dbContext = dbContext;
         }
 
         [HttpPost]
@@ -113,11 +109,18 @@ namespace Shift_System.WebAPI.Controllers
             {
                 var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
                 if (string.IsNullOrEmpty(userId))
+                {
                     return Unauthorized(Messages.User_Verification_Error_TR);
+                }
                 var (status, userInfo) = await _AuthService.GetUserInfo(userId);
                 if (status == 0)
+                {
                     return NotFound(Messages.User_Not_Found_TR);
-                return Ok(new { success = true, data = userInfo });
+                }
+                else
+                {
+                    return Ok(new { success = true, data = userInfo });
+                }
             }
             catch (Exception)
             {
@@ -133,14 +136,23 @@ namespace Shift_System.WebAPI.Controllers
             try
             {
                 if (!ModelState.IsValid)
+                {
                     return BadRequest(Messages.Invalid_Input_TR);
+                }
                 var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
                 if (string.IsNullOrEmpty(userId))
+                {
                     return Unauthorized(Messages.User_Verification_Error_TR);
+                }
                 var result = await _AuthService.ChangePassword(userId, model.CurrentPassword, model.NewPassword);
                 if (result.Item1 == 0)
+                {
                     return BadRequest(result.Item2);
-                return Ok(new { success = true, message = result.Item2 });
+                }
+                else
+                {
+                    return Ok(new { success = true, message = result.Item2 });
+                }
             }
             catch (Exception ex)
             {
@@ -156,14 +168,23 @@ namespace Shift_System.WebAPI.Controllers
             try
             {
                 if (!ModelState.IsValid)
+                {
                     return BadRequest(Messages.Invalid_Input_TR);
+                }
                 var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
                 if (string.IsNullOrEmpty(userId))
+                {
                     return Unauthorized(Messages.User_Verification_Error_TR);
+                }
                 var (status, message) = await _AuthService.UpdateUser(userId, model);
                 if (status == 0)
+                {
                     return BadRequest(message);
-                return Ok(new { success = true, message });
+                }
+                else
+                {
+                    return Ok(new { success = true, message });
+                }
             }
             catch (Exception ex)
             {
@@ -179,11 +200,18 @@ namespace Shift_System.WebAPI.Controllers
             {
                 var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
                 if (string.IsNullOrEmpty(userId))
+                {
                     return Unauthorized(Messages.User_Verification_Error_TR);
+                }
                 var (status, message, path) = await _AuthService.UploadUserPicture(userId, file);
                 if (status == 0)
+                {
                     return BadRequest(message);
-                return Ok(new { success = true, message, path });
+                }
+                else
+                {
+                    return Ok(new { success = true, message, path });
+                }
             }
             catch (Exception ex)
             {
@@ -199,11 +227,18 @@ namespace Shift_System.WebAPI.Controllers
             {
                 var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
                 if (string.IsNullOrEmpty(userId))
+                {
                     return Unauthorized(Messages.User_Verification_Error_TR);
+                }
                 var (status, message) = await _AuthService.DeleteUserPicture(userId);
                 if (status == 0)
+                {
                     return BadRequest(message);
-                return Ok(new { success = true, message });
+                }
+                else
+                {
+                    return Ok(new { success = true, message });
+                }
             }
             catch (Exception ex)
             {
