@@ -18,7 +18,7 @@ namespace Shift_System.WebAPI.Controllers
         [HttpPost("MakePay")]
         public async Task<IActionResult> MakePay(PaymentCommand command)
         {
-            var _UserId = HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            var _UserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             command.UserId = Guid.Parse(_UserId);
             var response = await _Mediator.Send(command);
             return Ok(response);

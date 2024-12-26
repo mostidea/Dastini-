@@ -20,7 +20,7 @@ namespace Shift_System.WebAPI.Controllers
         [HttpPost("AddOrder")]
         public async Task<IActionResult> AddOrder([FromBody] CreateOrderCommand command)
         {
-            command.UserId = HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            command.UserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             command.PaymentMethodId = Guid.Parse("FD7807E5-D6E3-4368-A314-D26898045012");
             var _resultdata = await _mediator.Send(command);
             return Ok(_resultdata);
@@ -31,7 +31,7 @@ namespace Shift_System.WebAPI.Controllers
         {
             var _GetAllOrdersQuery = new GetAllOrdersQuery
             {
-                UserId = HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value
+                UserId = User.FindFirstValue(ClaimTypes.NameIdentifier)
             };
             var resultData = await _mediator.Send(_GetAllOrdersQuery);
             return Ok(resultData);

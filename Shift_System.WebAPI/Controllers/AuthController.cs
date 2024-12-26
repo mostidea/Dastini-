@@ -52,12 +52,11 @@ namespace Shift_System.WebAPI.Controllers
                 return BadRequest(Messages.User_Not_Found_TR);
             }
             //burada gönderilen sms in doğruluğu kontrol edilecek (tabloda tutulabilir)
-            var isValid = await _UserManager.VerifyTwoFactorTokenAsync(user, "Email", code);
-            if (!isValid)
-            {
-                return BadRequest(Messages.Invalid_TwoFactor_Code_TR);
-            }
-
+            //var isValid = await _UserManager.VerifyTwoFactorTokenAsync(user, "Email", code);
+            //if (!isValid)
+            //{
+            //    return BadRequest(Messages.Invalid_TwoFactor_Code_TR);
+            //}
             var userRoles = await _UserManager.GetRolesAsync(user);
             var authClaims = new List<Claim>
             {
