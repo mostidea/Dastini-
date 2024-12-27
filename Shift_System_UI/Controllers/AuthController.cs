@@ -238,7 +238,7 @@ namespace Shift_System_UI.Controllers
                 return Json(new { success = false, message = Messages.Login_Failed_TR });
             }
             // Kimlik doğrulama başarılıysa, API'ye login isteği yap
-            var loginModel = new LoginModel(User.Identity.Name, password);
+            var loginModel = new LoginModel(User.Identity.Name, password, "");
             var content = new StringContent(JsonConvert.SerializeObject(loginModel), Encoding.UTF8, StaticValueHelpers.ContentType);
             var response = await _httpClient.PostAsync(ApiEndPoints.LoginEnddpoint, content);
             if (!response.IsSuccessStatusCode)

@@ -48,16 +48,16 @@ namespace Shift_System.WebAPI.Controllers
         [HttpPost]
         [Route("VerifyTwoFactorToken")]
         [AllowAnonymous]
-        public async Task<IActionResult> VerifyTwoFactorToken(string username, string code)
+        public async Task<IActionResult> VerifyTwoFactorToken([FromQuery] LoginModel model)
         {
-            var user = await _UserManager.FindByNameAsync(username);
+            var user = await _UserManager.FindByNameAsync(model.Username);
             if (user == null)
             {
                 return BadRequest(Messages.User_Not_Found_TR);
             }
             else
             {
-                var SmsCodeControl = await _UnitOfWork.Repository<SmsOTP>().Entities.FirstOrDefaultAsync(x => x.CreatedBy == Guid.Parse(user.Id) && x.Code == code);
+                var SmsCodeControl = await _UnitOfWork.Repository<SmsOTP>().Entities.FirstOrDefaultAsync(x => x.CreatedBy == Guid.Parse(user.Id) && x.Code == model.Code);
                 if (SmsCodeControl == null)
                 {
                     return BadRequest(Messages.Invalid_TwoFactor_Code_TR);
@@ -66,13 +66,14 @@ namespace Shift_System.WebAPI.Controllers
                 {
                     var userRoles = await _UserManager.GetRolesAsync(user);
                     var authClaims = new List<Claim>
-             {
-                new(ClaimTypes.NameIdentifier, user.Id),
-                new(ClaimTypes.Name, user.UserName),
-                new(ClaimTypes.Email, user.Email),
-                new(ClaimTypes.GivenName, user.FullName),
-                new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
-            }; authClaims.AddRange(userRoles.Select(role => new Claim(ClaimTypes.Role, role)));
+                     {
+                        new(ClaimTypes.NameIdentifier, user.Id),
+                        new(ClaimTypes.Name, user.UserName),
+                        new(ClaimTypes.Email, user.Email),
+                        new(ClaimTypes.GivenName, user.FullName),
+                        new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
+                    };
+                    authClaims.AddRange(userRoles.Select(role => new Claim(ClaimTypes.Role, role)));
                     string token = _AuthService.GenerateToken(authClaims);
                     return Ok(new { message = Messages.Token_Created_Success_TR, success = true, token });
                 }

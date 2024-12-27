@@ -10,73 +10,73 @@ namespace Shift_System.WebAPI.Controllers
     [ApiController]
     public class ProductsController : ControllerBase
     {
-        private readonly IMediator _mediator;
+        private readonly IMediator _Mediator;
         public ProductsController(IMediator mediator)
         {
-            _mediator = mediator;
+            _Mediator = mediator;
         }
 
         [HttpGet("GetProducts")]
         public async Task<IActionResult> GetProducts()
         {
-            var _UserId = Guid.Parse(HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value);
+            Guid _UserId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
             var getAllProductsQuery = new GetAllProductsQuery
             {
                 UserId = _UserId
             };
-            var resultData = await _mediator.Send(getAllProductsQuery);
+            var resultData = await _Mediator.Send(getAllProductsQuery);
             return Ok(resultData);
         }
 
         [HttpGet("GetProductsWithPage")]
         public async Task<IActionResult> GetProductsWithPage([FromQuery] GetAllProductsQueryWithPagination queryWithPagination)
         {
-            var resultData = await _mediator.Send(queryWithPagination);
+            var resultData = await _Mediator.Send(queryWithPagination);
             return Ok(resultData);
         }
 
         [HttpPost("AddProduct")]
         public async Task<IActionResult> AddProduct([FromQuery] CreateProductCommand command)
         {
-            command.UserId = Guid.Parse(HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value);
-            var _resultdata = await _mediator.Send(command);
+            command.UserId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
+            var _resultdata = await _Mediator.Send(command);
             return Ok(_resultdata);
         }
 
         [HttpGet("GetProductsById")]
         public async Task<IActionResult> GetProductsById([FromQuery] GetProductsByIdQuery query)
         {
-            query.UserId = Guid.Parse(HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value);
-            var _result = await _mediator.Send(query);
+            query.UserId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
+            var _result = await _Mediator.Send(query);
             return Ok(_result);
         }
 
         [HttpPost("UpdateProduct")]
         public async Task<IActionResult> UpdateProduct([FromQuery] UpdateProductsCommand command)
         {
-            var _result = await _mediator.Send(command);
+            var _result = await _Mediator.Send(command);
             return Ok(_result);
         }
 
         [HttpDelete("DeleteProduct")]
         public async Task<IActionResult> DeleteProduct([FromQuery] DeleteProductCommand command)
         {
-            command.UserId = Guid.Parse(HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value);
-            var _resultdata = await _mediator.Send(command);
+            command.UserId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
+            var _resultdata = await _Mediator.Send(command);
             return Ok(_resultdata);
         }
 
         [HttpDelete("DeleteProductImage")]
         public async Task<IActionResult> DeleteProductImage([FromQuery] DeleteProductImageCommand command)
         {
-            var _resultdata = await _mediator.Send(command);
+            var _resultdata = await _Mediator.Send(command);
             return Ok(_resultdata);
         }
 
         [HttpGet("SetShowCaseCommand")]
         public async Task<IActionResult> SetShowCaseCommand([FromQuery] SetShowCaseCommand command)
         {
-            var _resultdata = await _mediator.Send(command);
+            var _resultdata = await _Mediator.Send(command);
             return Ok(_resultdata);
         }
 
