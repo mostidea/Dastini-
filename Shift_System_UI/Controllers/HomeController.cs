@@ -16,15 +16,15 @@ namespace Shift_System_UI.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly IMediator _mediator;
+        private readonly IMediator _Mediator;
         private readonly UserManager<AppUser> _UserManager;
-        private readonly IUnitOfWork _unitOfWork;
+        private readonly IUnitOfWork _UnitOfWork;
 
         public HomeController(IMediator mediator, UserManager<AppUser> userManager, IUnitOfWork unitOfWork)
         {
-            _mediator = mediator;
+            _Mediator = mediator;
             _UserManager = userManager;
-            _unitOfWork = unitOfWork;
+            _UnitOfWork = unitOfWork;
         }
 
         [HttpGet]
@@ -42,29 +42,32 @@ namespace Shift_System_UI.Controllers
         [HttpPost]
         public async Task<IActionResult> AddShift([FromBody] CreateShiftCommand command)
         {
-            var result = await _mediator.Send(command);
+            var result = await _Mediator.Send(command);
             return Json(result);
         }
+
         [HttpGet]
         public async Task<IActionResult> GetShift(Guid id)
         {
-            var _shift = await _unitOfWork.Repository<ShiftList>().GetByIdAsync(id);
+            var _shift = await _UnitOfWork.Repository<ShiftList>().GetByIdAsync(id);
             if (_shift != null)
             {
                 return Json(_shift);
             }
             return BadRequest();
         }
+
         [HttpPost]
         public async Task<IActionResult> UpdateShift([FromBody] UpdateShiftCommand command)
         {
-            var result = await _mediator.Send(command);
+            var result = await _Mediator.Send(command);
             return Json(result);
         }
+
         [HttpGet]
         public async Task<ActionResult> Deleteshift(Guid id)
         {
-            var result = await _mediator.Send(new DeleteShiftCommand(id));
+            var result = await _Mediator.Send(new DeleteShiftCommand(id));
             return Json(result);
         }
 
@@ -73,7 +76,7 @@ namespace Shift_System_UI.Controllers
         {
             var results = ids.Select(async id =>
             {
-                var result = await _mediator.Send(new DeleteShiftCommand(id));
+                var result = await _Mediator.Send(new DeleteShiftCommand(id));
                 return new
                 {
                     Id = id,
@@ -90,26 +93,14 @@ namespace Shift_System_UI.Controllers
         {
             var result = new GetShiftsWithPaginationValidator().Validate(query);
             return result.IsValid
-                ? Json(await _mediator.Send(query))
+                ? Json(await _Mediator.Send(query))
                 : BadRequest(result.Errors.Select(x => x.ErrorMessage).ToList());
         }
 
         [HttpPost]
-        public async Task<IActionResult> GetShiftsWithPaginationDynamic([FromBody] DynamicQuery query) =>
-        Json(await _mediator.Send(new GetShiftsDinamik(query)));
-
-        [HttpGet]
-        [AllowAnonymous]
-        public IActionResult PaymentSuccess()
+        public async Task<IActionResult> GetShiftsWithPaginationDynamic([FromBody] DynamicQuery query)
         {
-            return View();
-        }
-
-        [AllowAnonymous]
-        [HttpGet]
-        public IActionResult PaymentFailed()
-        {
-            return View();
+            return Json(await _Mediator.Send(new GetShiftsDinamik(query)));
         }
 
         [HttpGet]
@@ -143,7 +134,7 @@ namespace Shift_System_UI.Controllers
                     Quantity = item.Quantity
                 }).ToList()
             };
-            var result = await _mediator.Send(createOrderCommand);
+            var result = await _Mediator.Send(createOrderCommand);
             if (!result.Succeeded)
             {
                 return Json(result);
@@ -153,9 +144,22 @@ namespace Shift_System_UI.Controllers
                 HttpContext.Session.Remove("Basket");
                 return Json(result);
             }
-
             //var _paymentUrl = "https://www.sandbox.paypal.com/checkoutnow?token=TESTTOKEN12345";
             //return Json(new { isAuthenticated = true, paymentUrl = _paymentUrl });
+        }
+
+        [HttpGet]
+        [AllowAnonymous]
+        public IActionResult PaymentSuccess()
+        {
+            return View();
+        }
+
+        [AllowAnonymous]
+        [HttpGet]
+        public IActionResult PaymentFailed()
+        {
+            return View();
         }
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

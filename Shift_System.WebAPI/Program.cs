@@ -1,5 +1,6 @@
 using Microsoft.OpenApi.Models;
 using Shift_System.Application.Extensions;
+using Shift_System.Application.Interfaces;
 using Shift_System.Infrastructure.Extensions;
 using Shift_System.Infrastructure.Services;
 using Shift_System.Persistence.Extensions;
@@ -18,6 +19,8 @@ builder.Services.AddCors(options =>
                .AllowCredentials(); // Kimlik bilgileri gönderimine izin ver
     });
 });
+
+builder.Services.AddTransient<IAuthService, AuthService>();
 
 // Uygulama servislerini ekleyin
 builder.Services.AddApplicationLayer();
