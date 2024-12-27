@@ -1,7 +1,9 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Shift_System.Application.Interfaces;
+using Shift_System.Application.Interfaces.Repositories;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Shared.Helpers;
@@ -16,11 +18,13 @@ namespace Shift_System.WebAPI.Controllers
     {
         private readonly IAuthService _AuthService;
         private readonly UserManager<AppUser> _UserManager;
+        private readonly IUnitOfWork _UnitOfWork;
 
-        public AuthController(IAuthService authService, UserManager<AppUser> userManager)
+        public AuthController(IAuthService authService, UserManager<AppUser> userManager, IUnitOfWork unitOfWork)
         {
             _AuthService = authService;
             _UserManager = userManager;
+            _UnitOfWork = unitOfWork;
         }
 
         [HttpPost]
@@ -51,24 +55,28 @@ namespace Shift_System.WebAPI.Controllers
             {
                 return BadRequest(Messages.User_Not_Found_TR);
             }
-            //burada gönderilen sms in doğruluğu kontrol edilecek (tabloda tutulabilir)
-            //var isValid = await _UserManager.VerifyTwoFactorTokenAsync(user, "Email", code);
-            //if (!isValid)
-            //{
-            //    return BadRequest(Messages.Invalid_TwoFactor_Code_TR);
-            //}
-            var userRoles = await _UserManager.GetRolesAsync(user);
-            var authClaims = new List<Claim>
+            else
             {
+                var SmsCodeControl = await _UnitOfWork.Repository<SmsOTP>().Entities.FirstOrDefaultAsync(x => x.CreatedBy == Guid.Parse(user.Id) && x.Code == code);
+                if (SmsCodeControl == null)
+                {
+                    return BadRequest(Messages.Invalid_TwoFactor_Code_TR);
+                }
+                else
+                {
+                    var userRoles = await _UserManager.GetRolesAsync(user);
+                    var authClaims = new List<Claim>
+             {
                 new(ClaimTypes.NameIdentifier, user.Id),
                 new(ClaimTypes.Name, user.UserName),
                 new(ClaimTypes.Email, user.Email),
                 new(ClaimTypes.GivenName, user.FullName),
                 new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
-            };
-            authClaims.AddRange(userRoles.Select(role => new Claim(ClaimTypes.Role, role)));
-            string token = _AuthService.GenerateToken(authClaims);
-            return Ok(new { message = Messages.Token_Created_Success_TR, success = true, token });
+            }; authClaims.AddRange(userRoles.Select(role => new Claim(ClaimTypes.Role, role)));
+                    string token = _AuthService.GenerateToken(authClaims);
+                    return Ok(new { message = Messages.Token_Created_Success_TR, success = true, token });
+                }
+            }
         }
 
         [HttpPost]

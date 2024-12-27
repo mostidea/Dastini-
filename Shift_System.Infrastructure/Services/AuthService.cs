@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using Shift_System.Application.Interfaces;
+using Shift_System.Application.Interfaces.Repositories;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Shared.Helpers;
@@ -16,12 +17,12 @@ namespace Shift_System.Infrastructure.Services
     {
         private readonly UserManager<AppUser> _userManager;
         private readonly IConfiguration _configuration;
-        private readonly ISmsService _SmsService;
-        public AuthService(UserManager<AppUser> userManager, IConfiguration configuration, ISmsService smsService)
+        private readonly IUnitOfWork _UnitOfWork;
+        public AuthService(UserManager<AppUser> userManager, IConfiguration configuration, ISmsService smsService, IUnitOfWork unitOfWork)
         {
             _userManager = userManager;
             _configuration = configuration;
-            _SmsService = smsService;
+            _UnitOfWork = unitOfWork;
         }
 
         public async Task<(int, string)> Registeration(RegistrationModel model)
@@ -74,24 +75,38 @@ namespace Shift_System.Infrastructure.Services
         public async Task<(int, string)> Login(LoginModel model)
         {
             var user = await _userManager.FindByNameAsync(model.Username);
-            if (user == null) return (0, Messages.User_Not_Found_TR);
-
-            if (!user.Status) return (1, Messages.Account_Not_Activated_TR);
-            if (!await _userManager.CheckPasswordAsync(user, model.Password)) return (2, Messages.Password_Failed_TR);
-
-            Random rnd = new();
-            var _SmsModel = new SmsSendModel
+            if (user == null)
             {
-                PhoneNumber = user.PhoneNumber,
-                Message = rnd.Next(0, 999).ToString(),
-            };
+                return (0, Messages.User_Not_Found_TR);
+            }
+            if (!user.Status)
+            {
+                return (1, Messages.Account_Not_Activated_TR);
+            }
+            if (!await _userManager.CheckPasswordAsync(user, model.Password))
+            {
+                return (2, Messages.Password_Failed_TR);
+            }
             if (user.TwoFactorEnabled)
             {
-                //string verificationCode = await _userManager.GenerateTwoFactorTokenAsync(user, "Email");
-                await _SmsService.SendSmsAsync(_SmsModel);
+                Random rnd = new();
+                var _SmsModel = new SmsSendModel
+                {
+                    PhoneNumber = user.PhoneNumber,
+                    Message = rnd.Next(1000, 9999).ToString(),
+                };
+                //await _SmsService.SendSmsAsync(_SmsModel);
+                var smsotp = new SmsOTP
+                {
+                    Message = Messages.Sms_Sended,
+                    Code = rnd.Next(0, 9999).ToString(),
+                    Status = false,
+                    CreatedBy = Guid.Parse(user.Id),
+                };
+                await _UnitOfWork.Repository<SmsOTP>().AddAsync(smsotp);
+                await _UnitOfWork.Save(new CancellationToken());
                 return (3, Messages.TwoFactor_Code_Sent_TR);
             }
-
             var userRoles = await _userManager.GetRolesAsync(user);
             var authClaims = new List<Claim>
             {
@@ -119,7 +134,6 @@ namespace Shift_System.Infrastructure.Services
                 SigningCredentials = new SigningCredentials(authSigningKey, SecurityAlgorithms.HmacSha256),
                 Subject = new ClaimsIdentity(claims)
             };
-
             var tokenHandler = new JwtSecurityTokenHandler();
             var token = tokenHandler.CreateToken(tokenDescriptor);
             return tokenHandler.WriteToken(token);
@@ -132,17 +146,14 @@ namespace Shift_System.Infrastructure.Services
             {
                 return (0, Messages.User_Not_Found_TR, null);
             }
-
             if (file == null || file.Length == 0)
             {
                 return (0, Messages.File_Not_Found_TR, null);
             }
-
             var baseDirectory = Directory.GetParent(Directory.GetCurrentDirectory()).FullName;
             var uploadFolderPath = Path.Combine(baseDirectory, "Shift_System_UI", "wwwroot", "Uploads");
             Directory.CreateDirectory(uploadFolderPath); // Klasör yoksa oluştur
-
-            // Eski resmi sil
+                                                         // Eski resmi sil
             if (!string.IsNullOrEmpty(user.Picture))
             {
                 var oldFilePath = Path.Combine(uploadFolderPath, Path.GetFileName(user.Picture));
@@ -151,19 +162,15 @@ namespace Shift_System.Infrastructure.Services
                     File.Delete(oldFilePath);
                 }
             }
-
             // Yeni dosyayı yükle
             var fileName = $"{Guid.NewGuid()}_{Path.GetFileName(file.FileName)}";
             var filePath = Path.Combine(uploadFolderPath, fileName);
-
             using (var stream = new FileStream(filePath, FileMode.Create))
             {
                 await file.CopyToAsync(stream);
             }
-
             user.Picture = $"/Uploads/{fileName}";
             var result = await _userManager.UpdateAsync(user);
-
             if (!result.Succeeded)
             {
                 var errors = string.Join(", ", result.Errors.Select(e => e.Description));
@@ -184,7 +191,6 @@ namespace Shift_System.Infrastructure.Services
             {
                 return (0, Messages.File_Not_Found_TR);
             }
-
             var baseDirectory = Directory.GetParent(Directory.GetCurrentDirectory()).FullName;
             var uploadFolderPath = Path.Combine(baseDirectory, "Shift_System_UI", "wwwroot", "Uploads");
             var filePath = Path.Combine(uploadFolderPath, Path.GetFileName(user.Picture));

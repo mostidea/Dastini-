@@ -18,6 +18,7 @@ namespace Shift_System.Persistence.Contexts
             _dispatcher = dispatcher;
         }
 
+        public DbSet<SmsOTP> SmsOTPs => Set<SmsOTP>();
         public DbSet<ShiftList> ShiftLists => Set<ShiftList>();
         public DbSet<MenuSearchBar> MenuSearchBars => Set<MenuSearchBar>();
         public DbSet<PaymentHistory> PaymentHistories => Set<PaymentHistory>();
