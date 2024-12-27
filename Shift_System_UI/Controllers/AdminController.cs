@@ -22,8 +22,13 @@ namespace Shift_System_UI.Controllers
         private readonly IConfiguration _configuration;
         private readonly ISmsService _SmsService;
         private readonly IWebHostEnvironment _env;
+        private readonly IRoleAssignmentService _RoleAssignmentService;
+        private readonly IUserCreateService _UserCreateService;
+        private readonly IUserEditRoleService _UserEditRoleService;
+        private readonly IUserManagementService _UserManagementService;
+        private readonly IUserRoleService _UserRoleService;
         public AdminController(UserManager<AppUser> userManager, RoleManager<IdentityRole> roleManager, ApplicationDbContext dbContext, IEmailService emailService,
-    IConfiguration configuration, IWebHostEnvironment env, ISmsService smsService)
+    IConfiguration configuration, IWebHostEnvironment env, ISmsService smsService, IRoleAssignmentService roleAssignmentService, IUserCreateService userCreateService, IUserEditRoleService userEditRoleService, IUserManagementService userManagementService, IUserRoleService userRoleService)
         {
             _userManager = userManager;
             _roleManager = roleManager;
@@ -32,34 +37,18 @@ namespace Shift_System_UI.Controllers
             _configuration = configuration;
             _env = env;
             _SmsService = smsService;
+            _RoleAssignmentService = roleAssignmentService;
+            _UserCreateService = userCreateService;
+            _UserEditRoleService = userEditRoleService;
+            _UserManagementService = userManagementService;
+            _UserRoleService = userRoleService;
         }
 
-        [Authorize(Roles = "SuperAdmin")]
         [HttpGet]
         public async Task<IActionResult> Page()
         {
-            var superadmin = _userManager.GetUserAsync(User).Result?.UserName;
-            // Kullanıcılar ve onların rollerini içeren bir model oluşturuyoruz
-            var model = new RoleAssignmentViewModel
-            {
-                Users = _userManager.Users.Where(x => x.UserName != superadmin).ToList(),
-                Roles = _roleManager.Roles.ToList(),
-                UserRoles = new List<UserRolesViewModel>()
-            };
-
-            // Kullanıcıların rolleri için bir liste dolduruyoruz
-            foreach (var user in model.Users)
-            {
-                var roles = await _userManager.GetRolesAsync(user);
-                model.UserRoles.Add(new UserRolesViewModel
-                {
-                    Username = user.UserName,
-                    FullName = user.FullName,      // FullName burada alınıyor
-                    Email = user.Email,            // Email burada alınıyor
-                    PhoneNumber = user.PhoneNumber, // PhoneNumber burada alınıyor
-                    Roles = roles.ToList()
-                });
-            }
+            var superAdminUserName = User.Identity.Name; // Şu anki kullanıcı adı
+            var model = await _RoleAssignmentService.GetRoleAssignmentViewModelAsync(superAdminUserName);
             return View(model);
         }
 
@@ -204,7 +193,6 @@ namespace Shift_System_UI.Controllers
                 var userRoles = _dbContext.UserRoles.Where(x => x.UserId != superadmin).ToList();
                 _dbContext.UserRoles.RemoveRange(userRoles);
                 _dbContext.SaveChanges();
-
                 return Json(new { success = true, message = Messages.All_User_Roles_Deleted });
             }
             catch (Exception ex)
@@ -226,7 +214,6 @@ namespace Shift_System_UI.Controllers
                     user.Status = false;
                 }
                 _dbContext.SaveChanges();
-
                 return Json(new { success = true, message = Messages.All_Users_DeActive });
             }
             catch (Exception ex)
@@ -243,7 +230,6 @@ namespace Shift_System_UI.Controllers
             var adminUsers = _userManager.GetUsersInRoleAsync("Admin").Result
                 .Select(u => new { u.Id, u.UserName }).Where(x => x.UserName != superadmin)
                 .ToList();
-
             return Json(adminUsers);
         }
 
@@ -256,7 +242,6 @@ namespace Shift_System_UI.Controllers
                 .Where(u => u.CreatedBy == null && u.UserName != superadmin)
                 .Select(u => new { u.Id, u.UserName })
                 .ToList();
-
             return Json(users);
         }
 
@@ -294,7 +279,6 @@ namespace Shift_System_UI.Controllers
                 Subject = subject,
                 Body = content
             };
-
             try
             {
                 await _emailService.SendAsync(request);
@@ -311,7 +295,6 @@ namespace Shift_System_UI.Controllers
         {
             var allUsers = _userManager.Users.Select(u => u.Email).ToList();
             var fromAddress = _configuration["SmtpSettings:SendMailFromAddress"];
-
             try
             {
                 await _emailService.SendToMultipleAsync(allUsers, subject, content, fromAddress);
@@ -333,86 +316,31 @@ namespace Shift_System_UI.Controllers
         [HttpGet]
         public async Task<IActionResult> CreateUser()
         {
-            // Roller veritabanından alınıyor
             var roles = _roleManager.Roles.ToList();
             if (roles == null || roles.Count == 0)
             {
-                // Eğer rol yoksa uyarı mesajı 
                 TempData["Message"] = Messages.Role_Not_Found_TR;
                 return RedirectToAction("Page");
             }
-
             var isNormalAdmin = await _userManager.GetUserAsync(User);
             bool isUserInRole = await _userManager.IsInRoleAsync(isNormalAdmin, "SuperAdmin");
             ViewBag.IsSuperAdmin = isUserInRole;
-
             var model = new CreateUserViewModel
             {
-                Roles = roles // Rolleri modele ekliyoruz
+                Roles = roles
             };
-
             return View(model);
         }
 
         [HttpPost]
         public async Task<IActionResult> CreateUser(CreateUserViewModel model)
         {
-            var superadmin = _userManager.GetUserAsync(User).Result?.UserName;
-            var isNormalAdmin = _userManager.GetUserAsync(User).Result;
-            var getCreatedByForAdmin = _userManager.GetUserAsync(User).Result.Id;
-            bool normaladin = isNormalAdmin.UserName != superadmin;
-
-            var existingUserByUsername = await _userManager.FindByNameAsync(model.Username);
-            var existingUserByEmail = await _userManager.FindByEmailAsync(model.Email);
-
-            if (existingUserByUsername != null)
-            {
-                return Json(new { success = false, message = Messages.User_Already_Exists_TR });
-            }
-
-            if (existingUserByEmail != null)
-            {
-                return Json(new { success = false, message = Messages.Email_Already_Exists_TR });
-            }
-
-            // Yeni kullanıcı oluşturma
-            var user = new AppUser
-            {
-                CreatedBy = normaladin ? Guid.Parse(getCreatedByForAdmin) : null,
-                Status = true,
-                UserName = model.Username,
-                Email = model.Email,
-                PhoneNumber = model.PhoneNumber,
-                FullName = model.FullName
-            };
-
-            var result = await _userManager.CreateAsync(user, model.Password);
-            if (result.Succeeded)
-            {
-                if (!string.IsNullOrEmpty(model.RoleName))
-                {
-                    var roleExists = await _roleManager.RoleExistsAsync(model.RoleName);
-                    if (roleExists)
-                    {
-                        await _userManager.AddToRoleAsync(user, model.RoleName);
-                        return Json(new { success = true, message = Messages.User_Created_Successfully_TR + Messages.Role_Assigned_Successfully_TR });
-                    }
-                    else
-                    {
-                        return Json(new { success = true, message = Messages.User_Created_Successfully_TR + Messages.Role_Not_Found_TR });
-                    }
-                }
-                else
-                {
-                    return Json(new { success = true, message = Messages.User_Created_Successfully_TR });
-                }
-            }
-            else
-            {
-                var errorMessages = string.Join(" ", result.Errors.Select(e => e.Description));
-                return Json(new { success = false, message = "Kullanıcı kaydedilemedi: " + errorMessages });
-            }
+            var currentUsername = User.Identity.Name;
+            var currentUserId = _userManager.GetUserId(User);
+            var result = await _UserCreateService.CreateUserAsync(model, currentUsername, currentUserId);
+            return Json(new { success = result.Success, message = result.Message });
         }
+
 
         [Authorize(Roles = "SuperAdmin")]
         [HttpPost]
@@ -466,14 +394,12 @@ namespace Shift_System_UI.Controllers
                 TempData["Message"] = Messages.Invalid_Input_TR; // Geçersiz giriş mesajı
                 return RedirectToAction("Page");
             }
-
             var roleExists = await _roleManager.RoleExistsAsync(roleName);
             if (roleExists)
             {
                 TempData["Message"] = Messages.Role_Already_Exists_TR; // Rol zaten var mesajı
                 return RedirectToAction("Page");
             }
-
             var result = await _roleManager.CreateAsync(new IdentityRole(roleName));
             if (result.Succeeded)
             {
@@ -483,7 +409,6 @@ namespace Shift_System_UI.Controllers
             {
                 TempData["Message"] = Messages.Role_Creation_Failed_TR; // Rol oluşturma başarısız mesajı
             }
-
             return RedirectToAction("Page");
         }
 
@@ -496,14 +421,12 @@ namespace Shift_System_UI.Controllers
                 TempData["Message"] = "Rol seçilmedi.";
                 return RedirectToAction("Page"); // Yönlendirme işlemini güncelleyin.
             }
-
             var role = await _roleManager.FindByNameAsync(roleToDelete);
             if (role == null)
             {
                 TempData["Message"] = "Rol bulunamadı.";
                 return RedirectToAction("Page");
             }
-
             var result = await _roleManager.DeleteAsync(role);
             if (result.Succeeded)
             {
@@ -513,7 +436,6 @@ namespace Shift_System_UI.Controllers
             {
                 TempData["Message"] = "Rol silinirken bir hata oluştu.";
             }
-
             return RedirectToAction("Page");
         }
 
@@ -525,10 +447,8 @@ namespace Shift_System_UI.Controllers
             {
                 return Json(new { success = false, message = Messages.User_Not_Found_TR });
             }
-
             user.Status = status;
             var result = await _userManager.UpdateAsync(user);
-
             if (result.Succeeded)
             {
                 return Json(new { success = true });
@@ -542,63 +462,20 @@ namespace Shift_System_UI.Controllers
         [HttpGet]
         public async Task<IActionResult> UserEditRoles(Guid id)
         {
-            var getMe = await _userManager.GetUserAsync(User);
-            var getRoles = await _userManager.GetRolesAsync(getMe);
-            bool isSuperAdmin = getRoles.Contains("SuperAdmin");
-            var user = await _userManager.FindByIdAsync(id.ToString());
-            if (user == null)
+            var currentUser = await _userManager.GetUserAsync(User);
+            var result = await _UserRoleService.GetUserRolesAsync(id, currentUser);
+            if (!result.Success)
             {
-                return Json(new { success = false, message = Messages.User_Not_Found_TR });
+                return Json(new { success = result.Success, message = result.Message });
             }
-            var userRoles = await _userManager.GetRolesAsync(user);
-            // allRoles değişkenini if-else bloğu dışında tanımlıyoruz
-            List<IdentityRole> allRoles;
-            if (!isSuperAdmin)
-            {
-                allRoles = _roleManager.Roles.Where(x => x.Name != "Admin" && x.Name != "SuperAdmin").ToList();
-            }
-            else
-            {
-                allRoles = _roleManager.Roles.ToList();
-            }
-            var _roles = allRoles.Select(role => new
-            {
-                roleName = role.Name,
-                isSelected = userRoles.Contains(role.Name)
-            }).ToList();
-            return Json(new { userId = user.Id, roles = _roles });
+            return Json(result.Data);
         }
 
         [HttpPost]
         public async Task<IActionResult> UserEditRoles(UserRolesEditViewModelForWeb model)
         {
-            var user = await _userManager.FindByIdAsync(model.UserId.ToString());
-            if (user == null)
-            {
-                return Json(new { success = false, message = Messages.User_Not_Found_TR });
-            }
-
-            if (model.Roles == null)
-            {
-                return Json(new { success = false, message = Messages.Invalid_Input_TR });
-            }
-
-            var userRoles = await _userManager.GetRolesAsync(user);
-            var selectedRoles = model.Roles.Where(r => r.IsSelected).Select(r => r.RoleName).ToList();
-            var rolesToAdd = selectedRoles.Except(userRoles).ToList();
-            var rolesToRemove = userRoles.Except(selectedRoles).ToList();
-
-            var addResult = await _userManager.AddToRolesAsync(user, rolesToAdd);
-            var removeResult = await _userManager.RemoveFromRolesAsync(user, rolesToRemove);
-
-            if (addResult.Succeeded && removeResult.Succeeded)
-            {
-                return Json(new { success = true, message = Messages.Role_Assigned_Successfully_TR });
-            }
-            else
-            {
-                return Json(new { success = false, message = Messages.Role_Assignment_Failed_TR });
-            }
+            var result = await _UserEditRoleService.EditUserRolesAsync(model);
+            return Json(new { success = result.Success, message = result.Message });
         }
 
         [HttpGet]
@@ -606,33 +483,7 @@ namespace Shift_System_UI.Controllers
         {
             var currentUser = await _userManager.GetUserAsync(User);
             var isSuperAdmin = await _userManager.IsInRoleAsync(currentUser, "SuperAdmin");
-
-            var usersQuery = _userManager.Users.Where(x => x.UserName != "superadmin_User").AsQueryable();
-            if (!isSuperAdmin)
-            {
-                usersQuery = usersQuery.Where(x => x.CreatedBy == Guid.Parse(currentUser.Id));
-            }
-
-            var model = new RoleAssignmentViewModel
-            {
-                Users = usersQuery.ToList(),
-                Roles = _roleManager.Roles.ToList(),
-                UserRoles = new List<UserRolesViewModel>()
-            };
-
-            foreach (var user in model.Users)
-            {
-                var roles = await _userManager.GetRolesAsync(user);
-                model.UserRoles.Add(new UserRolesViewModel
-                {
-                    Username = user.UserName,
-                    FullName = user.FullName,
-                    Email = user.Email,
-                    PhoneNumber = user.PhoneNumber,
-                    Roles = roles.ToList()
-                });
-            }
-
+            var model = await _UserManagementService.GetUsersOfAdminAsync(currentUser, isSuperAdmin);
             return View(model);
         }
 

@@ -21,7 +21,11 @@ namespace Shift_System.Infrastructure.Extensions
                 .AddTransient<IDateTimeService, DateTimeService>()
                 .AddTransient<IEmailService, EmailService>()
                 .AddScoped<ISmsService, SmsService>()
-                .AddScoped<IWarehouseSalesReportService, WarehouseSalesReportService>()
+                .AddScoped<IRoleAssignmentService, RoleAssignmentService>()
+                .AddScoped<IUserEditRoleService, UserEditRoleService>()
+                .AddScoped<IUserManagementService, UserManagementService>()
+                .AddScoped<IUserRoleService, UserRoleService>()
+                .AddScoped<IUserCreateService, UserCreateService>()
            ////////////////////////////////////////////////////////////////////////////////
            .AddTransient<IAuthService, AuthService>();
         }
