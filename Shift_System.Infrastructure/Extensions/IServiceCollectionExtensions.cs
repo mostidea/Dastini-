@@ -25,7 +25,8 @@ namespace Shift_System.Infrastructure.Extensions
                 .AddScoped<IUserEditRoleService, UserEditRoleService>()
                 .AddScoped<IUserManagementService, UserManagementService>()
                 .AddScoped<IUserRoleService, UserRoleService>()
-                .AddScoped<IUserCreateService, UserCreateService>();
+                .AddScoped<IUserCreateService, UserCreateService>()
+                .AddScoped<IWarehouseSalesReportService, WarehouseSalesReportService>();
             ////////////////////////////////////////////////////////////////////////////////
         }
     }

@@ -25,10 +25,9 @@ namespace Shift_System_UI.Controllers
             var isAdmin = (await _UserManager.GetRolesAsync(user)).Contains("Admin");
             var result = await _salesReportService.GetWarehouseSalesReportAsync(Guid.Parse(user.Id), isAdmin);
             if (result.Succeeded)
-            {
                 return View(result.Data);
-            }
-            return View();
+            else
+                return View();
         }
 
     }
