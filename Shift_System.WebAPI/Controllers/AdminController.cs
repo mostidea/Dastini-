@@ -2,7 +2,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Shift_System.Application.Features.Shifts.Queries;
-using Shift_System.Application.Interfaces;
 using Shift_System.Shared.Helpers;
 
 namespace Shift_System.WebAPI.Controllers
@@ -28,6 +27,19 @@ namespace Shift_System.WebAPI.Controllers
 
     }
 }
+
+
+//[HttpGet]
+//public async Task<IActionResult> Index()
+//{
+//    var user = await _UserManager.GetUserAsync(User);
+//    var isAdmin = (await _UserManager.GetRolesAsync(user)).Contains("Admin");
+//    var result = await _WarehouseSalesReportService.GetWarehouseSalesReportAsync(Guid.Parse(user.Id), isAdmin);
+//    if (result.Succeeded)
+//        return Ok(result);
+//    else
+//        return Ok(result);
+//}
 
 //[HttpGet]
 //public async Task<IActionResult> Get()

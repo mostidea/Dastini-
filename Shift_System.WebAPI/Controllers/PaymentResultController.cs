@@ -11,12 +11,12 @@ namespace Shift_System.WebAPI.Controllers
     public class PaymentResultController : ApiControllerBase
     {
         private readonly IConfiguration _configuration;
-        private readonly IMediator _mediator;
+        private readonly IMediator _Mediator;
 
         public PaymentResultController(IConfiguration configuration, IMediator mediator)
         {
             _configuration = configuration;
-            _mediator = mediator;
+            _Mediator = mediator;
         }
 
         [HttpPost]

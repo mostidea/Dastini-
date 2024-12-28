@@ -21,9 +21,7 @@ namespace Shift_System.Persistence.Extensions
 
         public static void AddDbContext(this IServiceCollection services, IConfiguration _configuration)
         {
-
             services.Configure<SmtpSettings>(_configuration.GetSection("SmtpSettings"));
-
             var connectionString = _configuration["ConnectionStrings:Ms_Sql_Conn"];
             DapperContext.MyConnect = connectionString;
             services.AddDbContext<ApplicationDbContext>(options => options.UseSqlServer(connectionString,

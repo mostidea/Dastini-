@@ -10,11 +10,11 @@ namespace Shift_System.WebAPI.Controllers
     [ApiController]
     public class OrdersController : ControllerBase
     {
-        private readonly IMediator _mediator;
+        private readonly IMediator _Mediator;
 
         public OrdersController(IMediator mediator)
         {
-            _mediator = mediator;
+            _Mediator = mediator;
         }
 
         [HttpPost("AddOrder")]
@@ -22,7 +22,7 @@ namespace Shift_System.WebAPI.Controllers
         {
             command.UserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             command.PaymentMethodId = Guid.Parse("FD7807E5-D6E3-4368-A314-D26898045012");
-            return Ok(await _mediator.Send(command));
+            return Ok(await _Mediator.Send(command));
         }
 
         [HttpGet("GetOrders")]
@@ -32,7 +32,7 @@ namespace Shift_System.WebAPI.Controllers
             {
                 UserId = User.FindFirstValue(ClaimTypes.NameIdentifier)
             };
-            return Ok(await _mediator.Send(_GetAllOrdersQuery));
+            return Ok(await _Mediator.Send(_GetAllOrdersQuery));
         }
 
 

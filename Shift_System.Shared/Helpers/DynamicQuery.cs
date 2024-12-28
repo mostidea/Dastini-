@@ -5,7 +5,7 @@
         public FilterGroup? Filter { get; set; } // AND/OR destekli grup
         public List<Sort> Sort { get; set; } = new();
         public int PageIndex { get; set; } = 1;
-        public int PageSize { get; set; } = 100;
+        public int PageSize { get; set; } = 50;
     }
 
     public class FilterGroup
