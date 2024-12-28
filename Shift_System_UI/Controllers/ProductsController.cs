@@ -11,13 +11,13 @@ namespace Shift_System_UI.Controllers
 {
     public class ProductsController : Controller
     {
-        private readonly IMediator _mediator;
-        private readonly IUnitOfWork _unitOfWork;
+        private readonly IMediator _Mediator;
+        private readonly IUnitOfWork _UnitOfWork;
         private readonly UserManager<AppUser> _UserManager;
         public ProductsController(IMediator mediator, IUnitOfWork unitOfWork, UserManager<AppUser> userManager)
         {
-            _mediator = mediator;
-            _unitOfWork = unitOfWork;
+            _Mediator = mediator;
+            _UnitOfWork = unitOfWork;
             _UserManager = userManager;
         }
 
@@ -25,12 +25,11 @@ namespace Shift_System_UI.Controllers
         public async Task<IActionResult> Index()
         {
             var user = await _UserManager.GetUserAsync(User);
-            var userId = Guid.Parse(user.Id);
             var isSuperAdmin = await _UserManager.IsInRoleAsync(user, "SuperAdmin");
-            ViewBag.SubCategoryList = _unitOfWork.Repository<SubCategory>().Entities.ToList();
-            var resultData = await _mediator.Send(new GetAllProductsQuery
+            ViewBag.SubCategoryList = _UnitOfWork.Repository<SubCategory>().Entities.ToList();
+            var resultData = await _Mediator.Send(new GetAllProductsQuery
             {
-                UserId = userId,
+                UserId = Guid.Parse(user.Id),
                 IsSuperAdmin = isSuperAdmin
             });
             return View(resultData.Data);
@@ -40,18 +39,13 @@ namespace Shift_System_UI.Controllers
         [AllowAnonymous]
         public async Task<IActionResult> List()
         {
-            Guid userId = Guid.Empty;
-            // Kullanıcı oturum açmışsa userId'yi al, yoksa null bırak
-            if (User.Identity.IsAuthenticated)
+            var user = await _UserManager.GetUserAsync(User);
+            var isSuperAdmin = await _UserManager.IsInRoleAsync(user, "SuperAdmin");
+            var resultData = await _Mediator.Send(new GetAllProductsQuery
             {
-                var user = await _UserManager.GetUserAsync(User);
-                if (user != null)
-                {
-                    userId = Guid.Parse(user.Id);
-                }
-            }
-            // userId'yi null geçerek ya da oturum açmış kullanıcı olarak ürünü listele
-            var resultData = await _mediator.Send(new GetAllProductsQuery { UserId = userId });
+                UserId = Guid.Parse(user.Id),
+                IsSuperAdmin = isSuperAdmin
+            });
             return View(resultData.Data);
         }
 
@@ -59,8 +53,7 @@ namespace Shift_System_UI.Controllers
         public async Task<IActionResult> AddProduct([FromForm] CreateProductCommand command)
         {
             command.UserId = Guid.Parse(_UserManager.GetUserAsync(User).Result.Id);
-            var _resultdata = await _mediator.Send(command);
-            return Json(_resultdata);
+            return Json(await _Mediator.Send(command));
         }
 
         [HttpGet]
@@ -70,38 +63,34 @@ namespace Shift_System_UI.Controllers
             query.UserId = Guid.Parse(user.Id);
             query.IsSuperAdmin = await _UserManager.IsInRoleAsync(user, "SuperAdmin");
 
-            ViewBag.SubCategoryList = _unitOfWork.Repository<SubCategory>().Entities.ToList();
-            var _result = await _mediator.Send(query);
+            ViewBag.SubCategoryList = _UnitOfWork.Repository<SubCategory>().Entities.ToList();
+            var _result = await _Mediator.Send(query);
             return View(_result.Data?.FirstOrDefault());
         }
 
         [HttpGet]
         public async Task<IActionResult> DeleteProduct(DeleteProductCommand command)
         {
-            command.UserId = Guid.Parse(_UserManager.GetUserAsync(User).Result.Id);
-            var _resultdata = await _mediator.Send(command);
-            return Json(_resultdata);
+            command.UserId = Guid.Parse(_UserManager.GetUserAsync(User).Result.Id); 
+            return Json(await _Mediator.Send(command));
         }
 
         [HttpPost]
         public async Task<IActionResult> UpdateProduct([FromForm] UpdateProductsCommand command)
-        {
-            var _result = await _mediator.Send(command);
-            return Json(_result);
+        { 
+            return Json(await _Mediator.Send(command));
         }
 
         [HttpGet]
         public async Task<IActionResult> DeleteProductImage([FromQuery] DeleteProductImageCommand command)
-        {
-            var _resultdata = await _mediator.Send(command);
-            return Json(_resultdata);
+        { 
+            return Json(await _Mediator.Send(command));
         }
 
         [HttpGet]
         public async Task<IActionResult> SetShowCaseCommand([FromQuery] SetShowCaseCommand command)
-        {
-            var _resultdata = await _mediator.Send(command);
-            return Ok(_resultdata);
+        { 
+            return Ok(await _Mediator.Send(command));
         }
 
     }

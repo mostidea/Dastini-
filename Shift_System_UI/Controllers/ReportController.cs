@@ -22,17 +22,13 @@ namespace Shift_System_UI.Controllers
         public async Task<IActionResult> Index()
         {
             var user = await _UserManager.GetUserAsync(User);
-            var userId = Guid.Parse(user.Id);
             var isAdmin = (await _UserManager.GetRolesAsync(user)).Contains("Admin");
-            var result = await _salesReportService.GetWarehouseSalesReportAsync(userId, isAdmin);
+            var result = await _salesReportService.GetWarehouseSalesReportAsync(Guid.Parse(user.Id), isAdmin);
             if (result.Succeeded)
             {
                 return View(result.Data);
             }
-            else
-            {
-                return View();
-            }
+            return View();
         }
 
     }

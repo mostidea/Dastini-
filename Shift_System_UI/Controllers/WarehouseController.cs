@@ -30,10 +30,9 @@ namespace Shift_System_UI.Controllers
         {
             var user = await _UserManager.GetUserAsync(User);
             var isAdmin = (await _UserManager.GetRolesAsync(user)).Contains("Admin");
-            var userId = Guid.Parse(user.Id);
             var query = new GetWarehouseQuery
             {
-                UserId = userId,
+                UserId = Guid.Parse(user.Id),
                 IsAdmin = isAdmin
             };
             var result = await _Mediator.Send(query);
@@ -41,10 +40,7 @@ namespace Shift_System_UI.Controllers
             {
                 return View(result.Data);
             }
-            else
-            {
-                return View();
-            }
+            return View();
         }
 
         [HttpPost]
@@ -68,21 +64,20 @@ namespace Shift_System_UI.Controllers
         {
             var user = await _UserManager.GetUserAsync(User);
             var isAdmin = (await _UserManager.GetRolesAsync(user)).Contains("Admin");
-            var userId = Guid.Parse(user.Id);
             var query = new GetProductsOfWarehouseQuery
             {
                 WarehouseId = warehouseid,
-                UserId = userId,
+                UserId = Guid.Parse(user.Id),
                 IsAdmin = isAdmin
             };
             var result = await _Mediator.Send(query);
-            if (!result.Succeeded)
+            if (result.Succeeded)
             {
-                return View("Error", result);
+                var warehouse = await _DbContext.Warehouses.Where(x => x.Id == warehouseid).FirstOrDefaultAsync();
+                ViewBag.WarehouseName = warehouse?.Name ?? Messages.Data_Not_Found_TR;
+                return View(result.Data);
             }
-            var warehouse = await _DbContext.Warehouses.Where(x => x.Id == warehouseid).FirstOrDefaultAsync();
-            ViewBag.WarehouseName = warehouse?.Name ?? Messages.Data_Not_Found_TR;
-            return View(result.Data);
+            return View("Error", result);
         }
 
         [HttpGet]
@@ -90,23 +85,22 @@ namespace Shift_System_UI.Controllers
         {
             var user = await _UserManager.GetUserAsync(User);
             var isAdmin = (await _UserManager.GetRolesAsync(user)).Contains("Admin");
-            var userId = Guid.Parse(user.Id);
             var query = new GetOrdersOfWarehouseQuery
             {
                 WarehouseId = warehouseid,
-                UserId = userId,
+                UserId = Guid.Parse(user.Id),
                 IsAdmin = isAdmin
             };
             var result = await _Mediator.Send(query);
-            if (!result.Succeeded)
+            if (result.Succeeded)
             {
-                return View(result.Data);
-            }
-            var warehouseName = await _DbContext.Warehouses
+                var warehouseName = await _DbContext.Warehouses
     .Where(x => x.Id == warehouseid)
     .Select(x => x.Name)
     .FirstOrDefaultAsync();
-            ViewBag.FindWarehouseName = warehouseName ?? Messages.Data_Not_Found_TR;
+                ViewBag.FindWarehouseName = warehouseName ?? Messages.Data_Not_Found_TR;
+                return View(result.Data);
+            }
             return View(result.Data);
         }
 

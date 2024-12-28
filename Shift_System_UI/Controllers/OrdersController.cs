@@ -8,11 +8,11 @@ namespace Shift_System_UI.Controllers
 {
     public class OrdersController : Controller
     {
-        private readonly IMediator _mediator;
+        private readonly IMediator _Mediator;
         private readonly UserManager<AppUser> _UserManager;
         public OrdersController(IMediator mediator, UserManager<AppUser> userManager)
         {
-            _mediator = mediator;
+            _Mediator = mediator;
             _UserManager = userManager;
         }
 
@@ -23,7 +23,7 @@ namespace Shift_System_UI.Controllers
             {
                 UserId = _UserManager?.GetUserAsync(User)?.Result?.Id
             };
-            var resultData = await _mediator.Send(_GetAllOrdersQuery);
+            var resultData = await _Mediator.Send(_GetAllOrdersQuery);
             return View(resultData.Data);
         }
 

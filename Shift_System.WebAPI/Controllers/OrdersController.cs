@@ -22,8 +22,7 @@ namespace Shift_System.WebAPI.Controllers
         {
             command.UserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             command.PaymentMethodId = Guid.Parse("FD7807E5-D6E3-4368-A314-D26898045012");
-            var _resultdata = await _mediator.Send(command);
-            return Ok(_resultdata);
+            return Ok(await _mediator.Send(command));
         }
 
         [HttpGet("GetOrders")]
@@ -33,8 +32,7 @@ namespace Shift_System.WebAPI.Controllers
             {
                 UserId = User.FindFirstValue(ClaimTypes.NameIdentifier)
             };
-            var resultData = await _mediator.Send(_GetAllOrdersQuery);
-            return Ok(resultData);
+            return Ok(await _mediator.Send(_GetAllOrdersQuery));
         }
 
 

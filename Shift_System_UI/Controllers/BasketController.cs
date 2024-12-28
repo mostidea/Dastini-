@@ -12,12 +12,12 @@ namespace Shift_System_UI.Controllers
     [AllowAnonymous]
     public class BasketController : Controller
     {
-        private readonly UserManager<AppUser> _userManager;
+        private readonly UserManager<AppUser> _UserManager;
         private readonly IMediator _Mediator;
 
         public BasketController(UserManager<AppUser> userManager, IMediator mediator)
         {
-            _userManager = userManager;
+            _UserManager = userManager;
             _Mediator = mediator;
         }
 
@@ -26,7 +26,7 @@ namespace Shift_System_UI.Controllers
         [HttpGet]
         public async Task<IActionResult> Index()
         {
-            var user = await _userManager.GetUserAsync(User);
+            var user = await _UserManager.GetUserAsync(User);
             if (user == null || string.IsNullOrEmpty(user.Id))
             {
                 return View(null);

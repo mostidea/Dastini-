@@ -19,65 +19,56 @@ namespace Shift_System.WebAPI.Controllers
         [HttpGet("GetProducts")]
         public async Task<IActionResult> GetProducts()
         {
-            Guid _UserId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
             var getAllProductsQuery = new GetAllProductsQuery
             {
-                UserId = _UserId
+                UserId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier))
             };
-            var resultData = await _Mediator.Send(getAllProductsQuery);
-            return Ok(resultData);
+            return Ok(await _Mediator.Send(getAllProductsQuery));
         }
 
         [HttpGet("GetProductsWithPage")]
         public async Task<IActionResult> GetProductsWithPage([FromQuery] GetAllProductsQueryWithPagination queryWithPagination)
         {
-            var resultData = await _Mediator.Send(queryWithPagination);
-            return Ok(resultData);
+            return Ok(await _Mediator.Send(queryWithPagination));
         }
 
         [HttpPost("AddProduct")]
         public async Task<IActionResult> AddProduct([FromQuery] CreateProductCommand command)
         {
             command.UserId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
-            var _resultdata = await _Mediator.Send(command);
-            return Ok(_resultdata);
+            return Ok(await _Mediator.Send(command));
         }
 
         [HttpGet("GetProductsById")]
         public async Task<IActionResult> GetProductsById([FromQuery] GetProductsByIdQuery query)
         {
             query.UserId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
-            var _result = await _Mediator.Send(query);
-            return Ok(_result);
+            return Ok(await _Mediator.Send(query));
         }
 
         [HttpPost("UpdateProduct")]
         public async Task<IActionResult> UpdateProduct([FromQuery] UpdateProductsCommand command)
         {
-            var _result = await _Mediator.Send(command);
-            return Ok(_result);
+            return Ok(await _Mediator.Send(command));
         }
 
         [HttpDelete("DeleteProduct")]
         public async Task<IActionResult> DeleteProduct([FromQuery] DeleteProductCommand command)
         {
             command.UserId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
-            var _resultdata = await _Mediator.Send(command);
-            return Ok(_resultdata);
+            return Ok(await _Mediator.Send(command));
         }
 
         [HttpDelete("DeleteProductImage")]
         public async Task<IActionResult> DeleteProductImage([FromQuery] DeleteProductImageCommand command)
         {
-            var _resultdata = await _Mediator.Send(command);
-            return Ok(_resultdata);
+            return Ok(await _Mediator.Send(command));
         }
 
         [HttpGet("SetShowCaseCommand")]
         public async Task<IActionResult> SetShowCaseCommand([FromQuery] SetShowCaseCommand command)
         {
-            var _resultdata = await _Mediator.Send(command);
-            return Ok(_resultdata);
+            return Ok(await _Mediator.Send(command));
         }
 
     }
