@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Shift_System.Application.Features.Shifts.Queries;
+using Shift_System.Application.Interfaces;
 using Shift_System.Shared.Helpers;
 
 namespace Shift_System.WebAPI.Controllers
@@ -39,8 +40,6 @@ namespace Shift_System.WebAPI.Controllers
 //    }
 //    return Ok("not");
 //}
-
-
 
 //[HttpPost("SendSingleEmail")]
 //public async Task<IActionResult> SendSingleEmail(string emailAddress, string subject, string content)
