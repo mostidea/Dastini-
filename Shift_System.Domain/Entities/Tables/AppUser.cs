@@ -19,6 +19,7 @@ namespace Shift_System.Domain.Entities.Tables
         public ICollection<PaymentHistory> Payments { get; set; } = new List<PaymentHistory>();
         public ICollection<Order> Orders { get; set; } = new List<Order>();
         public ICollection<Notification> Notifications { get; set; } = new List<Notification>();
+        public ICollection<UserLog> UserLogs { get; set; } = new List<UserLog>();
 
         //public ICollection<Address>   Addresses { get; set; } = new List<Address>();
     }

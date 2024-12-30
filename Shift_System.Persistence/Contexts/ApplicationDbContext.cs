@@ -44,8 +44,21 @@ namespace Shift_System.Persistence.Contexts
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.HasAnnotation("Relational:Collation", "Turkish_CI_AS");
-
             //////////////////////////////////////////////////////////////////////////////////
+            // AppUser - UserLog ilişkisi
+            modelBuilder.Entity<UserLog>()
+      .HasOne(ul => ul.AppUser)
+      .WithMany(u => u.UserLogs)
+      .HasForeignKey(ul => ul.UserId)
+      .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<UserLog>()
+                .HasOne(ul => ul.OperationType)
+                .WithMany(ot => ot.UserLogs)
+                .HasForeignKey(ul => ul.OperationTypeId)
+                .OnDelete(DeleteBehavior.Restrict);
+            //////////////////////////////////////////////////////////////////////////////////
+
             // AppUser - Notification (One-to-Many)
             modelBuilder.Entity<Notification>()
                 .HasOne(n => n.AppUser)

@@ -1204,6 +1204,51 @@ namespace Shift_System.Persistence.Migrations
                     b.ToTable("TeamEmployee");
                 });
 
+            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.UserLog", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool?>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid?>("OperationTypeId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool?>("Status")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OperationTypeId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("UserLog");
+                });
+
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Warehouse", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1455,6 +1500,23 @@ namespace Shift_System.Persistence.Migrations
                     b.Navigation("Team");
                 });
 
+            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.UserLog", b =>
+                {
+                    b.HasOne("Shift_System.Domain.Entities.Tables.OperationType", "OperationType")
+                        .WithMany("UserLogs")
+                        .HasForeignKey("OperationTypeId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Shift_System.Domain.Entities.Tables.AppUser", "AppUser")
+                        .WithMany("UserLogs")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.Navigation("AppUser");
+
+                    b.Navigation("OperationType");
+                });
+
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Address", b =>
                 {
                     b.Navigation("Orders");
@@ -1467,6 +1529,8 @@ namespace Shift_System.Persistence.Migrations
                     b.Navigation("Orders");
 
                     b.Navigation("Payments");
+
+                    b.Navigation("UserLogs");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Cargo", b =>
@@ -1492,6 +1556,8 @@ namespace Shift_System.Persistence.Migrations
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.OperationType", b =>
                 {
                     b.Navigation("OrderDetails");
+
+                    b.Navigation("UserLogs");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Order", b =>
