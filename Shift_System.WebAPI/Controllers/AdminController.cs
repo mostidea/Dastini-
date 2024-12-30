@@ -1,33 +1,38 @@
-﻿using MediatR;
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Shift_System.Application.Features.Shifts.Queries;
-using Shift_System.Shared.Helpers;
 
 namespace Shift_System.WebAPI.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    //[Authorize(Roles = "SuperAdmin,Admin")]
+    [Authorize(Roles = "SuperAdmin,Admin")]
     [AllowAnonymous]
     public class AdminController : ApiControllerBase
     {
-        private readonly IMediator _Mediator;
-
-        public AdminController(IMediator mediator)
-        {
-            _Mediator = mediator;
-        }
-
-        [HttpPost("GetShiftsWithPagination")]
-        public async Task<IActionResult> GetShiftsWithPagination([FromBody] DynamicQuery query)
-        {
-            return Ok(await _Mediator.Send(new GetShiftsDinamik(query)));
-        }
 
     }
 }
 
+
+
+//[HttpGet]
+//public async Task<IActionResult> GetAdd()
+//{
+//    var userlogdto = new UserLog()
+//    {
+//        UserId = User.FindFirstValue(ClaimTypes.NameIdentifier),
+//        OperationTypeId = Guid.Parse("b7005cc9-4b90-4ff2-71d5-08dd1ddab21a")
+//    };
+//    var resultdata = await _userLogSaveService.SaveLog(userlogdto);
+//    return Ok(resultdata);
+//}
+
+
+//[HttpPost("GetShiftsWithPagination")]
+//public async Task<IActionResult> GetShiftsWithPagination([FromBody] DynamicQuery query)
+//{
+//    return Ok(await _Mediator.Send(new GetShiftsDinamik(query)));
+//}
 
 //[HttpGet]
 //public async Task<IActionResult> Index()
