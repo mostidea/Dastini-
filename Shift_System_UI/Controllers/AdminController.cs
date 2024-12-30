@@ -52,8 +52,8 @@ namespace Shift_System_UI.Controllers
             return View(model);
         }
 
-        [Authorize(Roles = "SuperAdmin")]
         [HttpGet]
+        [Authorize(Roles = "SuperAdmin")]
         public IActionResult Settings()
         {
             var webFilePath = Path.Combine(Directory.GetCurrentDirectory(), "appsettings.json");
@@ -106,6 +106,7 @@ namespace Shift_System_UI.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "SuperAdmin")]
         public IActionResult SetFolderPermission([FromBody] PermissionRequestModel request)
         {
             try
@@ -128,6 +129,7 @@ namespace Shift_System_UI.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "SuperAdmin")]
         public IActionResult RemoveFolderPermission([FromBody] PermissionRequestModel request)
         {
             try
@@ -149,6 +151,7 @@ namespace Shift_System_UI.Controllers
             }
         }
 
+        [Authorize(Roles = "SuperAdmin")]
         public void AddFolderPermissions(string folderPath, string user, FileSystemRights rights)
         {
             DirectoryInfo directoryInfo = new(folderPath);
@@ -166,6 +169,7 @@ namespace Shift_System_UI.Controllers
             directoryInfo.SetAccessControl(directorySecurity);
         }
 
+        [Authorize(Roles = "SuperAdmin")]
         public void RemoveFolderPermissions(string folderPath, string user)
         {
             DirectoryInfo directoryInfo = new(folderPath);
@@ -269,79 +273,6 @@ namespace Shift_System_UI.Controllers
             }
         }
 
-        [HttpPost]
-        public async Task<IActionResult> SendSingleEmail(string emailAddress, string subject, string content)
-        {
-            var request = new EmailRequestDto
-            {
-                From = _configuration["SmtpSettings:SendMailFromAddress"],
-                To = emailAddress,
-                Subject = subject,
-                Body = content
-            };
-            try
-            {
-                await _emailService.SendAsync(request);
-                return Json(new { success = true, message = Messages.Email_Sent_Success_TR });
-            }
-            catch
-            {
-                return Json(new { success = false, message = Messages.Email_Sent_Failed_TR });
-            }
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> SendAllEmails(string subject, string content)
-        {
-            var allUsers = _userManager.Users.Select(u => u.Email).ToList();
-            var fromAddress = _configuration["SmtpSettings:SendMailFromAddress"];
-            try
-            {
-                await _emailService.SendToMultipleAsync(allUsers, subject, content, fromAddress);
-                return Json(new { success = true, message = Messages.Email_Sent_Success_TR });
-            }
-            catch
-            {
-                return Json(new { success = false, message = Messages.Email_Sent_Failed_TR });
-            }
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> SmsSend(SmsSendModel model)
-        {
-            await _SmsService.SendSmsAsync(model);
-            return Json(true);
-        }
-
-        [HttpGet]
-        public async Task<IActionResult> CreateUser()
-        {
-            var roles = _roleManager.Roles.ToList();
-            if (roles == null || roles.Count == 0)
-            {
-                TempData["Message"] = Messages.Role_Not_Found_TR;
-                return RedirectToAction("Page");
-            }
-            var isNormalAdmin = await _userManager.GetUserAsync(User);
-            bool isUserInRole = await _userManager.IsInRoleAsync(isNormalAdmin, "SuperAdmin");
-            ViewBag.IsSuperAdmin = isUserInRole;
-            var model = new CreateUserViewModel
-            {
-                Roles = roles
-            };
-            return View(model);
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> CreateUser(CreateUserViewModel model)
-        {
-            var currentUsername = User.Identity.Name;
-            var currentUserId = _userManager.GetUserId(User);
-            var result = await _UserCreateService.CreateUserAsync(model, currentUsername, currentUserId);
-            return Json(new { success = result.Success, message = result.Message });
-        }
-
-
         [Authorize(Roles = "SuperAdmin")]
         [HttpPost]
         public async Task<IActionResult> AssignRole(RoleAssignmentModel model)
@@ -437,6 +368,82 @@ namespace Shift_System_UI.Controllers
                 TempData["Message"] = "Rol silinirken bir hata oluştu.";
             }
             return RedirectToAction("Page");
+        }
+
+
+
+
+
+        [HttpPost]
+        public async Task<IActionResult> SendSingleEmail(string emailAddress, string subject, string content)
+        {
+            var request = new EmailRequestDto
+            {
+                From = _configuration["SmtpSettings:SendMailFromAddress"],
+                To = emailAddress,
+                Subject = subject,
+                Body = content
+            };
+            try
+            {
+                await _emailService.SendAsync(request);
+                return Json(new { success = true, message = Messages.Email_Sent_Success_TR });
+            }
+            catch
+            {
+                return Json(new { success = false, message = Messages.Email_Sent_Failed_TR });
+            }
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> SendAllEmails(string subject, string content)
+        {
+            var allUsers = _userManager.Users.Select(u => u.Email).ToList();
+            var fromAddress = _configuration["SmtpSettings:SendMailFromAddress"];
+            try
+            {
+                await _emailService.SendToMultipleAsync(allUsers, subject, content, fromAddress);
+                return Json(new { success = true, message = Messages.Email_Sent_Success_TR });
+            }
+            catch
+            {
+                return Json(new { success = false, message = Messages.Email_Sent_Failed_TR });
+            }
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> SmsSend(SmsSendModel model)
+        {
+            await _SmsService.SendSmsAsync(model);
+            return Json(true);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> CreateUser()
+        {
+            var roles = _roleManager.Roles.ToList();
+            if (roles == null || roles.Count == 0)
+            {
+                TempData["Message"] = Messages.Role_Not_Found_TR;
+                return RedirectToAction("Page");
+            }
+            var isNormalAdmin = await _userManager.GetUserAsync(User);
+            bool isUserInRole = await _userManager.IsInRoleAsync(isNormalAdmin, "SuperAdmin");
+            ViewBag.IsSuperAdmin = isUserInRole;
+            var model = new CreateUserViewModel
+            {
+                Roles = roles
+            };
+            return View(model);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> CreateUser(CreateUserViewModel model)
+        {
+            var currentUsername = User.Identity.Name;
+            var currentUserId = _userManager.GetUserId(User);
+            var result = await _UserCreateService.CreateUserAsync(model, currentUsername, currentUserId);
+            return Json(new { success = result.Success, message = result.Message });
         }
 
         [HttpPost]
