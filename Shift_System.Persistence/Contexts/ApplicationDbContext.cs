@@ -18,6 +18,10 @@ namespace Shift_System.Persistence.Contexts
             _dispatcher = dispatcher;
         }
 
+        public DbSet<ModulePackage> ModulePackages => Set<ModulePackage>();
+        public DbSet<ModuleOfUser> ModuleOfUsers => Set<ModuleOfUser>();
+
+
         public DbSet<SmsOTP> SmsOTPs => Set<SmsOTP>();
         public DbSet<ShiftList> ShiftLists => Set<ShiftList>();
         public DbSet<MenuSearchBar> MenuSearchBars => Set<MenuSearchBar>();
@@ -44,6 +48,22 @@ namespace Shift_System.Persistence.Contexts
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.HasAnnotation("Relational:Collation", "Turkish_CI_AS");
+            //////////////////////////////////////////////////////////////////////////////////
+
+            // UsersOfModule ile AppUser arasındaki ilişki
+            modelBuilder.Entity<ModuleOfUser>()
+                .HasOne(uom => uom.AppUser)
+                .WithMany(au => au.ModuleOfUsers)
+                .HasForeignKey(uom => uom.UserId)
+                .OnDelete(DeleteBehavior.Restrict); // Kullanıcı silindiğinde ilişkiler korunur.
+
+            // UsersOfModule ile ModulePackage arasındaki ilişki
+            modelBuilder.Entity<ModuleOfUser>()
+                .HasOne(uom => uom.ModulePackage)
+                .WithMany(mp => mp.ModuleOfUsers)
+                .HasForeignKey(uom => uom.ModulePackageId)
+                .OnDelete(DeleteBehavior.Cascade); // Modül paketi silindiğinde ilişkili kayıtlar da silinir.
+
             //////////////////////////////////////////////////////////////////////////////////
             // AppUser - UserLog ilişkisi
             modelBuilder.Entity<UserLog>()

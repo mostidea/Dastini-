@@ -20,6 +20,7 @@ namespace Shift_System.Domain.Entities.Tables
         public ICollection<Order> Orders { get; set; } = new List<Order>();
         public ICollection<Notification> Notifications { get; set; } = new List<Notification>();
         public ICollection<UserLog> UserLogs { get; set; } = new List<UserLog>();
+        public ICollection<ModuleOfUser> ModuleOfUsers { get; set; } = new List<ModuleOfUser>();
 
         //public ICollection<Address>   Addresses { get; set; } = new List<Address>();
     }
