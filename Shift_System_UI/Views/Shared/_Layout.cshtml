@@ -69,23 +69,27 @@
             height: 100px;
             z-index: 10000;
         }
+
+        .psidebarfont {
+            font-family: 'Comic Sans MS';
+        }
+
     </style>
 
 </head>
 
 <body>
     @* sidebar_minimize *@
-    <div class="wrapper  sidebar_minimize">
+    <div class="wrapper ">
         <!-- Sidebar -->
-        <div class="sidebar " data-background-color="dark">
+        <div class="sidebar " data-background-color="white">
             <div class="sidebar-logo">
                 <!-- Logo Header -->
-                <div class="logo-header" data-background-color="blue2">
+                <div class="logo-header" data-background-color="white">
                     <a href="#" class="logo">
-                        <img src="~/Tema/assets/img/kaiadmin/logo_light.png"
-                             alt="navbar brand"
+                        <img src="~/uploads/logo.png" alt="navbar brand"
                              class="navbar-brand"
-                             height="20" />
+                             height="50" />
                     </a>
                     <div class="nav-toggle">
                         <button class="btn btn-toggle toggle-sidebar">
@@ -104,8 +108,9 @@
 
             <div class="sidebar-wrapper scrollbar scrollbar-inner">
                 <div class="sidebar-content">
-                    <ul class="nav nav-secondary">
-                        <li class="nav-item active">
+                    <ul class="nav nav-primary">
+                       
+                     @*    <li class="nav-item active">
                             <a data-bs-toggle="collapse" href="#dashboard" class="collapsed" aria-expanded="false">
                                 <i class="fas fa-home"></i>
                                 <p>Servisler</p>
@@ -120,52 +125,54 @@
                                     </li>
                                 </ul>
                             </div>
-                        </li>
+                        </li> *@
+
                         <li class="nav-section">
                             <span class="sidebar-mini-icon">
                                 <i class="fa fa-ellipsis-h"></i>
                             </span>
-                            <h4 class="text-section">Components</h4>
+                            <h4 class="text-section">MENÜ </h4>
                         </li>
-
+                        <hr />
                         <li class="nav-item">
-                            <a id="apiBtn" href="#">
-                                <i class="fas fa-link"></i>
-                                <p>Servise Bağlan</p>
-                                <span class="badge badge-secondary">  *  </span>
-                            </a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a id="apiBtn" href="/Products/List/">
+                            <a href="/Products/List/">
                                 <i class="fas fa-shopping-cart"></i>
                                 <p>Siteye Git</p>
                             </a>
                         </li>
 
-                        <li class="nav-item">
-                            <a id="apiBtn" href="/Home/Index/">
+                     @*    <li class="nav-item">
+                            <a id="apiBtn" href="#">
+                                <i class="fas fa-link"></i>
+                                <p>Servise Bağlan </p>
+                                <span class="badge badge-secondary"> *  </span>
+                            </a>
+                        </li> *@
+
+                      @*   <li class="nav-item">
+                            <a   href="/Home/Index/">
                                 <i class="fas fa-infinity"></i>
                                 <p>Deneme</p>
                             </a>
-                        </li>
+                        </li> *@
+
+                      @*   <li class="nav-item">
+                            <a  href="">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <p>Ödeme Yap</p>
+                            </a>
+                        </li> *@
 
                         <li class="nav-item">
-                            <a id="apiBtn" href="/Basket/Index/">
+                            <a href="/Basket/Index/">
                                 <i class="fas fa-shopping-cart"></i>
                                 <p>Sepetim</p>
                             </a>
                         </li>
 
-                        <li class="nav-item">
-                            <a id="apiBtn" href="/Home/Payment/">
-                                <i class="fas fa-money-bill-wave"></i>
-                                <p>Ödeme Yap</p>
-                            </a>
-                        </li>
 
                         <li class="nav-item">
-                            <a id="apiBtn" href="/Home/Profile/">
+                            <a  href="/Home/Profile/">
                                 <i class="fas fa-address-book"></i>
                                 <p>Profilim</p>
                             </a>
@@ -175,7 +182,7 @@
                         {
 
                             <li class="nav-item">
-                                <a id="apiBtn" href="/Products/Index/">
+                                <a  href="/Products/Index/">
                                     <i class="fas fa-cube"></i>
                                     <p>Ürünler</p>
                                 </a>
@@ -206,7 +213,7 @@
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a id="apiBtn" href="/Admin/UsersOfAdmin/">
+                                <a href="/Admin/UsersOfAdmin/">
                                     <i class="fas fa-users"></i>
                                     <p>Kullanıcılarım</p>
                                 </a>
@@ -222,7 +229,7 @@
                         @if (isSuperAdmin)
                         {
                             <li class="nav-item">
-                                <a id="apiBtn" href="/Category/Index/">
+                                <a  href="/Category/Index/">
                                     <i class="fas fa-project-diagram"></i>
                                     <p>Kategoriler</p>
                                 </a>
@@ -236,13 +243,13 @@
                             </li>
 
                             <li class="nav-item">
-                                <a id="apiBtn" href="/Admin/Settings/">
+                                <a  href="/Admin/Settings/">
                                     <i class="fas fa-cog"></i>
                                     <p>Genel Ayarlar</p>
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a id="apiBtn" href="/Admin/WebSiteSettings/">
+                                <a  href="/Admin/WebSiteSettings/">
                                     <i class="fas fa-cog"></i>
                                     <p>Web Site Ayarları</p>
                                 </a>
@@ -262,7 +269,7 @@
         <div class="main-panel">
             <div class="main-header">
                 <!-- blue2 -->
-                <nav data-background-color="blue2" class="navbar navbar-header navbar-header-transparent navbar-expand-lg border-bottom">
+                <nav data-background-color="white" class="navbar navbar-header navbar-header-transparent navbar-expand-lg border-bottom">
                     <div class="container-fluid">
                         <nav class="navbar navbar-header-left navbar-expand-lg navbar-form nav-search p-0 d-none d-lg-flex">
                             <div class="input-group">
@@ -305,14 +312,14 @@
                                             <div class="avatar-lg">
                                                 <img src="@picturepath" alt="image profile" class="avatar-img rounded" />
                                             </div>
-                                            <div class="u-text text-white">
+                                            <div class="u-text">
                                                 <h4 style="font-size:small">@fullname</h4>
                                                 <p style="font-size:small" class="">@usermail</p>
                                                 @if (isAdmin)
                                                 {
                                                     <p style="font-size:small" class="">Admin</p>
                                                 }
-                                                <button style="font-size:small" id="logoutbtn" class="btn btn-xs btn-secondary btn-sm">Çıkış Yap</button>
+                                                <button style="font-size:small" id="logoutbtn" class="btn btn-xs btn-info btn-sm">Çıkış Yap</button>
                                             </div>
                                         </div>
                                     </li>

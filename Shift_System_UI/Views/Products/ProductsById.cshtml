@@ -17,7 +17,7 @@
         </div>
         <div class="card-body">
 
-            <button class="btn btn-primary"> Stok İşlemleri <i class="fas fa-edit"></i> </button>
+            <button class="btn btn-info"> Stok İşlemleri <i class="fas fa-edit"></i> </button>
             <hr />
 
             @if (Model.WarehouseStocks.Count() == 0)
@@ -36,7 +36,7 @@
                                         <div class="col-md-3">
                                             @* icon-big *@
                                             <div class=" text-left">
-                                                <i class="btn btn-primary fas fa-edit"></i>
+                                                <i class="btn btn-info fas fa-edit"></i>
                                             </div>
                                         </div>
                                         <div class="col-md-7 col-stats">
@@ -112,7 +112,7 @@
                     <div class="col-md-3   d-flex align-items-center">Stok:</div>
                     <div class="col-md-9">
                     <input type="number" class="form-control" id="productStock" name="Stock" value="@Model.Stock" required />
-                    <button type="button" id="OpenProductStockModal" class="btn btn-primary" > Depo Stok İşlemleri </button>
+                    <button type="button" id="OpenProductStockModal" class="btn btn-info" > Depo Stok İşlemleri </button>
                     </div>
                     </div> *@
 
@@ -177,7 +177,7 @@
                             <div class="col-md-3 d-flex align-items-center"></div>
                             <div class="col-md-9">
                                 <div class="d-flex gap-2 justify-content-start">
-                                    <button type="submit" class="btn btn-primary w-100 col-md-9">
+                                    <button type="submit" class="btn btn-info w-100 col-md-9">
                                         Kaydet <i class="fas fa-check"></i>
                                     </button>
                                 </div>

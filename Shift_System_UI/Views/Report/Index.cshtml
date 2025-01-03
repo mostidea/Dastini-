@@ -9,7 +9,7 @@
 
             @if (Model != null)
             {
-                <table id="ordersReportOfWarehouseTable" class="table mt-4 table-hover table-head-bg-primary">
+                <table id="ordersReportOfWarehouseTable" class="table mt-4 table-hover table-head-bg-info">
                     <thead>
                         <tr>
                             <th>Görsel</th>
@@ -33,7 +33,7 @@
                                 <td>@item.SaleDate.ToString("yyyy-MM-dd")</td>
                                 <td>@item.TotalSold</td>
                                 <td>@item.TotalSalesAmount.ToString("C")</td>
-                                <td><a class="btn btn-primary" href="#">Detay</a></td>
+                                <td><a class="btn btn-info" href="#">Detay</a></td>
                             </tr>
                         }
                     </tbody>

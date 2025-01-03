@@ -302,7 +302,7 @@ WebFont.load({
 
 //        // Edit butonu
 //        const editButton = document.createElement("button");
-//        editButton.className = "btn btn-primary mr-2";
+//        editButton.className = "btn btn-info mr-2";
 //        editButton.innerHTML = '<i class="fas fa-edit"></i>';
 //        editButton.onclick = function () {
 //            editRow(item.id, editUrl); // Dinamik editUrl kullan
@@ -554,7 +554,7 @@ WebFont.load({
 //                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
 //                  Close
 //                </button>
-//                <button type="button" class="btn btn-primary" id="saveChangesButton">Save changes</button>
+//                <button type="button" class="btn btn-info" id="saveChangesButton">Save changes</button>
 //              </div>
 //            </div>
 //          </div>

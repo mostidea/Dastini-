@@ -107,7 +107,7 @@ function renderTable(data) {
                 <td class="align-middle">${new Date(row.createdDate).toLocaleDateString()}</td>
                 <td class="align-middle">
                     <div class="d-flex">
-                        <button class="btn btn-primary btn-icon" onclick="editShift('${row.id}')">
+                        <button class="btn btn-info btn-icon" onclick="editShift('${row.id}')">
                             <i class="fas fa-pen"></i>
                         </button> 
                         &nbsp; 
