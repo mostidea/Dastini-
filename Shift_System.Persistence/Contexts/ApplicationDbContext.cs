@@ -18,10 +18,12 @@ namespace Shift_System.Persistence.Contexts
             _dispatcher = dispatcher;
         }
 
+        public DbSet<Banner> Banners => Set<Banner>();
+        public DbSet<Slider> Sliders => Set<Slider>();
         public DbSet<WebSiteSetting> WebSiteSettings => Set<WebSiteSetting>();
+
         public DbSet<ModulePackage> ModulePackages => Set<ModulePackage>();
         public DbSet<ModuleOfUser> ModuleOfUsers => Set<ModuleOfUser>();
-
 
         public DbSet<SmsOTP> SmsOTPs => Set<SmsOTP>();
         public DbSet<ShiftList> ShiftLists => Set<ShiftList>();
@@ -50,6 +52,12 @@ namespace Shift_System.Persistence.Contexts
         {
             modelBuilder.HasAnnotation("Relational:Collation", "Turkish_CI_AS");
             //////////////////////////////////////////////////////////////////////////////////
+            modelBuilder.Entity<Slider>()
+                  .HasOne(s => s.Banner)
+                  .WithMany(b => b.Sliders)
+                  .HasForeignKey(s => s.BannerId)
+                  .OnDelete(DeleteBehavior.SetNull); // Nullable 
+                                                     //////////////////////////////////////////////////////////////////////////////////
 
             // UsersOfModule ile AppUser arasındaki ilişki
             modelBuilder.Entity<ModuleOfUser>()

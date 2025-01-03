@@ -1,0 +1,10 @@
+﻿@using Shift_System.Domain.Entities.Tables
+@model IEnumerable<Banner>
+
+@foreach (var item in Model)
+{
+
+    <p>       @item.Name      </p>
+    <p>       @item.PageUrl      </p>
+
+}
