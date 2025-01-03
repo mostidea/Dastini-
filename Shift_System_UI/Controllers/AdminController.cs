@@ -380,6 +380,16 @@ namespace Shift_System_UI.Controllers
             return View(await _DbContext.WebSiteSettings.ToListAsync());
         }
 
+        [Authorize(Roles = "SuperAdmin")]
+        [HttpGet]
+        public async Task<IActionResult> WebSiteSettingSave(Guid id, string value)
+        {
+            var findData = await _DbContext.WebSiteSettings.FindAsync(id);
+            findData.Value = value;
+            _DbContext.Update(findData);
+            await _DbContext.SaveChangesAsync();
+            return Json(true);
+        }
 
         [HttpPost]
         public async Task<IActionResult> SendSingleEmail(string emailAddress, string subject, string content)
