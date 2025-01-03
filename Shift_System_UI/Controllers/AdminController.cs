@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json.Linq;
 using Shift_System.Application.DTOs.Email;
 using Shift_System.Application.Interfaces;
@@ -17,7 +18,7 @@ namespace Shift_System_UI.Controllers
     {
         private readonly UserManager<AppUser> _userManager;
         private readonly RoleManager<IdentityRole> _roleManager;
-        private readonly ApplicationDbContext _dbContext;
+        private readonly ApplicationDbContext _DbContext;
         private readonly IEmailService _emailService;
         private readonly IConfiguration _configuration;
         private readonly ISmsService _SmsService;
@@ -32,7 +33,7 @@ namespace Shift_System_UI.Controllers
         {
             _userManager = userManager;
             _roleManager = roleManager;
-            _dbContext = dbContext;
+            _DbContext = dbContext;
             _emailService = emailService;
             _configuration = configuration;
             _env = env;
@@ -194,9 +195,9 @@ namespace Shift_System_UI.Controllers
             try
             {
                 var superadmin = _userManager.GetUserAsync(User).Result?.Id;
-                var userRoles = _dbContext.UserRoles.Where(x => x.UserId != superadmin).ToList();
-                _dbContext.UserRoles.RemoveRange(userRoles);
-                _dbContext.SaveChanges();
+                var userRoles = _DbContext.UserRoles.Where(x => x.UserId != superadmin).ToList();
+                _DbContext.UserRoles.RemoveRange(userRoles);
+                _DbContext.SaveChanges();
                 return Json(new { success = true, message = Messages.All_User_Roles_Deleted });
             }
             catch (Exception ex)
@@ -212,12 +213,12 @@ namespace Shift_System_UI.Controllers
             try
             {
                 var superadmin = _userManager.GetUserAsync(User).Result?.UserName;
-                var users = _dbContext.Users.Where(x => x.UserName != superadmin).ToList();
+                var users = _DbContext.Users.Where(x => x.UserName != superadmin).ToList();
                 foreach (var user in users)
                 {
                     user.Status = false;
                 }
-                _dbContext.SaveChanges();
+                _DbContext.SaveChanges();
                 return Json(new { success = true, message = Messages.All_Users_DeActive });
             }
             catch (Exception ex)
@@ -242,7 +243,7 @@ namespace Shift_System_UI.Controllers
         public JsonResult GetUsersWithoutCreatedBy()
         {
             var superadmin = _userManager.GetUserAsync(User).Result?.UserName;
-            var users = _dbContext.Users
+            var users = _DbContext.Users
                 .Where(u => u.CreatedBy == null && u.UserName != superadmin)
                 .Select(u => new { u.Id, u.UserName })
                 .ToList();
@@ -255,11 +256,11 @@ namespace Shift_System_UI.Controllers
         {
             try
             {
-                var targetUser = _dbContext.Users.FirstOrDefault(u => u.Id == targetUserId);
+                var targetUser = _DbContext.Users.FirstOrDefault(u => u.Id == targetUserId);
                 if (targetUser != null)
                 {
                     targetUser.CreatedBy = Guid.Parse(adminUserId);
-                    _dbContext.SaveChanges();
+                    _DbContext.SaveChanges();
                     return Json(new { success = true, message = Messages.Assign_Success_To_Admin });
                 }
                 else
@@ -372,6 +373,12 @@ namespace Shift_System_UI.Controllers
 
 
 
+        [Authorize(Roles = "SuperAdmin")]
+        [HttpGet]
+        public async Task<IActionResult> WebSiteSettings()
+        {
+            return View(await _DbContext.WebSiteSettings.ToListAsync());
+        }
 
 
         [HttpPost]

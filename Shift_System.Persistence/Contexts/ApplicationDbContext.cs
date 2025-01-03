@@ -18,6 +18,7 @@ namespace Shift_System.Persistence.Contexts
             _dispatcher = dispatcher;
         }
 
+        public DbSet<WebSiteSetting> WebSiteSettings => Set<WebSiteSetting>();
         public DbSet<ModulePackage> ModulePackages => Set<ModulePackage>();
         public DbSet<ModuleOfUser> ModuleOfUsers => Set<ModuleOfUser>();
 

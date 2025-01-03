@@ -1,0 +1,47 @@
+﻿@using Shift_System.Domain.Entities.Tables
+@model IEnumerable<WebSiteSetting>
+
+<div class="card shadow-lg rounded-4">
+    <div class="card-header text-white d-flex justify-content-between align-items-center">
+        <h5 class="card-title mb-0">Web Site Ayarları <i class="fas fa-cog"></i></h5>
+    </div>
+    <div class="card-body">
+
+        <div class="table-responsive">
+            <table id="Table454535353" class="table mt-4 table-hover table-head-bg-primary">
+                <thead>
+                    <tr>
+                        @*  <th>     </th>
+                        <th>    </th>
+                        <th> </th> *@
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        @foreach (var item in Model.Where(x => x.Name == "logo"))
+                        {
+                            <tr>
+                                <td> @item.Name  </td>
+                                <td>
+                                    <img src="@Url.Content(item.Value)" width="200" height="80" />
+                                </td>
+                                @*     <td>  <input type="text" hidden class="form-control col-lg-12" value="@item.Value" />  </td> *@
+                                <td> <input type="file" class="btn btn-primary" href="/Admin/WebSiteSettings/@item.Id" />   </td>
+                                <td> <a class="btn btn-success" href="/Admin/WebSiteSettings/@item.Id">Kaydet <i class="fas fa-check"> </i> </a> </td>
+                            </tr>
+                        }
+                        @foreach (var item in Model.Where(x => x.Name != "logo"))
+                        {
+                            <tr>
+                                <td> @item.Name  </td>
+                                <td>  <input type="text" class="form-control" value="@item.Value" />  </td>
+                                <td> <a class="btn btn-success" href="/Admin/WebSiteSettings/@item.Id">Kaydet <i class="fas fa-check"> </i> </a> </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

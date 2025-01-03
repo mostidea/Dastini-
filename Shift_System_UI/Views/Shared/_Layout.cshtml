@@ -35,7 +35,9 @@
 <html lang="en">
 <head>
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <title>Clean Architecture </title>
+    @* <title>Clean Architecture </title> *@
+    <title>        @await Component.InvokeAsync("HeaderTitle")     </title>
+
     <meta content="width=device-width, initial-scale=1.0, shrink-to-fit=no" name="viewport" />
     <link rel="icon" href="~/tema/assets/img/kaiadmin/favicon.ico" type="image/x-icon" />
 
@@ -236,7 +238,13 @@
                             <li class="nav-item">
                                 <a id="apiBtn" href="/Admin/Settings/">
                                     <i class="fas fa-cog"></i>
-                                    <p>Ayarlar</p>
+                                    <p>Genel Ayarlar</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a id="apiBtn" href="/Admin/WebSiteSettings/">
+                                    <i class="fas fa-cog"></i>
+                                    <p>Web Site Ayarları</p>
                                 </a>
                             </li>
                         }
