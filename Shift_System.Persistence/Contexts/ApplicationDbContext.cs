@@ -53,11 +53,10 @@ namespace Shift_System.Persistence.Contexts
             modelBuilder.HasAnnotation("Relational:Collation", "Turkish_CI_AS");
             //////////////////////////////////////////////////////////////////////////////////
             modelBuilder.Entity<Slider>()
-                  .HasOne(s => s.Banner)
-                  .WithMany(b => b.Sliders)
-                  .HasForeignKey(s => s.BannerId)
-                  .OnDelete(DeleteBehavior.SetNull); // Nullable 
-                                                     //////////////////////////////////////////////////////////////////////////////////
+          .HasOne(s => s.Banner)
+          .WithMany(b => b.Sliders)
+          .HasForeignKey(s => s.BannerId)
+          .OnDelete(DeleteBehavior.Cascade); // Cascade davranışı
 
             // UsersOfModule ile AppUser arasındaki ilişki
             modelBuilder.Entity<ModuleOfUser>()
