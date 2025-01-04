@@ -7,22 +7,18 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="NewFolder\**" />
     <Compile Remove="wwwroot\Tema2\**" />
     <Compile Remove="wwwroot\Tema\charts\**" />
     <Compile Remove="wwwroot\Tema\forms\**" />
     <Compile Remove="wwwroot\Tema\tables\**" />
-    <Content Remove="NewFolder\**" />
     <Content Remove="wwwroot\Tema2\**" />
     <Content Remove="wwwroot\Tema\charts\**" />
     <Content Remove="wwwroot\Tema\forms\**" />
     <Content Remove="wwwroot\Tema\tables\**" />
-    <EmbeddedResource Remove="NewFolder\**" />
     <EmbeddedResource Remove="wwwroot\Tema2\**" />
     <EmbeddedResource Remove="wwwroot\Tema\charts\**" />
     <EmbeddedResource Remove="wwwroot\Tema\forms\**" />
     <EmbeddedResource Remove="wwwroot\Tema\tables\**" />
-    <None Remove="NewFolder\**" />
     <None Remove="wwwroot\Tema2\**" />
     <None Remove="wwwroot\Tema\charts\**" />
     <None Remove="wwwroot\Tema\forms\**" />

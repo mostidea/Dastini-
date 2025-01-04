@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Shift_System.Application.Interfaces;
-using Shift_System.Application.Interfaces.Repositories;
+using Shift_System.Application.Repositories;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Shared.Helpers;

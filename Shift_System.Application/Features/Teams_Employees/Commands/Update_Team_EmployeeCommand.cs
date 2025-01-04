@@ -1,7 +1,7 @@
 ﻿using AutoMapper;
 using MediatR;
 using Shift_System.Application.Features.Teams_Employees.Events;
-using Shift_System.Application.Interfaces.Repositories;
+using Shift_System.Application.Repositories;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Shared.Helpers;
 

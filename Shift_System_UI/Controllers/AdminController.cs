@@ -9,6 +9,7 @@ using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Persistence.Contexts;
 using Shift_System.Shared.Helpers;
+using Shift_System_UI.Services;
 using System.Security.AccessControl;
 
 namespace Shift_System_UI.Controllers
@@ -28,8 +29,9 @@ namespace Shift_System_UI.Controllers
         private readonly IUserEditRoleService _UserEditRoleService;
         private readonly IUserManagementService _UserManagementService;
         private readonly IUserRoleService _UserRoleService;
+        private readonly WebSiteSettingService _WebSiteSettingService;
         public AdminController(UserManager<AppUser> userManager, RoleManager<IdentityRole> roleManager, ApplicationDbContext dbContext, IEmailService emailService,
-    IConfiguration configuration, IWebHostEnvironment env, ISmsService smsService, IRoleAssignmentService roleAssignmentService, IUserCreateService userCreateService, IUserEditRoleService userEditRoleService, IUserManagementService userManagementService, IUserRoleService userRoleService)
+    IConfiguration configuration, IWebHostEnvironment env, ISmsService smsService, IRoleAssignmentService roleAssignmentService, IUserCreateService userCreateService, IUserEditRoleService userEditRoleService, IUserManagementService userManagementService, IUserRoleService userRoleService, WebSiteSettingService webSiteSettingService)
         {
             _userManager = userManager;
             _roleManager = roleManager;
@@ -43,6 +45,7 @@ namespace Shift_System_UI.Controllers
             _UserEditRoleService = userEditRoleService;
             _UserManagementService = userManagementService;
             _UserRoleService = userRoleService;
+            _WebSiteSettingService = webSiteSettingService;
         }
 
         [HttpGet]
@@ -381,15 +384,19 @@ namespace Shift_System_UI.Controllers
         }
 
         [Authorize(Roles = "SuperAdmin")]
-        [HttpGet]
-        public async Task<IActionResult> WebSiteSettingSave(Guid id, string value)
+        [HttpPost]
+        public async Task<IActionResult> WebSiteSettingSave(Guid id, string value, IFormFile? file)
         {
-            var findData = await _DbContext.WebSiteSettings.FindAsync(id);
-            findData.Value = value;
-            _DbContext.Update(findData);
-            await _DbContext.SaveChangesAsync();
-            return Json(true);
+            var result = await _WebSiteSettingService.UpdateSettingAsync(id, value, file);
+            if (result.Success)
+            {
+                return Json(new { success = true, message = result.Message });
+            }
+            return Json(new { success = false, message = result.Message });
         }
+
+
+
 
         [HttpPost]
         public async Task<IActionResult> SendSingleEmail(string emailAddress, string subject, string content)

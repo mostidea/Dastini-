@@ -3,7 +3,7 @@ using AutoMapper.QueryableExtensions;
 using MediatR;
 using Microsoft.Extensions.Configuration;
 using Shift_System.Application.Extensions;
-using Shift_System.Application.Interfaces.Repositories;
+using Shift_System.Application.Repositories;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Shared.Helpers;
 

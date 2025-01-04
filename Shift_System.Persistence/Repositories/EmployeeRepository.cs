@@ -1,5 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Shift_System.Application.Interfaces.Repositories;
+using Shift_System.Application.Repositories;
 using Shift_System.Domain.Entities.Tables;
 
 namespace Shift_System.Persistence.Repositories

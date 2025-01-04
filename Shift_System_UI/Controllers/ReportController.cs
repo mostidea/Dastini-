@@ -18,6 +18,15 @@ namespace Shift_System_UI.Controllers
             _salesReportService = salesReportService;
         }
 
+
+
+
+
+
+
+
+
+
         [HttpGet]
         public async Task<IActionResult> Index()
         {

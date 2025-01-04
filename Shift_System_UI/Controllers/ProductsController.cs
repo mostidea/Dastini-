@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Shift_System.Application.Features.Products.Commands;
 using Shift_System.Application.Features.Products.Queries;
-using Shift_System.Application.Interfaces.Repositories;
+using Shift_System.Application.Repositories;
 using Shift_System.Domain.Entities.Tables;
 
 namespace Shift_System_UI.Controllers

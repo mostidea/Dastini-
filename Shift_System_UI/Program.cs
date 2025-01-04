@@ -4,6 +4,7 @@ using Shift_System.Application.Extensions;
 using Shift_System.Infrastructure.Extensions;
 using Shift_System.Infrastructure.Services;
 using Shift_System.Persistence.Extensions;
+using Shift_System_UI.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -21,6 +22,7 @@ builder.Services.AddHttpClient("ApiClient", client =>
 });
 
 builder.Services.AddScoped<ApiService>();
+builder.Services.AddScoped<WebSiteSettingService>();
 // HttpContextAccessor ve Session servisini ekleyin
 builder.Services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
 builder.Services.AddSession(options =>

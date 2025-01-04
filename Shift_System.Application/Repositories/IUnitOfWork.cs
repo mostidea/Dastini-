@@ -1,6 +1,6 @@
 ﻿using Shift_System.Domain.Common;
 
-namespace Shift_System.Application.Interfaces.Repositories
+namespace Shift_System.Application.Repositories
 {
     public interface IUnitOfWork : IDisposable
     {

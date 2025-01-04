@@ -92,15 +92,15 @@
                              height="65" />
                     </a>
                     @*   <div class="nav-toggle">
-                        <button class="btn btn-toggle toggle-sidebar">
-                            <i class="gg-menu-right"></i>
-                        </button>
-                        <button class="btn btn-toggle sidenav-toggler">
-                            <i class="gg-menu-left"></i>
-                        </button>
+                    <button class="btn btn-toggle toggle-sidebar">
+                    <i class="gg-menu-right"></i>
+                    </button>
+                    <button class="btn btn-toggle sidenav-toggler">
+                    <i class="gg-menu-left"></i>
+                    </button>
                     </div>
                     <button class="topbar-toggler more">
-                        <i class="gg-more-vertical-alt"></i>
+                    <i class="gg-more-vertical-alt"></i>
                     </button> *@
                 </div>
                 <!-- End Logo Header -->
@@ -111,27 +111,27 @@
                 <div class="sidebar-content">
                     <ul class="nav nav-primary">
                         @*    <li class="nav-item active">
-                            <a data-bs-toggle="collapse" href="#dashboard" class="collapsed" aria-expanded="false">
-                                <i class="fas fa-home"></i>
-                                <p>Servisler</p>
-                                <span class="caret"></span>
-                            </a>
-                            <div class="collapse" id="dashboard">
-                                <ul class="nav nav-collapse">
-                                    <li>
-                                        <a href="/Home/Deneme/">
-                                            <span class="sub-item"> Takımlar</span>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </div>
+                        <a data-bs-toggle="collapse" href="#dashboard" class="collapsed" aria-expanded="false">
+                        <i class="fas fa-home"></i>
+                        <p>Servisler</p>
+                        <span class="caret"></span>
+                        </a>
+                        <div class="collapse" id="dashboard">
+                        <ul class="nav nav-collapse">
+                        <li>
+                        <a href="/Home/Deneme/">
+                        <span class="sub-item"> Takımlar</span>
+                        </a>
+                        </li>
+                        </ul>
+                        </div>
                         </li> *@
 
                         @*    <li class="nav-section">
-                            <span class="sidebar-mini-icon">
-                                <i class="fa fa-ellipsis-h"></i>
-                            </span>
-                            <h4 class="text-section">MENÜ </h4>
+                        <span class="sidebar-mini-icon">
+                        <i class="fa fa-ellipsis-h"></i>
+                        </span>
+                        <h4 class="text-section">MENÜ </h4>
                         </li> *@
 
                         <li class="nav-item">
@@ -142,25 +142,25 @@
                         </li>
 
                         @*    <li class="nav-item">
-                            <a id="apiBtn" href="#">
-                                <i class="fas fa-link"></i>
-                                <p>Servise Bağlan </p>
-                                <span class="badge badge-secondary"> *  </span>
-                            </a>
+                        <a id="apiBtn" href="#">
+                        <i class="fas fa-link"></i>
+                        <p>Servise Bağlan </p>
+                        <span class="badge badge-secondary"> *  </span>
+                        </a>
                         </li> *@
 
                         @*   <li class="nav-item">
-                            <a   href="/Home/Index/">
-                                <i class="fas fa-infinity"></i>
-                                <p>Deneme</p>
-                            </a>
+                        <a   href="/Home/Index/">
+                        <i class="fas fa-infinity"></i>
+                        <p>Deneme</p>
+                        </a>
                         </li> *@
 
                         @*   <li class="nav-item">
-                            <a  href="">
-                                <i class="fas fa-money-bill-wave"></i>
-                                <p>Ödeme Yap</p>
-                            </a>
+                        <a  href="">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <p>Ödeme Yap</p>
+                        </a>
                         </li> *@
 
                         <li class="nav-item">
@@ -169,7 +169,12 @@
                                 <p>Sepetim</p>
                             </a>
                         </li>
-
+                        <li class="nav-item">
+                            <a href="/LiveSupport/Index/">
+                                <i class="fas fa-microphone"></i>
+                                <p>Canlı Destek</p>
+                            </a>
+                        </li>
 
                         <li class="nav-item">
                             <a href="/Home/Profile/">
@@ -189,9 +194,16 @@
                             </li>
 
                             <li class="nav-item">
+                                <a href="/Orders/ListFromMarket/">
+                                    <i class="fas fa-store"></i>
+                                    <p> Mağaza Siparişleri </p>
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
                                 <a href="/Orders/List/">
                                     <i class="fas fa-receipt"></i>
-                                    <p> Siparişler </p>
+                                    <p> Siparişlerim </p>
                                 </a>
                             </li>
                             <li class="nav-item">
@@ -209,7 +221,7 @@
                             <li class="nav-item">
                                 <a href="/Warehouse/Index/">
                                     <i class="fas fa-building"></i>
-                                    <p>Depolar</p>
+                                    <p>Mağazalar</p>
                                 </a>
                             </li>
                             <li class="nav-item">
@@ -228,7 +240,7 @@
 
                         @if (isSuperAdmin)
                         {
-                          
+
                             <li class="nav-item">
                                 <a href="/BannerSlider/Index/">
                                     <i class="fas fa-image"></i>

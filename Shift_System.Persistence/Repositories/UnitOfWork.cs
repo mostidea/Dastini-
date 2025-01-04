@@ -1,4 +1,4 @@
-﻿using Shift_System.Application.Interfaces.Repositories;
+﻿using Shift_System.Application.Repositories;
 using Shift_System.Domain.Common;
 using Shift_System.Persistence.Contexts;
 using System.Collections;

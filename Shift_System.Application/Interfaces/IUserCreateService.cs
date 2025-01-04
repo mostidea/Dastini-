@@ -9,6 +9,7 @@ namespace Shift_System.Application.Interfaces
     {
         Task<(bool Success, string Message)> CreateUserAsync(CreateUserViewModel model, string currentUsername, string currentUserId);
     }
+
     public class UserCreateService : IUserCreateService
     {
         private readonly UserManager<AppUser> _UserManager;

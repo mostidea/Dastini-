@@ -1,7 +1,7 @@
 ﻿using Shift_System.Domain.Common.Interfaces;
 using System.Linq.Expressions;
 
-namespace Shift_System.Application.Interfaces.Repositories
+namespace Shift_System.Application.Repositories
 {
     public interface IGenericRepository<T> where T : class, IEntity
     {

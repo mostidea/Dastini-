@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 using Shift_System.Application.Features.Orders.Commands;
 using Shift_System.Application.Features.Shifts.Commands;
 using Shift_System.Application.Features.Shifts.Queries;
-using Shift_System.Application.Interfaces.Repositories;
+using Shift_System.Application.Repositories;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Shared.Helpers;

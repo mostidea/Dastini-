@@ -1,0 +1,6 @@
+﻿-her mağaza aslında 1 depo. ve ana depo var.
+-kullanıcı sipariş verince en yakın mağazanın siparişine düşecek.
+-mağaza bu siparişi durumunu onaylayabilr ve reddebilir.
+-Eğer mağaza siparişi reddederse merkez depo ekranına düşecek ve oradan kargolanacak.
+-ödeme, kargo gibi işlemler her mağaza için modüler yapıda olacak ve kayıt altına alınacak.
+-

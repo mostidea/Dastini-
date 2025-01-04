@@ -4,7 +4,8 @@ namespace Shift_System.Domain.Entities.Tables
 {
     public class Product : BaseAuditableEntity
     {
-
+        public bool Approved { get; set; }
+        public int? Discount { get; set; } = 0;
         public float Price { get; set; }
 
         // SubCategory ile ilişki
