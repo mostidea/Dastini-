@@ -7,9 +7,6 @@ using Shift_System.Persistence.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// appsettings.json'daki WebProjectEnabled deðerini okuma
-var webProjectEnabled = builder.Configuration.GetValue<bool>("WebProjectEnabled");
-
 // IHttpContextAccessor ekleyin
 builder.Services.AddHttpContextAccessor();
 
@@ -23,6 +20,7 @@ builder.Services.AddHttpClient("ApiClient", client =>
     // her bir istek öncesinde token'ý eklemek daha doðru olur
 });
 
+builder.Services.AddScoped<ApiService>();
 // HttpContextAccessor ve Session servisini ekleyin
 builder.Services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
 builder.Services.AddSession(options =>
@@ -32,8 +30,6 @@ builder.Services.AddSession(options =>
     options.Cookie.IsEssential = true; // GDPR uyumluluðu için gerekli
     options.Cookie.SecurePolicy = CookieSecurePolicy.None; // Sadece HTTPS üzerinden gönder
 });
-
-builder.Services.AddScoped<ApiService>();
 
 // Add services to the container with authentication and authorization settings.
 builder.Services.AddControllersWithViews(config =>
@@ -61,21 +57,6 @@ builder.Services.ConfigureApplicationCookie(options =>
 });
 
 var app = builder.Build();
-
-//Eðer deðer true ise çalýþacak false ise sayfa yönlendirmesi yapacak ve hiçbir yere eriþemeyecek.
-// Eðer WebProjectEnabled false ise, özel sayfaya yönlendir
-//if (!webProjectEnabled)
-//{
-//    app.Use(async (context, next) =>
-//    {
-//        if (!context.Request.Path.StartsWithSegments("/Auth/PageCare"))
-//        {
-//            context.Response.Redirect("/Auth/PageCare/");
-//            return;
-//        }
-//        await next();
-//    });
-//}
 
 using (var scope = app.Services.CreateScope())
 {
