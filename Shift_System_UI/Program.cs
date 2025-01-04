@@ -23,6 +23,7 @@ builder.Services.AddHttpClient("ApiClient", client =>
 
 builder.Services.AddScoped<ApiService>();
 builder.Services.AddScoped<WebSiteSettingService>();
+
 // HttpContextAccessor ve Session servisini ekleyin
 builder.Services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
 builder.Services.AddSession(options =>
