@@ -380,8 +380,21 @@ namespace Shift_System_UI.Controllers
         [HttpGet]
         public async Task<IActionResult> WebSiteSettings()
         {
+            var defaultSettings = new List<WebSiteSetting>
+    {
+        new WebSiteSetting { Name = "Logo" },
+        new WebSiteSetting { Name = "Başlık", }
+    };
+            foreach (var setting in defaultSettings)
+            {
+                if (!await _DbContext.WebSiteSettings.AnyAsync(x => x.Name == setting.Name))
+                    await _DbContext.AddAsync(setting);
+            }
+            await _DbContext.SaveChangesAsync();
             return View(await _DbContext.WebSiteSettings.ToListAsync());
         }
+
+
 
         [Authorize(Roles = "SuperAdmin")]
         [HttpPost]

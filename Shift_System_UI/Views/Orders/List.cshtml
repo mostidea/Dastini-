@@ -12,7 +12,7 @@
 
 <div class="card shadow-lg rounded-4">
     <div class="card-header text-white d-flex justify-content-between align-items-center">
-        <h5 class="card-title mb-0">Siparişler <i class="fas fa-receipt"></i>   </h5>
+        <h5 class="card-title mb-0"> <i class="fas fa-receipt"></i> Siparişler  </h5>
     </div>
     <div class="card-body">
 
@@ -43,16 +43,16 @@
                         @if (order.Status)
                         {
                             <div class="text-success d-flex align-items-center">
-                                <strong>Tamamlandı  </strong>   <i class="fa fa-check me-2"></i> &nbsp;
+                                <i class="fa fa-check me-2"></i>  &nbsp; <strong>Tamamlandı  </strong>
                             </div>
                             <div class="text-success d-flex align-items-center">
-                                <button type="submit" class="btn btn-info">Tekrarla <i class="fas fa-redo"></i></button>
+                                <button type="submit" class="btn btn-info"> <i class="fas fa-redo"></i> Tekrarla </button>
                             </div>
                         }
                         else
                         {
                             <div class="text-warning d-flex align-items-center">
-                                <strong>Devam Ediyor</strong>  <i class="fa fa-hourglass-start" aria-hidden="true"></i>
+                                <i class="fa fa-hourglass-start" aria-hidden="true"></i> <strong>Devam Ediyor</strong>
                             </div>
                         }
                     </div>

@@ -14,7 +14,7 @@ namespace Shift_System_UI.Views.Shared.Components.HeaderTitle
         }
         public async Task<IViewComponentResult> InvokeAsync()
         {
-            var preference = await _DbContext.WebSiteSettings.FirstOrDefaultAsync(p => p.Name == "baslik");
+            var preference = await _DbContext.WebSiteSettings.FirstOrDefaultAsync(p => p.Name == "Başlık");
             var title = preference?.Value ?? "Proje Başlık";
             return View("Default", title);
         }
