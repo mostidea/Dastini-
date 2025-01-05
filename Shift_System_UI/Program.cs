@@ -64,17 +64,7 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
-    try
-    {
-        // Rolleri ve SuperAdmin'i kontrol et ve oluþtur
-        await RoleAndUserInitialization.InitializeRolesAndSuperAdminAsync(services, builder.Configuration);
-    }
-    catch (Exception ex)
-    {
-        // Eðer hata oluþursa logla
-        var logger = services.GetRequiredService<ILogger<Program>>();
-        logger.LogError(ex, "An error occurred while initializing roles and super admin.");
-    }
+    await RoleAndUserInitialization.InitializeRolesAndSuperAdminAsync(services, builder.Configuration);
 }
 
 // Configure the HTTP request pipeline.

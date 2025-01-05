@@ -39,7 +39,9 @@
     <title>        @await Component.InvokeAsync("HeaderTitle")     </title>
 
     <meta content="width=device-width, initial-scale=1.0, shrink-to-fit=no" name="viewport" />
-    <link rel="icon" href="~/tema/assets/img/kaiadmin/favicon.ico" type="image/x-icon" />
+    @* <link rel="icon" href="~/tema/assets/img/kaiadmin/favicon.ico" type="image/x-icon" /> *@
+    <link rel="icon" href="@await Component.InvokeAsync("SiteLogo")" type="image/x-icon" />
+
 
     <link rel="stylesheet" href="~/tema/assets/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/tema/assets/css/plugins.min.css" />
@@ -169,12 +171,7 @@
                                 <p>Sepetim</p>
                             </a>
                         </li>
-                        <li class="nav-item">
-                            <a href="/LiveSupport/Index/">
-                                <i class="fas fa-microphone"></i>
-                                <p>Canlı Destek</p>
-                            </a>
-                        </li>
+
 
                         <li class="nav-item">
                             <a href="/Home/Profile/">
@@ -210,12 +207,6 @@
                                 <a href="/Report/Index/">
                                     <i class="fas fa-chart-bar"></i>
                                     <p>Raporlar</p>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a href="#">
-                                    <i class="fas fa-pen-nib"></i>
-                                    <p>Talep & Şikayet</p>
                                 </a>
                             </li>
                             <li class="nav-item">
@@ -276,7 +267,18 @@
                                 </a>
                             </li>
                         }
-
+                        <li class="nav-item">
+                            <a href="#">
+                                <i class="fas fa-pen-nib"></i>
+                                <p>Talep & Şikayet</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/LiveSupport/Index/">
+                                <i class="fas fa-microphone"></i>
+                                <p>Canlı Destek</p>
+                            </a>
+                        </li>
                         <li class="nav-item">
                             <a href="#">
                                 <i class="fas fa-hands-helping"></i>
@@ -367,31 +369,31 @@
                 </div>
             </div>
 
-            <footer class="footer">
-                <div class="container-fluid d-flex justify-content-between">
-                    <nav class="pull-left">
-                        <ul class="nav">
-                            <li class="nav-item">
-                                <a class="nav-link" href="http://www.themekita.com">ThemeKita</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="#"> Help </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="#"> Licenses </a>
-                            </li>
-                        </ul>
-                    </nav>
-                    <div class="copyright">
-                        2024, made with <i class="fa fa-heart heart text-danger"></i> by
-                        <a href="http://www.themekita.com">ThemeKita</a>
-                    </div>
-                    <div>
-                        Distributed by
-                        <a target="_blank" href="https://themewagon.com/">ThemeWagon</a>.
-                    </div>
-                </div>
-            </footer>
+            @*     <footer class="footer">
+            <div class="container-fluid d-flex justify-content-between">
+            <nav class="pull-left">
+            <ul class="nav">
+            <li class="nav-item">
+            <a class="nav-link" href="http://www.themekita.com">ThemeKita</a>
+            </li>
+            <li class="nav-item">
+            <a class="nav-link" href="#"> Help </a>
+            </li>
+            <li class="nav-item">
+            <a class="nav-link" href="#"> Licenses </a>
+            </li>
+            </ul>
+            </nav>
+            <div class="copyright">
+            2024, made with <i class="fa fa-heart heart text-danger"></i> by
+            <a href="http://www.themekita.com">ThemeKita</a>
+            </div>
+            <div>
+            Distributed by
+            <a target="_blank" href="https://themewagon.com/">ThemeWagon</a>.
+            </div>
+            </div>
+            </footer> *@
         </div>
 
     </div>
