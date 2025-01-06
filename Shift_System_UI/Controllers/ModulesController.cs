@@ -65,6 +65,20 @@ namespace Shift_System_UI.Controllers
             return Json(new { success = true, message = Messages.Added_Success_TR });
         }
 
+
+        [HttpPost]
+        public async Task<IActionResult> AddAssign(AssignModuleDto moduleDto)
+        {
+            var _data = new ModuleOfUser
+            {
+                UserId = moduleDto.UserId,
+                ModulePackageId = moduleDto.ModuleId,
+            };
+            await _DbContext.AddAsync(_data);
+            await _DbContext.SaveChangesAsync();
+            return Json(new { success = true, message = Messages.Updated_Success_TR });
+        }
+
         [HttpGet]
         public async Task<IActionResult> DeleteAssign(Guid id)
         {
