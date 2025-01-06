@@ -1,9 +1,152 @@
-﻿<div class="card shadow-lg rounded-4">
+﻿@using Shift_System.Domain.Entities.Tables
+@model IEnumerable<ModulePackage>
+
+<div class="card shadow-lg rounded-4">
     <div class="card-header text-white d-flex justify-content-between align-items-center">
         <h5 class="card-title mb-0">
-            <i class="fas fa-code-branch"></i> Modüller ve Mağazalar
+            <i class="fas fa-code-branch"></i> Modüller
         </h5>
     </div>
 
     <div class="card-body">
-</div> </div>
+
+        <div class="row g-3 align-items-center mb-4">
+            <div class="col-md-5 d-flex align-items-center">
+                <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#addModuleModal">
+                    <i class="fas fa-plus-circle"></i> Modül Ekle
+                </button>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table id="modulesTable" class="table mt-4 table-hover table-head-bg-info">
+                <thead>
+                    <tr>
+                        <th>Modül Adı</th>
+                        <th>Durum</th>
+                        <th>SİLİNDİ Mİ?</th>
+                        <th>AÇIKLAMA</th>
+                        <th>Oluşturulma TARİHİ</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <tr class="text-center">
+                                <td> @item.Name </td>
+                                <td> @item.Status </td>
+                                <td> @item.IsDeleted </td>
+                                <td> @item.Description </td>
+                                <td> @item.CreatedDate </td>
+                                <td>
+                                    <div class="btn-group" role="group">
+                                        <a type="button" class="btn btn-info me-2" href="#">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <button type="button" disabled class="btn btn-secondary">
+                                            <i class="fas fa-trash-alt"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr> Kayıt bulunamadı </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+<div class="card shadow-lg rounded-4">
+    <div class="card-header text-white d-flex justify-content-between align-items-center">
+        <h5 class="card-title mb-0">
+            <i class="fas fa-store"></i> Modüle Sahip Mağazalar
+        </h5>
+    </div>
+
+    <div class="card-body">
+
+        <div class="row g-3 align-items-center mb-4">
+            <div class="col-md-5 d-flex align-items-center">
+                <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#addModuleModal">
+                    <i class="fas fa-plus-circle"></i> Firmaya Modül Ata
+                </button>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table id="modulesofstoreTable" class="table mt-4 table-hover table-head-bg-info">
+                <thead>
+                    <tr>
+                        <th>Mağaza</th>
+                        <th>ÖDEME ENTEGRASYON</th>
+                        <th>XML ÜRÜN ENTEGRASYON</th>
+                        <th>KARGO ENTEGRASYON</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <tr class="text-center">
+                                <td> @item.Name </td>
+                                <td>
+                                    <span style="font-size:large" class="badge @(item.Status == true ? "badge-success" : item.Status == false ? "badge-danger" : "badge-count")">
+                                        @(item.Status == true ? "Aktif" : item.Status == false ? "Pasif" : "-")
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span style="font-size:large" class="badge @(item.Status == true ? "badge-success" : item.Status == false ? "badge-danger" : "badge-count")">
+                                        @(item.Status == true ? "Aktif" : item.Status == false ? "Pasif" : "-")
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span style="font-size:large" class="badge @(item.Status == true ? "badge-success" : item.Status == false ? "badge-danger" : "badge-count")">
+                                        @(item.Status == true ? "Aktif" : item.Status == false ? "Pasif" : "-")
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <div class="btn-group" role="group">
+                                        <a type="button" class="btn btn-info me-2" href="#">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <button type="button" class="btn btn-secondary" onclick="deleteProduct('@item.Id')">
+                                            <i class="fas fa-trash-alt"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr> Kayıt bulunamadı </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script type="text/javascript">
+          $(document).ready(function () {
+           $('#modulesTable').DataTable();
+           $('#modulesofstoreTable').DataTable();
+        });
+    </script>
+}
