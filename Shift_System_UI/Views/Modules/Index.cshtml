@@ -1,5 +1,5 @@
-﻿@using Shift_System.Domain.Entities.Tables
-@model IEnumerable<ModulePackage>
+﻿@using static Shift_System_UI.Controllers.ModulesController
+@model ModulesAndAdminUsersModel
 
 <div class="card shadow-lg rounded-4">
     <div class="card-header text-white d-flex justify-content-between align-items-center">
@@ -31,9 +31,9 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @if (Model != null && Model.Any())
+                    @if (Model != null && Model.ModulePackages.Any())
                     {
-                        @foreach (var item in Model)
+                        @foreach (var item in Model.ModulePackages)
                         {
                             <tr class="text-center">
                                 <td> @item.Name </td>
@@ -76,7 +76,7 @@
 
         <div class="row g-3 align-items-center mb-4">
             <div class="col-md-5 d-flex align-items-center">
-                <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#addModuleModal">
+                <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#assignModuleModal">
                     <i class="fas fa-plus-circle"></i> Firmaya Modül Ata
                 </button>
             </div>
@@ -94,9 +94,9 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @if (Model != null && Model.Any())
+                    @if (Model != null && Model.ModulePackages.Any())
                     {
-                        @foreach (var item in Model)
+                        @foreach (var item in Model.ModulePackages)
                         {
                             <tr class="text-center">
                                 <td> @item.Name </td>
@@ -137,6 +137,85 @@
                     }
                 </tbody>
             </table>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="addModuleModal" tabindex="-1" role="dialog" aria-labelledby="addModuleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-md" role="document">
+        <div class="modal-content">
+            <div class="modal-body p-0">
+                <div class="card mb-0">
+                    <div class="card-header text-left">
+                        <h3 class="fw-bolder">  <i class="fas fa-plus-circle"></i>Modül Ekle</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="addShiftForm" role="form text-left">
+                            <label for="newShiftName">Modül Adı</label>
+                            <div class="input-group mb-3">
+                                <input type="text" class="form-control" id="newShiftName" placeholder="Modül Adı" minlength="3" required>
+                            </div>
+
+                            <label for="newShiftStatus">Durum</label>
+                            <div class="input-group mb-3">
+                                <select class="form-select" id="newShiftStatus">
+                                    <option value="true">Aktif</option>
+                                    <option value="false">Pasif</option>
+                                </select>
+                            </div>
+
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-info btn-lg w-100 mt-4 mb-0"> <i class="fas fa-check"></i>Ekle</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="assignModuleModal" tabindex="-1" role="dialog" aria-labelledby="assignModuleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-body p-0">
+                <div class="card mb-0">
+                    <div class="card-header text-left">
+                        <h3 class="fw-bolder">  <i class="fas fa-plus-circle"></i>Modül Ataması Yap</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="addShiftForm" role="form text-left">
+                            <div class="row col-lg-12">
+                                <div class="col-lg-6">
+                                    <label for="newShiftName">Modül Seçimi</label>
+                                    <select name="roleToDelete" id="roleToDelete" class="form-control" required>
+                                        <option value="">Rol Seçin</option>
+                                        @foreach (var role in Model.ModulePackages)
+                                        {
+                                            <option value="@role.Name">@role.Name</option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="col-lg-6">
+                                    <label for="newShiftName">Mağaza Seçimi</label>
+                                    <select name="roleToDelete" id="roleToDelete" class="form-control" required>
+                                        <option value="">Rol Seçin</option>
+                                        @foreach (var role in Model.AdminUsers)
+                                        {
+                                            <option value="@role.Id">@role.UserName</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-info btn-lg w-100 mt-4 mb-0"> <i class="fas fa-check"></i>Kaydet</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </div>
