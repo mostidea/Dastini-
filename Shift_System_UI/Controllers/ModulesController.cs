@@ -42,8 +42,7 @@ namespace Shift_System_UI.Controllers
                                 Id = u.Id,
                                 UserName = u.UserName,
                                 FullName = u.FullName
-                            })
-                            .ToList();
+                            }).ToList();
             var model = new ModulesAndAdminUsersModel
             {
                 ModulePackages = modulelist,
@@ -64,7 +63,6 @@ namespace Shift_System_UI.Controllers
             await _DbContext.SaveChangesAsync();
             return Json(new { success = true, message = Messages.Added_Success_TR });
         }
-
 
         [HttpPost]
         public async Task<IActionResult> AddAssign(AssignModuleDto moduleDto)
