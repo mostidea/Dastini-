@@ -25,6 +25,7 @@
         public const string Added_Failed_TR = "Kayıt sırasında hata oluştu!";
         public const string Deleted_Success_TR = "Silme işlemi başarılı!";
         public const string Deleted_Failed_TR = "Kayıt silinemedi!";
+        public const string Image_Not_Found_TR = "Görsel bulunamadı!";
         public const string Data_Not_Found_TR = "Kayıt bulunamadı!";
         public const string Invalid_TwoFactor_Code_TR = "Doğrulama kodu yanlış!";
         public const string TwoFactor_Code_Sent_TR = "Doğrulama kodu gönderildi!";

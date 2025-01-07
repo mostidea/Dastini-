@@ -1,5 +1,7 @@
-﻿@using static Shift_System_UI.Controllers.ModulesController
+﻿@using Shift_System.Shared.Helpers
+@using static Shift_System_UI.Controllers.ModulesController
 @model ModulesAndAdminUsersModel
+
 
 <div class="card shadow-lg rounded-4">
     <div class="card-header text-white d-flex justify-content-between align-items-center">
@@ -19,7 +21,7 @@
         </div>
 
         <div class="table-responsive">
-            <table id="modulesTable" class="table mt-4 table-hover table-head-bg-info">
+            <table id="modulesTable" class="table table-striped mt-4 table-hover table-head-bg-info">
                 <thead>
                     <tr>
                         <th>Modül Adı</th>
@@ -56,7 +58,7 @@
                     }
                     else
                     {
-                        <tr> Kayıt bulunamadı </tr>
+                        <tr> @Messages.Data_Not_Found_TR </tr>
                     }
                 </tbody>
             </table>
@@ -83,7 +85,7 @@
         </div>
 
         <div class="table-responsive">
-            <table id="modulesofstoreTable" class="table mt-4 table-hover table-head-bg-info">
+            <table id="modulesofstoreTable" class="table table-striped mt-4 table-hover table-head-bg-info">
                 <thead>
                     <tr>
                         <th>Mağaza</th>
@@ -133,7 +135,7 @@
                     }
                     else
                     {
-                        <tr> Kayıt bulunamadı </tr>
+                        <tr> @Messages.Data_Not_Found_TR </tr>
                     }
                 </tbody>
             </table>
@@ -191,7 +193,7 @@
                                 <div class="col-lg-6">
                                     <label for="newShiftName">Modül Seçimi</label>
                                     <select name="roleToDelete" id="roleToDelete" class="form-control" required>
-                                        <option value="">Rol Seçin</option>
+                                        <option value="">Modül Seçin</option>
                                         @foreach (var role in Model.ModulePackages)
                                         {
                                             <option value="@role.Name">@role.Name</option>
@@ -201,7 +203,7 @@
                                 <div class="col-lg-6">
                                     <label for="newShiftName">Mağaza Seçimi</label>
                                     <select name="roleToDelete" id="roleToDelete" class="form-control" required>
-                                        <option value="">Rol Seçin</option>
+                                        <option value="">Mağaza Seçin</option>
                                         @foreach (var role in Model.AdminUsers)
                                         {
                                             <option value="@role.Id">@role.UserName</option>
@@ -210,7 +212,7 @@
                                 </div>
                             </div>
                             <div class="text-center">
-                                <button type="submit" class="btn btn-info btn-lg w-100 mt-4 mb-0"> <i class="fas fa-check"></i>Kaydet</button>
+                                <button type="submit" class="btn btn-info btn-lg w-100 mt-4 mb-0"> <i class="fas fa-check"></i> Kaydet</button>
                             </div>
                         </form>
                     </div>

@@ -3,8 +3,10 @@
 @model IEnumerable<GetAllProductsDto>
 @using Shift_System.Domain.Entities.Tables
 @using Microsoft.AspNetCore.Identity
+@using Shift_System.Shared.Helpers
 @inject SignInManager<AppUser> SignInManager
 @inject UserManager<AppUser> UserManager
+
 
 @{
     // Giriş yapan kullanıcının kimlik doğrulamasını kontrol edin
@@ -156,7 +158,6 @@
     </div>
     <div class="card-body">
 
-        <!-- Ürün Ekleme Butonu -->
         <div class="row g-3 align-items-center mb-4">
             <div class="col-md-5 d-flex align-items-center">
                 <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#addProductModal">
@@ -166,7 +167,7 @@
         </div>
 
         <div class="table-responsive">
-            <table id="productsTable" class="table mt-4 table-hover table-head-bg-info">
+            <table id="productsTable" class="table table-striped mt-4 table-hover table-head-bg-info">
                 <thead>
                     <tr>
                         <th>Seç</th>
@@ -182,7 +183,6 @@
                         }
                         <th>SİLİNDİ Mİ?</th>
 
-                        @* <th>Açıklama</th> *@
                         <th>İşlemler</th>
                     </tr>
                 </thead>
@@ -230,26 +230,6 @@
                                     <td> toogle </td>
                                 }
 
-                                @*    <td>
-                        @if (!string.IsNullOrEmpty(product.Description))
-                        {
-                        @if (product.Description.Length > 50) // 50 karakterden uzunsa kısalt
-                        {
-                        <span title="@product.Description">
-                        @product.Description.Substring(0, 50)... <!-- İlk 50 karakteri göster -->
-                        </span>
-                        }
-                        else
-                        {
-                        @product.Description <!-- Kısa açıklamayı olduğu gibi göster -->
-                        }
-                        }
-                        else
-                        {
-                        <span> - </span> <!-- Açıklama yoksa boş gösterim -->
-                        }
-                        </td> *@
-
                                 <td>
                                     <div class="btn-group" role="group">
                                         <a type="button" class="btn btn-info me-2" href="/Products/ProductsById/@product.Id">
@@ -266,7 +246,7 @@
                     else
                     {
                         <tr>
-                            <td colspan="6" class="text-center text-muted">Kayıt bulunamadı.</td>
+                            <td colspan="6" class="text-center text-muted">  @Messages.Data_Not_Found_TR </td>
                         </tr>
                     }
                 </tbody>
