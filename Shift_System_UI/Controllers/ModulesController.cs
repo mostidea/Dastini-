@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Shift_System.Application.Interfaces;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Persistence.Contexts;
@@ -14,24 +15,22 @@ namespace Shift_System_UI.Controllers
     {
         private readonly UserManager<AppUser> _UserManager;
         private readonly ApplicationDbContext _DbContext;
-        public ModulesController(ApplicationDbContext dbContext, UserManager<AppUser> userManager)
+        private readonly ICompnayModuleService _CompnayModuleService;
+        public ModulesController(ApplicationDbContext dbContext, UserManager<AppUser> userManager, ICompnayModuleService compnayModuleService)
         {
             _DbContext = dbContext;
             _UserManager = userManager;
+            _CompnayModuleService = compnayModuleService;
         }
-
-        //       [HttpGet]
-        //       public async Task<IActionResult> Index()
-        //       {
-        //           var superadmin = _UserManager.GetUserAsync(User).Result?.UserName;
-        //           var modulelist = await _DbContext.ModulePackages.ToListAsync();
-        //           ViewBag.AdminUsers = _UserManager.GetUsersInRoleAsync("Admin").Result
-        //.Select(u => new { u.Id, u.UserName, u.FullName }).Where(x => x.UserName != superadmin).ToList();
-        //           return View(modulelist);
-        //       }
 
         [HttpGet]
         public async Task<IActionResult> Index()
+        {
+            return View(await _DbContext.ModulePackages.ToListAsync());
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> AssignPage()
         {
             var superadmin = (await _UserManager.GetUserAsync(User))?.UserName;
             var modulelist = await _DbContext.ModulePackages.ToListAsync();
