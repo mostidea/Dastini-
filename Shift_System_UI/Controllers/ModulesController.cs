@@ -2,7 +2,6 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Shift_System.Application.Interfaces;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Persistence.Contexts;
@@ -15,12 +14,10 @@ namespace Shift_System_UI.Controllers
     {
         private readonly UserManager<AppUser> _UserManager;
         private readonly ApplicationDbContext _DbContext;
-        private readonly ICompnayModuleService _CompnayModuleService;
-        public ModulesController(ApplicationDbContext dbContext, UserManager<AppUser> userManager, ICompnayModuleService compnayModuleService)
+        public ModulesController(ApplicationDbContext dbContext, UserManager<AppUser> userManager)
         {
             _DbContext = dbContext;
             _UserManager = userManager;
-            _CompnayModuleService = compnayModuleService;
         }
 
         [HttpGet]
