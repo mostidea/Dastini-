@@ -1,9 +1,9 @@
-﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+﻿using System.Reflection;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Shift_System.Domain.Common;
 using Shift_System.Domain.Common.Interfaces;
 using Shift_System.Domain.Entities.Tables;
-using System.Reflection;
 
 namespace Shift_System.Persistence.Contexts
 {
@@ -18,13 +18,17 @@ namespace Shift_System.Persistence.Contexts
             _dispatcher = dispatcher;
         }
 
+        public DbSet<Favourite> Favourites => Set<Favourite>();
+        public DbSet<Bank> Banks => Set<Bank>();
+        public DbSet<Rating> Ratings => Set<Rating>();
+        //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         public DbSet<Banner> Banners => Set<Banner>();
         public DbSet<Slider> Sliders => Set<Slider>();
         public DbSet<WebSiteSetting> WebSiteSettings => Set<WebSiteSetting>();
-
+        //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         public DbSet<ModulePackage> ModulePackages => Set<ModulePackage>();
         public DbSet<ModuleOfUser> ModuleOfUsers => Set<ModuleOfUser>();
-
+        //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         public DbSet<SmsOTP> SmsOTPs => Set<SmsOTP>();
         public DbSet<ShiftList> ShiftLists => Set<ShiftList>();
         public DbSet<MenuSearchBar> MenuSearchBars => Set<MenuSearchBar>();
