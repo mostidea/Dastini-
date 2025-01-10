@@ -30,7 +30,7 @@ builder.Services.AddPersistenceLayer(builder.Configuration);
 // Swagger için Bearer Token Yapýlandýrmasý
 builder.Services.AddSwaggerGen(c =>
 {
-    c.SwaggerDoc("v1", new OpenApiInfo { Title = "MyCleanProject", Version = "v1" });
+    c.SwaggerDoc("v1", new OpenApiInfo { Title = "DastiniApiProject", Version = "v1" });
 
     c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
     {
