@@ -14,7 +14,7 @@ namespace Shift_System_UI.Views.Shared.Components.SideBar
         }
         public async Task<IViewComponentResult> InvokeAsync()
         {
-            var preference = await _DbContext.WebSiteSettings.FirstOrDefaultAsync(p => p.Name == "AdminTemaSidebar");
+            var preference = await _DbContext.WebSiteSettings.FirstOrDefaultAsync(p => p.Name == "Sol Menü");
             var logourl = preference?.Value ?? "white";
             return View("Default", logourl);
         }
