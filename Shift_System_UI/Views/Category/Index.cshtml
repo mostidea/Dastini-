@@ -1,81 +1,80 @@
-﻿@model CategorySubCategoryViewModel
+﻿@using Shift_System.Shared.Helpers
+@model CategorySubCategoryViewModel
 
 <div class="card shadow-lg rounded-4">
-    <div class="card-header text-white d-flex justify-content-between align-items-center">
-        <h5 class="card-title mb-0">  <i class="fas fa-project-diagram"></i>Kategoriler & Alt Kategoriler</h5>
-    </div>
+	<div class="card-header text-white d-flex justify-content-between align-items-center">
+		<h5 class="card-title mb-0">  <i class="fas fa-project-diagram"></i> @StaticValueHelpers.CategoryAndSubCategory  </h5>
+	</div>
 
-    <div class="card-body">
+	<div class="card-body">
 
-        <div class="row">
-            <div class="col-5">
-                <h6>Kategori Ekle</h6>
-                <form id="categoryForm">
-                    <div class="input-group">
-                        <input type="text" id="categoryName" class="form-control" placeholder="Kategori Adı" required>
-                        <button type="submit" class="btn btn-info"> <i class="fas fa-plus"></i> Ekle </button>
-                    </div>
-                </form>
-            </div>
+		<div class="row">
+			<div class="col-5">
+				<h6> @StaticValueHelpers.CategoryAdd </h6>
+				<form id="categoryForm">
+					<div class="input-group">
+						<input type="text" id="categoryName" class="form-control" placeholder="Kategori Adı" required>
+						<button type="submit" class="btn btn-info"> <i class="fas fa-plus"></i> @StaticValueHelpers.Add </button>
+					</div>
+				</form>
+			</div>
 
-            <div class="col-7">
-                <h6>Alt Kategori Ekle</h6>
-                <form id="subCategoryForm">
-                    <div class="input-group">
-                        <select id="categoryId" class="form-select me-2" required>
-                            <option value="">Kategori Seçin</option>
-                            @foreach (var category in Model.Categories)
-                            {
-                                <option value="@category.Id">@category.Name</option>
-                            }
-                        </select>
-                        <input type="text" id="subCategoryName" class="form-control me-2" placeholder="Alt Kategori Adı" required>
-                        <button type="submit" class="btn btn-info">  <i class="fas fa-plus"></i> Ekle   </button>
-                    </div>
-                </form>
-            </div>
-        </div>
+			<div class="col-7">
+				<h6> @StaticValueHelpers.SubCategoryAdd </h6>
+				<form id="subCategoryForm">
+					<div class="input-group">
+						<select id="categoryId" class="form-select me-2" required>
+							<option value="">Kategori Seçin</option>
+							@foreach (var category in Model.Categories)
+							{
+								<option value="@category.Id">@category.Name</option>
+							}
+						</select>
+						<input type="text" id="subCategoryName" class="form-control me-2" placeholder="Alt Kategori Adı" required>
+						<button type="submit" class="btn btn-info">  <i class="fas fa-plus"></i> @StaticValueHelpers.Add   </button>
+					</div>
+				</form>
+			</div>
+		</div>
 
-        <hr />
+		<hr />
 
-        <div class="row">
-            @foreach (var category in Model.Categories)
-            {
-                <div class="col-md-4 mb-3">
-                    <div class="card border-secondary">
-                        <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
-                            <h6>@category.Name</h6>
-                            <!-- Category Toggle Switch -->
-                            <div class="form-check form-switch" style="font-size:large">
-                                <input class="form-check-input category-status-toggle" type="checkbox"
-                                       id="categoryToggle-@category.Id"
-                                       data-category-id="@category.Id" @(category.Status ?? false ? "checked" : "")>
-                            </div>
-                        </div>
-                        <ul class="list-group list-group-flush" id="subcategoryList-@category.Id">
-                            @foreach (var subCategory in Model.SubCategories.Where(sc => sc.CategoryId == category.Id))
-                            {
-                                <li class="list-group-item d-flex justify-content-between align-items-center" style="font-size:medium">
-                                    - &nbsp; @subCategory.Name
-                                    <!-- SubCategory Toggle Switch -->
-                                    <div style="font-size:large" class="form-check form-switch">
-                                        <input class="form-check-input subcategory-status-toggle" type="checkbox"
-                                               id="subCategoryToggle-@subCategory.Id"
-                                               data-subcategory-id="@subCategory.Id" @(subCategory.Status ?? false ? "checked" : "")>
+		<div class="row">
+			@foreach (var category in Model.Categories)
+			{
+				<div class="col-md-4 mb-3">
+					<div class="card border-secondary">
+						<div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+							<h6>@category.Name</h6>
+							<div class="form-check form-switch" style="font-size:large">
+								<input class="form-check-input category-status-toggle" type="checkbox"
+									   id="categoryToggle-@category.Id"
+									   data-category-id="@category.Id" @(category.Status ?? false ? "checked" : "")>
+							</div>
+						</div>
+						<ul class="list-group list-group-flush" id="subcategoryList-@category.Id">
+							@foreach (var subCategory in Model.SubCategories.Where(sc => sc.CategoryId == category.Id))
+							{
+								<li class="list-group-item d-flex justify-content-between align-items-center" style="font-size:medium">
+									- &nbsp; @subCategory.Name
+									<div style="font-size:large" class="form-check form-switch">
+										<input class="form-check-input subcategory-status-toggle" type="checkbox"
+											   id="subCategoryToggle-@subCategory.Id"
+											   data-subcategory-id="@subCategory.Id" @(subCategory.Status ?? false ? "checked" : "")>
 
-                                    </div>
-                                </li>
-                            }
-                        </ul>
-                    </div>
-                </div>
-            }
-        </div>
+									</div>
+								</li>
+							}
+						</ul>
+					</div>
+				</div>
+			}
+		</div>
 
-    </div>
+	</div>
 </div>
 
 
 @section Scripts {
-    <script src="~/js/category/index.js"></script>
+	<script src="~/js/category/index.js"></script>
 }

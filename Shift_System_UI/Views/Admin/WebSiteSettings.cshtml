@@ -1,60 +1,60 @@
-﻿ @using Shift_System.Domain.Entities.Tables
+﻿@using Shift_System.Domain.Entities.Tables
 @model IEnumerable<WebSiteSetting>
 
 <div class="card shadow-lg rounded-4">
-    <div class="card-header text-white d-flex justify-content-between align-items-center">
-        <h5 class="card-title mb-0"> <i class="fas fa-cog"></i> Web Site Ayarları </h5>
-    </div>
-    <div class="card-body">
-        <div class="table-responsive">
-            <table id="Table454535353" class="table table-striped mt-4 table-hover table-head-bg-info">
-                <thead>
-                    <tr>
-                        <th>Ad</th>
-                        <th>Değer</th>
-                        <th>İşlem</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @if (Model != null && Model.Any())
-                    {
-                        @foreach (var item in Model)
-                        {
-                            <tr>
-                                <td>@item.Name</td>
-                                <td>
-                                    @if (item.Name == "Logo")
-                                    {
-                                        <img src="@Url.Content(item.Value)" alt="@item.Name" class="img-fluid rounded shadow-sm" width="200" />
-                                        <input type="file" id="fileInput-@item.Id" class="form-control mt-2" />
-                                    }
-                                    else
-                                    {
-                                        <input type="text" id="textInput-@item.Id" class="form-control" value="@item.Value" />
-                                    }
-                                </td>
-                                <td>
-                                    <button class="btn btn-success w-100" onclick="saveSetting('@item.Id', '@(item.Name == "Logo" ? "file" : "text")')">
-                                        <i class="fas fa-check"></i> Kaydet
-                                    </button>
-                                </td>
-                            </tr>
-                        }
-                    }
-                    else
-                    {
-                        <tr>
-                            <td colspan="3" class="text-center">Web site ayarları bulunamadı.</td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
-        </div>
-    </div>
+	<div class="card-header text-white d-flex justify-content-between align-items-center">
+		<h5 class="card-title mb-0"> <i class="fas fa-cog"></i> Web Site Ayarları </h5>
+	</div>
+	<div class="card-body">
+ 
+		<hr />
+		<div class="table-responsive">
+			<table id="Table454535353" class="table table-striped mt-4 table-hover table-head-bg-info">
+				<thead>
+					<tr>
+						<th>Ad</th>
+						<th>Değer</th>
+						<th>İşlem</th>
+					</tr>
+				</thead>
+				<tbody>
+					@if (Model != null && Model.Any())
+					{
+						@foreach (var item in Model)
+						{
+							<tr>
+								<td>@item.Name</td>
+								<td>
+									@if (item.Name == "Logo")
+									{
+										<img src="@Url.Content(item.Value)" alt="@item.Name" class="img-fluid rounded shadow-sm" width="200" />
+										<input type="file" id="fileInput-@item.Id" class="form-control mt-2" />
+									}
+									else
+									{
+										<input type="text" id="textInput-@item.Id" class="form-control" value="@item.Value" />
+									}
+								</td>
+								<td>
+									<button class="btn btn-success w-100" onclick="saveSetting('@item.Id', '@(item.Name == "Logo" ? "file" : "text")')">
+										<i class="fas fa-check"></i> Kaydet
+									</button>
+								</td>
+							</tr>
+						}
+					}
+					else
+					{
+						<tr>
+							<td colspan="3" class="text-center">Web site ayarları bulunamadı.</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+	</div>
 </div>
 
 @section Scripts {
-
-    <script src="~/js/admin/websitesettings.js"></script>
-
+	<script src="~/js/admin/websitesettings.js"></script>
 }

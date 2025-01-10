@@ -1,73 +1,74 @@
-﻿@model ModulesAndAdminUsersModel
+﻿@using Shift_System.Shared.Helpers
+@model ModulesAndAdminUsersModel
 
 <div class="card shadow-lg rounded-4">
-    <div class="card-header text-white d-flex justify-content-between align-items-center">
-        <h5 class="card-title mb-0">
-            <i class="fas fa-code-branch"></i> Firmalara Modül Atama Formu
-        </h5>
-    </div>
-    <div class="card-body">
-        <form id="addShiftForm" role="form text-left">
-            <div class="row col-lg-12">
-                <div class="col-lg-4">
-                    <div class="table-responsive">
-                        <table id="modulesofstoreTable" class="table table-striped mt-4 table-hover table-head-bg-info">
-                            <thead>
-                                <tr>
-                                    <th> </th>
-                                    <th>Modül Adı</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @if (Model != null && Model.ModulePackages.Any())
-                                {
-                                    @foreach (var item in Model.ModulePackages)
-                                    {
-                                        <tr class="text-center">
-                                            <td class="align-middle text-center">
-                                                <input type="checkbox" class="form-check-input" style="font-size:x-large" />
-                                            </td>
-                                            <td> @item.Name </td>
-                                        </tr>
-                                    }
-                                }
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-                <div class="col-lg-8">
-                    <div class="table-responsive">
-                        <table id="modulesofstoreTable" class="table table-striped mt-4 table-hover table-head-bg-info">
-                            <thead>
-                                <tr>
-                                    <th></th>
-                                    <th>Kullanıcı Adı</th>
-                                    <th>Ad Soyad</th>
-                                    <th></th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @if (Model != null && Model.AdminUsers.Any())
-                                {
-                                    @foreach (var item in Model.AdminUsers)
-                                    {
-                                        <tr class="text-center">
-                                            <td class="align-middle text-center">
-                                                <input type="checkbox" class="form-check-input" style="font-size:x-large" />
-                                            </td>
-                                            <td> @item.UserName </td>
-                                            <td> @item.FullName </td>
-                                        </tr>
-                                    }
-                                }
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-            <div class="text-center">
-                <button type="submit" class="btn btn-info btn-lg w-100 mt-4 mb-0"> <i class="fas fa-check"></i> Kaydet </button>
-            </div>
-        </form>
-    </div>
+	<div class="card-header text-white d-flex justify-content-between align-items-center">
+		<h5 class="card-title mb-0">
+			<i class="fas fa-code-branch"></i> @StaticValueHelpers.AssignModulesToStore
+		</h5>
+	</div>
+	<div class="card-body">
+		<form id="addShiftForm" role="form text-left">
+			<div class="row col-lg-12">
+				<div class="col-lg-4">
+					<div class="table-responsive">
+						<table id="modulesofstoreTable" class="table table-striped mt-4 table-hover table-head-bg-info">
+							<thead>
+								<tr>
+									<th> </th>
+									<th>Modül Adı</th>
+								</tr>
+							</thead>
+							<tbody>
+								@if (Model != null && Model.ModulePackages.Any())
+								{
+									@foreach (var item in Model.ModulePackages)
+									{
+										<tr class="text-center">
+											<td class="align-middle text-center">
+												<input type="checkbox" class="form-check-input" style="font-size:x-large" />
+											</td>
+											<td> @item.Name </td>
+										</tr>
+									}
+								}
+							</tbody>
+						</table>
+					</div>
+				</div>
+				<div class="col-lg-8">
+					<div class="table-responsive">
+						<table id="modulesofstoreTable" class="table table-striped mt-4 table-hover table-head-bg-info">
+							<thead>
+								<tr>
+									<th></th>
+									<th>Kullanıcı Adı</th>
+									<th>Ad Soyad</th>
+									<th></th>
+								</tr>
+							</thead>
+							<tbody>
+								@if (Model != null && Model.AdminUsers.Any())
+								{
+									@foreach (var item in Model.AdminUsers)
+									{
+										<tr class="text-center">
+											<td class="align-middle text-center">
+												<input type="checkbox" class="form-check-input" style="font-size:x-large" />
+											</td>
+											<td> @item.UserName </td>
+											<td> @item.FullName </td>
+										</tr>
+									}
+								}
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+			<div class="text-center">
+				<button type="submit" class="btn btn-info btn-lg w-100 mt-4 mb-0"> <i class="fas fa-check"></i>  @StaticValueHelpers.Save  </button>
+			</div>
+		</form>
+	</div>
 </div>

@@ -12,5 +12,116 @@
         public const string PolicyAndOriginName = "AllowSpecificOrigins";
         public const string WithOriginUrl = "";
         public const string WithOriginUrls = "";
+        public const string Save = "Kaydet";
+        public const string Add = "Ekle";
+        public const string Ediit = "Düzenle";
+        public const string Update = "Güncelle";
+        public const string Products = "Ürünler";
+        public const string ProductAdd = "Ürün Ekle";
+        public const string ProductAddWithXML = "XML Ürün Ekle";
+        public const string ProductUpdate = "Ürün Güncelle";
+        public const string Orders = "Siparişler";
+        public const string Images = "Görseller";
+        public const string NoImages = "Görsel Bulunamadı";
+        public const string Description = "Açıklama";
+        public const string Price = "Fiyat";
+        public const string Category = "Kategori";
+        public const string CategoryAdd = "Kategori Ekle";
+        public const string SubCategory = "Alt Kategori";
+        public const string SubCategoryAdd = "Alt Kategori Ekle";
+        public const string CategoryAndSubCategory = "Kategoriler & Alt Kategoriler";
+        public const string BannerAdd = "Banner Ekle";
+        public const string Banners = "Bannerlar";
+        public const string SliderAdd = "Slider Ekle";
+        public const string ModuleAdd = "Modül Ekle";
+        public const string Modules = "Modüller";
+        public const string AssignModulesToStore = "Mağazalara Modül Ata";
+        public const string Module = "Modül Adı";
+        public const string Username = "Kullanıcı Adı";
+        public const string FullName = "Ad Soyad";
+        public const string Users = "Kullanıcılar";
+        public const string UserAdd = "Kullanıcı Ekle";
+        public const string Stores = "Mağazalar"; 
+        public const string Basket = "Sepet"; 
+        ///////
+        /// // Genel Ayarlar
+        public const string AppName = "Shift System";
+        public const string AppVersion = "1.0.0";
+        public const string DateFormat = "dd/MM/yyyy";
+        public const string DateTimeFormat = "dd/MM/yyyy HH:mm";
+        public const string CurrencySymbol = "₺";
+
+        // Mesajlar
+        public const string SuccessMessage = "İşlem başarıyla tamamlandı.";
+        public const string ErrorMessage = "Bir hata oluştu, lütfen tekrar deneyiniz.";
+        public const string UnauthorizedMessage = "Bu işlem için yetkiniz yok.";
+        public const string NotFoundMessage = "Aradığınız içerik bulunamadı.";
+
+        // Rotalar ve URL'ler
+        public const string DashboardPath = "/Home/Dashboard/";
+        public const string LogoutPath = "/Account/Logout/";
+        public const string RegisterPath = "/Account/Register/";
+        public const string ProfilePath = "/Account/Profile/";
+        public const string ResetPasswordPath = "/Account/ResetPassword/";
+
+        // Kullanıcı ve Yetki
+        public const string AdminRole = "Admin";
+        public const string SuperAdminRole = "SuperAdmin";
+        public const string UserRole = "User";
+        public const string GuestRole = "Guest";
+
+        // Veritabanı ve API Ayarları
+        public const string DefaultConnectionString = "DefaultConnection";
+        public const string ApiBaseUrl = "https://api.shiftsystem.com/";
+        public const string AuthTokenHeaderName = "Authorization";
+        public const string BearerTokenPrefix = "Bearer ";
+
+        // E-posta ve Bildirimler
+        public const string DefaultEmailSender = "noreply@shiftsystem.com";
+        public const string EmailSubjectTemplate = "{0} - Shift System";
+        public const string EmailBodyTemplate = "Merhaba {0},\n\n{1}\n\nShift System Ekibi";
+
+        // UI Metinleri
+        public const string Home = "Ana Sayfa";
+        public const string Settings = "Ayarlar";
+        public const string Search = "Arama";
+        public const string Filter = "Filtrele";
+        public const string Delete = "Sil";
+        public const string Cancel = "İptal Et";
+        public const string Confirm = "Onayla";
+        public const string Back = "Geri";
+        public const string Next = "İleri";
+        public const string Submit = "Gönder";
+        public const string Reset = "Sıfırla";
+
+        // Raporlar
+        public const string Reports = "Raporlar";
+        public const string SalesReport = "Satış Raporu";
+        public const string InventoryReport = "Stok Raporu";
+        public const string RevenueReport = "Gelir Raporu";
+
+        // Ürün ve Kategoriler
+        public const string ProductDetails = "Ürün Detayları";
+        public const string ProductDelete = "Ürün Sil";
+        public const string Categories = "Kategoriler";
+        public const string SubCategories = "Alt Kategoriler";
+        public const string CategoryDelete = "Kategori Sil";
+        public const string AddToBasket = "Sepete Ekle";
+     
+
+        // Diğer
+        public const string TermsAndConditions = "Şartlar ve Koşullar";
+        public const string PrivacyPolicy = "Gizlilik Politikası";
+        public const string Support = "Destek";
+        public const string FAQ = "Sıkça Sorulan Sorular";
+        public const string ContactUs = "Bize Ulaşın";
+        public const string AboutUs = "Hakkımızda";
+
+        // Hata Kodları
+        public const string Error400 = "Hatalı istek (400)";
+        public const string Error401 = "Yetkisiz giriş (401)";
+        public const string Error403 = "Erişim engellendi (403)";
+        public const string Error404 = "Sayfa bulunamadı (404)";
+        public const string Error500 = "Sunucu hatası (500)";
     }
 }
