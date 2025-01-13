@@ -43,6 +43,7 @@
         public const string UserAdd = "Kullanıcı Ekle";
         public const string Stores = "Mağazalar"; 
         public const string Basket = "Sepet"; 
+        public const string XMLFileEdit = "XML Dosyası Düzenle"; 
         ///////
         /// // Genel Ayarlar
         public const string AppName = "Shift System";

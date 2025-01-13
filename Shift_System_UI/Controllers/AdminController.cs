@@ -383,7 +383,9 @@ namespace Shift_System_UI.Controllers
             var defaultSettings = new List<WebSiteSetting>
     {
         new WebSiteSetting { Name = "Logo" },
-        new WebSiteSetting { Name = "Başlık", }
+        new WebSiteSetting { Name = "Başlık", },
+        new WebSiteSetting { Name = "Üst Menü", },
+        new WebSiteSetting { Name = "Sol Menü", }
     };
             foreach (var setting in defaultSettings)
             {

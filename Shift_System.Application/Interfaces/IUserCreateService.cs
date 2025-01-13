@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Shared.Helpers;
@@ -33,6 +34,12 @@ namespace Shift_System.Application.Interfaces
             if (existingUserByEmail != null)
             {
                 return (false, Messages.Email_Already_Exists_TR);
+            }
+            // Telefon numarası kontrolü
+            var existingUserByPhoneNumber = await _UserManager.Users.FirstOrDefaultAsync(u => u.PhoneNumber == model.PhoneNumber);
+            if (existingUserByPhoneNumber != null)
+            {
+                return (false, Messages.Phone_Already_Exists_TR);
             }
             var user = new AppUser
             {

@@ -1,0 +1,15 @@
+﻿using Shift_System.Domain.Common;
+
+namespace Shift_System.Domain.Entities.Tables
+{
+    public class Store : BaseAuditableEntity
+    {
+
+        public string UserId { get; set; } // AppUser tablosundaki Id ile ilişkilendirilecek
+        public AppUser AppUser { get; set; } // Navigasyon özelliği
+
+
+        public ICollection<OrderDetail> OrderDetails { get; set; } = new List<OrderDetail>();
+    
+    }
+}

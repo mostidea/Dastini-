@@ -1,17 +1,15 @@
-﻿using Application.Features.Payment;
+﻿using System.Diagnostics;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
-using Shift_System.Application.Features.Orders.Commands;
 using Shift_System.Application.Features.Shifts.Commands;
 using Shift_System.Application.Features.Shifts.Queries;
 using Shift_System.Application.Repositories;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Shared.Helpers;
-using System.Diagnostics;
 
 namespace Shift_System_UI.Controllers
 {
@@ -26,6 +24,12 @@ namespace Shift_System_UI.Controllers
             _Mediator = mediator;
             _UserManager = userManager;
             _UnitOfWork = unitOfWork;
+        }
+
+        [HttpGet]
+        public IActionResult Dashboard()
+        {
+            return View();
         }
 
         [HttpGet]
@@ -53,6 +57,40 @@ namespace Shift_System_UI.Controllers
             }
             return Redirect(Request.Headers["Referer"].ToString());
         }
+
+        [HttpGet]
+        [AllowAnonymous]
+        public IActionResult PaymentSuccess()
+        {
+            return View();
+        }
+
+        [AllowAnonymous]
+        [HttpGet]
+        public IActionResult PaymentFailed()
+        {
+            return View();
+        }
+
+        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+        public IActionResult Error(ErrorViewModel model)
+        {
+            return View(new ErrorViewModel { Message = model.Message, RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+            //return View(new ErrorViewModel { Message = h,RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+        }
+
+
+
+
+
+
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="command"></param>
+        /// <returns></returns>
 
         [HttpPost]
         public async Task<IActionResult> AddShift([FromBody] CreateShiftCommand command)
@@ -116,72 +154,6 @@ namespace Shift_System_UI.Controllers
         public async Task<IActionResult> GetShiftsWithPaginationDynamic([FromBody] DynamicQuery query)
         {
             return Json(await _Mediator.Send(new GetShiftsDinamik(query)));
-        }
-
-        [HttpGet]
-        [AllowAnonymous]
-        public async Task<IActionResult> Payment([FromQuery] decimal total, [FromQuery] Guid addressId)
-        {
-            if (!User.Identity.IsAuthenticated)
-            {
-                return Json(new { isAuthenticated = false, message = Messages.Login_For_Payment });
-            }
-            var command = new PaymentCommand
-            {
-                UserId = Guid.Parse(_UserManager.GetUserAsync(User).Result.Id),
-                Price = (int)total
-            };
-            string _UserId = _UserManager.GetUserAsync(User).Result?.Id;
-            var basket = HttpContext.Session.GetObjectFromJson<List<BasketItem>>("Basket");
-            if (basket == null || !basket.Any())
-            {
-                return BadRequest("Sepet boş.");
-            }
-            var createOrderCommand = new CreateOrderCommand
-            {
-                Merchant_oid = "76ee731b-55b0",
-                AddressId = addressId,
-                UserId = _UserId,
-                PaymentMethodId = Guid.Parse("fd7807e5-d6e3-4368-a314-d26898045012"),
-                OrderDetails = basket.Select(item => new CreateOrderDetailDto
-                {
-                    ProductId = item.ProductId,
-                    Quantity = item.Quantity
-                }).ToList()
-            };
-            var result = await _Mediator.Send(createOrderCommand);
-            if (!result.Succeeded)
-            {
-                return Json(result);
-            }
-            else
-            {
-                HttpContext.Session.Remove("Basket");
-                return Json(result);
-            }
-            //var _paymentUrl = "https://www.sandbox.paypal.com/checkoutnow?token=TESTTOKEN12345";
-            //return Json(new { isAuthenticated = true, paymentUrl = _paymentUrl });
-        }
-
-        [HttpGet]
-        [AllowAnonymous]
-        public IActionResult PaymentSuccess()
-        {
-            return View();
-        }
-
-        [AllowAnonymous]
-        [HttpGet]
-        public IActionResult PaymentFailed()
-        {
-            return View();
-        }
-
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error(ErrorViewModel model)
-        {
-            return View(new ErrorViewModel { Message = model.Message, RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
-            //return View(new ErrorViewModel { Message = h,RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
         }
 
     }

@@ -49,8 +49,7 @@ namespace Shift_System.Persistence.Contexts
         public DbSet<Cargo> Cargos => Set<Cargo>();
         public DbSet<Address> Addresses => Set<Address>();
         /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-        public DbSet<Warehouse> Warehouses => Set<Warehouse>();
-        public DbSet<ProductStock> ProductStocks => Set<ProductStock>();
+        public DbSet<Store> Warehouses => Set<Store>();
         /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         public DbSet<Notification> Notifications => Set<Notification>();
         public DbSet<NotificationType> NotificationTypes => Set<NotificationType>();
@@ -61,7 +60,7 @@ namespace Shift_System.Persistence.Contexts
             //////////////////////////////////////////////////////////////////////////////////
 
             // Configure AppUser and Warehouse relationship
-            modelBuilder.Entity<Warehouse>()
+            modelBuilder.Entity<Store>()
                 .HasOne(w => w.AppUser) // Warehouse has one AppUser
                 .WithMany(u => u.Warehouses) // AppUser has many Warehouses
                 .HasForeignKey(w => w.UserId) // Foreign key on Warehouse table
@@ -171,19 +170,7 @@ namespace Shift_System.Persistence.Contexts
                                                     // Warehouse ve ProductStock arasındaki ilişki
                                                     // Product ve ProductStock arasındaki ilişki
                                                     // Product ve ProductStock arasındaki ilişki
-            modelBuilder.Entity<ProductStock>()
-                .HasOne(ps => ps.Product)
-                .WithMany(p => p.ProductStocks)
-                .HasForeignKey(ps => ps.ProductId)
-                .OnDelete(DeleteBehavior.Restrict);
-
-            // Warehouse ve ProductStock arasındaki ilişki
-            modelBuilder.Entity<ProductStock>()
-                .HasOne(ps => ps.Warehouse)
-                .WithMany(w => w.ProductStocks)
-                .HasForeignKey(ps => ps.WarehouseId)
-                .OnDelete(DeleteBehavior.Restrict);
-            ////////////////////////////////////////////////////////////////////////////////////////////////////
+                                                    ////////////////////////////////////////////////////////////////////////////////////////////////////
 
             modelBuilder.Entity<OrderDetail>()
                 .HasOne(od => od.OperationType)

@@ -5,10 +5,11 @@ namespace Shift_System.WebAPI.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Roles = "SuperAdmin,Admin")]
+    [Authorize(Roles = "SuperAdmin")]
     [AllowAnonymous]
     public class AdminController : ApiControllerBase
     {
+
 
     }
 }

@@ -57,8 +57,6 @@ namespace Shift_System_UI.Controllers
         [HttpPost]
         public async Task<IActionResult> AddSlider([FromForm] CreateSliderDto dto)
         {
-            //if (dto.ImageFile == null || dto.ImageFile.Length == 0)
-            //{  //    return Json(new { success = false, message = "Görsel dosya zorunludur." }); //}
             var result = await _SliderService.AddSlider(dto);
             if (result.Succeeded)
             {

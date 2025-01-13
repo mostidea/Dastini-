@@ -46,9 +46,7 @@ namespace Shift_System.Persistence.Extensions
         {
             services
               .AddTransient(typeof(IUnitOfWork), typeof(UnitOfWork))
-                .AddTransient(typeof(IGenericRepository<>), typeof(GenericRepository<>))
-             .AddTransient<IEmployeeRepository, EmployeeRepository>()
-             .AddTransient<ITeam_EmployeeRepository, Team_EmployeeRepository>();
+                .AddTransient(typeof(IGenericRepository<>), typeof(GenericRepository<>));
         }
     }
 }
