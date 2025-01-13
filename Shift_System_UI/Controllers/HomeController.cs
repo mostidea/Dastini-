@@ -2,6 +2,7 @@
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Shift_System.Application.Features.Orders.Commands;
 using Shift_System.Application.Features.Shifts.Commands;
@@ -37,6 +38,20 @@ namespace Shift_System_UI.Controllers
         public IActionResult Profile()
         {
             return View();
+        }
+
+        [HttpPost]
+        public IActionResult SetLanguage(string culture)
+        {
+            if (!string.IsNullOrEmpty(culture))
+            {
+                Response.Cookies.Append(
+     CookieRequestCultureProvider.DefaultCookieName,
+     CookieRequestCultureProvider.MakeCookieValue(new RequestCulture(culture)),
+     new CookieOptions { Expires = DateTimeOffset.UtcNow.AddDays(30) }
+ );
+            }
+            return Redirect(Request.Headers["Referer"].ToString());
         }
 
         [HttpPost]

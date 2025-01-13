@@ -3,7 +3,6 @@ using Microsoft.Extensions.DependencyInjection;
 using Shift_System.Application.Interfaces;
 using Shift_System.Domain.Common;
 using Shift_System.Domain.Common.Interfaces;
-using Shift_System.Infrastructure.Services;
 
 namespace Shift_System.Infrastructure.Extensions
 {
@@ -29,7 +28,8 @@ namespace Shift_System.Infrastructure.Extensions
                 .AddScoped<IWarehouseSalesReportService, WarehouseSalesReportService>()
                 .AddScoped<IUserLogSaveService, UserLogSaveService>()
                 .AddScoped<IBannerService, BannerService>()
-                .AddScoped<ISliderService, SliderService>();
+                .AddScoped<ISliderService, SliderService>()
+                .AddScoped<IAddressService, AddressService>();
             ////////////////////////////////////////////////////////////////////////////////
         }
     }

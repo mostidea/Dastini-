@@ -81,6 +81,8 @@
 </head>
 
 <body>
+
+
 	@* sidebar_minimize *@
 	<div class="wrapper ">
 		<!-- Sidebar -->
@@ -322,6 +324,14 @@
 									</form>
 								</ul>
 							</li>
+
+							<form asp-action="SetLanguage" asp-controller="Home" method="post">
+								<select name="culture" class="form-select" onchange="this.form.submit();">
+									<option>Dil Seçimi</option>
+									<option value="tr">Türkçe</option>
+									<option value="en">English</option>
+								</select>
+							</form>
 
 							<li class="nav-item topbar-user dropdown hidden-caret">
 								<a class="dropdown-toggle profile-pic" data-bs-toggle="dropdown" href="#" aria-expanded="false">

@@ -18,6 +18,9 @@ namespace Shift_System.Persistence.Contexts
             _dispatcher = dispatcher;
         }
 
+        public DbSet<Company> Companies => Set<Company>();
+        public DbSet<Gift> Gifts => Set<Gift>();
+        public DbSet<Campaign> Campaigns => Set<Campaign>();
         public DbSet<Favourite> Favourites => Set<Favourite>();
         public DbSet<Bank> Banks => Set<Bank>();
         public DbSet<Rating> Ratings => Set<Rating>();
