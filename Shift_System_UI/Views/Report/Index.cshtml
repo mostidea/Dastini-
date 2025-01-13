@@ -1,57 +1,14 @@
-﻿@model IEnumerable<WarehouseSalesReportViewModel>
-
+﻿
 <div class="card shadow-lg rounded-4">
-    <div class="card-header text-white d-flex justify-content-between align-items-center">
-        <h5 class="card-title mb-0"> <i class="fas fa-chart-bar"></i> Raporlar (Depo Bazında Satış Raporu) </h5>
-    </div>
-    <div class="card-body">
-        <div class="table-responsive">
-
-            @if (Model != null)
-            {
-                <table id="ordersReportOfWarehouseTable" class="table table-striped mt-4 table-hover table-head-bg-info">
-                    <thead>
-                        <tr>
-                            <th>Görsel</th>
-                            <th>Depo Adı</th>
-                            <th>Ürün Adı</th>
-                            <th>Satış Tarihi</th>
-                            <th>Toplam Adet</th>
-                            <th>Toplam Tutar</th>
-                            <th>İşlem</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var item in Model)
-                        {
-                            <tr>
-                                <td>
-                                    <img src="@item.ImageUrl" alt="Ürün Görseli" width="50" height="50" class="rounded" />
-                                </td>
-                                <td>@item.WarehouseName</td>
-                                <td>@item.ProductName</td>
-                                <td>@item.SaleDate.ToString("yyyy-MM-dd")</td>
-                                <td>@item.TotalSold</td>
-                                <td>@item.TotalSalesAmount.ToString("C")</td>
-                                <td><a class="btn btn-info" href="#">Detay</a></td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
-            }
-            else
-            {
-                <span style="font-size:large" class="badge badge-warning">Depolara ait sipariş kaydı bulunamadı</span>
-            }
-
-        </div>
-    </div>
+	<div class="card-header text-white d-flex justify-content-between align-items-center">
+		<h5 class="card-title mb-0"> <i class="fas fa-chart-bar"></i> Raporlar </h5>
+	</div>
+	<div class="card-body">
+	</div>
 </div>
 
 @section Scripts {
-    <script type="text/javascript">
-        $(document).ready(function () {
-            $('#ordersReportOfWarehouseTable').DataTable();
-        });
-    </script>
+	<script type="text/javascript">
+
+	</script>
 }

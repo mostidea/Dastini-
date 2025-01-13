@@ -23,4 +23,8 @@
     <ProjectReference Include="..\Shift_System.Shared\Shift_System.Shared.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Features\Warehouse\Queries\" />
+  </ItemGroup>
+
 </Project>

@@ -15,12 +15,11 @@ namespace Shift_System.Domain.Entities.Tables
         public bool Status { get; set; }
         public string? Picture { get; set; }
         public bool? FirstLogin { get; set; }
+        public ICollection<Warehouse> Warehouses { get; set; } = new List<Warehouse>();
         // Relationship: One user can have many payment histories and orders
-        public ICollection<PaymentHistory> Payments { get; set; } = new List<PaymentHistory>();
         public ICollection<Order> Orders { get; set; } = new List<Order>();
         public ICollection<Notification> Notifications { get; set; } = new List<Notification>();
         public ICollection<UserLog> UserLogs { get; set; } = new List<UserLog>();
         public ICollection<ModuleOfUser> ModuleOfUsers { get; set; } = new List<ModuleOfUser>();
-        //public ICollection<Address>   Addresses { get; set; } = new List<Address>();
     }
 }

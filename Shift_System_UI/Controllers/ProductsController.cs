@@ -49,6 +49,7 @@ namespace Shift_System_UI.Controllers
             return View(resultData.Data);
         }
 
+
         [HttpPost]
         public async Task<IActionResult> AddProduct([FromForm] CreateProductCommand command)
         {

@@ -35,7 +35,7 @@ namespace Shift_System.Persistence.Contexts
         public DbSet<SmsOTP> SmsOTPs => Set<SmsOTP>();
         public DbSet<ShiftList> ShiftLists => Set<ShiftList>();
         public DbSet<MenuSearchBar> MenuSearchBars => Set<MenuSearchBar>();
-        public DbSet<PaymentHistory> PaymentHistories => Set<PaymentHistory>();
+
         //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         public DbSet<SubCategory> SubCategories => Set<SubCategory>();
         public DbSet<Category> Categories => Set<Category>();
@@ -59,6 +59,15 @@ namespace Shift_System.Persistence.Contexts
         {
             modelBuilder.HasAnnotation("Relational:Collation", "Turkish_CI_AS");
             //////////////////////////////////////////////////////////////////////////////////
+
+            // Configure AppUser and Warehouse relationship
+            modelBuilder.Entity<Warehouse>()
+                .HasOne(w => w.AppUser) // Warehouse has one AppUser
+                .WithMany(u => u.Warehouses) // AppUser has many Warehouses
+                .HasForeignKey(w => w.UserId) // Foreign key on Warehouse table
+                .OnDelete(DeleteBehavior.Cascade); // Configure delete behavior
+            ////////////////////////////////////////////////////////////////////////////////////////////////
+
             modelBuilder.Entity<Slider>()
           .HasOne(s => s.Banner)
           .WithMany(b => b.Sliders)
@@ -109,12 +118,8 @@ namespace Shift_System.Persistence.Contexts
                 .OnDelete(DeleteBehavior.SetNull); // NotificationType silinirse ilişki null olur
                                                    //////////////////////////////////////////////////////////////////////////////////
 
-            modelBuilder.Entity<PaymentHistory>()
-                .HasOne(p => p.User) // Her PaymentHistory'nin bir kullanıcısı var
-                .WithMany(u => u.Payments) // Her AppUser'in birçok ödeme geçmişi olabilir
-                .HasForeignKey(p => p.UserId); // Foreign key olarak UserId kullanıyoruz (string türünde)
-                                               //////////////////////////////////////////////////////////////////////////////////
-                                               // Category ve SubCategory arasındaki ilişki
+            //////////////////////////////////////////////////////////////////////////////////
+            // Category ve SubCategory arasındaki ilişki
             modelBuilder.Entity<SubCategory>()
                 .HasOne(sc => sc.Category)
                 .WithMany(c => c.SubCategories)
@@ -179,18 +184,7 @@ namespace Shift_System.Persistence.Contexts
                 .HasForeignKey(ps => ps.WarehouseId)
                 .OnDelete(DeleteBehavior.Restrict);
             ////////////////////////////////////////////////////////////////////////////////////////////////////
-            // OrderDetail -> Warehouse ilişkisi
-            modelBuilder.Entity<OrderDetail>()
-                .HasOne(od => od.Warehouse) // OrderDetail'in Warehouse ile ilişkisi
-                .WithMany(w => w.OrderDetails) // Warehouse'dan OrderDetail'e ters ilişki
-                .HasForeignKey(od => od.WarehouseId) // Foreign Key
-                .OnDelete(DeleteBehavior.Restrict); // Silme davranışı: Cascade değil, Restrict
-                                                    // Nullable özellik ayarı
-            modelBuilder.Entity<OrderDetail>()
-                .Property(od => od.WarehouseId)
-                .IsRequired(false); // WarehouseId nullable olabilir
-                                    ////////////////////////////////////////////////////////////////////////////////////////////////////
-                                    // OrderDetail - OperationType ilişkisi
+
             modelBuilder.Entity<OrderDetail>()
                 .HasOne(od => od.OperationType)
                 .WithMany(ot => ot.OrderDetails)

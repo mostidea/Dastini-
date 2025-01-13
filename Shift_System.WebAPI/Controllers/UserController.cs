@@ -1,10 +1,10 @@
-﻿using Dapper;
+﻿using System.Security.Claims;
+using Dapper;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using Shift_System.Application.Features.Addresses.Queries;
 using Shift_System.Persistence.Contexts;
 using Shift_System.Shared.Helpers;
-using System.Security.Claims;
 
 namespace Shift_System.WebAPI.Controllers
 {
