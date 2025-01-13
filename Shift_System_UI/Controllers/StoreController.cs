@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Persistence.Contexts;
@@ -17,9 +18,9 @@ namespace Shift_System_UI.Controllers
         }
 
         [HttpGet]
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            return View();
+            return View(await _DbContext.Stores.Include(x => x.AppUser).ToListAsync());
         }
 
         [HttpPost]
@@ -31,7 +32,7 @@ namespace Shift_System_UI.Controllers
                 Name = _warehouse.Name,
                 Description = _warehouse.Description,
             };
-            await _DbContext.Warehouses.AddAsync(warehouse);
+            await _DbContext.Stores.AddAsync(warehouse);
             await _DbContext.SaveChangesAsync();
             return Json(new { success = true, message = Messages.Added_Success_TR });
         }

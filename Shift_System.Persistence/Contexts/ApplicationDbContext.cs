@@ -18,6 +18,7 @@ namespace Shift_System.Persistence.Contexts
             _dispatcher = dispatcher;
         }
 
+        public DbSet<Ticket> Tickets => Set<Ticket>();
         public DbSet<Company> Companies => Set<Company>();
         public DbSet<Gift> Gifts => Set<Gift>();
         public DbSet<Campaign> Campaigns => Set<Campaign>();
@@ -49,7 +50,7 @@ namespace Shift_System.Persistence.Contexts
         public DbSet<Cargo> Cargos => Set<Cargo>();
         public DbSet<Address> Addresses => Set<Address>();
         /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-        public DbSet<Store> Warehouses => Set<Store>();
+        public DbSet<Store> Stores => Set<Store>();
         /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         public DbSet<Notification> Notifications => Set<Notification>();
         public DbSet<NotificationType> NotificationTypes => Set<NotificationType>();
@@ -58,7 +59,12 @@ namespace Shift_System.Persistence.Contexts
         {
             modelBuilder.HasAnnotation("Relational:Collation", "Turkish_CI_AS");
             //////////////////////////////////////////////////////////////////////////////////
-
+            modelBuilder.Entity<Ticket>()
+    .HasOne(t => t.OperationType) // Ticket has one OperationType
+    .WithMany(o => o.Tickets) // OperationType has many Tickets
+    .HasForeignKey(t => t.OperationTypeId) // Foreign key in Ticket
+    .OnDelete(DeleteBehavior.Restrict); // Restrict delete behavior
+            //////////////////////////////////////////////////////////////////////////////////
             // Configure AppUser and Warehouse relationship
             modelBuilder.Entity<Store>()
                 .HasOne(w => w.AppUser) // Warehouse has one AppUser
