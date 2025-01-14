@@ -2,8 +2,8 @@
 {
     public class AssignModuleDto
     {
-        public Guid? Id { get; set; }
+        public Guid Id { get; set; }
         public Guid ModuleId { get; set; }
-        public string? UserId { get; set; }
+        public Guid StoreId { get; set; }
     }
 }

@@ -31,7 +31,7 @@ namespace Shift_System.Persistence.Contexts
         public DbSet<WebSiteSetting> WebSiteSettings => Set<WebSiteSetting>();
         //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         public DbSet<ModulePackage> ModulePackages => Set<ModulePackage>();
-        public DbSet<ModuleOfUser> ModuleOfUsers => Set<ModuleOfUser>();
+        public DbSet<ModuleOfStore> ModuleOfStores => Set<ModuleOfStore>();
         //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         public DbSet<SmsOTP> SmsOTPs => Set<SmsOTP>();
         public DbSet<ShiftList> ShiftLists => Set<ShiftList>();
@@ -80,16 +80,16 @@ namespace Shift_System.Persistence.Contexts
           .OnDelete(DeleteBehavior.Cascade); // Cascade davranışı
 
             // UsersOfModule ile AppUser arasındaki ilişki
-            modelBuilder.Entity<ModuleOfUser>()
-                .HasOne(uom => uom.AppUser)
-                .WithMany(au => au.ModuleOfUsers)
-                .HasForeignKey(uom => uom.UserId)
+            modelBuilder.Entity<ModuleOfStore>()
+                .HasOne(uom => uom.Store)
+                .WithMany(au => au.ModuleOfStores)
+                .HasForeignKey(uom => uom.StoreId)
                 .OnDelete(DeleteBehavior.Restrict); // Kullanıcı silindiğinde ilişkiler korunur.
 
             // UsersOfModule ile ModulePackage arasındaki ilişki
-            modelBuilder.Entity<ModuleOfUser>()
+            modelBuilder.Entity<ModuleOfStore>()
                 .HasOne(uom => uom.ModulePackage)
-                .WithMany(mp => mp.ModuleOfUsers)
+                .WithMany(mp => mp.ModuleOfStores)
                 .HasForeignKey(uom => uom.ModulePackageId)
                 .OnDelete(DeleteBehavior.Cascade); // Modül paketi silindiğinde ilişkili kayıtlar da silinir.
 

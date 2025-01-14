@@ -12,8 +12,8 @@ using Shift_System.Persistence.Contexts;
 namespace Shift_System.Persistence.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20250113135547_Mig12131331")]
-    partial class Mig12131331
+    [Migration("20250114064812_Mig1")]
+    partial class Mig1
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -667,7 +667,7 @@ namespace Shift_System.Persistence.Migrations
                     b.ToTable("MenuSearchBars");
                 });
 
-            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.ModuleOfUser", b =>
+            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.ModuleOfStore", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -697,22 +697,22 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<bool?>("Status")
                         .HasColumnType("bit");
 
+                    b.Property<Guid>("StoreId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<Guid?>("UpdatedBy")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime?>("UpdatedDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("UserId")
-                        .HasColumnType("nvarchar(450)");
-
                     b.HasKey("Id");
 
                     b.HasIndex("ModulePackageId");
 
-                    b.HasIndex("UserId");
+                    b.HasIndex("StoreId");
 
-                    b.ToTable("ModuleOfUsers");
+                    b.ToTable("ModuleOfStores");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.ModulePackage", b =>
@@ -1367,6 +1367,55 @@ namespace Shift_System.Persistence.Migrations
                     b.ToTable("SubCategories");
                 });
 
+            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Ticket", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Answer")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FilePath")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool?>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("OperationTypeId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool?>("Status")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("UserApproved")
+                        .HasColumnType("bit");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OperationTypeId");
+
+                    b.ToTable("Tickets");
+                });
+
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.UserLog", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1501,21 +1550,22 @@ namespace Shift_System.Persistence.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.ModuleOfUser", b =>
+            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.ModuleOfStore", b =>
                 {
                     b.HasOne("Shift_System.Domain.Entities.Tables.ModulePackage", "ModulePackage")
-                        .WithMany("ModuleOfUsers")
+                        .WithMany("ModuleOfStores")
                         .HasForeignKey("ModulePackageId")
                         .OnDelete(DeleteBehavior.Cascade);
 
-                    b.HasOne("Shift_System.Domain.Entities.Tables.AppUser", "AppUser")
-                        .WithMany("ModuleOfUsers")
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Restrict);
-
-                    b.Navigation("AppUser");
+                    b.HasOne("Shift_System.Domain.Entities.Tables.Store", "Store")
+                        .WithMany("ModuleOfStores")
+                        .HasForeignKey("StoreId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
 
                     b.Navigation("ModulePackage");
+
+                    b.Navigation("Store");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Notification", b =>
@@ -1644,6 +1694,17 @@ namespace Shift_System.Persistence.Migrations
                     b.Navigation("Category");
                 });
 
+            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Ticket", b =>
+                {
+                    b.HasOne("Shift_System.Domain.Entities.Tables.OperationType", "OperationType")
+                        .WithMany("Tickets")
+                        .HasForeignKey("OperationTypeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("OperationType");
+                });
+
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.UserLog", b =>
                 {
                     b.HasOne("Shift_System.Domain.Entities.Tables.OperationType", "OperationType")
@@ -1668,8 +1729,6 @@ namespace Shift_System.Persistence.Migrations
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.AppUser", b =>
                 {
-                    b.Navigation("ModuleOfUsers");
-
                     b.Navigation("Notifications");
 
                     b.Navigation("Orders");
@@ -1696,7 +1755,7 @@ namespace Shift_System.Persistence.Migrations
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.ModulePackage", b =>
                 {
-                    b.Navigation("ModuleOfUsers");
+                    b.Navigation("ModuleOfStores");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.NotificationType", b =>
@@ -1707,6 +1766,8 @@ namespace Shift_System.Persistence.Migrations
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.OperationType", b =>
                 {
                     b.Navigation("OrderDetails");
+
+                    b.Navigation("Tickets");
 
                     b.Navigation("UserLogs");
                 });
@@ -1730,6 +1791,8 @@ namespace Shift_System.Persistence.Migrations
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Store", b =>
                 {
+                    b.Navigation("ModuleOfStores");
+
                     b.Navigation("OrderDetails");
                 });
 

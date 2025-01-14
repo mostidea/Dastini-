@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using System.Security.AccessControl;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -10,7 +11,6 @@ using Shift_System.Domain.Entities.Tables;
 using Shift_System.Persistence.Contexts;
 using Shift_System.Shared.Helpers;
 using Shift_System_UI.Services;
-using System.Security.AccessControl;
 
 namespace Shift_System_UI.Controllers
 {
@@ -51,7 +51,7 @@ namespace Shift_System_UI.Controllers
         [HttpGet]
         public async Task<IActionResult> Page()
         {
-            var superAdminUserName = User.Identity.Name; // Şu anki kullanıcı adı
+            var superAdminUserName = User.Identity.Name;
             var model = await _RoleAssignmentService.GetRoleAssignmentViewModelAsync(superAdminUserName);
             return View(model);
         }

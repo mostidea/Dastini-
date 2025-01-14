@@ -50,9 +50,9 @@ namespace Shift_System_UI.Controllers
         [HttpPost]
         public async Task<IActionResult> AddModule(AssignModuleDto moduleDto)
         {
-            var _dto = new ModuleOfUser
+            var _dto = new ModuleOfStore
             {
-                UserId = moduleDto.UserId,
+                StoreId = moduleDto.StoreId,
                 ModulePackageId = moduleDto.ModuleId,
             };
             await _DbContext.AddAsync(_dto);
@@ -63,9 +63,9 @@ namespace Shift_System_UI.Controllers
         [HttpPost]
         public async Task<IActionResult> AddAssign(AssignModuleDto moduleDto)
         {
-            var _data = new ModuleOfUser
+            var _data = new ModuleOfStore
             {
-                UserId = moduleDto.UserId,
+                StoreId = moduleDto.StoreId,
                 ModulePackageId = moduleDto.ModuleId,
             };
             await _DbContext.AddAsync(_data);
@@ -76,8 +76,8 @@ namespace Shift_System_UI.Controllers
         [HttpGet]
         public async Task<IActionResult> DeleteAssign(Guid id)
         {
-            var moduleOfUser = await _DbContext.ModuleOfUsers.FindAsync(id);
-            _DbContext.ModuleOfUsers.Remove(moduleOfUser);
+            var moduleOfstore = await _DbContext.ModuleOfStores.FindAsync(id);
+            _DbContext.ModuleOfStores.Remove(moduleOfstore);
             await _DbContext.SaveChangesAsync();
             return Json(new { success = true, message = Messages.Deleted_Success_TR });
         }
@@ -85,8 +85,8 @@ namespace Shift_System_UI.Controllers
         [HttpPost]
         public async Task<IActionResult> UpdateAssign(AssignModuleDto moduleDto)
         {
-            var _data = await _DbContext.ModuleOfUsers.FindAsync(moduleDto.Id);
-            _data.UserId = moduleDto.UserId;
+            var _data = await _DbContext.ModuleOfStores.FindAsync(moduleDto.Id);
+            _data.StoreId = moduleDto.StoreId;
             _data.ModulePackageId = _data.ModulePackageId;
             _DbContext.Update(_data);
             await _DbContext.SaveChangesAsync();

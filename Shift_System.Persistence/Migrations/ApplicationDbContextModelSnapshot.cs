@@ -664,7 +664,7 @@ namespace Shift_System.Persistence.Migrations
                     b.ToTable("MenuSearchBars");
                 });
 
-            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.ModuleOfUser", b =>
+            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.ModuleOfStore", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -694,22 +694,22 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<bool?>("Status")
                         .HasColumnType("bit");
 
+                    b.Property<Guid>("StoreId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<Guid?>("UpdatedBy")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime?>("UpdatedDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("UserId")
-                        .HasColumnType("nvarchar(450)");
-
                     b.HasKey("Id");
 
                     b.HasIndex("ModulePackageId");
 
-                    b.HasIndex("UserId");
+                    b.HasIndex("StoreId");
 
-                    b.ToTable("ModuleOfUsers");
+                    b.ToTable("ModuleOfStores");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.ModulePackage", b =>
@@ -1547,21 +1547,22 @@ namespace Shift_System.Persistence.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.ModuleOfUser", b =>
+            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.ModuleOfStore", b =>
                 {
                     b.HasOne("Shift_System.Domain.Entities.Tables.ModulePackage", "ModulePackage")
-                        .WithMany("ModuleOfUsers")
+                        .WithMany("ModuleOfStores")
                         .HasForeignKey("ModulePackageId")
                         .OnDelete(DeleteBehavior.Cascade);
 
-                    b.HasOne("Shift_System.Domain.Entities.Tables.AppUser", "AppUser")
-                        .WithMany("ModuleOfUsers")
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Restrict);
-
-                    b.Navigation("AppUser");
+                    b.HasOne("Shift_System.Domain.Entities.Tables.Store", "Store")
+                        .WithMany("ModuleOfStores")
+                        .HasForeignKey("StoreId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
 
                     b.Navigation("ModulePackage");
+
+                    b.Navigation("Store");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Notification", b =>
@@ -1725,8 +1726,6 @@ namespace Shift_System.Persistence.Migrations
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.AppUser", b =>
                 {
-                    b.Navigation("ModuleOfUsers");
-
                     b.Navigation("Notifications");
 
                     b.Navigation("Orders");
@@ -1753,7 +1752,7 @@ namespace Shift_System.Persistence.Migrations
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.ModulePackage", b =>
                 {
-                    b.Navigation("ModuleOfUsers");
+                    b.Navigation("ModuleOfStores");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.NotificationType", b =>
@@ -1789,6 +1788,8 @@ namespace Shift_System.Persistence.Migrations
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Store", b =>
                 {
+                    b.Navigation("ModuleOfStores");
+
                     b.Navigation("OrderDetails");
                 });
 

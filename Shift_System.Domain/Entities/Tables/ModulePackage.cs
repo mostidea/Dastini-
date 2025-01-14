@@ -5,7 +5,6 @@ namespace Shift_System.Domain.Entities.Tables
     public class ModulePackage : BaseAuditableEntity
     {
 
-
-        public ICollection<ModuleOfUser> ModuleOfUsers { get; set; } = new List<ModuleOfUser>();
+        public ICollection<ModuleOfStore> ModuleOfStores { get; set; } = new List<ModuleOfStore>();
     }
 }

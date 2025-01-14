@@ -61,4 +61,10 @@
     <ProjectReference Include="..\Shift_System.Persistence\Shift_System.Persistence.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="wwwroot\Uploads\Invoices\" />
+    <Folder Include="wwwroot\Uploads\Products\" />
+    <Folder Include="wwwroot\Uploads\Tickets\" />
+  </ItemGroup>
+
 </Project>

@@ -9,7 +9,6 @@ namespace Shift_System.Domain.Entities.Tables
         public OperationType OperationType { get; set; } // Navigation Property
 
 
-
         public string? Answer { get; set; }
         public bool UserApproved { get; set; }
         public string? FilePath { get; set; }
