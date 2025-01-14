@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Shift_System.Domain.Entities.Models;
@@ -8,7 +9,6 @@ using Shift_System.Shared.Helpers;
 
 namespace Shift_System_UI.Controllers
 {
-    [Authorize(Roles = "SuperAdmin")]
     public class StoreController : Controller
     {
         private readonly ApplicationDbContext _DbContext;
@@ -18,12 +18,14 @@ namespace Shift_System_UI.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = "SuperAdmin")]
         public async Task<IActionResult> Index()
         {
             return View(await _DbContext.Stores.Include(x => x.AppUser).ToListAsync());
         }
 
         [HttpPost]
+        [Authorize(Roles = "SuperAdmin")]
         public async Task<IActionResult> AddWarehouse(StoreAddModel _warehouse)
         {
             var warehouse = new Store
@@ -37,12 +39,14 @@ namespace Shift_System_UI.Controllers
             return Json(new { success = true, message = Messages.Added_Success_TR });
         }
 
-        //[HttpGet]
-        //public IActionResult DeleteStore()
-        //{
-
-        //    return Json();
-        //}
+        [HttpGet]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> MyStoreInfo()
+        {
+            var _Userid = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var _result = await _DbContext.Stores.Where(x => x.UserId == _Userid).Include(x => x.AppUser).FirstOrDefaultAsync();
+            return View(_result);
+        }
 
     }
 }

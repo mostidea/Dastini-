@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Shift_System.Application.Repositories;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Shared.Helpers;
@@ -10,15 +11,16 @@ namespace Shift_System.Application.Interfaces
     {
         Task<(bool Success, string Message)> CreateUserAsync(CreateUserViewModel model, string currentUsername, string currentUserId);
     }
-
     public class UserCreateService : IUserCreateService
     {
+        private readonly IUnitOfWork _UnitOfWork;
         private readonly UserManager<AppUser> _UserManager;
         private readonly RoleManager<IdentityRole> _RoleManager;
-        public UserCreateService(UserManager<AppUser> userManager, RoleManager<IdentityRole> roleManager)
+        public UserCreateService(UserManager<AppUser> userManager, RoleManager<IdentityRole> roleManager, IUnitOfWork unitOfWork)
         {
             _UserManager = userManager;
             _RoleManager = roleManager;
+            _UnitOfWork = unitOfWork;
         }
         public async Task<(bool Success, string Message)> CreateUserAsync(CreateUserViewModel model, string currentUsername, string currentUserId)
         {
@@ -35,7 +37,6 @@ namespace Shift_System.Application.Interfaces
             {
                 return (false, Messages.Email_Already_Exists_TR);
             }
-            // Telefon numarası kontrolü
             var existingUserByPhoneNumber = await _UserManager.Users.FirstOrDefaultAsync(u => u.PhoneNumber == model.PhoneNumber);
             if (existingUserByPhoneNumber != null)
             {
@@ -59,17 +60,25 @@ namespace Shift_System.Application.Interfaces
                     if (roleExists)
                     {
                         await _UserManager.AddToRoleAsync(user, model.RoleName);
-                        return (true, Messages.User_Created_Successfully_TR + Messages.Role_Assigned_Successfully_TR);
-                    }
-                    else
-                    {
-                        return (true, Messages.User_Created_Successfully_TR + Messages.Role_Not_Found_TR);
                     }
                 }
-                else
+                if (model.IsStore == true)
                 {
-                    return (true, Messages.User_Created_Successfully_TR);
+                    var store = new Store
+                    {
+                        City = model.City,
+                        UserId = user.Id,
+                        TaxNumber = model.TaxNumber,
+                        Name = model.StoreName,
+                        PhoneNumber = model.PhoneNumber,
+                        Address = model.Address,
+                        TaxOffice = model.TaxOffice,
+                        PostalCode = model.PostalCode,
+                    };
+                    await _UnitOfWork.Repository<Store>().AddAsync(store);
+                    await _UnitOfWork.Save(new CancellationToken());
                 }
+                return (true, Messages.User_Created_Successfully_TR);
             }
             else
             {

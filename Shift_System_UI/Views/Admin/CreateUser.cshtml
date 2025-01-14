@@ -77,51 +77,54 @@
 				</div>
 			</div>
 
-
 			<hr />
-			<div class="form-check mb-3">
-				<input type="checkbox" class="form-check-input" id="isStore" name="IsStore">
-				<label class="form-check-label" for="isStore">Bu kullanıcı bir mağaza olacak</label>
+			<div class="row">
+				<div class="col-md-4 mb-3">
+					<label for="StorePhone" class="form-label">   Bu kullanıcı bir mağaza mı?  </label>
+					<select required class="form-control" id="IsStore" name="IsStore">
+						<option></option>
+						<option value="true">Evet</option>
+						<option value="false">Hayır</option>
+					</select>
+				</div>
 			</div>
 
-			<div id="storeDetails" style="display:none;">
-				<div class="row" style="margin-top:15px">
+			<div id="storeDetails" style="display: none;">
+				<div class="row">
 					<div class="col-md-4 mb-3">
-						<label for="StorePhoneNumber" class="form-label">Mağaza Telefon No</label>
-						<input type="text" name="StorePhoneNumber" id="StorePhoneNumber" class="form-control" />
+						<label for="StorePhone" class="form-label">Mağaza Telefon No</label>
+						<input type="text" name="StorePhone" id="StorePhone" class="form-control" />
 					</div>
 					<div class="col-md-4 mb-3">
 						<label for="StoreName" class="form-label">Mağaza Adı</label>
-						<input type="text" name="StoreName" id="StoreName" class="form-control" />
+						<input type="text" name="StoreName" class="form-control" />
 					</div>
 					<div class="col-md-4 mb-3">
 						<label for="City" class="form-label">İl</label>
-						<input type="text" name="City" id="City" class="form-control" />
+						<input type="text" name="City" class="form-control" />
 					</div>
 					<div class="col-md-4 mb-3">
 						<label for="Address" class="form-label">Adres</label>
-						<input type="text" name="Address" id="Address" class="form-control" />
+						<input type="text" name="Address" class="form-control" />
 					</div>
 					<div class="col-md-4 mb-3">
 						<label for="PostalCode" class="form-label">Posta Kodu</label>
-						<input type="text" name="PostalCode" id="PostalCode" class="form-control" />
+						<input type="text" name="PostalCode" class="form-control" />
 					</div>
 					<div class="col-md-4 mb-3">
 						<label for="TaxOffice" class="form-label">Vergi Dairesi</label>
-						<input type="text" name="TaxOffice" id="TaxOffice" class="form-control" />
+						<input type="text" name="TaxOffice" class="form-control" />
 					</div>
 					<div class="col-md-4 mb-3">
 						<label for="TaxNumber" class="form-label">Vergi Numarası</label>
-						<input type="text" name="TaxNumber" id="TaxNumber" class="form-control" />
+						<input type="text" name="TaxNumber" class="form-control" />
 					</div>
 				</div>
 			</div>
 
-
 			<div class="row">
 				<div class="col-md-12 d-flex justify-content-end">
-					<button type="button" id="submitButton" class="btn btn-info">
-
+					<button type="button" id="submitButton" class="btn w-100 btn-info">
 						<span class="btn-label">
 							<i class="fas fa-user-plus"></i>
 						</span>  Kullanıcı Oluştur

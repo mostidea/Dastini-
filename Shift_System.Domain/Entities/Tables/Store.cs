@@ -7,9 +7,11 @@ namespace Shift_System.Domain.Entities.Tables
         public string? TaxNumber { get; set; }
         public string? TaxOffice { get; set; }
         public string? PostalCode { get; set; }
-
-        public string UserId { get; set; } // AppUser tablosundaki Id ile ilişkilendirilecek
-        public AppUser AppUser { get; set; } // Navigasyon özelliği
+        public string? PhoneNumber { get; set; }
+        public string? City { get; set; }
+        public string? Address { get; set; }
+        public string UserId { get; set; }
+        public AppUser AppUser { get; set; }
         public ICollection<OrderDetail> OrderDetails { get; set; } = new List<OrderDetail>();
         public ICollection<ModuleOfStore> ModuleOfStores { get; set; } = new List<ModuleOfStore>();
     }

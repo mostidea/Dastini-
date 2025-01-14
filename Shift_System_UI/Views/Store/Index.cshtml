@@ -14,6 +14,8 @@
 						<th>Mağaza Adı</th>
 						<th>VerGİ DAİRESİ</th>
 						<th>VerGİ NUMARASI</th>
+						<th> Kullanıcı Adı </th>
+						<th> Kullanıcı Ad Soyad </th>
 						<th>İŞLEMLER</th>
 					</tr>
 				</thead>
@@ -24,6 +26,8 @@
 							<td> @item.Name </td>
 							<td> @item.TaxOffice </td>
 							<td> @item.TaxNumber </td>
+							<td> @item.AppUser.UserName </td>
+							<td> @item.AppUser.FullName </td>
 							<td>
 								<a type="button" class="btn me-2 btn-info" href="#">
 									<i class="fas fa-edit"></i>
