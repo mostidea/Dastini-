@@ -1001,8 +1001,10 @@ namespace Shift_System.Persistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("CardHolderName")
-                        .IsRequired()
+                    b.Property<string>("CVV")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("CardNumber")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<Guid?>("CreatedBy")
@@ -1014,16 +1016,10 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<string>("Description")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("EncryptedCVV")
-                        .IsRequired()
+                    b.Property<string>("ExpiryDate")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("EncryptedCardNumber")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("EncryptedExpiryDate")
-                        .IsRequired()
+                    b.Property<string>("HolderName")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool?>("IsDeleted")
@@ -1117,6 +1113,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<bool?>("Status")
                         .HasColumnType("bit");
 
+                    b.Property<Guid>("StoreId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<Guid>("SubCategoryId")
                         .HasColumnType("uniqueidentifier");
 
@@ -1127,6 +1126,8 @@ namespace Shift_System.Persistence.Migrations
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("StoreId");
 
                     b.HasIndex("SubCategoryId");
 
@@ -1713,11 +1714,19 @@ namespace Shift_System.Persistence.Migrations
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Product", b =>
                 {
+                    b.HasOne("Shift_System.Domain.Entities.Tables.Store", "Store")
+                        .WithMany("Products")
+                        .HasForeignKey("StoreId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("Shift_System.Domain.Entities.Tables.SubCategory", "SubCategory")
                         .WithMany("Products")
                         .HasForeignKey("SubCategoryId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Store");
 
                     b.Navigation("SubCategory");
                 });
@@ -1747,7 +1756,7 @@ namespace Shift_System.Persistence.Migrations
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Store", b =>
                 {
                     b.HasOne("Shift_System.Domain.Entities.Tables.AppUser", "AppUser")
-                        .WithMany("Warehouses")
+                        .WithMany("Stores")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -1805,9 +1814,9 @@ namespace Shift_System.Persistence.Migrations
 
                     b.Navigation("Orders");
 
-                    b.Navigation("UserLogs");
+                    b.Navigation("Stores");
 
-                    b.Navigation("Warehouses");
+                    b.Navigation("UserLogs");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Banner", b =>
@@ -1868,6 +1877,8 @@ namespace Shift_System.Persistence.Migrations
                     b.Navigation("OrderDetails");
 
                     b.Navigation("Orders");
+
+                    b.Navigation("Products");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.SubCategory", b =>

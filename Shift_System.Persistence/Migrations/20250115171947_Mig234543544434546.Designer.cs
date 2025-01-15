@@ -12,8 +12,8 @@ using Shift_System.Persistence.Contexts;
 namespace Shift_System.Persistence.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20250114064812_Mig1")]
-    partial class Mig1
+    [Migration("20250115171947_Mig234543544434546")]
+    partial class Mig234543544434546
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -694,6 +694,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<string>("Name")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<DateTime>("StartDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<bool?>("Status")
                         .HasColumnType("bit");
 
@@ -901,6 +904,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<bool?>("Status")
                         .HasColumnType("bit");
 
+                    b.Property<Guid?>("StoreId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<decimal>("TotalPrice")
                         .HasColumnType("decimal(18,2)");
 
@@ -918,6 +924,8 @@ namespace Shift_System.Persistence.Migrations
                     b.HasIndex("AddressId");
 
                     b.HasIndex("PaymentMethodId");
+
+                    b.HasIndex("StoreId");
 
                     b.HasIndex("UserId");
 
@@ -988,6 +996,53 @@ namespace Shift_System.Persistence.Migrations
                     b.HasIndex("StoreId");
 
                     b.ToTable("OrderDetails");
+                });
+
+            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.PaymentCard", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("CVV")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("CardNumber")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ExpiryDate")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("HolderName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool?>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool?>("Status")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("PaymentCards");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.PaymentMethod", b =>
@@ -1061,6 +1116,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<bool?>("Status")
                         .HasColumnType("bit");
 
+                    b.Property<Guid>("StoreId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<Guid>("SubCategoryId")
                         .HasColumnType("uniqueidentifier");
 
@@ -1071,6 +1129,8 @@ namespace Shift_System.Persistence.Migrations
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("StoreId");
 
                     b.HasIndex("SubCategoryId");
 
@@ -1283,6 +1343,12 @@ namespace Shift_System.Persistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("Address")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("City")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<Guid?>("CreatedBy")
                         .HasColumnType("uniqueidentifier");
 
@@ -1296,6 +1362,9 @@ namespace Shift_System.Persistence.Migrations
                         .HasColumnType("bit");
 
                     b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PhoneNumber")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("PostalCode")
@@ -1597,6 +1666,11 @@ namespace Shift_System.Persistence.Migrations
                         .HasForeignKey("PaymentMethodId")
                         .OnDelete(DeleteBehavior.Restrict);
 
+                    b.HasOne("Shift_System.Domain.Entities.Tables.Store", "Store")
+                        .WithMany("Orders")
+                        .HasForeignKey("StoreId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("Shift_System.Domain.Entities.Tables.AppUser", "AppUser")
                         .WithMany("Orders")
                         .HasForeignKey("UserId")
@@ -1607,6 +1681,8 @@ namespace Shift_System.Persistence.Migrations
                     b.Navigation("AppUser");
 
                     b.Navigation("PaymentMethod");
+
+                    b.Navigation("Store");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.OrderDetail", b =>
@@ -1641,11 +1717,19 @@ namespace Shift_System.Persistence.Migrations
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Product", b =>
                 {
+                    b.HasOne("Shift_System.Domain.Entities.Tables.Store", "Store")
+                        .WithMany("Products")
+                        .HasForeignKey("StoreId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("Shift_System.Domain.Entities.Tables.SubCategory", "SubCategory")
                         .WithMany("Products")
                         .HasForeignKey("SubCategoryId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Store");
 
                     b.Navigation("SubCategory");
                 });
@@ -1675,7 +1759,7 @@ namespace Shift_System.Persistence.Migrations
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Store", b =>
                 {
                     b.HasOne("Shift_System.Domain.Entities.Tables.AppUser", "AppUser")
-                        .WithMany("Warehouses")
+                        .WithMany("Stores")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -1733,9 +1817,9 @@ namespace Shift_System.Persistence.Migrations
 
                     b.Navigation("Orders");
 
-                    b.Navigation("UserLogs");
+                    b.Navigation("Stores");
 
-                    b.Navigation("Warehouses");
+                    b.Navigation("UserLogs");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Banner", b =>
@@ -1794,6 +1878,10 @@ namespace Shift_System.Persistence.Migrations
                     b.Navigation("ModuleOfStores");
 
                     b.Navigation("OrderDetails");
+
+                    b.Navigation("Orders");
+
+                    b.Navigation("Products");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.SubCategory", b =>

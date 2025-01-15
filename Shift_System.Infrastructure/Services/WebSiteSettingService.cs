@@ -1,25 +1,27 @@
-﻿using Shift_System.Persistence.Contexts;
+﻿using Microsoft.AspNetCore.Http;
+using Shift_System.Application.Repositories;
+using Shift_System.Domain.Entities.Tables;
 using Shift_System.Shared.Helpers;
 
-namespace Shift_System_UI.Services
+namespace Shift_System.Infrastructure.Services
 {
     public class WebSiteSettingService
     {
-        private readonly ApplicationDbContext _dbContext;
+        //private readonly ApplicationDbContext _dbContext;
+        private readonly IUnitOfWork _UnitOfWork;
 
-        public WebSiteSettingService(ApplicationDbContext dbContext)
+        public WebSiteSettingService(IUnitOfWork unitOfWork)
         {
-            _dbContext = dbContext;
+            _UnitOfWork = unitOfWork;
         }
 
         public async Task<ServiceResult> UpdateSettingAsync(Guid id, string value, IFormFile? file)
         {
-            var findData = await _dbContext.WebSiteSettings.FindAsync(id);
+            var findData = await _UnitOfWork.Repository<WebSiteSetting>().GetByIdAsync(id);
             if (findData == null)
             {
                 return new ServiceResult(false, Messages.Data_Not_Found_TR);
             }
-
             if (file != null && file.Length > 0)
             {
                 if (!string.IsNullOrEmpty(findData.Value) && findData.Value.StartsWith("/uploads/"))
@@ -30,13 +32,11 @@ namespace Shift_System_UI.Services
                         File.Delete(oldFilePath);
                     }
                 }
-
                 var uploadsPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "uploads");
                 if (!Directory.Exists(uploadsPath))
                 {
                     Directory.CreateDirectory(uploadsPath);
                 }
-
                 var uniqueFileName = Guid.NewGuid().ToString() + Path.GetExtension(file.FileName);
                 var filePath = Path.Combine(uploadsPath, uniqueFileName);
                 using (var stream = new FileStream(filePath, FileMode.Create))
@@ -49,9 +49,8 @@ namespace Shift_System_UI.Services
             {
                 findData.Value = value;
             }
-
-            _dbContext.Update(findData);
-            await _dbContext.SaveChangesAsync();
+            await _UnitOfWork.Repository<WebSiteSetting>().UpdateAsync(findData);
+            await _UnitOfWork.Save(new CancellationToken());
             return new ServiceResult(true, Messages.Updated_Success_TR);
         }
     }
@@ -67,5 +66,4 @@ namespace Shift_System_UI.Services
             Message = message;
         }
     }
-
 }

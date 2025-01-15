@@ -8,7 +8,7 @@ namespace Shift_System.Persistence.Contexts
         public DapperContext()
         {
         }
-        public static string MyConnect { get; set; }
+        public static string? MyConnect { get; set; }
         public static IDbConnection CreateConnection() => new SqlConnection(MyConnect);
     }
 }

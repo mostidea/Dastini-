@@ -15,7 +15,7 @@ namespace Shift_System.Domain.Entities.Tables
         public bool Status { get; set; }
         public string? Picture { get; set; }
         public bool? FirstLogin { get; set; }
-        public ICollection<Store> Warehouses { get; set; } = new List<Store>();
+        public ICollection<Store> Stores { get; set; } = new List<Store>();
         // Relationship: One user can have many payment histories and orders
         public ICollection<Order> Orders { get; set; } = new List<Order>();
         public ICollection<Notification> Notifications { get; set; } = new List<Notification>();

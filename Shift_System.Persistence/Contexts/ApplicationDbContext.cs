@@ -1,9 +1,9 @@
-﻿using System.Reflection;
-using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Shift_System.Domain.Common;
 using Shift_System.Domain.Common.Interfaces;
 using Shift_System.Domain.Entities.Tables;
+using System.Reflection;
 
 namespace Shift_System.Persistence.Contexts
 {
@@ -60,6 +60,13 @@ namespace Shift_System.Persistence.Contexts
         {
             modelBuilder.HasAnnotation("Relational:Collation", "Turkish_CI_AS");
             //////////////////////////////////////////////////////////////////////////////////
+            // Store and Product relationship
+            modelBuilder.Entity<Product>()
+                .HasOne(p => p.Store) // Product has one Store
+                .WithMany(s => s.Products) // Store has many Products
+                .HasForeignKey(p => p.StoreId) // Foreign key in Product
+                .OnDelete(DeleteBehavior.Cascade); // Cascade delete when a Store is deleted
+            //////////////////////////////////////////////////////////////////////////////////
             // Order ve Store arasında bire çok ilişki tanımlanıyor
             modelBuilder.Entity<Order>()
                 .HasOne(o => o.Store) // Order sınıfındaki Store navigasyon özelliği
@@ -76,7 +83,7 @@ namespace Shift_System.Persistence.Contexts
             // Configure AppUser and Warehouse relationship
             modelBuilder.Entity<Store>()
                 .HasOne(w => w.AppUser) // Warehouse has one AppUser
-                .WithMany(u => u.Warehouses) // AppUser has many Warehouses
+                .WithMany(u => u.Stores) // AppUser has many Warehouses
                 .HasForeignKey(w => w.UserId) // Foreign key on Warehouse table
                 .OnDelete(DeleteBehavior.Cascade); // Configure delete behavior
                                                    ////////////////////////////////////////////////////////////////////////////////////////////////
@@ -104,44 +111,38 @@ namespace Shift_System.Persistence.Contexts
       .WithMany(u => u.UserLogs)
       .HasForeignKey(ul => ul.UserId)
       .OnDelete(DeleteBehavior.Cascade);
-
             modelBuilder.Entity<UserLog>()
-                .HasOne(ul => ul.OperationType)
-                .WithMany(ot => ot.UserLogs)
-                .HasForeignKey(ul => ul.OperationTypeId)
-                .OnDelete(DeleteBehavior.Restrict);
+    .HasOne(ul => ul.OperationType)
+    .WithMany(ot => ot.UserLogs)
+    .HasForeignKey(ul => ul.OperationTypeId)
+    .OnDelete(DeleteBehavior.Restrict);
             //////////////////////////////////////////////////////////////////////////////////
-
             // AppUser - Notification (One-to-Many)
             modelBuilder.Entity<Notification>()
                 .HasOne(n => n.AppUser)
                 .WithMany(u => u.Notifications)
                 .HasForeignKey(n => n.AppUserId)
                 .OnDelete(DeleteBehavior.Cascade); // Kullanıcı silinirse bildirimler silinir
-
-            // Notification - NotificationType (Many-to-One, Nullable)
+                                                   // Notification - NotificationType (Many-to-One, Nullable)
             modelBuilder.Entity<Notification>()
                 .HasOne(n => n.NotificationType)
                 .WithMany(nt => nt.Notifications)
                 .HasForeignKey(n => n.NotificationTypeId)
                 .OnDelete(DeleteBehavior.SetNull); // NotificationType silinirse ilişki null olur
                                                    //////////////////////////////////////////////////////////////////////////////////
-
-            //////////////////////////////////////////////////////////////////////////////////
-            // Category ve SubCategory arasındaki ilişki
+                                                   //////////////////////////////////////////////////////////////////////////////////
+                                                   // Category ve SubCategory arasındaki ilişki
             modelBuilder.Entity<SubCategory>()
                 .HasOne(sc => sc.Category)
                 .WithMany(c => c.SubCategories)
                 .HasForeignKey(sc => sc.CategoryId)
                 .OnDelete(DeleteBehavior.Cascade);
-
             // SubCategory ve Product arasındaki ilişki
             modelBuilder.Entity<Product>()
                 .HasOne(p => p.SubCategory)
                 .WithMany(sc => sc.Products)
                 .HasForeignKey(p => p.SubCategoryId)
                 .OnDelete(DeleteBehavior.Cascade);
-
             // Product ve ProductImage arasındaki ilişki
             modelBuilder.Entity<ProductImage>()
                 .HasOne(pi => pi.Product)
@@ -181,41 +182,40 @@ namespace Shift_System.Persistence.Contexts
                                                     // Product ve ProductStock arasındaki ilişki
                                                     // Product ve ProductStock arasındaki ilişki
                                                     ////////////////////////////////////////////////////////////////////////////////////////////////////
-
             modelBuilder.Entity<OrderDetail>()
-                .HasOne(od => od.OperationType)
-                .WithMany(ot => ot.OrderDetails)
-                .HasForeignKey(od => od.OperationTypeId)
-                .OnDelete(DeleteBehavior.Restrict); // Silme davranışı
-                                                    ////////////////////////////////////////////////////////////////////////////////////////////////////
-                                                    // Cargo ve CargoTracking ilişkisi (her Cargo için birden fazla CargoTracking)
-                                                    // OrderDetail ve Cargo ilişkisi
-                                                    //modelBuilder.Entity<OrderDetail>()
-                                                    //    .HasOne(od => od.Cargo)
-                                                    //    .WithMany()
-                                                    //    .HasForeignKey(od => od.CarrierId)
-                                                    //    .OnDelete(DeleteBehavior.Restrict);
-                                                    // OrderDetail ve Cargo ilişkisi
-                                                    ////////////////////////////////////////////////////////////////////////////////////////////////////
-                                                    //modelBuilder.Entity<AssignList>(entity =>
-                                                    //{
-                                                    //    entity.Property(e => e.ShiftId).HasColumnName("Shift_Id");
-                                                    //    entity.Property(e => e.TeamId).HasColumnName("Team_Id");
-                                                    //    entity.HasOne(d => d.Shift)
-                                                    //     .WithMany(p => p._Assignments)
-                                                    //     .HasForeignKey(d => d.ShiftId)
-                                                    //     .HasConstraintName("FK_Assignments_Shifts");
-                                                    //    entity.HasOne(d => d.Team)
-                                                    //     .WithMany(p => p._Assignments)
-                                                    //     .HasForeignKey(d => d.TeamId)
-                                                    //     .HasConstraintName("FK_Assignments_Teams");
-                                                    //});
-                                                    //modelBuilder.Entity<ShiftList>(entity =>
-                                                    //{
-                                                    //    entity.Property(e => e.Shift_Name)
-                                                    //     .IsRequired()
-                                                    //     .HasColumnName("Shift_Name");
-                                                    //});
+.HasOne(od => od.OperationType)
+.WithMany(ot => ot.OrderDetails)
+.HasForeignKey(od => od.OperationTypeId)
+.OnDelete(DeleteBehavior.Restrict); // Silme davranışı
+                                    ////////////////////////////////////////////////////////////////////////////////////////////////////
+                                    // Cargo ve CargoTracking ilişkisi (her Cargo için birden fazla CargoTracking)
+                                    // OrderDetail ve Cargo ilişkisi
+                                    //modelBuilder.Entity<OrderDetail>()
+                                    //    .HasOne(od => od.Cargo)
+                                    //    .WithMany()
+                                    //    .HasForeignKey(od => od.CarrierId)
+                                    //    .OnDelete(DeleteBehavior.Restrict);
+                                    // OrderDetail ve Cargo ilişkisi
+                                    ////////////////////////////////////////////////////////////////////////////////////////////////////
+                                    //modelBuilder.Entity<AssignList>(entity =>
+                                    //{
+                                    //    entity.Property(e => e.ShiftId).HasColumnName("Shift_Id");
+                                    //    entity.Property(e => e.TeamId).HasColumnName("Team_Id");
+                                    //    entity.HasOne(d => d.Shift)
+                                    //     .WithMany(p => p._Assignments)
+                                    //     .HasForeignKey(d => d.ShiftId)
+                                    //     .HasConstraintName("FK_Assignments_Shifts");
+                                    //    entity.HasOne(d => d.Team)
+                                    //     .WithMany(p => p._Assignments)
+                                    //     .HasForeignKey(d => d.TeamId)
+                                    //     .HasConstraintName("FK_Assignments_Teams");
+                                    //});
+                                    //modelBuilder.Entity<ShiftList>(entity =>
+                                    //{
+                                    //    entity.Property(e => e.Shift_Name)
+                                    //     .IsRequired()
+                                    //     .HasColumnName("Shift_Name");
+                                    //});
             base.OnModelCreating(modelBuilder);
             modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
         }
