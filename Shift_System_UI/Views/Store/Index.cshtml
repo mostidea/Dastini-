@@ -8,7 +8,7 @@
 	<div class="card-body">
 
 		<div class="table-responsive">
-			<table id="modulesTable" class="table table-striped mt-4 table-hover table-head-bg-info">
+			<table id="storesTable" class="table table-striped mt-4 table-hover table-head-bg-info">
 				<thead>
 					<tr>
 						<th>Mağaza Adı</th>
@@ -16,6 +16,7 @@
 						<th>VerGİ NUMARASI</th>
 						<th> Kullanıcı Adı </th>
 						<th> Kullanıcı Ad Soyad </th>
+						<th> Modül İşlemleri </th>
 						<th>İŞLEMLER</th>
 					</tr>
 				</thead>
@@ -28,6 +29,11 @@
 							<td> @item.TaxNumber </td>
 							<td> @item.AppUser.UserName </td>
 							<td> @item.AppUser.FullName </td>
+							<td>
+								<a type="button" class="btn me-2 btn-secondary" href="#">
+									<i class="fas fa-code-branch"></i>
+								</a>
+							</td>
 							<td>
 								<a type="button" class="btn me-2 btn-info" href="#">
 									<i class="fas fa-edit"></i>
@@ -43,6 +49,8 @@
 
 @section Scripts {
 	<script type="text/javascript">
-
+			  $(document).ready(function () {
+		   $('#storesTable').DataTable();
+		});
 	</script>
 }

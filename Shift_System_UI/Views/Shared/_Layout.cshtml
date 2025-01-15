@@ -92,7 +92,7 @@
 					<a href="#" class="logo">
 						@await Component.InvokeAsync("SiteLogo")
 					</a>
-					@*   <div class="nav-toggle">
+					   <div class="nav-toggle">
                     <button class="btn btn-toggle toggle-sidebar">
                     <i class="gg-menu-right"></i>
                     </button>
@@ -102,7 +102,7 @@
                     </div>
                     <button class="topbar-toggler more">
                     <i class="gg-more-vertical-alt"></i>
-                    </button> *@
+                    </button>  
 				</div>
 				<!-- End Logo Header -->
 			</div>
@@ -111,22 +111,7 @@
 
 				<div class="sidebar-content">
 					<ul class="nav nav-primary">
-						@*    <li class="nav-item active">
-                        <a data-bs-toggle="collapse" href="#dashboard" class="collapsed" aria-expanded="false">
-                        <i class="fas fa-home"></i>
-                        <p>Servisler</p>
-                        <span class="caret"></span>
-                        </a>
-                        <div class="collapse" id="dashboard">
-                        <ul class="nav nav-collapse">
-                        <li>
-                        <a href="/Home/Deneme/">
-                        <span class="sub-item"> Takımlar</span>
-                        </a>
-                        </li>
-                        </ul>
-                        </div>
-                        </li> *@
+
 						@*    <li class="nav-section">
                         <span class="sidebar-mini-icon">
                         <i class="fa fa-ellipsis-h"></i>
@@ -142,53 +127,136 @@
                         </a>
                         </li> *@
 
-						<li class="nav-item">
-							<a href="/Basket/Index/">
-								<i class="fas fa-shopping-cart"></i>
-								<p>  @StaticValueHelpers.Basket </p>
-							</a>
-						</li>
-
-						<li class="nav-item">
-							<a href="/Home/Profile/">
-								<i class="fas fa-address-book"></i>
-								<p>  Profilim  </p>
-							</a>
-						</li>
-
-						<li class="nav-item">
-							<a href="">
-								<i class="fas fa-building"></i>
-								<p>Ana Merkez Siparişlerim</p>
-							</a>
-						</li>
-
-
-
-						<li class="nav-item">
-							<a href="/Store/MyStoreInfo/">
-								<i class="fas fa-building"></i>
-								<p> Mağazam </p>
-							</a>
-						</li>
-
 						@if (isAdmin)
 						{
-							 
-							@* 	<li class="nav-item">
-								<a href="/Admin/UsersOfAdmin/">
-									<i class="fas fa-users"></i>
-									<p> @StaticValueHelpers.Users </p>
+							<li class="nav-item ">
+								<a data-bs-toggle="collapse" href="#dashboard" class="collapsed" aria-expanded="false">
+									<i class="fas fa-user"></i>
+									<p>Hesabım</p>
+									<span class="caret"></span>
 								</a>
-							</li>  *@
+								<div class="collapse bg-white" id="dashboard">
+									<ul class="nav nav-collapse">
+										<li class="nav-item">
+											<a href="/Home/Profile/">
+												<i class="fas fa-address-book"></i>
+												<p>  Profilim  </p>
+											</a>
+										</li>
+										<li class="nav-item">
+											<a href="">
+												<i class="fas fa-info-circle "></i>
+												<p> Abonelik Bilgilerim </p>
+											</a>
+										</li>
+									</ul>
+								</div>
+							</li>
+
+							<li class="nav-item">
+								<a href="/Store/Dashboard/">
+									<i class="fas fa-home"></i>
+									<p>  Anasayfa</p>
+								</a>
+							</li>
+
+							<li class="nav-item">
+								<a href="/Home/Profile/">
+									<i class="fas fa-file-invoice"></i>
+									<p>  Mağaza Siparişleri  </p>
+								</a>
+							</li>
+
+							<li class="nav-item">
+								<a href="/Basket/Index/">
+									<i class="fas fa-shopping-cart"></i>
+									<p>  @StaticValueHelpers.Basket </p>
+								</a>
+							</li>
+
+							<li class="nav-item">
+								<a href="">
+									<i class="fas fa-box-open"></i>
+									<p> Ürünler </p>
+								</a>
+							</li>
+
+							<li class="nav-item">
+								<a href="">
+									<i class="fas fa-external-link-square-alt"></i>
+									<p>Merkez Siparişlerim</p>
+								</a>
+							</li>
+
+							<li class="nav-item">
+								<a href="">
+									<i class="fas fa-building"></i>
+									<p>Müşteri Sipariş </p>
+								</a>
+							</li>
+
+							<li class="nav-item">
+								<a href="/Home/Profile/">
+									<i class="fas fa-chart-line"></i>
+									<p>  Raporlar  </p>
+								</a>
+							</li>
+
+							<li class="nav-item">
+								<a href="/Store/MyStoreInfo/">
+									<i class="fas fa-store"></i>
+									<p> Mağazam </p>
+								</a>
+							</li>
+
+							<li class="nav-item">
+								<a href="/Store/MyStoreInfo/">
+									<i class="fas fa-hands-helping"></i>
+									<p> Yardım & Destek </p>
+								</a>
+							</li>
+
+							<li class="nav-item">
+								<a href="/Store/MyStoreInfo/">
+									<i class="fas fa-lock"></i>
+									<p> Gizlilik</p>
+								</a>
+							</li>
+
+							<li class="nav-item">
+								<a href="/Store/MyStoreInfo/">
+									<i class="fas fa-bell"></i>
+									<p> Bildirimler </p>
+								</a>
+							</li>
 						}
 
 						@if (isSuperAdmin)
 						{
 							<li class="nav-item">
+								<a href="/Home/Profile/">
+									<i class="fas fa-building"></i>
+									<p> Kampanyalar  </p>
+								</a>
+							</li>
+
+							<li class="nav-item">
+								<a href="/Admin/UsersOfAdmin/">
+									<i class="fas fa-users"></i>
+									<p> @StaticValueHelpers.Users </p>
+								</a>
+							</li>
+
+							<li class="nav-item">
 								<a href="/Store/Index/">
 									<i class="fas fa-building"></i>
 									<p>@StaticValueHelpers.Stores</p>
+								</a>
+							</li>
+							<li class="nav-item">
+								<a href="/Store/Index/">
+									<i class="fas fa-building"></i>
+									<p> Stok Siparişleri </p>
 								</a>
 							</li>
 
@@ -237,7 +305,7 @@
 							<li class="nav-item">
 								<a href="/Admin/WebSiteSettings/">
 									<i class="fas fa-desktop"></i>
-									<p>Görünüm Ayarları</p>
+									<p>Görünüm</p>
 								</a>
 							</li>
 
@@ -292,19 +360,19 @@
 								</select>
 							</form>
 
-							<li class="nav-item topbar-user dropdown hidden-caret">
+							<li class="nav-item topbar-user  dropdown hidden-caret">
 								<a class="dropdown-toggle profile-pic" data-bs-toggle="dropdown" href="#" aria-expanded="false">
 									<div class="avatar-sm">
-										<img src="@picturepath" alt="..." class="avatar-img rounded-circle" />
+										<img src="@picturepath" class="avatar-img rounded-circle" />
 									</div>
 									<span class="profile-username">
 										<span class="op-7">Hoşgeldiniz</span>
 										@* <span class="fw-bold">@fullname</span> *@
 									</span>
 								</a>
-								<ul class="dropdown-menu dropdown-user animated fadeIn">
-									<li>
-										<div class="user-box">
+								<ul class="dropdown-menu dropdown-user animated fadeIn bg-white">
+									<li class="bg-white">
+										<div class="bg-white user-box">
 											<div class="avatar-lg">
 												<img src="@picturepath" alt="image profile" class="avatar-img rounded" />
 											</div>

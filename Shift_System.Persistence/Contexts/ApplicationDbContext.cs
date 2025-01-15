@@ -18,6 +18,7 @@ namespace Shift_System.Persistence.Contexts
             _dispatcher = dispatcher;
         }
 
+        public DbSet<PaymentCard> PaymentCards => Set<PaymentCard>();
         public DbSet<Ticket> Tickets => Set<Ticket>();
         public DbSet<Company> Companies => Set<Company>();
         public DbSet<Gift> Gifts => Set<Gift>();
@@ -59,6 +60,13 @@ namespace Shift_System.Persistence.Contexts
         {
             modelBuilder.HasAnnotation("Relational:Collation", "Turkish_CI_AS");
             //////////////////////////////////////////////////////////////////////////////////
+            // Order ve Store arasında bire çok ilişki tanımlanıyor
+            modelBuilder.Entity<Order>()
+                .HasOne(o => o.Store) // Order sınıfındaki Store navigasyon özelliği
+                .WithMany(s => s.Orders) // Store sınıfındaki Orders koleksiyonu
+                .HasForeignKey(o => o.StoreId) // Foreign key olarak StoreId kullanılıyor
+                .OnDelete(DeleteBehavior.Restrict); // Silme davranışı Restrict olarak ayarlandı (isteğe bağlı)
+            //////////////////////////////////////////////////////////////////////////////////
             modelBuilder.Entity<Ticket>()
     .HasOne(t => t.OperationType) // Ticket has one OperationType
     .WithMany(o => o.Tickets) // OperationType has many Tickets
@@ -71,30 +79,26 @@ namespace Shift_System.Persistence.Contexts
                 .WithMany(u => u.Warehouses) // AppUser has many Warehouses
                 .HasForeignKey(w => w.UserId) // Foreign key on Warehouse table
                 .OnDelete(DeleteBehavior.Cascade); // Configure delete behavior
-            ////////////////////////////////////////////////////////////////////////////////////////////////
-
+                                                   ////////////////////////////////////////////////////////////////////////////////////////////////
             modelBuilder.Entity<Slider>()
-          .HasOne(s => s.Banner)
-          .WithMany(b => b.Sliders)
-          .HasForeignKey(s => s.BannerId)
-          .OnDelete(DeleteBehavior.Cascade); // Cascade davranışı
-
-            // UsersOfModule ile AppUser arasındaki ilişki
+.HasOne(s => s.Banner)
+.WithMany(b => b.Sliders)
+.HasForeignKey(s => s.BannerId)
+.OnDelete(DeleteBehavior.Cascade); // Cascade davranışı
+                                   // UsersOfModule ile AppUser arasındaki ilişki
             modelBuilder.Entity<ModuleOfStore>()
                 .HasOne(uom => uom.Store)
                 .WithMany(au => au.ModuleOfStores)
                 .HasForeignKey(uom => uom.StoreId)
                 .OnDelete(DeleteBehavior.Restrict); // Kullanıcı silindiğinde ilişkiler korunur.
-
-            // UsersOfModule ile ModulePackage arasındaki ilişki
+                                                    // UsersOfModule ile ModulePackage arasındaki ilişki
             modelBuilder.Entity<ModuleOfStore>()
                 .HasOne(uom => uom.ModulePackage)
                 .WithMany(mp => mp.ModuleOfStores)
                 .HasForeignKey(uom => uom.ModulePackageId)
                 .OnDelete(DeleteBehavior.Cascade); // Modül paketi silindiğinde ilişkili kayıtlar da silinir.
-
-            //////////////////////////////////////////////////////////////////////////////////
-            // AppUser - UserLog ilişkisi
+                                                   //////////////////////////////////////////////////////////////////////////////////
+                                                   // AppUser - UserLog ilişkisi
             modelBuilder.Entity<UserLog>()
       .HasOne(ul => ul.AppUser)
       .WithMany(u => u.UserLogs)

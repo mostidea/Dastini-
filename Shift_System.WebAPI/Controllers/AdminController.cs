@@ -1,5 +1,10 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Shift_System.Application.Features.Payments;
+using Shift_System.Domain.Entities.Models;
+using Shift_System.Domain.Entities.Tables;
+using Shift_System.Persistence.Contexts;
+using Shift_System.Shared.Helpers;
 
 namespace Shift_System.WebAPI.Controllers
 {
@@ -9,7 +14,50 @@ namespace Shift_System.WebAPI.Controllers
     [AllowAnonymous]
     public class AdminController : ApiControllerBase
     {
+        private readonly ApplicationDbContext _DbContext;
+        private readonly EncryptionHelper _EncryptionHelper;
+        private readonly IPaymentCardService _PaymentCardService;
 
+        public AdminController(ApplicationDbContext context, EncryptionHelper encryptionHelper, IPaymentCardService paymentCardService)
+        {
+            _DbContext = context;
+            _EncryptionHelper = encryptionHelper;
+            _PaymentCardService = paymentCardService;
+        }
+
+        [HttpGet("GetPaymentCard/{id}")]
+        public IActionResult GetPaymentCard(Guid id)
+        {
+            var paymentCard = _DbContext.PaymentCards.Find(id);
+            if (paymentCard == null)
+                return NotFound("Payment card not found.");
+                        var decryptedCard = new
+            {
+                CardNumber = _EncryptionHelper.Decrypt(paymentCard.EncryptedCardNumber),
+                ExpiryDate = _EncryptionHelper.Decrypt(paymentCard.EncryptedExpiryDate),
+                CVV = _EncryptionHelper.Decrypt(paymentCard.EncryptedCVV),
+                CardHolderName = paymentCard.CardHolderName
+            };
+            return Ok(decryptedCard);
+        }
+
+        [HttpPost("AddPaymentCard")]
+        public async Task<IActionResult> AddPaymentCard([FromBody] PaymentCardCreateDto paymentCardDto)
+        {
+            if (paymentCardDto == null)
+                return BadRequest("Invalid payment card data.");
+                        var paymentCard = new PaymentCard
+            {
+                EncryptedCardNumber = _EncryptionHelper.Encrypt(paymentCardDto.CardNumber),
+                EncryptedExpiryDate = _EncryptionHelper.Encrypt(paymentCardDto.ExpiryDate),
+                EncryptedCVV = _EncryptionHelper.Encrypt(paymentCardDto.CVV),
+                CardHolderName = paymentCardDto.CardHolderName
+            };
+                        var _result = await _PaymentCardService.AddAsync(paymentCard);
+            //await _DbContext.PaymentCards.AddAsync(paymentCard);
+            //await _DbContext.SaveChangesAsync();
+                        return Ok("Payment card saved successfully.");
+        }
 
     }
 }

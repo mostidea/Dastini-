@@ -41,10 +41,13 @@
         public const string FullName = "Ad Soyad";
         public const string Users = "Kullanıcılar";
         public const string UserAdd = "Kullanıcı Ekle";
-        public const string Stores = "Mağazalar"; 
-        public const string Basket = "Sepet"; 
-        public const string XMLFileEdit = "XML Dosyası Düzenle"; 
-        public const string StoreName = "Mağaza Adı"; 
+        public const string Stores = "Mağazalar";
+        public const string Basket = "Sepet";
+        public const string XMLFileEdit = "XML Dosyası Düzenle";
+        public const string StoreName = "Mağaza Adı";
+        public const string StoreInfo = "Mağaza Bilgileri";
+        public const string InformationUpdateRequests = "Bilgi Güncelleme Talepleri";
+        public const string StoreNotFound = "Mağaza Bilgisi Bulunamadı!";
         ///////
         /// // Genel Ayarlar
         public const string AppName = "Shift System";
@@ -52,37 +55,31 @@
         public const string DateFormat = "dd/MM/yyyy";
         public const string DateTimeFormat = "dd/MM/yyyy HH:mm";
         public const string CurrencySymbol = "₺";
-
         // Mesajlar
         public const string SuccessMessage = "İşlem başarıyla tamamlandı.";
         public const string ErrorMessage = "Bir hata oluştu, lütfen tekrar deneyiniz.";
         public const string UnauthorizedMessage = "Bu işlem için yetkiniz yok.";
         public const string NotFoundMessage = "Aradığınız içerik bulunamadı.";
-
         // Rotalar ve URL'ler
         public const string DashboardPath = "/Home/Dashboard/";
         public const string LogoutPath = "/Account/Logout/";
         public const string RegisterPath = "/Account/Register/";
         public const string ProfilePath = "/Account/Profile/";
         public const string ResetPasswordPath = "/Account/ResetPassword/";
-
         // Kullanıcı ve Yetki
         public const string AdminRole = "Admin";
         public const string SuperAdminRole = "SuperAdmin";
         public const string UserRole = "User";
         public const string GuestRole = "Guest";
-
         // Veritabanı ve API Ayarları
         public const string DefaultConnectionString = "DefaultConnection";
         public const string ApiBaseUrl = "https://api.shiftsystem.com/";
         public const string AuthTokenHeaderName = "Authorization";
         public const string BearerTokenPrefix = "Bearer ";
-
         // E-posta ve Bildirimler
         public const string DefaultEmailSender = "noreply@shiftsystem.com";
         public const string EmailSubjectTemplate = "{0} - Shift System";
         public const string EmailBodyTemplate = "Merhaba {0},\n\n{1}\n\nShift System Ekibi";
-
         // UI Metinleri
         public const string Home = "Ana Sayfa";
         public const string Settings = "Ayarlar";
@@ -95,13 +92,11 @@
         public const string Next = "İleri";
         public const string Submit = "Gönder";
         public const string Reset = "Sıfırla";
-
         // Raporlar
         public const string Reports = "Raporlar";
         public const string SalesReport = "Satış Raporu";
         public const string InventoryReport = "Stok Raporu";
         public const string RevenueReport = "Gelir Raporu";
-
         // Ürün ve Kategoriler
         public const string ProductDetails = "Ürün Detayları";
         public const string ProductDelete = "Ürün Sil";
@@ -109,8 +104,6 @@
         public const string SubCategories = "Alt Kategoriler";
         public const string CategoryDelete = "Kategori Sil";
         public const string AddToBasket = "Sepete Ekle";
-     
-
         // Diğer
         public const string TermsAndConditions = "Şartlar ve Koşullar";
         public const string PrivacyPolicy = "Gizlilik Politikası";
@@ -118,7 +111,6 @@
         public const string FAQ = "Sıkça Sorulan Sorular";
         public const string ContactUs = "Bize Ulaşın";
         public const string AboutUs = "Hakkımızda";
-
         // Hata Kodları
         public const string Error400 = "Hatalı istek (400)";
         public const string Error401 = "Yetkisiz giriş (401)";

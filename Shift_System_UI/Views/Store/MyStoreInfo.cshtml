@@ -10,57 +10,65 @@
 	</div>
 	<div class="card-body">
 
-		<div class="row">
-			<div class="col-md-4">
-				<div class="form-group">
-					<label for="Name"><strong>  @StaticValueHelpers.StoreName </strong></label>
-					<input disabled type="text" id="Name" name="Name" class="form-control" value="@Model.Name" />
+		@if (Model != null)
+		{
+			<div class="row">
+				<div class="col-md-4">
+					<div class="form-group">
+						<label for="Name"><strong>  @StaticValueHelpers.StoreName </strong></label>
+						<input disabled type="text" id="Name" name="Name" class="form-control" value="@Model.Name" />
+					</div>
+				</div>
+				<div class="col-md-4">
+					<div class="form-group">
+						<label for="TaxNumber"><strong>Vergi Numarası:</strong></label>
+						<input disabled type="text" id="TaxNumber" name="TaxNumber" class="form-control" value="@Model.TaxNumber" />
+					</div>
+				</div>
+				<div class="col-md-4">
+					<div class="form-group">
+						<label for="TaxOffice"><strong>Vergi Dairesi:</strong></label>
+						<input disabled type="text" id="TaxOffice" name="TaxOffice" class="form-control" value="@Model.TaxOffice" />
+					</div>
+				</div>
+				<div class="col-md-4">
+					<div class="form-group">
+						<label for="PhoneNumber"><strong>Telefon Numarası:</strong></label>
+						<input disabled type="text" id="PhoneNumber" name="PhoneNumber" class="form-control" value="@Model.PhoneNumber" />
+					</div>
+				</div>
+				<div class="col-md-4">
+					<div class="form-group">
+						<label for="PhoneNumber"><strong>İl:</strong></label>
+						<input disabled type="text" id="PhoneNumber" name="PhoneNumber" class="form-control" value="@Model.PhoneNumber" />
+					</div>
+				</div>
+				<div class="col-md-4">
+					<div class="form-group">
+						<label for="PhoneNumber"><strong>Posta Kodu:</strong></label>
+						<input disabled type="text" id="PhoneNumber" name="PhoneNumber" class="form-control" value="@Model.PhoneNumber" />
+					</div>
 				</div>
 			</div>
-			<div class="col-md-4">
-				<div class="form-group">
-					<label for="TaxNumber"><strong>Vergi Numarası:</strong></label>
-					<input disabled type="text" id="TaxNumber" name="TaxNumber" class="form-control" value="@Model.TaxNumber" />
-				</div>
+			<div class="mt-3 text-end">
+				<button class="btn btn-primary">
+					<i class="fas fa-edit"></i> Değişiklik Talebi
+				</button>
 			</div>
-			<div class="col-md-4">
-				<div class="form-group">
-					<label for="TaxOffice"><strong>Vergi Dairesi:</strong></label>
-					<input disabled type="text" id="TaxOffice" name="TaxOffice" class="form-control" value="@Model.TaxOffice" />
-				</div>
-			</div>
-			<div class="col-md-4">
-				<div class="form-group">
-					<label for="PhoneNumber"><strong>Telefon Numarası:</strong></label>
-					<input disabled type="text" id="PhoneNumber" name="PhoneNumber" class="form-control" value="@Model.PhoneNumber" />
-				</div>
-			</div>
-			<div class="col-md-4">
-				<div class="form-group">
-					<label for="PhoneNumber"><strong>İl:</strong></label>
-					<input disabled type="text" id="PhoneNumber" name="PhoneNumber" class="form-control" value="@Model.PhoneNumber" />
-				</div>
-			</div>
-			<div class="col-md-4">
-				<div class="form-group">
-					<label for="PhoneNumber"><strong>Posta Kodu:</strong></label>
-					<input disabled type="text" id="PhoneNumber" name="PhoneNumber" class="form-control" value="@Model.PhoneNumber" />
-				</div>
-			</div>
-		</div>
-		<div class="mt-3 text-end">
-			<button class="btn btn-primary">
-				<i class="fas fa-edit"></i> Değişiklik Talebi
-			</button>
-		</div>
+		}
+		else
+		{
+			<span style="font-size:large" class="badge badge-warning">
+				@StaticValueHelpers.StoreNotFound
+			</span>
+		}
 
 	</div>
 </div>
 
-
 <div class="card shadow-lg rounded-4">
 	<div class="card-header text-white d-flex justify-content-between align-items-center">
-		<h5 class="card-title mb-0">  <i class="fas fa-edit"></i> Bilgi Güncelleme Talepleri  </h5>
+		<h5 class="card-title mb-0">  <i class="fas fa-edit"></i> @StaticValueHelpers.InformationUpdateRequests  </h5>
 	</div>
 	<div class="card-body">
 

@@ -48,5 +48,12 @@ namespace Shift_System_UI.Controllers
             return View(_result);
         }
 
+
+        [HttpGet]
+        [Authorize(Roles = "Admin")]
+        public IActionResult Dashboard()
+        {
+            return View();
+        }
     }
 }

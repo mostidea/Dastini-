@@ -3,6 +3,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Shift_System.Application.Interfaces;
 using Shift_System.Domain.Common;
 using Shift_System.Domain.Common.Interfaces;
+using Shift_System.Shared.Helpers;
 
 namespace Shift_System.Infrastructure.Extensions
 {
@@ -24,11 +25,13 @@ namespace Shift_System.Infrastructure.Extensions
                 .AddScoped<IUserEditRoleService, UserEditRoleService>()
                 .AddScoped<IUserManagementService, UserManagementService>()
                 .AddScoped<IUserRoleService, UserRoleService>()
-                .AddScoped<IUserCreateService, UserCreateService>() 
+                .AddScoped<IUserCreateService, UserCreateService>()
                 .AddScoped<IUserLogSaveService, UserLogSaveService>()
                 .AddScoped<IBannerService, BannerService>()
                 .AddScoped<ISliderService, SliderService>()
-                .AddScoped<IAddressService, AddressService>();
+                .AddScoped<IAddressService, AddressService>()
+            .AddSingleton<EncryptionHelper>();
+
             ////////////////////////////////////////////////////////////////////////////////
         }
     }
