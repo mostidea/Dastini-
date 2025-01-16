@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Shift_System.Persistence.Migrations
 {
     /// <inheritdoc />
-    public partial class Mig234543544434546 : Migration
+    public partial class Mig14141 : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)

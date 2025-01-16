@@ -111,8 +111,7 @@
 		<div class="table-responsive">
 			<table id="usersTable" class="table table-striped mt-4 table-hover table-head-bg-info">
 				<thead>
-					<tr>
-						<th>Seç</th>
+					<tr> 
 						<th>Görsel</th>
 						<th>Kullanıcı Adı</th>
 						<th>Adı Soyadı</th>
@@ -129,9 +128,7 @@
 					{
 						var user = Model.Users.FirstOrDefault(u => u.UserName == userRole.Username);
 						<tr>
-							<td class="align-middle text-center">
-								<input type="checkbox" class="form-check-input" style="font-size:x-large" />
-							</td>
+							 
 							<td>  <img src="@user.Picture" width="50" height="50" />  </td>
 							<td>@userRole.Username</td>
 							<td>@userRole.FullName</td>

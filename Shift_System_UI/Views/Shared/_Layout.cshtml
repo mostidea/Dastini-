@@ -83,26 +83,26 @@
 <body>
 
 	@* sidebar_minimize *@
-	<div class="wrapper ">
+	<div class="wrapper">
 		<!-- Sidebar -->
-		<div class="sidebar" data-background-color="@await Component.InvokeAsync("SideBar")">
+		<div class="sidebar  " data-background-color="@await Component.InvokeAsync("SideBar")">
 			<div class="sidebar-logo">
 				<!-- Logo Header -->
 				<div class="logo-header" data-background-color="@await Component.InvokeAsync("NavBar")">
 					<a href="#" class="logo">
 						@await Component.InvokeAsync("SiteLogo")
 					</a>
-					   <div class="nav-toggle">
-                    <button class="btn btn-toggle toggle-sidebar">
-                    <i class="gg-menu-right"></i>
-                    </button>
-                    <button class="btn btn-toggle sidenav-toggler">
-                    <i class="gg-menu-left"></i>
-                    </button>
-                    </div>
-                    <button class="topbar-toggler more">
-                    <i class="gg-more-vertical-alt"></i>
-                    </button>  
+					<div class="nav-toggle">
+						<button class="btn btn-toggle toggle-sidebar">
+							<i class="gg-menu-right"></i>
+						</button>
+						<button class="btn btn-toggle sidenav-toggler">
+							<i class="gg-menu-left"></i>
+						</button>
+					</div>
+					<button class="topbar-toggler more">
+						<i class="gg-more-vertical-alt"></i>
+					</button>
 				</div>
 				<!-- End Logo Header -->
 			</div>
@@ -118,7 +118,6 @@
                         </span>
                         <h4 class="text-section">MENÜ </h4>
                         </li> *@
-
 						@*    <li class="nav-item">
                         <a id="apiBtn" href="#">
                         <i class="fas fa-link"></i>
@@ -129,14 +128,14 @@
 
 						@if (isAdmin)
 						{
-							<li class="nav-item ">
+							<li class="nav-item">
 								<a data-bs-toggle="collapse" href="#dashboard" class="collapsed" aria-expanded="false">
 									<i class="fas fa-user"></i>
 									<p>Hesabım</p>
 									<span class="caret"></span>
 								</a>
-								<div class="collapse bg-white" id="dashboard">
-									<ul class="nav nav-collapse">
+								<div class="collapse" id="dashboard">
+									<ul class="nav nav-collapse bg-white">
 										<li class="nav-item">
 											<a href="/Home/Profile/">
 												<i class="fas fa-address-book"></i>
@@ -144,7 +143,7 @@
 											</a>
 										</li>
 										<li class="nav-item">
-											<a href="">
+											<a href="/Store/Subscriptions/">
 												<i class="fas fa-info-circle "></i>
 												<p> Abonelik Bilgilerim </p>
 											</a>
@@ -161,7 +160,7 @@
 							</li>
 
 							<li class="nav-item">
-								<a href="/Home/Profile/">
+								<a href="#">
 									<i class="fas fa-file-invoice"></i>
 									<p>  Mağaza Siparişleri  </p>
 								</a>
@@ -175,28 +174,28 @@
 							</li>
 
 							<li class="nav-item">
-								<a href="">
+								<a href="#">
 									<i class="fas fa-box-open"></i>
 									<p> Ürünler </p>
 								</a>
 							</li>
 
 							<li class="nav-item">
-								<a href="">
+								<a href="#">
 									<i class="fas fa-external-link-square-alt"></i>
 									<p>Merkez Siparişlerim</p>
 								</a>
 							</li>
 
 							<li class="nav-item">
-								<a href="">
+								<a href="#">
 									<i class="fas fa-building"></i>
 									<p>Müşteri Sipariş </p>
 								</a>
 							</li>
 
 							<li class="nav-item">
-								<a href="/Home/Profile/">
+								<a href="#">
 									<i class="fas fa-chart-line"></i>
 									<p>  Raporlar  </p>
 								</a>
@@ -210,21 +209,21 @@
 							</li>
 
 							<li class="nav-item">
-								<a href="/Store/MyStoreInfo/">
+								<a href="#">
 									<i class="fas fa-hands-helping"></i>
 									<p> Yardım & Destek </p>
 								</a>
 							</li>
-
+          
 							<li class="nav-item">
-								<a href="/Store/MyStoreInfo/">
+								<a href="/Home/Privacy/">
 									<i class="fas fa-lock"></i>
 									<p> Gizlilik</p>
 								</a>
 							</li>
 
 							<li class="nav-item">
-								<a href="/Store/MyStoreInfo/">
+								<a href="#">
 									<i class="fas fa-bell"></i>
 									<p> Bildirimler </p>
 								</a>
@@ -234,16 +233,9 @@
 						@if (isSuperAdmin)
 						{
 							<li class="nav-item">
-								<a href="/Home/Profile/">
+								<a href="#">
 									<i class="fas fa-building"></i>
-									<p> Kampanyalar  </p>
-								</a>
-							</li>
-
-							<li class="nav-item">
-								<a href="/Admin/UsersOfAdmin/">
-									<i class="fas fa-users"></i>
-									<p> @StaticValueHelpers.Users </p>
+									<p> @StaticValueHelpers.Campaigns  </p>
 								</a>
 							</li>
 
@@ -253,6 +245,7 @@
 									<p>@StaticValueHelpers.Stores</p>
 								</a>
 							</li>
+
 							<li class="nav-item">
 								<a href="/Store/Index/">
 									<i class="fas fa-building"></i>
@@ -263,7 +256,7 @@
 							<li class="nav-item">
 								<a href="/Modules/Index/">
 									<i class="fas fa-code-branch"></i>
-									<p> Modüller </p>
+									<p> @StaticValueHelpers.Modules </p>
 								</a>
 							</li>
 
@@ -277,14 +270,14 @@
 							<li class="nav-item">
 								<a href="/BannerSlider/Index/">
 									<i class="fas fa-image"></i>
-									<p> Banners & Sliders  </p>
+									<p> @StaticValueHelpers.Banners  </p>
 								</a>
 							</li>
 
 							<li class="nav-item">
 								<a href="/Category/Index/">
 									<i class="fas fa-project-diagram"></i>
-									<p> Kategoriler </p>
+									<p> @StaticValueHelpers.Categories </p>
 								</a>
 							</li>
 
@@ -296,23 +289,30 @@
 							</li>
 
 							<li class="nav-item">
+								<a href="/Admin/UsersOfAdmin/">
+									<i class="fas fa-users"></i>
+									<p> @StaticValueHelpers.Users </p>
+								</a>
+							</li>
+
+							<li class="nav-item">
 								<a href="/Admin/Page/">
 									<i class="fas fa-shield-alt"></i>
-									<p>Yetkiler</p>
+									<p>  @StaticValueHelpers.Authority  </p>
 								</a>
 							</li>
 
 							<li class="nav-item">
 								<a href="/Admin/WebSiteSettings/">
 									<i class="fas fa-desktop"></i>
-									<p>Görünüm</p>
+									<p> @StaticValueHelpers.Display  </p>
 								</a>
 							</li>
 
 							<li class="nav-item">
 								<a href="/Admin/Settings/">
 									<i class="fas fa-cogs"></i>
-									<p>Ayarlar</p>
+									<p> @StaticValueHelpers.Settings </p>
 								</a>
 							</li>
 						}
@@ -366,7 +366,15 @@
 										<img src="@picturepath" class="avatar-img rounded-circle" />
 									</div>
 									<span class="profile-username">
-										<span class="op-7">Hoşgeldiniz</span>
+										@if (isSuperAdmin)
+										{
+											<span class="op-7">Süper Admin</span>
+										}
+										else
+										{
+											<span class="op-7">Hoşgeldiniz</span>
+										}
+
 										@* <span class="fw-bold">@fullname</span> *@
 									</span>
 								</a>
@@ -457,5 +465,6 @@
 	<script src="~/js/site.js"></script>
 	<script src="~/js/layout.js"></script>
 	@await RenderSectionAsync("Scripts", required: false)
+
 </body>
 </html>

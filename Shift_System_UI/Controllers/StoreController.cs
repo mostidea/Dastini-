@@ -39,6 +39,11 @@ namespace Shift_System_UI.Controllers
             return Json(new { success = true, message = Messages.Added_Success_TR });
         }
 
+
+
+
+
+
         [HttpGet]
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> MyStoreInfo()
@@ -48,6 +53,15 @@ namespace Shift_System_UI.Controllers
             return View(_result);
         }
 
+        [HttpGet]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> Subscriptions()
+        {
+            var _Userid = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var _result = await _DbContext.Stores.Where(x => x.UserId == _Userid).FirstOrDefaultAsync();
+            var _findsubs = await _DbContext.ModuleOfStores.Where(x => x.StoreId == _result.Id).Include(x => x.ModulePackage).ToListAsync();
+            return View(_findsubs);
+        }
 
         [HttpGet]
         [Authorize(Roles = "Admin")]
@@ -57,3 +71,7 @@ namespace Shift_System_UI.Controllers
         }
     }
 }
+
+
+//Not: İçindekiler
+//Giriş yapan admine ait abonelikler ve mağaza bilgileri ve değişikiklik talepleri

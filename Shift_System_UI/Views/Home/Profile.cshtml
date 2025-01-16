@@ -1,125 +1,118 @@
 ﻿
-
 <div class="card shadow-lg rounded-4">
-    <div class="card-header text-white d-flex justify-content-between align-items-center">
-        <h5 class="card-title mb-0"> <i class="fas fa-user"></i> Profilim </h5>
-    </div>
+	<div class="card-header text-white d-flex justify-content-between align-items-center">
+		<h5 class="card-title mb-0"> <i class="fas fa-user"></i> Profilim </h5>
+	</div>
 
-    <div class="card-body">
-        <div class="row">
-            <!-- Sol Taraf: Profil Fotoğrafı ve Toggle Ayarları -->
-            <div class="col-md-4 text-center border-end">
-                <!-- Profil Fotoğrafı -->
-                <form id="uploadForm" method="post" enctype="multipart/form-data">
-                    <img id="profilePicture" src="https://www.shutterstock.com/image-vector/picture-icon-vector-photo-gallery-260nw-1908594850.jpg" alt="Profil Resmi" width="200" height="200" class="mt-3" />
-                    <input type="file" name="file" required class="form-control" id="fileInput" accept="image/png, image/jpeg, image/jpg, image/gif, image/webp" />
-                    <div class="mt-2">
-                        <button type="submit" class="btn btn-info">
-                            <i class="fas fa-image"></i> Değiştir
-                        </button>
-                        <button type="button" id="deletePicture" class="btn btn-danger" disabled>
-                            <i class="fas fa-trash"></i> Kaldır
-                        </button>
-                    </div>
-                </form>
-
-                <hr class="my-4">
-
-                <!-- Dark Mode Toggle -->
-                <div class="form-check form-switch d-flex mb-3">
-                    <button data-bs-toggle="modal"
-                            data-bs-target="#passwordChangeModal" type="button" class="btn btn-secondary mt-2">
-                        <i class="fas fa-key"></i> Şifre Değiştir
-                    </button>
-                </div>
-
-                <!-- Bildirimler Toggle -->
+	<div class="card-body">
+		<div class="row">
+			<!-- Sol Taraf: Profil Fotoğrafı ve Toggle Ayarları -->
+			<div class="col-md-4 text-center border-end">
+				<!-- Profil Fotoğrafı -->
+				<form id="uploadForm" method="post" enctype="multipart/form-data">
+					<img id="profilePicture" src="https://www.shutterstock.com/image-vector/picture-icon-vector-photo-gallery-260nw-1908594850.jpg" alt="Profil Resmi" width="200" height="200" class="mt-3" />
+					<input type="file" name="file" required class="form-control" id="fileInput" accept="image/png, image/jpeg, image/jpg, image/gif, image/webp" />
+					<div class="mt-2">
+						<button type="submit" class="btn btn-info">
+							<i class="fas fa-image"></i> Değiştir
+						</button>
+						<button type="button" id="deletePicture" class="btn btn-danger" disabled>
+							<i class="fas fa-trash"></i> Kaldır
+						</button>
+					</div>
+				</form>
+				<hr class="my-4">
+				<div class="form-check form-switch d-flex flex-column mb-3">
+					<button data-bs-toggle="modal"
+							data-bs-target="#passwordChangeModal" type="button" class="btn btn-info mt-2 w-100 mb-2">
+						<i class="fas fa-key"></i> Şifre Değiştir
+					</button>
+					<button type="button" class="btn btn-link mt-2 w-100">
+						<i class="fas fa-link"></i> Şifremi Unuttum
+					</button>
+				</div>
+				@*      <!-- Bildirimler Toggle -->
                 <div class="form-check form-switch d-flex">
                     <input class="form-check-input" style="font-size:large" type="checkbox" id="notificationsToggle" checked />
                     <label class="form-check-label ms-2" for="notificationsToggle">Bildirimleri Etkinleştir</label>
-                </div>
-            </div>
+                </div> *@
+			</div>
 
-            <div class="col-md-8">
-                <form id="userInfoForm">
-                    <div class="row g-3">
-                        <div class="col-md-6">
-                            <label for="firstName" class="form-label">Ad</label>
-                            <input required type="text" class="form-control" id="firstName" minlength="3" />
-                        </div>
+			<div class="col-md-8">
+				<form id="userInfoForm">
+					<div class="row g-3">
+						<div class="col-md-6">
+							<label for="firstName" class="form-label">Ad</label>
+							<input required type="text" class="form-control" id="firstName" minlength="3" />
+						</div>
 
-                        <div class="col-md-6">
-                            <label for="lastName" class="form-label">Soyad</label>
-                            <input required type="text" class="form-control" id="lastName" minlength="3" />
-                        </div>
+						<div class="col-md-6">
+							<label for="lastName" class="form-label">Soyad</label>
+							<input required type="text" class="form-control" id="lastName" minlength="3" />
+						</div>
 
-                        <div class="col-md-6">
-                            <label for="email" class="form-label">E-posta</label>
-                            <input required type="email" class="form-control" id="email" minlength="3" />
-                        </div>
+						<div class="col-md-6">
+							<label for="email" class="form-label">E-posta</label>
+							<input required type="email" class="form-control" id="email" minlength="3" />
+						</div>
 
-                        <div class="col-md-6">
-                            <label for="phone" class="form-label">Telefon</label>
-                            <input required type="tel" class="form-control" id="phone" minlength="3" />
-                        </div>
+						<div class="col-md-6">
+							<label for="phone" class="form-label">Telefon</label>
+							<input required type="tel" class="form-control" id="phone" minlength="3" />
+						</div>
 
-                        <div class="col-md-12 text-end">
-                            <button type="submit" class="btn btn-info">
-                                <i class="fas fa-check"></i>  Değişiklikleri Kaydet
-                            </button>
-                        </div>
-                    </div>
-                </form>
-
-            </div>
-
-        </div>
-    </div>
+						<div class="col-md-12 text-end">
+							<button type="submit" class="btn btn-info">
+								<i class="fas fa-check"></i>  Değişiklikleri Kaydet
+							</button>
+						</div>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
 
 </div>
-
 
 <div class="modal fade" id="passwordChangeModal" tabindex="-1" role="dialog" aria-labelledby="passwordChangeModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-md" role="document">
-        <div class="modal-content">
-            <div class="modal-body p-0">
-                <div class="card mb-0">
-                    <div class="card-header text-left">
-                        <h3 class="fw-bolder">  <i class="fas fa-key"></i>Şifre Değiştir</h3>
-                    </div>
-                    <div class="card-body">
-                        <form id="passwordChangeForm" role="form text-left">
-                            <!-- Eski Şifre -->
-                            <label for="currentPassword">Eski Şifre</label>
-                            <div class="input-group mb-3">
-                                <input type="password" class="form-control" id="currentPassword" placeholder="Eski şifrenizi girin" required>
-                            </div>
+	<div class="modal-dialog modal-dialog-centered modal-md" role="document">
+		<div class="modal-content">
+			<div class="modal-body p-0">
+				<div class="card mb-0">
+					<div class="card-header text-left">
+						<h3 class="fw-bolder">  <i class="fas fa-key"></i>Şifre Değiştir</h3>
+					</div>
+					<div class="card-body">
+						<form id="passwordChangeForm" role="form text-left">
+							<!-- Eski Şifre -->
+							<label for="currentPassword">Eski Şifre</label>
+							<div class="input-group mb-3">
+								<input type="password" class="form-control" id="currentPassword" placeholder="Eski şifrenizi girin" required>
+							</div>
 
-                            <!-- Yeni Şifre -->
-                            <label for="newPassword">Yeni Şifre</label>
-                            <div class="input-group mb-3">
-                                <input type="password" class="form-control" id="newPassword" placeholder="Yeni şifrenizi girin" required>
-                            </div>
+							<!-- Yeni Şifre -->
+							<label for="newPassword">Yeni Şifre</label>
+							<div class="input-group mb-3">
+								<input type="password" class="form-control" id="newPassword" placeholder="Yeni şifrenizi girin" required>
+							</div>
 
-                            <!-- Şifreyi Onayla -->
-                            <label for="confirmPassword">Yeni Şifre (Tekrar)</label>
-                            <div class="input-group mb-3">
-                                <input type="password" class="form-control" id="confirmPassword" placeholder="Yeni şifrenizi tekrar girin" required>
-                            </div>
+							<!-- Şifreyi Onayla -->
+							<label for="confirmPassword">Yeni Şifre (Tekrar)</label>
+							<div class="input-group mb-3">
+								<input type="password" class="form-control" id="confirmPassword" placeholder="Yeni şifrenizi tekrar girin" required>
+							</div>
 
-                            <div class="text-center">
-                                <button type="submit" class="btn btn-info btn-lg w-100 mt-4 mb-0"> <i class="fas fa-check"></i>Şifreyi Güncelle</button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+							<div class="text-center">
+								<button type="submit" class="btn btn-info btn-lg w-100 mt-4 mb-0"> <i class="fas fa-check"></i>Şifreyi Güncelle</button>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
 </div>
 
-
-
 @section Scripts {
-    <script src="~/js/auth/authprofile.js"></script>
+	<script src="~/js/auth/authprofile.js"></script>
 }

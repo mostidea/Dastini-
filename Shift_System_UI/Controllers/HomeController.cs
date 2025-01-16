@@ -44,6 +44,12 @@ namespace Shift_System_UI.Controllers
             return View();
         }
 
+        [HttpGet]
+        public IActionResult Privacy()
+        {
+            return View();
+        }
+
         [HttpPost]
         public IActionResult SetLanguage(string culture)
         {

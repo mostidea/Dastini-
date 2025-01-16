@@ -47,7 +47,11 @@
         public const string StoreName = "Mağaza Adı";
         public const string StoreInfo = "Mağaza Bilgileri";
         public const string InformationUpdateRequests = "Bilgi Güncelleme Talepleri";
-        public const string StoreNotFound = "Mağaza Bilgisi Bulunamadı!";
+        public const string StoreNotFound = "Mağaza Bilgisi Bulunamadı";
+        public const string Display = "Görünüm";
+        public const string Authority = "Yetkiler";
+        public const string Campaigns = "Kampanyalar";
+        public const string Subscriptions = "Abonelikler";
         ///////
         /// // Genel Ayarlar
         public const string AppName = "Shift System";
@@ -56,10 +60,10 @@
         public const string DateTimeFormat = "dd/MM/yyyy HH:mm";
         public const string CurrencySymbol = "₺";
         // Mesajlar
-        public const string SuccessMessage = "İşlem başarıyla tamamlandı.";
-        public const string ErrorMessage = "Bir hata oluştu, lütfen tekrar deneyiniz.";
-        public const string UnauthorizedMessage = "Bu işlem için yetkiniz yok.";
-        public const string NotFoundMessage = "Aradığınız içerik bulunamadı.";
+        public const string SuccessMessage = "İşlem başarıyla tamamlandı";
+        public const string ErrorMessage = "Bir hata oluştu, lütfen tekrar deneyiniz";
+        public const string UnauthorizedMessage = "Bu işlem için yetkiniz yok";
+        public const string NotFoundMessage = "Aradığınız içerik bulunamadı";
         // Rotalar ve URL'ler
         public const string DashboardPath = "/Home/Dashboard/";
         public const string LogoutPath = "/Account/Logout/";

@@ -62,6 +62,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="wwwroot\js\store\" />
     <Folder Include="wwwroot\Uploads\Invoices\" />
     <Folder Include="wwwroot\Uploads\Products\" />
     <Folder Include="wwwroot\Uploads\Tickets\" />
