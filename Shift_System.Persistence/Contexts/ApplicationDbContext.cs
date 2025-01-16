@@ -18,6 +18,7 @@ namespace Shift_System.Persistence.Contexts
             _dispatcher = dispatcher;
         }
 
+        public DbSet<ConfigsOfStore> ConfigsOfStores => Set<ConfigsOfStore>();
         public DbSet<PaymentCard> PaymentCards => Set<PaymentCard>();
         public DbSet<Ticket> Tickets => Set<Ticket>();
         public DbSet<Company> Companies => Set<Company>();
@@ -60,12 +61,26 @@ namespace Shift_System.Persistence.Contexts
         {
             modelBuilder.HasAnnotation("Relational:Collation", "Turkish_CI_AS");
             //////////////////////////////////////////////////////////////////////////////////
+            // ConfigsOfStore ile Store arasındaki ilişki
+            modelBuilder.Entity<ConfigsOfStore>()
+                .HasOne(c => c.Store) // ConfigsOfStore'dan Store'a
+                .WithMany(s => s.ConfigsOfStores) // Store'dan ConfigsOfStore'lara
+                .HasForeignKey(c => c.StoreId) // Foreign Key
+                .OnDelete(DeleteBehavior.Cascade); // Silme davranışı
+            //////////////////////////////////////////////////////////////////////////////////
+            // ModulePackage ve ConfigsOfStore arasındaki ilişki
+            modelBuilder.Entity<ConfigsOfStore>()
+                .HasOne(c => c.ModulePackage) // ConfigsOfStore'dan ModulePackage'a
+                .WithMany(m => m.ConfigsOfStores) // ModulePackage'dan ConfigsOfStore'lara
+                .HasForeignKey(c => c.ModulePackageId) // Foreign Key
+                .OnDelete(DeleteBehavior.Cascade); // Silme davranışı: ConfigsOfStore kaydı cascade olarak silinir
+            //////////////////////////////////////////////////////////////////////////////////
             // Store and Product relationship
             modelBuilder.Entity<Product>()
-                .HasOne(p => p.Store) // Product has one Store
-                .WithMany(s => s.Products) // Store has many Products
-                .HasForeignKey(p => p.StoreId) // Foreign key in Product
-                .OnDelete(DeleteBehavior.Cascade); // Cascade delete when a Store is deleted
+                    .HasOne(p => p.Store) // Product has one Store
+                    .WithMany(s => s.Products) // Store has many Products
+                    .HasForeignKey(p => p.StoreId) // Foreign key in Product
+                    .OnDelete(DeleteBehavior.Cascade); // Cascade delete when a Store is deleted
             //////////////////////////////////////////////////////////////////////////////////
             // Order ve Store arasında bire çok ilişki tanımlanıyor
             modelBuilder.Entity<Order>()

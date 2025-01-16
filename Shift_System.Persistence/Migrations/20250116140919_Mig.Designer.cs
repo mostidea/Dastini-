@@ -12,8 +12,8 @@ using Shift_System.Persistence.Contexts;
 namespace Shift_System.Persistence.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20250116110538_Mig141414444")]
-    partial class Mig141414444
+    [Migration("20250116140919_Mig")]
+    partial class Mig
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -548,6 +548,63 @@ namespace Shift_System.Persistence.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Companies");
+                });
+
+            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.ConfigsOfStore", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("APIURL")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool?>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Key")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("ModulePackageId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Password")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool?>("Status")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("StoreId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Username")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ModulePackageId");
+
+                    b.HasIndex("StoreId");
+
+                    b.ToTable("ConfigsOfStores");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Favourite", b =>
@@ -1625,6 +1682,25 @@ namespace Shift_System.Persistence.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.ConfigsOfStore", b =>
+                {
+                    b.HasOne("Shift_System.Domain.Entities.Tables.ModulePackage", "ModulePackage")
+                        .WithMany("ConfigsOfStores")
+                        .HasForeignKey("ModulePackageId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Shift_System.Domain.Entities.Tables.Store", "Store")
+                        .WithMany("ConfigsOfStores")
+                        .HasForeignKey("StoreId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ModulePackage");
+
+                    b.Navigation("Store");
+                });
+
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.ModuleOfStore", b =>
                 {
                     b.HasOne("Shift_System.Domain.Entities.Tables.ModulePackage", "ModulePackage")
@@ -1845,6 +1921,8 @@ namespace Shift_System.Persistence.Migrations
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.ModulePackage", b =>
                 {
+                    b.Navigation("ConfigsOfStores");
+
                     b.Navigation("ModuleOfStores");
                 });
 
@@ -1881,6 +1959,8 @@ namespace Shift_System.Persistence.Migrations
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Store", b =>
                 {
+                    b.Navigation("ConfigsOfStores");
+
                     b.Navigation("ModuleOfStores");
 
                     b.Navigation("OrderDetails");

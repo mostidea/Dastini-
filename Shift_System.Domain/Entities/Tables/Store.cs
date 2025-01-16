@@ -16,5 +16,6 @@ namespace Shift_System.Domain.Entities.Tables
         public ICollection<Order> Orders { get; set; } = new List<Order>();
         public ICollection<OrderDetail> OrderDetails { get; set; } = new List<OrderDetail>();
         public ICollection<ModuleOfStore> ModuleOfStores { get; set; } = new List<ModuleOfStore>();
+        public ICollection<ConfigsOfStore> ConfigsOfStores { get; set; } = new List<ConfigsOfStore>();
     }
 }

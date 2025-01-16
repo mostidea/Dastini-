@@ -10,20 +10,20 @@
 	</div>
 	<div class="card-body">
 
-		<div class="row g-3 align-items-center mb-4">
-			<div class="col-md-5 d-flex align-items-center">
-				<button class="btn btn-danger">
-					<i class="fas fa-ban"></i> Tüm Abonelikleri İptal Et
-				</button>
-			</div>
-		</div>
-
-		<div class="card-sub">
-			Aşağıda mevcut abonelik işlemlerini yapabilirsiniz  :
-		</div>
-
 		@if (Model != null && Model.Any())
 		{
+			<div class="card-sub">
+				Aşağıda mevcut abonelik işlemlerini yapabilirsiniz  :
+			</div>
+
+			<div class="row g-3 align-items-center mb-4">
+				<div class="col-md-5 d-flex align-items-center">
+					<button class="btn btn-danger">
+						<i class="fas fa-ban"></i> Tüm Abonelikleri İptal Et
+					</button>
+				</div>
+			</div>
+
 			<div class="table-responsive">
 				<table id="mysubsTable" class="table table-striped mt-4 table-hover table-head-bg-info">
 					<thead>
@@ -33,6 +33,7 @@
 							<th scope="col">Bitiş Tarihi</th>
 							<th scope="col">GÜNCEL FİYAT</th>
 							<th scope="col">PERİYOT</th>
+							<th scope="col">Konfigürasyon</th>
 							<th scope="col">İşlemler</th>
 						</tr>
 					</thead>
@@ -46,7 +47,13 @@
 								<td>@item.ModulePackage.Price  </td>
 								<td>@item.ModulePackage.Period  </td>
 								<td>
+									<button class="btn btn-secondary">
+										<i class="fas fa-code"></i> Düzenle
+									</button>
+								</td>
+								<td>
 									<div class="d-flex justify-content-between gap-2">
+									
 										<button class="btn btn-primary">
 											<i class="fas fa-plus"></i> Uzat
 										</button>

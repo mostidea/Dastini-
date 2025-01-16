@@ -42,8 +42,6 @@ namespace Shift_System_UI.Controllers
 
 
 
-
-
         [HttpGet]
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> MyStoreInfo()
