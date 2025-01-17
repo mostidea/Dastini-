@@ -1,50 +1,49 @@
-﻿@using Shift_System.Domain.Entities.Tables
-@model IEnumerable<Store>
+﻿@using static Shift_System_UI.Controllers.StoreController
+@model IEnumerable<StoreModuleViewModel>
+@{
+	var moduleNames = ViewBag.ModuleNames as List<string>;
+}
 
 <div class="card shadow-lg rounded-4">
 	<div class="card-header text-white d-flex justify-content-between align-items-center">
-		<h5 class="card-title mb-0">  <i class="fas fa-building"></i> Mağazalar  </h5>
+		<h5 class="card-title mb-0"><i class="fas fa-building"></i> Mağazalar & Modülleri </h5>
 	</div>
 	<div class="card-body">
-
-		<div class="table-responsive">
-			<table id="storesTable" class="table table-striped mt-4 table-hover table-head-bg-info">
+		<div class="table-responsive table-responsive-sm">
+			<table id="storesTable" class="table mt-4 table-hover table-head-bg-info">
 				<thead>
 					<tr>
-						<th>Mağaza Adı</th>
-						<th>VerGİ DAİRESİ</th>
-						<th>VerGİ NUMARASI</th>
-						<th> Kullanıcı Adı </th>
-						<th> Kullanıcı Ad Soyad </th>
-						<th> Modül İşlemleri </th>
-						<th> Konfigurasyon İşlemleri </th>
-						<th>İŞLEMLER</th>
+						<th>Mağaza </th>
+						<th>Vergİ Daİresİ</th>
+						<th>Vergİ Numarası</th>
+						@foreach (var moduleName in moduleNames)
+						{
+							<th>@moduleName</th>
+						}
 					</tr>
 				</thead>
 				<tbody>
-					@foreach (var item in Model)
+					@foreach (var store in Model)
 					{
 						<tr>
-							<td> @item.Name </td>
-							<td> @item.TaxOffice </td>
-							<td> @item.TaxNumber </td>
-							<td> @item.AppUser.UserName </td>
-							<td> @item.AppUser.FullName </td>
-							<td>
-								<a type="button" class="btn me-2 btn-secondary" href="#">
-									<i class="fas fa-code-branch"></i>
-								</a>
-							</td>
-							<td>
-								<a type="button" class="btn me-2 btn-success" href="#">
-									<i class="fas fa-code"></i>
-								</a>
-							</td>
-							<td>
-								<a type="button" class="btn me-2 btn-info" href="#">
-									<i class="fas fa-edit"></i>
-								</a>
-							</td>
+							<td>@store.StoreName</td>
+							<td>@store.TaxOffice</td>
+							<td>@store.TaxNumber</td>
+							@foreach (var moduleName in moduleNames)
+							{
+								<td>
+									@if (store.ModuleStatuses.ContainsKey(moduleName))
+									{
+										<span style="font-size:large" class="badge @(store.ModuleStatuses[moduleName] ? "badge-success" : "badge-danger")">
+											@(store.ModuleStatuses[moduleName] ? "Aktif" : "Pasif")
+										</span>
+									}
+									else
+									{
+										<span style="font-size:large" class="badge badge-warning">Yok</span>
+									}
+								</td>
+							}
 						</tr>
 					}
 				</tbody>
@@ -55,8 +54,8 @@
 
 @section Scripts {
 	<script type="text/javascript">
-			  $(document).ready(function () {
-		   $('#storesTable').DataTable();
+		$(document).ready(function () {
+			$('#storesTable').DataTable();
 		});
 	</script>
 }

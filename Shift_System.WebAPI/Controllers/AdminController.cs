@@ -29,8 +29,6 @@ namespace Shift_System.WebAPI.Controllers
         public async Task<IActionResult> GetPaymentCard(Guid id)
         {
             var paymentCard = await _DbContext.PaymentCards.FindAsync(id);
-            if (paymentCard == null)
-                return NotFound(Messages.Data_Not_Found_TR);
             var decryptedCard = new
             {
                 CardNumber = _EncryptionHelper.Decrypt(paymentCard.CardNumber),
@@ -44,8 +42,6 @@ namespace Shift_System.WebAPI.Controllers
         [HttpPost("AddPaymentCard")]
         public async Task<IActionResult> AddPaymentCard([FromBody] PaymentCardCreateDto paymentCardDto)
         {
-            if (paymentCardDto == null)
-                return BadRequest(Messages.Invalid_Input_TR);
             var paymentCard = new PaymentCard
             {
                 CardNumber = _EncryptionHelper.Encrypt(paymentCardDto.CardNumber),
@@ -56,6 +52,7 @@ namespace Shift_System.WebAPI.Controllers
             var _result = await _PaymentCardService.AddAsync(paymentCard);
             return Ok(_result);
         }
+
 
     }
 }

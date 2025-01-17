@@ -2,10 +2,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Shift_System.Domain.Entities.Models;
-using Shift_System.Domain.Entities.Tables;
 using Shift_System.Persistence.Contexts;
-using Shift_System.Shared.Helpers;
 
 namespace Shift_System_UI.Controllers
 {
@@ -17,27 +14,43 @@ namespace Shift_System_UI.Controllers
             _DbContext = dbContext;
         }
 
+
         [HttpGet]
         [Authorize(Roles = "SuperAdmin")]
+        //Mağazalar ve mağazalara ait modüllerin görünümü 
         public async Task<IActionResult> Index()
         {
-            return View(await _DbContext.Stores.Include(x => x.AppUser).ToListAsync());
+            var moduleNames = await _DbContext.ModulePackages
+                .Select(mp => mp.Name)
+                .ToListAsync();
+            var stores = await _DbContext.Stores
+    .Include(s => s.ModuleOfStores)
+    .ThenInclude(mos => mos.ModulePackage)
+    .ToListAsync();
+            var storeViewModels = stores.Select(store => new StoreModuleViewModel
+            {
+                StoreName = store.Name,
+                TaxOffice = store.TaxOffice,
+                TaxNumber = store.TaxNumber,
+                ModuleStatuses = moduleNames.ToDictionary(
+                    moduleName => moduleName,
+                    moduleName => store.ModuleOfStores.Any(mos => mos.ModulePackage.Name == moduleName && mos.Status == true)
+                )
+            }).ToList();
+            ViewBag.ModuleNames = moduleNames;
+            return View(storeViewModels);
         }
 
-        [HttpPost]
-        [Authorize(Roles = "SuperAdmin")]
-        public async Task<IActionResult> AddWarehouse(StoreAddModel _warehouse)
+        public class StoreModuleViewModel
         {
-            var warehouse = new Store
-            {
-                UserId = _warehouse.UserId,
-                Name = _warehouse.Name,
-                Description = _warehouse.Description,
-            };
-            await _DbContext.Stores.AddAsync(warehouse);
-            await _DbContext.SaveChangesAsync();
-            return Json(new { success = true, message = Messages.Added_Success_TR });
+            public string? StoreName { get; set; }
+            public string? TaxOffice { get; set; }
+            public string? TaxNumber { get; set; }
+            public Dictionary<string, bool>? ModuleStatuses { get; set; } // Modül Adı ve Durumu
         }
+
+
+
 
 
 
@@ -69,6 +82,7 @@ namespace Shift_System_UI.Controllers
         }
     }
 }
+
 
 
 //Not: İçindekiler

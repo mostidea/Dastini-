@@ -91,5 +91,6 @@
         public const string File_Upload_Failed_EN = "Dosya yükleme başarısız oldu!";
         public const string Email_Sent_Success_TR = "E-posta başarıyla gönderildi!";
         public const string Email_Sent_Failed_TR = "E-posta gönderimi başarısız oldu!";
+        public const string SearchedData = "Aranan veri";
     }
 }
