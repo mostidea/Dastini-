@@ -1,5 +1,6 @@
 ﻿using MediatR;
 using Microsoft.Extensions.DependencyInjection;
+using Shift_System.Application.Features.Payments;
 using Shift_System.Application.Interfaces;
 using Shift_System.Domain.Common;
 using Shift_System.Domain.Common.Interfaces;
@@ -30,6 +31,7 @@ namespace Shift_System.Infrastructure.Extensions
                 .AddScoped<IBannerService, BannerService>()
                 .AddScoped<ISliderService, SliderService>()
                 .AddScoped<IAddressService, AddressService>()
+                .AddScoped<IPaymentCardService, PaymentCardService>()
             .AddSingleton<EncryptionHelper>();
 
             ////////////////////////////////////////////////////////////////////////////////

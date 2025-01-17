@@ -7,6 +7,10 @@ using Shift_System.Persistence.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// StoreKeyService ve ApiKeyAttribute için Dependency Injection
+builder.Services.AddScoped<StoreKeyService>();
+builder.Services.AddScoped<ApiKeyAttribute>();
+
 // CORS yapýlandýrmasý
 builder.Services.AddCors(options =>
 {

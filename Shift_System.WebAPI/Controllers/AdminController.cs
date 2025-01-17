@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Shift_System.Application.Features.Payments;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
+using Shift_System.Infrastructure.Services;
 using Shift_System.Persistence.Contexts;
 using Shift_System.Shared.Helpers;
 
@@ -10,7 +11,6 @@ namespace Shift_System.WebAPI.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Roles = "SuperAdmin")]
     [AllowAnonymous]
     public class AdminController : ApiControllerBase
     {
@@ -24,6 +24,15 @@ namespace Shift_System.WebAPI.Controllers
             _EncryptionHelper = encryptionHelper;
             _PaymentCardService = paymentCardService;
         }
+
+
+        [HttpGet("protected-resource")]
+        [ServiceFilter(typeof(ApiKeyAttribute))] 
+        public IActionResult GetProtectedResource()
+        {
+            return Ok(Messages.Added_Success_TR);
+        }
+
 
         [HttpGet("GetPaymentCard/{id}")]
         public async Task<IActionResult> GetPaymentCard(Guid id)

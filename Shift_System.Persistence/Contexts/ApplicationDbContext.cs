@@ -18,6 +18,7 @@ namespace Shift_System.Persistence.Contexts
             _dispatcher = dispatcher;
         }
 
+        public DbSet<StoresLicence> StoresLicences => Set<StoresLicence>();
         public DbSet<ConfigsOfStore> ConfigsOfStores => Set<ConfigsOfStore>();
         public DbSet<PaymentCard> PaymentCards => Set<PaymentCard>();
         public DbSet<Ticket> Tickets => Set<Ticket>();
