@@ -18,11 +18,8 @@ namespace Shift_System.WebAPI.Controllers
             _Dbcontext = dbcontext;
         }
 
-
         [HttpPost("barcodesales")]
-        public async Task<IActionResult> HandleBarcode([FromHeader(Name = "storeid")] Guid storeId,
-                                               [FromHeader(Name = "licencekey")] string apiKey,
-                                               [FromBody] List<BarcodeRequestDto> requestDtos)
+        public async Task<IActionResult> HandleBarcode([FromHeader(Name = "storeid")] Guid storeId, [FromHeader(Name = "licencekey")] string apiKey, [FromBody] List<BarcodeRequestDto> requestDtos)
         {
             var _check = await _Dbcontext.StoresLicences.FirstOrDefaultAsync(x => x.StoreId == storeId && x.LicenceKey == apiKey);
             if (_check == null)
@@ -59,14 +56,17 @@ namespace Shift_System.WebAPI.Controllers
             catch (Exception ex)
             {
                 await transaction.RollbackAsync();
-                return StatusCode(500, new { message = "Bir hata meydana geldi.", error = ex.Message });
+                return StatusCode(500, new { message = Messages.Operation_Failed_TR, error = ex.Message });
             }
         }
 
         public class BarcodeRequestDto
         {
             public Guid ProductId { get; set; }
+            public int Quantity { get; set; }
+            public decimal Price { get; set; }
         }
+
     }
 }
 

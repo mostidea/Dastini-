@@ -7,7 +7,6 @@ using Shift_System.Persistence.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
  
-
 // CORS yapýlandýrmasý
 builder.Services.AddCors(options =>
 {
