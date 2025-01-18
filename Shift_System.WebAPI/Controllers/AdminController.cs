@@ -18,31 +18,58 @@ namespace Shift_System.WebAPI.Controllers
             _Dbcontext = dbcontext;
         }
 
-        [HttpPost("barcode")]
-        public async Task<IActionResult> HandleBarcode([FromHeader(Name = "x-store-id")] Guid storeId, [FromHeader(Name = "x-api-key")] string apiKey, [FromBody] BarcodeRequestDto requestDto)
+
+        [HttpPost("barcodesales")]
+        public async Task<IActionResult> HandleBarcode([FromHeader(Name = "storeid")] Guid storeId,
+                                               [FromHeader(Name = "licencekey")] string apiKey,
+                                               [FromBody] List<BarcodeRequestDto> requestDtos)
         {
             var _check = await _Dbcontext.StoresLicences.FirstOrDefaultAsync(x => x.StoreId == storeId && x.LicenceKey == apiKey);
-            if (_check != null)
+            if (_check == null)
             {
-                return Ok("Barcode okutuldu ve ürün, mağazanın stoğundan düşüldü.");
+                return Unauthorized(Messages.LicenceFailed + " " + Messages.Operation_Failed_TR);
             }
-            return Ok(Messages.LicenceFailed + " " + Messages.Operation_Failed_TR);
+            using var transaction = await _Dbcontext.Database.BeginTransactionAsync();
+            try
+            {
+                var failedProducts = new List<Guid>();
+                foreach (var requestDto in requestDtos)
+                {
+                    var _product = await _Dbcontext.Products.FirstOrDefaultAsync(x => x.Id == requestDto.ProductId);
+                    if (_product == null)
+                    {
+                        failedProducts.Add(requestDto.ProductId);
+                        continue;
+                    }
+                    _product.Description = "satıldı";
+                    _Dbcontext.Update(_product);
+                }
+                await _Dbcontext.SaveChangesAsync();
+                await transaction.CommitAsync();
+                if (failedProducts.Any())
+                {
+                    return Ok(new
+                    {
+                        message = Messages.Data_Not_Found_TR,
+                        failedProducts
+                    });
+                }
+                return Ok("Barkodlar okutuldu ve ürünler mağazanın stoğundan düşürüldü.");
+            }
+            catch (Exception ex)
+            {
+                await transaction.RollbackAsync();
+                return StatusCode(500, new { message = "Bir hata meydana geldi.", error = ex.Message });
+            }
+        }
+
+        public class BarcodeRequestDto
+        {
+            public Guid ProductId { get; set; }
         }
     }
-
-    public class BarcodeRequestDto
-    {
-        public Guid ProductId { get; set; }
-    }
-
-    public class ProductRequestDto
-    {
-        public string? ProductName { get; set; }
-        public Guid ProductId { get; set; }
-        public Guid SubCategoryId { get; set; }
-        public int Quantity { get; set; }
-    }
 }
+
 
 
 //[HttpGet("GetPaymentCard/{id}")]
