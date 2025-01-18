@@ -1,9 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Shift_System.Application.Features.Payments;
-using Shift_System.Domain.Entities.Models;
-using Shift_System.Domain.Entities.Tables;
-using Shift_System.Infrastructure.Services;
+using Microsoft.EntityFrameworkCore;
 using Shift_System.Persistence.Contexts;
 using Shift_System.Shared.Helpers;
 
@@ -14,59 +11,67 @@ namespace Shift_System.WebAPI.Controllers
     [AllowAnonymous]
     public class AdminController : ApiControllerBase
     {
-        private readonly ApplicationDbContext _DbContext;
-        private readonly EncryptionHelper _EncryptionHelper;
-        private readonly IPaymentCardService _PaymentCardService;
+        private readonly ApplicationDbContext _Dbcontext;
 
-        public AdminController(ApplicationDbContext context, EncryptionHelper encryptionHelper, IPaymentCardService paymentCardService)
+        public AdminController(ApplicationDbContext dbcontext)
         {
-            _DbContext = context;
-            _EncryptionHelper = encryptionHelper;
-            _PaymentCardService = paymentCardService;
+            _Dbcontext = dbcontext;
         }
 
-
-        [HttpGet("protected-resource")]
-        [ServiceFilter(typeof(ApiKeyAttribute))] 
-        public IActionResult GetProtectedResource()
+        [HttpPost("barcode")]
+        public async Task<IActionResult> HandleBarcode([FromHeader(Name = "x-store-id")] Guid storeId, [FromHeader(Name = "x-api-key")] string apiKey, [FromBody] BarcodeRequestDto requestDto)
         {
-            return Ok(Messages.Added_Success_TR);
-        }
-
-
-        [HttpGet("GetPaymentCard/{id}")]
-        public async Task<IActionResult> GetPaymentCard(Guid id)
-        {
-            var paymentCard = await _DbContext.PaymentCards.FindAsync(id);
-            var decryptedCard = new
+            var _check = await _Dbcontext.StoresLicences.FirstOrDefaultAsync(x => x.StoreId == storeId && x.LicenceKey == apiKey);
+            if (_check != null)
             {
-                CardNumber = _EncryptionHelper.Decrypt(paymentCard.CardNumber),
-                ExpiryDate = _EncryptionHelper.Decrypt(paymentCard.ExpiryDate),
-                CVV = _EncryptionHelper.Decrypt(paymentCard.CVV),
-                CardHolderName = _EncryptionHelper.Decrypt(paymentCard.HolderName)
-            };
-            return Ok(decryptedCard);
+                return Ok("Barcode okutuldu ve ürün, mağazanın stoğundan düşüldü.");
+            }
+            return Ok(Messages.LicenceFailed + " " + Messages.Operation_Failed_TR);
         }
+    }
 
-        [HttpPost("AddPaymentCard")]
-        public async Task<IActionResult> AddPaymentCard([FromBody] PaymentCardCreateDto paymentCardDto)
-        {
-            var paymentCard = new PaymentCard
-            {
-                CardNumber = _EncryptionHelper.Encrypt(paymentCardDto.CardNumber),
-                ExpiryDate = _EncryptionHelper.Encrypt(paymentCardDto.ExpiryDate),
-                CVV = _EncryptionHelper.Encrypt(paymentCardDto.CVV),
-                HolderName = _EncryptionHelper.Encrypt(paymentCardDto.CardHolderName)
-            };
-            var _result = await _PaymentCardService.AddAsync(paymentCard);
-            return Ok(_result);
-        }
+    public class BarcodeRequestDto
+    {
+        public Guid ProductId { get; set; }
+    }
 
-
+    public class ProductRequestDto
+    {
+        public string? ProductName { get; set; }
+        public Guid ProductId { get; set; }
+        public Guid SubCategoryId { get; set; }
+        public int Quantity { get; set; }
     }
 }
 
 
+//[HttpGet("GetPaymentCard/{id}")]
+//public async Task<IActionResult> GetPaymentCard(Guid id)
+//{
+//    var paymentCard = await _DbContext.PaymentCards.FindAsync(id);
+//    var decryptedCard = new
+//    {
+//        CardNumber = _EncryptionHelper.Decrypt(paymentCard.CardNumber),
+//        ExpiryDate = _EncryptionHelper.Decrypt(paymentCard.ExpiryDate),
+//        CVV = _EncryptionHelper.Decrypt(paymentCard.CVV),
+//        CardHolderName = _EncryptionHelper.Decrypt(paymentCard.HolderName)
+//    };
+//    return Ok(decryptedCard);
+//}
+
+//[HttpPost("AddPaymentCard")]
+//public async Task<IActionResult> AddPaymentCard([FromBody] PaymentCardCreateDto paymentCardDto)
+//{
+//    var paymentCard = new PaymentCard
+//    {
+//        CardNumber = _EncryptionHelper.Encrypt(paymentCardDto.CardNumber),
+//        ExpiryDate = _EncryptionHelper.Encrypt(paymentCardDto.ExpiryDate),
+//        CVV = _EncryptionHelper.Encrypt(paymentCardDto.CVV),
+//        HolderName = _EncryptionHelper.Encrypt(paymentCardDto.CardHolderName)
+//    };
+//    var _result = await _PaymentCardService.AddAsync(paymentCard);
+//    return Ok(_result);
+//}
 
 //[HttpGet]
 //public async Task<IActionResult> GetAdd()
