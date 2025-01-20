@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Shift_System.Domain.Entities.Tables;
 using Shift_System.Persistence.Contexts;
 using Shift_System.Shared.Helpers;
 
@@ -12,45 +13,78 @@ namespace Shift_System.WebAPI.Controllers
     public class AdminController : ApiControllerBase
     {
         private readonly ApplicationDbContext _Dbcontext;
+        private readonly EncryptionHelper _EncryptionHelper;
 
-        public AdminController(ApplicationDbContext dbcontext)
+        public AdminController(ApplicationDbContext dbcontext, EncryptionHelper encryptionHelper)
         {
             _Dbcontext = dbcontext;
+            _EncryptionHelper = encryptionHelper;
+        }
+
+        [HttpPost("AddLicence")]
+        public async Task<IActionResult> AddLicence([FromQuery] Guid _storeid, [FromQuery] string _licencekey)
+        {
+            var _findLicence = await _Dbcontext.StoresLicences.FirstOrDefaultAsync(x => x.StoreId == _storeid);
+            var dto = new StoresLicence
+            {
+                LicenceKey = _EncryptionHelper.Encrypt(_licencekey),
+                StoreId = _storeid
+            };
+            if (_findLicence == null)
+            {
+                await _Dbcontext.AddAsync(dto);
+                await _Dbcontext.SaveChangesAsync();
+                return Ok(Messages.Added_Success_TR);
+            }
+            return Ok(Messages.Operation_Failed_TR);
+        }
+
+        [HttpGet("GetLicenceByStoreId")]
+        public async Task<IActionResult> GetLicenceByStoreId([FromQuery] Guid _storeid)
+        {
+            var _find = await _Dbcontext.StoresLicences.FirstOrDefaultAsync(x => x.StoreId == _storeid);
+            var _hashed = _EncryptionHelper.Decrypt(_find.LicenceKey);
+            return Ok(_hashed);
         }
 
         [HttpPost("barcodesales")]
         public async Task<IActionResult> HandleBarcode([FromHeader(Name = "storeid")] Guid storeId, [FromHeader(Name = "licencekey")] string apiKey, [FromBody] List<BarcodeRequestDto> requestDtos)
         {
-            var _check = await _Dbcontext.StoresLicences.FirstOrDefaultAsync(x => x.StoreId == storeId && x.LicenceKey == apiKey);
-            if (_check == null)
+            var encryptedKey = _EncryptionHelper.Encrypt(apiKey);
+
+            var licence = await _Dbcontext.StoresLicences
+                .FirstOrDefaultAsync(x => x.StoreId == storeId && x.LicenceKey == encryptedKey);
+
+            if (licence == null)
             {
                 return Unauthorized(Messages.LicenceFailed + " " + Messages.Operation_Failed_TR);
             }
+
             using var transaction = await _Dbcontext.Database.BeginTransactionAsync();
             try
             {
-                var failedProducts = new List<Guid>();
-                foreach (var requestDto in requestDtos)
-                {
-                    var _product = await _Dbcontext.Products.FirstOrDefaultAsync(x => x.Id == requestDto.ProductId);
-                    if (_product == null)
-                    {
-                        failedProducts.Add(requestDto.ProductId);
-                        continue;
-                    }
-                    _product.Description = "satıldı";
-                    _Dbcontext.Update(_product);
-                }
-                await _Dbcontext.SaveChangesAsync();
-                await transaction.CommitAsync();
-                if (failedProducts.Any())
-                {
-                    return Ok(new
-                    {
-                        message = Messages.Data_Not_Found_TR,
-                        failedProducts
-                    });
-                }
+                //var failedProducts = new List<Guid>();
+                //foreach (var requestDto in requestDtos)
+                //{
+                //    var _product = await _Dbcontext.Products.FirstOrDefaultAsync(x => x.Id == requestDto.ProductId);
+                //    if (_product == null)
+                //    {
+                //        failedProducts.Add(requestDto.ProductId);
+                //        continue;
+                //    }
+                //    _product.Description = "satıldı";
+                //    _Dbcontext.Update(_product);
+                //}
+                //await _Dbcontext.SaveChangesAsync();
+                //await transaction.CommitAsync();
+                //if (failedProducts.Any())
+                //{
+                //    return Ok(new
+                //    {
+                //        message = Messages.Data_Not_Found_TR,
+                //        failedProducts
+                //    });
+                //}
                 return Ok("Barkodlar okutuldu ve ürünler mağazanın stoğundan düşürüldü.");
             }
             catch (Exception ex)

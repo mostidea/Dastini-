@@ -9,7 +9,7 @@ using Shift_System.Shared.Helpers;
 
 namespace Shift_System_UI.Controllers
 {
-    [AllowAnonymous]
+    [Authorize(Roles = "Admin")]
     public class BasketController : Controller
     {
         private readonly UserManager<AppUser> _UserManager;

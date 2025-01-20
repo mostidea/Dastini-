@@ -1,7 +1,9 @@
-﻿using System.Security.Claims;
+﻿using System.Linq.Dynamic.Core;
+using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Shift_System.Domain.Entities.Models;
 using Shift_System.Persistence.Contexts;
 
 namespace Shift_System_UI.Controllers
@@ -13,7 +15,6 @@ namespace Shift_System_UI.Controllers
         {
             _DbContext = dbContext;
         }
-
 
         [HttpGet]
         [Authorize(Roles = "SuperAdmin")]
@@ -29,9 +30,13 @@ namespace Shift_System_UI.Controllers
     .ToListAsync();
             var storeViewModels = stores.Select(store => new StoreModuleViewModel
             {
+                Id = store.Id,
                 StoreName = store.Name,
                 TaxOffice = store.TaxOffice,
                 TaxNumber = store.TaxNumber,
+                PostalCode = store.PostalCode,
+                City = store.City,
+                PhoneNumber = store.PhoneNumber,
                 ModuleStatuses = moduleNames.ToDictionary(
                     moduleName => moduleName,
                     moduleName => store.ModuleOfStores.Any(mos => mos.ModulePackage.Name == moduleName && mos.Status == true)
@@ -41,20 +46,28 @@ namespace Shift_System_UI.Controllers
             return View(storeViewModels);
         }
 
-        public class StoreModuleViewModel
+
+
+        //mağazam bayi anasayfa
+        [HttpGet]
+        [Authorize(Roles = "Admin")]
+        public IActionResult Dashboard()
         {
-            public string? StoreName { get; set; }
-            public string? TaxOffice { get; set; }
-            public string? TaxNumber { get; set; }
-            public Dictionary<string, bool>? ModuleStatuses { get; set; } // Modül Adı ve Durumu
+            return View();
         }
 
+        //mağazam stoğumdaki ürünler
+        [HttpGet]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> MyProductsOfStore()
+        {
+            var _Userid = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var _data = await _DbContext.ProductStockOfStores.Include(x => x.Store).Include(x => x.Product).ToListAsync();
+            var _result = _data.Where(x => x.Store.UserId == _Userid);
+            return View(_result);
+        }
 
-
-
-
-
-
+        //mağazam bilgiler
         [HttpGet]
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> MyStoreInfo()
@@ -64,6 +77,7 @@ namespace Shift_System_UI.Controllers
             return View(_result);
         }
 
+        //mağazam abonelik bilgileri
         [HttpGet]
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Subscriptions()
@@ -74,12 +88,6 @@ namespace Shift_System_UI.Controllers
             return View(_findsubs);
         }
 
-        [HttpGet]
-        [Authorize(Roles = "Admin")]
-        public IActionResult Dashboard()
-        {
-            return View();
-        }
     }
 }
 

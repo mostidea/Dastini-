@@ -160,9 +160,16 @@
 							</li>
 
 							<li class="nav-item">
-								<a href="#">
+								<a href="/Store/MyProductsOfStore/">
+									<i class="fas fa-warehouse"></i>
+									<p>  Stoğumdaki Ürünler </p>
+								</a>
+							</li>
+
+							<li class="nav-item">
+								<a href="/Orders/Index/">
 									<i class="fas fa-file-invoice"></i>
-									<p>  Mağaza Siparişleri  </p>
+									<p>  Mağaza Siparişlerim  </p>
 								</a>
 							</li>
 
@@ -174,37 +181,9 @@
 							</li>
 
 							<li class="nav-item">
-								<a href="#">
-									<i class="fas fa-box-open"></i>
-									<p> Ürünler </p>
-								</a>
-							</li>
-
-							<li class="nav-item">
-								<a href="#">
-									<i class="fas fa-external-link-square-alt"></i>
-									<p>Merkez Siparişlerim</p>
-								</a>
-							</li>
-
-							<li class="nav-item">
-								<a href="#">
-									<i class="fas fa-building"></i>
-									<p>Müşteri Sipariş </p>
-								</a>
-							</li>
-
-							<li class="nav-item">
 								<a href="/Store/MyStoreInfo/">
 									<i class="fas fa-store"></i>
 									<p> Mağazam </p>
-								</a>
-							</li>
-
-							<li class="nav-item">
-								<a href="#">
-									<i class="fas fa-hands-helping"></i>
-									<p> Yardım & Destek </p>
 								</a>
 							</li>
 
@@ -215,23 +194,17 @@
 								</a>
 							</li>
 
-							<li class="nav-item">
-								<a href="#">
-									<i class="fas fa-bell"></i>
-									<p> Bildirimler </p>
-								</a>
-							</li>
 						}
-
-						<li class="nav-item">
-							<a href="/Reports/Index/">
-								<i class="fas fa-chart-bar"></i>
-								<p> Raporlar </p>
-							</a>
-						</li>
 
 						@if (isSuperAdmin)
 						{
+							<li class="nav-item">
+								<a href="/Products/Index/">
+									<i class="fas fa-box-open"></i>
+									<p> @StaticValueHelpers.Products </p>
+								</a>
+							</li>
+
 							<li class="nav-item">
 								<a href="#">
 									<i class="fas fa-gift"></i>
@@ -253,7 +226,7 @@
 							</li>
 
 							<li class="nav-item">
-								<a href="">
+								<a href="#">
 									<i class="fas fa-building"></i>
 									<p> Stok Siparişleri </p>
 								</a>

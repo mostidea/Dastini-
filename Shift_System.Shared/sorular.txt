@@ -1,0 +1,30 @@
+﻿-banner ve slider ekleme işlemi superadmin mi admin mi
+-bayi admini tarafından sipariş süreçleri nasıl oluyor
+
+-kullanıcı tarafından nasıl oluyor.
+
+-Bayi panel teme değiştirme sadece superadmin mi yoksa bayi bazlımı olacak?
+
+-kampanyaları bayilermi yoksa superadmin mi yapıyor.
+
+-ürünler superadmin tarafından mı ekleniyor ve bayi admin kendisi ürün ekleyebiliyormu ?
+-bayiler ürünleri sipariş edecek ve kendi stoğuna mı eklenecek satış işlemi yaparken ve son kullanıcı sipariş oluşturunca en yakın mağazaya atanacak. 
+eğer mağaza onaylama ve reddetme işlemi yaparsa onaylarsa, kendisi kargo işlemlerini yürütecek, eğer reddederse ana merkeze atanacak.
+
+-bayilerin sipariş ettiği ürünler fiziksel olarak anamerkezden bayilere gönderilecek ve bu süreçleri bizmi yönetecez.
+-Genel soru (hem son kullanıcı hemde bayiler ürünleri satın mı alıyor. bayiler satın aldığı ve ödeme yaptıgı ürünleri satabiliyormu. )
+-bayilerde barkod sistemi nasıl olacak. fiziki bir barkod cihazı bizim apimizi kullanacak satış yapıldıgında ürünün stoğu düşecek ?
+-bayiler sipariş oluşturacak ama hemen ödememi yapacak yoksa superadmin onayladıktan sonramı ödeme yapacak. Hepsiburada mantıgı? direk ödeme işlemi son kullanıcı içinmi olacak sadece
+-bayiler, kullanıcıdan gelen siparişi reddetme işlemini tüm sipariş içinmi yapacakyoksa ürün bazlımı? Örneğin 2 ürün var birinin stoğu var birinin yok diyelim, 
+burada siparişin tamamımı iptal edilecek yoksa sadece stoğu olmayanmı
+
+-otomatik kargo firması atanmasında neye göre kargo firması atanacak. ve kullanıcının sipariş ettiği ürünlerin kargolara fiziksel olarak gönderilmesi buna göremi yapılacak.
+
+-Bir bayiye stok gönderileceği zaman bayilerin bu ürünleri sipariş edip ödeme yapmasımı gerek?
+-ürünlerin barkod ve qr kodu olacak ve çıktı alabilecekler ?
+
+               ********************************************           YAPILACAKLAR            ********************************************
+
+
+-kullanıcı sipariş verdiğinde webden mi yoksa mobildenmi o olacak.
+-

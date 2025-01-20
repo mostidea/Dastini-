@@ -12,8 +12,8 @@ using Shift_System.Persistence.Contexts;
 namespace Shift_System.Persistence.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20250118073025_Mig3464565467")]
-    partial class Mig3464565467
+    [Migration("20250120125119_Mig12")]
+    partial class Mig12
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -1179,9 +1179,6 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<bool?>("Status")
                         .HasColumnType("bit");
 
-                    b.Property<Guid>("StoreId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<Guid>("SubCategoryId")
                         .HasColumnType("uniqueidentifier");
 
@@ -1192,8 +1189,6 @@ namespace Shift_System.Persistence.Migrations
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("StoreId");
 
                     b.HasIndex("SubCategoryId");
 
@@ -1244,6 +1239,54 @@ namespace Shift_System.Persistence.Migrations
                     b.HasIndex("ProductId");
 
                     b.ToTable("ProductImages");
+                });
+
+            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.ProductStockOfStore", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool?>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid?>("ProductId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.Property<bool?>("Status")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid?>("StoreId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId");
+
+                    b.HasIndex("StoreId");
+
+                    b.ToTable("ProductStockOfStores");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Rating", b =>
@@ -1478,7 +1521,6 @@ namespace Shift_System.Persistence.Migrations
                         .HasColumnType("bit");
 
                     b.Property<string>("LicenceKey")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Name")
@@ -1489,6 +1531,9 @@ namespace Shift_System.Persistence.Migrations
 
                     b.Property<Guid>("StoreId")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Type")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<Guid?>("UpdatedBy")
                         .HasColumnType("uniqueidentifier");
@@ -1841,19 +1886,11 @@ namespace Shift_System.Persistence.Migrations
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Product", b =>
                 {
-                    b.HasOne("Shift_System.Domain.Entities.Tables.Store", "Store")
-                        .WithMany("Products")
-                        .HasForeignKey("StoreId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.HasOne("Shift_System.Domain.Entities.Tables.SubCategory", "SubCategory")
                         .WithMany("Products")
                         .HasForeignKey("SubCategoryId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.Navigation("Store");
 
                     b.Navigation("SubCategory");
                 });
@@ -1867,6 +1904,23 @@ namespace Shift_System.Persistence.Migrations
                         .IsRequired();
 
                     b.Navigation("Product");
+                });
+
+            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.ProductStockOfStore", b =>
+                {
+                    b.HasOne("Shift_System.Domain.Entities.Tables.Product", "Product")
+                        .WithMany("ProductStockOfStores")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("Shift_System.Domain.Entities.Tables.Store", "Store")
+                        .WithMany("ProductStockOfStores")
+                        .HasForeignKey("StoreId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Product");
+
+                    b.Navigation("Store");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Slider", b =>
@@ -1997,6 +2051,8 @@ namespace Shift_System.Persistence.Migrations
                     b.Navigation("OrderDetails");
 
                     b.Navigation("ProductImages");
+
+                    b.Navigation("ProductStockOfStores");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Store", b =>
@@ -2009,7 +2065,7 @@ namespace Shift_System.Persistence.Migrations
 
                     b.Navigation("Orders");
 
-                    b.Navigation("Products");
+                    b.Navigation("ProductStockOfStores");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.SubCategory", b =>

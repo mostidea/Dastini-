@@ -12,8 +12,8 @@ using Shift_System.Persistence.Contexts;
 namespace Shift_System.Persistence.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20250118073111_Mig346456546711313")]
-    partial class Mig346456546711313
+    [Migration("20250120113736_Mig1")]
+    partial class Mig1
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -1246,6 +1246,54 @@ namespace Shift_System.Persistence.Migrations
                     b.ToTable("ProductImages");
                 });
 
+            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.ProductStockOfStore", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool?>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid?>("ProductId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.Property<bool?>("Status")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid?>("StoreId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId");
+
+                    b.HasIndex("StoreId");
+
+                    b.ToTable("ProductStockOfStores");
+                });
+
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Rating", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1871,6 +1919,23 @@ namespace Shift_System.Persistence.Migrations
                     b.Navigation("Product");
                 });
 
+            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.ProductStockOfStore", b =>
+                {
+                    b.HasOne("Shift_System.Domain.Entities.Tables.Product", "Product")
+                        .WithMany("ProductStockOfStores")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("Shift_System.Domain.Entities.Tables.Store", "Store")
+                        .WithMany("ProductStockOfStores")
+                        .HasForeignKey("StoreId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Product");
+
+                    b.Navigation("Store");
+                });
+
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Slider", b =>
                 {
                     b.HasOne("Shift_System.Domain.Entities.Tables.Banner", "Banner")
@@ -1999,6 +2064,8 @@ namespace Shift_System.Persistence.Migrations
                     b.Navigation("OrderDetails");
 
                     b.Navigation("ProductImages");
+
+                    b.Navigation("ProductStockOfStores");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Store", b =>
@@ -2010,6 +2077,8 @@ namespace Shift_System.Persistence.Migrations
                     b.Navigation("OrderDetails");
 
                     b.Navigation("Orders");
+
+                    b.Navigation("ProductStockOfStores");
 
                     b.Navigation("Products");
                 });

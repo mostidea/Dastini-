@@ -14,7 +14,7 @@ using System.Security.AccessControl;
 
 namespace Shift_System_UI.Controllers
 {
-    [Authorize(Roles = "SuperAdmin,Admin")]
+    [Authorize(Roles = "SuperAdmin")]
     public class AdminController : Controller
     {
         private readonly UserManager<AppUser> _userManager;

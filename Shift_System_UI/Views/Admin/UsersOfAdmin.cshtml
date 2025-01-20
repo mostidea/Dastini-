@@ -4,16 +4,17 @@
 @using Shift_System.Shared.Helpers
 
 <div class="card shadow-lg rounded-4">
-    <div class="card-header text-white d-flex justify-content-between align-items-center">
-        <h5 class="card-title mb-0"> <i class="fas fa-users"></i>  @StaticValueHelpers.Users
-        </h5>
-    </div>
+	<div class="card-header text-white d-flex justify-content-between align-items-center">
+		<h5 class="card-title mb-0">
+			<i class="fas fa-users"></i>  @StaticValueHelpers.Users
+		</h5>
+	</div>
 
 	<div class="card-body">
 
 		<div class="table-responsive">
-			<table id="usersTable" class="table table-striped mt-4 table-hover table-head-bg-info">
-				<thead>
+			<table id="usersTable" class="table mt-4 table-head-bg-info">
+				<thead style="font-size:small">
 					<tr>
 						<th>Görsel</th>
 						<th>Kullanıcı Adı</th>
@@ -25,6 +26,7 @@
 						<th>Durum</th>
 						<th>Sİparİşler</th>
 						<th>Ödemeler</th>
+						<th>HAREKETLER</th>
 						<th>Yetkİler</th>
 					</tr>
 				</thead>
@@ -32,7 +34,7 @@
 					@foreach (var userRole in Model.UserRoles)
 					{
 						var user = Model.Users.FirstOrDefault(u => u.UserName == userRole.Username);
-						<tr>
+						<tr class="text-center">
 							@* 	<td class="align-middle text-center">
 								<input type="checkbox" class="form-check-input" style="font-size:x-large" />
 							</td> *@
@@ -67,21 +69,24 @@
 								<td><span style="font-size:large" class="badge badge-danger">Pasif</span></td>
 							}
 							<td>
-								<button type="button" class="btn btn-secondary me-2">
-									<i class="fas fa-list"></i>
-								</button>
+								<a class="btn btn-outline-primary me-2">
+									<i class="fas fa-box-open"></i>
+								</a>
 							</td>
 							<td>
-								<button type="button" class="btn btn-secondary me-2">
+								<a class="btn btn-outline-primary me-2">
 									<i class="fas fa-money-bill-wave"></i>
-								</button>
+								</a>
 							</td>
 							<td>
-								@*  <div class="btn-group" role="group">  *@ 
-												<button type="button" class="btn btn-info me-2" data-bs-toggle="modal" data-bs-target="#userEditRolesModal" onclick="loadUserEditRolesModal('@user?.Id')">
+								<a href="#" type="button" class="btn btn-outline-primary me-2">
+									<i class="fas fa-walking"></i>
+								</a>
+							</td>
+							<td>
+								<button type="button" class="btn btn-outline-primary me-2" data-bs-toggle="modal" data-bs-target="#userEditRolesModal" onclick="loadUserEditRolesModal('@user?.Id')">
 									<i class="fas fa-user-shield"></i>
 								</button>
-								@*  </div>  *@
 							</td>
 						</tr>
 					}

@@ -8,7 +8,6 @@ namespace Shift_System.Domain.Entities.Tables
         public Guid? PaymentMethodId { get; set; }
         public PaymentMethod? PaymentMethod { get; set; } // Navigasyon özelliği
 
-
         public string? Merchant_oid { get; set; }
         public bool? IsPaid { get; set; }
 
@@ -20,10 +19,8 @@ namespace Shift_System.Domain.Entities.Tables
         public Guid? AddressId { get; set; } // Adres tablosundaki Id ile ilişkilendirilecek
         public Address? Address { get; set; } // Navigasyon özelliği
 
-
         public Guid? StoreId { get; set; }
         public Store? Store { get; set; }
-
 
         // OrderDetails ile ilişki
         public ICollection<OrderDetail>? OrderDetails { get; set; } = new List<OrderDetail>();

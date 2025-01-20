@@ -6,7 +6,7 @@
 
 <div class="card shadow-lg rounded-4">
 	<div class="card-header text-white d-flex justify-content-between align-items-center">
-		<h5 class="card-title mb-0"><i class="fas fa-building"></i> Mağazalar & Modülleri </h5>
+		<h5 class="card-title mb-0"><i class="fas fa-building"></i> Mağazalar </h5>
 	</div>
 	<div class="card-body">
 		<div class="table-responsive table-responsive-sm">
@@ -16,19 +16,26 @@
 						<th>Mağaza </th>
 						<th>Vergİ Daİresİ</th>
 						<th>Vergİ Numarası</th>
+						<th>Posta Kodu</th>
+						<th>TELEFON</th>
+						<th>ŞEHİR</th>
 						@foreach (var moduleName in moduleNames)
 						{
 							<th>@moduleName</th>
 						}
+						<th>İŞLEMLER</th>
 					</tr>
 				</thead>
 				<tbody>
 					@foreach (var store in Model)
 					{
-						<tr>
+						<tr class="text-center"> 
 							<td>@store.StoreName</td>
 							<td>@store.TaxOffice</td>
 							<td>@store.TaxNumber</td>
+							<td>@store.PostalCode</td>
+							<td>@store.PhoneNumber</td>
+							<td>@store.City</td>
 							@foreach (var moduleName in moduleNames)
 							{
 								<td>
@@ -44,6 +51,7 @@
 									}
 								</td>
 							}
+							<td> <a href="/Store/GetById/@store.Id" class="btn btn-outline-primary"> <i class="fas fa-edit"> </i>  Düzenle  </a>  </td>
 						</tr>
 					}
 				</tbody>

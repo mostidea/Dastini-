@@ -11,18 +11,22 @@
     <Compile Remove="wwwroot\Tema\charts\**" />
     <Compile Remove="wwwroot\Tema\forms\**" />
     <Compile Remove="wwwroot\Tema\tables\**" />
+    <Compile Remove="wwwroot\Uploads\Products\**" />
     <Content Remove="wwwroot\Tema2\**" />
     <Content Remove="wwwroot\Tema\charts\**" />
     <Content Remove="wwwroot\Tema\forms\**" />
     <Content Remove="wwwroot\Tema\tables\**" />
+    <Content Remove="wwwroot\Uploads\Products\**" />
     <EmbeddedResource Remove="wwwroot\Tema2\**" />
     <EmbeddedResource Remove="wwwroot\Tema\charts\**" />
     <EmbeddedResource Remove="wwwroot\Tema\forms\**" />
     <EmbeddedResource Remove="wwwroot\Tema\tables\**" />
+    <EmbeddedResource Remove="wwwroot\Uploads\Products\**" />
     <None Remove="wwwroot\Tema2\**" />
     <None Remove="wwwroot\Tema\charts\**" />
     <None Remove="wwwroot\Tema\forms\**" />
     <None Remove="wwwroot\Tema\tables\**" />
+    <None Remove="wwwroot\Uploads\Products\**" />
   </ItemGroup>
 
   <ItemGroup>
@@ -64,7 +68,6 @@
   <ItemGroup>
     <Folder Include="wwwroot\js\store\" />
     <Folder Include="wwwroot\Uploads\Invoices\" />
-    <Folder Include="wwwroot\Uploads\Products\" />
     <Folder Include="wwwroot\Uploads\Tickets\" />
   </ItemGroup>
 

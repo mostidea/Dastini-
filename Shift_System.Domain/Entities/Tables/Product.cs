@@ -7,20 +7,19 @@ namespace Shift_System.Domain.Entities.Tables
         public string? Code { get; set; }
         public bool Approved { get; set; }
         public int? Discount { get; set; } = 0;
+        public int? Stock { get; set; } = 0;
         public float Price { get; set; }
 
         // SubCategory ile ilişki
         public Guid SubCategoryId { get; set; }
         public SubCategory? SubCategory { get; set; }
-
-        public Guid StoreId { get; set; }
-        public Store? Store { get; set; }
-
+           
         // ProductImages ile ilişki
         public ICollection<ProductImage> ProductImages { get; set; } = new List<ProductImage>();
 
         // OrderDetail ile ilişki
         public ICollection<OrderDetail> OrderDetails { get; set; } = new List<OrderDetail>();
+        public ICollection<ProductStockOfStore> ProductStockOfStores { get; set; } = new List<ProductStockOfStore>();
 
     }
 }
