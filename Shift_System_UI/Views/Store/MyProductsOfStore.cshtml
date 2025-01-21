@@ -11,7 +11,7 @@
 	<div class="card-body">
 
 		<div class="table-responsive">
-			<table id="modulesTable" class="table mt-4 table-head-bg-primary">
+			<table id="modulesTable" class="table text-center mt-4 table-head-bg-primary">
 				<thead>
 					<tr>
 						<th>ÜrÜn Görsel </th>
@@ -25,7 +25,7 @@
 					{
 						@foreach (var item in Model)
 						{
-							<tr class="text-center">
+							<tr>
 								<td>  @item.Product.Name </td>
 								<td>  @item.Product.Price </td>
 								<td><img src="https://w7.pngwing.com/pngs/918/14/png-transparent-brown-box-cardboard-box-corrugated-box-design-carton-closed-cardboard-box-miscellaneous-cardboard-gift-box-thumbnail.png" width="50" height="50" />  </td>
@@ -36,13 +36,12 @@
 					else
 					{
 						<tr>
-							<td colspan="4" class="text-center">@Messages.Data_Not_Found_TR</td>
+							<td colspan="4">@Messages.Data_Not_Found_TR</td>
 						</tr>
 					}
 				</tbody>
 			</table>
 		</div>
-
 
 	</div>
 </div>

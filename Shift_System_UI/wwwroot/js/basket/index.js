@@ -9,7 +9,7 @@ $(document).ready(function () {
             success: function (response) {
                 if (response.success) {
                     if (response.data.length === 0) {
-                        $('#basket-content').html('<tr><td colspan="5">Sepetiniz boş</td></tr>');
+                        $('#basket-content').html('<tr><td class="text-center" colspan="5">Sepetiniz boş</td></tr>');
                         //$('#basket-actions').hide();
                     } else {
                         renderBasketTable(response.data);
@@ -46,7 +46,7 @@ $(document).ready(function () {
                             <input type="number" value="${item.quantity}" min="1" class="form-control update-quantity" style="width: 125px;" data-product-id="${item.productId}">
                         </div>
                     </td>
-                    <td class="shoping__cart__total">
+                    <td>
                         ₺${subTotal.toFixed(2)}
                     </td>
                     <td>
