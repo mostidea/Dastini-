@@ -32,26 +32,24 @@ $(document).ready(function () {
             total += subTotal;
             html += `
                 <tr>
-                    <td class="shoping__cart__item">
+                    <td>
                         <img src="${item.imageUrl || ''}" alt="${item.productName}" class="rounded" width="50" height="50" style="margin-right: 10px;">
-                    
-                    </td>
+                                        </td>
                        <td class="shoping__cart__price">
                         <a style="color:black;" href="/Products/Details/${item.productId}">${item.productName}</a>
                     </td>
-                       
-                    <td class="shoping__cart__price">
+                                           <td>
                         ₺${item.price.toFixed(2)}
                     </td>
-                    <td class="shoping__cart__quantity">
+                    <td>
                         <div class="quantity">
-                            <input type="number" value="${item.quantity}" min="1" class="form-control update-quantity" style="width: 70px;" data-product-id="${item.productId}">
+                            <input type="number" value="${item.quantity}" min="1" class="form-control update-quantity" style="width: 125px;" data-product-id="${item.productId}">
                         </div>
                     </td>
                     <td class="shoping__cart__total">
                         ₺${subTotal.toFixed(2)}
                     </td>
-                    <td class="shoping__cart__item__close">
+                    <td>
                         <button class="btn btn-danger remove-item" data-product-id="${item.productId}">  <i class="fas fa-times"></i>   </button>
                     </td>
                 </tr>
