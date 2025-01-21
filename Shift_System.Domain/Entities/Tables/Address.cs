@@ -10,9 +10,6 @@ namespace Shift_System.Domain.Entities.Tables
         public Guid? DistrictId { get; set; }
         public Guid? CountryId { get; set; }
         public string? ZipCode { get; set; }
-        //// AppUser ile ilişki
-        //public string UserId { get; set; } // AppUser tablosundaki Id ile ilişkilendirilecek
-        //public AppUser AppUser { get; set; } // Navigasyon özelliği
-        public ICollection<Order> Orders { get; set; } = new List<Order>();
+     
     }
 }

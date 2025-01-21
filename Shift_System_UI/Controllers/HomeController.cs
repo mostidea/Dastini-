@@ -1,7 +1,5 @@
 ﻿using System.Diagnostics;
 using MediatR;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Shift_System.Application.Features.Shifts.Commands;
@@ -16,13 +14,11 @@ namespace Shift_System_UI.Controllers
     public class HomeController : Controller
     {
         private readonly IMediator _Mediator;
-        private readonly UserManager<AppUser> _UserManager;
         private readonly IUnitOfWork _UnitOfWork;
 
-        public HomeController(IMediator mediator, UserManager<AppUser> userManager, IUnitOfWork unitOfWork)
+        public HomeController(IMediator mediator, IUnitOfWork unitOfWork)
         {
             _Mediator = mediator;
-            _UserManager = userManager;
             _UnitOfWork = unitOfWork;
         }
 
@@ -65,25 +61,23 @@ namespace Shift_System_UI.Controllers
         }
 
         [HttpGet]
-        [AllowAnonymous]
         public IActionResult PaymentSuccess()
         {
             return View();
         }
 
-        [AllowAnonymous]
         [HttpGet]
         public IActionResult PaymentFailed()
         {
             return View();
         }
 
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error(ErrorViewModel model)
-        {
-            return View(new ErrorViewModel { Message = model.Message, RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
-            //return View(new ErrorViewModel { Message = h,RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
-        }
+
+
+
+
+
+
 
 
 
@@ -104,7 +98,6 @@ namespace Shift_System_UI.Controllers
             var result = await _Mediator.Send(command);
             return Json(result);
         }
-
         [HttpGet]
         public async Task<IActionResult> GetShift(Guid id)
         {
@@ -115,21 +108,18 @@ namespace Shift_System_UI.Controllers
             }
             return BadRequest();
         }
-
         [HttpPost]
         public async Task<IActionResult> UpdateShift([FromBody] UpdateShiftCommand command)
         {
             var result = await _Mediator.Send(command);
             return Json(result);
         }
-
         [HttpGet]
         public async Task<ActionResult> Deleteshift(Guid id)
         {
             var result = await _Mediator.Send(new DeleteShiftCommand(id));
             return Json(result);
         }
-
         [HttpPost]
         public async Task<ActionResult> DeleteForSelected([FromBody] List<Guid> ids)
         {
@@ -146,7 +136,6 @@ namespace Shift_System_UI.Controllers
             var resolvedResults = await Task.WhenAll(results);
             return Json(new { success = true, results = resolvedResults });
         }
-
         [HttpGet]
         public async Task<ActionResult<PaginatedResult<GetAllShiftsDto>>> GetShiftsWithPagination([FromQuery] GetShiftsWithPaginationQuery query)
         {
@@ -155,12 +144,16 @@ namespace Shift_System_UI.Controllers
                 ? Json(await _Mediator.Send(query))
                 : BadRequest(result.Errors.Select(x => x.ErrorMessage).ToList());
         }
-
         [HttpPost]
         public async Task<IActionResult> GetShiftsWithPaginationDynamic([FromBody] DynamicQuery query)
         {
             return Json(await _Mediator.Send(new GetShiftsDinamik(query)));
         }
-
+        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+        public IActionResult Error(ErrorViewModel model)
+        {
+            return View(new ErrorViewModel { Message = model.Message, RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+            //return View(new ErrorViewModel { Message = h,RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+        }
     }
 }

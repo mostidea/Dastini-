@@ -934,9 +934,6 @@ namespace Shift_System.Persistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid?>("AddressId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<Guid?>("CreatedBy")
                         .HasColumnType("uniqueidentifier");
 
@@ -958,9 +955,6 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<string>("Name")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<Guid?>("PaymentMethodId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<bool?>("Status")
                         .HasColumnType("bit");
 
@@ -976,18 +970,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<DateTime?>("UpdatedDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("UserId")
-                        .HasColumnType("nvarchar(450)");
-
                     b.HasKey("Id");
 
-                    b.HasIndex("AddressId");
-
-                    b.HasIndex("PaymentMethodId");
-
                     b.HasIndex("StoreId");
-
-                    b.HasIndex("UserId");
 
                     b.ToTable("Orders");
                 });
@@ -1825,31 +1810,10 @@ namespace Shift_System.Persistence.Migrations
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Order", b =>
                 {
-                    b.HasOne("Shift_System.Domain.Entities.Tables.Address", "Address")
-                        .WithMany("Orders")
-                        .HasForeignKey("AddressId")
-                        .OnDelete(DeleteBehavior.Restrict);
-
-                    b.HasOne("Shift_System.Domain.Entities.Tables.PaymentMethod", "PaymentMethod")
-                        .WithMany("Orders")
-                        .HasForeignKey("PaymentMethodId")
-                        .OnDelete(DeleteBehavior.Restrict);
-
                     b.HasOne("Shift_System.Domain.Entities.Tables.Store", "Store")
                         .WithMany("Orders")
                         .HasForeignKey("StoreId")
                         .OnDelete(DeleteBehavior.Restrict);
-
-                    b.HasOne("Shift_System.Domain.Entities.Tables.AppUser", "AppUser")
-                        .WithMany("Orders")
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Restrict);
-
-                    b.Navigation("Address");
-
-                    b.Navigation("AppUser");
-
-                    b.Navigation("PaymentMethod");
 
                     b.Navigation("Store");
                 });
@@ -1984,16 +1948,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Navigation("OperationType");
                 });
 
-            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Address", b =>
-                {
-                    b.Navigation("Orders");
-                });
-
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.AppUser", b =>
                 {
                     b.Navigation("Notifications");
-
-                    b.Navigation("Orders");
 
                     b.Navigation("Stores");
 
@@ -2039,11 +1996,6 @@ namespace Shift_System.Persistence.Migrations
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Order", b =>
                 {
                     b.Navigation("OrderDetails");
-                });
-
-            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.PaymentMethod", b =>
-                {
-                    b.Navigation("Orders");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Product", b =>

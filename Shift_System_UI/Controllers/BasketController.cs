@@ -1,10 +1,6 @@
-﻿using MediatR;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Shift_System.Application.Features.Addresses.Queries;
 using Shift_System.Domain.Entities.Models;
-using Shift_System.Domain.Entities.Tables;
 using Shift_System.Shared.Helpers;
 
 namespace Shift_System_UI.Controllers
@@ -12,31 +8,13 @@ namespace Shift_System_UI.Controllers
     [Authorize(Roles = "Admin")]
     public class BasketController : Controller
     {
-        private readonly UserManager<AppUser> _UserManager;
-        private readonly IMediator _Mediator;
-
-        public BasketController(UserManager<AppUser> userManager, IMediator mediator)
-        {
-            _UserManager = userManager;
-            _Mediator = mediator;
-        }
 
         private const string BasketSessionKey = "Basket";
 
         [HttpGet]
-        public async Task<IActionResult> Index()
+        public IActionResult Index()
         {
-            var user = await _UserManager.GetUserAsync(User);
-            if (user == null || string.IsNullOrEmpty(user.Id))
-            {
-                return View(null);
-            }
-            var getUserAddressesQuery = new GetUserAddressesQuery
-            {
-                UserId = Guid.Parse(user.Id)
-            };
-            var getAddress = await _Mediator.Send(getUserAddressesQuery);
-            return View(getAddress.Data);
+            return View();
         }
 
         [HttpPost]

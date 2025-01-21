@@ -87,7 +87,7 @@
 								</div>
 							</div>
 							<div class="text-center">
-								<button type="submit" class="btn btn-info btn-lg w-100 mt-4 mb-0"> <i class="fa fa-check"></i> @StaticValueHelpers.Save </button>
+								<button type="submit" class="btn btn-primary btn-lg w-100 mt-4 mb-0"> <i class="fa fa-check"></i> @StaticValueHelpers.Save </button>
 							</div>
 						</form>
 					</div>
@@ -135,14 +135,13 @@
 						</div>
 					</div>
 					<div class="text-end">
-						<button type="submit" class="btn btn-info"> @StaticValueHelpers.Update </button>
+						<button type="submit" class="btn btn-primary"> @StaticValueHelpers.Update </button>
 					</div>
 				</form>
 			</div>
 		</div>
 	</div>
 </div>
-
 
 <div class="card shadow-lg rounded-4">
 	<div class="card-header text-white d-flex justify-content-between align-items-center">
@@ -152,7 +151,7 @@
 
 		<div class="row g-3 mb-4">
 			<div class="col-md-6">
-				<button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#addProductModal">
+				<button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addProductModal">
 					<i class="fas fa-plus-circle"></i> @StaticValueHelpers.ProductAdd
 				</button>
 				<button class="btn btn-secondary">
@@ -162,7 +161,7 @@
 		</div>
 
 		<div class="table-responsive">
-			<table id="productsTable" class="table table-striped mt-4 table-hover table-head-bg-info">
+			<table id="productsTable" class="table table-striped mt-4 table-hover table-head-bg-primary">
 				<thead>
 					<tr>
 						<th> Görsel</th>
@@ -208,7 +207,7 @@
 								</td>
 								<td>
 									<div class="btn-group" role="group">
-										<a type="button" class="btn btn-info me-2" href="/Products/ProductsById/@product.Id">
+										<a type="button" class="btn btn-primary me-2" href="/Products/ProductsById/@product.Id">
 											<i class="fas fa-edit"></i>
 										</a>
 										<button type="button" class="btn btn-danger" onclick="deleteProduct('@product.Id')">

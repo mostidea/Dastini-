@@ -126,6 +126,13 @@
                         </a>
                         </li> *@
 
+						<li class="nav-item">
+							<a href="/Orders/Index/">
+								<i class="fas fa-boxes"></i>
+								<p>  Stok Siparişleri </p>
+							</a>
+						</li>
+
 						@if (isAdmin)
 						{
 							<li class="nav-item">
@@ -160,16 +167,16 @@
 							</li>
 
 							<li class="nav-item">
-								<a href="/Store/MyProductsOfStore/">
-									<i class="fas fa-warehouse"></i>
-									<p>  Stoğumdaki Ürünler </p>
+								<a href="/Products/List/">
+									<i class="fas fa-home"></i>
+									<p> Ürün Ara </p>
 								</a>
 							</li>
 
 							<li class="nav-item">
-								<a href="/Orders/Index/">
-									<i class="fas fa-file-invoice"></i>
-									<p>  Mağaza Siparişlerim  </p>
+								<a href="/Store/MyProductsOfStore/">
+									<i class="fas fa-warehouse"></i>
+									<p>  Stoğumdaki Ürünler </p>
 								</a>
 							</li>
 
@@ -190,7 +197,7 @@
 							<li class="nav-item">
 								<a href="/Home/Privacy/">
 									<i class="fas fa-lock"></i>
-									<p> Gizlilik</p>
+									<p> Gizlilik </p>
 								</a>
 							</li>
 
@@ -218,17 +225,11 @@
 									<p>@StaticValueHelpers.Stores</p>
 								</a>
 							</li>
+
 							<li class="nav-item">
 								<a href="/Store/Index/">
 									<i class="fas fa-boxes"></i>
 									<p> Mağaza Modülleri </p>
-								</a>
-							</li>
-
-							<li class="nav-item">
-								<a href="#">
-									<i class="fas fa-building"></i>
-									<p> Stok Siparişleri </p>
 								</a>
 							</li>
 
@@ -256,7 +257,7 @@
 							<li class="nav-item">
 								<a href="/Admin/CreateUser/">
 									<i class="fas fa-user-plus"></i>
-									<p>  @StaticValueHelpers.UserAdd    </p>
+									<p>  @StaticValueHelpers.UserAdd </p>
 								</a>
 							</li>
 

@@ -1,0 +1,49 @@
+﻿@using Shift_System.Domain.Entities.Tables
+@model IEnumerable<OrderDetail>
+
+<div class="row">
+	<div class="col-md-12">
+		<div class="card">
+			<div class="card-header">
+				<div class="card-title d-flex justify-content-between align-items-center">
+					<div>
+						Sipariş Numarası : <b> @ViewBag.OrderNumber</b> <br />
+						Sipariş Tarihi : <br />
+						Ödeme Yöntemi : <br />
+					</div>
+					<button type="button" class="btn btn-warning">
+						<i class="fas fa-redo"></i> Tekrarla
+					</button>
+				</div>
+			</div>
+			<div class="card-body">
+				<div class="card-sub">
+					Detaylar
+				</div>
+				<table id="ordersTable" class="table mt-4 text-center table-head-bg-primary">
+					<thead>
+						<tr>
+							<th scope="col">GÖRSEL</th>
+							<th scope="col">ÜRÜN ADI</th>
+							<th scope="col">ADET</th>
+							<th scope="col">BİRİM FİYATI</th>
+							<th scope="col">İŞLEMLER</th>
+						</tr>
+					</thead>
+					<tbody>
+						@foreach (var item in Model)
+						{
+							<tr>
+								<td>    </td>
+								<td> @item.Product.Name  </td>
+								<td> @item.Quantity  </td>
+								<td> @item.UnitPrice  </td>
+								<td> <button type="button" class="btn btn-outline-primary">  <i class="fas fa-edit"></i> Düzenle </button> </td>
+							</tr>
+						}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+</div>

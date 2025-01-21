@@ -8,7 +8,6 @@ using Shift_System.Domain.Entities.Tables;
 
 namespace Shift_System_UI.Controllers
 {
-    [Authorize(Roles = "SuperAdmin,Products")]
     public class ProductsController : Controller
     {
         private readonly IMediator _Mediator;
@@ -19,6 +18,7 @@ namespace Shift_System_UI.Controllers
             _UnitOfWork = unitOfWork;
         }
 
+        [Authorize(Roles = "SuperAdmin")]
         [HttpGet]
         public async Task<IActionResult> Index()
         {
@@ -27,12 +27,14 @@ namespace Shift_System_UI.Controllers
             return View(resultData.Data);
         }
 
+        [Authorize(Roles = "SuperAdmin")]
         [HttpPost]
         public async Task<IActionResult> AddProduct([FromForm] CreateProductCommand command)
         {
             return Json(await _Mediator.Send(command));
         }
 
+        [Authorize(Roles = "SuperAdmin")]
         [HttpGet]
         public async Task<IActionResult> ProductsById(GetProductsByIdQuery query)
         {
@@ -41,28 +43,48 @@ namespace Shift_System_UI.Controllers
             return View(_result.Data?.FirstOrDefault());
         }
 
+        [Authorize(Roles = "SuperAdmin")]
         [HttpGet]
         public async Task<IActionResult> DeleteProduct(DeleteProductCommand command)
         {
             return Json(await _Mediator.Send(command));
         }
 
+        [Authorize(Roles = "SuperAdmin")]
         [HttpPost]
         public async Task<IActionResult> UpdateProduct([FromForm] UpdateProductsCommand command)
         {
             return Json(await _Mediator.Send(command));
         }
 
+        [Authorize(Roles = "SuperAdmin")]
         [HttpGet]
         public async Task<IActionResult> DeleteProductImage([FromQuery] DeleteProductImageCommand command)
         {
             return Json(await _Mediator.Send(command));
         }
 
+        [Authorize(Roles = "SuperAdmin")]
         [HttpGet]
         public async Task<IActionResult> SetShowCaseCommand([FromQuery] SetShowCaseCommand command)
         {
             return Ok(await _Mediator.Send(command));
+        }
+
+
+
+
+
+
+
+
+        //burası bayilerin ürünleri görebileceği arayabileceği ve sepete ekleyebileceği kısmım.
+        [Authorize(Roles = "Admin")]
+        [HttpGet]
+        public async Task<IActionResult> List()
+        {
+            var resultData = await _Mediator.Send(new GetAllProductsQuery());
+            return View(resultData.Data);
         }
 
     }
