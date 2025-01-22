@@ -14,6 +14,8 @@ namespace Shift_System.Application.Features.Products.Queries
     public class GetAllProductsDto : IMapFrom<Product>
     {
         public string? Name { get; set; }
+        public string? BarcodeImage { get; set; }
+        public string? QRCodeImage { get; set; }
         public string? Description { get; set; }
         public int Stock { get; set; }
         public float Price { get; set; }
@@ -35,7 +37,16 @@ namespace Shift_System.Application.Features.Products.Queries
                             Id = pi.Id,
                             ImageUrl = $"/Uploads/ProductImages/{pi.ImageUrl}"
                         })
-                             ));
+                ))
+                .ForMember(dest => dest.QRCodeImage, opt => opt.MapFrom(src =>
+                    string.IsNullOrEmpty(src.QRCodeImage)
+                        ? null
+                        : $"/Uploads/QRCodes/{src.QRCodeImage}" // QR kod dosya yolunu ayarla
+                )).ForMember(dest => dest.BarcodeImage, opt => opt.MapFrom(src =>
+                    string.IsNullOrEmpty(src.BarcodeImage)
+                        ? null
+                        : $"/Uploads/Barcodes/{src.BarcodeImage}" // BarcodeImage dosya yolunu ayarla
+                ));
         }
     }
 }

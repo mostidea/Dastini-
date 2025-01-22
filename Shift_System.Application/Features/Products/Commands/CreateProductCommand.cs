@@ -1,7 +1,7 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Shift_System.Application.Common.Mappings;
+using Shift_System.Application.Extensions;
 using Shift_System.Application.Features.Products.Events;
 using Shift_System.Application.Repositories;
 using Shift_System.Domain.Entities.Tables;
@@ -15,7 +15,6 @@ namespace Shift_System.Application.Features.Products.Commands
         public string? Description { get; set; }
         public int Stock { get; set; }
         public float Price { get; set; }
-
         public Guid SubCategoryId { get; set; }
         public List<IFormFile>? ImageUrls { get; set; } = new List<IFormFile>();
     }
@@ -47,6 +46,16 @@ namespace Shift_System.Application.Features.Products.Commands
                 return Result<Guid>.Failure(Messages.Data_Already_Exists);
             }
 
+            var barcodeFolderPath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System_UI", "wwwroot", "Uploads", "Barcodes");
+            var qrCodeFolderPath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System_UI", "wwwroot", "Uploads", "QRCodes");
+
+            Directory.CreateDirectory(barcodeFolderPath);
+            Directory.CreateDirectory(qrCodeFolderPath);
+
+            // Barkod ve QR kod dosyalarını oluştur
+            //var barcodeFileName = BarcodeHelper.GenerateBarcode($"Product: {command.Name}, Price: {command.Price}", barcodeFolderPath);
+            var qrCodeFileName = QRCodeHelper.GenerateQRCode($"Product: {command.Name}, Price: {command.Price}", qrCodeFolderPath);
+
             // Ürün oluşturma
             var product = new Product
             {
@@ -55,7 +64,9 @@ namespace Shift_System.Application.Features.Products.Commands
                 Price = command.Price,
                 Description = command.Description,
                 SubCategoryId = command.SubCategoryId,
-                CreatedDate = DateTime.Now
+                CreatedDate = DateTime.Now,
+                //BarcodeImage = barcodeFileName,
+                QRCodeImage = qrCodeFileName // Veritabanına yalnızca dosya
             };
             await _unitOfWork.Repository<Product>().AddAsync(product);
 
@@ -71,13 +82,7 @@ namespace Shift_System.Application.Features.Products.Commands
                     return Result<Guid>.Failure($"Toplam resim sayısı en fazla '{MaxImageCount}' olabilir. Kalan hak : {remainingImageSlots}");
                 }
 
-                var uploadFolderPath = Path.Combine(
-          Directory.GetParent(Directory.GetCurrentDirectory()).FullName,
-          "Shift_System_UI",
-          "wwwroot",
-          "Uploads",
-          "ProductImages" // Alt klasör adı
-      );
+                var uploadFolderPath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System_UI", "wwwroot", "Uploads", "ProductImages");
 
                 Directory.CreateDirectory(uploadFolderPath);
 

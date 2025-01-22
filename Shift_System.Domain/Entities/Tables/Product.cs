@@ -4,6 +4,9 @@ namespace Shift_System.Domain.Entities.Tables
 {
     public class Product : BaseAuditableEntity
     {
+        public string? QRCodeImage { get; set; } // QR kod resmi için Base64 formatında bir alan
+        public string? BarcodeImage { get; set; } // QR kod resmi için Base64 formatında bir alan
+
         public string? Code { get; set; }
         public bool Approved { get; set; }
         public int? Discount { get; set; } = 0;

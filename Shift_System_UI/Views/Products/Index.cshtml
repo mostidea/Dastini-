@@ -27,13 +27,41 @@
 	}
 }
 
-@* List elenen ürünlerin görselinin üzerine geldiğinde büyüt
-    class="hover-zoom"
+@* List elenen ürünlerin görselinin üzerine geldiğinde büyüt *@
+@* class="hover-zoom" *@
 <style>
-    .hover-zoom:hover {
-        transform: scale(2.0);
-    }
-</style> *@
+	.hover-zoom:hover {
+		transform: scale(2.0);
+	}
+</style>
+
+<div class="modal fade" id="qrCodeModal" tabindex="-1" aria-labelledby="qrCodeModalLabel" aria-hidden="true">
+	<div class="modal-dialog modal-sm modal-dialog-centered">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="qrCodeModalLabel">QR Kod</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+			</div>
+			<div class="modal-body text-center">
+				<img id="modalQRCodeImage" src="" alt="QR Kod" style="max-width: 100%; height: auto;" />
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal fade" id="modalBarCodeImage" tabindex="-1" aria-labelledby="modalBarCodeImageLabel" aria-hidden="true">
+	<div class="modal-dialog modal-sm modal-dialog-centered">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="qrCodeModalLabel">QR Kod</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+			</div>
+			<div class="modal-body text-center">
+				<img id="modalQRCodeImage" src="" alt="QR Kod" style="max-width: 100%; height: auto;" />
+			</div>
+		</div>
+	</div>
+</div>
+
 
 <!-- Ürün Ekleme Modal -->
 <div class="modal fade" id="addProductModal" tabindex="-1" role="dialog" aria-labelledby="addProductModalLabel" aria-hidden="true">
@@ -161,11 +189,12 @@
 		</div>
 
 		<div class="table-responsive">
-			<table id="productsTable" class="table table-striped mt-4 table-hover table-head-bg-primary">
+			<table id="productsTable" class="table text-center table-striped mt-4 table-hover table-head-bg-primary">
 				<thead>
 					<tr>
 						<th> QR Kod</th>
-						<th> Görsel</th>
+						<th> BARKOD </th>
+						<th> VİTRİN GÖRSELİ </th>
 						<th>Ürün Adı</th>
 						<th>Stok</th>
 						<th>Fiyat</th>
@@ -180,7 +209,14 @@
 						@foreach (var product in Model)
 						{
 							<tr>
-								<td> <img src="@product." width="40" height="40" style="margin-right: 5px;" />  </td>
+								<td>
+									<button type="button" class="hover-zoom btn btn-link p-0" data-bs-toggle="modal" data-bs-target="#qrCodeModal" onclick="showQRCode('@product.QRCodeImage')">
+									</button>
+								</td>
+								<td>
+									<button type="button" class="hover-zoom btn btn-link p-0" data-bs-toggle="modal" data-bs-target="#barCodeModal" onclick="showbarCode('@product.BarcodeImage')">
+									</button>
+								</td>
 								<td>
 									@if (product.ProductImages.Any())
 									{
@@ -223,7 +259,7 @@
 					else
 					{
 						<tr>
-							<td colspan="7" class="text-center text-muted">  @Messages.Data_Not_Found_TR </td>
+							<td colspan="8" class="text-center">  @Messages.Data_Not_Found_TR </td>
 						</tr>
 					}
 				</tbody>
@@ -234,5 +270,17 @@
 </div>
 
 @section Scripts {
+	<script type="text/javascript">
+		function showQRCode(imageUrl) {
+					document.getElementById('modalQRCodeImage').src = imageUrl;
+		}
+		function showbarCode(imageUrl) {
+					document.getElementById('modalBarCodeImage').src = imageUrl;
+		}
+
+
+	</script>
 	<script src="~/js/products/index.js"></script>
 }
+
+
