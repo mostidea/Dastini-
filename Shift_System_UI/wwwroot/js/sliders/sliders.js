@@ -1,4 +1,6 @@
-﻿$(document).ready(function () {
+﻿
+
+$(document).ready(function () {
     $('#addSliderForm').on('submit', function (e) {
         e.preventDefault();
         var formData = new FormData(this);
@@ -29,6 +31,106 @@
                     title: 'Hata!',
                     text: response.message,
                     confirmButtonText: 'Tamam'
+                });
+            }
+        });
+    });
+});
+
+
+$(document).ready(function () {
+    // Silme butonuna tıklama olayı
+    $('#btnDeleteSlider').click(function () {
+        var sliderId = $(this).data('id'); // Silinecek slider'ın ID'si
+
+        swal({
+            title: "Emin misiniz?",
+            text: "Bu işlemi geri alamazsınız!",
+            icon: "warning",
+            buttons: true,
+            dangerMode: true,
+        }).then((willDelete) => {
+            if (willDelete) {
+                $.ajax({
+                    url: '/BannerSlider/DeleteSlider?id=' + sliderId, // Backend'deki silme action
+                    type: 'GET',
+                    //data: { id: sliderId }, // Slider ID'sini gönder
+                    success: function (response) {
+                        if (response.succeeded) {
+                            swal({
+                                title: "Başarılı!",
+                                text: response.message,
+                                icon: "success",
+                                button: "Tamam"
+                            }).then(() => {
+                                location.reload();
+                            });
+                        } else {
+                            swal({
+                                title: "Hata!",
+                                text: response.message,
+                                icon: "error",
+                                button: "Tamam"
+                            });
+                        }
+                    },
+                    error: function (response) {
+                        swal({
+                            icon: 'error',
+                            title: 'Hata!',
+                            text: "Bir hata oluştu. Lütfen tekrar deneyiniz.",
+                            button: "Tamam"
+                        });
+                    }
+                });
+            }
+        });
+    });
+});
+
+
+$(document).ready(function () {
+    // Silme butonuna tıklama olayı
+    $('#btnDeleteBanner').click(function () {
+        var bannerid = $(this).data('id'); // Silinecek slider'ın ID'si
+        swal({
+            title: "Emin misiniz?",
+            text: "Banner ve bağlı sliderlar silinecektir!",
+            icon: "warning",
+            buttons: true,
+            dangerMode: true,
+        }).then((willDelete) => {
+            if (willDelete) {
+                $.ajax({
+                    url: '/BannerSlider/DeleteBanner?id=' + bannerid,
+                    type: 'GET',
+                    success: function (response) {
+                        if (response.succeeded) {
+                            swal({
+                                title: "Bilgi!",
+                                text: response.message,
+                                icon: "success",
+                                button: "Tamam"
+                            }).then(() => {
+                                location.reload();
+                            });
+                        } else {
+                            swal({
+                                title: "Uyarı!",
+                                text: response.message,
+                                icon: "error",
+                                button: "Tamam"
+                            });
+                        }
+                    },
+                    error: function (response) {
+                        swal({
+                            icon: 'error',
+                            title: 'Hata!',
+                            text: "Bir hata oluştu. Lütfen tekrar deneyiniz.",
+                            button: "Tamam"
+                        });
+                    }
                 });
             }
         });

@@ -20,15 +20,11 @@ namespace Shift_System.Persistence.Contexts
 
         public DbSet<ProductStockOfStore> ProductStockOfStores => Set<ProductStockOfStore>();
         public DbSet<StoresLicence> StoresLicences => Set<StoresLicence>();
-        public DbSet<ConfigsOfStore> ConfigsOfStores => Set<ConfigsOfStore>();
         public DbSet<PaymentCard> PaymentCards => Set<PaymentCard>();
         public DbSet<Ticket> Tickets => Set<Ticket>();
-        public DbSet<Company> Companies => Set<Company>();
         public DbSet<Gift> Gifts => Set<Gift>();
         public DbSet<Campaign> Campaigns => Set<Campaign>();
         public DbSet<Favourite> Favourites => Set<Favourite>();
-        public DbSet<Bank> Banks => Set<Bank>();
-        public DbSet<Rating> Ratings => Set<Rating>();
         //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         public DbSet<Banner> Banners => Set<Banner>();
         public DbSet<Slider> Sliders => Set<Slider>();
@@ -40,7 +36,6 @@ namespace Shift_System.Persistence.Contexts
         public DbSet<SmsOTP> SmsOTPs => Set<SmsOTP>();
         public DbSet<ShiftList> ShiftLists => Set<ShiftList>();
         public DbSet<MenuSearchBar> MenuSearchBars => Set<MenuSearchBar>();
-
         //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         public DbSet<SubCategory> SubCategories => Set<SubCategory>();
         public DbSet<Category> Categories => Set<Category>();
@@ -50,8 +45,7 @@ namespace Shift_System.Persistence.Contexts
         public DbSet<Order> Orders => Set<Order>();
         public DbSet<OrderDetail> OrderDetails => Set<OrderDetail>();
         public DbSet<OperationType> OperationTypes => Set<OperationType>();
-        public DbSet<PaymentMethod> PaymentMethods => Set<PaymentMethod>();
-        public DbSet<Cargo> Cargos => Set<Cargo>();
+
         public DbSet<Address> Addresses => Set<Address>();
         /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         public DbSet<Store> Stores => Set<Store>();
@@ -83,22 +77,6 @@ namespace Shift_System.Persistence.Contexts
                 .WithMany(p => p.ProductStockOfStores)
                 .HasForeignKey(ps => ps.ProductId)
                 .OnDelete(DeleteBehavior.Cascade); // Eğer bu ilişkiyi Ca
-            //////////////////////////////////////////////////////////////////////////////////
-            // ConfigsOfStore ile Store arasındaki ilişki
-            modelBuilder.Entity<ConfigsOfStore>()
-                .HasOne(c => c.Store) // ConfigsOfStore'dan Store'a
-                .WithMany(s => s.ConfigsOfStores) // Store'dan ConfigsOfStore'lara
-                .HasForeignKey(c => c.StoreId) // Foreign Key
-                .OnDelete(DeleteBehavior.Cascade); // Silme davranışı
-            //////////////////////////////////////////////////////////////////////////////////
-            // ModulePackage ve ConfigsOfStore arasındaki ilişki
-            modelBuilder.Entity<ConfigsOfStore>()
-                .HasOne(c => c.ModulePackage) // ConfigsOfStore'dan ModulePackage'a
-                .WithMany(m => m.ConfigsOfStores) // ModulePackage'dan ConfigsOfStore'lara
-                .HasForeignKey(c => c.ModulePackageId) // Foreign Key
-                .OnDelete(DeleteBehavior.Cascade); // Silme davranışı: ConfigsOfStore kaydı cascade olarak silinir
-                                                   //////////////////////////////////////////////////////////////////////////////////
-                                                   // Store and Product relationship
                                                    //////////////////////////////////////////////////////////////////////////////////
                                                    // Order ve Store arasında bire çok ilişki tanımlanıyor
             modelBuilder.Entity<Order>()
@@ -137,7 +115,7 @@ namespace Shift_System.Persistence.Contexts
                 .WithMany(mp => mp.ModuleOfStores)
                 .HasForeignKey(uom => uom.ModulePackageId)
                 .OnDelete(DeleteBehavior.Cascade); // Modül paketi silindiğinde ilişkili kayıtlar da silinir.
-                                                   //////////////////////////////////////////////////////////////////////////////////
+             //////////////////////////////////////////////////////////////////////////////////
                                                    // AppUser - UserLog ilişkisi
             modelBuilder.Entity<UserLog>()
       .HasOne(ul => ul.AppUser)
@@ -180,12 +158,6 @@ namespace Shift_System.Persistence.Contexts
                 .HasForeignKey(pi => pi.ProductId)
                 .OnDelete(DeleteBehavior.Cascade);
             ////////////////////////////////////////////////////////////////////////////////////////////////////
-            modelBuilder.Entity<OrderDetail>()
-.HasOne(od => od.OperationType)
-.WithMany(ot => ot.OrderDetails)
-.HasForeignKey(od => od.OperationTypeId)
-.OnDelete(DeleteBehavior.Restrict); // Silme davranışı
-
             base.OnModelCreating(modelBuilder);
             modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
         }

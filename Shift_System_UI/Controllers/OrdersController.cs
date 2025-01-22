@@ -55,7 +55,7 @@ namespace Shift_System_UI.Controllers
             {
                 var _findOrder = await _DbContext.Orders.FirstOrDefaultAsync(x => x.Id == id);
                 ViewBag.OrderNumber = _findOrder.Id;
-                var _result = await _DbContext.OrderDetails.Where(x => x.OrderId == _findOrder.Id).Include(x => x.Product).Include(x => x.OperationType).ToListAsync();
+                var _result = await _DbContext.OrderDetails.Where(x => x.OrderId == _findOrder.Id).Include(x => x.Product).ToListAsync();
                 return View(_result);
             }
             else
@@ -64,7 +64,7 @@ namespace Shift_System_UI.Controllers
                 var _findStore = await _DbContext.Stores.FirstOrDefaultAsync(x => x.UserId == _UserId);
                 var _findOrder = await _DbContext.Orders.FirstOrDefaultAsync(x => x.Id == id && x.StoreId == _findStore.Id);
                 ViewBag.OrderNumber = _findOrder.Id;
-                var _result = await _DbContext.OrderDetails.Where(x => x.OrderId == _findOrder.Id).Include(x => x.Product).Include(x => x.OperationType).ToListAsync();
+                var _result = await _DbContext.OrderDetails.Where(x => x.OrderId == _findOrder.Id).Include(x => x.Product).ToListAsync();
                 return View(_result);
             }
         }

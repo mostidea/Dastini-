@@ -20,7 +20,7 @@
 		<div class="row">
 			@foreach (var item in Model)
 			{
-				<div class="col-md-3">
+				<div class="col-md-4">
 					<div class="card card-post card-round">
 						<img class="card-img-top" src="@Url.Content(item.ImageUrl)"
 							 alt="Card image cap" />
@@ -40,7 +40,14 @@
 								@item.Description
 							</p>
 							<center>
-								<a href="/BannerSlider/GetSlidersByBannerId/@item.Id" class="btn btn-secondary col-12 btn-rounded"> <i class="fas fa-edit"> </i> @StaticValueHelpers.Ediit  </a>
+								<div class="d-flex justify-content-center gap-2">
+									<a href="/BannerSlider/SlidersByBannerId/@item.Id" class="btn btn-secondary col-6">
+										<i class="fas fa-edit"></i> @StaticValueHelpers.Edit
+									</a>
+									<button id="btnDeleteBanner" data-id="@item.Id" class="btn btn-danger col-6">
+										<i class="fas fa-trash"></i> @StaticValueHelpers.Delete
+									</button>
+								</div>
 							</center>
 						</div>
 					</div>
@@ -49,3 +56,8 @@
 		</div>
 	</div>
 </div>
+
+
+@section Scripts {
+	<script src="~/js/sliders/sliders.js"></script>
+}

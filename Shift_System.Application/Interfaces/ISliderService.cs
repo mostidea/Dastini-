@@ -17,10 +17,12 @@ namespace Shift_System.Application.Interfaces
     public interface ISliderService
     {
         Task<Result<List<Slider>>> GetSliders();
+        Task<Result<Guid>> DeleteBanner(Guid id);
         Task<Result<Guid>> DeleteSlider(Guid id);
         Task<Result<Guid>> AddSlider(CreateSliderDto slider);
         Task<Result<List<Slider>>> GetSlidersByBannerId(Guid id);
     }
+
     public class SliderService : ISliderService
     {
         private readonly IUnitOfWork _UnitOfWork;
@@ -38,7 +40,7 @@ namespace Shift_System.Application.Interfaces
                 BannerId = dto.BannerId,
                 Name = dto.Name,
                 Description = dto.Description,
-                ImageUrl = "~/uploads/" + uniqueFileName,
+                ImageUrl = "~/uploads/BannersSliders/" + uniqueFileName,
                 Status = true,
             };
             await _UnitOfWork.Repository<Slider>().AddAsync(slider);
@@ -47,7 +49,7 @@ namespace Shift_System.Application.Interfaces
             {
                 return Result<Guid>.Failure(Messages.Required_Field_Missing_TR); // Görsel zorunlu
             }
-            var uploadFolderPath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System_UI", "wwwroot", "Uploads");
+            var uploadFolderPath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System_UI", "wwwroot", "Uploads", "BannersSliders");
             Directory.CreateDirectory(uploadFolderPath);
             var fileExtension = Path.GetExtension(dto.ImageFile.FileName).ToLowerInvariant();
             var allowedImageExtensions = new List<string> { ".jpg", ".jpeg", ".png", ".gif" };
@@ -71,16 +73,41 @@ namespace Shift_System.Application.Interfaces
             return await Result<Guid>.SuccessAsync(Messages.Added_Success_TR);
         }
 
+        public async Task<Result<Guid>> DeleteBanner(Guid id)
+        {
+            var findBanner = await _UnitOfWork.Repository<Banner>().Entities.Include(b => b.Sliders).FirstOrDefaultAsync(x => x.Id == id);
+            if (findBanner == null)
+            {
+                return await Result<Guid>.FailureAsync(Messages.Data_Not_Found_TR);
+            }
+            foreach (var slider in findBanner.Sliders)
+            {
+                var filePath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System_UI", "wwwroot", "Uploads", "BannersSliders", Path.GetFileName(slider.ImageUrl));
+                if (File.Exists(filePath))
+                {
+                    File.Delete(filePath);
+                }
+            }
+            await _UnitOfWork.Repository<Banner>().DeleteAsync(findBanner);
+            await _UnitOfWork.Save(new CancellationToken());
+            return await Result<Guid>.SuccessAsync(Messages.Deleted_Success_TR);
+        }
+
         public async Task<Result<Guid>> DeleteSlider(Guid id)
         {
-            var findslider = await _UnitOfWork.Repository<Slider>().Entities.FirstOrDefaultAsync(x => x.Id == id);
-            if (findslider != null)
+            var findSlider = await _UnitOfWork.Repository<Slider>().Entities.FirstOrDefaultAsync(x => x.Id == id);
+            if (findSlider == null)
             {
-                await _UnitOfWork.Repository<Slider>().DeleteAsync(findslider);
-                await _UnitOfWork.Save(new CancellationToken());
-                return await Result<Guid>.SuccessAsync(Messages.Deleted_Success_TR);
+                return await Result<Guid>.FailureAsync(Messages.Data_Not_Found_TR);
             }
-            return await Result<Guid>.FailureAsync(Messages.Data_Not_Found_TR);
+            await _UnitOfWork.Repository<Slider>().DeleteAsync(findSlider);
+            await _UnitOfWork.Save(new CancellationToken());
+            var filePath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System_UI", "wwwroot", "Uploads", "BannersSliders", Path.GetFileName(findSlider.ImageUrl));
+            if (File.Exists(filePath))
+            {
+                File.Delete(filePath);
+            }
+            return await Result<Guid>.SuccessAsync(Messages.Deleted_Success_TR);
         }
 
         public async Task<Result<List<Slider>>> GetSliders()

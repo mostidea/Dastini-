@@ -23,45 +23,24 @@ namespace Shift_System_UI.Controllers
         public async Task<IActionResult> Index()
         {
             var _data = await _BannerService.GetBannerListAsync();
-            if (_data.Succeeded)
-                return View(_data.Data);
-            else
-                return View();
+            return View(_data.Data);
         }
 
         [HttpGet]
-        public async Task<IActionResult> GetBannerById(Guid id)
+        public async Task<IActionResult> SlidersByBannerId(Guid id)
         {
-            var _data = await _BannerService.GetBannerById(id);
-            if (_data.Succeeded)
-                return View(_data.Data);
-            else
-                return View();
-        }
-
-        [HttpGet]
-        public async Task<IActionResult> GetSlidersByBannerId(Guid id)
-        {
-            var _bannerdata = await _BannerService.GetBannerById(id);
+            var _findBanner = await _DbContext.Banners.FirstOrDefaultAsync(x => x.Id == id);
+            ViewBag.FindBanner = _findBanner;
             var resultdata = await _DbContext.Sliders.FirstOrDefaultAsync(x => x.Id == id);
-
             ViewBag.BannerId = id;
             var _sliderdata = await _SliderService.GetSlidersByBannerId(id);
-            if (_sliderdata.Succeeded)
-                return View(_sliderdata.Data);
-            else
-                return View();
+            return View(_sliderdata.Data);
         }
-
 
         [HttpPost]
         public async Task<IActionResult> AddSlider([FromForm] CreateSliderDto dto)
         {
             var result = await _SliderService.AddSlider(dto);
-            if (result.Succeeded)
-            {
-                return Json(result);
-            }
             return Json(result);
         }
 
@@ -71,5 +50,13 @@ namespace Shift_System_UI.Controllers
             var _result = await _SliderService.DeleteSlider(id);
             return Json(_result);
         }
+
+        [HttpGet]
+        public async Task<IActionResult> DeleteBanner(Guid id)
+        {
+            var _result = await _SliderService.DeleteBanner(id);
+            return Json(_result);
+        }
+
     }
 }

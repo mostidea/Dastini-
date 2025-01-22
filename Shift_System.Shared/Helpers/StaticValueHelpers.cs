@@ -14,7 +14,7 @@
         public const string WithOriginUrls = "";
         public const string Save = "Kaydet";
         public const string Add = "Ekle";
-        public const string Ediit = "Düzenle";
+        public const string Edit = "Düzenle";
         public const string Update = "Güncelle";
         public const string Products = "Ürünler";
         public const string ProductAdd = "Ürün Ekle";

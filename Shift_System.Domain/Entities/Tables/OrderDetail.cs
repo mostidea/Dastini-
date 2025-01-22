@@ -11,9 +11,7 @@ namespace Shift_System.Domain.Entities.Tables
         public int? Quantity { get; set; }
         public decimal? UnitPrice { get; set; }
 
-        // İşlem Tipi ile ilişki
-        public Guid? OperationTypeId { get; set; } // Nullable Foreign Key
-        public OperationType? OperationType { get; set; } // Navigation Property
+         
     }
 }
 

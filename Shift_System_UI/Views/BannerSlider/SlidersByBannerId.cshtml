@@ -1,0 +1,122 @@
+﻿@using Shift_System.Domain.Entities.Tables
+@using Shift_System.Shared.Helpers
+@model IEnumerable<Slider>
+
+<div class="card shadow-lg rounded-4">
+	<div class="card-header text-white d-flex justify-content-between align-items-center">
+		<h5 class="card-title mb-0"> <i class="fas fa-image"></i>   Banner ve İlgili Sliderlar </h5>
+	</div>
+	<div class="card-body">
+
+		<div class="card-sub">
+			<img width="140" height="100" src="@Url.Content(ViewBag.FindBanner.ImageUrl)" />
+		</div>
+
+		<div class="row g-3 align-items-center mb-4">
+			<div class="col-md-5 d-flex align-items-center">
+				<button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addSliderModal">
+					<i class="fas fa-plus-circle"></i> @StaticValueHelpers.SliderAdd
+				</button>
+			</div>
+		</div>
+
+		<div class="table-responsive">
+			<table id="productsTable" class="table mt-4 table-head-bg-primary">
+				<thead>
+					<tr>
+						<th>Görsel</th>
+						<th>Ad</th>
+						<th>Açıklama</th>
+						<th>Durum</th>
+						<th>DEĞİŞTİR</th>
+						<th>İşlemler</th>
+					</tr>
+				</thead>
+				<tbody id="sliderTableBody">
+					@if (Model != null && Model.Any())
+					{
+						@foreach (var item in Model)
+						{
+							<tr>
+								<td>
+									<img width="140" height="100" src="@Url.Content(item.ImageUrl)" />
+								</td>
+								<td>@item.Name</td>
+								<td>@item.Description</td>
+								@if (item.Status == true)
+								{
+									<td><span style="font-size:large" class="badge badge-success">Aktif</span></td>
+								}
+								else
+								{
+									<td><span style="font-size:large" class="badge badge-danger">Pasif</span></td>
+								}
+								<td>
+									<div class="form-check form-switch">
+										<input style="font-size:x-large" class="form-check-input" type="checkbox" id="statusToggle_@item.Id" onchange="toggleStatus('@item.Id', this.checked)" />
+									</div>
+								</td>
+								<td>
+									<button type="button" class="btn btn-danger" id="btnDeleteSlider" data-id="@item.Id">
+										<i class="fas fa-trash"></i>
+									</button>
+								</td>
+							</tr>
+						}
+					}
+					else
+					{
+						<tr>
+							<td colspan="6" class="text-center">  @Messages.Data_Not_Found_TR </td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+	</div>
+</div>
+
+
+<div class="modal fade" id="addSliderModal" tabindex="-1" role="dialog" aria-labelledby="addSliderModalLabel" aria-hidden="true">
+	<div class="modal-dialog modal-dialog-centered modal-md" role="document">
+		<div class="modal-content">
+			<div class="modal-body p-0">
+				<div class="card mb-0">
+					<div class="card-header text-left">
+						<h3 class="fw-bolder"> <i class="fas fa-image"></i> @StaticValueHelpers.SliderAdd </h3>
+					</div>
+					<div class="card-body">
+						<form id="addSliderForm" enctype="multipart/form-data" role="form text-left">
+
+							<label for="sliderName">Ad</label>
+							<div class="input-group mb-3">
+								<input type="text" class="form-control" id="sliderName" name="Name" placeholder="Slider adını girin" required />
+							</div>
+
+							<label for="sliderDescription">Açıklama</label>
+							<div class="input-group mb-3">
+								<textarea class="form-control" id="sliderDescription" name="Description" placeholder="Slider açıklamasını girin"></textarea>
+							</div>
+
+							<label for="sliderImage">Görsel</label>
+							<div class="input-group mb-3">
+								<input type="file" class="form-control" id="sliderImage" name="ImageFile" accept="image/*" required />
+							</div>
+
+							<input type="hidden" name="BannerId" value="@ViewBag.BannerId" />
+
+							<div class="text-center">
+								<button type="submit" class="btn btn-primary btn-lg w-100 mt-4 mb-0"> <i class="fas fa-plus-circle"></i> @StaticValueHelpers.Add </button>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+@section Scripts {
+	<script src="~/js/sliders/sliders.js"></script>
+}
