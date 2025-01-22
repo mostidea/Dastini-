@@ -80,12 +80,11 @@
 
 </head>
 
-<body>
-
-	@* sidebar_minimize *@
-	<div class="wrapper">
+<body style="font-size:small">
+	@*  *@
+	<div class="wrapper sidebar_minimize">
 		<!-- Sidebar -->
-		<div class="sidebar" data-background-color="@await Component.InvokeAsync("SideBar")">
+		<div class="sidebar " data-background-color="@await Component.InvokeAsync("SideBar")">
 			<div class="sidebar-logo">
 				<!-- Logo Header -->
 				<div class="logo-header" data-background-color="@await Component.InvokeAsync("NavBar")">
@@ -212,13 +211,6 @@
 								<a href="/Products/Index/">
 									<i class="fas fa-box-open"></i>
 									<p> @StaticValueHelpers.Products </p>
-								</a>
-							</li>
-
-							<li class="nav-item">
-								<a href="#">
-									<i class="fas fa-gift"></i>
-									<p> @StaticValueHelpers.Campaigns  </p>
 								</a>
 							</li>
 

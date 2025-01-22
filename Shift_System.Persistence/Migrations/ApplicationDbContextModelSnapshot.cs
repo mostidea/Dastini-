@@ -757,10 +757,10 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<bool?>("IsPaid")
                         .HasColumnType("bit");
 
-                    b.Property<string>("Merchant_oid")
+                    b.Property<string>("Name")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Name")
+                    b.Property<string>("OrderNumber")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool?>("Status")

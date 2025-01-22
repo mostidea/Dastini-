@@ -54,7 +54,7 @@ namespace Shift_System_UI.Controllers
             if (_checkSuperAdmin)
             {
                 var _findOrder = await _DbContext.Orders.FirstOrDefaultAsync(x => x.Id == id);
-                ViewBag.OrderNumber = _findOrder.Id;
+                ViewBag.OrderNumber = "SPRS9999999";
                 var _result = await _DbContext.OrderDetails.Where(x => x.OrderId == _findOrder.Id).Include(x => x.Product).ToListAsync();
                 return View(_result);
             }
@@ -63,7 +63,7 @@ namespace Shift_System_UI.Controllers
                 string _UserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
                 var _findStore = await _DbContext.Stores.FirstOrDefaultAsync(x => x.UserId == _UserId);
                 var _findOrder = await _DbContext.Orders.FirstOrDefaultAsync(x => x.Id == id && x.StoreId == _findStore.Id);
-                ViewBag.OrderNumber = _findOrder.Id;
+                ViewBag.OrderNumber = "SPRS9999999";
                 var _result = await _DbContext.OrderDetails.Where(x => x.OrderId == _findOrder.Id).Include(x => x.Product).ToListAsync();
                 return View(_result);
             }

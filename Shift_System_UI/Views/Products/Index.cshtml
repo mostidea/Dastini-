@@ -164,6 +164,7 @@
 			<table id="productsTable" class="table table-striped mt-4 table-hover table-head-bg-primary">
 				<thead>
 					<tr>
+						<th> QR Kod</th>
 						<th> Görsel</th>
 						<th>Ürün Adı</th>
 						<th>Stok</th>
@@ -179,6 +180,7 @@
 						@foreach (var product in Model)
 						{
 							<tr>
+								<td> <img src="@product." width="40" height="40" style="margin-right: 5px;" />  </td>
 								<td>
 									@if (product.ProductImages.Any())
 									{

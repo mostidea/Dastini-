@@ -6,7 +6,7 @@ namespace Shift_System.Domain.Entities.Tables
     {
         public decimal TotalPrice { get; set; }
 
-        public string? Merchant_oid { get; set; }
+        public string? OrderNumber { get; set; }
         public bool? IsPaid { get; set; }
 
 

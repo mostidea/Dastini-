@@ -63,7 +63,7 @@
 						@foreach (var item in Model)
 						{
 							<tr>
-								<td>@item.Id.ToString().Substring(0, 7)</td>
+								<td>@item.OrderNumber  </td>
 								<td>@item.TotalPrice.ToString("C")</td>
 								<td>@item.CreatedDate.Value.ToString("dd/MM/yyyy")</td>
 								<td>
