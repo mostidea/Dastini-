@@ -54,7 +54,6 @@
     $('#uploadForm').on('submit', function (e) {
         e.preventDefault();
         const formData = new FormData(this);
-
         $.ajax({
             url: '/Auth/UploadUserPicture',
             type: 'POST',
@@ -65,9 +64,9 @@
                 if (response.success) {
                     $('#profilePicture').attr('src', response.path);
                     $('#deletePicture').prop('disabled', false);
-                    swal("Başarılı", response.message, "success");
+                    executeExample('success', response.message);
                 } else {
-                    swal("Hata", response.message, "error");
+                    //swal("Hata", response.message, "error");
                 }
             },
             error: function () {
@@ -85,9 +84,9 @@
                 if (response.success) {
                     $('#profilePicture').attr('src', 'https://www.shutterstock.com/image-vector/picture-icon-vector-photo-gallery-260nw-1908594850.jpg');
                     $('#deletePicture').prop('disabled', true);
-                    swal("Başarılı", response.message, "success");
+                    executeExample('success', response.message);
                 } else {
-                    swal("Hata", response.message, "error");
+                    executeExample('error', response.message);
                 }
             },
             error: function () {
@@ -117,7 +116,7 @@ function updateUserInfo() {
                         location.reload(); // Sayfa yenile
                     });
             } else {
-                swal("Hata", response.message, "error");
+                executeExample('error', response.message);
             }
         },
         error: function () {
@@ -147,11 +146,11 @@ function getUserInfo() {
                     $('#profilePicture').attr('src', 'https://www.shutterstock.com/image-vector/picture-icon-vector-photo-gallery-260nw-1908594850.jpg');
                 }
             } else {
-                swal("Hata", response.message, "error");
+                executeExample('error', response.message);
             }
         },
         error: function () {
-            swal("Hata", "Kullanıcı bilgileri getirilemedi.", "error");
+            executeExample('error', response.message);
         }
     });
 }

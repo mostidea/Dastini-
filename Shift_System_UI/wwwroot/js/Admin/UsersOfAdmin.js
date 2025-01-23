@@ -64,10 +64,7 @@ function loadUserEditRolesModal(userId) {
 }
 
 
-$(document).ready(function () {
-    $('#usersTable').DataTable({
-    });
-});
+ 
 
 
 function toggleStatus(userId, status) {

@@ -8,252 +8,261 @@
 @inject UserManager<AppUser> UserManager
 
 @{
-	var user = await UserManager.GetUserAsync(User);
-	string fullname = "";
-	string usermail = "";
-	string picturepath = "";
-	List<string> roles = new List<string>();
-	bool isSuperAdmin = false;
-	bool isAdmin = false;
+    var user = await UserManager.GetUserAsync(User);
+    string fullname = "";
+    string usermail = "";
+    string picturepath = "";
+    List<string> roles = new List<string>();
+    bool isSuperAdmin = false;
+    bool isAdmin = false;
 
-	if (user != null)
-	{
-		fullname = user.FullName;
-		usermail = user.Email;
-		picturepath = user.Picture;
-		roles = (await UserManager.GetRolesAsync(user)).ToList();
-		isAdmin = roles.Contains("Admin");
-		isSuperAdmin = roles.Contains("SuperAdmin");
-	}
+    if (user != null)
+    {
+        fullname = user.FullName;
+        usermail = user.Email;
+        picturepath = user.Picture;
+        roles = (await UserManager.GetRolesAsync(user)).ToList();
+        isAdmin = roles.Contains("Admin");
+        isSuperAdmin = roles.Contains("SuperAdmin");
+    }
 }
 
 <div class="modal fade" id="qrBarCodeModal" tabindex="-1" aria-labelledby="qrCodeModalLabel" aria-hidden="true">
-	<div class="modal-dialog modal-sm modal-dialog-centered">
-		<div class="modal-content">
-			<div class="modal-header">
-				<h5 class="modal-title" id="qrCodeModalLabel">QR Kod</h5>
-				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
-			</div>
-			<div class="modal-body text-center">
-				<img id="modalQRBarCodeImage" src="" alt="QR Kod" style="max-width: 100%; height: auto;" />
-			</div>
-		</div>
-	</div>
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="qrCodeModalLabel">QR Kod</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+            </div>
+            <div class="modal-body text-center">
+                <img id="modalQRBarCodeImage" src="" alt="QR Kod" style="max-width: 100%; height: auto;" />
+            </div>
+        </div>
+    </div>
 </div>
 
 <!-- Ürün Ekleme Modal -->
 <div class="modal fade" id="addProductModal" tabindex="-1" role="dialog" aria-labelledby="addProductModalLabel" aria-hidden="true">
-	<div class="modal-dialog modal-dialog-centered modal-lg" role="document">
-		<div class="modal-content">
-			<div class="modal-body p-0">
-				<div class="card mb-0">
-					<div class="card-header text-left">
-						<h3 class="fw-bolder"> <i class="fas fa-box-open"></i> @StaticValueHelpers.ProductAdd   </h3>
-					</div>
-					<div class="card-body">
-						<form id="addProductForm" method="post" enctype="multipart/form-data">
-							<div class="row">
-								<!-- Ürün Adı -->
-								<div class="col-md-6 mb-3">
-									<label for="productName" class="form-label">Ürün Adı</label>
-									<input type="text" class="form-control" id="productName" name="Name" required>
-								</div>
-								<!-- Stok -->
-								<div class="col-md-6 mb-3">
-									<label for="productStock" class="form-label">Stok</label>
-									<input type="number" class="form-control" id="productStock" name="Stock" required>
-								</div>
-							</div>
-							<div class="row">
-								<!-- Fiyat -->
-								<div class="col-md-6 mb-3">
-									<label for="productPrice" class="form-label">  @StaticValueHelpers.Price </label>
-									<input type="number" class="form-control" id="productPrice" name="Price" required step="0.01">
-								</div>
-								<div class="col-md-6 mb-3">
-									<label for="productSubCategory" class="form-label">Alt Kategori</label>
-									<select class="form-select" id="productSubCategory" name="SubCategoryId" required>
-										@foreach (var subCategory in ViewBag.SubCategoryList)
-										{
-											<option value="@subCategory.Id">@subCategory.Name</option>
-										}
-									</select>
-								</div>
-							</div>
-							<div class="row">
-								<div class="col-md-12 mb-3">
-									<label for="productImages" class="form-label"> @StaticValueHelpers.Images </label>
-									<input type="file" class="form-control" id="productImages" name="ImageUrls" multiple>
-								</div>
-							</div>
-							<div class="row">
-								<div class="col-md-12 mb-3">
-									<label for="productDescription" class="form-label"> @StaticValueHelpers.Description </label>
-									<textarea class="form-control" id="productDescription" name="Description" rows="4" placeholder="Ürün açıklamasını buraya yazın..."></textarea>
-								</div>
-							</div>
-							<div class="text-center">
-								<button type="submit" class="btn btn-primary btn-lg w-100 mt-4 mb-0"> <i class="fa fa-check"></i> @StaticValueHelpers.Save </button>
-							</div>
-						</form>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-body p-0">
+                <div class="card mb-0">
+                    <div class="card-header text-left">
+                        <h3 class="fw-bolder"> <i class="fas fa-box-open"></i> @StaticValueHelpers.ProductAdd   </h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="addProductForm" method="post" enctype="multipart/form-data">
+                            <div class="row">
+                                <!-- Ürün Adı -->
+                                <div class="col-md-6 mb-3">
+                                    <label for="productName" class="form-label">Ürün Adı</label>
+                                    <input type="text" class="form-control" id="productName" name="Name" required>
+                                </div>
+                                <!-- Stok -->
+                                <div class="col-md-6 mb-3">
+                                    <label for="productStock" class="form-label">Stok</label>
+                                    <input type="number" class="form-control" id="productStock" name="Stock" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <!-- Fiyat -->
+                                <div class="col-md-6 mb-3">
+                                    <label for="productPrice" class="form-label">  @StaticValueHelpers.Price </label>
+                                    <input type="number" class="form-control" id="productPrice" name="Price" required step="0.01">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="productSubCategory" class="form-label">Alt Kategori</label>
+                                    <select class="form-select" id="productSubCategory" name="SubCategoryId" required>
+                                        @foreach (var subCategory in ViewBag.SubCategoryList)
+                                        {
+                                            <option value="@subCategory.Id">@subCategory.Name</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12 mb-3">
+                                    <label for="productImages" class="form-label"> @StaticValueHelpers.Images </label>
+                                    <input type="file" class="form-control" id="productImages" name="ImageUrls" multiple>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12 mb-3">
+                                    <label for="productDescription" class="form-label"> @StaticValueHelpers.Description </label>
+                                    <textarea class="form-control" id="productDescription" name="Description" rows="4" placeholder="Ürün açıklamasını buraya yazın..."></textarea>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-info btn-lg w-100 mt-4 mb-0"> <i class="fa fa-check"></i> @StaticValueHelpers.Save </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 
 <div class="modal fade" id="productEditModal" tabindex="-1" role="dialog" aria-labelledby="productEditModalLabel" aria-hidden="true">
-	<div class="modal-dialog modal-dialog-centered modal-lg" role="document">
-		<div class="modal-content">
-			<div class="modal-header">
-				<h5 class="modal-title" id="productEditModalLabel">  @StaticValueHelpers.ProductUpdate  </h5>
-				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-			</div>
-			<div class="modal-body">
-				<form id="productEditForm">
-					<div class="mb-3">
-						<label for="productName" class="form-label">Ürün Adı</label>
-						<input type="text" class="form-control" id="productName" name="productName" required>
-					</div>
-					<div class="mb-3">
-						<label for="productStock" class="form-label">Stok</label>
-						<input type="number" class="form-control" id="productStock" name="productStock" required>
-					</div>
-					<div class="mb-3">
-						<label for="productPrice" class="form-label">Fiyat</label>
-						<input type="text" class="form-control" id="productPrice" name="productPrice" required>
-					</div>
-					<div class="mb-3">
-						<label for="productStatus" class="form-label">Durum</label>
-						<select class="form-select" id="productStatus" name="productStatus">
-							<option value="true">Aktif</option>
-							<option value="false">Pasif</option>
-						</select>
-					</div>
-					<div class="mb-3">
-						<label for="productDescription" class="form-label">Açıklama</label>
-						<textarea class="form-control" id="productDescription" name="productDescription" rows="3"></textarea>
-					</div>
-					<div class="mb-3">
-						<label for="productImages" class="form-label">Görseller</label>
-						<div id="productImages" class="d-flex flex-wrap gap-2">
-						</div>
-					</div>
-					<div class="text-end">
-						<button type="submit" class="btn btn-primary"> @StaticValueHelpers.Update </button>
-					</div>
-				</form>
-			</div>
-		</div>
-	</div>
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="productEditModalLabel">  @StaticValueHelpers.ProductUpdate  </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="productEditForm">
+                    <div class="mb-3">
+                        <label for="productName" class="form-label">Ürün Adı</label>
+                        <input type="text" class="form-control" id="productName" name="productName" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="productStock" class="form-label">Stok</label>
+                        <input type="number" class="form-control" id="productStock" name="productStock" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="productPrice" class="form-label">Fiyat</label>
+                        <input type="text" class="form-control" id="productPrice" name="productPrice" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="productStatus" class="form-label">Durum</label>
+                        <select class="form-select" id="productStatus" name="productStatus">
+                            <option value="true">Aktif</option>
+                            <option value="false">Pasif</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="productDescription" class="form-label">Açıklama</label>
+                        <textarea class="form-control" id="productDescription" name="productDescription" rows="3"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="productImages" class="form-label">Görseller</label>
+                        <div id="productImages" class="d-flex flex-wrap gap-2">
+                        </div>
+                    </div>
+                    <div class="text-end">
+                        <button type="submit" class="btn btn-info"> @StaticValueHelpers.Update </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
 </div>
 
-<div class="card shadow-lg rounded-4">
-	<div class="card-header text-white d-flex justify-content-between align-items-center">
-		<h5 class="card-title mb-0"> <i class="fas fa-cube"></i> @StaticValueHelpers.Products </h5>
-	</div>
-	<div class="card-body">
 
-		<div class="row g-3 mb-4">
-			<div class="col-md-6">
-				<button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addProductModal">
-					<i class="fas fa-plus-circle"></i> @StaticValueHelpers.ProductAdd
-				</button>
-				<button class="btn btn-secondary">
-					<i class="fas fa-file-alt"></i> Excel' den Ürün Ekle
-				</button>
-			</div>
-		</div>
 
-		<div class="table-responsive">
-			<table id="productsTable" class="table text-center table-striped mt-4 table-hover table-head-bg-primary">
-				<thead>
-					<tr>
-						<th> QR Kod</th>
-						<th> BARKOD </th>
-						<th> VİTRİN GÖRSELİ </th>
-						<th>Ürün Adı</th>
-						<th>Stok</th>
-						<th>Fiyat</th>
-						<th>Durum</th>
-						<th>SİLİNDİ Mİ?</th>
-						<th>İşlemler</th>
-					</tr>
-				</thead>
-				<tbody>
-					@if (Model != null && Model.Any())
-					{
-						@foreach (var product in Model)
-						{
-							<tr>
-								<td>
-									<button type="button" class="btn btn-link p-0 hover-zoom" data-bs-toggle="modal" data-bs-target="#qrBarCodeModal" onclick="showQRandBarcode('@product.QRCodeImage')">
-										<div style="width: 50px; height: 50px; background-size: cover; background-image: url('@product.QRCodeImage');"></div>
-									</button>
-								</td>
-								<td>
-									<button type="button" class="btn btn-link p-0 hover-zoom" data-bs-toggle="modal" data-bs-target="#qrBarCodeModal" onclick="showQRandBarcode('@product.BarcodeImage')">
-										<div style="width: 50px; height: 50px; background-size: cover; background-image: url('@product.BarcodeImage');"></div>
-									</button>
-								</td>
-								<td>
-									@if (product.ProductImages.Any())
-									{
-										@foreach (var imageUrl in product.ProductImages.Where(x => x.ShowCase == true))
-										{
-											<img src="@imageUrl.ImageUrl" class="hover-zoom" width="40" height="40" style="margin-right: 5px;" />
-										}
-									}
-									else
-									{
-										<span> @StaticValueHelpers.NoImages  </span>
-									}
-								</td>
-								<td>@product.Name</td>
-								<td>@product.Stock</td>
-								<td>@product.Price.ToString("C")</td>
-								<td>
-									<span style="font-size:large" class="badge @(product.Status == true ? "badge-success" : product.Status == false ? "badge-danger" : "badge-count")">
-										@(product.Status == true ? "Aktif" : product.Status == false ? "Pasif" : "-")
-									</span>
-								</td>
-								<td>
-									<span style="font-size:large" class="badge @(product.IsDeleted == true ? "badge-success" : product.IsDeleted == false ? "badge-danger" : "badge-count")">
-										@(product.IsDeleted == true ? "Evet" : product.IsDeleted == false ? "Hayır" : "-")
-									</span>
-								</td>
-								<td>
-									<div class="btn-group" role="group">
-										<a type="button" class="btn btn-primary me-2" href="/Products/ProductsById/@product.Id">
-											<i class="fas fa-edit"></i>
-										</a>
-										<button type="button" class="btn btn-danger" onclick="deleteProduct('@product.Id')">
-											<i class="fas fa-trash-alt"></i>
-										</button>
-									</div>
-								</td>
-							</tr>
-						}
-					}
-					else
-					{
-						<tr>
-							<td colspan="9" class="text-center">  @Messages.Data_Not_Found_TR </td>
-						</tr>
-					}
-				</tbody>
-			</table>
-		</div>
+<div class="row justify-content-center">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <h4 class="card-title">Textual Inputs</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body pt-0">
+                <div class="col-md-6">
+                    <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#addProductModal">
+                        <i class="fas fa-plus-circle"></i> @StaticValueHelpers.ProductAdd
+                    </button>
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-file-alt"></i> Excel' den Ürün Ekle
+                    </button>
+                </div>
 
-	</div>
+                <div class="table-responsive">
+                    <table id="productsTable" class="table dataTable">
+                        <thead>
+                            <tr>
+                                <th> QR Kod</th>
+                                <th> BARKOD </th>
+                                <th> VİTRİN GÖRSELİ </th>
+                                <th>Ürün Adı</th>
+                                <th>Stok</th>
+                                <th>Fiyat</th>
+                                <th>Durum</th>
+                                <th>SİLİNDİ Mİ?</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model != null && Model.Any())
+                            {
+                                @foreach (var product in Model)
+                                {
+                                    <tr>
+                                        <td>
+                                            <button type="button" class="btn btn-link p-0 hover-zoom" data-bs-toggle="modal" data-bs-target="#qrBarCodeModal" onclick="showQRandBarcode('@product.QRCodeImage')">
+                                                <div style="width: 50px; height: 50px; background-size: cover; background-image: url('@product.QRCodeImage');"></div>
+                                            </button>
+                                        </td>
+                                        <td>
+                                            <button type="button" class="btn btn-link p-0 hover-zoom" data-bs-toggle="modal" data-bs-target="#qrBarCodeModal" onclick="showQRandBarcode('@product.BarcodeImage')">
+                                                <div style="width: 50px; height: 50px; background-size: cover; background-image: url('@product.BarcodeImage');"></div>
+                                            </button>
+                                        </td>
+                                        <td>
+                                            @if (product.ProductImages.Any())
+                                            {
+                                                @foreach (var imageUrl in product.ProductImages.Where(x => x.ShowCase == true))
+                                                {
+                                                    <img src="@imageUrl.ImageUrl" class="hover-zoom" width="40" height="40" style="margin-right: 5px;" />
+                                                }
+                                            }
+                                            else
+                                            {
+                                                <span> @StaticValueHelpers.NoImages  </span>
+                                            }
+                                        </td>
+                                        <td>@product.Name</td>
+                                        <td>@product.Stock</td>
+                                        <td>@product.Price.ToString("C")</td>
+                                        <td>
+                                            <span style="font-size:large" class="badge @(product.Status == true ? "badge-success" : product.Status == false ? "badge-danger" : "badge-count")">
+                                                @(product.Status == true ? "Aktif" : product.Status == false ? "Pasif" : "-")
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <span style="font-size:large" class="badge @(product.IsDeleted == true ? "badge-success" : product.IsDeleted == false ? "badge-danger" : "badge-count")">
+                                                @(product.IsDeleted == true ? "Evet" : product.IsDeleted == false ? "Hayır" : "-")
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <div class="btn-group" role="group">
+                                                <a type="button" class="btn btn-info me-2" href="/Products/ProductsById/@product.Id">
+                                                    <i class="fas fa-edit"></i>
+                                                </a>
+                                                <button type="button" class="btn btn-danger" onclick="deleteProduct('@product.Id')">
+                                                    <i class="fas fa-trash-alt"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="9" class="text-center">  @Messages.Data_Not_Found_TR </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
 </div>
+
+
 
 @section Scripts {
-	<script type="text/javascript">
-		function showQRandBarcode(imageUrl) {
-					document.getElementById('modalQRBarCodeImage').src = imageUrl;
-		}
-	</script>
-	<script src="~/js/products/index.js"></script>
+    <script type="text/javascript">
+        function showQRandBarcode(imageUrl) {
+            document.getElementById('modalQRBarCodeImage').src = imageUrl;
+        }
+    </script>
+    <script src="~/js/products/index.js"></script>
 }

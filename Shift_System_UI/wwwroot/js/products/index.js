@@ -1,8 +1,5 @@
 ﻿
-$(document).ready(function () {
-    // DataTable Başlatma
-    $('#productsTable').DataTable();
-});
+ 
 
 $(document).ready(function () {
     $('#addProductForm').submit(function (e) {

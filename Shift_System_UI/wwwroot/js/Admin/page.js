@@ -62,12 +62,6 @@ function loadUserEditRolesModal(userId) {
 }
 
 
-$(document).ready(function () {
-    $('#usersTable').DataTable({
-    });
-});
-
-
 function toggleStatus(userId, status) {
     $.ajax({
         url: `/Admin/ToggleUserStatus`, // Bu endpoint'i controller'da oluşturmalısınız
