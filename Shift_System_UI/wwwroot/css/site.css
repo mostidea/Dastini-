@@ -22,4 +22,7 @@ body {
     font-size:small;
 }
 
+.hover-zoom:hover {
+    transform: scale(2.0);
+}
 

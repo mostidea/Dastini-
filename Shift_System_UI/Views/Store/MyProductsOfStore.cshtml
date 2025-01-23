@@ -11,13 +11,13 @@
 	<div class="card-body">
 
 		<div class="table-responsive">
-			<table id="modulesTable" class="table text-center mt-4 table-head-bg-primary">
+			<table id="productsstocktable" class="table text-center mt-4 table-head-bg-primary">
 				<thead>
 					<tr>
-						<th>ÜrÜn Görsel </th>
+						<th> GÖRSEL </th>
 						<th>ÜrÜn Adı </th>
-						<th>FİYAT </th>
-						<th>DETAY</th>
+						<th>MİKTAR </th>
+						<th>KAYIT TARİHİ </th>
 					</tr>
 				</thead>
 				<tbody>
@@ -25,11 +25,27 @@
 					{
 						@foreach (var item in Model)
 						{
+							var firstImage = item.Product.ProductImages.FirstOrDefault(x => x.ProductId == item.ProductId);
 							<tr>
-								<td>  @item.Product.Name </td>
-								<td>  @item.Product.Price </td>
-								<td><img src="https://w7.pngwing.com/pngs/918/14/png-transparent-brown-box-cardboard-box-corrugated-box-design-carton-closed-cardboard-box-miscellaneous-cardboard-gift-box-thumbnail.png" width="50" height="50" />  </td>
-								<td>  <a href="#" class="btn btn-primary"> <i class="fas fa-edit"></i>  </a> </td>
+								<td>
+									<img src="~/uploads/productImages/@firstImage.ImageUrl" class="hover-zoom" style="width: 50px; height: 50px; object-fit: cover;" />
+								</td>
+								<td> @item.Product.Name </td>
+								<td>
+									@if (item.Quantity < 15)
+									{
+										<span class="badge badge-danger">@item.Quantity</span> <!-- 15'ten az -->
+									}
+									else if (item.Quantity > 50)
+									{
+										<span></span> <!-- 50'den fazla, hiçbir şey gösterme -->
+									}
+									else
+									{
+										<span class="badge badge-warning">@item.Quantity</span> <!-- 15 ile 50 arasında -->
+									}
+								</td>
+								<td> @item.CreatedDate </td>
 							</tr>
 						}
 					}
@@ -42,6 +58,13 @@
 				</tbody>
 			</table>
 		</div>
-
 	</div>
 </div>
+
+@section Scripts {
+	<script type="text/javascript">
+				$(document).ready(function () {
+		  $('#productsstocktable').DataTable();
+		});
+	</script>
+} 

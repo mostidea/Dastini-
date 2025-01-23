@@ -46,13 +46,6 @@ namespace Shift_System_UI.Controllers
             return View(storeViewModels);
         }
 
-        [HttpPost]
-        public async Task<IActionResult> AssignStore()
-        {
-
-
-            return Json(true);
-        }
 
 
         //mağazam bayi anasayfa
@@ -69,7 +62,7 @@ namespace Shift_System_UI.Controllers
         public async Task<IActionResult> MyProductsOfStore()
         {
             var _Userid = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            var _data = await _DbContext.ProductStockOfStores.Include(x => x.Store).Include(x => x.Product).ToListAsync();
+            var _data = await _DbContext.ProductStockOfStores.Include(x => x.Store).Include(x => x.Product).ThenInclude(x => x.ProductImages).ToListAsync();
             var _result = _data.Where(x => x.Store.UserId == _Userid);
             return View(_result);
         }

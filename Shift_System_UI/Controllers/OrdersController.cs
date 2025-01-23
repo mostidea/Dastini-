@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Shift_System.Application.Features.Orders;
 using Shift_System.Domain.Entities.Models;
+using Shift_System.Domain.Entities.Tables;
 using Shift_System.Persistence.Contexts;
 using Shift_System.Shared.Helpers;
 namespace Shift_System_UI.Controllers
@@ -100,6 +101,41 @@ namespace Shift_System_UI.Controllers
                 return Json(result);
             }
         }
+
+
+
+
+        [HttpGet]
+        public async Task<IActionResult> ConfirmOrder(Guid id)
+        {
+            var _findOrder = await _DbContext.Orders.FindAsync(id);
+            var _findDetails = await _DbContext.OrderDetails
+        .Where(x => x.OrderId == _findOrder.Id)
+        .ToListAsync();
+            foreach (var detail in _findDetails)
+            {
+                var existingStock = await _DbContext.ProductStockOfStores
+    .FirstOrDefaultAsync(x => x.ProductId == detail.ProductId && x.StoreId == _findOrder.StoreId);
+                if (existingStock != null)
+                {
+                    existingStock.Quantity += detail.Quantity;
+                }
+                else
+                {
+                    var _addModel = new ProductStockOfStore()
+                    {
+                        ProductId = detail.ProductId,
+                        StoreId = _findOrder.StoreId,
+                        Quantity = detail.Quantity,
+                    };
+                    await _DbContext.AddAsync(_addModel);
+                }
+            }
+            await _DbContext.SaveChangesAsync();
+            return Json(true);
+        }
+
+
 
     }
 }

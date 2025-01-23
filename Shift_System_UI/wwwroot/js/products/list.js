@@ -1,10 +1,6 @@
 ﻿$(document).ready(function () {
-        
-    $(document).ready(function () {
-        $('#productsforstoretable').DataTable(); 
-    });
-
-    // Sepete ekle butonuna tıklandığında AJAX isteği gönder
+       
+      // Sepete ekle butonuna tıklandığında AJAX isteği gönder
     $('.add-to-basket').on('click', function (e) {
         e.preventDefault(); // Sayfa yenilenmesini engelle
         // Ürün bilgilerini butondan al

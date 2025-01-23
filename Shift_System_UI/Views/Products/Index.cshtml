@@ -27,12 +27,6 @@
 	}
 }
 
-<style type="text/css">
-	.hover-zoom:hover {
-		transform: scale(2.0);
-	}
-</style>
-
 <div class="modal fade" id="qrBarCodeModal" tabindex="-1" aria-labelledby="qrCodeModalLabel" aria-hidden="true">
 	<div class="modal-dialog modal-sm modal-dialog-centered">
 		<div class="modal-content">
@@ -208,7 +202,7 @@
 									{
 										@foreach (var imageUrl in product.ProductImages.Where(x => x.ShowCase == true))
 										{
-											<img src="@imageUrl.ImageUrl" width="40" height="40" style="margin-right: 5px;" />
+											<img src="@imageUrl.ImageUrl" class="hover-zoom" width="40" height="40" style="margin-right: 5px;" />
 										}
 									}
 									else
@@ -263,5 +257,3 @@
 	</script>
 	<script src="~/js/products/index.js"></script>
 }
-
-
