@@ -1,11 +1,11 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using System.Text;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Shared.Helpers;
-using System.Text;
 
 namespace Shift_System_UI.Controllers
 {
@@ -62,7 +62,6 @@ namespace Shift_System_UI.Controllers
         }
 
         [HttpPost]
-
         public async Task<JsonResult> UpdateUserInfo(string firstName, string lastName, string email, string phoneNumber)
         {
             var user = await _userManager.GetUserAsync(User);

@@ -32,13 +32,13 @@ namespace Shift_System_UI.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> AddCategoryAjax([FromBody] Category category)
+        public async Task<IActionResult> AddCategory([FromBody] Category category)
         {
             if (string.IsNullOrWhiteSpace(category.Name))
             {
                 return Json(new { success = false, message = Messages.Required_Field_Missing_TR });
             }
-                        var existingCategory = await _DbContext.Categories.FirstOrDefaultAsync(c => c.Name == category.Name);
+            var existingCategory = await _DbContext.Categories.FirstOrDefaultAsync(c => c.Name == category.Name);
             if (existingCategory != null)
             {
                 return Json(new { success = false, message = Messages.Data_Already_Exists });
@@ -51,7 +51,7 @@ namespace Shift_System_UI.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> AddSubCategoryAjax([FromBody] SubCategory subCategory)
+        public async Task<IActionResult> AddSubCategory([FromBody] SubCategory subCategory)
         {
             if (string.IsNullOrWhiteSpace(subCategory.Name) || subCategory.CategoryId == Guid.Empty)
             {
@@ -74,10 +74,6 @@ namespace Shift_System_UI.Controllers
         public async Task<IActionResult> ToggleCategoryStatus([FromBody] StatusUpdateModel model)
         {
             var category = await _DbContext.Categories.FindAsync(model.Id);
-            if (category == null)
-            {
-                return Json(new { success = false });
-            }
             category.Status = model.Status;
             await _DbContext.SaveChangesAsync();
             return Json(new { success = true });
@@ -87,10 +83,6 @@ namespace Shift_System_UI.Controllers
         public async Task<IActionResult> ToggleSubCategoryStatus([FromBody] StatusUpdateModel model)
         {
             var subCategory = await _DbContext.SubCategories.FindAsync(model.Id);
-            if (subCategory == null)
-            {
-                return Json(new { success = false });
-            }
             subCategory.Status = model.Status;
             await _DbContext.SaveChangesAsync();
             return Json(new { success = true });

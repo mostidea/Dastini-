@@ -74,10 +74,6 @@ namespace Shift_System_UI.Controllers
 
 
 
-
-
-
-
         //burası bayilerin ürünleri görebileceği arayabileceği ve sepete ekleyebileceği kısmım.
         [Authorize(Roles = "Admin")]
         [HttpGet]

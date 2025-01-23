@@ -1,5 +1,6 @@
 ﻿using System.Text.Json.Serialization;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
 using Shift_System.Application.Common.Mappings;
 using Shift_System.Application.Repositories;
 using Shift_System.Domain.Entities.Tables;
@@ -48,12 +49,25 @@ namespace Shift_System.Application.Features.Orders
                 //}
                 totalPrice += (decimal)product.Price * detailDto.Quantity;
             }
+
+            string orderNumber;
+            do
+            {
+                var todayDate = DateTime.Now.ToString("yyyyMMdd");
+                var randomCounter = new Random().Next(10, 99); // 10 ile 99 arasında rastgele bir sayı
+                orderNumber = $"SP{todayDate}-{randomCounter}";
+
+                // Veritabanında aynı OrderNumber var mı kontrol et
+            } while (await _unitOfWork.Repository<Order>().Entities.AnyAsync(o => o.OrderNumber == orderNumber));
+
             var order = new Order
             {
+                OrderNumber = orderNumber, // Oluşturulan order number burada atanıyor
                 IsPaid = true,
                 StoreId = command.StoreId,
                 TotalPrice = totalPrice,
             };
+
             await _unitOfWork.Repository<Order>().AddAsync(order);
             try
             {

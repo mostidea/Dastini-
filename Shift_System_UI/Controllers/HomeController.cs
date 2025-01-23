@@ -1,5 +1,6 @@
 ﻿using System.Diagnostics;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Shift_System.Application.Features.Shifts.Commands;
@@ -74,8 +75,12 @@ namespace Shift_System_UI.Controllers
 
 
 
-
-
+        [AllowAnonymous]
+        [HttpGet]
+        public IActionResult Deneme()
+        {
+            return View();
+        }
 
 
 

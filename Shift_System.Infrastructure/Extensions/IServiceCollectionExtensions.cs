@@ -30,10 +30,8 @@ namespace Shift_System.Infrastructure.Extensions
                 .AddScoped<IUserLogSaveService, UserLogSaveService>()
                 .AddScoped<IBannerService, BannerService>()
                 .AddScoped<ISliderService, SliderService>()
-                .AddScoped<IAddressService, AddressService>()
-                .AddScoped<IPaymentCardService, PaymentCardService>()
+               .AddScoped<IPaymentCardService, PaymentCardService>()
             .AddSingleton<EncryptionHelper>();
-
             ////////////////////////////////////////////////////////////////////////////////
         }
     }

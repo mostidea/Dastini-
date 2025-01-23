@@ -85,7 +85,7 @@ namespace Shift_System.WebAPI.Controllers
                 //        failedProducts
                 //    });
                 //}
-                return Ok("Barkodlar okutuldu ve ürünler mağazanın stoğundan düşürüldü.");
+                return Ok("Barkodlar okutuldu satış yapıldı ve ürünler mağazanın stoğundan düşürüldü.");
             }
             catch (Exception ex)
             {

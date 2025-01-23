@@ -3,14 +3,12 @@
     $('#categoryForm').on('submit', function (e) {
         e.preventDefault();
         const categoryName = $('#categoryName').val();
-
         if (!categoryName.trim()) {
             swal('Kategori adı boş olamaz!');
             return;
         }
-
         $.ajax({
-            url: '/Category/AddCategoryAjax',
+            url: '/Category/AddCategory',
             type: 'POST',
             contentType: 'application/json',
             data: JSON.stringify({ Name: categoryName }),
@@ -33,14 +31,12 @@
         e.preventDefault();
         const subCategoryName = $('#subCategoryName').val();
         const categoryId = $('#categoryId').val();
-
         if (!subCategoryName.trim() || !categoryId) {
             swal('Alt kategori adı ve kategori seçimi gereklidir!');
             return;
         }
-
         $.ajax({
-            url: '/Category/AddSubCategoryAjax',
+            url: '/Category/AddSubCategory',
             type: 'POST',
             contentType: 'application/json',
             data: JSON.stringify({ Name: subCategoryName, CategoryId: categoryId }),
@@ -60,13 +56,11 @@
 });
 
 
-
 $(document).ready(function () {
     // Category Status Toggle
     $('.category-status-toggle').on('change', function () {
         const categoryId = $(this).data('category-id');
         const status = $(this).is(':checked');
-
         $.ajax({
             url: '/Category/ToggleCategoryStatus',
             type: 'POST',
@@ -86,7 +80,6 @@ $(document).ready(function () {
     $('.subcategory-status-toggle').on('change', function () {
         const subCategoryId = $(this).data('subcategory-id');
         const status = $(this).is(':checked');
-
         $.ajax({
             url: '/Category/ToggleSubCategoryStatus',
             type: 'POST',

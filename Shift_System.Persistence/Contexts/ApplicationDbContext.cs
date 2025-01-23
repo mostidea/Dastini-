@@ -1,9 +1,9 @@
-﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+﻿using System.Reflection;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Shift_System.Domain.Common;
 using Shift_System.Domain.Common.Interfaces;
 using Shift_System.Domain.Entities.Tables;
-using System.Reflection;
 
 namespace Shift_System.Persistence.Contexts
 {
@@ -22,9 +22,6 @@ namespace Shift_System.Persistence.Contexts
         public DbSet<StoresLicence> StoresLicences => Set<StoresLicence>();
         public DbSet<PaymentCard> PaymentCards => Set<PaymentCard>();
         public DbSet<Ticket> Tickets => Set<Ticket>();
-        public DbSet<Gift> Gifts => Set<Gift>();
-        public DbSet<Campaign> Campaigns => Set<Campaign>();
-        public DbSet<Favourite> Favourites => Set<Favourite>();
         //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         public DbSet<Banner> Banners => Set<Banner>();
         public DbSet<Slider> Sliders => Set<Slider>();
@@ -33,9 +30,7 @@ namespace Shift_System.Persistence.Contexts
         public DbSet<ModulePackage> ModulePackages => Set<ModulePackage>();
         public DbSet<ModuleOfStore> ModuleOfStores => Set<ModuleOfStore>();
         //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-        public DbSet<SmsOTP> SmsOTPs => Set<SmsOTP>();
         public DbSet<ShiftList> ShiftLists => Set<ShiftList>();
-        public DbSet<MenuSearchBar> MenuSearchBars => Set<MenuSearchBar>();
         //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         public DbSet<SubCategory> SubCategories => Set<SubCategory>();
         public DbSet<Category> Categories => Set<Category>();
@@ -45,8 +40,6 @@ namespace Shift_System.Persistence.Contexts
         public DbSet<Order> Orders => Set<Order>();
         public DbSet<OrderDetail> OrderDetails => Set<OrderDetail>();
         public DbSet<OperationType> OperationTypes => Set<OperationType>();
-
-        public DbSet<Address> Addresses => Set<Address>();
         /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         public DbSet<Store> Stores => Set<Store>();
         /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -70,8 +63,7 @@ namespace Shift_System.Persistence.Contexts
                 .WithMany(s => s.ProductStockOfStores)
                 .HasForeignKey(ps => ps.StoreId)
                 .OnDelete(DeleteBehavior.Restrict); // Cascade yerine Restrict kullanıldı.
-
-            // Product -> ProductStockOfStore (One-to-Many)
+                                                    // Product -> ProductStockOfStore (One-to-Many)
             modelBuilder.Entity<ProductStockOfStore>()
                 .HasOne(ps => ps.Product)
                 .WithMany(p => p.ProductStockOfStores)
@@ -115,7 +107,7 @@ namespace Shift_System.Persistence.Contexts
                 .WithMany(mp => mp.ModuleOfStores)
                 .HasForeignKey(uom => uom.ModulePackageId)
                 .OnDelete(DeleteBehavior.Cascade); // Modül paketi silindiğinde ilişkili kayıtlar da silinir.
-             //////////////////////////////////////////////////////////////////////////////////
+                                                   //////////////////////////////////////////////////////////////////////////////////
                                                    // AppUser - UserLog ilişkisi
             modelBuilder.Entity<UserLog>()
       .HasOne(ul => ul.AppUser)

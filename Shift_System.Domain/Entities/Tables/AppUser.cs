@@ -8,7 +8,7 @@ namespace Shift_System.Domain.Entities.Tables
 
         // BaseAuditableEntity özellikleri
         public Guid? CreatedBy { get; set; }
-        public DateTime? CreatedDate { get; set; }
+        public DateTime? CreatedDate { get; set; } = DateTime.Now;
         public Guid? UpdatedBy { get; set; }
         public DateTime? UpdatedDate { get; set; }
         public bool? IsDeleted { get; set; }

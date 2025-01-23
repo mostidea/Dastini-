@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using System.Security.AccessControl;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -10,7 +11,6 @@ using Shift_System.Domain.Entities.Tables;
 using Shift_System.Infrastructure.Services;
 using Shift_System.Persistence.Contexts;
 using Shift_System.Shared.Helpers;
-using System.Security.AccessControl;
 
 namespace Shift_System_UI.Controllers
 {
@@ -30,6 +30,7 @@ namespace Shift_System_UI.Controllers
         private readonly IUserManagementService _UserManagementService;
         private readonly IUserRoleService _UserRoleService;
         private readonly WebSiteSettingService _WebSiteSettingService;
+
         public AdminController(UserManager<AppUser> userManager, RoleManager<IdentityRole> roleManager, ApplicationDbContext dbContext, IEmailService emailService,
     IConfiguration configuration, IWebHostEnvironment env, ISmsService smsService, IRoleAssignmentService roleAssignmentService, IUserCreateService userCreateService, IUserEditRoleService userEditRoleService, IUserManagementService userManagementService, IUserRoleService userRoleService, WebSiteSettingService webSiteSettingService)
         {
@@ -57,7 +58,7 @@ namespace Shift_System_UI.Controllers
         }
 
         [HttpGet]
-        [Authorize(Roles = "SuperAdmin")]
+
         public IActionResult Settings()
         {
             var webFilePath = Path.Combine(Directory.GetCurrentDirectory(), "appsettings.json");
@@ -72,7 +73,7 @@ namespace Shift_System_UI.Controllers
             return View(model);
         }
 
-        [Authorize(Roles = "SuperAdmin")]
+
         [HttpPost]
         public IActionResult SaveSettings(SettingsViewModel model)
         {
@@ -110,7 +111,7 @@ namespace Shift_System_UI.Controllers
         }
 
         [HttpPost]
-        [Authorize(Roles = "SuperAdmin")]
+
         public IActionResult SetFolderPermission([FromBody] PermissionRequestModel request)
         {
             try
@@ -133,7 +134,7 @@ namespace Shift_System_UI.Controllers
         }
 
         [HttpPost]
-        [Authorize(Roles = "SuperAdmin")]
+
         public IActionResult RemoveFolderPermission([FromBody] PermissionRequestModel request)
         {
             try
@@ -155,7 +156,7 @@ namespace Shift_System_UI.Controllers
             }
         }
 
-        [Authorize(Roles = "SuperAdmin")]
+
         public void AddFolderPermissions(string folderPath, string user, FileSystemRights rights)
         {
             DirectoryInfo directoryInfo = new(folderPath);
@@ -173,7 +174,7 @@ namespace Shift_System_UI.Controllers
             directoryInfo.SetAccessControl(directorySecurity);
         }
 
-        [Authorize(Roles = "SuperAdmin")]
+
         public void RemoveFolderPermissions(string folderPath, string user)
         {
             DirectoryInfo directoryInfo = new(folderPath);
@@ -191,7 +192,7 @@ namespace Shift_System_UI.Controllers
             directoryInfo.SetAccessControl(directorySecurity);
         }
 
-        [Authorize(Roles = "SuperAdmin")]
+
         [HttpPost]
         public IActionResult DeleteAllUserRoles()
         {
@@ -209,7 +210,7 @@ namespace Shift_System_UI.Controllers
             }
         }
 
-        [Authorize(Roles = "SuperAdmin")]
+
         [HttpPost]
         public IActionResult DeactivateAllUsers()
         {
@@ -230,7 +231,7 @@ namespace Shift_System_UI.Controllers
             }
         }
 
-        [Authorize(Roles = "SuperAdmin")]
+
         [HttpGet]
         public JsonResult GetAdminUsers()
         {
@@ -241,7 +242,7 @@ namespace Shift_System_UI.Controllers
             return Json(adminUsers);
         }
 
-        [Authorize(Roles = "SuperAdmin")]
+
         [HttpGet]
         public JsonResult GetUsersWithoutCreatedBy()
         {
@@ -253,7 +254,7 @@ namespace Shift_System_UI.Controllers
             return Json(users);
         }
 
-        [Authorize(Roles = "SuperAdmin")]
+
         [HttpPost]
         public JsonResult AssignAdminToUser(string adminUserId, string targetUserId)
         {
@@ -277,7 +278,7 @@ namespace Shift_System_UI.Controllers
             }
         }
 
-        [Authorize(Roles = "SuperAdmin")]
+
         [HttpPost]
         public async Task<IActionResult> AssignRole(RoleAssignmentModel model)
         {
@@ -320,7 +321,7 @@ namespace Shift_System_UI.Controllers
             return RedirectToAction("Page");
         }
 
-        [Authorize(Roles = "SuperAdmin")]
+
         [HttpPost]
         public async Task<IActionResult> CreateRole(string roleName)
         {
@@ -347,7 +348,6 @@ namespace Shift_System_UI.Controllers
             return RedirectToAction("Page");
         }
 
-        [Authorize(Roles = "SuperAdmin")]
         [HttpPost]
         public async Task<IActionResult> DeleteRole(string roleToDelete)
         {
@@ -376,7 +376,6 @@ namespace Shift_System_UI.Controllers
 
 
 
-        [Authorize(Roles = "SuperAdmin")]
         [HttpGet]
         public async Task<IActionResult> WebSiteSettings()
         {
@@ -396,9 +395,6 @@ namespace Shift_System_UI.Controllers
             return View(await _DbContext.WebSiteSettings.ToListAsync());
         }
 
-
-
-        [Authorize(Roles = "SuperAdmin")]
         [HttpPost]
         public async Task<IActionResult> WebSiteSettingSave(Guid id, string value, IFormFile? file)
         {

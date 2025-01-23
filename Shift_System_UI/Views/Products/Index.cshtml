@@ -27,15 +27,13 @@
 	}
 }
 
-@* List elenen ürünlerin görselinin üzerine geldiğinde büyüt *@
-@* class="hover-zoom" *@
-<style>
+<style type="text/css">
 	.hover-zoom:hover {
 		transform: scale(2.0);
 	}
 </style>
 
-<div class="modal fade" id="qrCodeModal" tabindex="-1" aria-labelledby="qrCodeModalLabel" aria-hidden="true">
+<div class="modal fade" id="qrBarCodeModal" tabindex="-1" aria-labelledby="qrCodeModalLabel" aria-hidden="true">
 	<div class="modal-dialog modal-sm modal-dialog-centered">
 		<div class="modal-content">
 			<div class="modal-header">
@@ -43,25 +41,11 @@
 				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
 			</div>
 			<div class="modal-body text-center">
-				<img id="modalQRCodeImage" src="" alt="QR Kod" style="max-width: 100%; height: auto;" />
+				<img id="modalQRBarCodeImage" src="" alt="QR Kod" style="max-width: 100%; height: auto;" />
 			</div>
 		</div>
 	</div>
 </div>
-<div class="modal fade" id="modalBarCodeImage" tabindex="-1" aria-labelledby="modalBarCodeImageLabel" aria-hidden="true">
-	<div class="modal-dialog modal-sm modal-dialog-centered">
-		<div class="modal-content">
-			<div class="modal-header">
-				<h5 class="modal-title" id="qrCodeModalLabel">QR Kod</h5>
-				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
-			</div>
-			<div class="modal-body text-center">
-				<img id="modalQRCodeImage" src="" alt="QR Kod" style="max-width: 100%; height: auto;" />
-			</div>
-		</div>
-	</div>
-</div>
-
 
 <!-- Ürün Ekleme Modal -->
 <div class="modal fade" id="addProductModal" tabindex="-1" role="dialog" aria-labelledby="addProductModalLabel" aria-hidden="true">
@@ -210,11 +194,13 @@
 						{
 							<tr>
 								<td>
-									<button type="button" class="hover-zoom btn btn-link p-0" data-bs-toggle="modal" data-bs-target="#qrCodeModal" onclick="showQRCode('@product.QRCodeImage')">
+									<button type="button" class="btn btn-link p-0 hover-zoom" data-bs-toggle="modal" data-bs-target="#qrBarCodeModal" onclick="showQRandBarcode('@product.QRCodeImage')">
+										<div style="width: 50px; height: 50px; background-size: cover; background-image: url('@product.QRCodeImage');"></div>
 									</button>
 								</td>
 								<td>
-									<button type="button" class="hover-zoom btn btn-link p-0" data-bs-toggle="modal" data-bs-target="#barCodeModal" onclick="showbarCode('@product.BarcodeImage')">
+									<button type="button" class="btn btn-link p-0 hover-zoom" data-bs-toggle="modal" data-bs-target="#qrBarCodeModal" onclick="showQRandBarcode('@product.BarcodeImage')">
+										<div style="width: 50px; height: 50px; background-size: cover; background-image: url('@product.BarcodeImage');"></div>
 									</button>
 								</td>
 								<td>
@@ -259,7 +245,7 @@
 					else
 					{
 						<tr>
-							<td colspan="8" class="text-center">  @Messages.Data_Not_Found_TR </td>
+							<td colspan="9" class="text-center">  @Messages.Data_Not_Found_TR </td>
 						</tr>
 					}
 				</tbody>
@@ -271,14 +257,9 @@
 
 @section Scripts {
 	<script type="text/javascript">
-		function showQRCode(imageUrl) {
-					document.getElementById('modalQRCodeImage').src = imageUrl;
+		function showQRandBarcode(imageUrl) {
+					document.getElementById('modalQRBarCodeImage').src = imageUrl;
 		}
-		function showbarCode(imageUrl) {
-					document.getElementById('modalBarCodeImage').src = imageUrl;
-		}
-
-
 	</script>
 	<script src="~/js/products/index.js"></script>
 }

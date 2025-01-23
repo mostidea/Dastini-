@@ -46,6 +46,13 @@ namespace Shift_System_UI.Controllers
             return View(storeViewModels);
         }
 
+        [HttpPost]
+        public async Task<IActionResult> AssignStore()
+        {
+
+
+            return Json(true);
+        }
 
 
         //mağazam bayi anasayfa

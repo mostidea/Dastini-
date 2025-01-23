@@ -1,14 +1,13 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using Shift_System.Application.Interfaces;
 using Shift_System.Application.Repositories;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Shared.Helpers;
-using System.IdentityModel.Tokens.Jwt;
-using System.Security.Claims;
 
 namespace Shift_System.WebAPI.Controllers
 {
@@ -57,15 +56,15 @@ namespace Shift_System.WebAPI.Controllers
             }
             else
             {
-                var SmsCodeControl = await _UnitOfWork.Repository<SmsOTP>().Entities.FirstOrDefaultAsync(x => x.CreatedBy == Guid.Parse(user.Id) && x.Code == model.Code);
-                if (SmsCodeControl == null)
-                {
-                    return BadRequest(Messages.Invalid_TwoFactor_Code_TR);
-                }
-                else
-                {
-                    var userRoles = await _UserManager.GetRolesAsync(user);
-                    var authClaims = new List<Claim>
+                //var SmsCodeControl = await _UnitOfWork.Repository<SmsOTP>().Entities.FirstOrDefaultAsync(x => x.CreatedBy == Guid.Parse(user.Id) && x.Code == model.Code);
+                //if (SmsCodeControl == null)
+                //{
+                //    return BadRequest(Messages.Invalid_TwoFactor_Code_TR);
+                //}
+                //else
+                //{
+                var userRoles = await _UserManager.GetRolesAsync(user);
+                var authClaims = new List<Claim>
                      {
                         new(ClaimTypes.NameIdentifier, user.Id),
                         new(ClaimTypes.Name, user.UserName),
@@ -73,10 +72,10 @@ namespace Shift_System.WebAPI.Controllers
                         new(ClaimTypes.GivenName, user.FullName),
                         new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
                     };
-                    authClaims.AddRange(userRoles.Select(role => new Claim(ClaimTypes.Role, role)));
-                    string token = _AuthService.GenerateToken(authClaims);
-                    return Ok(new { message = Messages.Token_Created_Success_TR, success = true, token });
-                }
+                authClaims.AddRange(userRoles.Select(role => new Claim(ClaimTypes.Role, role)));
+                string token = _AuthService.GenerateToken(authClaims);
+                return Ok(new { message = Messages.Token_Created_Success_TR, success = true, token });
+                //}
             }
         }
 
@@ -252,6 +251,41 @@ namespace Shift_System.WebAPI.Controllers
             {
                 return StatusCode(StatusCodes.Status500InternalServerError, $"Beklenmeyen bir hata oluştu: {ex.Message}");
             }
+        }
+
+
+
+
+        /// <summary>
+        /// USER INFO
+        /// </summary>
+        /// <returns></returns>
+        [HttpGet]
+        [Route("GetMyUserID")]
+        public IActionResult GetMyUserID()
+        {
+            return Ok(User.FindFirstValue(ClaimTypes.NameIdentifier));
+        }
+
+        [HttpGet]
+        [Route("GetMyUserName")]
+        public IActionResult GetMyUserName()
+        {
+            return Ok(User.FindFirstValue(ClaimTypes.Name));
+        }
+
+        [HttpGet]
+        [Route("GetMyEmail")]
+        public IActionResult GetMyEmail()
+        {
+            return Ok(User.FindFirstValue(ClaimTypes.Email));
+        }
+
+        [HttpGet]
+        [Route("GetMyFullName")]
+        public IActionResult GetMyFullName()
+        {
+            return Ok(User.FindFirstValue(ClaimTypes.GivenName));
         }
 
     }
