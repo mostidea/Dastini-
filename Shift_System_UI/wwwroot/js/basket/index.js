@@ -49,7 +49,7 @@ $(document).ready(function () {
                         ₺${subTotal.toFixed(2)}
                     </td>
                     <td>
-                        <button class="btn btn-danger remove-item" data-product-id="${item.productId}">  <i class="las la-times"></i>   </button>
+                        <button class="btn btn-danger remove-item" data-product-id="${item.productId}">  <i class="fas fa-times"></i>   </button>
                     </td>
                 </tr>
             `;

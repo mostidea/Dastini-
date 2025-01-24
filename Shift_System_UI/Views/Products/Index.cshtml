@@ -48,7 +48,7 @@
 			<div class="modal-body p-0">
 				<div class="card mb-0">
 					<div class="card-header text-left">
-						<h3 class="fw-bolder"> <i class="las la-box-open"></i> @StaticValueHelpers.ProductAdd   </h3>
+						<h3 class="fw-bolder"> <i class="fas fa-box-open"></i> @StaticValueHelpers.ProductAdd   </h3>
 					</div>
 					<div class="card-body">
 						<form id="addProductForm" method="post" enctype="multipart/form-data">
@@ -152,17 +152,17 @@
 
 <div class="card shadow-lg rounded-4">
 	<div class="card-header d-flex justify-content-between align-items-center">
-		<h5 class="card-title mb-0"> <i class="las la-cube"></i> @StaticValueHelpers.Products </h5>
+		<h5 class="card-title mb-0"> <i class="fas fa-cube"></i> @StaticValueHelpers.Products </h5>
 	</div>
 	<div class="card-body">
 
 		<div class="row g-3 mb-4">
 			<div class="col-md-6">
 				<button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#addProductModal">
-					<i class="las la-plus-circle"></i> @StaticValueHelpers.ProductAdd
+					<i class="fas fa-plus-circle"></i> @StaticValueHelpers.ProductAdd
 				</button>
 				<button class="btn btn-secondary">
-					<i class="las la-file-alt"></i> Excel' den Ürün Ekle
+					<i class="fas fa-file-alt"></i> Excel' den Ürün Ekle
 				</button>
 			</div>
 
@@ -226,10 +226,10 @@
 									<td>
 										<div class="btn-group" role="group">
 											<a type="button" class="btn btn-info me-2" href="/Products/ProductsById/@product.Id">
-												<i class="las la-edit"></i>
+												<i class="fas fa-edit"></i>
 											</a>
 											<button type="button" class="btn btn-danger" onclick="deleteProduct('@product.Id')">
-												<i class="las la-trash-alt"></i>
+												<i class="fas fa-trash-alt"></i>
 											</button>
 										</div>
 									</td>

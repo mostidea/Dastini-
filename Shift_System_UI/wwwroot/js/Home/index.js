@@ -108,12 +108,12 @@ function renderTable(data) {
                 <td class="align-middle">
                     <div class="d-flex">
                         <button class="btn btn-info btn-icon" onclick="editShift('${row.id}')">
-                            <i class="las la-pen"></i>
+                            <i class="fas fa-pen"></i>
                         </button> 
                         &nbsp; 
                         &nbsp; 
                         <button class="btn btn-danger btn-icon" onclick="deleteShift('${row.id}')">
-                            <i class="las la-trash"></i>
+                            <i class="fas fa-trash"></i>
                         </button>
                                                
                     </div>

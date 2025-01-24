@@ -303,7 +303,7 @@ WebFont.load({
 //        // Edit butonu
 //        const editButton = document.createElement("button");
 //        editButton.className = "btn btn-info mr-2";
-//        editButton.innerHTML = '<i class="las la-edit"></i>';
+//        editButton.innerHTML = '<i class="fas fa-edit"></i>';
 //        editButton.onclick = function () {
 //            editRow(item.id, editUrl); // Dinamik editUrl kullan
 //        };
@@ -311,7 +311,7 @@ WebFont.load({
 //        // Delete butonu
 //        const deleteButton = document.createElement("button");
 //        deleteButton.className = "btn btn-danger";
-//        deleteButton.innerHTML = '<i class="las la-trash"></i>';
+//        deleteButton.innerHTML = '<i class="fas fa-trash"></i>';
 //        deleteButton.onclick = function () {
 //            const controller = "Home"; // Dinamik olarak controller ismi
 //            const action = "DeleteShift"; // Silme işlemi için action
