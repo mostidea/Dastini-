@@ -1,0 +1,438 @@
+﻿@using Shift_System.Domain.Entities.Tables
+@using Microsoft.AspNetCore.Identity
+@using Shift_System.Shared.Helpers
+@inject SignInManager<AppUser> SignInManager
+@inject UserManager<AppUser> UserManager
+
+@{
+	// Giriş yapan kullanıcının kimlik doğrulamasını kontrol edin
+	var user = await UserManager.GetUserAsync(User); // Kullanıcıyı al
+	string fullname = "";
+	string usermail = "";
+	string picturepath = "";
+	List<string> roles = new List<string>();
+	bool isSuperAdmin = false;
+	bool isAdmin = false;
+
+	if (user != null) // Eğer kullanıcı null değilse
+	{
+		fullname = user.FullName;
+		usermail = user.Email;
+		picturepath = user.Picture;
+		roles = (await UserManager.GetRolesAsync(user)).ToList(); // Rolleri al
+		isAdmin = roles.Contains("Admin");
+		isSuperAdmin = roles.Contains("SuperAdmin");
+	}
+	else
+	{
+		// Eğer kullanıcı null ise, JavaScript ile yönlendir
+		<script>
+			window.location.href = '/Auth/Login/';
+		</script>
+	}
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	@* <title>Clean Architecture </title> *@
+	<title>  @await Component.InvokeAsync("HeaderTitle")  </title>
+
+	<meta content="width=device-width, initial-scale=1.0, shrink-to-fit=no" name="viewport" />
+	@* <link rel="icon" href="~/tema/assets/img/kaiadmin/favicon.ico" type="image/x-icon" /> *@
+	@* <link rel="icon" href="@await Component.InvokeAsync("SiteLogo")" type="image/x-icon" /> *@
+
+	<link rel="stylesheet" href="~/tema/assets/css/bootstrap.min.css" />
+	<link rel="stylesheet" href="~/tema/assets/css/plugins.min.css" />
+	<link rel="stylesheet" href="~/tema/assets/css/kaiadmin.min.css" />
+	<link href="~/tema/assets/css/fonts.css" rel="stylesheet" />
+	<link href="~/tema/assets/css/fonts.min.css" rel="stylesheet" />
+	<link rel="stylesheet" href="~/tema/assets/css/demo.css" />
+	<link href="~/css/site.css" rel="stylesheet" />
+
+	<style type="text/css">
+		.demo-spinner-overlay {
+			position: fixed; /* Sayfa boyunca sabit kalmasını sağlar */
+			top: 0;
+			left: 0;
+			width: 100vw; /* Tüm genişliği kaplar */
+			height: 100vh; /* Tüm yüksekliği kaplar */
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			background-color: rgba(255, 255, 255, 0.7); /* Yarı şeffaf bir arka plan */
+			backdrop-filter: blur(5px); /* Arka planı bulanıklaştırır */
+			z-index: 9999; /* Sayfadaki diğer içeriklerin üstünde */
+		}
+
+		.spinner-border {
+			width: 100px;
+			height: 100px;
+			z-index: 10000;
+		}
+
+		.psidebarfont {
+			font-family: 'Comic Sans MS';
+		}
+
+	</style>
+
+</head>
+
+<body>
+	@* sidebar_minimize *@
+	<div class="wrapper">
+		<!-- Sidebar -->
+		<div class="sidebar " data-background-color="@await Component.InvokeAsync("SideBar")">
+			<div class="sidebar-logo">
+				<!-- Logo Header -->
+				<div class="logo-header" data-background-color="@await Component.InvokeAsync("NavBar")">
+					<a href="#" class="logo">
+						@await Component.InvokeAsync("SiteLogo")
+					</a>
+					<div class="nav-toggle">
+						<button class="btn btn-toggle toggle-sidebar">
+							<i class="gg-menu-right"></i>
+						</button>
+						<button class="btn btn-toggle sidenav-toggler">
+							<i class="gg-menu-left"></i>
+						</button>
+					</div>
+					<button class="topbar-toggler more">
+						<i class="gg-more-vertical-alt"></i>
+					</button>
+				</div>
+				<!-- End Logo Header -->
+			</div>
+
+			<div class="sidebar-wrapper scrollbar scrollbar-inner">
+
+				<div class="sidebar-content">
+					<ul class="nav nav-primary">
+
+						@*    <li class="nav-section">
+                        <span class="sidebar-mini-icon">
+                        <i class="fa fa-ellipsis-h"></i>
+                        </span>
+                        <h4 class="text-section">MENÜ </h4>
+                        </li> *@
+						@*    <li class="nav-item">
+                        <a id="apiBtn" href="#">
+                        <i class="fas fa-link"></i>
+                        <p>Servise Bağlan </p>
+                        <span class="badge badge-secondary"> *  </span>
+                        </a>
+                        </li> *@
+
+						<li class="nav-item">
+							<a data-bs-toggle="collapse" href="#dashboard" class="collapsed" aria-expanded="false">
+								<i class="fas fa-user"></i>
+								<p>Hesabım</p>
+								<span class="caret"></span>
+							</a>
+							<div class="collapse" id="dashboard">
+								<ul class="nav nav-collapse">
+									<li class="nav-item">
+										<a href="/Home/Profile/">
+											<i class="fas fa-address-book"></i>
+											<p>  Profilim  </p>
+										</a>
+									</li>
+									@if (!isSuperAdmin)
+									{
+										<li class="nav-item">
+											<a href="/Store/Subscriptions/">
+												<i class="fas fa-info-circle "></i>
+												<p> Abonelik Bilgilerim </p>
+											</a>
+										</li>
+									}
+								</ul>
+							</div>
+						</li>
+
+						<li class="nav-item">
+							<a href="/Orders/Index/">
+								<i class="fas fa-boxes"></i>
+								<p>  Stok Siparişleri </p>
+							</a>
+						</li>
+
+						@if (isAdmin)
+						{
+							<li class="nav-item">
+								<a href="/Store/Dashboard/">
+									<i class="fas fa-home"></i>
+									<p> Anasayfa</p>
+								</a>
+							</li>
+
+							<li class="nav-item">
+								<a href="/Products/List/">
+									<i class="fas fa-search"></i>
+									<p> Ürün Ara </p>
+								</a>
+							</li>
+
+							<li class="nav-item">
+								<a href="/Store/MyProductsOfStore/">
+									<i class="fas fa-warehouse"></i>
+									<p>  Stoğumdaki Ürünler </p>
+								</a>
+							</li>
+
+							<li class="nav-item">
+								<a href="/Basket/Index/">
+									<i class="fas fa-shopping-cart"></i>
+									<p>  @StaticValueHelpers.Basket </p>
+								</a>
+							</li>
+
+							<li class="nav-item">
+								<a href="/Store/MyStoreInfo/">
+									<i class="fas fa-store"></i>
+									<p> Mağazam </p>
+								</a>
+							</li>
+
+							<li class="nav-item">
+								<a href="/Home/Privacy/">
+									<i class="fas fa-lock"></i>
+									<p> Gizlilik </p>
+								</a>
+							</li>
+
+						}
+
+						@if (isSuperAdmin)
+						{
+							<li class="nav-item">
+								<a href="/Products/Index/">
+									<i class="fas fa-box-open"></i>
+									<p> @StaticValueHelpers.Products </p>
+								</a>
+							</li>
+
+							<li class="nav-item">
+								<a href="/Store/Index/">
+									<i class="fas fa-store-alt"></i>
+									<p>@StaticValueHelpers.Stores</p>
+								</a>
+							</li>
+
+							<li class="nav-item">
+								<a href="/Store/Index/">
+									<i class="fas fa-boxes"></i>
+									<p> Mağaza Modülleri </p>
+								</a>
+							</li>
+
+							<li class="nav-item">
+								<a href="/Modules/Index/">
+									<i class="fas fa-code-branch"></i>
+									<p> @StaticValueHelpers.Modules </p>
+								</a>
+							</li>
+
+							<li class="nav-item">
+								<a href="/BannerSlider/Index/">
+									<i class="fas fa-image"></i>
+									<p> @StaticValueHelpers.Banners  </p>
+								</a>
+							</li>
+
+							<li class="nav-item">
+								<a href="/Category/Index/">
+									<i class="fas fa-project-diagram"></i>
+									<p> @StaticValueHelpers.Categories </p>
+								</a>
+							</li>
+
+							<li class="nav-item">
+								<a href="/Admin/CreateUser/">
+									<i class="fas fa-user-plus"></i>
+									<p>  @StaticValueHelpers.UserAdd </p>
+								</a>
+							</li>
+
+							<li class="nav-item">
+								<a href="/Admin/UsersOfAdmin/">
+									<i class="fas fa-users"></i>
+									<p> @StaticValueHelpers.Users </p>
+								</a>
+							</li>
+
+							<li class="nav-item">
+								<a href="/Admin/Page/">
+									<i class="fas fa-shield-alt"></i>
+									<p>  @StaticValueHelpers.Authority  </p>
+								</a>
+							</li>
+
+							<li class="nav-item">
+								<a href="/Admin/WebSiteSettings/">
+									<i class="fas fa-desktop"></i>
+									<p> @StaticValueHelpers.Display  </p>
+								</a>
+							</li>
+
+							<li class="nav-item">
+								<a href="/Admin/Settings/">
+									<i class="fas fa-cogs"></i>
+									<p> @StaticValueHelpers.Settings </p>
+								</a>
+							</li>
+						}
+
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		<div class="main-panel">
+			<div class="main-header">
+				<!-- blue2 -->
+				<nav data-background-color="@await Component.InvokeAsync("NavBar")" class="navbar navbar-header navbar-header-transparent navbar-expand-lg border-bottom">
+					<div class="container-fluid">
+						<nav class="navbar navbar-header-left navbar-expand-lg navbar-form nav-search p-0 d-none d-lg-flex">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<button type="submit" class="btn btn-search pe-1">
+										<i class="fa fa-search search-icon"></i>
+									</button>
+								</div>
+								<input type="text" disabled placeholder="Search ..." class="form-control" />
+							</div>
+						</nav>
+
+						<ul class="navbar-nav topbar-nav ms-md-auto align-items-center">
+							<li class="nav-item topbar-icon dropdown hidden-caret d-flex d-lg-none">
+								<a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false" aria-haspopup="true">
+									<i class="fa fa-search"></i>
+								</a>
+								<ul class="dropdown-menu dropdown-search animated fadeIn">
+									<form class="navbar-left navbar-form nav-search">
+										<div class="input-group">
+											<input type="text" placeholder="Search ..." class="form-control" />
+										</div>
+									</form>
+								</ul>
+							</li>
+
+							<form asp-action="SetLanguage" asp-controller="Home" method="post">
+								<select name="culture" class="form-select" onchange="this.form.submit();">
+									<option>Dil Seçimi</option>
+									<option value="tr">Türkçe</option>
+									<option value="en">English</option>
+								</select>
+							</form>
+
+							<li class="nav-item topbar-user  dropdown hidden-caret">
+								<a class="dropdown-toggle profile-pic" data-bs-toggle="dropdown" href="#" aria-expanded="false">
+									<div class="avatar-sm">
+										<img src="@picturepath" class="avatar-img rounded-circle" />
+									</div>
+									<span class="profile-username">
+										@if (isSuperAdmin)
+										{
+											<span class="op-7">Süper Admin</span>
+										}
+										else
+										{
+											<span class="op-7">Hoşgeldiniz</span>
+										}
+
+										@* <span class="fw-bold">@fullname</span> *@
+									</span>
+								</a>
+								<ul class="dropdown-menu dropdown-user animated fadeIn bg-white">
+									<li class="bg-white">
+										<div class="bg-white user-box">
+											<div class="avatar-lg">
+												<img src="@picturepath" alt="image profile" class="avatar-img rounded" />
+											</div>
+											<div class="u-text">
+												<h4 style="font-size:small">@fullname</h4>
+												<p style="font-size:small" class="">@usermail</p>
+												<button style="font-size:small" id="logoutbtn" class="btn btn-xs btn-info btn-sm">Çıkış Yap</button>
+											</div>
+										</div>
+									</li>
+								</ul>
+							</li>
+
+						</ul>
+					</div>
+				</nav>
+
+			</div>
+
+			<div class="container">
+				<div class="page-inner">
+					<div class="page-category">
+						<div id="layoutspinner" style="visibility:hidden" class="demo-spinner-overlay">
+							<div class="spinner-border text-primary" role="status">
+								<span class="visually-hidden">Loading...</span>
+							</div>
+						</div>
+						@RenderBody()
+					</div>
+				</div>
+			</div>
+
+			@*     <footer class="footer">
+            <div class="container-fluid d-flex justify-content-between">
+            <nav class="pull-left">
+            <ul class="nav">
+            <li class="nav-item">
+            <a class="nav-link" href="http://www.themekita.com">ThemeKita</a>
+            </li>
+            <li class="nav-item">
+            <a class="nav-link" href="#"> Help </a>
+            </li>
+            <li class="nav-item">
+            <a class="nav-link" href="#"> Licenses </a>
+            </li>
+            </ul>
+            </nav>
+            <div class="copyright">
+            2024, made with <i class="fa fa-heart heart text-danger"></i> by
+            <a href="http://www.themekita.com">ThemeKita</a>
+            </div>
+            <div>
+            Distributed by
+            <a target="_blank" href="https://themewagon.com/">ThemeWagon</a>.
+            </div>
+            </div>
+            </footer> *@
+		</div>
+
+	</div>
+
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.3.1/jspdf.umd.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.13/jspdf.plugin.autotable.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.16.9/xlsx.full.min.js"></script>
+
+	<script src="~/tema/assets/js/plugin/webfont/webfont.min.js"></script>
+	<script src="~/tema/assets/js/core/jquery-3.7.1.min.js"></script>
+	<script src="~/tema/assets/js/core/popper.min.js"></script>
+	<script src="~/tema/assets/js/core/bootstrap.min.js"></script>
+	<script src="~/tema/assets/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js"></script>
+	<script src="~/tema/assets/js/plugin/chart.js/chart.min.js"></script>
+	<script src="~/tema/assets/js/plugin/jquery.sparkline/jquery.sparkline.min.js"></script>
+	<script src="~/tema/assets/js/plugin/chart-circle/circles.min.js"></script>
+	<script src="~/tema/assets/js/plugin/datatables/datatables.min.js"></script>
+	<script src="~/tema/assets/js/plugin/bootstrap-notify/bootstrap-notify.min.js"></script>
+	<script src="~/tema/assets/js/plugin/jsvectormap/jsvectormap.min.js"></script>
+	<script src="~/tema/assets/js/plugin/jsvectormap/world.js"></script>
+	<script src="~/tema/assets/js/plugin/gmaps/gmaps.js"></script>
+	<script src="~/tema/assets/js/plugin/sweetalert/sweetalert.min.js"></script>
+	<script src="~/tema/assets/js/kaiadmin.min.js"></script>
+	<script src="~/tema/assets/js/setting-demo2.js"></script>
+	<script src="~/js/site.js"></script>
+	<script src="~/js/layout.js"></script>
+	@await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

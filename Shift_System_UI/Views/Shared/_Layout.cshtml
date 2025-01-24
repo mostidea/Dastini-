@@ -25,9 +25,9 @@
 	}
 	else
 	{
-								<script>
-									window.location.href = '/Auth/Login/';
-								</script>
+		<script>
+			window.location.href = '/Auth/Login/';
+		</script>
 	}
 }
 
@@ -36,14 +36,14 @@
 
 <head>
 	<meta charset="utf-8" />
-	<title>Rizz | Rizz - Admin & Dashboard Template</title>
+	<title> @await Component.InvokeAsync("HeaderTitle")   </title>
 	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 	<meta content="Premium Multipurpose Admin & Dashboard Template" name="description" />
 	<meta content="" name="author" />
 	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
 
 	<!-- App favicon -->
-	<link rel="shortcut icon" href="~/rizztheme/assets/images/favicon.ico">
+	<link rel="shortcut icon" href="#">
 
 	<link href="~/rizztheme/assets/libs/simple-datatables/style.css" rel="stylesheet" type="text/css" />
 	<!-- App css -->
@@ -286,26 +286,26 @@
 					<li class="dropdown topbar-item">
 						<a class="nav-link dropdown-toggle arrow-none nav-icon" data-bs-toggle="dropdown" href="#" role="button"
 						   aria-haspopup="false" aria-expanded="false">
-							<img src="~/rizztheme/assets/images/users/avatar-1.jpg" alt="" class="thumb-lg rounded-circle">
+							<img src="@picturepath" alt="" class="thumb-lg rounded-circle">
 						</a>
 						<div class="dropdown-menu dropdown-menu-end py-0">
 							<div class="d-flex align-items-center dropdown-item py-2 bg-secondary-subtle">
 								<div class="flex-shrink-0">
-									<img src="~/rizztheme/assets/images/users/avatar-1.jpg" alt="" class="thumb-md rounded-circle">
+									<img src="@picturepath" alt="" class="thumb-md rounded-circle">
 								</div>
 								<div class="flex-grow-1 ms-2 text-truncate align-self-center">
-									<h6 class="my-0 fw-medium text-dark fs-13">William Martin</h6>
-									<small class="text-muted mb-0">Front End Developer</small>
+									<h6 class="my-0 fw-medium text-dark fs-13"> @fullname </h6>
+									<small class="text-muted mb-0"> @usermail </small>
 								</div><!--end media-body-->
 							</div>
 							<div class="dropdown-divider mt-0"></div>
 							<small class="text-muted px-2 pb-1 d-block">Account</small>
-							<a class="dropdown-item" href="pages-profile.html"><i class="las la-user fs-18 me-1 align-text-bottom"></i> Profile</a>
-							<a class="dropdown-item" href="pages-faq.html"><i class="las la-wallet fs-18 me-1 align-text-bottom"></i> Earning</a>
+							<a class="dropdown-item" href="/Home/Profile"><i class="las la-user fs-18 me-1 align-text-bottom"></i> Profile</a>
+							<a class="dropdown-item" href=""><i class="las la-wallet fs-18 me-1 align-text-bottom"></i> Earning</a>
 							<small class="text-muted px-2 py-1 d-block">Settings</small>
-							<a class="dropdown-item" href="pages-profile.html"><i class="las la-cog fs-18 me-1 align-text-bottom"></i>Account Settings</a>
-							<a class="dropdown-item" href="pages-profile.html"><i class="las la-lock fs-18 me-1 align-text-bottom"></i> Security</a>
-							<a class="dropdown-item" href="pages-faq.html"><i class="las la-question-circle fs-18 me-1 align-text-bottom"></i> Help Center</a>
+							<a class="dropdown-item" href=""><i class="las la-cog fs-18 me-1 align-text-bottom"></i>Account Settings</a>
+							<a class="dropdown-item" href=""><i class="las la-lock fs-18 me-1 align-text-bottom"></i> Security</a>
+							<a class="dropdown-item" href=""><i class="las la-question-circle fs-18 me-1 align-text-bottom"></i> Help Center</a>
 							<div class="dropdown-divider mb-0"></div>
 							<button class="dropdown-item text-danger" id="logoutbtn"><i class="las la-power-off fs-18 me-1 align-text-bottom"></i> Logout</button>
 						</div>
@@ -319,13 +319,15 @@
 	<div class="startbar d-print-none">
 		<!--start brand-->
 		<div class="brand">
-			<a href="index.html" class="logo">
+			<a href="" class="logo">
 				<span>
-					<img src="~/rizztheme/assets/images/logo-sm.png" alt="logo-small" class="logo-sm">
+					@* @await Component.InvokeAsync("SiteLogo") *@
+					@* <img src="~/rizztheme/assets/images/logo-sm.png" alt="logo-small" class="logo-sm"> *@
 				</span>
 				<span class="">
-					<img src="~/rizztheme/assets/images/logo-light.png" alt="logo-large" class="logo-lg logo-light">
-					<img src="~/rizztheme/assets/images/logo-dark.png" alt="logo-large" class="logo-lg logo-dark">
+					@await Component.InvokeAsync("SiteLogo")
+					@* <img src="~/rizztheme/assets/images/logo-light.png" alt="logo-large" class="logo-lg logo-light"> *@
+					@* <img src="~/rizztheme/assets/images/logo-dark.png" alt="logo-large" class="logo-lg logo-dark"> *@
 				</span>
 			</a>
 		</div>
@@ -344,14 +346,14 @@
 							<span> Menü </span>
 						</li>
 
-					@* 	<li class="nav-item">
+						@* 	<li class="nav-item">
 							<a class="nav-link" href="#" role="button">
 								<i class="iconoir-home-simple menu-icon"></i>
 								<span>ÖRNEK MENÜ </span>
 							</a>
 						</li> *@
 
-											 <li class="nav-item">
+						<li class="nav-item">
 							<a class="nav-link" href="/Home/Profile/" role="button">
 								<i class="las la-user menu-icon"></i>
 								<span>Profilim</span>
@@ -360,12 +362,12 @@
 
 						@if (!isSuperAdmin)
 						{
-										<li class="nav-item">
-											<a class="nav-link" href="/Store/Subscriptions/" role="button">
-													<i class="las la-pen-nib menu-icon"></i>
-												<span>Abonelik Bilgilerim</span>
-											</a>
-										</li>
+							<li class="nav-item">
+								<a class="nav-link" href="/Store/Subscriptions/" role="button">
+									<i class="las la-pen-nib menu-icon"></i>
+									<span>Abonelik Bilgilerim</span>
+								</a>
+							</li>
 						}
 
 						<li class="nav-item">
@@ -377,112 +379,112 @@
 
 						@if (isAdmin)
 						{
-										<li class="nav-item">
-											<a class="nav-link" href="/Store/Dashboard/" role="button">
-												<i class="las la-home menu-icon"></i>
-												<span>Anasayfa</span>
-											</a>
-										</li>
-										<li class="nav-item">
-											<a class="nav-link" href="/Products/List/" role="button">
-												<i class="las la-search menu-icon"></i>
-												<span>Ürün Ara</span>
-											</a>
-										</li>
-										<li class="nav-item">
-											<a class="nav-link" href="/Store/MyProductsOfStore/" role="button">
-												<i class="las la-warehouse menu-icon"></i>
-												<span>Stoğumdaki Ürünler</span>
-											</a>
-										</li>
-										<li class="nav-item">
-											<a class="nav-link" href="/Basket/Index/" role="button">
-												<i class="las la-shopping-bag menu-icon"></i>
-												<span>@StaticValueHelpers.Basket</span>
-											</a>
-										</li>
-										<li class="nav-item">
-											<a class="nav-link" href="/Store/MyStoreInfo/" role="button">
-												<i class="las la-store menu-icon"></i>
-												<span>Mağazam</span>
-											</a>
-										</li>
-										<li class="nav-item">
-											<a class="nav-link" href="/Home/Privacy/" role="button">
-												<i class="las la-lock menu-icon"></i>
-												<span>Gizlilik</span>
-											</a>
-										</li>
+							<li class="nav-item">
+								<a class="nav-link" href="/Store/Dashboard/" role="button">
+									<i class="las la-home menu-icon"></i>
+									<span>Anasayfa</span>
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="/Products/List/" role="button">
+									<i class="las la-search menu-icon"></i>
+									<span>Ürün Ara</span>
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="/Store/MyProductsOfStore/" role="button">
+									<i class="las la-warehouse menu-icon"></i>
+									<span>Stoğumdaki Ürünler</span>
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="/Basket/Index/" role="button">
+									<i class="las la-shopping-bag menu-icon"></i>
+									<span>@StaticValueHelpers.Basket</span>
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="/Store/MyStoreInfo/" role="button">
+									<i class="las la-store menu-icon"></i>
+									<span>Mağazam</span>
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="/Home/Privacy/" role="button">
+									<i class="las la-lock menu-icon"></i>
+									<span>Gizlilik</span>
+								</a>
+							</li>
 						}
 
 						@if (isSuperAdmin)
 						{
-										<li class="nav-item">
-											<a class="nav-link" href="/Products/Index/" role="button">
-												<i class="las la-box menu-icon"></i>
-												<span>@StaticValueHelpers.Products</span>
-											</a>
-										</li>
-										<li class="nav-item">
-											<a class="nav-link" href="/Store/Index/" role="button">
-												<i class="iconoir-home-simple menu-icon"></i>
-												<span>@StaticValueHelpers.Stores</span>
-											</a>
-										</li>
-										<li class="nav-item">
-											<a class="nav-link" href="/Store/Index/" role="button">
-												<i class="iconoir-home-simple menu-icon"></i>
-												<span>Mağaza Modülleri</span>
-											</a>
-										</li>
-										<li class="nav-item">
-											<a class="nav-link" href="/Modules/Index/" role="button">
-												<i class="las la-project-diagram menu-icon"></i>
-												<span>@StaticValueHelpers.Modules</span>
-											</a>
-										</li>
-										<li class="nav-item">
-											<a class="nav-link" href="/BannerSlider/Index/" role="button">
-												<i class="las la-images menu-icon"></i>
-												<span>@StaticValueHelpers.Banners</span>
-											</a>
-										</li>
-										<li class="nav-item">
-											<a class="nav-link" href="/Category/Index/" role="button">
-												<i class="las la-th-list menu-icon"></i>
-												<span>@StaticValueHelpers.Categories</span>
-											</a>
-										</li>
-										<li class="nav-item">
-											<a class="nav-link" href="/Admin/CreateUser/" role="button">
-												<i class="las la-user-plus menu-icon"></i>
-												<span>@StaticValueHelpers.UserAdd</span>
-											</a>
-										</li>
-										<li class="nav-item">
-											<a class="nav-link" href="/Admin/UsersOfAdmin/" role="button">
-												<i class="las la-users menu-icon"></i>
-												<span>@StaticValueHelpers.Users</span>
-											</a>
-										</li>
-										<li class="nav-item">
-											<a class="nav-link" href="/Admin/Page/" role="button">
-												<i class="las la-shield-alt menu-icon"></i>
-												<span>@StaticValueHelpers.Authority</span>
-											</a>
-										</li>
-										<li class="nav-item">
-											<a class="nav-link" href="/Admin/WebSiteSettings/" role="button">
-											<i class="las la-tv menu-icon"></i>
-												<span>@StaticValueHelpers.Display</span>
-											</a>
-										</li>
-										<li class="nav-item">
-											<a class="nav-link" href="/Admin/Settings/" role="button">
-												<i class="las la-cog menu-icon"></i>
-												<span>@StaticValueHelpers.Settings</span>
-											</a>
-										</li>
+							<li class="nav-item">
+								<a class="nav-link" href="/Products/Index/" role="button">
+									<i class="las la-box menu-icon"></i>
+									<span>@StaticValueHelpers.Products</span>
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="/Store/Index/" role="button">
+									<i class="iconoir-home-simple menu-icon"></i>
+									<span>@StaticValueHelpers.Stores</span>
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="/Store/Index/" role="button">
+									<i class="iconoir-home-simple menu-icon"></i>
+									<span>Mağaza Modülleri</span>
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="/Modules/Index/" role="button">
+									<i class="las la-project-diagram menu-icon"></i>
+									<span>@StaticValueHelpers.Modules</span>
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="/BannerSlider/Index/" role="button">
+									<i class="las la-images menu-icon"></i>
+									<span>@StaticValueHelpers.Banners</span>
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="/Category/Index/" role="button">
+									<i class="las la-th-list menu-icon"></i>
+									<span>@StaticValueHelpers.Categories</span>
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="/Admin/CreateUser/" role="button">
+									<i class="las la-user-plus menu-icon"></i>
+									<span>@StaticValueHelpers.UserAdd</span>
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="/Admin/UsersOfAdmin/" role="button">
+									<i class="las la-users menu-icon"></i>
+									<span>@StaticValueHelpers.Users</span>
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="/Admin/Page/" role="button">
+									<i class="las la-shield-alt menu-icon"></i>
+									<span>@StaticValueHelpers.Authority</span>
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="/Admin/WebSiteSettings/" role="button">
+									<i class="las la-tv menu-icon"></i>
+									<span>@StaticValueHelpers.Display</span>
+								</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" href="/Admin/Settings/" role="button">
+									<i class="las la-cog menu-icon"></i>
+									<span>@StaticValueHelpers.Settings</span>
+								</a>
+							</li>
 						}
 
 

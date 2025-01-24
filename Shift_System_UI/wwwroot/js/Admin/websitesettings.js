@@ -7,7 +7,7 @@
         if (fileInput.files.length > 0) {
             formData.append("file", fileInput.files[0]);
         } else {
-            swal({
+            Swal.fire({
                 title: "Hata!",
                 text: "Lütfen bir dosya seçin.",
                 icon: "error",
@@ -27,7 +27,7 @@
         .then(response => response.json())
         .then(data => {
             if (data.success) {
-                swal({
+                Swal.fire({
                     title: "Başarılı!",
                     text: data.message,
                     icon: "success",
@@ -36,7 +36,7 @@
                     location.reload();
                 });
             } else {
-                swal({
+                Swal.fire({
                     title: "Hata!",
                     text: data.message,
                     icon: "error",
@@ -45,7 +45,7 @@
             }
         })
         .catch(error => {
-            swal({
+            Swal.fire({
                 title: "Hata!",
                 text: "Bir hata oluştu. Lütfen tekrar deneyin.",
                 icon: "error",
