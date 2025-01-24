@@ -43,7 +43,6 @@ $("#apiBtn").click(function () {
         },
         closeOnClickOutside: false,
     }).then(function (value) {
-        // Kullanıcı 'İptal' butonuna tıkladıysa
         if (value === null) {
             swal.close(); // SweetAlert kutusunu kapat
             return;

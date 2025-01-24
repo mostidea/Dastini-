@@ -1,15 +1,12 @@
 ﻿
 
 $("#loginBtn").on("click", function (event) {
-
     document.getElementById("loginBtn").disabled = true;
     document.getElementById("spinnerlogin").style.display = "block";
-
     let _data = {
         username: $("#username").val(),
         password: $("#password").val()
     };
-
     $.ajax({
         type: "POST",
         url: "/Auth/Login/",
@@ -18,15 +15,16 @@ $("#loginBtn").on("click", function (event) {
             if (response == true) {
                 window.location.href = "/Store/Dashboard/";
             } else {
-                // Hata mesajını swal ile göster
-                Swal.fire(response, "", {
-                    icon: "warning",
-                    buttons: {
-                        confirm: {
-                            className: "btn btn-warning",
-                        },
-                    },
-                });
+                //Hata mesajını swal ile göster
+                //Swal.fire(response, "Uyarı", {
+                //    icon: "warning",
+                //    buttons: {
+                //        confirm: {
+                //            className: "btn btn-warning",
+                //        },
+                //    },
+                //});
+                Swal.fire(response, "", "warning");
                 document.getElementById("spinnerlogin").style.display = "none";
                 document.getElementById("loginBtn").disabled = false;
             }

@@ -15,10 +15,8 @@
             success: function (response) {
                 if (response.success) {
                     Swal.fire("Kategori başarıyla eklendi!", "", "success").then(() => {
-                        // Sayfa yenileme işlemi
                         location.reload();
                     });
-
                 } else {
                     Swal.fire(response.message || 'Bir hata oluştu!');
                 }
@@ -43,10 +41,8 @@
             success: function (response) {
                 if (response.success) {
                     Swal.fire("Alt kategori başarıyla eklendi!", "", "success").then(() => {
-                        // Sayfa yenileme işlemi
                         location.reload();
                     });
-
                 } else {
                     Swal.fire(response.message || 'Bir hata oluştu!');
                 }

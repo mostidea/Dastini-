@@ -345,7 +345,19 @@
                                 <div class="border_left hidden-xs"></div>
                                 <div class="border_right"></div>
                             </small> -->
-                            <span> Menü </span>
+                            @if (isSuperAdmin)
+                            {
+                                <span class="text-black">
+                                    -Admin Menü
+                                </span>
+                                
+                            }
+                            else
+                            {
+                                <span class="text-black">
+                                    -Bayi Menü
+                                </span>   <hr />
+                            }
                         </li>
 
                         @* 	<li class="nav-item">

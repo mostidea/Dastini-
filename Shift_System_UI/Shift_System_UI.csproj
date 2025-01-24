@@ -7,6 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="wwwroot\js\store\**" />
     <Compile Remove="wwwroot\Tema2\**" />
     <Compile Remove="wwwroot\Tema\charts\**" />
     <Compile Remove="wwwroot\Tema\forms\**" />
@@ -14,6 +15,7 @@
     <Compile Remove="wwwroot\Uploads\Invoices\**" />
     <Compile Remove="wwwroot\Uploads\Products\**" />
     <Compile Remove="wwwroot\Uploads\Tickets\**" />
+    <Content Remove="wwwroot\js\store\**" />
     <Content Remove="wwwroot\Tema2\**" />
     <Content Remove="wwwroot\Tema\charts\**" />
     <Content Remove="wwwroot\Tema\forms\**" />
@@ -21,6 +23,7 @@
     <Content Remove="wwwroot\Uploads\Invoices\**" />
     <Content Remove="wwwroot\Uploads\Products\**" />
     <Content Remove="wwwroot\Uploads\Tickets\**" />
+    <EmbeddedResource Remove="wwwroot\js\store\**" />
     <EmbeddedResource Remove="wwwroot\Tema2\**" />
     <EmbeddedResource Remove="wwwroot\Tema\charts\**" />
     <EmbeddedResource Remove="wwwroot\Tema\forms\**" />
@@ -28,6 +31,7 @@
     <EmbeddedResource Remove="wwwroot\Uploads\Invoices\**" />
     <EmbeddedResource Remove="wwwroot\Uploads\Products\**" />
     <EmbeddedResource Remove="wwwroot\Uploads\Tickets\**" />
+    <None Remove="wwwroot\js\store\**" />
     <None Remove="wwwroot\Tema2\**" />
     <None Remove="wwwroot\Tema\charts\**" />
     <None Remove="wwwroot\Tema\forms\**" />
@@ -74,7 +78,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="wwwroot\js\store\" />
     <Folder Include="wwwroot\Uploads\" />
   </ItemGroup>
 

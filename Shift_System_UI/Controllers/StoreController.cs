@@ -50,7 +50,7 @@ namespace Shift_System_UI.Controllers
 
         //mağazam bayi anasayfa
         [HttpGet]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "SuperAdmin,Admin")]
         public IActionResult Dashboard()
         {
             return View();

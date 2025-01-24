@@ -103,3 +103,33 @@ function toggleStatus(userId, status) {
     });
 }
 
+function unlockUser(userId) {
+    Swal.fire({
+        text: "Bu kullanıcının yasağını kaldırmak istediğinizden emin misiniz?",
+        icon: "question",
+        showCancelButton: true,
+        confirmButtonText: "Evet, Kaldır",
+        cancelButtonText: "İptal"
+    }).then((result) => {
+        if (result.isConfirmed) {
+            fetch(`/Admin/UnlockUser?userId=${userId}`, { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    Swal.fire({
+                        text: data.succeeded ? data.message : "İşlem sırasında bir hata oluştu: " + data.message,
+                        icon: data.succeeded ? "success" : "error",
+                        confirmButtonText: "Tamam"
+                    }).then(() => {
+                        if (data.succeeded) window.location.reload();
+                    });
+                })
+                .catch(() => {
+                    Swal.fire({
+                        text: "Beklenmeyen bir hata oluştu.",
+                        icon: "error",
+                        confirmButtonText: "Tamam"
+                    });
+                });
+        }
+    });
+}

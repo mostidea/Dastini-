@@ -527,5 +527,26 @@ namespace Shift_System_UI.Controllers
             return View(model);
         }
 
+
+
+        [HttpPost]
+        public async Task<IActionResult> UnlockUser(string userId)
+        {
+            if (string.IsNullOrEmpty(userId))
+                return Json(new { succeeded = false, message = "Kullanıcı ID bulunamadı." });
+
+            var user = await _userManager.FindByIdAsync(userId);
+            if (user == null)
+                return Json(new { succeeded = false, message = "Kullanıcı bulunamadı." });
+
+            user.LockoutEnd = null;
+
+            // DbContext ile güncelleme
+            _DbContext.Users.Update(user);
+            await _DbContext.SaveChangesAsync();
+
+            return Json(new { succeeded = true, message = "Kullanıcının yasağı başarıyla kaldırıldı." });
+        }
+
     }
 }
