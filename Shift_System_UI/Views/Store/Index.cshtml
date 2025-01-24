@@ -19,11 +19,11 @@
 					<thead>
 						<tr>
 							<th>Mağaza</th>
-							<th>Vergİ Daİresİ</th>
-							<th>Vergİ Numarası</th>
+							<th>Vergi Dairesi</th>
+							<th>Vergi Numarası</th>
 							<th>Posta Kodu</th>
-							<th>TELEFON</th>
-							<th>ŞEHİR</th>
+							<th>Telefon</th>
+							<th>Şehir</th>
 							@if (moduleNames != null)
 							{
 								@foreach (var moduleName in moduleNames)
@@ -31,7 +31,7 @@
 									<th>@moduleName</th>
 								}
 							}
-							<th>İŞLEMLER</th>
+							<th>İşlemler</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -60,7 +60,7 @@
 									</td>
 								}
 								<td>
-									<a href="/Store/GetById/@store.Id" class="btn btn-info">
+									<a href="/Store/GetById/@store.Id" class="btn btn-sm btn-info">
 										<i class="fas fa-edit"></i> Düzenle
 									</a>
 								</td>

@@ -1,8 +1,5 @@
 ﻿$(document).ready(function () {
-    console.log("Settings page loaded.");
-
-
-
+    
     // Belirli sekmelerde Kaydet butonunu göster/gizle
     $('#pills-tab-without-border a').on('shown.bs.tab', function (event) {
         const visibleTabs = ['pills-home-tab-nobd', 'pills-profile-tab-nobd', 'pills-email-template-tab-nobd'];

@@ -3,61 +3,61 @@
 @model IEnumerable<Banner>
 
 <div class="card shadow-lg rounded-4">
-	<div class="card-header   d-flex justify-content-between align-items-center">
-		<h5 class="card-title mb-0">  <i class="fas fa-image"></i> @StaticValueHelpers.Banners  </h5>
-	</div>
-	<div class="card-body">
+    <div class="card-header   d-flex justify-content-between align-items-center">
+        <h5 class="card-title mb-0">  <i class="fas fa-image"></i> @StaticValueHelpers.Banners  </h5>
+    </div>
 
-		<div class="row g-3 align-items-center mb-4">
-			<div class="col-md-5 d-flex align-items-center">
-				<button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#addBannerModal">
-					<i class="fas fa-plus-circle"></i> @StaticValueHelpers.BannerAdd
-				</button>
-			</div>
-		</div>
-		<br />
+    <div class="card-body">
+        <div class="row g-3 align-items-center mb-4">
+            <div class="col-md-5 d-flex align-items-center">
+                <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#addBannerModal">
+                    <i class="fas fa-plus-circle"></i> @StaticValueHelpers.BannerAdd
+                </button>
+            </div>
+        </div>
+        <br />
 
-		<div class="row">
-			@foreach (var item in Model)
-			{
-				<div class="col-md-4">
-					<div class="card card-post card-round">
-						<img class="card-img-top" src="@Url.Content(item.ImageUrl)"
-							 alt="Card image cap" />
-						<div class="card-body">
-							<div class="d-flex">
-								<div class="avatar">
-								</div>
-								<div class="info-post ms-2">
-									<p class="username">  @item.Name       </p>
-								</div>
-							</div>
-							<div class="separator-solid"></div>
-							<p class="card-category text-info mb-1">
-								<a href="#"> @item.Name  </a>
-							</p>
-							<p class="card-text">
-								@item.Description
-							</p>
-							<center>
-								<div class="d-flex justify-content-center gap-2">
-									<a href="/BannerSlider/SlidersByBannerId/@item.Id" class="btn btn-secondary col-6">
-										<i class="fas fa-edit"></i> @StaticValueHelpers.Edit
-									</a>
-									<button id="btnDeleteBanner" data-id="@item.Id" class="btn btn-danger col-6">
-										<i class="fas fa-trash"></i> @StaticValueHelpers.Delete
-									</button>
-								</div>
-							</center>
-						</div>
-					</div>
-				</div>
-			}
-		</div>
-	</div>
+        <div class="row">
+            @foreach (var item in Model)
+            {
+                <div class="col-md-4">
+                    <div class="card card-post card-round">
+                        <img class="card-img-top" src="@Url.Content(item.ImageUrl)"
+                             alt="Card image cap" />
+                        <div class="card-body">
+                            <div class="d-flex">
+                                <div class="avatar">
+                                </div>
+                                <div class="info-post ms-2">
+                                    <p class="username">  @item.Name       </p>
+                                </div>
+                            </div>
+                            <div class="separator-solid"></div>
+                            <p class="card-category text-info mb-1">
+                                <a href="#"> @item.Name  </a>
+                            </p>
+                            <p class="card-text">
+                                @item.Description
+                            </p>
+                            <center>
+                                <div class="d-flex justify-content-center gap-2">
+                                    <a href="/BannerSlider/SlidersByBannerId/@item.Id" class="btn btn-secondary col-6">
+                                        <i class="fas fa-edit"></i> @StaticValueHelpers.Edit
+                                    </a>
+                                    <button id="btnDeleteBanner" data-id="@item.Id" class="btn btn-danger col-6">
+                                        <i class="fas fa-trash"></i> @StaticValueHelpers.Delete
+                                    </button>
+                                </div>
+                            </center>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
 </div>
 
 
 @section Scripts {
-	<script src="~/js/sliders/sliders.js"></script>
+    <script src="~/js/sliders/sliders.js"></script>
 }

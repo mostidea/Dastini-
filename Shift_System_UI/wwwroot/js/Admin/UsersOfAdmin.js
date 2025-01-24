@@ -7,7 +7,7 @@
         data: form.serialize(),
         success: function (response) {
             if (response.success) {
-                swal({
+                Swal.fire({
                     title: "Başarılı!",
                     text: response.message,
                     icon: "success",
@@ -16,7 +16,7 @@
                     location.reload();
                 });
             } else {
-                swal({
+                Swal.fire({
                     title: "Hata!",
                     text: response.message,
                     icon: "error",
@@ -25,7 +25,7 @@
             }
         },
         error: function () {
-            swal({
+            Swal.fire({
                 title: "Hata!",
                 text: "Bir hata oluştu. Lütfen tekrar deneyin.",
                 icon: "error",
@@ -47,14 +47,12 @@ function loadUserEditRolesModal(userId) {
 
                 $('#rolesContainer').append(`
     <div class="d-flex align-items-center mb-2">
-        <input style="font-size:x-large" type="checkbox" class="form-check-input me-2"
+        <input   type="checkbox" class="form-check-input me-2"
                name="Roles[${index}].IsSelected" value="true" ${checked} />
         <label class="form-check-label me-2" style="margin-bottom: 0;">${role.roleName}</label>
         <input type="hidden" name="Roles[${index}].RoleName" value="${role.roleName}" />
     </div>
 `);
-
-
             });
         },
         error: function () {
@@ -64,7 +62,7 @@ function loadUserEditRolesModal(userId) {
 }
 
 
- 
+
 
 
 function toggleStatus(userId, status) {
@@ -77,7 +75,7 @@ function toggleStatus(userId, status) {
         },
         success: function (response) {
             if (response.success) {
-                swal({
+                Swal.fire({
                     title: "Başarılı!",
                     text: "Kullanıcı durumu güncellendi.",
                     icon: "success",
@@ -86,7 +84,7 @@ function toggleStatus(userId, status) {
                     window.location.reload();
                 });
             } else {
-                swal({
+                Swal.fire({
                     title: "Hata!",
                     text: 'Durum güncellenemedi: ' + response.message,
                     icon: "error",
@@ -95,7 +93,7 @@ function toggleStatus(userId, status) {
             }
         },
         error: function () {
-            swal({
+            Swal.fire({
                 title: "Uyarı!",
                 text: "Bir hata oluştu. Lütfen tekrar deneyin.",
                 icon: "error",

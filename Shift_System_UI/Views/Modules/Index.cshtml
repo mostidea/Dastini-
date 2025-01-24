@@ -16,9 +16,9 @@
 				<thead>
 					<tr>
 						<th>Modül Adı</th>
-						<th>Güncel FİYAT</th>
-						<th>YENİLEME PerİyoDU</th>
-						<th>AÇIKLAMA</th>
+						<th>Güncel Fiyat</th>
+						<th>Yenileme Periyodu</th>
+						<th>Açıklama</th>
 					</tr>
 				</thead>
 				<tbody>
@@ -39,7 +39,7 @@
 									<span>@truncatedDescription</span>
 									@if (!string.IsNullOrEmpty(item.Description) && item.Description.Length > 25)
 									{
-										<button type="button" class="btn btn-outline-info" onclick="showFullDescription('@Html.Raw(HttpUtility.JavaScriptStringEncode(item.Description))')">
+										<button type="button" class="btn btn-sm btn-info" onclick="showFullDescription('@Html.Raw(HttpUtility.JavaScriptStringEncode(item.Description))')">
 											Devamını Oku
 										</button>
 									}
