@@ -4,126 +4,124 @@
 @using Shift_System.Shared.Helpers
 
 <div class="card shadow-lg rounded-4">
-    <div class="card-header   d-flex justify-content-between align-items-center">
-        <h5 class="card-title mb-0">
-            <i class="fas fa-users"></i>  @StaticValueHelpers.Users
-        </h5>
-    </div>
+	<div class="card-header   d-flex justify-content-between align-items-center">
+		<h5 class="card-title mb-0">
+			<i class="las la-users"></i>  @StaticValueHelpers.Users
+		</h5>
+	</div>
 
-    <div class="card-body">
+	<div class="card-body">
 
-        <div class="table-responsive">
-            <table id="usersTable" class="table dataTable">
-                <thead>
-                    <tr>
-                        <th>Görsel</th>
-                        <th>Kullanıcı Adı</th>
-                        <th>Adı Soyadı</th>
-                        <th>Email</th>
-                        <th>Telefon</th>
-                        <th>Roller</th>
-                        <th>Değiştir</th>
-                        <th>Durum</th>
-                        <th>Sİparİşler</th>
-                        <th>Ödemeler</th>
-                        <th>HAREKETLER</th>
-                        <th>Yetkİler</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var userRole in Model.UserRoles)
-                    {
-                        var user = Model.Users.FirstOrDefault(u => u.UserName == userRole.Username);
-                        <tr class="text-center">
-                            @* 	<td class="align-middle text-center">
+		<div class="table-responsive">
+			@* <table id="usersTable" class="table"> *@
+				<table class="table dataTable" id="datatable_2">
+				<thead>
+					<tr>
+						<th>Görsel</th>
+						<th>Kullanıcı Adı</th>
+						<th>Adı Soyadı</th>
+						<th>Email</th>
+						<th>Telefon</th>
+						<th>Roller</th>
+						<th>Değiştir</th>
+						<th>Durum</th>
+						<th>Siparİşler</th>
+						<th>Ödemeler</th>
+						<th>Hareketler</th>
+						<th>Yetkiler</th>
+					</tr>
+				</thead>
+				<tbody>
+					@foreach (var userRole in Model.UserRoles)
+					{
+						var user = Model.Users.FirstOrDefault(u => u.UserName == userRole.Username);
+						<tr class="text-center">
+							@* 	<td class="align-middle text-center">
                         <input type="checkbox" class="form-check-input" style="font-size:x-large" />
                         </td> *@
-                            <td>  <img src="@user.Picture" width="50" height="50" />  </td>
-                            <td>@userRole.Username</td>
-                            <td>@userRole.FullName</td>
-                            <td>@userRole.Email</td>
-                            <td>@userRole.PhoneNumber</td>
-                            <td>@string.Join(", ", userRole.Roles)</td>
-                            @if (user.Status)
-                            {
-                                <td>
-                                    <div class="form-check form-switch">
-                                        <input class="form-check-input" type="checkbox" id="statusToggle_@user.Id" checked onchange="toggleStatus('@user.Id', this.checked)" />
-                                    </div>
-                                </td>
-                            }
-                            else
-                            {
-                                <td>
-                                    <div class="form-check form-switch">
-                                        <input class="form-check-input" type="checkbox" id="statusToggle_@user.Id" onchange="toggleStatus('@user.Id', this.checked)" />
-                                    </div>
-                                </td>
-                            }
-                            @if (@user.Status)
-                            {
-                                <td><span class="badge bg-success">Aktif</span></td>
-                            }
-                            else
-                            {
-                                <td><span class="badge bg-danger">Pasif</span></td>
-                            }
-                            <td>
-                                <a class="btn btn-outline-primary me-2">
-                                    <i class="fas fa-box-open"></i>
-                                </a>
-                            </td>
-                            <td>
-                                <a class="btn btn-outline-primary me-2">
-                                    <i class="fas fa-money-bill-wave"></i>
-                                </a>
-                            </td>
-                            <td>
-                                <a href="#" type="button" class="btn btn-outline-primary me-2">
-                                    <i class="fas fa-walking"></i>
-                                </a>
-                            </td>
-                            <td>
-                                <button type="button" class="btn btn-outline-primary me-2" data-bs-toggle="modal" data-bs-target="#userEditRolesModal" onclick="loadUserEditRolesModal('@user?.Id')">
-                                    <i class="fas fa-user-shield"></i>
-                                </button>
-                            </td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
-            <p id="noResultsMessage" class="text-muted text-center mt-3" style="display:none;">
-                Kayıt bulunamadı.
-            </p>
-        </div>
+							<td>  <img src="@user.Picture" width="50" height="50" />  </td>
+							<td>@userRole.Username</td>
+							<td>@userRole.FullName</td>
+							<td>@userRole.Email</td>
+							<td>@userRole.PhoneNumber</td>
+							<td>@string.Join(", ", userRole.Roles)</td>
+							@if (user.Status)
+							{
+								<td>
+									<div class="form-check form-switch">
+										<input class="form-check-input" type="checkbox" id="statusToggle_@user.Id" checked onchange="toggleStatus('@user.Id', this.checked)" />
+									</div>
+								</td>
+							}
+							else
+							{
+								<td>
+									<div class="form-check form-switch">
+										<input class="form-check-input" type="checkbox" id="statusToggle_@user.Id" onchange="toggleStatus('@user.Id', this.checked)" />
+									</div>
+								</td>
+							}
+							@if (@user.Status)
+							{
+								<td><span class="badge bg-success">Aktif</span></td>
+							}
+							else
+							{
+								<td><span class="badge bg-danger">Pasif</span></td>
+							}
+							<td>
+								<a class="btn btn-outline-info me-2">
+									<i class="las la-box-open"></i>
+								</a>
+							</td>
+							<td>
+								<a class="btn btn-outline-info me-2">
+									<i class="las la-money-bill-wave"></i>
+								</a>
+							</td>
+							<td>
+								<a href="#" type="button" class="btn btn-outline-info me-2">
+									<i class="las la-walking"></i>
+								</a>
+							</td>
+							<td>
+								<button type="button" class="btn btn-outline-info" data-bs-toggle="modal" data-bs-target="#userEditRolesModal" onclick="loadUserEditRolesModal('@user?.Id')">
+									<i class="las la-user-shield"></i>
+								</button>
+							</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
 
-    </div>
+	</div>
 </div>
 
 <div class="modal fade" id="userEditRolesModal" tabindex="-1" role="dialog" aria-labelledby="userEditRolesModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-md" role="document">
-        <div class="modal-content">
-            <div class="modal-body p-0">
-                <div class="card mb-0">
-                    <div class="card-header text-left">
-                        <h3 class="fw-bolder"> <i class="fas fa-user-shield"></i> Kullanıcı Rolleri Düzenle  </h3>
-                    </div>
-                    <div class="card-body">
-                        <form id="userEditRolesForm" action="/Admin/UserEditRoles" method="post">
-                            <input type="hidden" id="UserId" name="UserId" />
-                            <div id="rolesContainer"></div>
-                            <div class="text-center">
-                                <button type="submit" class="btn btn-primary btn-lg w-100 mt-4 mb-0"> <i class="fa fa-check"></i> Kaydet </button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+	<div class="modal-dialog modal-dialog-centered modal-md" role="document">
+		<div class="modal-content">
+			<div class="modal-body p-0">
+				<div class="card mb-0">
+					<div class="card-header text-left">
+						<h3 class="fw-bolder"> <i class="las la-user-shield"></i> Kullanıcı Rolleri Düzenle  </h3>
+					</div>
+					<div class="card-body">
+						<form id="userEditRolesForm" action="/Admin/UserEditRoles" method="post">
+							<input type="hidden" id="UserId" name="UserId" />
+							<div id="rolesContainer"></div>
+							<div class="text-center">
+								<button type="submit" class="btn btn-info btn-lg w-100 mt-4 mb-0"> <i class="fa fa-check"></i> Kaydet </button>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
 </div>
 
 
 @section Scripts {
-    <script src="~/js/admin/usersofadmin.js"></script>
+	<script src="~/js/admin/usersofadmin.js"></script>
 }

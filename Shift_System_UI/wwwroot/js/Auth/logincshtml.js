@@ -19,7 +19,7 @@ $("#loginBtn").on("click", function (event) {
                 window.location.href = "/Store/Dashboard/";
             } else {
                 // Hata mesajını swal ile göster
-                swal(response, "", {
+                Swal.fire(response, "", {
                     icon: "warning",
                     buttons: {
                         confirm: {
@@ -32,7 +32,7 @@ $("#loginBtn").on("click", function (event) {
             }
         },
         error: function (xhr, textStatus, errorThrown) {
-            swal(errorThrown, "", {
+            Swal.fire(errorThrown, "", {
                 icon: "warning",
                 buttons: {
                     confirm: {

@@ -61,7 +61,7 @@
 			display: flex;
 			align-items: center;
 			justify-content: center;
-			background-color: rgba(255, 255, 255, 0.7); /* Yarı şeffaf bir arka plan */
+			background-color: rgba(62, 193, 205, 0.7); /* Yarı şeffaf bir arka plan */
 			backdrop-filter: blur(5px); /* Arka planı bulanıklaştırır */
 			z-index: 9999; /* Sayfadaki diğer içeriklerin üstünde */
 		}
@@ -119,7 +119,7 @@
                         </li> *@
 						@*    <li class="nav-item">
                         <a id="apiBtn" href="#">
-                        <i class="fas fa-link"></i>
+                        <i class="las la-link"></i>
                         <p>Servise Bağlan </p>
                         <span class="badge badge-secondary"> *  </span>
                         </a>
@@ -127,7 +127,7 @@
 
 						<li class="nav-item">
 							<a data-bs-toggle="collapse" href="#dashboard" class="collapsed" aria-expanded="false">
-								<i class="fas fa-user"></i>
+								<i class="las la-user"></i>
 								<p>Hesabım</p>
 								<span class="caret"></span>
 							</a>
@@ -135,7 +135,7 @@
 								<ul class="nav nav-collapse">
 									<li class="nav-item">
 										<a href="/Home/Profile/">
-											<i class="fas fa-address-book"></i>
+											<i class="las la-address-book"></i>
 											<p>  Profilim  </p>
 										</a>
 									</li>
@@ -143,7 +143,7 @@
 									{
 										<li class="nav-item">
 											<a href="/Store/Subscriptions/">
-												<i class="fas fa-info-circle "></i>
+												<i class="las la-info-circle "></i>
 												<p> Abonelik Bilgilerim </p>
 											</a>
 										</li>
@@ -154,7 +154,7 @@
 
 						<li class="nav-item">
 							<a href="/Orders/Index/">
-								<i class="fas fa-boxes"></i>
+								<i class="las la-boxes"></i>
 								<p>  Stok Siparişleri </p>
 							</a>
 						</li>
@@ -163,42 +163,42 @@
 						{
 							<li class="nav-item">
 								<a href="/Store/Dashboard/">
-									<i class="fas fa-home"></i>
+									<i class="las la-home"></i>
 									<p> Anasayfa</p>
 								</a>
 							</li>
 
 							<li class="nav-item">
 								<a href="/Products/List/">
-									<i class="fas fa-search"></i>
+									<i class="las la-search"></i>
 									<p> Ürün Ara </p>
 								</a>
 							</li>
 
 							<li class="nav-item">
 								<a href="/Store/MyProductsOfStore/">
-									<i class="fas fa-warehouse"></i>
+									<i class="las la-warehouse"></i>
 									<p>  Stoğumdaki Ürünler </p>
 								</a>
 							</li>
 
 							<li class="nav-item">
 								<a href="/Basket/Index/">
-									<i class="fas fa-shopping-cart"></i>
+									<i class="las la-shopping-cart"></i>
 									<p>  @StaticValueHelpers.Basket </p>
 								</a>
 							</li>
 
 							<li class="nav-item">
 								<a href="/Store/MyStoreInfo/">
-									<i class="fas fa-store"></i>
+									<i class="las la-store"></i>
 									<p> Mağazam </p>
 								</a>
 							</li>
 
 							<li class="nav-item">
 								<a href="/Home/Privacy/">
-									<i class="fas fa-lock"></i>
+									<i class="las la-lock"></i>
 									<p> Gizlilik </p>
 								</a>
 							</li>
@@ -209,75 +209,75 @@
 						{
 							<li class="nav-item">
 								<a href="/Products/Index/">
-									<i class="fas fa-box-open"></i>
+									<i class="las la-box-open"></i>
 									<p> @StaticValueHelpers.Products </p>
 								</a>
 							</li>
 
 							<li class="nav-item">
 								<a href="/Store/Index/">
-									<i class="fas fa-store-alt"></i>
+									<i class="las la-store-alt"></i>
 									<p>@StaticValueHelpers.Stores</p>
 								</a>
 							</li>
 							<li class="nav-item">
 								<a href="/Store/Index/">
-									<i class="fas fa-boxes"></i>
+									<i class="las la-boxes"></i>
 									<p> Mağaza Modülleri </p>
 								</a>
 							</li>
 							<li class="nav-item">
 								<a href="/Modules/Index/">
-									<i class="fas fa-code-branch"></i>
+									<i class="las la-code-branch"></i>
 									<p> @StaticValueHelpers.Modules </p>
 								</a>
 							</li>
 
 							<li class="nav-item">
 								<a href="/BannerSlider/Index/">
-									<i class="fas fa-image"></i>
+									<i class="las la-image"></i>
 									<p> @StaticValueHelpers.Banners  </p>
 								</a>
 							</li>
 
 							<li class="nav-item">
 								<a href="/Category/Index/">
-									<i class="fas fa-project-diagram"></i>
+									<i class="las la-project-diagram"></i>
 									<p> @StaticValueHelpers.Categories </p>
 								</a>
 							</li>
 
 							<li class="nav-item">
 								<a href="/Admin/CreateUser/">
-									<i class="fas fa-user-plus"></i>
+									<i class="las la-user-plus"></i>
 									<p>  @StaticValueHelpers.UserAdd </p>
 								</a>
 							</li>
 
 							<li class="nav-item">
 								<a href="/Admin/UsersOfAdmin/">
-									<i class="fas fa-users"></i>
+									<i class="las la-users"></i>
 									<p> @StaticValueHelpers.Users </p>
 								</a>
 							</li>
 
 							<li class="nav-item">
 								<a href="/Admin/Page/">
-									<i class="fas fa-shield-alt"></i>
+									<i class="las la-shield-alt"></i>
 									<p>  @StaticValueHelpers.Authority  </p>
 								</a>
 							</li>
 
 							<li class="nav-item">
 								<a href="/Admin/WebSiteSettings/">
-									<i class="fas fa-desktop"></i>
+									<i class="las la-desktop"></i>
 									<p> @StaticValueHelpers.Display  </p>
 								</a>
 							</li>
 
 							<li class="nav-item">
 								<a href="/Admin/Settings/">
-									<i class="fas fa-cogs"></i>
+									<i class="las la-cogs"></i>
 									<p> @StaticValueHelpers.Settings </p>
 								</a>
 							</li>

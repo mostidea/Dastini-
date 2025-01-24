@@ -32,7 +32,7 @@
             });
         }
         if (!isValid) {
-            Swal.fire("Uyarı", response.message, "error");
+            Swal.fire("Uyarı", "Lütfen Kontrol Ediniz", "warning");
             return;
         }
         var formData = $('#createUserForm').serialize();

@@ -12,7 +12,7 @@ $(document).ready(function () {
             contentType: false,
             success: function (response) {
                 if (response.succeeded) {
-                    swal({
+                    Swal.fire({
                         title: "Bilgi!",
                         text: response.message,
                         icon: "success",
@@ -26,7 +26,7 @@ $(document).ready(function () {
                 }
             },
             error: function (response) {
-                swal({
+                Swal.fire({
                     icon: 'warning',
                     title: 'Hata!',
                     text: response.message,
@@ -43,7 +43,7 @@ $(document).ready(function () {
     $('#btnDeleteSlider').click(function () {
         var sliderId = $(this).data('id'); // Silinecek slider'ın ID'si
 
-        swal({
+        Swal.fire({
             title: "Emin misiniz?",
             text: "Bu işlemi geri alamazsınız!",
             icon: "warning",
@@ -57,7 +57,7 @@ $(document).ready(function () {
                     //data: { id: sliderId }, // Slider ID'sini gönder
                     success: function (response) {
                         if (response.succeeded) {
-                            swal({
+                            Swal.fire({
                                 title: "Başarılı!",
                                 text: response.message,
                                 icon: "success",
@@ -66,7 +66,7 @@ $(document).ready(function () {
                                 location.reload();
                             });
                         } else {
-                            swal({
+                            Swal.fire({
                                 title: "Hata!",
                                 text: response.message,
                                 icon: "error",
@@ -75,7 +75,7 @@ $(document).ready(function () {
                         }
                     },
                     error: function (response) {
-                        swal({
+                        Swal.fire({
                             icon: 'error',
                             title: 'Hata!',
                             text: "Bir hata oluştu. Lütfen tekrar deneyiniz.",
@@ -93,7 +93,7 @@ $(document).ready(function () {
     // Silme butonuna tıklama olayı
     $('#btnDeleteBanner').click(function () {
         var bannerid = $(this).data('id'); // Silinecek slider'ın ID'si
-        swal({
+        Swal.fire({
             title: "Emin misiniz?",
             text: "Banner ve bağlı sliderlar silinecektir!",
             icon: "warning",
@@ -106,7 +106,7 @@ $(document).ready(function () {
                     type: 'GET',
                     success: function (response) {
                         if (response.succeeded) {
-                            swal({
+                            Swal.fire({
                                 title: "Bilgi!",
                                 text: response.message,
                                 icon: "success",
@@ -115,7 +115,7 @@ $(document).ready(function () {
                                 location.reload();
                             });
                         } else {
-                            swal({
+                            Swal.fire({
                                 title: "Uyarı!",
                                 text: response.message,
                                 icon: "error",
@@ -124,7 +124,7 @@ $(document).ready(function () {
                         }
                     },
                     error: function (response) {
-                        swal({
+                        Swal.fire({
                             icon: 'error',
                             title: 'Hata!',
                             text: "Bir hata oluştu. Lütfen tekrar deneyiniz.",

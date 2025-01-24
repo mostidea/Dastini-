@@ -127,14 +127,14 @@ $(document).ready(function () {
     //        if (response.success) {
     //            // JWT Token mevcutsa, menü öğesini "Bağlanıldı" olarak değiştir ve check ikonu ekle
     //            $("#apiBtn")
-    //                .html('<i class="fas fa-check"></i><p>Servis Bağlantısı : Bağlı</p>')
+    //                .html('<i class="las la-check"></i><p>Servis Bağlantısı : Bağlı</p>')
     //                .removeAttr('href') // Bağlantıyı kaldır
     //                .css('cursor', 'default') // Farenin üzerine gelince göstergeyi değiştir
     //                .off('click'); // Tıklama olayını kaldır
     //        } else {
     //            // JWT Token yoksa, menü öğesi "Servise Bağlan" olarak kalır
     //            $("#apiBtn")
-    //                .html('<i class="fas fa-link"></i><p>Servise Bağlan</p><span class="badge badge-secondary">1</span>')
+    //                .html('<i class="las la-link"></i><p>Servise Bağlan</p><span class="badge badge-secondary">1</span>')
     //                .attr('href', '#') // Bağlantıyı tekrar ekle
     //                .css('cursor', 'pointer'); // Farenin üzerine gelince göstergeyi değiştir
     //        }
@@ -142,7 +142,7 @@ $(document).ready(function () {
     //    error: function () {
     //        // AJAX hatası durumunda menü öğesi "Servise Bağlan" olarak kalır
     //        $("#apiBtn")
-    //            .html('<i class="fas fa-link"></i><p>Servise Bağlan</p><span class="badge badge-secondary">1</span>')
+    //            .html('<i class="las la-link"></i><p>Servise Bağlan</p><span class="badge badge-secondary">1</span>')
     //            .attr('href', '#') // Bağlantıyı tekrar ekle
     //            .css('cursor', 'pointer'); // Farenin üzerine gelince göstergeyi değiştir
     //    }
