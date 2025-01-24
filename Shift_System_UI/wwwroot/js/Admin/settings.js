@@ -71,16 +71,16 @@
             var targetUserId = $('input[name="targetUser"]:checked').val();
 
             if (!adminUserId || !targetUserId) {
-                swal("Hata!", "Lütfen her iki kullanıcıyı da seçiniz.", "error");
+                Swal.fire("Hata!", "Lütfen her iki kullanıcıyı da seçiniz.", "error");
                 return;
             }
 
             if (adminUserId == targetUserId) {
-                swal("Uyarı!", "Kullanıcıya kendisi atanamaz", "warning");
+                Swal.fire("Uyarı!", "Kullanıcıya kendisi atanamaz", "warning"); 
                 return;
             }
 
-            swal({
+            Swal.fire({
                 title: "Emin misiniz?",
                 text: "Bu kullanıcıya seçilen Admin atanacak.",
                 icon: "warning",
@@ -94,14 +94,14 @@
                         data: { adminUserId: adminUserId, targetUserId: targetUserId },
                         success: function (response) {
                             if (response.success) {
-                                swal("Başarılı!", response.message, "success");
+                                Swal.fire("Başarılı!", response.message, "success");
                                 $('input[name="targetUser"]:checked').closest('tr').remove(); // Seçilen kullanıcıyı listeden kaldır
                             } else {
-                                swal("Hata!", response.message, "error");
+                                Swal.fire("Hata!", response.message, "error");
                             }
                         },
                         error: function () {
-                            swal("Hata!", "Bir hata oluştu. İşlem gerçekleştirilemedi.", "error");
+                            Swal.fire("Hata!", "Bir hata oluştu. İşlem gerçekleştirilemedi.", "error");
                         }
                     });
                 }
@@ -125,13 +125,13 @@
                     type: 'POST',
                     success: function (response) {
                         if (response.success) {
-                            swal("Başarılı!", "Tüm kullanıcı rolleri başarıyla silindi.", "success");
+                            Swal.fire("Başarılı!", "Tüm kullanıcı rolleri başarıyla silindi.", "success");
                         } else {
-                            swal("Hata!", "Hata oluştu: " + response.message, "error");
+                            Swal.fire("Hata!", "Hata oluştu: " + response.message, "error");
                         }
                     },
                     error: function () {
-                        swal("Hata!", "Bir hata oluştu. İşlem gerçekleştirilemedi.", "error");
+                        Swal.fire("Hata!", "Bir hata oluştu. İşlem gerçekleştirilemedi.", "error");
                     }
                 });
             }
@@ -140,7 +140,7 @@
 
     // Tüm kullanıcıları pasif yapma işlemi
     $('#deactivateAllUsersBtn').on('click', function () {
-        swal({
+        Swal.fire({
             title: "Emin misiniz?",
             text: "Bu işlem tüm kullanıcıları pasif yapacaktır. Devam etmek istiyor musunuz?",
             icon: "warning",
@@ -153,13 +153,13 @@
                     type: 'POST',
                     success: function (response) {
                         if (response.success) {
-                            swal("Başarılı!", "Tüm kullanıcılar başarıyla pasif yapıldı.", "success");
+                            Swal.fire("Başarılı!", "Tüm kullanıcılar başarıyla pasif yapıldı.", "success");
                         } else {
-                            swal("Hata!", "Hata oluştu: " + response.message, "error");
+                            Swal.fire("Hata!", "Hata oluştu: " + response.message, "error");
                         }
                     },
                     error: function () {
-                        swal("Hata!", "Bir hata oluştu. İşlem gerçekleştirilemedi.", "error");
+                        Swal.fire("Hata!", "Bir hata oluştu. İşlem gerçekleştirilemedi.", "error");
                     }
                 });
             }
@@ -178,13 +178,13 @@
             data: { emailAddress: emailAddress, subject: subject, content: content },
             success: function (response) {
                 if (response.success) {
-                    swal("Başarılı!", "E-posta başarıyla gönderildi.", "success");
+                    Swal.fire("Başarılı!", "E-posta başarıyla gönderildi.", "success");
                 } else {
-                    swal("Hata!", response.message, "error");
+                    Swal.fire("Hata!", response.message, "error");
                 }
             },
             error: function () {
-                swal("Hata!", "Bir hata oluştu. E-posta gönderilemedi.", "error");
+                Swal.fire("Hata!", "Bir hata oluştu. E-posta gönderilemedi.", "error");
             }
         });
     });
@@ -200,13 +200,13 @@
             data: { subject: subject, content: content },
             success: function (response) {
                 if (response.success) {
-                    swal("Başarılı!", "Tüm kullanıcılara e-posta başarıyla gönderildi.", "success");
+                    Swal.fire("Başarılı!", "Tüm kullanıcılara e-posta başarıyla gönderildi.", "success");
                 } else {
-                    swal("Hata!", response.message, "error");
+                    Swal.fire("Hata!", response.message, "error");
                 }
             },
             error: function () {
-                swal("Hata!", "Bir hata oluştu. E-posta gönderilemedi.", "error");
+                Swal.fire("Hata!", "Bir hata oluştu. E-posta gönderilemedi.", "error");
             }
         });
     });

@@ -10,15 +10,14 @@ $(document).ready(function () {
                 if (response.success) {
                     if (response.data.length === 0) {
                         $('#basket-content').html('<tr><td class="text-center" colspan="5">Sepetiniz boş</td></tr>');
-                        //$('#basket-actions').hide();
                     } else {
                         renderBasketTable(response.data);
-                        //$('#basket-actions').show();
                     }
                 }
             },
             error: function () {
-                swal('Hata', 'Sepet yüklenemedi. Lütfen tekrar deneyin.', 'error');
+
+                Swal.fire("Hata", "Sepet yüklenemedi. Lütfen tekrar deneyin", "error");
             }
         });
     }
@@ -72,14 +71,13 @@ $(document).ready(function () {
             data: { productId: productId, quantity: quantity },
             success: function (response) {
                 if (response.success) {
-                    //swal('Başarılı', response.message, 'success');
                     loadBasket();
                 } else {
-                    swal('Hata', response.message, 'error');
+                    Swal.fire("Hata", response.message, "error");
                 }
             },
             error: function () {
-                swal('Hata', 'Miktar güncellenemedi. Lütfen tekrar deneyin.', 'error');
+                Swal.fire("Hata", "Miktar güncellenemedi. Lütfen tekrar deneyin", "error");
             }
         });
     });
@@ -93,14 +91,13 @@ $(document).ready(function () {
             data: { productId: productId },
             success: function (response) {
                 if (response.success) {
-                    //swal('Başarılı', response.message, 'success');
                     loadBasket();
                 } else {
-                    swal('Hata', response.message, 'error');
+                    Swal.fire("Hata", response.message, "error");
                 }
             },
             error: function () {
-                swal('Hata', 'Ürün kaldırılamadı. Lütfen tekrar deneyin.', 'error');
+                Swal.fire("Hata", "Ürün kaldırılamadı. Lütfen tekrar deneyin", "error");
             }
         });
     });
@@ -114,13 +111,13 @@ $(document).ready(function () {
                 if (response.success) {
                     //swal('Başarılı', response.message, 'success');
                     loadBasket();
-                    swal("Temizlendi!");
+                    Swal.fire("Temizlendi!");
                 } else {
-                    swal('Hata', response.message, 'error');
+                    Swal.fire("Hata", response.message, "error");
                 }
             },
             error: function () {
-                swal('Hata', 'Sepet temizlenemedi. Lütfen tekrar deneyin.', 'error');
+                Swal.fire("Hata", "Sepet temizlenemedi. Lütfen tekrar deneyin", "error");
             }
         });
     });
@@ -128,13 +125,12 @@ $(document).ready(function () {
     // Ödeme tamamlama butonuna tıklama işlemi
     $('#btnPayment').on('click', function (e) {
         e.preventDefault();
-        // AJAX isteği ile Payment aksiyonunu çağır
         $.ajax({
             url: '/Orders/AddOrder',
             type: 'GET',
             success: function (response) {
                 if (response.succeeded === false) {
-                    //swal('Uyarı', response.message, 'warning');
+
                     swal(response.message, "", {
                         icon: "warning",
                         buttons: {
@@ -146,16 +142,13 @@ $(document).ready(function () {
                 }
                 else if (response.succeeded === true) {
                     loadBasket();
-                    //location.href = "/Home/PaymentSuccess/";
-                    swal('Bilgi', 'Sipariş Başarıyla Oluşturuldu!', 'success');
+                    Swal.fire("Bilgi", response.message, "success");
                 } else {
-                    swal('Hata', 'İşlem Başarısız. Lütfen tekrar deneyin.', 'error');
-                    //location.href = "/Home/PaymentFailed/";
+                    Swal.fire("Hata", response.message, "error");
                 }
             },
             error: function () {
-                swal('Hata', 'İşlem sırasında bir hata oluştu. Lütfen tekrar deneyin.', 'error');
-                //location.href = "/Home/PaymentFailed/";
+                Swal.fire("Hata", "İşlem sırasında bir hata oluştu. Lütfen tekrar deneyin", "error");
             }
         });
     });

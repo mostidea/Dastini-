@@ -51,7 +51,7 @@ $("#apiBtn").click(function () {
 
         var _passwordapi = $("#passwordapi").val(); // Şifreyi input'tan alın
         if (!_passwordapi) {
-            swal("Hata", "Şifre girilmedi!", "error");
+            Swal.fire("Hata", "Şifre girilmedi!", "error");
             return;
         }
 
@@ -99,7 +99,7 @@ $("#apiBtn").click(function () {
                         window.location.reload(); // SweetAlert kapandıktan sonra sayfayı yenile
                     });
                 } else {
-                    swal("Hata", response.message, "warning");
+                    Swal.fire("Hata", response.message, "warning");
                 }
             },
             error: function (response) {
@@ -111,7 +111,7 @@ $("#apiBtn").click(function () {
                 $(".swal-button--confirm").attr("disabled", false);
                 $(".swal-button--cancel").attr("disabled", false);
 
-                swal("Hata", "Bir hata oluştu.", "error");
+                Swal.fire("Hata", "Bir hata oluştu.", "error");
             }
         });
     });

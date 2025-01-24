@@ -170,7 +170,7 @@ function ValidateEmail(email) {
 
     // E-posta adresinin regex'e uyup uymadığını kontrol ediyoruz
     if (!emailPattern.test(email)) {
-        ErrorSwal("Geçersiz E-posta", "Lütfen geçerli bir e-posta adresi girin."); // Geçersiz e-posta adresi hatası göster
+        Swal.fire("Geçersiz E-posta", "Lütfen geçerli bir e-posta adresi girin."); // Geçersiz e-posta adresi hatası göster
         return false; // Doğrulama başarısız
     }
     return true; // Doğrulama başarılı
@@ -782,7 +782,7 @@ window.setupTableSorting = function (sortDropdownId, tableId, dateColumnIndex) {
         if (event.target.matches(".dropdown-item")) {
             const sortOrder = event.target.getAttribute("data-value");
             sortTable(tableBody, sortOrder, dateColumnIndex);
-            swal("Sıralandı!", {
+            Swal.fire("Sıralandı!", {
                 buttons: false,
                 timer: 1500,
             }); 

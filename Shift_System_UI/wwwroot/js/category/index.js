@@ -14,13 +14,13 @@
             data: JSON.stringify({ Name: categoryName }),
             success: function (response) {
                 if (response.success) {
-                    swal("Kategori başarıyla eklendi!", "", "success").then(() => {
+                    Swal.fire("Kategori başarıyla eklendi!", "", "success").then(() => {
                         // Sayfa yenileme işlemi
                         location.reload();
                     });
 
                 } else {
-                    swal(response.message || 'Bir hata oluştu!');
+                    Swal.fire(response.message || 'Bir hata oluştu!');
                 }
             }
         });
@@ -42,13 +42,13 @@
             data: JSON.stringify({ Name: subCategoryName, CategoryId: categoryId }),
             success: function (response) {
                 if (response.success) {
-                    swal("Alt kategori başarıyla eklendi!", "", "success").then(() => {
+                    Swal.fire("Alt kategori başarıyla eklendi!", "", "success").then(() => {
                         // Sayfa yenileme işlemi
                         location.reload();
                     });
 
                 } else {
-                    swal(response.message || 'Bir hata oluştu!');
+                    Swal.fire(response.message || 'Bir hata oluştu!');
                 }
             }
         });
@@ -68,9 +68,9 @@ $(document).ready(function () {
             data: JSON.stringify({ id: categoryId, status: status }),
             success: function (response) {
                 if (response.success) {
-                    swal("Kategori durumu güncellendi!", "", "success");
+                    Swal.fire("Kategori durumu güncellendi!", "", "success");
                 } else {
-                    swal("Kategori durumu güncellenemedi!", "", "error");
+                    Swal.fire("Kategori durumu güncellenemedi!", "", "error");
                 }
             }
         });
@@ -87,9 +87,9 @@ $(document).ready(function () {
             data: JSON.stringify({ id: subCategoryId, status: status }),
             success: function (response) {
                 if (response.success) {
-                    swal("Alt kategori durumu güncellendi!", "", "success");
+                    Swal.fire("Alt kategori durumu güncellendi!", "", "success");
                 } else {
-                    swal("Alt kategori durumu güncellenemedi!", "", "error");
+                    Swal.fire("Alt kategori durumu güncellenemedi!", "", "error");
                 }
             }
         });

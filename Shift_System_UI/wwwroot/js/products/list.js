@@ -1,6 +1,6 @@
 ﻿$(document).ready(function () {
-       
-      // Sepete ekle butonuna tıklandığında AJAX isteği gönder
+
+    // Sepete ekle butonuna tıklandığında AJAX isteği gönder
     $('.add-to-basket').on('click', function (e) {
         e.preventDefault(); // Sayfa yenilenmesini engelle
         // Ürün bilgilerini butondan al
@@ -22,31 +22,32 @@
             success: function (response) {
                 if (response.success) {
                     // Bildirimin görünüm ayarları:
-                    var placementFrom = "top"; // "top" veya "bottom" konumlandırma
-                    var placementAlign = "center"; // "left", "center", veya "right" hizalama
-                    var state = "success"; // Bildirim türü: "default", "primary", "secondary", "info", "success", "warning", "danger"
-                    var style = "withicon"; // Bildirim stili: "plain" (ikonsuz) veya "withicon" (ikonlu)
+                    Swal.fire("Bilgi", "Ürün Sepete Eklendi!", "success");
+                    //var placementFrom = "top"; // "top" veya "bottom" konumlandırma
+                    //var placementAlign = "center"; // "left", "center", veya "right" hizalama
+                    //var state = "success"; // Bildirim türü: "default", "primary", "secondary", "info", "success", "warning", "danger"
+                    //var style = "withicon"; // Bildirim stili: "plain" (ikonsuz) veya "withicon" (ikonlu)
+                    //// Örnek bildirim gösterimi
+                    //var content = {
+                    //    title: "Ürün Sepete Eklendi!", // Bildirim başlığı
+                    //    message: "Sepete gitmek için lütfen tıklayın.", // Bildirim mesajı
+                    //    icon: style == "withicon" ? "fa fa-check" : "none", // İkon (yalnızca "withicon" seçiliyse gösterilir)
+                    //    url: "/Basket/Index/", // Tıklanabilir URL (isteğe bağlı)
+                    //    target: "_blank" // URL hedefi (isteğe bağlı)
+                    //};
+                    //$.notify(content, {
+                    //    type: state,
+                    //    placement: {
+                    //        from: placementFrom,
+                    //        align: placementAlign,
+                    //    },
+                    //    time: 5000, // Bildirim görünür kalma süresi (milisaniye cinsinden)
+                    //    delay: 5000, // Gecikme süresi, bildirim ne kadar süre sonra otomatik kaybolacak
+                    //});
 
-                    var content = {
-                        title: "Ürün Sepete Eklendi!", // Bildirim başlığı
-                        message: "Sepete gitmek için lütfen tıklayın.", // Bildirim mesajı
-                        icon: style == "withicon" ? "fa fa-check" : "none", // İkon (yalnızca "withicon" seçiliyse gösterilir)
-                        url: "/Basket/Index/", // Tıklanabilir URL (isteğe bağlı)
-                        target: "_blank" // URL hedefi (isteğe bağlı)
-                    };
-                    // Örnek bildirim gösterimi
-                    $.notify(content, {
-                        type: state,
-                        placement: {
-                            from: placementFrom,
-                            align: placementAlign,
-                        },
-                        time: 5000, // Bildirim görünür kalma süresi (milisaniye cinsinden)
-                        delay: 5000, // Gecikme süresi, bildirim ne kadar süre sonra otomatik kaybolacak
-                    });
                 } else {
                     // Başarısız durumlarda uyarı ver
-                    swal({
+                    Swal.fire({
                         icon: 'error',
                         title: 'Hata!',
                         text: 'Ürün sepete eklenemedi.',
@@ -55,7 +56,7 @@
                 }
             },
             error: function () {
-                swal({
+                Swal.fire({
                     icon: 'error',
                     title: 'Hata!',
                     text: 'Bir hata oluştu, lütfen tekrar deneyin.',

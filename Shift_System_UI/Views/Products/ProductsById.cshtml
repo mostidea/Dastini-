@@ -54,7 +54,7 @@
 							}
 							else
 							{
-								<p> <span style="font-size:large" class="badge badge-danger"> @Messages.Image_Not_Found_TR  </span>  </p>
+								<p> <span class="badge bg-danger"> @Messages.Image_Not_Found_TR  </span>  </p>
 							}
 
 						</div>
@@ -86,7 +86,7 @@
 						<div class="row mb-3">
 							<div class="col-md-3  ">Durum:</div>
 							<div class="col-md-9 ">
-								<span style="font-size:large" class="badge @(Model.Status == true ? "badge-success" : Model.Status == false ? "badge-danger" : "badge-secondary")">
+								<span class="badge @(Model.Status == true ? "bg-success" : Model.Status == false ? "bg-danger" : "bg-secondary")">
 									@(Model.Status == true ? "Aktif" : Model.Status == false ? "Pasif" : "-")
 								</span>
 							</div>
@@ -95,7 +95,7 @@
 						<div class="row mb-3">
 							<div class="col-md-3  ">Silindi Mi?:</div>
 							<div class="col-md-9 ">
-								<span style="font-size:large" class="badge @(Model.IsDeleted == true ? "badge-success" : Model.IsDeleted == false ? "badge-danger" : "badge-secondary")">
+								<span class="badge @(Model.IsDeleted == true ? "bg-success" : Model.IsDeleted == false ? "bg-danger" : "bg-secondary")">
 									@(Model.IsDeleted == true ? "Evet" : Model.IsDeleted == false ? "Hayır" : "-")
 								</span>
 							</div>
@@ -146,7 +146,7 @@
 }
 else
 {
-	<p> <span style="font-size:large" class="badge badge-danger"> @Messages.Data_Not_Found_TR  </span>  </p>
+	<p> <span class="badge bg-danger"> @Messages.Data_Not_Found_TR  </span>  </p>
 }
 
 @section Scripts {

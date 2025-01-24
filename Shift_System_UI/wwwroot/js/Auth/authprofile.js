@@ -10,14 +10,8 @@
         const newPassword = $('#newPassword').val();
         const confirmPassword = $('#confirmPassword').val();
 
-        // Yeni şifrelerin aynı olup olmadığını kontrol et
         if (newPassword !== confirmPassword) {
-            swal({
-                title: "Hata!",
-                text: "Yeni şifreler eşleşmiyor.",
-                icon: "error",
-                button: "Tamam"
-            });
+            Swal.fire("Uyarı", "Şifreler Eşleşmedi!", "warning");
             return;
         }
 
@@ -28,18 +22,13 @@
             data: { currentPassword, newPassword },
             success: function (response) {
                 if (response.success) {
-                    swal("Başarılı!", response.message, "success")
-                        .then(() => {
-                            $('#passwordChangeModal').modal('hide');
-                            $('#passwordChangeForm')[0].reset();
-                            location.reload();
-                        });
+                    Swal.fire("Bilgi", response.message, "success");
                 } else {
-                    swal("Hata!", response.message, "error");
+                    Swal.fire("Hata", response.message, "error");
                 }
             },
             error: function () {
-                swal("Hata!", "Beklenmeyen bir hata oluştu.", "error");
+                Swal.fire("Hata", response.message, "error");
             }
         });
     });
@@ -64,13 +53,13 @@
                 if (response.success) {
                     $('#profilePicture').attr('src', response.path);
                     $('#deletePicture').prop('disabled', false);
-                    executeExample('success', response.message);
+                    Swal.fire("Bilgi", response.message, "success");
                 } else {
-                    //swal("Hata", response.message, "error");
+                    Swal.fire("Hata", response.message, "error");
                 }
             },
             error: function () {
-                swal("Hata", "Resim yükleme işlemi başarısız oldu.", "error");
+                Swal.fire("Hata", response.message, "error");
             }
         });
     });
@@ -84,13 +73,13 @@
                 if (response.success) {
                     $('#profilePicture').attr('src', 'https://www.shutterstock.com/image-vector/picture-icon-vector-photo-gallery-260nw-1908594850.jpg');
                     $('#deletePicture').prop('disabled', true);
-                    executeExample('success', response.message);
+                    Swal.fire("Bilgi", response.message, "success");
                 } else {
-                    executeExample('error', response.message);
+                    Swal.fire("Hata", response.message, "error");
                 }
             },
             error: function () {
-                swal("Hata", "Resim silme işlemi başarısız oldu.", "error");
+                Swal.fire("Hata", response.message, "error");
             }
         });
     });
@@ -111,16 +100,13 @@ function updateUserInfo() {
         data: userInfo,
         success: function (response) {
             if (response.success) {
-                swal("Başarılı", response.message, "success")
-                    .then(() => {
-                        location.reload(); // Sayfa yenile
-                    });
+                Swal.fire("Bilgi", response.message, "success");
             } else {
-                executeExample('error', response.message);
+                Swal.fire("Hata", response.message, "error");
             }
         },
         error: function () {
-            swal("Hata", "Bilgiler güncellenemedi.", "error");
+            Swal.fire("Hata", response.message, "error");
         }
     });
 }
@@ -146,11 +132,11 @@ function getUserInfo() {
                     $('#profilePicture').attr('src', 'https://www.shutterstock.com/image-vector/picture-icon-vector-photo-gallery-260nw-1908594850.jpg');
                 }
             } else {
-                executeExample('error', response.message);
+                Swal.fire("Hata", response.message, "error");
             }
         },
         error: function () {
-            executeExample('error', response.message);
+            Swal.fire("Hata", response.message, "error");
         }
     });
 }

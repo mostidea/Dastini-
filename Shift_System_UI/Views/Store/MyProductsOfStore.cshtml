@@ -34,7 +34,7 @@
                                 <td>
                                     @if (item.Quantity < 15)
                                     {
-                                        <span class="badge badge-danger">@item.Quantity</span> <!-- 15'ten az -->
+                                        <span class="badge bg-danger">@item.Quantity</span> <!-- 15'ten az -->
                                     }
                                     else if (item.Quantity > 50)
                                     {
@@ -42,7 +42,7 @@
                                     }
                                     else
                                     {
-                                        <span class="badge badge-warning">@item.Quantity</span> <!-- 15 ile 50 arasında -->
+                                        <span class="badge bg-warning">@item.Quantity</span> <!-- 15 ile 50 arasında -->
                                     }
                                 </td>
                                 <td> @item.CreatedDate </td>

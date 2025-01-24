@@ -8,30 +8,13 @@ document.getElementById('userEditRolesForm').addEventListener('submit', function
         data: form.serialize(),
         success: function (response) {
             if (response.success) {
-                swal({
-                    title: "Başarılı!",
-                    text: response.message,
-                    icon: "success",
-                    button: "Tamam"
-                }).then(() => {
-                    location.reload();
-                });
+                Swal.fire("Bilgi", response.message, "success");
             } else {
-                swal({
-                    title: "Hata!",
-                    text: response.message,
-                    icon: "error",
-                    button: "Tamam"
-                });
+                Swal.fire("Uyarı", response.message, "warning");
             }
         },
         error: function () {
-            swal({
-                title: "Hata!",
-                text: "Bir hata oluştu. Lütfen tekrar deneyin.",
-                icon: "error",
-                button: "Tamam"
-            });
+            Swal.fire("Hata", response.message, "error");
         }
     });
 });
@@ -56,7 +39,7 @@ function loadUserEditRolesModal(userId) {
             });
         },
         error: function () {
-            alert('Bir hata oluştu, lütfen tekrar deneyin.');
+            Swal.fire("Hata", "Lütfen tekrar deneyin", "error");
         }
     });
 }
@@ -72,30 +55,13 @@ function toggleStatus(userId, status) {
         },
         success: function (response) {
             if (response.success) {
-                swal({
-                    title: "Başarılı!",
-                    text: "Kullanıcı durumu güncellendi.",
-                    icon: "success",
-                    button: "Tamam"
-                }).then(() => {
-                    window.location.reload();
-                });
+                Swal.fire("Bilgi", response.message, "success");
             } else {
-                swal({
-                    title: "Hata!",
-                    text: 'Durum güncellenemedi: ' + response.message,
-                    icon: "error",
-                    button: "Tamam"
-                });
+                Swal.fire("Uyarı", response.message, "warning");
             }
         },
         error: function () {
-            swal({
-                title: "Uyarı!",
-                text: "Bir hata oluştu. Lütfen tekrar deneyin.",
-                icon: "error",
-                button: "Tamam"
-            });
+            Swal.fire("Hata", "Lütfen tekrar deneyin", "error");
         }
     });
 }

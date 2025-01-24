@@ -32,12 +32,7 @@
             });
         }
         if (!isValid) {
-            swal({
-                title: "Hata!",
-                text: "Lütfen tüm zorunlu alanları doldurun.",
-                icon: "error",
-                button: "Tamam"
-            });
+            Swal.fire("Uyarı", response.message, "error");
             return;
         }
         var formData = $('#createUserForm').serialize();
@@ -47,30 +42,13 @@
             data: formData,
             success: function (response) {
                 if (response.success) {
-                    swal({
-                        title: "Başarılı!",
-                        text: response.message,
-                        icon: "success",
-                        button: "Tamam"
-                    }).then(() => {
-                        window.location.reload();
-                    });
+                    Swal.fire("Bilgi", response.message, "success");
                 } else {
-                    swal({
-                        title: "Hata!",
-                        text: response.message,
-                        icon: "error",
-                        button: "Tamam"
-                    });
+                    Swal.fire("Uyarı", response.message, "warning");
                 }
             },
             error: function () {
-                swal({
-                    title: "Hata!",
-                    text: "Bir hata oluştu. Lütfen tekrar deneyin.",
-                    icon: "error",
-                    button: "Tamam"
-                });
+                Swal.fire("Hata", response.message, "error");
             }
         });
     });

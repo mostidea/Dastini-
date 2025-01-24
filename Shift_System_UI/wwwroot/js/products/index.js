@@ -16,7 +16,7 @@ $(document).ready(function () {
             success: function (response) {
                 if (response.succeeded) {
                     $('#addProductModal').modal('hide'); // Modalı kapat
-                    swal({
+                    Swal.fire({
                         title: "Başarılı!",
                         text: response.message,
                         icon: "success",
@@ -25,7 +25,7 @@ $(document).ready(function () {
                         location.reload();
                     });
                 } else {
-                    swal({
+                    Swal.fire({
                         icon: 'warning',
                         title: 'Hata!',
                         text: response.message,
@@ -34,7 +34,7 @@ $(document).ready(function () {
                 }
             },
             error: function (response) {
-                swal({
+                Swal.fire({
                     icon: 'error',
                     title: 'Hata!',
                     text: response,
@@ -93,7 +93,7 @@ function deleteProduct(id) {
 function deleteImage(button) {
     const url = button.getAttribute("data-url"); // Silme URL'sini al
 
-    swal({
+    Swal.fire({
         title: "Onayla",
         text: "Bu resmi silmek istediğinizden emin misiniz?",
         icon: "warning",
@@ -108,7 +108,7 @@ function deleteImage(button) {
                 .then(response => response.json())
                 .then(data => {
                     if (data.succeeded) {
-                        swal({
+                        Swal.fire({
                             title: "Bilgi",
                             text: data.message,
                             icon: "success",
@@ -117,7 +117,7 @@ function deleteImage(button) {
                             window.location.reload();
                         });
                     } else {
-                        swal({
+                        Swal.fire({
                             title: "Hata!",
                             text: "Resim silinirken bir hata oluştu: " + data.message,
                             icon: "error",
@@ -127,7 +127,7 @@ function deleteImage(button) {
                 })
                 .catch(error => {
                     console.error('Hata:', error);
-                    swal({
+                    Swal.fire({
                         title: "Hata!",
                         text: "Beklenmeyen bir hata oluştu.",
                         icon: "error",
@@ -155,7 +155,7 @@ $(document).ready(function () {
             contentType: false,
             success: function (response) {
                 if (response.succeeded) {
-                    swal({
+                    Swal.fire({
                         title: "Başarılı!",
                         text: response.message,
                         icon: "success",
@@ -164,7 +164,7 @@ $(document).ready(function () {
                         window.location.reload(); // Sayfayı yenile
                     });
                 } else {
-                    swal({
+                    Swal.fire({
                         icon: 'warning',
                         title: 'Hata!',
                         text: response.message,
@@ -173,7 +173,7 @@ $(document).ready(function () {
                 }
             },
             error: function (response) {
-                swal({
+                Swal.fire({
                     icon: 'error',
                     title: 'Hata!',
                     text: "Beklenmeyen bir hata oluştu. Lütfen tekrar deneyin.",
@@ -192,7 +192,7 @@ $(document).ready(function () {
 function setShowCaseImage(button) {
     const url = button.getAttribute("data-url"); // Silme URL'sini al
 
-    swal({
+    Swal.fire({
         title: "Onayla",
         text: "Bu resmi vitrin görseli yapmak istiyor musunuz?",
         icon: "warning",
@@ -207,7 +207,7 @@ function setShowCaseImage(button) {
                 .then(response => response.json())
                 .then(data => {
                     if (data.succeeded) {
-                        swal({
+                        Swal.fire({
                             title: "Bilgi",
                             text: data.message,
                             icon: "success",
@@ -216,7 +216,7 @@ function setShowCaseImage(button) {
                             window.location.reload();
                         });
                     } else {
-                        swal({
+                        Swal.fire({
                             title: "Hata!",
                             text: "Resim silinirken bir hata oluştu: " + data.message,
                             icon: "error",
@@ -226,7 +226,7 @@ function setShowCaseImage(button) {
                 })
                 .catch(error => {
                     console.error('Hata:', error);
-                    swal({
+                    Swal.fire({
                         title: "Hata!",
                         text: "Beklenmeyen bir hata oluştu.",
                         icon: "error",
