@@ -39,18 +39,19 @@
 
 		@if (Model != null && Model.Any())
 		{
-
 			<div class="table-responsive">
 				<table class="table dataTable" id="datatable_2">
 					<thead class="table-light">
 						<tr>
 							<th>Sipariş No</th>
-							<th>Name</th>
-							<th>Name</th>
-							<th>Ext.</th>
-							<th>City</th>
-							<th data-type="date" data-format="YYYY/DD/MM">Start Date</th>
-							<th>Completion</th>
+							<th>Toplam Fiyat</th>
+							<th>Durum</th>
+							<th>Tarihi </th> @if (isSuperAdmin)
+							{
+								<th>Admin Onay </th>
+							}
+							<th>Açıklama</th>
+							<th>İşlemler</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -59,20 +60,19 @@
 							<tr>
 								<td>@item.OrderNumber  </td>
 								<td>@item.TotalPrice.ToString("C")</td>
-								<td>@item.CreatedDate.Value.ToString("dd/MM/yyyy")</td>
 								<td>
-
 									<button class="btn btn-primary btn-sm"> Tamamlandı </button>
 								</td>
+								<td>@item.CreatedDate.Value.ToString("dd/MM/yyyy")</td>
 								@if (isSuperAdmin)
 								{
-									<td> <a href="/Orders/ConfirmOrder/@item.Id" class="btn   me-2 btn-outline-info"> <i class="fas fa-check"> </i>  </a> </td>
+									<td> <a href="/Orders/ConfirmOrder/@item.Id" class="btn me-2 btn-info"> <i class="fas fa-check"> </i>  Onayla </a> </td>
 								}
 								<td>@item.Description</td>
 								<td>
-									<div class="btn-group" role="group">
-										<a href="/Orders/DetailsById/@item.Id" class="btn  me-2 btn-outline-info"> <i class="fas fa-edit"> </i>  </a>
-										<a class="btn btn-outline-danger btn-sm"> <i class="fas fa-trash"> </i>  </a>
+									<div class="btn-group">
+										<a href="/Orders/DetailsById/@item.Id" class="btn  me-2 btn-info"> <i class="fas fa-edit"> </i>  </a>
+										<a class="btn btn-danger btn-sm"> <i class="fas fa-trash"> </i>  </a>
 									</div>
 								</td>
 							</tr>
