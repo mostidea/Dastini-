@@ -30,7 +30,7 @@ function loadUserEditRolesModal(userId) {
                 var checked = role.isSelected ? 'checked' : '';
                 $('#rolesContainer').append(`
                             <div class="d-flex align-items-center mb-2">
-                                <input style="font-size:x-large" type="checkbox" class="form-check-input me-2"
+                                <input type="checkbox" class="form-check-input me-2"
                                        name="Roles[${index}].IsSelected" value="true" ${checked} />
                                 <label class="form-check-label me-2" style="margin-bottom: 0;">${role.roleName}</label>
                                 <input type="hidden" name="Roles[${index}].RoleName" value="${role.roleName}" />

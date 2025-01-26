@@ -57,179 +57,7 @@ namespace Shift_System_UI.Controllers
             return View(model);
         }
 
-        [HttpGet]
 
-        public IActionResult Settings()
-        {
-            var webFilePath = Path.Combine(Directory.GetCurrentDirectory(), "appsettings.json");
-            var apiFilePath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System.WebAPI", "appsettings.json");
-            var emailTemplatePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "EmailTemplate.html");
-            var model = new SettingsViewModel
-            {
-                WebJsonContent = System.IO.File.ReadAllText(webFilePath),
-                ApiJsonContent = System.IO.File.ReadAllText(apiFilePath),
-                EmailTemplateContent = System.IO.File.Exists(emailTemplatePath) ? System.IO.File.ReadAllText(emailTemplatePath) : ""
-            };
-            return View(model);
-        }
-
-
-        [HttpPost]
-        public IActionResult SaveSettings(SettingsViewModel model)
-        {
-            try
-            {
-                var webFilePath = Path.Combine(Directory.GetCurrentDirectory(), "appsettings.json");
-                var apiFilePath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System.WebAPI", "appsettings.json");
-                var emailTemplatePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "EmailTemplate.html");
-
-                if (!string.IsNullOrEmpty(model.WebJsonContent))
-                {
-                    JObject.Parse(model.WebJsonContent);
-                    System.IO.File.WriteAllText(webFilePath, model.WebJsonContent);
-                }
-
-                if (!string.IsNullOrEmpty(model.ApiJsonContent))
-                {
-                    JObject.Parse(model.ApiJsonContent);
-                    System.IO.File.WriteAllText(apiFilePath, model.ApiJsonContent);
-                }
-
-                if (!string.IsNullOrEmpty(model.EmailTemplateContent))
-                {
-                    System.IO.File.WriteAllText(emailTemplatePath, model.EmailTemplateContent);
-                }
-
-                TempData["SuccessMessage"] = Messages.Data_Saved_Successfully_TR;
-            }
-            catch (Exception ex)
-            {
-                TempData["ErrorMessage"] = $"Bir hata oluştu: {ex.Message}";
-            }
-
-            return RedirectToAction("Settings");
-        }
-
-        [HttpPost]
-
-        public IActionResult SetFolderPermission([FromBody] PermissionRequestModel request)
-        {
-            try
-            {
-                string folderPath = Path.Combine(_env.WebRootPath, request.Folder);
-
-                if (!Directory.Exists(folderPath))
-                {
-                    Directory.CreateDirectory(folderPath);
-                }
-
-                AddFolderPermissions(folderPath, request.User, FileSystemRights.Modify);
-
-                return Json("İzinler başarıyla eklendi.");
-            }
-            catch (Exception ex)
-            {
-                return StatusCode(500, "Beklenmeyen bir hata oluştu: " + ex.Message);
-            }
-        }
-
-        [HttpPost]
-
-        public IActionResult RemoveFolderPermission([FromBody] PermissionRequestModel request)
-        {
-            try
-            {
-                string folderPath = Path.Combine(_env.WebRootPath, request.Folder);
-
-                if (!Directory.Exists(folderPath))
-                {
-                    return NotFound("Belirtilen klasör bulunamadı.");
-                }
-
-                RemoveFolderPermissions(folderPath, request.User);
-
-                return Json("İzinler başarıyla kaldırıldı.");
-            }
-            catch (Exception ex)
-            {
-                return StatusCode(500, "Beklenmeyen bir hata oluştu: " + ex.Message);
-            }
-        }
-
-
-        public void AddFolderPermissions(string folderPath, string user, FileSystemRights rights)
-        {
-            DirectoryInfo directoryInfo = new(folderPath);
-            DirectorySecurity directorySecurity = directoryInfo.GetAccessControl();
-
-            FileSystemAccessRule accessRule = new(
-                user,
-                rights,
-                InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit,
-                PropagationFlags.None,
-                AccessControlType.Allow
-            );
-
-            directorySecurity.AddAccessRule(accessRule);
-            directoryInfo.SetAccessControl(directorySecurity);
-        }
-
-
-        public void RemoveFolderPermissions(string folderPath, string user)
-        {
-            DirectoryInfo directoryInfo = new(folderPath);
-            DirectorySecurity directorySecurity = directoryInfo.GetAccessControl();
-
-            FileSystemAccessRule accessRule = new(
-                user,
-                FileSystemRights.Modify,
-                InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit,
-                PropagationFlags.None,
-                AccessControlType.Allow
-            );
-
-            directorySecurity.RemoveAccessRuleSpecific(accessRule);
-            directoryInfo.SetAccessControl(directorySecurity);
-        }
-
-
-        [HttpPost]
-        public IActionResult DeleteAllUserRoles()
-        {
-            try
-            {
-                var superadmin = _userManager.GetUserAsync(User).Result?.Id;
-                var userRoles = _DbContext.UserRoles.Where(x => x.UserId != superadmin).ToList();
-                _DbContext.UserRoles.RemoveRange(userRoles);
-                _DbContext.SaveChanges();
-                return Json(new { success = true, message = Messages.All_User_Roles_Deleted });
-            }
-            catch (Exception ex)
-            {
-                return Json(new { success = false, message = $"Bir hata oluştu: {ex.Message}" });
-            }
-        }
-
-
-        [HttpPost]
-        public IActionResult DeactivateAllUsers()
-        {
-            try
-            {
-                var superadmin = _userManager.GetUserAsync(User).Result?.UserName;
-                var users = _DbContext.Users.Where(x => x.UserName != superadmin).ToList();
-                foreach (var user in users)
-                {
-                    user.Status = false;
-                }
-                _DbContext.SaveChanges();
-                return Json(new { success = true, message = Messages.All_Users_DeActive });
-            }
-            catch (Exception ex)
-            {
-                return Json(new { success = false, message = $"Bir hata oluştu: {ex.Message}" });
-            }
-        }
 
 
         [HttpGet]
@@ -242,7 +70,6 @@ namespace Shift_System_UI.Controllers
             return Json(adminUsers);
         }
 
-
         [HttpGet]
         public JsonResult GetUsersWithoutCreatedBy()
         {
@@ -253,7 +80,6 @@ namespace Shift_System_UI.Controllers
                 .ToList();
             return Json(users);
         }
-
 
         [HttpPost]
         public JsonResult AssignAdminToUser(string adminUserId, string targetUserId)
@@ -277,7 +103,6 @@ namespace Shift_System_UI.Controllers
                 return Json(new { success = false, message = $"Bir hata oluştu: {ex.Message}" });
             }
         }
-
 
         [HttpPost]
         public async Task<IActionResult> AssignRole(RoleAssignmentModel model)
@@ -320,7 +145,6 @@ namespace Shift_System_UI.Controllers
 
             return RedirectToAction("Page");
         }
-
 
         [HttpPost]
         public async Task<IActionResult> CreateRole(string roleName)
@@ -374,8 +198,6 @@ namespace Shift_System_UI.Controllers
             return RedirectToAction("Page");
         }
 
-
-
         [HttpGet]
         public async Task<IActionResult> WebSiteSettings()
         {
@@ -403,9 +225,6 @@ namespace Shift_System_UI.Controllers
             }
             return Json(new { success = false, message = result.Message });
         }
-
-
-
 
         [HttpPost]
         public async Task<IActionResult> SendSingleEmail(string emailAddress, string subject, string content)
@@ -527,8 +346,6 @@ namespace Shift_System_UI.Controllers
             return View(model);
         }
 
-
-
         [HttpPost]
         public async Task<IActionResult> UnlockUser(string userId)
         {
@@ -550,3 +367,165 @@ namespace Shift_System_UI.Controllers
 
     }
 }
+
+
+//Ayarlar Kısmı (Kaldırıldı)
+//[HttpGet]
+//public IActionResult Settings()
+//{
+//    var webFilePath = Path.Combine(Directory.GetCurrentDirectory(), "appsettings.json");
+//    var apiFilePath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System.WebAPI", "appsettings.json");
+//    var emailTemplatePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "EmailTemplate.html");
+//    var model = new SettingsViewModel
+//    {
+//        WebJsonContent = System.IO.File.ReadAllText(webFilePath),
+//        ApiJsonContent = System.IO.File.ReadAllText(apiFilePath),
+//        EmailTemplateContent = System.IO.File.Exists(emailTemplatePath) ? System.IO.File.ReadAllText(emailTemplatePath) : ""
+//    };
+//    return View(model);
+//}
+//[HttpPost]
+//public IActionResult SaveSettings(SettingsViewModel model)
+//{
+//    try
+//    {
+//        var webFilePath = Path.Combine(Directory.GetCurrentDirectory(), "appsettings.json");
+//        var apiFilePath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System.WebAPI", "appsettings.json");
+//        var emailTemplatePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "EmailTemplate.html");
+
+//        if (!string.IsNullOrEmpty(model.WebJsonContent))
+//        {
+//            JObject.Parse(model.WebJsonContent);
+//            System.IO.File.WriteAllText(webFilePath, model.WebJsonContent);
+//        }
+
+//        if (!string.IsNullOrEmpty(model.ApiJsonContent))
+//        {
+//            JObject.Parse(model.ApiJsonContent);
+//            System.IO.File.WriteAllText(apiFilePath, model.ApiJsonContent);
+//        }
+
+//        if (!string.IsNullOrEmpty(model.EmailTemplateContent))
+//        {
+//            System.IO.File.WriteAllText(emailTemplatePath, model.EmailTemplateContent);
+//        }
+
+//        TempData["SuccessMessage"] = Messages.Data_Saved_Successfully_TR;
+//    }
+//    catch (Exception ex)
+//    {
+//        TempData["ErrorMessage"] = $"Bir hata oluştu: {ex.Message}";
+//    }
+
+//    return RedirectToAction("Settings");
+//}
+//[HttpPost]
+//public IActionResult SetFolderPermission([FromBody] PermissionRequestModel request)
+//{
+//    try
+//    {
+//        string folderPath = Path.Combine(_env.WebRootPath, request.Folder);
+
+//        if (!Directory.Exists(folderPath))
+//        {
+//            Directory.CreateDirectory(folderPath);
+//        }
+
+//        AddFolderPermissions(folderPath, request.User, FileSystemRights.Modify);
+
+//        return Json("İzinler başarıyla eklendi.");
+//    }
+//    catch (Exception ex)
+//    {
+//        return StatusCode(500, "Beklenmeyen bir hata oluştu: " + ex.Message);
+//    }
+//}
+//[HttpPost]
+//public IActionResult RemoveFolderPermission([FromBody] PermissionRequestModel request)
+//{
+//    try
+//    {
+//        string folderPath = Path.Combine(_env.WebRootPath, request.Folder);
+
+//        if (!Directory.Exists(folderPath))
+//        {
+//            return NotFound("Belirtilen klasör bulunamadı.");
+//        }
+
+//        RemoveFolderPermissions(folderPath, request.User);
+
+//        return Json("İzinler başarıyla kaldırıldı.");
+//    }
+//    catch (Exception ex)
+//    {
+//        return StatusCode(500, "Beklenmeyen bir hata oluştu: " + ex.Message);
+//    }
+//}
+//public void AddFolderPermissions(string folderPath, string user, FileSystemRights rights)
+//{
+//    DirectoryInfo directoryInfo = new(folderPath);
+//    DirectorySecurity directorySecurity = directoryInfo.GetAccessControl();
+
+//    FileSystemAccessRule accessRule = new(
+//        user,
+//        rights,
+//        InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit,
+//        PropagationFlags.None,
+//        AccessControlType.Allow
+//    );
+
+//    directorySecurity.AddAccessRule(accessRule);
+//    directoryInfo.SetAccessControl(directorySecurity);
+//}
+//public void RemoveFolderPermissions(string folderPath, string user)
+//{
+//    DirectoryInfo directoryInfo = new(folderPath);
+//    DirectorySecurity directorySecurity = directoryInfo.GetAccessControl();
+
+//    FileSystemAccessRule accessRule = new(
+//        user,
+//        FileSystemRights.Modify,
+//        InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit,
+//        PropagationFlags.None,
+//        AccessControlType.Allow
+//    );
+
+//    directorySecurity.RemoveAccessRuleSpecific(accessRule);
+//    directoryInfo.SetAccessControl(directorySecurity);
+//}
+//[HttpPost]
+//public IActionResult DeleteAllUserRoles()
+//{
+//    try
+//    {
+//        var superadmin = _userManager.GetUserAsync(User).Result?.Id;
+//        var userRoles = _DbContext.UserRoles.Where(x => x.UserId != superadmin).ToList();
+//        _DbContext.UserRoles.RemoveRange(userRoles);
+//        _DbContext.SaveChanges();
+//        return Json(new { success = true, message = Messages.All_User_Roles_Deleted });
+//    }
+//    catch (Exception ex)
+//    {
+//        return Json(new { success = false, message = $"Bir hata oluştu: {ex.Message}" });
+//    }
+//}
+//[HttpPost]
+//public IActionResult DeactivateAllUsers()
+//{
+//    try
+//    {
+//        var superadmin = _userManager.GetUserAsync(User).Result?.UserName;
+//        var users = _DbContext.Users.Where(x => x.UserName != superadmin).ToList();
+//        foreach (var user in users)
+//        {
+//            user.Status = false;
+//        }
+//        _DbContext.SaveChanges();
+//        return Json(new { success = true, message = Messages.All_Users_DeActive });
+//    }
+//    catch (Exception ex)
+//    {
+//        return Json(new { success = false, message = $"Bir hata oluştu: {ex.Message}" });
+//    }
+//}
+
