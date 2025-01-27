@@ -123,7 +123,8 @@ $(document).ready(function () {
         .build();
 
     connection.on("ReceiveNotification", function (message) {
-        Swal.fire(message,, "", "warning"); // Kullanıcıya bildirimi göster
+        //Swal.fire(message, "", "warning"); // Kullanıcıya bildirimi göster
+        Swal.fire("Yeni Bildirim!", message, "warning").then(() => { window.location.reload(); });
     });
 
     connection.start()

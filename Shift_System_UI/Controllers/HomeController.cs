@@ -1,26 +1,32 @@
-﻿using System.Diagnostics;
-using MediatR;
+﻿using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Shift_System.Application.Features.Shifts.Commands;
 using Shift_System.Application.Features.Shifts.Queries;
 using Shift_System.Application.Repositories;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
+using Shift_System.Persistence.Contexts;
 using Shift_System.Shared.Helpers;
+using System.Diagnostics;
+using System.Security.Claims;
 
 namespace Shift_System_UI.Controllers
 {
+    [Authorize(Roles = "SuperAdmin,Admin")]
     public class HomeController : Controller
     {
         private readonly IMediator _Mediator;
         private readonly IUnitOfWork _UnitOfWork;
+        private readonly ApplicationDbContext _DbContext;
 
-        public HomeController(IMediator mediator, IUnitOfWork unitOfWork)
+        public HomeController(IMediator mediator, IUnitOfWork unitOfWork, ApplicationDbContext dbContext)
         {
             _Mediator = mediator;
             _UnitOfWork = unitOfWork;
+            _DbContext = dbContext;
         }
 
         [HttpGet]
@@ -40,6 +46,33 @@ namespace Shift_System_UI.Controllers
         {
             return View();
         }
+
+
+        [HttpGet]
+        public async Task<IActionResult> Notifications()
+        {
+            var _Userid = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var _result = await _DbContext.Notifications.Include(x => x.AppUser).Include(x => x.OperationType).Where(x => x.AppUserId == _Userid).ToListAsync();
+            return View(_result);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> DeleteNotification(Guid id)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var notification = await _DbContext.Notifications.Include(x => x.AppUser)
+                            .Include(x => x.OperationType).FirstOrDefaultAsync(x => x.Id == id && x.AppUserId == userId);
+            if (notification == null)
+            {
+                return Json(new { succeeded = false, message = Messages.Data_Not_Found_TR });
+            }
+            _DbContext.Notifications.Remove(notification);
+            await _DbContext.SaveChangesAsync();
+            return Json(new { succeeded = true, message = Messages.Deleted_Success_TR });
+        }
+
+
+
 
         [HttpGet]
         public IActionResult Privacy()
