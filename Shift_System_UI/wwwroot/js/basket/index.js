@@ -125,13 +125,14 @@ $(document).ready(function () {
     // Ödeme tamamlama butonuna tıklama işlemi
     $('#btnPayment').on('click', function (e) {
         e.preventDefault();
+        var description = $('#description').val();
         $.ajax({
             url: '/Orders/AddOrder',
             type: 'GET',
+            data: { _description: description }, // Açıklama değerini gönder
             success: function (response) {
                 if (response.succeeded === false) {
-
-                    swal(response.message, "", {
+                                        swal(response.message, "", {
                         icon: "warning",
                         buttons: {
                             confirm: {

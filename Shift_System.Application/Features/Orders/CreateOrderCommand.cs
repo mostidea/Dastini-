@@ -12,6 +12,7 @@ namespace Shift_System.Application.Features.Orders
     {
         [JsonIgnore]
         public Guid StoreId { get; set; }
+        public string? Description { get; set; }
         public List<CreateOrderDetailDto>? OrderDetails { get; set; } = new List<CreateOrderDetailDto>();
     }
 
@@ -49,25 +50,22 @@ namespace Shift_System.Application.Features.Orders
                 //}
                 totalPrice += (decimal)product.Price * detailDto.Quantity;
             }
-
             string orderNumber;
             do
             {
                 var todayDate = DateTime.Now.ToString("yyyyMMdd");
                 var randomCounter = new Random().Next(10, 99); // 10 ile 99 arasında rastgele bir sayı
                 orderNumber = $"SP{todayDate}-{randomCounter}";
-
-                // Veritabanında aynı OrderNumber var mı kontrol et
             } while (await _unitOfWork.Repository<Order>().Entities.AnyAsync(o => o.OrderNumber == orderNumber));
-
             var order = new Order
             {
+                OperationTypeId = Guid.Parse("E7B10EAD-1F37-4BE8-D4BF-08DD3EAA4591"),
+                Description = !string.IsNullOrWhiteSpace(command.Description) ? command.Description : null,
                 OrderNumber = orderNumber, // Oluşturulan order number burada atanıyor
                 IsPaid = true,
                 StoreId = command.StoreId,
                 TotalPrice = totalPrice,
             };
-
             await _unitOfWork.Repository<Order>().AddAsync(order);
             try
             {

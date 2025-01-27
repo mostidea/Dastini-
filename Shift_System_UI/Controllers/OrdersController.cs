@@ -10,7 +10,6 @@ using Shift_System.Persistence.Contexts;
 using Shift_System.Shared.Helpers;
 namespace Shift_System_UI.Controllers
 {
-
     public class OrdersController : Controller
     {
         private readonly ApplicationDbContext _DbContext;
@@ -73,18 +72,20 @@ namespace Shift_System_UI.Controllers
         //burada mağazanın stok sipariş kaydı yapılacak.
         [HttpGet]
         [Authorize(Roles = "Admin")]
-        public async Task<IActionResult> AddOrder()
+        public async Task<IActionResult> AddOrder(string? _description)
         {
             string _UserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             var _findStore = await _DbContext.Stores.FirstOrDefaultAsync(x => x.UserId == _UserId);
             var basket = HttpContext.Session.GetObjectFromJson<List<BasketItem>>("Basket");
             if (basket == null || !basket.Any())
             {
-                return BadRequest("Sepet boş.");
+                return Json("Sepet boş.");
             }
             var createOrderCommand = new CreateOrderCommand
             {
                 StoreId = _findStore.Id,
+                Description = _description,
+
                 OrderDetails = basket.Select(item => new CreateOrderDetailDto
                 {
                     ProductId = item.ProductId,
@@ -149,7 +150,6 @@ namespace Shift_System_UI.Controllers
                 message = Messages.OrderRejected
             });
         }
-
 
     }
 }
