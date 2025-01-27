@@ -8,6 +8,7 @@ using Shift_System.Application.Interfaces;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Persistence.Contexts;
 using Shift_System.Shared.Helpers;
+
 namespace Shift_System_UI.Controllers
 {
     public class OrdersController : Controller
@@ -79,10 +80,6 @@ namespace Shift_System_UI.Controllers
             string _UserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             var _findStore = await _DbContext.Stores.FirstOrDefaultAsync(x => x.UserId == _UserId);
             var basket = HttpContext.Session.GetObjectFromJson<List<BasketItem>>("Basket");
-            if (basket == null || !basket.Any())
-            {
-                return Json("Sepet boş.");
-            }
             var createOrderCommand = new CreateOrderCommand
             {
                 StoreId = _findStore.Id,
@@ -114,13 +111,12 @@ namespace Shift_System_UI.Controllers
             return Ok(result);
         }
 
-
         [Authorize(Roles = "SuperAdmin")]
         [HttpGet]
         public async Task<IActionResult> RejectOrder(Guid id)
         {
             var _findOrder = await _DbContext.Orders.FindAsync(id);
-            _findOrder.OperationTypeId = Guid.Parse("e7b10ead-1f37-4be8-d4bf-08dd3eaa4594"); 
+            _findOrder.OperationTypeId = Guid.Parse("e7b10ead-1f37-4be8-d4bf-08dd3eaa4594");
             await _DbContext.SaveChangesAsync();
             return Json(new
             {
