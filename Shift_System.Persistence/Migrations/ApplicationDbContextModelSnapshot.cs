@@ -440,7 +440,7 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<string>("Name")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<Guid?>("NotificationTypeId")
+                    b.Property<Guid?>("OperationTypeId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<bool?>("Status")
@@ -456,44 +456,9 @@ namespace Shift_System.Persistence.Migrations
 
                     b.HasIndex("AppUserId");
 
-                    b.HasIndex("NotificationTypeId");
+                    b.HasIndex("OperationTypeId");
 
                     b.ToTable("Notifications");
-                });
-
-            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.NotificationType", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid?>("CreatedBy")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTime?>("CreatedDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("Description")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool?>("IsDeleted")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("Name")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool?>("Status")
-                        .HasColumnType("bit");
-
-                    b.Property<Guid?>("UpdatedBy")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTime?>("UpdatedDate")
-                        .HasColumnType("datetime2");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("NotificationTypes");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.OperationType", b =>
@@ -1267,14 +1232,14 @@ namespace Shift_System.Persistence.Migrations
                         .HasForeignKey("AppUserId")
                         .OnDelete(DeleteBehavior.Cascade);
 
-                    b.HasOne("Shift_System.Domain.Entities.Tables.NotificationType", "NotificationType")
+                    b.HasOne("Shift_System.Domain.Entities.Tables.OperationType", "OperationType")
                         .WithMany("Notifications")
-                        .HasForeignKey("NotificationTypeId")
+                        .HasForeignKey("OperationTypeId")
                         .OnDelete(DeleteBehavior.SetNull);
 
                     b.Navigation("AppUser");
 
-                    b.Navigation("NotificationType");
+                    b.Navigation("OperationType");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Order", b =>
@@ -1433,13 +1398,10 @@ namespace Shift_System.Persistence.Migrations
                     b.Navigation("ModuleOfStores");
                 });
 
-            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.NotificationType", b =>
-                {
-                    b.Navigation("Notifications");
-                });
-
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.OperationType", b =>
                 {
+                    b.Navigation("Notifications");
+
                     b.Navigation("Orders");
 
                     b.Navigation("Tickets");

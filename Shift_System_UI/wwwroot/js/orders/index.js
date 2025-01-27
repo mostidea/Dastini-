@@ -13,10 +13,10 @@
 				.then(data => {
 					Swal.fire({
 						text: data.message,
-						icon: data.success ? "success" : "error",
+						icon: data.succeeded ? "success" : "error",
 						confirmButtonText: "Tamam"
 					}).then(() => {
-						if (data.success) window.location.reload();
+						if (data.succeeded) window.location.reload();
 					});
 				})
 				.catch(() => {
@@ -45,10 +45,10 @@ function rejectOrder(button) {
 				.then(data => {
 					Swal.fire({
 						text: data.message,
-						icon: data.success ? "success" : "error",
+						icon: data.succeeded ? "success" : "error",
 						confirmButtonText: "Tamam"
 					}).then(() => {
-						if (data.success) window.location.reload();
+						if (data.succeeded) window.location.reload();
 					});
 				})
 				.catch(() => {

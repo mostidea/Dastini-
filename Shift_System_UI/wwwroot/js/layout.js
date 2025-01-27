@@ -118,6 +118,18 @@ $("#apiBtn").click(function () {
 
 $(document).ready(function () {
 
+    const connection = new signalR.HubConnectionBuilder()
+        .withUrl("/notificationHub")
+        .build();
+
+    connection.on("ReceiveNotification", function (message) {
+        Swal.fire(message, "Bildirim", "warning"); // Kullanıcıya bildirimi göster
+    });
+
+    connection.start()
+        .then(() => console.log("SignalR bağlantısı kuruldu."))
+        .catch(err => console.error("SignalR bağlantı hatası:", err.toString()));
+
     //// Sayfa yüklendiğinde AJAX isteği yap
     //$.ajax({
     //    type: "GET",
@@ -146,7 +158,6 @@ $(document).ready(function () {
     //            .css('cursor', 'pointer'); // Farenin üzerine gelince göstergeyi değiştir
     //    }
     //});
-
     //$(".changeSideBarColor").on("click", function () {
     //    if ($(this).attr("data-color") == "default") {
     //        $(".sidebar").removeAttr("data-background-color");
@@ -158,6 +169,6 @@ $(document).ready(function () {
     //    layoutsColors();
     //    getCheckmark();
     //});
-
 });
-
+//document.addEventListener("DOMContentLoaded", function () {
+//});

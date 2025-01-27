@@ -1,6 +1,7 @@
 using FirebaseAdmin;
 using Google.Apis.Auth.OAuth2;
 using Microsoft.OpenApi.Models;
+using Shift_System.Application;
 using Shift_System.Application.Extensions;
 using Shift_System.Application.Interfaces;
 using Shift_System.Infrastructure.Extensions;
@@ -13,6 +14,8 @@ FirebaseApp.Create(new AppOptions()
 {
     Credential = GoogleCredential.FromFile(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "dastini-7db4b-firebase-adminsdk-4t72b-df496ffc53.json")),
 });
+
+builder.Services.AddSignalR();
 
 // CORS yapýlandýrmasý
 builder.Services.AddCors(options =>
@@ -68,6 +71,8 @@ builder.Services.AddSwaggerGen(c =>
 builder.Services.AddJwtAuthentication(builder.Configuration);
 
 var app = builder.Build();
+
+app.MapHub<NotificationHub>("/notificationHub");
 
 using (var scope = app.Services.CreateScope())
 {

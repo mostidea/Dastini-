@@ -2,6 +2,7 @@ using FirebaseAdmin;
 using Google.Apis.Auth.OAuth2;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc.Authorization;
+using Shift_System.Application;
 using Shift_System.Application.Extensions;
 using Shift_System.Infrastructure.Extensions;
 using Shift_System.Infrastructure.Services;
@@ -13,6 +14,10 @@ FirebaseApp.Create(new AppOptions()
 {
     Credential = GoogleCredential.FromFile(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "dastini-7db4b-firebase-adminsdk-4t72b-df496ffc53.json")),
 });
+
+builder.Services.AddSignalR();
+// Kullanýcý ID'lerini SignalR için baðlama saðlayýcý
+//builder.Services.AddSingleton<IUserIdProvider, NameUserIdProvider>();
 
 // IHttpContextAccessor ekleyin
 builder.Services.AddHttpContextAccessor();
@@ -66,6 +71,8 @@ builder.Services.ConfigureApplicationCookie(options =>
 });
 
 var app = builder.Build();
+
+app.MapHub<NotificationHub>("/notificationHub");
 
 using (var scope = app.Services.CreateScope())
 {

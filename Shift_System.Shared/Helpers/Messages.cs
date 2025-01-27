@@ -2,6 +2,7 @@
 {
     public static class Messages
     {
+        public const string OrderConfirmNotification = "Stok Siparişiniz Başarıyla Onaylandı!";
         public const string UserBanRemove = "Kullanıcı Yasağı Başarıyla Kaldırıldı!";
         public const string OrderConfirmed = "Sipariş Onaylama İşlemi Başarılı!";
         public const string OrderRejected = "Sipariş Başarıyla Reddedildi!";

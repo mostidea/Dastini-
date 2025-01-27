@@ -9,10 +9,9 @@ namespace Shift_System.Domain.Entities.Tables
         public string? AppUserId { get; set; }
         public AppUser? AppUser { get; set; }
 
-
         // NotificationType ile nullable ilişki
-        public Guid? NotificationTypeId { get; set; }
-        public NotificationType? NotificationType { get; set; }
+        public Guid? OperationTypeId { get; set; }
+        public OperationType? OperationType { get; set; }
 
     }
 }

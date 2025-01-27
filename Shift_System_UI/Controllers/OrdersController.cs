@@ -4,20 +4,22 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Shift_System.Application.Features.Orders;
+using Shift_System.Application.Interfaces;
 using Shift_System.Domain.Entities.Models;
-using Shift_System.Domain.Entities.Tables;
 using Shift_System.Persistence.Contexts;
 using Shift_System.Shared.Helpers;
 namespace Shift_System_UI.Controllers
 {
     public class OrdersController : Controller
     {
+        private readonly IOrderService _OrderService;
         private readonly ApplicationDbContext _DbContext;
         private readonly IMediator _Mediator;
-        public OrdersController(IMediator mediator, ApplicationDbContext dbContext)
+        public OrdersController(IMediator mediator, ApplicationDbContext dbContext, IOrderService orderService)
         {
             _Mediator = mediator;
             _DbContext = dbContext;
+            _OrderService = orderService;
         }
 
         // burada mağazanın verdiği stok siparişleri listelenecek
@@ -108,41 +110,17 @@ namespace Shift_System_UI.Controllers
         [HttpGet]
         public async Task<IActionResult> ConfirmOrder(Guid id)
         {
-            var _findOrder = await _DbContext.Orders.FindAsync(id);
-            var _findDetails = await _DbContext.OrderDetails.Where(x => x.OrderId == _findOrder.Id).ToListAsync();
-            foreach (var detail in _findDetails)
-            {
-                var existingStock = await _DbContext.ProductStockOfStores.FirstOrDefaultAsync(x => x.ProductId == detail.ProductId && x.StoreId == _findOrder.StoreId);
-                if (existingStock != null)
-                {
-                    existingStock.Quantity += detail.Quantity;
-                }
-                else
-                {
-                    var _addModel = new ProductStockOfStore()
-                    {
-                        ProductId = detail.ProductId,
-                        StoreId = _findOrder.StoreId,
-                        Quantity = detail.Quantity,
-                    };
-                    await _DbContext.AddAsync(_addModel);
-                }
-            }
-            _findOrder.OperationTypeId = Guid.Parse("e7b10ead-1f37-4be8-d4bf-08dd3eaa4597");
-            await _DbContext.SaveChangesAsync();
-            return Json(new
-            {
-                success = true,
-                message = Messages.OrderConfirmed
-            });
+            var result = await _OrderService.ConfirmOrder(id);
+            return Ok(result);
         }
+
 
         [Authorize(Roles = "SuperAdmin")]
         [HttpGet]
         public async Task<IActionResult> RejectOrder(Guid id)
         {
             var _findOrder = await _DbContext.Orders.FindAsync(id);
-            _findOrder.OperationTypeId = Guid.Parse("e7b10ead-1f37-4be8-d4bf-08dd3eaa4594"); // Reddetme için uygun GUID
+            _findOrder.OperationTypeId = Guid.Parse("e7b10ead-1f37-4be8-d4bf-08dd3eaa4594"); 
             await _DbContext.SaveChangesAsync();
             return Json(new
             {

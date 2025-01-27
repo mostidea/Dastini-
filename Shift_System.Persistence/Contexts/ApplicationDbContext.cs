@@ -44,7 +44,6 @@ namespace Shift_System.Persistence.Contexts
         public DbSet<Store> Stores => Set<Store>();
         /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         public DbSet<Notification> Notifications => Set<Notification>();
-        public DbSet<NotificationType> NotificationTypes => Set<NotificationType>();
         /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -132,12 +131,15 @@ namespace Shift_System.Persistence.Contexts
         .WithMany(u => u.Notifications)
         .HasForeignKey(n => n.AppUserId)
         .OnDelete(DeleteBehavior.Cascade); // Kullanıcı silinirse bildirimler silinir 
+                                           /////////////////////////////////////////////////////////////////////////////////
+                                           // Notification ile OperationType arasındaki ilişki
             modelBuilder.Entity<Notification>()
-                .HasOne(n => n.NotificationType)
-                .WithMany(nt => nt.Notifications)
-                .HasForeignKey(n => n.NotificationTypeId)
-                .OnDelete(DeleteBehavior.SetNull); // NotificationType silinirse ilişki null olur
-                                                   ////////////////////////////////////////////////////////////////////////////////// 
+                .HasOne(n => n.OperationType) // Notification, OperationType ile ilişkili
+                .WithMany(ot => ot.Notifications) // OperationType birden fazla Notification'a sahip olabilir
+                .HasForeignKey(n => n.OperationTypeId) // ForeignKey olarak OperationTypeId kullanılıyor
+                .OnDelete(DeleteBehavior.SetNull); // Operation
+             /////////////////////////////////////////////////////////////////////////////////
+             ////////////////////////////////////////////////////////////////////////////////// 
                                                    // Category ve SubCategory arasındaki ilişki
             modelBuilder.Entity<SubCategory>()
                 .HasOne(sc => sc.Category)

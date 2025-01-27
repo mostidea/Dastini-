@@ -31,6 +31,7 @@ namespace Shift_System.Infrastructure.Extensions
                 .AddScoped<IBannerService, BannerService>()
                 .AddScoped<ISliderService, SliderService>()
                .AddScoped<IPaymentCardService, PaymentCardService>()
+               .AddScoped<IOrderService, OrderService>()
             .AddSingleton<EncryptionHelper>();
             ////////////////////////////////////////////////////////////////////////////////
         }
