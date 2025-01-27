@@ -2,6 +2,9 @@
 {
     public static class Messages
     {
+        public const string UserBanRemove = "Kullanıcı Yasağı Başarıyla Kaldırıldı!";
+        public const string OrderConfirmed = "Sipariş Onaylama İşlemi Başarılı!";
+        public const string OrderRejected = "Sipariş Başarıyla Reddedildi!";
         public const string Sms_Sended = "SMS Gönderildi!";
         public const string Login_For_Payment = "Ödeme yapmak için lütfen giriş yapın!";
         public const string Sub_Category_Not_Found = "Alt kategori bulunamadı!";

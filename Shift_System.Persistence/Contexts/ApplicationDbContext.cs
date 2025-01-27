@@ -50,6 +50,13 @@ namespace Shift_System.Persistence.Contexts
         {
             modelBuilder.HasAnnotation("Relational:Collation", "Turkish_CI_AS");
             //////////////////////////////////////////////////////////////////////////////////
+            // Order ve OperationType arasında ilişki tanımlaması
+            modelBuilder.Entity<Order>()
+                .HasOne(o => o.OperationType)
+                .WithMany(ot => ot.Orders)
+                .HasForeignKey(o => o.OperationTypeId)
+                .OnDelete(DeleteBehavior.SetNull); // OperationType silin
+            //////////////////////////////////////////////////////////////////////////////////
             // Store -> Order (One-to-Many)
             modelBuilder.Entity<Order>()
                 .HasOne(o => o.Store)

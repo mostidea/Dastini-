@@ -18,7 +18,7 @@ namespace Shift_System_UI.Controllers
 
         [HttpGet]
         [Authorize(Roles = "SuperAdmin")]
-        //Mağazalar ve mağazalara ait modüllerin görünümü 
+        //Mağazalar ve mağazalara ait modüllerin görünümü
         public async Task<IActionResult> Index()
         {
             var moduleNames = await _DbContext.ModulePackages
@@ -46,8 +46,6 @@ namespace Shift_System_UI.Controllers
             return View(storeViewModels);
         }
 
-
-
         //mağazam bayi anasayfa
         [HttpGet]
         [Authorize(Roles = "SuperAdmin,Admin")]
@@ -62,7 +60,13 @@ namespace Shift_System_UI.Controllers
         public async Task<IActionResult> MyProductsOfStore()
         {
             var _Userid = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            var _data = await _DbContext.ProductStockOfStores.Include(x => x.Store).Include(x => x.Product).ThenInclude(x => x.ProductImages).ToListAsync();
+            var _data = await _DbContext.ProductStockOfStores
+                .Include(x => x.Store)
+                .Include(x => x.Product)
+                    .ThenInclude(x => x.ProductImages)
+                .Include(x => x.Product)
+                    .ThenInclude(x => x.SubCategory)
+                .ToListAsync();
             var _result = _data.Where(x => x.Store.UserId == _Userid);
             return View(_result);
         }

@@ -36,7 +36,7 @@ namespace Shift_System_UI.Controllers
 
         [Authorize(Roles = "SuperAdmin")]
         [HttpGet]
-        public async Task<IActionResult> ProductsById(GetProductsByIdQuery query)
+        public async Task<IActionResult> DetailsById(GetProductsByIdQuery query)
         {
             ViewBag.SubCategoryList = _UnitOfWork.Repository<SubCategory>().Entities.ToList();
             var _result = await _Mediator.Send(query);

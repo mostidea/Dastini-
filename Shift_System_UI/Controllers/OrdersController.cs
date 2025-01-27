@@ -10,7 +10,7 @@ using Shift_System.Persistence.Contexts;
 using Shift_System.Shared.Helpers;
 namespace Shift_System_UI.Controllers
 {
-    [Authorize(Roles = "SuperAdmin,Admin")]
+
     public class OrdersController : Controller
     {
         private readonly ApplicationDbContext _DbContext;
@@ -24,12 +24,13 @@ namespace Shift_System_UI.Controllers
         // burada mağazanın verdiği stok siparişleri listelenecek
         // eğer superadmin ise tüm stok siparişleri görüyor ama bayi ise sadece kendi stok siparişlerini görüyor
         [HttpGet]
+        [Authorize(Roles = "SuperAdmin,Admin")]
         public async Task<IActionResult> Index()
         {
             var _checkSuperAdmin = User.IsInRole("SuperAdmin");
             if (_checkSuperAdmin)
             {
-                var _result = await _DbContext.Orders.Include(x => x.OrderDetails)
+                var _result = await _DbContext.Orders.Include(x => x.OperationType).Include(x => x.OrderDetails)
                     .ThenInclude(od => od.Product).ToListAsync();
                 return View(_result);
             }
@@ -37,7 +38,7 @@ namespace Shift_System_UI.Controllers
             {
                 string _UserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
                 var _findStore = await _DbContext.Stores.FirstOrDefaultAsync(x => x.UserId == _UserId);
-                var _result = await _DbContext.Orders
+                var _result = await _DbContext.Orders.Include(x => x.OperationType)
                     .Include(x => x.OrderDetails)
                     .ThenInclude(od => od.Product)
                     .Where(x => x.StoreId == _findStore.Id)
@@ -49,13 +50,13 @@ namespace Shift_System_UI.Controllers
         //burada ise mağazanın siparişine ait sipariş Detayları modal içerisinde görüntülenir.
         //Eğer o sipariş, mağazaya ait değilse görüntülenmez ama superadmin görebilir.
         [HttpGet]
+        [Authorize(Roles = "SuperAdmin,Admin")]
         public async Task<IActionResult> DetailsById(Guid id)
         {
             var _checkSuperAdmin = User.IsInRole("SuperAdmin");
             if (_checkSuperAdmin)
             {
                 var _findOrder = await _DbContext.Orders.FirstOrDefaultAsync(x => x.Id == id);
-                ViewBag.OrderNumber = "SPRS9999999";
                 var _result = await _DbContext.OrderDetails.Where(x => x.OrderId == _findOrder.Id).Include(x => x.Product).ToListAsync();
                 return View(_result);
             }
@@ -64,7 +65,6 @@ namespace Shift_System_UI.Controllers
                 string _UserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
                 var _findStore = await _DbContext.Stores.FirstOrDefaultAsync(x => x.UserId == _UserId);
                 var _findOrder = await _DbContext.Orders.FirstOrDefaultAsync(x => x.Id == id && x.StoreId == _findStore.Id);
-                ViewBag.OrderNumber = "SPRS9999999";
                 var _result = await _DbContext.OrderDetails.Where(x => x.OrderId == _findOrder.Id).Include(x => x.Product).ToListAsync();
                 return View(_result);
             }
@@ -72,6 +72,7 @@ namespace Shift_System_UI.Controllers
 
         //burada mağazanın stok sipariş kaydı yapılacak.
         [HttpGet]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> AddOrder()
         {
             string _UserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -102,20 +103,15 @@ namespace Shift_System_UI.Controllers
             }
         }
 
-
-
-
+        [Authorize(Roles = "SuperAdmin")]
         [HttpGet]
         public async Task<IActionResult> ConfirmOrder(Guid id)
         {
             var _findOrder = await _DbContext.Orders.FindAsync(id);
-            var _findDetails = await _DbContext.OrderDetails
-        .Where(x => x.OrderId == _findOrder.Id)
-        .ToListAsync();
+            var _findDetails = await _DbContext.OrderDetails.Where(x => x.OrderId == _findOrder.Id).ToListAsync();
             foreach (var detail in _findDetails)
             {
-                var existingStock = await _DbContext.ProductStockOfStores
-    .FirstOrDefaultAsync(x => x.ProductId == detail.ProductId && x.StoreId == _findOrder.StoreId);
+                var existingStock = await _DbContext.ProductStockOfStores.FirstOrDefaultAsync(x => x.ProductId == detail.ProductId && x.StoreId == _findOrder.StoreId);
                 if (existingStock != null)
                 {
                     existingStock.Quantity += detail.Quantity;
@@ -131,10 +127,28 @@ namespace Shift_System_UI.Controllers
                     await _DbContext.AddAsync(_addModel);
                 }
             }
+            _findOrder.OperationTypeId = Guid.Parse("e7b10ead-1f37-4be8-d4bf-08dd3eaa4597");
             await _DbContext.SaveChangesAsync();
-            return Json(true);
+            return Json(new
+            {
+                success = true,
+                message = Messages.OrderConfirmed
+            });
         }
 
+        [Authorize(Roles = "SuperAdmin")]
+        [HttpGet]
+        public async Task<IActionResult> RejectOrder(Guid id)
+        {
+            var _findOrder = await _DbContext.Orders.FindAsync(id);
+            _findOrder.OperationTypeId = Guid.Parse("e7b10ead-1f37-4be8-d4bf-08dd3eaa4594"); // Reddetme için uygun GUID
+            await _DbContext.SaveChangesAsync();
+            return Json(new
+            {
+                success = true,
+                message = Messages.OrderRejected
+            });
+        }
 
 
     }

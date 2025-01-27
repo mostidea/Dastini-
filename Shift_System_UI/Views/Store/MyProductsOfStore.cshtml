@@ -3,75 +3,70 @@
 @model IEnumerable<ProductStockOfStore>
 
 <div class="card shadow-lg rounded-4">
-    <div class="card-header   d-flex justify-content-between align-items-center">
-        <h5 class="card-title mb-0">
-            <i class="fas fa-warehouse"></i>  Stok Ürünler
-        </h5>
-    </div>
-    <div class="card-body">
+	<div class="card-header   d-flex justify-content-between align-items-center">
+		<h5 class="card-title mb-0">
+			<i class="fas fa-warehouse"></i>  Stok Ürünler
+		</h5>
+	</div>
+	<div class="card-body">
 
-        @if (Model != null && Model.Any())
-        {
-            <div class="table-responsive">
-                <table class="table mb-0 checkbox-all" id="datatable_1">
-                    <thead class="table-light">
-                        <tr>
-                            <th style="width: 16px;">
-                                <div class="form-check mb-0">
-                                    <input type="checkbox" class="form-check-input" name="select-all" id="select-all">
-                                </div>
-                            </th>
-                            <th class="ps-0">Product Name</th>
-                            <th>Miktar</th>
-                            <th>Tarih</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var item in Model)
-                        {
-                            var firstImage = item.Product.ProductImages.FirstOrDefault(x => x.ProductId == item.ProductId);
-                            <tr>
-                                <td style="width: 16px;">
-                                    <div class="form-check">
-                                        <input type="checkbox" class="form-check-input" name="check" id="customCheck1">
-                                    </div>
-                                </td>
-                                <td class="ps-0">
-                                    <img src="~/uploads/productImages/@firstImage.ImageUrl" alt="" height="40">
-                                    <p class="d-inline-block align-middle mb-0">
-                                        <a href="ecommerce-order-details.html" class="d-inline-block align-middle mb-0 product-name">Apple Watch</a>
-                                        <br>
-                                        <span class="text-muted font-13">Size-05 (Model 2021)</span>
-                                    </p>
-                                </td>
-                                <td>
-                                    @if (item.Quantity < 15)
-                                    {
-                                        <button class="btn btn-danger  ">@item.Quantity</button> <!-- 15'ten az -->
-                                    }
-                                    else if (item.Quantity > 50)
-                                    {
-                                        <button class="btn btn-success  "> @item.Quantity </button> <!-- 50'den fazla, hiçbir şey gösterme -->
-                                    }
-                                    else
-                                    {
-                                        <button class="btn btn-warning  ">@item.Quantity</button> <!-- 15 ile 50 arasında -->
-                                    }
-                                </td>
-                                <td>  @item.CreatedDate </td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
-            </div>
-        }
-        else
-        {
-            <span class="badge bg-warning">@Messages.Data_Not_Found_TR</span>
-        }
+		@if (Model != null && Model.Any())
+		{
+			<div class="table-responsive">
+				<table class="table dataTable" id="datatable_1">
+					<thead class="table-light">
+						<tr>
+							<th>Görsel </th>
+							<th>Ürün </th>
+							<th>Kategori </th>
+							<th>Miktar</th>
+							<th>Tarih</th>
+							<th>Açıklama</th>
+							<th>Tüm Görseller</th>
+						</tr>
+					</thead>
+					<tbody>
+						@foreach (var item in Model)
+						{
+							var firstImage = item.Product.ProductImages.Where(x => x.Showcase != false && x.ProductId == item.ProductId).FirstOrDefault();
+							<tr>
+								<td>
+									@if (firstImage != null)
+									{
+										<img src="~/uploads/productimages/@firstImage.ImageUrl" width="40" height="40">
+									}
+								</td>
+								<td>  @item.Product.Name </td>
+								<td>  @item.Product.SubCategory.Name  </td>
+								<td>
+									@if (item.Quantity < 15)
+									{
+										<button class="btn btn-danger  ">@item.Quantity</button> <!-- 15'ten az -->
+									}
+									else if (item.Quantity > 50)
+									{
+										<button class="btn btn-success  "> @item.Quantity </button> <!-- 50'den fazla, hiçbir şey gösterme -->
+									}
+									else
+									{
+										<button class="btn btn-warning  ">@item.Quantity</button> <!-- 15 ile 50 arasında -->
+									}
+								</td>
+								<td>  @item.CreatedDate </td>
+								<td>  @item.Product.Description </td>
+								<td> <button class="btn btn-info" type="button">Detay</button>  </td>
+							</tr>
+						}
+					</tbody>
+				</table>
+			</div>
+		}
+		else
+		{
+			<span style="font-size:medium" class="badge bg-warning">@Messages.Data_Not_Found_TR</span>
+		}
 
-
-        @* 	<div class="table-responsive">
+		@* 	<div class="table-responsive">
         <table class="table dataTable checkbox-all" id="datatable_2">
         <thead>
         <tr>
@@ -117,11 +112,11 @@
         *@
 
 
-    </div>
+	</div>
 </div>
 
 @section Scripts {
-    <script type="text/javascript">
+	<script type="text/javascript">
 
-    </script>
+	</script>
 } 

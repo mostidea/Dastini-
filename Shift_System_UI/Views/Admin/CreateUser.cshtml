@@ -3,139 +3,125 @@
 @using Shift_System.Shared.Helpers
 
 <div class="card shadow-lg rounded-4">
-    <div class="card-header d-flex justify-content-between align-items-center">
-        <h5 class="card-title mb-0">  <i class="fas fa-user-plus"></i> Kullanıcı Oluşturma Formu  </h5>
-    </div>
+	<div class="card-header d-flex justify-content-between align-items-center">
+		<h5 class="card-title mb-0">  <i class="fas fa-user-plus"></i> Kullanıcı Oluşturma Formu  </h5>
+	</div>
 
-    <div class="card-body">
+	<div class="card-body">
 
-        <form id="createUserForm">
-            <div class="row">
-                <!-- Kullanıcı Adı -->
-                <div class="col-md-4 mb-3">
-                    <label for="Username" class="form-label"> Kullanıcı Adı </label>
-                    <input type="text" name="Username" id="Username" class="form-control" placeholder="Kullanıcı Adı" required />
-                </div>
+		<form id="createUserForm">
+			<div class="row">
+				<!-- Kullanıcı Adı -->
+				<div class="col-md-4 mb-3">
+					<label for="Username" class="form-label"> Kullanıcı Adı </label>
+					<input type="text" name="Username" id="Username" class="form-control" placeholder="Kullanıcı Adı" required />
+				</div>
 
-                <!-- Ad Soyad -->
-                <div class="col-md-4 mb-3">
-                    <label for="FullName" class="form-label"> Ad Soyad </label>
-                    <input type="text" name="FullName" id="FullName" class="form-control" placeholder="Ad Soyad" required />
-                </div>
+				<!-- Ad Soyad -->
+				<div class="col-md-4 mb-3">
+					<label for="FullName" class="form-label"> Ad Soyad </label>
+					<input type="text" name="FullName" id="FullName" class="form-control" placeholder="Ad Soyad" required />
+				</div>
 
-                <!-- E-posta -->
-                <div class="col-md-4 mb-3">
-                    <label for="Email" class="form-label"> E-posta </label>
-                    <input type="email" name="Email" id="Email" class="form-control" placeholder="E-posta" required />
-                </div>
-            </div>
+				<!-- E-posta -->
+				<div class="col-md-4 mb-3">
+					<label for="Email" class="form-label"> E-posta </label>
+					<input type="email" name="Email" id="Email" class="form-control" placeholder="E-posta" required />
+				</div>
+			</div>
 
-            <div class="row">
-                <!-- Şifre -->
-                <div class="col-md-4 mb-3">
-                    <label for="Password" class="form-label"> Şifre </label>
-                    <input type="password" name="Password" id="Password" class="form-control" placeholder="Şifre" required />
-                </div>
+			<div class="row">
+				<!-- Şifre -->
+				<div class="col-md-4 mb-3">
+					<label for="Password" class="form-label"> Şifre </label>
+					<input type="password" name="Password" id="Password" class="form-control" placeholder="Şifre" required />
+				</div>
 
-                <!-- Cep Telefonu -->
-                <div class="col-md-4 mb-3">
-                    <label for="PhoneNumber" class="form-label">Cep Telefonu</label>
-                    <input type="text" name="PhoneNumber" id="PhoneNumber" class="form-control" placeholder="Cep Telefonu" required />
-                </div>
+				<!-- Cep Telefonu -->
+				<div class="col-md-4 mb-3">
+					<label for="PhoneNumber" class="form-label">Cep Telefonu</label>
+					<input type="text" name="PhoneNumber" id="PhoneNumber" class="form-control" placeholder="Cep Telefonu" required />
+				</div>
 
-                <!-- Rol Seçimi -->
-                <div class="col-md-4 mb-3">
-                    <label for="RoleName" class="form-label">Rol Seçin</label>
-                    @if (Model.Roles != null && Model.Roles.Any())
-                    {
-                        <select name="RoleName" id="RoleName" class="form-control">
-                            <option value="">Rol Seçin</option>
+				<!-- Rol Seçimi -->
+				<div class="col-md-4 mb-3">
+					<label for="RoleName" class="form-label">Rol Seçin</label>
+					@if (Model.Roles != null && Model.Roles.Any())
+					{
+						<select name="RoleName" id="RoleName" class="form-control">
+							<option value="">Rol Seçin</option>
+							@foreach (var role in Model.Roles)
+							{
+								<option value="@role.Name">@role.Name</option>
+							}
+						</select>
+					}
+					else
+					{
+						<p class="text-danger"> @Messages.Role_Not_Found_TR</p>
+					}
+				</div>
+			</div>
 
-                            @foreach (var role in Model.Roles)
-                            {
-                                if (ViewBag.IsSuperAdmin)
-                                {
-                                    // Tüm rollerin listelenmesi
-                                    <option value="@role.Name">@role.Name</option>
-                                }
-                                else
-                                {
-                                    // "Admin" ve "SuperAdmin" rolleri listeleme dışı bırakılıyor
-                                    if (role.Name != "Admin" && role.Name != "SuperAdmin")
-                                    {
-                                        <option value="@role.Name">@role.Name</option>
-                                    }
-                                }
-                            }
+			<hr />
+			<div class="row">
+				<div class="col-md-3 mb-3">
+					<label for="StorePhone" class="form-label">   Bu kullanıcı bir mağaza mı?  </label>
+					<select required class="form-control" id="IsStore" name="IsStore">
+						<option>Seçim Yapınız</option>
+						<option value="true">Evet</option>
+						<option value="false">Hayır</option>
+					</select>
+				</div>
+			</div>
 
-                        </select>
-                    }
-                    else
-                    {
-                        <p class="text-danger"> @Messages.Role_Not_Found_TR</p>
-                    }
-                </div>
-            </div>
+			<div id="storeDetails" style="display: none;">
+				<div class="row">
+					<div class="col-md-4 mb-3">
+						<label for="StorePhone" class="form-label">Mağaza Telefon No</label>
+						<input type="text" name="StorePhone" id="StorePhone" class="form-control" />
+					</div>
+					<div class="col-md-4 mb-3">
+						<label for="StoreName" class="form-label">Mağaza Adı</label>
+						<input type="text" name="StoreName" class="form-control" />
+					</div>
+					<div class="col-md-4 mb-3">
+						<label for="City" class="form-label">İl</label>
+						<input type="text" name="City" class="form-control" />
+					</div>
+					<div class="col-md-4 mb-3">
+						<label for="Address" class="form-label">Adres</label>
+						<input type="text" name="Address" class="form-control" />
+					</div>
+					<div class="col-md-4 mb-3">
+						<label for="PostalCode" class="form-label">Posta Kodu</label>
+						<input type="text" name="PostalCode" class="form-control" />
+					</div>
+					<div class="col-md-4 mb-3">
+						<label for="TaxOffice" class="form-label">Vergi Dairesi</label>
+						<input type="text" name="TaxOffice" class="form-control" />
+					</div>
+					<div class="col-md-4 mb-3">
+						<label for="TaxNumber" class="form-label">Vergi Numarası</label>
+						<input type="text" name="TaxNumber" class="form-control" />
+					</div>
+				</div>
+			</div>
 
-            <hr />
-            <div class="row">
-                <div class="col-md-3 mb-3">
-                    <label for="StorePhone" class="form-label">   Bu kullanıcı bir mağaza mı?  </label>
-                    <select required class="form-control" id="IsStore" name="IsStore">
-                        <option>Seçim Yapınız</option>
-                        <option value="true">Evet</option>
-                        <option value="false">Hayır</option>
-                    </select>
-                </div>
-            </div>
+			<div class="row">
+				<div class="d-flex justify-content-end">
+					<button type="button" id="submitButton" class="btn btn-info">
+						<span class="btn-label">
+							<i class="fas fa-user-plus"></i>
+						</span>  Kullanıcı Oluştur
+					</button>
+				</div>
+			</div>
 
-            <div id="storeDetails" style="display: none;">
-                <div class="row">
-                    <div class="col-md-4 mb-3">
-                        <label for="StorePhone" class="form-label">Mağaza Telefon No</label>
-                        <input type="text" name="StorePhone" id="StorePhone" class="form-control" />
-                    </div>
-                    <div class="col-md-4 mb-3">
-                        <label for="StoreName" class="form-label">Mağaza Adı</label>
-                        <input type="text" name="StoreName" class="form-control" />
-                    </div>
-                    <div class="col-md-4 mb-3">
-                        <label for="City" class="form-label">İl</label>
-                        <input type="text" name="City" class="form-control" />
-                    </div>
-                    <div class="col-md-4 mb-3">
-                        <label for="Address" class="form-label">Adres</label>
-                        <input type="text" name="Address" class="form-control" />
-                    </div>
-                    <div class="col-md-4 mb-3">
-                        <label for="PostalCode" class="form-label">Posta Kodu</label>
-                        <input type="text" name="PostalCode" class="form-control" />
-                    </div>
-                    <div class="col-md-4 mb-3">
-                        <label for="TaxOffice" class="form-label">Vergi Dairesi</label>
-                        <input type="text" name="TaxOffice" class="form-control" />
-                    </div>
-                    <div class="col-md-4 mb-3">
-                        <label for="TaxNumber" class="form-label">Vergi Numarası</label>
-                        <input type="text" name="TaxNumber" class="form-control" />
-                    </div>
-                </div>
-            </div>
-
-            <div class="row">
-                <div class="d-flex justify-content-end">
-                    <button type="button" id="submitButton" class="btn btn-info">
-                        <span class="btn-label">
-                            <i class="fas fa-user-plus"></i>
-                        </span>  Kullanıcı Oluştur
-                    </button>
-                </div>
-            </div>
-
-        </form>
-    </div>
+		</form>
+	</div>
 </div>
 
 @section Scripts {
-    <script src="~/js/admin/createuser.js"></script>
+	<script src="~/js/admin/createuser.js"></script>
 }

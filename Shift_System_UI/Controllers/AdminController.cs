@@ -1,9 +1,7 @@
-﻿using System.Security.AccessControl;
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Newtonsoft.Json.Linq;
 using Shift_System.Application.DTOs.Email;
 using Shift_System.Application.Interfaces;
 using Shift_System.Domain.Entities.Models;
@@ -56,9 +54,6 @@ namespace Shift_System_UI.Controllers
             var model = await _RoleAssignmentService.GetRoleAssignmentViewModelAsync(superAdminUserName);
             return View(model);
         }
-
-
-
 
         [HttpGet]
         public JsonResult GetAdminUsers()
@@ -279,9 +274,9 @@ namespace Shift_System_UI.Controllers
                 TempData["Message"] = Messages.Role_Not_Found_TR;
                 return RedirectToAction("Page");
             }
-            var isNormalAdmin = await _userManager.GetUserAsync(User);
-            bool isUserInRole = await _userManager.IsInRoleAsync(isNormalAdmin, "SuperAdmin");
-            ViewBag.IsSuperAdmin = isUserInRole;
+            // var isNormalAdmin = await _userManager.GetUserAsync(User);
+            //   bool isUserInRole = await _userManager.IsInRoleAsync(isNormalAdmin, "SuperAdmin");
+            // ViewBag.IsSuperAdmin = isUserInRole;
             var model = new CreateUserViewModel
             {
                 Roles = roles
@@ -349,20 +344,11 @@ namespace Shift_System_UI.Controllers
         [HttpPost]
         public async Task<IActionResult> UnlockUser(string userId)
         {
-            if (string.IsNullOrEmpty(userId))
-                return Json(new { succeeded = false, message = "Kullanıcı ID bulunamadı." });
-
             var user = await _userManager.FindByIdAsync(userId);
-            if (user == null)
-                return Json(new { succeeded = false, message = "Kullanıcı bulunamadı." });
-
             user.LockoutEnd = null;
-
-            // DbContext ile güncelleme
             _DbContext.Users.Update(user);
             await _DbContext.SaveChangesAsync();
-
-            return Json(new { succeeded = true, message = "Kullanıcının yasağı başarıyla kaldırıldı." });
+            return Json(new { succeeded = true, message = Messages.UserBanRemove });
         }
 
     }

@@ -8,84 +8,120 @@
 @inject UserManager<AppUser> UserManager
 
 @{
-    // Giriş yapan kullanıcının kimlik doğrulamasını kontrol edin
-    var user = await UserManager.GetUserAsync(User); // Kullanıcıyı al
-    string fullname = "";
-    string usermail = "";
-    string picturepath = "";
-    List<string> roles = new List<string>();
-    bool isSuperAdmin = false;
-    bool isAdmin = false;
+	// Giriş yapan kullanıcının kimlik doğrulamasını kontrol edin
+	var user = await UserManager.GetUserAsync(User); // Kullanıcıyı al
+	string fullname = "";
+	string usermail = "";
+	string picturepath = "";
+	List<string> roles = new List<string>();
+	bool isSuperAdmin = false;
+	bool isAdmin = false;
 
-    if (user != null) // Eğer kullanıcı null değilse
-    {
-        fullname = user.FullName;
-        usermail = user.Email;
-        picturepath = user.Picture;
-        roles = (await UserManager.GetRolesAsync(user)).ToList(); // Rolleri al
-        isAdmin = roles.Contains("Admin");
-        isSuperAdmin = roles.Contains("SuperAdmin");
-    }
+	if (user != null) // Eğer kullanıcı null değilse
+	{
+		fullname = user.FullName;
+		usermail = user.Email;
+		picturepath = user.Picture;
+		roles = (await UserManager.GetRolesAsync(user)).ToList(); // Rolleri al
+		isAdmin = roles.Contains("Admin");
+		isSuperAdmin = roles.Contains("SuperAdmin");
+	}
 }
 
 <div class="card shadow-lg rounded-4">
-    <div class="card-header d-flex justify-content-between align-items-center">
-        <h5 class="card-title mb-0">
-            <i class="fas fa-boxes"></i> Stok Siparişleri
-        </h5>
-    </div>
+	<div class="card-header d-flex justify-content-between align-items-center">
+		<h5 class="card-title mb-0">
+			<i class="fas fa-boxes"></i> Stok Siparişleri
+		</h5>
+	</div>
 
-    <div class="card-body">
+	<div class="card-body">
 
-        @if (Model != null && Model.Any())
-        {
-            <div class="table-responsive">
-                <table class="table dataTable" id="datatable_2">
-                    <thead>
-                        <tr style="font:black" class="text-black">
-                            <th>Sipariş No</th>
-                            <th>Toplam Fiyat</th>
-                            <th>Durum</th>
-                            <th>Tarihi </th> @if (isSuperAdmin)
-                            {
-                                <th>Admin Onay </th>
-                            }
-                            <th>Açıklama</th>
-                            <th>İşlemler</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var item in Model)
-                        {
-                            <tr>
-                                <td>@item.OrderNumber  </td>
-                                <td>@item.TotalPrice.ToString("C")</td>
-                                <td>
-                                    <button class="btn btn-primary btn-sm"> Tamamlandı </button>
-                                </td>
-                                <td>@item.CreatedDate.Value.ToString("dd/MM/yyyy")</td>
-                                @if (isSuperAdmin)
-                                {
-                                    <td> <a href="/Orders/ConfirmOrder/@item.Id" class="btn btn-sm btn-info"> <i class="fas fa-check"> </i>  Onayla </a> </td>
-                                }
-                                <td>@item.Description</td>
-                                <td>
+		@if (Model != null && Model.Any())
+		{
+			<div class="table-responsive">
+				<table class="table dataTable " id="datatable_2">
+					<thead>
+						<tr>
+							<th>Sipariş No</th>
+							<th>Toplam Fiyat</th>
+							<th>Durum</th>
+							<th>Tarihi </th>
+							<th>Açıklama</th>
+							@if (isSuperAdmin)
+							{
+								<th>Admin Onay</th>
+							}
+							<th>İşlemler</th>
+						</tr>
+					</thead>
+					<tbody>
+						@foreach (var item in Model)
+						{
+							<tr>
+								<td>@item.OrderNumber</td>
+								<td>@item.TotalPrice.ToString("C")</td>
+								<td>
+									@if (item.OperationType.Name == "Sipariş Tamamlandı")
+									{
+										<button class="btn btn-sm btn-success"> @item.OperationType.Name </button>
+									}
+									else if (item.OperationType.Name == "Reddedildi")
+									{
+										<button class="btn btn-sm btn-danger"> @item.OperationType.Name </button>
+									}
+									else if (item.OperationType.Name == "Beklemede")
+									{
+										<button class="btn btn-sm btn-warning"> @item.OperationType.Name </button>
+									}
+									else
+									{
+										<button class="btn btn-sm btn-info"> @item.OperationType.Name </button>
+									}
+								</td>
+								<td>@item.CreatedDate.Value.ToString("dd/MM/yyyy")</td>
+								<td>@item.Description</td>
+								@if (isSuperAdmin)
+								{
+									<td>
+										@if (item.OperationType.Name == "Beklemede")
+										{
+											<button onclick="confirmOrder(this)" data-url="/Orders/ConfirmOrder/@item.Id" class="btn btn-sm btn-success">
+												<i class="fas fa-check"></i> Onayla
+											</button>
+											<button onclick="rejectOrder(this)" data-url="/Orders/RejectOrder/@item.Id" class="btn btn-sm btn-danger">
+												<i class="fas fa-times"></i> Reddet
+											</button>
+										}
+										else if (item.OperationType.Name != "Sipariş Tamamlandı" && item.OperationType.Name != "Reddedildi")
+										{
+											<a href="/Orders/ConfirmOrder/@item.Id" class="btn btn-sm btn-success">
+												<i class="fas fa-check"></i> Onayla
+											</a>
+										}
+									</td>
+								}
+								<td>
+									<a href="/Orders/DetailsById/@item.Id" class="btn btn-sm btn-info">
+										<i class="fas fa-edit"></i> Detay
+									</a>
+								</td>
+							</tr>
 
-                                    <a href="/Orders/DetailsById/@item.Id" class="btn btn-sm btn-info"> <i class="fas fa-edit"> </i>  </a>
-                                    <a class="btn btn-danger btn-sm"> <i class="fas fa-trash"> </i>  </a>
+						}
+					</tbody>
+				</table>
+			</div>
 
-                                </td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
-            </div>
-
-        }
-        else
-        {
-            <span class="badge bg-warning">  @Messages.Data_Not_Found_TR  </span>
-        }
-    </div>
+		}
+		else
+		{
+			<span style="font-size:medium" class="badge bg-warning">  @Messages.Data_Not_Found_TR  </span>
+		}
+	</div>
 </div>
 
+
+@section Scripts {
+	<script src="~/js/orders/index.js"></script>
+}
