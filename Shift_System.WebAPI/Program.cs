@@ -1,3 +1,5 @@
+using FirebaseAdmin;
+using Google.Apis.Auth.OAuth2;
 using Microsoft.OpenApi.Models;
 using Shift_System.Application.Extensions;
 using Shift_System.Application.Interfaces;
@@ -6,6 +8,11 @@ using Shift_System.Infrastructure.Services;
 using Shift_System.Persistence.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
+
+FirebaseApp.Create(new AppOptions()
+{
+    Credential = GoogleCredential.FromFile(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "dastini-7db4b-firebase-adminsdk-4t72b-df496ffc53.json")),
+});
 
 // CORS yapýlandýrmasý
 builder.Services.AddCors(options =>
