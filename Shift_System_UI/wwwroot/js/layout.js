@@ -116,60 +116,92 @@ $("#apiBtn").click(function () {
     });
 });
 
+
+
+
+
 $(document).ready(function () {
-
     const connection = new signalR.HubConnectionBuilder()
-        .withUrl("/notificationHub")
-        .build();
-
+        .withUrl("/notificationHub").build();
     connection.on("ReceiveNotification", function (message) {
-        //Swal.fire(message, "", "warning"); // Kullanıcıya bildirimi göster
-        Swal.fire("Yeni Bildirim!", message, "warning").then(() => { window.location.reload(); });
+        // Yeni bildirimi `notification` div'ine ekle ve yanıp sönmesi için sınıf ekle
+        const notificationDiv = $(".notification");
+        notificationDiv.html(`
+            <div style="font-size:medium;" class="alert alert-warning shadow-sm border-theme-white-2 blink" role="alert">
+                <div class="d-inline-flex justify-content-center align-items-center thumb-md bg-warning rounded-circle mx-auto me-1">
+                    <i class="fas fa-bell align-self-center mb-0 text-white"></i>
+                </div>
+                <strong>Yeni Bildirim!</strong> <br /> <br /> ${message}
+            </div>
+        `);
+        // 5 saniye sonra yanıp sönme efektini kaldır
+        setTimeout(() => {
+            notificationDiv.find(".blink").removeClass("blink");
+        }, 999999);
     });
 
-    connection.start()
-        .then(() => console.log("SignalR bağlantısı kuruldu."))
+    connection.start().then(() => console.log("SignalR bağlantısı kuruldu."))
         .catch(err => console.error("SignalR bağlantı hatası:", err.toString()));
-
-    //// Sayfa yüklendiğinde AJAX isteği yap
-    //$.ajax({
-    //    type: "GET",
-    //    url: "/Auth/ApiConnectionStatus", // API metoduna istek
-    //    success: function (response) {
-    //        if (response.success) {
-    //            // JWT Token mevcutsa, menü öğesini "Bağlanıldı" olarak değiştir ve check ikonu ekle
-    //            $("#apiBtn")
-    //                .html('<i class="fas fa-check"></i><p>Servis Bağlantısı : Bağlı</p>')
-    //                .removeAttr('href') // Bağlantıyı kaldır
-    //                .css('cursor', 'default') // Farenin üzerine gelince göstergeyi değiştir
-    //                .off('click'); // Tıklama olayını kaldır
-    //        } else {
-    //            // JWT Token yoksa, menü öğesi "Servise Bağlan" olarak kalır
-    //            $("#apiBtn")
-    //                .html('<i class="fas fa-link"></i><p>Servise Bağlan</p><span class="badge badge-secondary">1</span>')
-    //                .attr('href', '#') // Bağlantıyı tekrar ekle
-    //                .css('cursor', 'pointer'); // Farenin üzerine gelince göstergeyi değiştir
-    //        }
-    //    },
-    //    error: function () {
-    //        // AJAX hatası durumunda menü öğesi "Servise Bağlan" olarak kalır
-    //        $("#apiBtn")
-    //            .html('<i class="fas fa-link"></i><p>Servise Bağlan</p><span class="badge badge-secondary">1</span>')
-    //            .attr('href', '#') // Bağlantıyı tekrar ekle
-    //            .css('cursor', 'pointer'); // Farenin üzerine gelince göstergeyi değiştir
-    //    }
-    //});
-    //$(".changeSideBarColor").on("click", function () {
-    //    if ($(this).attr("data-color") == "default") {
-    //        $(".sidebar").removeAttr("data-background-color");
-    //    } else {
-    //        $(".sidebar").attr("data-background-color", $(this).attr("data-color"));
-    //    }
-    //    $(this).parent().find(".changeSideBarColor").removeClass("selected");
-    //    $(this).addClass("selected");
-    //    layoutsColors();
-    //    getCheckmark();
-    //});
 });
+
+
+
+
+//$(document).ready(function () {
+
+//    //const connection = new signalR.HubConnectionBuilder()
+//    //    .withUrl("/notificationHub")
+//    //    .build();
+
+//    //connection.on("ReceiveNotification", function (message) {
+//    //    //Swal.fire(message, "", "warning"); // Kullanıcıya bildirimi göster
+//    //    Swal.fire("Yeni Bildirim!", message, "warning").then(() => { window.location.reload(); });
+//    //});
+
+//    //connection.start()
+//    //    .then(() => console.log("SignalR bağlantısı kuruldu."))
+//    //    .catch(err => console.error("SignalR bağlantı hatası:", err.toString()));
+//    /////////////////////////
+
+//    //// Sayfa yüklendiğinde AJAX isteği yap
+//    //$.ajax({
+//    //    type: "GET",
+//    //    url: "/Auth/ApiConnectionStatus", // API metoduna istek
+//    //    success: function (response) {
+//    //        if (response.success) {
+//    //            // JWT Token mevcutsa, menü öğesini "Bağlanıldı" olarak değiştir ve check ikonu ekle
+//    //            $("#apiBtn")
+//    //                .html('<i class="fas fa-check"></i><p>Servis Bağlantısı : Bağlı</p>')
+//    //                .removeAttr('href') // Bağlantıyı kaldır
+//    //                .css('cursor', 'default') // Farenin üzerine gelince göstergeyi değiştir
+//    //                .off('click'); // Tıklama olayını kaldır
+//    //        } else {
+//    //            // JWT Token yoksa, menü öğesi "Servise Bağlan" olarak kalır
+//    //            $("#apiBtn")
+//    //                .html('<i class="fas fa-link"></i><p>Servise Bağlan</p><span class="badge badge-secondary">1</span>')
+//    //                .attr('href', '#') // Bağlantıyı tekrar ekle
+//    //                .css('cursor', 'pointer'); // Farenin üzerine gelince göstergeyi değiştir
+//    //        }
+//    //    },
+//    //    error: function () {
+//    //        // AJAX hatası durumunda menü öğesi "Servise Bağlan" olarak kalır
+//    //        $("#apiBtn")
+//    //            .html('<i class="fas fa-link"></i><p>Servise Bağlan</p><span class="badge badge-secondary">1</span>')
+//    //            .attr('href', '#') // Bağlantıyı tekrar ekle
+//    //            .css('cursor', 'pointer'); // Farenin üzerine gelince göstergeyi değiştir
+//    //    }
+//    //});
+//    //$(".changeSideBarColor").on("click", function () {
+//    //    if ($(this).attr("data-color") == "default") {
+//    //        $(".sidebar").removeAttr("data-background-color");
+//    //    } else {
+//    //        $(".sidebar").attr("data-background-color", $(this).attr("data-color"));
+//    //    }
+//    //    $(this).parent().find(".changeSideBarColor").removeClass("selected");
+//    //    $(this).addClass("selected");
+//    //    layoutsColors();
+//    //    getCheckmark();
+//    //});
+//});
 //document.addEventListener("DOMContentLoaded", function () {
 //});
