@@ -5,6 +5,7 @@ namespace Shift_System.Domain.Entities.Tables
     public class Order : BaseAuditableEntity
     {
         public decimal TotalPrice { get; set; }
+        public string? RejectedAnswer { get; set; }
 
         public string? OrderNumber { get; set; }
         public bool? IsPaid { get; set; }

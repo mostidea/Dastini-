@@ -1,6 +1,5 @@
 ﻿using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.OpenApi.Models;
 using Shift_System.Application.Repositories;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Shared.Helpers;
@@ -14,14 +13,12 @@ namespace Shift_System.Application.Interfaces
     public class OrderService : IOrderService
     {
         private readonly IUnitOfWork _unitOfWork;
-        private readonly INotificationService _NotificationService;
-        private readonly IHubContext<NotificationHub> _hubContext;
+        private readonly IHubContext<NotificationHub> _HubContext;
 
-        public OrderService(IUnitOfWork unitOfWork, IHubContext<NotificationHub> hubContext, INotificationService notificationService)
+        public OrderService(IUnitOfWork unitOfWork, IHubContext<NotificationHub> hubContext)
         {
             _unitOfWork = unitOfWork;
-            _hubContext = hubContext;
-            _NotificationService = notificationService;
+            _HubContext = hubContext;
         }
 
         public async Task<Result<Guid>> ConfirmOrder(Guid orderId)
@@ -54,19 +51,19 @@ namespace Shift_System.Application.Interfaces
                 }
             }
             _findOrder.OperationTypeId = Guid.Parse("e7b10ead-1f37-4be8-d4bf-08dd3eaa4597");
-
             var storeOwnerId = await _unitOfWork.Repository<Store>().Entities.Where(x => x.Id == _findOrder.StoreId)
-                .Select(x => x.UserId).FirstOrDefaultAsync();
+    .Select(x => x.UserId).FirstOrDefaultAsync();
+            string _MessageCompare = _findOrder.OrderNumber + " numaralı " + Messages.OrderConfirmNotification;
             var _notifiDto = new Notification
             {
-                Description = _findOrder.OrderNumber + " numaralı " + Messages.OrderConfirmNotification,
+                Description = _MessageCompare,
                 AppUserId = Guid.Parse(storeOwnerId).ToString(),
                 OperationTypeId = Guid.Parse("e7b10ead-1f37-4be8-d4bf-08dd3eaa4597"),
             };
             await _unitOfWork.Repository<Notification>().AddAsync(_notifiDto);
             await _unitOfWork.Save(new CancellationToken());
             //burada anlık bildirim gönderiyoruz UserId bazlı, (SignalR) ve kaydedilecek
-            await _hubContext.Clients.User(storeOwnerId).SendAsync("ReceiveNotification", _findOrder.OrderNumber + " numaralı " + Messages.OrderConfirmNotification);
+            await _HubContext.Clients.User(storeOwnerId).SendAsync("ReceiveNotification", _MessageCompare);
             return await Result<Guid>.SuccessAsync(_findOrder.Id, Messages.OrderConfirmed);
         }
 

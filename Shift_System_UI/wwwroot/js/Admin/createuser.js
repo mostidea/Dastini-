@@ -13,14 +13,20 @@
             $('#storeDetails').hide();
         }
     }
+
     toggleStoreDetails($('#IsStore').val());
     $('#IsStore').on('change', function () {
         toggleStoreDetails($(this).val());
     });
+
     $('#submitButton').on('click', function (e) {
         e.preventDefault();
+
         var isStore = $('#IsStore').val();
+        var selectedRole = $('#RoleName').val();
         var isValid = true;
+
+        // Mağaza seçimi yapıldıysa gerekli alanların kontrolü
         if (isStore === 'true') {
             $('#storeDetails input').each(function () {
                 if (!$(this).val()) {
@@ -30,11 +36,22 @@
                     $(this).removeClass('is-invalid');
                 }
             });
+
+            // Mağaza seçildi ama rol "Admin" değilse uyarı
+            if (selectedRole.toLowerCase() !== 'admin') {
+                isValid = false;
+                Swal.fire("Uyarı", "Mağaza için kullanıcı oluştururken rol seçimi 'Admin' olmalıdır.", "warning");
+                return;
+            }
         }
+
+        // Genel form doğrulama
         if (!isValid) {
-            Swal.fire("Uyarı", "Lütfen Kontrol Ediniz", "warning");
+            Swal.fire("Uyarı", "Lütfen eksik alanları doldurun.", "warning");
             return;
         }
+
+        // Form verilerini al ve gönder
         var formData = $('#createUserForm').serialize();
         $.ajax({
             url: '/Admin/CreateUser',
@@ -42,13 +59,15 @@
             data: formData,
             success: function (response) {
                 if (response.success) {
-                    Swal.fire("Bilgi", response.message, "success");
+                    Swal.fire("Bilgi", response.message, "success").then(() => {
+                        window.location.reload();
+                    });
                 } else {
                     Swal.fire("Uyarı", response.message, "warning");
                 }
             },
             error: function () {
-                Swal.fire("Hata", response.message, "error");
+                Swal.fire("Hata", "Bir sorun oluştu, lütfen tekrar deneyin.", "error");
             }
         });
     });

@@ -21,13 +21,8 @@ namespace Shift_System_UI.Controllers
         //Mağazalar ve mağazalara ait modüllerin görünümü
         public async Task<IActionResult> Index()
         {
-            var moduleNames = await _DbContext.ModulePackages
-                .Select(mp => mp.Name)
-                .ToListAsync();
-            var stores = await _DbContext.Stores
-    .Include(s => s.ModuleOfStores)
-    .ThenInclude(mos => mos.ModulePackage)
-    .ToListAsync();
+            var moduleNames = await _DbContext.ModulePackages.Select(mp => mp.Name).ToListAsync();
+            var stores = await _DbContext.Stores.Include(s => s.ModuleOfStores).ThenInclude(mos => mos.ModulePackage).ToListAsync();
             var storeViewModels = stores.Select(store => new StoreModuleViewModel
             {
                 Id = store.Id,
@@ -60,13 +55,8 @@ namespace Shift_System_UI.Controllers
         public async Task<IActionResult> MyProductsOfStore()
         {
             var _Userid = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            var _data = await _DbContext.ProductStockOfStores
-                .Include(x => x.Store)
-                .Include(x => x.Product)
-                    .ThenInclude(x => x.ProductImages)
-                .Include(x => x.Product)
-                    .ThenInclude(x => x.SubCategory)
-                .ToListAsync();
+            var _data = await _DbContext.ProductStockOfStores.Include(x => x.Store).Include(x => x.Product)
+                    .ThenInclude(x => x.ProductImages).Include(x => x.Product).ThenInclude(x => x.SubCategory).ToListAsync();
             var _result = _data.Where(x => x.Store.UserId == _Userid);
             return View(_result);
         }
@@ -92,10 +82,9 @@ namespace Shift_System_UI.Controllers
             return View(_findsubs);
         }
 
+
     }
 }
-
-
 
 //Not: İçindekiler
 //Giriş yapan admine ait abonelikler ve mağaza bilgileri ve değişikiklik talepleri

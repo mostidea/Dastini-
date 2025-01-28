@@ -1,5 +1,3 @@
-using FirebaseAdmin;
-using Google.Apis.Auth.OAuth2;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc.Authorization;
 using Shift_System.Application;
@@ -10,14 +8,7 @@ using Shift_System.Persistence.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
-FirebaseApp.Create(new AppOptions()
-{
-    Credential = GoogleCredential.FromFile(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "dastini-7db4b-firebase-adminsdk-4t72b-df496ffc53.json")),
-});
-
 builder.Services.AddSignalR();
-// Kullanýcý ID'lerini SignalR için baðlama saðlayýcý
-//builder.Services.AddSingleton<IUserIdProvider, NameUserIdProvider>();
 
 // IHttpContextAccessor ekleyin
 builder.Services.AddHttpContextAccessor();
@@ -25,7 +16,7 @@ builder.Services.AddHttpContextAccessor();
 // HttpClient servisini ekleyin
 builder.Services.AddHttpClient("ApiClient", client =>
 {
-    client.BaseAddress = new Uri(builder.Configuration["TokenOptions:BaseApiUrl"]); // API'nin temel adresini buraya yazýn
+    client.BaseAddress = new Uri(builder.Configuration["TokenOptions:BaseApiUrl"]);  // API'nin temel adresini buraya yazýn
     client.DefaultRequestHeaders.Add("Accept", "application/json");
 
     // Örneðin, burada Bearer token'ý da ekleyebilirsiniz, ancak token dinamik olarak deðiþeceði için

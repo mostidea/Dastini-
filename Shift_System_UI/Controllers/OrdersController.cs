@@ -2,10 +2,13 @@
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;
+using Shift_System.Application;
 using Shift_System.Application.Features.Orders;
 using Shift_System.Application.Interfaces;
 using Shift_System.Domain.Entities.Models;
+using Shift_System.Domain.Entities.Tables;
 using Shift_System.Persistence.Contexts;
 using Shift_System.Shared.Helpers;
 
@@ -15,12 +18,14 @@ namespace Shift_System_UI.Controllers
     {
         private readonly IOrderService _OrderService;
         private readonly ApplicationDbContext _DbContext;
+        private readonly IHubContext<NotificationHub> _HubContext;
         private readonly IMediator _Mediator;
-        public OrdersController(IMediator mediator, ApplicationDbContext dbContext, IOrderService orderService)
+        public OrdersController(IMediator mediator, ApplicationDbContext dbContext, IOrderService orderService, IHubContext<NotificationHub> hubContext)
         {
             _Mediator = mediator;
             _DbContext = dbContext;
             _OrderService = orderService;
+            _HubContext = hubContext;
         }
 
         // burada mağazanın verdiği stok siparişleri listelenecek
@@ -113,17 +118,22 @@ namespace Shift_System_UI.Controllers
 
         [Authorize(Roles = "SuperAdmin")]
         [HttpGet]
-        public async Task<IActionResult> RejectOrder(Guid id)
+        public async Task<IActionResult> RejectOrder(Guid id, string rejectedAnswer)
         {
             var _findOrder = await _DbContext.Orders.FindAsync(id);
-            _findOrder.OperationTypeId = Guid.Parse("e7b10ead-1f37-4be8-d4bf-08dd3eaa4594");
-            await _DbContext.SaveChangesAsync();
-            return Json(new
+            if (_findOrder != null)
             {
-                success = true,
-                message = Messages.OrderRejected
-            });
+                _findOrder.RejectedAnswer = rejectedAnswer;
+            }
+            var storeOwnerId = await _DbContext.Stores.Where(x => x.Id == _findOrder.StoreId).Select(x => x.UserId).FirstOrDefaultAsync();
+            _findOrder.OperationTypeId = Guid.Parse("e7b10ead-1f37-4be8-d4bf-08dd3eaa4594");
+            string _messageCompare = _findOrder.OrderNumber + " numaralı stok siparişiniz reddedildi";
+            await _HubContext.Clients.User(storeOwnerId).SendAsync("ReceiveNotification", _messageCompare);
+            await _DbContext.SaveChangesAsync();
+            return Json(new { success = true, message = Messages.OrderRejected });
         }
+
+
 
     }
 }
