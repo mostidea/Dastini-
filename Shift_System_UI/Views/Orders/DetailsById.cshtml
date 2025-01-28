@@ -7,7 +7,7 @@
 			<i class="fas fa-boxes"></i> Stok Detayları
 		</h5>
 	</div>
-	<div class="card-body">
+	<div class="card-body" style="font-size:medium">
 		@* <div class="card-sub">
 					Detaylar
 				</div> *@ 
@@ -22,13 +22,18 @@
 		}
 
 		<br />
-		<button type="button" class="btn btn-warning">
-			<i class="fas fa-redo"></i> Tekrarla
-		</button>
-		<button type="button" class="btn btn-danger">
-			<i class="fas fa-times"></i> İptal
-		</button>
-
+		@if (@Model.Select(x => x.Order.OperationTypeId == Guid.Parse("e7b10ead-1f37-4be8-d4bf-08dd3eaa4597")).FirstOrDefault())
+		{
+			<button type="button" class="btn btn-warning">
+				<i class="fas fa-redo"></i> Tekrarla
+			</button>
+		}
+		@if (@Model.Select(x => x.Order.OperationTypeId == Guid.Parse("e7b10ead-1f37-4be8-d4bf-08dd3eaa4591")).FirstOrDefault())
+		{
+			<button type="button" class="btn btn-danger">
+				<i class="fas fa-times"></i> İptal
+			</button>
+		}
 
 		<table id="datatable_1" class="table dataTable">
 			<thead>

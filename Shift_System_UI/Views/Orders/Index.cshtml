@@ -44,7 +44,6 @@
 					<thead>
 						<tr>
 							<th>Sipariş No</th>
-					 
 							<th>Toplam Fiyat</th>
 							<th>Durum</th>
 							<th>Tarihi </th>
@@ -61,7 +60,7 @@
 						{
 							<tr>
 								<td>@item.OrderNumber</td>
-							 
+
 								<td>@item.TotalPrice.ToString("C")</td>
 								<td>
 									@if (item.OperationType.Name == "Sipariş Tamamlandı")
