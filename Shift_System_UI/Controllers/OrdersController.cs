@@ -64,7 +64,7 @@ namespace Shift_System_UI.Controllers
             if (_checkSuperAdmin)
             {
                 var _findOrder = await _DbContext.Orders.FirstOrDefaultAsync(x => x.Id == id);
-                var _result = await _DbContext.OrderDetails.Where(x => x.OrderId == _findOrder.Id).Include(x => x.Product).ToListAsync();
+                var _result = await _DbContext.OrderDetails.Where(x => x.OrderId == _findOrder.Id).Include(x => x.Product).ThenInclude(x=>x.ProductImages).ToListAsync();
                 return View(_result);
             }
             else
@@ -72,7 +72,7 @@ namespace Shift_System_UI.Controllers
                 string _UserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
                 var _findStore = await _DbContext.Stores.FirstOrDefaultAsync(x => x.UserId == _UserId);
                 var _findOrder = await _DbContext.Orders.FirstOrDefaultAsync(x => x.Id == id && x.StoreId == _findStore.Id);
-                var _result = await _DbContext.OrderDetails.Where(x => x.OrderId == _findOrder.Id).Include(x => x.Product).ToListAsync();
+                var _result = await _DbContext.OrderDetails.Where(x => x.OrderId == _findOrder.Id).Include(x => x.Product).ThenInclude(x => x.ProductImages).ToListAsync();
                 return View(_result);
             }
         }
@@ -121,11 +121,21 @@ namespace Shift_System_UI.Controllers
         public async Task<IActionResult> RejectOrder(Guid id, string rejectedAnswer)
         {
             var _findOrder = await _DbContext.Orders.FindAsync(id);
+            var storeOwnerId = await _DbContext.Stores.Where(x => x.Id == _findOrder.StoreId).Select(x => x.UserId).FirstOrDefaultAsync();
+
             if (_findOrder != null)
             {
                 _findOrder.RejectedAnswer = rejectedAnswer;
             }
-            var storeOwnerId = await _DbContext.Stores.Where(x => x.Id == _findOrder.StoreId).Select(x => x.UserId).FirstOrDefaultAsync();
+
+            var _dtoNotifi = new Notification
+            {
+                //AppUserId =
+                OperationTypeId = Guid.Parse("e7b10ead-1f37-4be8-d4bf-08dd3eaa4594"),
+                AppUserId = storeOwnerId,
+            };
+            await _DbContext.Notifications.AddAsync(_dtoNotifi);
+            await _DbContext.SaveChangesAsync();
             _findOrder.OperationTypeId = Guid.Parse("e7b10ead-1f37-4be8-d4bf-08dd3eaa4594");
             string _messageCompare = _findOrder.OrderNumber + " numaralı stok siparişiniz reddedildi";
             await _HubContext.Clients.User(storeOwnerId).SendAsync("ReceiveNotification", _messageCompare);

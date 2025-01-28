@@ -1,48 +1,61 @@
 ﻿@using Shift_System.Domain.Entities.Tables
 @model IEnumerable<OrderDetail>
 
-<div class="row">
-	<div class="col-md-12">
-		<div class="card">
-			<div class="card-header">
-				<div class="card-title d-flex justify-content-between align-items-center">
-					<div>
-						Sipariş Numarası : <b> @Model.Select(x => x.Order.OrderNumber).FirstOrDefault()   </b> <br />
-						Sipariş Tarihi : @Model.Select(x => x.Order.CreatedDate.Value.ToShortDateString()).FirstOrDefault()  <br />
-					</div>
-					<button type="button" class="btn btn-warning text-black">
-						<i class="fas fa-redo"></i> Tekrarla
-					</button>
-				</div>
-			</div>
-			<div class="card-body">
-				<div class="card-sub">
+<div class="card shadow-lg rounded-4">
+	<div class="card-header d-flex justify-content-between align-items-center">
+		<h5 class="card-title mb-0">
+			<i class="fas fa-boxes"></i> Stok Detayları
+		</h5>
+	</div>
+	<div class="card-body">
+		@* <div class="card-sub">
 					Detaylar
-				</div>
-				<table id="ordersTable" class="table mt-4 text-center table-head-bg-primary">
-					<thead>
-						<tr>
-							<th scope="col">Görsel</th>
-							<th scope="col">Ürün Adı</th>
-							<th scope="col"> Adet </th>
-							<th scope="col"> Birim Fiyat </th>
-							<th scope="col"> İşlemler </th>
-						</tr>
-					</thead>
-					<tbody>
-						@foreach (var item in Model)
-						{
-							<tr>
-								<td>    </td>
-								<td> @item.Product.Name  </td>
-								<td> @item.Quantity  </td>
-								<td> @item.UnitPrice  </td>
-								<td> <button type="button" class="btn btn-info">  <i class="fas fa-edit"></i> Düzenle </button> </td>
-							</tr>
-						}
-					</tbody>
-				</table>
-			</div>
-		</div>
+				</div> *@ 
+
+		Sipariş Numarası : <b> @Model.Select(x => x.Order.OrderNumber).FirstOrDefault()   </b>  <br />
+		Sipariş Tarihi : @Model.Select(x => x.Order.CreatedDate.Value.ToShortDateString()).FirstOrDefault()  <br />
+		Açıklama : @Model.Select(x => x.Order.Description).FirstOrDefault()  <br />
+		@if (@Model.Select(x => x.Order.OperationTypeId == Guid.Parse("e7b10ead-1f37-4be8-d4bf-08dd3eaa4594")).FirstOrDefault())
+		{
+			<br />
+			<p> Red Cevabı : <span style="font-size:medium" class="badge bg-danger"> @Model.Select(x => x.Order.RejectedAnswer).FirstOrDefault()  </span>  </p>
+		}
+
+		<br />
+		<button type="button" class="btn btn-warning">
+			<i class="fas fa-redo"></i> Tekrarla
+		</button>
+		<button type="button" class="btn btn-danger">
+			<i class="fas fa-times"></i> İptal
+		</button>
+
+
+		<table id="datatable_1" class="table dataTable">
+			<thead>
+				<tr>
+					<th scope="col">Görsel</th>
+					<th scope="col">Ürün Adı</th>
+					<th scope="col"> Adet </th>
+					<th scope="col"> Birim Fiyat </th>
+				</tr>
+			</thead>
+			<tbody>
+				@foreach (var item in Model)
+				{
+					var firstImage = item.Product.ProductImages.Where(x => x.Showcase != false && x.ProductId == item.ProductId).FirstOrDefault();
+					<tr>
+						<td>
+							@if (firstImage != null)
+							{
+								<img src="~/uploads/productimages/@firstImage.ImageUrl" width="35" height="35">
+							}
+						</td>
+						<td> @item.Product.Name  </td>
+						<td> @item.Quantity  </td>
+						<td> @item.UnitPrice  </td>
+					</tr>
+				}
+			</tbody>
+		</table>
 	</div>
 </div>
