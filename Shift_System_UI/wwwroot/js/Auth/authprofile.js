@@ -2,37 +2,6 @@
     // Sayfa yüklendiğinde kullanıcı bilgilerini getir
     getUserInfo();
 
-    // Şifre değiştirme işlemi
-    $('#passwordChangeForm').on('submit', function (e) {
-        e.preventDefault(); // Sayfanın yeniden yüklenmesini engelle
-
-        const currentPassword = $('#currentPassword').val();
-        const newPassword = $('#newPassword').val();
-        const confirmPassword = $('#confirmPassword').val();
-
-        if (newPassword !== confirmPassword) {
-            Swal.fire("Uyarı", "Şifreler Eşleşmedi!", "warning");
-            return;
-        }
-
-        // Şifre değiştirme isteği gönder
-        $.ajax({
-            url: '/Auth/ChangePassword',
-            type: 'POST',
-            data: { currentPassword, newPassword },
-            success: function (response) {
-                if (response.success) {
-                    Swal.fire("Bilgi", response.message, "success");
-                } else {
-                    Swal.fire("Hata", response.message, "error");
-                }
-            },
-            error: function () {
-                Swal.fire("Hata", response.message, "error");
-            }
-        });
-    });
-
     // Kullanıcı bilgilerini güncelleme formu submit işlemi
     $('#userInfoForm').on('submit', function (e) {
         e.preventDefault();

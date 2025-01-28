@@ -35,6 +35,7 @@ namespace Shift_System_UI.Controllers
             return View();
         }
 
+
         [HttpGet]
         public IActionResult Index()
         {
@@ -42,17 +43,37 @@ namespace Shift_System_UI.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Profile()
+        public IActionResult Profile()
         {
-            var _Userid = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            var checkfirstLogin = await _DbContext.Users.Where(x => x.Id == _Userid && x.FirstLogin == true).FirstOrDefaultAsync();
-            if (checkfirstLogin != null)
-            {
-                ViewBag.ChangePassword = true;
-            }
             return View();
         }
 
+        [HttpGet]
+        public async Task<JsonResult> CheckFirstLogin()
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var isFirstLogin = await _DbContext.Users
+                .Where(x => x.Id == userId && x.FirstLogin != false)
+                .AnyAsync();
+
+            // Eğer kullanıcı zaten ChangePassword sayfasındaysa tekrar yönlendirme yapma
+            if (Request.Path == "/Home/ChangePassword/")
+            {
+                return Json(false);
+            }
+
+            return Json(isFirstLogin);
+        }
+
+
+        [HttpGet]
+        public async Task<IActionResult> ChangePassword()
+        {
+            var _Userid = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var checkfirstLogin = await _DbContext.Users.Where(x => x.Id == _Userid).FirstOrDefaultAsync();
+            ViewBag.CheckFirstLogin = checkfirstLogin.FirstLogin;
+            return View();
+        }
 
         [HttpGet]
         public async Task<IActionResult> Notifications()

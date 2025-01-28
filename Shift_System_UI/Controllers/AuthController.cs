@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
@@ -35,12 +36,24 @@ namespace Shift_System_UI.Controllers
             var result = await _userManager.ChangePasswordAsync(user, currentPassword, newPassword);
             if (result.Succeeded)
             {
+                if (user.FirstLogin != false)
+                {
+                    user.FirstLogin = false; // FirstLogin değerini false olarak ayarla
+                    var updateResult = await _userManager.UpdateAsync(user); // Kullanıcıyı güncelle
+                    if (!updateResult.Succeeded)
+                    {
+                        var updateErrors = string.Join(", ", updateResult.Errors.Select(e => e.Description));
+                        return Json(new { success = false, message = $"Kullanıcı güncelleme hatası: {updateErrors}" });
+                    }
+                }
                 await _signInManager.RefreshSignInAsync(user); // Kullanıcının oturumunu güncelle
                 return Json(new { success = true, message = Messages.Password_Change_Success_TR });
             }
             var errors = string.Join(", ", result.Errors.Select(e => e.Description));
             return Json(new { success = false, message = $"Şifre değiştirme işlemi başarısız: {errors}" });
         }
+
+
 
         [HttpGet]
         public async Task<JsonResult> GetUserInfo()

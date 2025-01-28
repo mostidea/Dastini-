@@ -44,14 +44,9 @@ namespace Shift_System_UI.Controllers
         //mağazam bayi anasayfa
         [HttpGet]
         [Authorize(Roles = "SuperAdmin,Admin")]
-        public async Task<IActionResult> Dashboard()
+        public IActionResult Dashboard()
         {
-            var _Userid = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            var checkfirstLogin = await _DbContext.Users.Where(x => x.Id == _Userid && x.FirstLogin == true).FirstOrDefaultAsync();
-            if (checkfirstLogin != null)
-                return Redirect("/Home/Profile/");
-            else
-                return View();
+            return View();
         }
 
 
