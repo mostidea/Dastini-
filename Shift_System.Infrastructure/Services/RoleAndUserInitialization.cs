@@ -29,6 +29,7 @@ namespace Shift_System.Infrastructure.Services
             var superAdminUser = new AppUser
             {
                 Status = true,
+                FirstLogin = false,
                 UserName = superAdminSettings["Username"],
                 Email = superAdminSettings["Email"],
                 PhoneNumber = superAdminSettings["Phone"],

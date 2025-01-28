@@ -30,7 +30,7 @@ namespace Shift_System_UI.Controllers
                 TaxOffice = store.TaxOffice,
                 TaxNumber = store.TaxNumber,
                 PostalCode = store.PostalCode,
-                City = store.City,
+                City = store.City.Name,
                 PhoneNumber = store.PhoneNumber,
                 ModuleStatuses = moduleNames.ToDictionary(
                     moduleName => moduleName,
@@ -44,10 +44,16 @@ namespace Shift_System_UI.Controllers
         //mağazam bayi anasayfa
         [HttpGet]
         [Authorize(Roles = "SuperAdmin,Admin")]
-        public IActionResult Dashboard()
+        public async Task<IActionResult> Dashboard()
         {
-            return View();
+            var _Userid = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var checkfirstLogin = await _DbContext.Users.Where(x => x.Id == _Userid && x.FirstLogin == true).FirstOrDefaultAsync();
+            if (checkfirstLogin != null)
+                return Redirect("/Home/Profile/");
+            else
+                return View();
         }
+
 
         //mağazam stoğumdaki ürünler
         [HttpGet]

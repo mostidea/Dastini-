@@ -42,8 +42,14 @@ namespace Shift_System_UI.Controllers
         }
 
         [HttpGet]
-        public IActionResult Profile()
+        public async Task<IActionResult> Profile()
         {
+            var _Userid = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var checkfirstLogin = await _DbContext.Users.Where(x => x.Id == _Userid && x.FirstLogin == true).FirstOrDefaultAsync();
+            if (checkfirstLogin != null)
+            {
+                ViewBag.ChangePassword = true;
+            }
             return View();
         }
 

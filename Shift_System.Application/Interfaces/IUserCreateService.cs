@@ -25,8 +25,6 @@ namespace Shift_System.Application.Interfaces
         public async Task<(bool Success, string Message)> CreateUserAsync(CreateUserViewModel model, string currentUsername, string currentUserId)
         {
             var superAdmin = await _UserManager.FindByNameAsync(currentUsername);
-            var isNormalAdmin = await _UserManager.FindByIdAsync(currentUserId);
-            bool isNotSuperAdmin = isNormalAdmin.UserName != superAdmin?.UserName;
             var existingUserByUsername = await _UserManager.FindByNameAsync(model.Username);
             if (existingUserByUsername != null)
             {
@@ -44,12 +42,12 @@ namespace Shift_System.Application.Interfaces
             }
             var user = new AppUser
             {
-                CreatedBy = isNotSuperAdmin ? Guid.Parse(currentUserId) : null,
                 Status = true,
                 UserName = model.Username,
                 Email = model.Email,
                 PhoneNumber = model.PhoneNumber,
-                FullName = model.FullName
+                FullName = model.FullName,
+                FirstLogin = true
             };
             var result = await _UserManager.CreateAsync(user, model.Password);
             if (result.Succeeded)
@@ -66,7 +64,7 @@ namespace Shift_System.Application.Interfaces
                 {
                     var store = new Store
                     {
-                        City = model.City,
+                        CityId = model.CityId,
                         UserId = user.Id,
                         TaxNumber = model.TaxNumber,
                         Name = model.StoreName,

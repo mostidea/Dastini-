@@ -49,6 +49,13 @@ namespace Shift_System.Persistence.Contexts
         {
             modelBuilder.HasAnnotation("Relational:Collation", "Turkish_CI_AS");
             //////////////////////////////////////////////////////////////////////////////////
+            // City ve Store arasında bire-çok ilişki
+            modelBuilder.Entity<Store>()
+                .HasOne(s => s.City) // Store'un bir City ilişkisi var
+                .WithMany(c => c.Stores) // City birden fazla Store ile ilişkilendirilebilir
+                .HasForeignKey(s => s.CityId) // Store tablosunda CityId yabancı anahtar olarak tanımlı
+                .OnDelete(DeleteBehavior.Restrict); // Silme davranışı: Şehir 
+            //////////////////////////////////////////////////////////////////////////////////
             // Order ve OperationType arasında ilişki tanımlaması
             modelBuilder.Entity<Order>()
                 .HasOne(o => o.OperationType)
@@ -138,8 +145,8 @@ namespace Shift_System.Persistence.Contexts
                 .WithMany(ot => ot.Notifications) // OperationType birden fazla Notification'a sahip olabilir
                 .HasForeignKey(n => n.OperationTypeId) // ForeignKey olarak OperationTypeId kullanılıyor
                 .OnDelete(DeleteBehavior.SetNull); // Operation
-             /////////////////////////////////////////////////////////////////////////////////
-             ////////////////////////////////////////////////////////////////////////////////// 
+                                                   /////////////////////////////////////////////////////////////////////////////////
+                                                   ////////////////////////////////////////////////////////////////////////////////// 
                                                    // Category ve SubCategory arasındaki ilişki
             modelBuilder.Entity<SubCategory>()
                 .HasOne(sc => sc.Category)
