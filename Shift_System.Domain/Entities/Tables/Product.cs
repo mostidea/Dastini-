@@ -8,7 +8,6 @@ namespace Shift_System.Domain.Entities.Tables
         public string? BarcodeImage { get; set; } // QR kod resmi için Base64 formatında bir alan
 
         public string? Code { get; set; }
-        public bool Approved { get; set; }
         public int? Discount { get; set; } = 0;
         public int? Stock { get; set; } = 0;
         public float Price { get; set; }
@@ -16,7 +15,7 @@ namespace Shift_System.Domain.Entities.Tables
         // SubCategory ile ilişki
         public Guid SubCategoryId { get; set; }
         public SubCategory? SubCategory { get; set; }
-           
+
         // ProductImages ile ilişki
         public ICollection<ProductImage> ProductImages { get; set; } = new List<ProductImage>();
 

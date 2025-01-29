@@ -13,7 +13,6 @@
 	List<string> roles = new List<string>();
 	bool isSuperAdmin = false;
 	bool isAdmin = false;
-
 	if (user != null) // Eğer kullanıcı null değilse
 	{
 		fullname = user.FullName;
@@ -387,7 +386,7 @@
 								<li class="nav-item">
 									<a class="nav-link" href="/Orders/Index/" role="button">
 										<i class="las la-file-invoice menu-icon"></i>
-										<span> Stok Siparişleri </span>
+										<span> Ana Merkez Siparişlerim </span>
 									</a>
 								</li>
 
@@ -417,12 +416,7 @@
 											<span>@StaticValueHelpers.Basket</span>
 										</a>
 									</li>
-									<li class="nav-item">
-										<a class="nav-link" href="/Store/MyStoreInfo/" role="button">
-											<i class="las la-store menu-icon"></i>
-											<span>Mağazam</span>
-										</a>
-									</li>
+
 									<li class="nav-item">
 										<a class="nav-link" href="/Home/Privacy/" role="button">
 											<i class="las la-lock menu-icon"></i>

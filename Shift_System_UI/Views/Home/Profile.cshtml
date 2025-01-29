@@ -1,4 +1,7 @@
-﻿
+﻿@using Shift_System.Domain.Entities.Tables
+@using Shift_System.Shared.Helpers
+@model Store
+
 <div class="card shadow-lg rounded-4">
 	<div class="card-header   d-flex justify-content-between align-items-center">
 		<h5 class="card-title mb-0"> <i class="fas fa-user"></i> Profilim </h5>
@@ -68,12 +71,71 @@
 
 </div>
 
+@if (Model != null)
+{
+	<div class="card shadow-lg rounded-4">
+		<div class="card-header   d-flex justify-content-between align-items-center">
+			<h5 class="card-title mb-0">
+				<i class="fas fa-store"></i> Mağazam
+			</h5>
+		</div>
+		<div class="card-body">
+			<div class="row">
+				<div class="col-md-4">
+					<div class="form-group">
+						<label for="Name"><strong>  Bayi Telefon Numarası </strong></label>
+						<input disabled type="text" id="Name" name="Name" class="form-control" value="@Model.PhoneNumber" />
+					</div>
+				</div>
+				<div class="col-md-4">
+					<div class="form-group">
+						<label for="TaxNumber"><strong> Mağaza Adı  </strong></label>
+						<input disabled type="text" id="TaxNumber" name="TaxNumber" class="form-control" value="@Model.Name" />
+					</div>
+				</div>
+				<div class="col-md-4">
+					<div class="form-group">
+						<label for="TaxOffice"><strong> Mağaza İl </strong></label>
+						<input disabled type="text" id="TaxOffice" name="TaxOffice" class="form-control" value="@Model.City.Name" />
+					</div>
+				</div>
+				<div class="col-md-4">
+					<div class="form-group">
+						<label for="PhoneNumber"><strong>  Adres </strong></label>
+						<input disabled type="text" id="PhoneNumber" name="PhoneNumber" class="form-control" value="@Model.Address" />
+					</div>
+				</div>
+				<div class="col-md-4">
+					<div class="form-group">
+						<label for="PhoneNumber"><strong> Posta Kodu </strong></label>
+						<input type="text" id="postalcode" name="postalcode" class="form-control" value="@Model.PostalCode" onblur="updatePostalCode()" />
+
+					</div>
+				</div>
+				<div class="col-md-4">
+					<div class="form-group">
+						<label for="PhoneNumber"><strong> Vergi Dairesi </strong></label>
+						<input disabled type="text" id="PhoneNumber" name="PhoneNumber" class="form-control" value="@Model.TaxOffice" />
+					</div>
+				</div>
+				<div class="col-md-4">
+					<div class="form-group">
+						<label for="PhoneNumber"><strong> Vergi Numarası </strong></label>
+						<input disabled type="text" id="PhoneNumber" name="PhoneNumber" class="form-control" value="@Model.TaxNumber" />
+					</div>
+				</div>
+			</div>
+			<br />
+			<center>
+				<span style="font-size:medium" class="text-center badge bg-warning">
+					Bilgilerinizde değişiklik yapmak için admine mail atmanız gerekmektedir
+				</span>
+			</center>
+		</div>
+	</div>
+}
+
 
 @section Scripts {
-
-	<script type="text/javascript">
-
-	</script>
-
 	<script src="~/js/auth/authprofile.js"></script>
 }

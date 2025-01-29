@@ -119,8 +119,24 @@ $("#apiBtn").click(function () {
 
 
 
-
 $(document).ready(function () {
+
+    $.ajax({
+        url: '/Home/CheckFirstLogin', // API'ye GET isteği at
+        type: 'GET',
+        success: function (response) {
+            if (response === true) {
+                // Eğer kullanıcı zaten Home/ChangePassword sayfasında değilse yönlendir
+                if (window.location.pathname !== "/Home/ChangePassword") {
+                    window.location.href = "/Home/ChangePassword"; // Sayfayı yönlendir
+                }
+            }
+        },
+        error: function () {
+            console.error("CheckFirstLogin isteğinde hata oluştu.");
+        }
+    });
+
     const connection = new signalR.HubConnectionBuilder()
         .withUrl("/notificationHub").build();
     connection.on("ReceiveNotification", function (message) {

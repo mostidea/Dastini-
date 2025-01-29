@@ -8,6 +8,7 @@ namespace Shift_System.Domain.Entities.Tables
         public ICollection<UserLog> UserLogs { get; set; } = new List<UserLog>();
         public ICollection<Ticket> Tickets { get; set; } = new List<Ticket>();
         public ICollection<Notification> Notifications { get; set; } = new List<Notification>();
+        public ICollection<ModuleOfStore> ModuleOfStores{ get; set; } = new List<ModuleOfStore>();
 
     }
 }

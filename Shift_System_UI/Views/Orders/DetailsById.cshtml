@@ -1,66 +1,201 @@
 ﻿@using Shift_System.Domain.Entities.Tables
 @model IEnumerable<OrderDetail>
+@using Shift_System.Domain.Entities.Tables
+@using Microsoft.AspNetCore.Identity
+@using Shift_System.Shared.Helpers
+@inject SignInManager<AppUser> SignInManager
+@inject UserManager<AppUser> UserManager
+
+@{
+	// Giriş yapan kullanıcının kimlik doğrulamasını kontrol edin
+	var user = await UserManager.GetUserAsync(User); // Kullanıcıyı al
+	string fullname = "";
+	string usermail = "";
+	string picturepath = "";
+	List<string> roles = new List<string>();
+	bool isSuperAdmin = false;
+	bool isAdmin = false;
+	if (user != null) // Eğer kullanıcı null değilse
+	{
+		fullname = user.FullName;
+		usermail = user.Email;
+		picturepath = user.Picture;
+		roles = (await UserManager.GetRolesAsync(user)).ToList(); // Rolleri al
+		isAdmin = roles.Contains("Admin");
+		isSuperAdmin = roles.Contains("SuperAdmin");
+	}
+}
 
 <div class="card shadow-lg rounded-4">
 	<div class="card-header d-flex justify-content-between align-items-center">
 		<h5 class="card-title mb-0">
-			<i class="fas fa-boxes"></i> Stok Detayları
+			<i class="fas fa-boxes"></i>  Stok Sipariş Detayları [@Model.Select(x => x.Order.OrderNumber).FirstOrDefault()]
 		</h5>
 	</div>
-	<div class="card-body" style="font-size:medium">
-		@* <div class="card-sub">
-					Detaylar
-				</div> *@ 
+	<div class="card-body">
+		@*  <div class="card-sub"> 	Detaylar    </div> *@  
 
-		Sipariş Numarası : <b> @Model.Select(x => x.Order.OrderNumber).FirstOrDefault()   </b>  <br />
 		Sipariş Tarihi : @Model.Select(x => x.Order.CreatedDate.Value.ToShortDateString()).FirstOrDefault()  <br />
+		Mağaza :  @Model.Select(x => x.Order.Store.Name).FirstOrDefault()  <br />
 		Açıklama : @Model.Select(x => x.Order.Description).FirstOrDefault()  <br />
-		@if (@Model.Select(x => x.Order.OperationTypeId == Guid.Parse("e7b10ead-1f37-4be8-d4bf-08dd3eaa4594")).FirstOrDefault())
+		<b> Toplam Tutar : </b>  @Model.Select(x => x.Order.TotalPrice.ToString("C")).FirstOrDefault()  <br />
+		Sipariş Durumu : <span class="badge bg-warning"> @Model.Select(x => x.Order.OperationType.Name).FirstOrDefault()  </span> <br />
+		@if (@Model.Select(x => x.Order.OperationTypeId == Guid.Parse("278A2E33-8BA7-465F-A478-08DD4054B2A1")).FirstOrDefault())
+		{
+			<p> <b> Red Cevabı : </b> @Model.Select(x => x.Order.RejectedAnswer).FirstOrDefault() </p>
+		}
+
+		@if (isAdmin)
 		{
 			<br />
-			<p> Red Cevabı : <span style="font-size:medium" class="badge bg-danger"> @Model.Select(x => x.Order.RejectedAnswer).FirstOrDefault()  </span>  </p>
+			@if (@Model.Select(x => x.Order.OperationTypeId == Guid.Parse("278A2E33-8BA7-465F-A478-08DD4054B2A4")).FirstOrDefault())
+			{
+				<button type="button" class="btn btn-sm btn-warning">
+					<i class="fas fa-redo"></i> Tekrarla
+				</button>
+			}
+			@if (@Model.Select(x => x.Order.OperationTypeId == Guid.Parse("4A34AE67-9B15-4CB7-A477-08DD4054B2A4")).FirstOrDefault())
+			{
+				<button type="button" class="btn btn-sm btn-danger">
+					<i class="fas fa-times"></i> İptal Et
+				</button>
+			}
 		}
 
-		<br />
-		@if (@Model.Select(x => x.Order.OperationTypeId == Guid.Parse("e7b10ead-1f37-4be8-d4bf-08dd3eaa4597")).FirstOrDefault())
-		{
-			<button type="button" class="btn btn-warning">
-				<i class="fas fa-redo"></i> Tekrarla
-			</button>
-		}
-		@if (@Model.Select(x => x.Order.OperationTypeId == Guid.Parse("e7b10ead-1f37-4be8-d4bf-08dd3eaa4591")).FirstOrDefault())
-		{
-			<button type="button" class="btn btn-danger">
-				<i class="fas fa-times"></i> İptal
-			</button>
-		}
-
-		<table id="datatable_1" class="table dataTable">
-			<thead>
-				<tr>
-					<th scope="col">Görsel</th>
-					<th scope="col">Ürün Adı</th>
-					<th scope="col"> Adet </th>
-					<th scope="col"> Birim Fiyat </th>
-				</tr>
-			</thead>
-			<tbody>
-				@foreach (var item in Model)
+		<center>
+			@if (isSuperAdmin)
+			{
+				@if (@Model.Select(x => x.Order.OperationTypeId == Guid.Parse("4A34AE67-9B15-4CB7-A477-08DD4054B2A4")).FirstOrDefault())
 				{
-					var firstImage = item.Product.ProductImages.Where(x => x.Showcase != false && x.ProductId == item.ProductId).FirstOrDefault();
-					<tr>
-						<td>
-							@if (firstImage != null)
-							{
-								<img src="~/uploads/productimages/@firstImage.ImageUrl" width="35" height="35">
-							}
-						</td>
-						<td> @item.Product.Name  </td>
-						<td> @item.Quantity  </td>
-						<td> @item.UnitPrice  </td>
-					</tr>
+					<button onclick="confirmOrder(this)" data-url="/Orders/ConfirmOrder/@Model.Select(x => x.OrderId).FirstOrDefault()" class="btn btn-sm btn-success">
+						<i class="fas fa-check"></i> Onayla
+					</button>
+					<button onclick="rejectOrder(this)" data-url="/Orders/RejectOrder/@Model.Select(x => x.OrderId).FirstOrDefault()" class="btn btn-sm btn-danger">
+						<i class="fas fa-times"></i> Reddet
+					</button>
 				}
-			</tbody>
-		</table>
+			}
+		</center>
+
+		<div class="table-responsive">
+			<table class="table dataTable" id="datatable_2">
+				<thead>
+					<tr>
+						<th>Görsel</th>
+						<th>Ürün Adı</th>
+						<th> Adet </th>
+						<th> Birim Fiyat </th>
+						<th scope="col"> Ara Toplam </th>
+					</tr>
+				</thead>
+				<tbody>
+					@foreach (var item in Model)
+					{
+						var firstImage = item.Product.ProductImages.Where(x => x.Showcase != false && x.ProductId == item.ProductId).FirstOrDefault();
+						<tr>
+							<td>
+								@if (firstImage != null)
+								{
+									<img src="~/uploads/productimages/@firstImage.ImageUrl" width="35" height="35">
+								}
+							</td>
+							<td> @item.Product.Name  </td>
+							<td> @item.Quantity  </td>
+							<td>@(item.UnitPrice.HasValue ? item.UnitPrice.Value.ToString("C") : "0.00 ₺")</td>
+							<td>@(item.UnitPrice.HasValue ? (item.UnitPrice.Value * item.Quantity).ToString("C") : "0.00 ₺")</td>
+
+
+
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
 	</div>
 </div>
+
+
+@section Scripts {
+	<script type="text/javascript">
+								function confirmOrder(button) {
+			const url = button.getAttribute("data-url");
+			Swal.fire({
+				text: "Bu siparişi onaylamak istediğinizden emin misiniz?",
+				icon: "question",
+				showCancelButton: true,
+				confirmButtonText: "Evet, Onayla",
+				cancelButtonText: "İptal"
+			}).then((result) => {
+				if (result.isConfirmed) {
+					fetch(url, { method: 'GET' })
+						.then(response => response.json())
+						.then(data => {
+							Swal.fire({
+								text: data.message,
+								icon: data.succeeded ? "success" : "error",
+								confirmButtonText: "Tamam"
+							}).then(() => {
+								if (data.succeeded) window.location.reload();
+							});
+						})
+						.catch(() => {
+							Swal.fire({
+								text: "Beklenmeyen bir hata oluştu.",
+								icon: "error",
+								confirmButtonText: "Tamam"
+							});
+						});
+				}
+			});
+		}
+
+
+		function rejectOrder(button) {
+			const url = button.getAttribute("data-url");
+			Swal.fire({
+				title: "Siparişi Reddet",
+				text: "Lütfen reddetme sebebini yazınız:",
+				input: "textarea",
+				inputAttributes: {
+					autocapitalize: "off",
+					//placeholder: "........"
+				},
+				icon: "warning",
+				showCancelButton: true,
+				confirmButtonText: "Evet, Reddet",
+				cancelButtonText: "İptal",
+				showLoaderOnConfirm: true,
+				preConfirm: (description) => {
+					if (!description) {
+						Swal.showValidationMessage("Reddetme sebebi zorunludur.");
+						return false;
+					}
+					return fetch(`${url}?rejectedAnswer=${encodeURIComponent(description)}`)
+						.then(response => {
+							if (!response.ok) {
+								throw new Error("Bir hata oluştu.");
+							}
+							return response.json();
+						})
+						.catch(error => {
+							Swal.showValidationMessage("Beklenmeyen bir hata oluştu.");
+						});
+				}
+			}).then((result) => {
+				if (result.isConfirmed && result.value) {
+					const data = result.value;
+					Swal.fire({
+						text: data.message,
+						icon: data.success ? "success" : "error",
+						confirmButtonText: "Tamam"
+					}).then(() => {
+						if (data.success) {
+							window.location.reload();
+						}
+					});
+				}
+			});
+		}
+
+	</script>
+}

@@ -63,19 +63,38 @@ namespace Shift_System_UI.Controllers
             var _checkSuperAdmin = User.IsInRole("SuperAdmin");
             if (_checkSuperAdmin)
             {
-                var _findOrder = await _DbContext.Orders.FirstOrDefaultAsync(x => x.Id == id);
-                var _result = await _DbContext.OrderDetails.Where(x => x.OrderId == _findOrder.Id).Include(x => x.Product).ThenInclude(x=>x.ProductImages).ToListAsync();
+                var _result = await _DbContext.OrderDetails
+                    .Where(x => x.Order.Id == id)
+                    .Include(x => x.Order)
+                        .ThenInclude(o => o.Store)
+                    .Include(x => x.Order)
+                        .ThenInclude(o => o.OperationType)
+                    .Include(x => x.Product)
+                        .ThenInclude(p => p.ProductImages)
+                    .ToListAsync();
                 return View(_result);
             }
             else
             {
                 string _UserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
                 var _findStore = await _DbContext.Stores.FirstOrDefaultAsync(x => x.UserId == _UserId);
-                var _findOrder = await _DbContext.Orders.FirstOrDefaultAsync(x => x.Id == id && x.StoreId == _findStore.Id);
-                var _result = await _DbContext.OrderDetails.Where(x => x.OrderId == _findOrder.Id).Include(x => x.Product).ThenInclude(x => x.ProductImages).ToListAsync();
+                if (_findStore == null)
+                {
+                    return NotFound("Mağaza bulunamadı.");
+                }
+                var _result = await _DbContext.OrderDetails
+    .Where(x => x.Order.Id == id && x.Order.StoreId == _findStore.Id)
+    .Include(x => x.Order)
+        .ThenInclude(o => o.Store)
+    .Include(x => x.Order)
+        .ThenInclude(o => o.OperationType)
+    .Include(x => x.Product)
+        .ThenInclude(p => p.ProductImages)
+    .ToListAsync();
                 return View(_result);
             }
         }
+
 
         //burada mağazanın stok sipariş kaydı yapılacak.
         [HttpGet]
@@ -131,12 +150,12 @@ namespace Shift_System_UI.Controllers
             var _dtoNotifi = new Notification
             {
                 //AppUserId =
-                OperationTypeId = Guid.Parse("e7b10ead-1f37-4be8-d4bf-08dd3eaa4594"),
+                OperationTypeId = Guid.Parse("278A2E33-8BA7-465F-A478-08DD4054B2A1"),
                 AppUserId = storeOwnerId,
             };
             await _DbContext.Notifications.AddAsync(_dtoNotifi);
             await _DbContext.SaveChangesAsync();
-            _findOrder.OperationTypeId = Guid.Parse("e7b10ead-1f37-4be8-d4bf-08dd3eaa4594");
+            _findOrder.OperationTypeId = Guid.Parse("278A2E33-8BA7-465F-A478-08DD4054B2A1");
             string _messageCompare = _findOrder.OrderNumber + " numaralı stok siparişiniz reddedildi";
             await _HubContext.Clients.User(storeOwnerId).SendAsync("ReceiveNotification", _messageCompare);
             await _DbContext.SaveChangesAsync();

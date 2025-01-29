@@ -18,6 +18,7 @@ namespace Shift_System.Persistence.Contexts
             _dispatcher = dispatcher;
         }
 
+        public DbSet<City> Cities => Set<City>();
         public DbSet<ProductStockOfStore> ProductStockOfStores => Set<ProductStockOfStore>();
         public DbSet<StoresLicence> StoresLicences => Set<StoresLicence>();
         public DbSet<PaymentCard> PaymentCards => Set<PaymentCard>();
@@ -48,13 +49,19 @@ namespace Shift_System.Persistence.Contexts
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.HasAnnotation("Relational:Collation", "Turkish_CI_AS");
+            /////////////////////////////////////////////////////////////////////////////////
+            modelBuilder.Entity<ModuleOfStore>()
+     .HasOne(m => m.OperationType)
+     .WithMany(o => o.ModuleOfStores)
+     .HasForeignKey(m => m.OperationTypeId)
+     .OnDelete(DeleteBehavior.SetNull);
             //////////////////////////////////////////////////////////////////////////////////
             // City ve Store arasında bire-çok ilişki
             modelBuilder.Entity<Store>()
                 .HasOne(s => s.City) // Store'un bir City ilişkisi var
                 .WithMany(c => c.Stores) // City birden fazla Store ile ilişkilendirilebilir
                 .HasForeignKey(s => s.CityId) // Store tablosunda CityId yabancı anahtar olarak tanımlı
-                .OnDelete(DeleteBehavior.Restrict); // Silme davranışı: Şehir 
+                .OnDelete(DeleteBehavior.SetNull); // Silme davranışı: Şehir 
             //////////////////////////////////////////////////////////////////////////////////
             // Order ve OperationType arasında ilişki tanımlaması
             modelBuilder.Entity<Order>()

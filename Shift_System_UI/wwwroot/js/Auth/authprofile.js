@@ -109,3 +109,23 @@ function getUserInfo() {
         }
     });
 }
+
+
+function updatePostalCode() {
+    var postalcode = $("#postalcode").val(); // jQuery ile input değerini al
+    $.ajax({
+        url: '/Store/StorePostalCodeUpdate?postalcode=' + postalcode, // API URL
+        type: 'POST', // HTTP method
+        contentType: 'application/json', // JSON formatında gönderim
+        success: function (data) {
+            if (data.success) {
+                Swal.fire("Bilgi", data.message, "success");
+            } else {
+                Swal.fire("Uyarı", data.message, "warning");
+            }
+        },
+        error: function (xhr, status, error) {
+            Swal.fire("Hata", data.message, "error");
+        }
+    });
+}

@@ -15,11 +15,13 @@
 				<table id="datatable_2" class="table datatable">
 					<thead>
 						<tr>
-							<th> Görsel</th>
+							<th>Görsel</th>
 							<th>Ürün Adı</th>
-							<th>Stok</th>
+							<th>Ürün Kodu</th>
 							<th>Fiyat</th>
-							<th>SEPETE EKLE</th>
+							<th>Stok</th>
+							<th>Detay</th>
+							<th>Sepete Ekle</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -40,24 +42,25 @@
 									}
 								</td>
 								<td>@product.Name</td>
-								<td>@product.Stock</td>
+								<td>@product.Code</td>
 								<td>@product.Price.ToString("C")</td>
+								<td>@product.Stock</td>
+								<td> <button type="button" class="btn btn-outline-info btn-sm"> <i class="fas fa-eye"></i>  </button>  </td>
 								<td>
 									<a class="add-to-basket btn-sm btn btn-info"
 									   data-imageurl="@product.ProductImages.FirstOrDefault(x => x.ShowCase)?.ImageUrl"
 									   data-product-id="@product.Id"
 									   data-product-name="@product.Name"
+									   data-product-code="@product.Code"
 									   data-product-price="@product.Price">
 										<i class="fas fa-shopping-cart"></i>
-									</a>
+									</a> 
 								</td>
 							</tr>
 						}
-
 					</tbody>
 				</table>
 			</div>
-
 		}
 		else
 		{

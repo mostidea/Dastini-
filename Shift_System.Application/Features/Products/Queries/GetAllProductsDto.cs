@@ -14,6 +14,7 @@ namespace Shift_System.Application.Features.Products.Queries
     public class GetAllProductsDto : IMapFrom<Product>
     {
         public string? Name { get; set; }
+        public string? Code { get; set; }
         public string? BarcodeImage { get; set; }
         public string? QRCodeImage { get; set; }
         public string? Description { get; set; }

@@ -42,27 +42,30 @@ namespace Shift_System_UI.Controllers
             return View();
         }
 
+        //kullanıcı eğer admin mağaza ise o bilgiler profilesayfasının altında yer alıyor.
         [HttpGet]
-        public IActionResult Profile()
+        public async Task<IActionResult> Profile()
         {
+            var _Userid = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var _result = await _DbContext.Stores.Include(x => x.City).Include(x => x.AppUser).Where(x => x.UserId == _Userid).FirstOrDefaultAsync();
+            if (_result != null)
+            {
+                return View(_result);
+            }
             return View();
         }
+
 
         [HttpGet]
         public async Task<JsonResult> CheckFirstLogin()
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            var isFirstLogin = await _DbContext.Users
-                .Where(x => x.Id == userId && x.FirstLogin != false)
-                .AnyAsync();
-
-            // Eğer kullanıcı zaten ChangePassword sayfasındaysa tekrar yönlendirme yapma
-            if (Request.Path == "/Home/ChangePassword/")
+            var isFirstLogin = await _DbContext.Users.Where(x => x.Id == userId && x.FirstLogin != false).FirstOrDefaultAsync();
+            if (isFirstLogin != null)
             {
-                return Json(false);
+                return Json(true);
             }
-
-            return Json(isFirstLogin);
+            return Json(false);
         }
 
 

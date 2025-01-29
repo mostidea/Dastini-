@@ -8,7 +8,6 @@ namespace Shift_System_UI.Controllers
     [Authorize(Roles = "Admin")]
     public class BasketController : Controller
     {
-
         private const string BasketSessionKey = "Basket";
 
         [HttpGet]
@@ -18,7 +17,7 @@ namespace Shift_System_UI.Controllers
         }
 
         [HttpPost]
-        public IActionResult AddToBasket(Guid productId, string productName, decimal price, int quantity = 1, string? productimage = null)
+        public IActionResult AddToBasket(Guid productId, string productName, string productCode, decimal price, int quantity = 1, string? productimage = null)
         {
             var basket = HttpContext.Session.GetObjectFromJson<List<BasketItem>>(BasketSessionKey) ?? new List<BasketItem>();
             var existingItem = basket.FirstOrDefault(i => i.ProductId == productId);
@@ -31,6 +30,7 @@ namespace Shift_System_UI.Controllers
                 basket.Add(new BasketItem
                 {
                     ImageUrl = productimage,
+                    Code = productCode,
                     ProductId = productId,
                     ProductName = productName,
                     Price = price,

@@ -59,7 +59,7 @@ namespace Shift_System.Application.Features.Orders
             } while (await _unitOfWork.Repository<Order>().Entities.AnyAsync(o => o.OrderNumber == orderNumber));
             var order = new Order
             {
-                OperationTypeId = Guid.Parse("E7B10EAD-1F37-4BE8-D4BF-08DD3EAA4591"),
+                OperationTypeId = Guid.Parse("4a34ae67-9b15-4cb7-a477-08dd4054b2a4"),
                 Description = !string.IsNullOrWhiteSpace(command.Description) ? command.Description : null,
                 OrderNumber = orderNumber, // Oluşturulan order number burada atanıyor
                 IsPaid = true,

@@ -50,7 +50,7 @@ namespace Shift_System.Application.Interfaces
                     await _unitOfWork.Repository<ProductStockOfStore>().AddAsync(_addModel);
                 }
             }
-            _findOrder.OperationTypeId = Guid.Parse("e7b10ead-1f37-4be8-d4bf-08dd3eaa4597");
+            _findOrder.OperationTypeId = Guid.Parse("278a2e33-8ba7-465f-a478-08dd4054b2a4");
             var storeOwnerId = await _unitOfWork.Repository<Store>().Entities.Where(x => x.Id == _findOrder.StoreId)
     .Select(x => x.UserId).FirstOrDefaultAsync();
             string _MessageCompare = _findOrder.OrderNumber + " numaralı " + Messages.OrderConfirmNotification;
@@ -58,7 +58,7 @@ namespace Shift_System.Application.Interfaces
             {
                 Description = _MessageCompare,
                 AppUserId = Guid.Parse(storeOwnerId).ToString(),
-                OperationTypeId = Guid.Parse("e7b10ead-1f37-4be8-d4bf-08dd3eaa4597"),
+                OperationTypeId = Guid.Parse("278a2e33-8ba7-465f-a478-08dd4054b2a4"),
             };
             await _unitOfWork.Repository<Notification>().AddAsync(_notifiDto);
             await _unitOfWork.Save(new CancellationToken());

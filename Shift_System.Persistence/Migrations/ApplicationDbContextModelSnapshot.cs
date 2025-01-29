@@ -356,7 +356,7 @@ namespace Shift_System.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("City");
+                    b.ToTable("Cities");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.ModuleOfStore", b =>
@@ -386,6 +386,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<string>("Name")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<Guid?>("OperationTypeId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<DateTime>("StartDate")
                         .HasColumnType("datetime2");
 
@@ -404,6 +407,8 @@ namespace Shift_System.Persistence.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("ModulePackageId");
+
+                    b.HasIndex("OperationTypeId");
 
                     b.HasIndex("StoreId");
 
@@ -691,9 +696,6 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
-
-                    b.Property<bool>("Approved")
-                        .HasColumnType("bit");
 
                     b.Property<string>("BarcodeImage")
                         .HasColumnType("nvarchar(max)");
@@ -1254,6 +1256,11 @@ namespace Shift_System.Persistence.Migrations
                         .HasForeignKey("ModulePackageId")
                         .OnDelete(DeleteBehavior.Cascade);
 
+                    b.HasOne("Shift_System.Domain.Entities.Tables.OperationType", "OperationType")
+                        .WithMany("ModuleOfStores")
+                        .HasForeignKey("OperationTypeId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("Shift_System.Domain.Entities.Tables.Store", "Store")
                         .WithMany("ModuleOfStores")
                         .HasForeignKey("StoreId")
@@ -1261,6 +1268,8 @@ namespace Shift_System.Persistence.Migrations
                         .IsRequired();
 
                     b.Navigation("ModulePackage");
+
+                    b.Navigation("OperationType");
 
                     b.Navigation("Store");
                 });
@@ -1369,7 +1378,7 @@ namespace Shift_System.Persistence.Migrations
                     b.HasOne("Shift_System.Domain.Entities.Tables.City", "City")
                         .WithMany("Stores")
                         .HasForeignKey("CityId")
-                        .OnDelete(DeleteBehavior.Restrict);
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.HasOne("Shift_System.Domain.Entities.Tables.AppUser", "AppUser")
                         .WithMany("Stores")
@@ -1452,6 +1461,8 @@ namespace Shift_System.Persistence.Migrations
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.OperationType", b =>
                 {
+                    b.Navigation("ModuleOfStores");
+
                     b.Navigation("Notifications");
 
                     b.Navigation("Orders");

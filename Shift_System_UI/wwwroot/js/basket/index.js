@@ -33,13 +33,12 @@ $(document).ready(function () {
                 <tr>
                     <td>
                         <img src="${item.imageUrl || ''}" alt="${item.productName}" class="rounded" width="50" height="50" style="margin-right: 10px;">
-                                        </td>
+                     </td>
                        <td class="shoping__cart__price">
                         <a style="color:black;" href="/Products/Details/${item.productId}">${item.productName}</a>
                     </td>
-                                           <td>
-                        ₺${item.price.toFixed(2)}
-                    </td>
+                          <td> ${item.code} </td>
+                       <td> ₺${item.price.toFixed(2)} </td>
                     <td>
                         <div class="quantity">
                             <input type="number" value="${item.quantity}" min="1" class="form-control update-quantity" style="width: 125px;" data-product-id="${item.productId}">

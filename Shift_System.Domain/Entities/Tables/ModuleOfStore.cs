@@ -14,5 +14,8 @@ namespace Shift_System.Domain.Entities.Tables
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
 
+        public Guid? OperationTypeId { get; set; }
+        public OperationType? OperationType { get; set; }
+
     }
 }

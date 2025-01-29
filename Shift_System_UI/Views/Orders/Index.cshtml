@@ -48,10 +48,6 @@
 							<th>Durum</th>
 							<th>Tarihi </th>
 							<th>Açıklama</th>
-							@if (isSuperAdmin)
-							{
-								<th>Admin Onay</th>
-							}
 							<th>İşlemler</th>
 						</tr>
 					</thead>
@@ -82,20 +78,6 @@
 								</td>
 								<td>@item.CreatedDate.Value.ToString("dd/MM/yyyy")</td>
 								<td>@item.Description</td>
-								@if (isSuperAdmin)
-								{
-									<td>
-										@if (item.OperationType.Name == "Beklemede")
-										{
-											<button onclick="confirmOrder(this)" data-url="/Orders/ConfirmOrder/@item.Id" class="btn btn-sm btn-success">
-												<i class="fas fa-check"></i> Onayla
-											</button>
-											<button onclick="rejectOrder(this)" data-url="/Orders/RejectOrder/@item.Id" class="btn btn-sm btn-danger">
-												<i class="fas fa-times"></i> Reddet
-											</button>
-										}
-									</td>
-								}
 								<td>
 									<a href="/Orders/DetailsById/@item.Id" class="btn btn-sm btn-info">
 										<i class="fas fa-edit"></i> Detay
