@@ -5,7 +5,7 @@
 <div class="card shadow-lg rounded-4">
 	<div class="card-header   d-flex justify-content-between align-items-center">
 		<h5 class="card-title mb-0">
-			<i class="fas fa-warehouse"></i>  Stok Ürünler
+			<i class="fas fa-warehouse"></i>  Stoğunuzdaki Ürünler
 		</h5>
 	</div>
 	<div class="card-body">
@@ -19,7 +19,7 @@
 							<th>Görsel </th>
 							<th>Ürün </th>
 							<th>Kategori </th>
-							<th>Miktar</th>
+							<th>Stok Miktarı</th>
 							<th>Tarih</th>
 							<th>Açıklama</th>
 							<th>Tüm Görseller</th>
@@ -41,11 +41,11 @@
 								<td>
 									@if (item.Quantity < 15)
 									{
-										<button class="btn btn-danger  ">@item.Quantity</button> <!-- 15'ten az -->
+										<button class="btn btn-sm btn-danger  ">@item.Quantity</button> <!-- 15'ten az -->
 									}
 									else if (item.Quantity > 50)
 									{
-										<button class="btn btn-success  "> @item.Quantity </button> <!-- 50'den fazla, hiçbir şey gösterme -->
+										<button class="btn btn-sm btn-success  "> @item.Quantity </button> <!-- 50'den fazla, hiçbir şey gösterme -->
 									}
 									else
 									{
@@ -54,7 +54,7 @@
 								</td>
 								<td>  @item.CreatedDate </td>
 								<td>  @item.Product.Description </td>
-								<td> <button class="btn btn-info" type="button">Detay</button>  </td>
+								<td> <button class="btn btn-sm btn-info" type="button">Detay</button>  </td>
 							</tr>
 						}
 					</tbody>

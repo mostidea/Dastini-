@@ -1,4 +1,5 @@
-﻿using MediatR;
+﻿using Dapper;
+using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
@@ -35,7 +36,6 @@ namespace Shift_System_UI.Controllers
             return View();
         }
 
-
         [HttpGet]
         public IActionResult Index2()
         {
@@ -55,7 +55,6 @@ namespace Shift_System_UI.Controllers
             return View();
         }
 
-
         [HttpGet]
         public async Task<JsonResult> CheckFirstLogin()
         {
@@ -67,7 +66,6 @@ namespace Shift_System_UI.Controllers
             }
             return Json(false);
         }
-
 
         [HttpGet]
         public async Task<IActionResult> ChangePassword()
@@ -100,6 +98,25 @@ namespace Shift_System_UI.Controllers
             await _DbContext.SaveChangesAsync();
             return Json(new { succeeded = true, message = Messages.Deleted_Success_TR });
         }
+
+
+
+
+
+
+        [HttpGet]
+        public async Task<IActionResult> GetCities()
+        {
+            using (var connection = DapperContext.CreateConnection()) // Dapper kullanımı
+            {
+                string sql = "SELECT Id, Name FROM Cities";
+                var citiesList = await connection.QueryAsync<City>(sql);
+
+                return Json(citiesList);
+            }
+        }
+
+
 
 
 
@@ -144,6 +161,8 @@ namespace Shift_System_UI.Controllers
         {
             return View();
         }
+
+
 
 
 

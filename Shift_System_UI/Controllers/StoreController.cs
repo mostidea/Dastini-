@@ -23,23 +23,9 @@ namespace Shift_System_UI.Controllers
         public async Task<IActionResult> Index()
         {
             var moduleNames = await _DbContext.ModulePackages.Select(mp => mp.Name).ToListAsync();
-            var stores = await _DbContext.Stores.Include(x => x.City).Include(s => s.ModuleOfStores).ThenInclude(mos => mos.ModulePackage).ToListAsync();
-            var storeViewModels = stores.Select(store => new StoreModuleViewModel
-            {
-                Id = store.Id,
-                StoreName = store.Name,
-                TaxOffice = store.TaxOffice,
-                TaxNumber = store.TaxNumber,
-                PostalCode = store.PostalCode,
-                City = store.City.Name,
-                PhoneNumber = store.PhoneNumber,
-                ModuleStatuses = moduleNames.ToDictionary(
-                    moduleName => moduleName,
-                    moduleName => store.ModuleOfStores.Any(mos => mos.ModulePackage.Name == moduleName && mos.Status == true)
-                )
-            }).ToList();
-            ViewBag.ModuleNames = moduleNames;
-            return View(storeViewModels);
+            var stores = await _DbContext.Stores.Include(x => x.City).ToListAsync();
+
+            return View(stores);
         }
 
         //mağazam bayi anasayfa
@@ -69,7 +55,7 @@ namespace Shift_System_UI.Controllers
         {
             var _Userid = User.FindFirstValue(ClaimTypes.NameIdentifier);
             var _result = await _DbContext.Stores.Where(x => x.UserId == _Userid).FirstOrDefaultAsync();
-            var _findsubs = await _DbContext.ModuleOfStores.Where(x => x.StoreId == _result.Id).Include(x=>x.OperationType).Include(x => x.ModulePackage).ToListAsync();
+            var _findsubs = await _DbContext.ModuleOfStores.Where(x => x.StoreId == _result.Id).Include(x => x.OperationType).Include(x => x.ModulePackage).ToListAsync();
             return View(_findsubs);
         }
 
