@@ -37,7 +37,7 @@ namespace Shift_System_UI.Controllers
 
 
         [HttpGet]
-        public IActionResult Index()
+        public IActionResult Index2()
         {
             return View();
         }

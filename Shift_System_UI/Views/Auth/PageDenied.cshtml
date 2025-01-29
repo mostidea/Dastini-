@@ -1,17 +1,52 @@
-﻿
+﻿@using Shift_System.Domain.Entities.Tables
+@using Microsoft.AspNetCore.Identity
+@using Shift_System.Shared.Helpers
+@inject SignInManager<AppUser> SignInManager
+@inject UserManager<AppUser> UserManager
+
+@{
+	// Giriş yapan kullanıcının kimlik doğrulamasını kontrol edin
+	var user = await UserManager.GetUserAsync(User); // Kullanıcıyı al
+	string fullname = "";
+	string usermail = "";
+	string picturepath = "";
+	List<string> roles = new List<string>();
+	bool isSuperAdmin = false;
+	bool isAdmin = false;
+	if (user != null) // Eğer kullanıcı null değilse
+	{
+		fullname = user.FullName;
+		usermail = user.Email;
+		picturepath = user.Picture;
+		roles = (await UserManager.GetRolesAsync(user)).ToList(); // Rolleri al
+		isAdmin = roles.Contains("Admin");
+		isSuperAdmin = roles.Contains("SuperAdmin");
+	}
+}
+
+
 <div class="card shadow-lg rounded-4">
-    <div class="card-header text-white d-flex justify-content-between align-items-center">
-        <h5 class="card-title mb-0">
-            <i class="fas fa-ban"></i> OPPSS!
-        </h5>
-    </div>
+	<div class="card-header text-white d-flex justify-content-between align-items-center">
+		<h5 class="card-title mb-0">
+			<i class="fas fa-ban"></i> OPPSS!
+		</h5>
+	</div>
 
-    <div class="card-body">
+	<div class="card-body">
 
-        <div class="access-denied-container">
-            <h1>Erişim Engellendi</h1>
-            <p>Bu sayfaya için yetkiniz yok.</p>
-            <a href="/" class="btn btn-info">Ana Sayfaya Dön</a>
-        </div>
-    </div>
+		<div class="access-denied-container">
+			<h1>Erişim Engellendi</h1>
+			<p>Bu sayfaya için yetkiniz yok.</p>
+
+			@if (isSuperAdmin)
+			{
+				<a href="/Store/AdminDashboard/" class="btn btn-info">Ana Sayfaya Dön</a>
+			}
+			@if (isAdmin)
+			{
+				<a href="/Store/Dashboard/" class="btn btn-info">Ana Sayfaya Dön</a>
+			}
+
+		</div>
+	</div>
 </div>

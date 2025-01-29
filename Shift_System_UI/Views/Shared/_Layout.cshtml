@@ -353,16 +353,21 @@
 									</small> -->
 									@if (isSuperAdmin)
 									{
-										<span class="text-black">
-											Super Admin Menü
-										</span>
+										<center>
+											<span class="text-black">
+												Super Admin Menü
+											</span>
+										</center>
 									}
 									else
 									{
-										<span class="text-black">
-											Bayi Menü
-										</span>   <hr />
+										<center>
+											<span class="text-black">
+												Bayi Menü
+											</span>
+										</center>
 									}
+									<hr />
 								</li>
 
 								<li class="nav-item">
@@ -373,16 +378,6 @@
 									</a>
 								</li>
 
-								@if (!isSuperAdmin)
-								{
-									<li class="nav-item">
-										<a class="nav-link" href="/Store/Subscriptions/" role="button">
-											<i class="las la-pen-nib menu-icon"></i>
-											<span>Abonelik Bilgilerim</span>
-										</a>
-									</li>
-								}
-
 								<li class="nav-item">
 									<a class="nav-link" href="/Orders/Index/" role="button">
 										<i class="las la-file-invoice menu-icon"></i>
@@ -392,6 +387,13 @@
 
 								@if (isAdmin)
 								{
+									<li class="nav-item">
+										<a class="nav-link" href="/Store/Subscriptions/" role="button">
+											<i class="las la-pen-nib menu-icon"></i>
+											<span>Abonelik Bilgilerim</span>
+										</a>
+									</li>
+
 									<li class="nav-item">
 										<a class="nav-link" href="/Store/Dashboard/" role="button">
 											<i class="las la-home menu-icon"></i>
