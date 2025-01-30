@@ -2,7 +2,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
@@ -52,8 +51,6 @@ namespace Shift_System_UI.Controllers
             var errors = string.Join(", ", result.Errors.Select(e => e.Description));
             return Json(new { success = false, message = $"Şifre değiştirme işlemi başarısız: {errors}" });
         }
-
-
 
         [HttpGet]
         public async Task<JsonResult> GetUserInfo()

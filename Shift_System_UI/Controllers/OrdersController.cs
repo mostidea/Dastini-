@@ -1,4 +1,5 @@
 ﻿using System.Security.Claims;
+using Dapper;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -34,25 +35,107 @@ namespace Shift_System_UI.Controllers
         [Authorize(Roles = "SuperAdmin,Admin")]
         public async Task<IActionResult> Index()
         {
-            var _checkSuperAdmin = User.IsInRole("SuperAdmin");
-            if (_checkSuperAdmin)
-            {
-                var _result = await _DbContext.Orders.Include(x => x.OperationType).Include(x => x.OrderDetails)
-                    .ThenInclude(od => od.Product).ToListAsync();
-                return View(_result);
-            }
-            else
+            //var _checkSuperAdmin = User.IsInRole("SuperAdmin");
+            //if (_checkSuperAdmin)
+            //{
+            //    var _result = await _DbContext.Orders.Include(x => x.OperationType).Include(x => x.OrderDetails)
+            //        .ThenInclude(od => od.Product).ToListAsync();
+            //    return View(_result);
+            //}
+            //else
+            //{
+            //    string _UserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            //    var _findStore = await _DbContext.Stores.FirstOrDefaultAsync(x => x.UserId == _UserId);
+            //    var _result = await _DbContext.Orders.Include(x => x.OperationType)
+            //        .Include(x => x.OrderDetails)
+            //        .ThenInclude(od => od.Product)
+            //        .Where(x => x.StoreId == _findStore.Id)
+            //        .ToListAsync();
+            //    return View(_result);
+            //}
+            return View();
+        }
+
+
+        [Authorize(Roles = "Admin")]
+        [HttpGet]
+        public async Task<JsonResult> GetOrders(string dateFilter, int page = 1, int pageSize = 10)
+        {
+            using (var _cnn = DapperContext.CreateConnection())
             {
                 string _UserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-                var _findStore = await _DbContext.Stores.FirstOrDefaultAsync(x => x.UserId == _UserId);
-                var _result = await _DbContext.Orders.Include(x => x.OperationType)
-                    .Include(x => x.OrderDetails)
-                    .ThenInclude(od => od.Product)
-                    .Where(x => x.StoreId == _findStore.Id)
-                    .ToListAsync();
-                return View(_result);
+                // Kullanıcının mağazasını bul
+                string storeQuery = "SELECT Id FROM Stores WHERE UserId = @UserId";
+                var storeId = await _cnn.ExecuteScalarAsync<Guid?>(storeQuery, new { UserId = _UserId });
+                string dateCondition = "";
+                switch (dateFilter)
+                {
+                    case "daily":
+                        dateCondition = "AND o.CreatedDate >= DATEADD(DAY, -1, GETDATE())";
+                        break;
+                    case "weekly":
+                        dateCondition = "AND o.CreatedDate >= DATEADD(WEEK, -1, GETDATE())";
+                        break;
+                    case "monthly":
+                        dateCondition = "AND o.CreatedDate >= DATEADD(MONTH, -1, GETDATE())";
+                        break;
+                    case "3months":
+                        dateCondition = "AND o.CreatedDate >= DATEADD(MONTH, -3, GETDATE())";
+                        break;
+                    case "all":
+                    default:
+                        dateCondition = "";
+                        break;
+                }
+                string query = $@"
+            SELECT o.Id, o.OrderNumber, o.TotalPrice, o.IsPaid, o.CreatedDate, 
+                   ot.Name AS OperationTypeName, o.Description
+            FROM Orders o
+            LEFT JOIN OperationTypes ot ON o.OperationTypeId = ot.Id
+            WHERE o.StoreId = @StoreId {dateCondition}
+            ORDER BY o.CreatedDate DESC
+            OFFSET @Offset ROWS FETCH NEXT @PageSize ROWS ONLY;
+            SELECT COUNT(*) FROM Orders o WHERE o.StoreId = @StoreId {dateCondition};
+        ";
+                var parameters = new { StoreId = storeId, Offset = (page - 1) * pageSize, PageSize = pageSize };
+                var multi = await _cnn.QueryMultipleAsync(query, parameters);
+                var orders = (await multi.ReadAsync()).ToList();
+                int totalCount = await multi.ReadFirstOrDefaultAsync<int>();
+                return Json(new { success = true, data = orders, totalCount = totalCount });
             }
         }
+
+        [HttpGet]
+        [Authorize(Roles = "Admin")]
+        public async Task<JsonResult> SearchOrders(string orderNumber)
+        {
+            using (var _cnn = DapperContext.CreateConnection())
+            {
+                if (string.IsNullOrEmpty(orderNumber))
+                {
+                    return Json(new { success = false, message = "Arama için sipariş numarası giriniz." });
+                }
+                string query = @"
+            SELECT o.Id, o.OrderNumber, o.TotalPrice, o.IsPaid, o.CreatedDate, 
+                   ot.Name AS OperationTypeName, o.Description
+            FROM Orders o
+            LEFT JOIN OperationTypes ot ON o.OperationTypeId = ot.Id
+            WHERE o.OrderNumber LIKE @OrderNumber
+            ORDER BY o.CreatedDate DESC;
+        ";
+                var orders = await _cnn.QueryAsync(query, new { OrderNumber = $"%{orderNumber}%" });
+                if (orders.Any())
+                {
+                    return Json(new { success = true, data = orders });
+                }
+                else
+                {
+                    return Json(new { success = false, message = "Sonuç bulunamadı." });
+                }
+            }
+        }
+
+
 
         //burada ise mağazanın siparişine ait sipariş Detayları modal içerisinde görüntülenir.
         //Eğer o sipariş, mağazaya ait değilse görüntülenmez ama superadmin görebilir.

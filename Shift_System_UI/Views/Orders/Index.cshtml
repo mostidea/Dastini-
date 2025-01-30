@@ -28,84 +28,66 @@
 	}
 }
 
+
 <div class="card shadow-lg rounded-4">
 	<div class="card-header d-flex justify-content-between align-items-center">
 		<h5 class="card-title mb-0">
 			<i class="fas fa-boxes"></i> Stok Siparişleri
 		</h5>
+		<div>
+			<select id="dateFilter" class="form-select">
+				<option value="">Sipariş Filtrele</option>
+				<option value="all">Tüm Siparişler</option>
+				<option value="daily">Günlük Siparişler</option>
+				<option value="weekly">Haftalık Siparişler</option>
+				<option value="monthly">Aylık Siparişler</option>
+				<option value="3months">Son 3 Ay Siparişler</option>
+			</select>
+			<select id="pageSize" class="form-select">
+				<option value="50" selected>50 Kayıt</option>
+				<option value="250">250 Kayıt</option>
+				<option value="500">500 Kayıt</option>
+				<option value="750">750 Kayıt</option>
+				<option value="1000">1000 Kayıt</option>
+				<option value="1250">1250 Kayıt</option>
+				<option value="1500">1500 Kayıt</option>
+				<option value="1750">1750 Kayıt</option>
+				<option value="2000">2000 Kayıt</option>
+			 
+			</select>
+		</div>
 	</div>
+
 
 	<div class="card-body">
 
-		@if (Model != null && Model.Any())
-		{
-			<div class="table-responsive">
-				<table class="table dataTable " id="datatable_2">
-					<thead>
-						<tr>
-							<th>Sipariş No</th>
-							<th>Toplam Fiyat</th>
-							<th>Durum</th>
-							<th>Tarihi </th>
-							<th>Açıklama</th>
-							<th>Ödeme</th>
-							<th>İşlemler</th>
-						</tr>
-					</thead>
-					<tbody>
-						@foreach (var item in Model)
-						{
-							<tr>
-								<td>@item.OrderNumber</td>
+		<div class="d-flex justify-content-between align-items-center mb-3">
+			<span id="totalRecordsText">Toplam Kayıt: 0</span>
+			<input type="text" id="searchInput" class="form-control w-25" placeholder="Sipariş No ile Ara...">
+		</div>
 
-								<td>@item.TotalPrice.ToString("C")</td>
-								<td>
-									@if (item.OperationType.Name == "Sipariş Tamamlandı")
-									{
-										<button class="btn btn-sm btn-success"> @item.OperationType.Name </button>
-									}
-									else if (item.OperationType.Name == "Reddedildi")
-									{
-										<button class="btn btn-sm btn-danger"> @item.OperationType.Name </button>
-									}
-									else if (item.OperationType.Name == "Beklemede")
-									{
-										<button class="btn btn-sm btn-warning"> @item.OperationType.Name </button>
-									}
-									else
-									{
-										<button class="btn btn-sm btn-info"> @item.OperationType.Name </button>
-									}
-								</td>
-								<td>@item.CreatedDate.Value.ToString("dd/MM/yyyy")</td>
-								<td>@item.Description</td>
-								<td>
-									@if (@item.IsPaid == true)
-									{
-										<button class="btn btn-sm btn-info"> Tamamlandı </button>
-									}
-									else
-									{
-										<button class="btn btn-sm btn-warning"> Tamamlanmadı </button>
-									}
-								</td>
-								<td>
-									<a href="/Orders/DetailsById/@item.Id" class="btn btn-sm btn-info">
-										<i class="fas fa-edit"></i> Detay
-									</a>
-								</td>
-							</tr>
-						}
-					</tbody>
-				</table>
-			</div>
-
-		}
-		else
-		{
-			<span style="font-size:medium" class="badge bg-warning">  @Messages.Data_Not_Found_TR  </span>
-		}
+		<div class="table-responsive">
+			@* <table class="table dataTable" > *@
+			<table class="table">
+				<thead class="table-light">
+					<tr>
+						<th>Sipariş No</th>
+						<th>Toplam Fiyat</th>
+						<th>Durum</th>
+						<th>Tarih</th>
+						<th>Açıklama</th>
+						<th>Ödeme</th>
+						<th>İşlemler</th>
+					</tr>
+				</thead>
+				<tbody id="orderTableBody">
+					<tr><td colspan="7" class="text-center">Lütfen bir filtre seçin.</td></tr>
+				</tbody>
+			</table>
+		</div>
+		<div id="pagination" class="d-flex justify-content-center mt-3"></div>
 	</div>
+
 </div>
 
 

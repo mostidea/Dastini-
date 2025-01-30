@@ -1,1 +1,139 @@
-﻿
+﻿$(document).ready(function () {
+    let currentPage = 1;
+
+    function loadOrders() {
+        let dateFilter = $("#dateFilter").val();
+        let pageSize = $("#pageSize").val();
+        let searchQuery = $("#searchInput").val().trim();
+
+        if (searchQuery.length > 0) {
+            searchOrders(searchQuery);
+            return;
+        }
+
+        $.ajax({
+            url: "/Orders/GetOrders",
+            type: "GET",
+            data: { dateFilter: dateFilter, page: currentPage, pageSize: pageSize },
+            success: function (response) {
+                if (response.success) {
+                    renderTable(response.data);
+                    renderPagination(response.totalCount, pageSize);
+                    updateTotalRecords(response.totalCount);
+                } else {
+                    alert("Siparişler yüklenirken hata oluştu.");
+                }
+            },
+            error: function () {
+                alert("Bağlantı hatası!");
+            }
+        });
+    }
+
+    function searchOrders(query) {
+        if (query.length === 0) {
+            $("#orderTableBody").html("<tr><td colspan='7' class='text-center'>Lütfen bir filtre seçin.</td></tr>");
+            return;
+        }
+
+        $.ajax({
+            url: "/Orders/SearchOrders",
+            type: "GET",
+            data: { orderNumber: query },
+            success: function (response) {
+                if (response.success) {
+                    renderTable(response.data);
+                    updateTotalRecords(response.data.length);
+                } else {
+                    $("#orderTableBody").html("<tr><td colspan='7' class='text-center'>Sonuç bulunamadı.</td></tr>");
+                }
+            },
+            error: function () {
+                alert("Bağlantı hatası!");
+            }
+        });
+    }
+
+    function renderTable(orders) {
+        let html = "";
+        orders.forEach(item => {
+            let totalPrice = parseFloat(item.TotalPrice.toString().replace(',', '.')) || 0;
+
+            html += `
+                <tr>
+                    <td>${item.OrderNumber}</td>
+                    <td>₺${totalPrice.toFixed(2)}</td>
+                    <td><button class="btn btn-sm ${getStatusClass(item.OperationTypeName)}">${item.OperationTypeName}</button></td>
+                    <td>${new Date(item.CreatedDate).toLocaleDateString()}</td>
+                    <td>${item.Description}</td>
+                    <td><button class="btn btn-sm ${item.IsPaid ? 'btn-info' : 'btn-warning'}">${item.IsPaid ? 'Tamamlandı' : 'Tamamlanmadı'}</button></td>
+                    <td><a href="/Orders/DetailsById/${item.Id}" class="btn btn-sm btn-info"><i class="fas fa-edit"></i> Detay</a></td>
+                </tr>
+            `;
+        });
+        $("#orderTableBody").html(html);
+    }
+
+    function getStatusClass(status) {
+        switch (status) {
+            case "Sipariş Tamamlandı":
+                return "btn-success";
+            case "Reddedildi":
+                return "btn-danger";
+            case "Beklemede":
+                return "btn-warning";
+            default:
+                return "btn-info";
+        }
+    }
+
+    function updateTotalRecords(count) {
+        $("#totalRecordsText").text(`Toplam Kayıt: ${count}`);
+    }
+
+    $("#dateFilter, #pageSize").change(function () {
+        currentPage = 1;
+        loadOrders();
+    });
+
+    $("#searchInput").blur(function () {
+        let searchQuery = $(this).val().trim();
+        if (searchQuery.length > 0) {
+            searchOrders(searchQuery);
+        } else {
+            $("#orderTableBody").html("<tr><td colspan='7' class='text-center'>Lütfen bir filtre seçin.</td></tr>");
+        }
+    });
+
+    function renderPagination(total, pageSize) {
+        let totalPages = Math.ceil(total / pageSize);
+        let paginationHtml = `<nav><ul class="pagination">`;
+
+        paginationHtml += `<li class="page-item ${currentPage === 1 ? 'disabled' : ''}">
+            <a class="page-link" href="#" data-page="${currentPage - 1}">«</a>
+        </li>`;
+
+        for (let i = 1; i <= totalPages; i++) {
+            paginationHtml += `<li class="page-item ${i === currentPage ? 'active' : ''}">
+                <a class="page-link" href="#" data-page="${i}">${i}</a>
+            </li>`;
+        }
+
+        paginationHtml += `<li class="page-item ${currentPage === totalPages ? 'disabled' : ''}">
+            <a class="page-link" href="#" data-page="${currentPage + 1}">»</a>
+        </li>`;
+
+        paginationHtml += `</ul></nav>`;
+
+        $("#pagination").html(paginationHtml);
+
+        $(".page-link").click(function (e) {
+            e.preventDefault();
+            let selectedPage = parseInt($(this).attr("data-page"));
+            if (selectedPage !== currentPage && selectedPage > 0 && selectedPage <= totalPages) {
+                currentPage = selectedPage;
+                loadOrders();
+            }
+        });
+    }
+});
