@@ -87,7 +87,12 @@
 					</div>
 					<div class="col-md-4 mb-3">
 						<label for="City" class="form-label">İl</label>
-						<input type="text" name="City" class="form-control" />
+						<select name="CityId" id="City" class="form-control">
+							@foreach (var city in ViewBag.CityList)
+							{
+								<option value="@city.Id">@city.Name</option>
+							}
+						</select>
 					</div>
 					<div class="col-md-4 mb-3">
 						<label for="Address" class="form-label">Adres</label>

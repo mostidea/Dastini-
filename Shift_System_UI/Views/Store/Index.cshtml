@@ -20,7 +20,8 @@
                 <table class="table dataTable" id="datatable_2">
                     <thead>
                         <tr>
-                            <th>Mağaza</th>
+                            <th>Mağaza Adı</th>
+                            <th>Yetkili</th>
                             <th>Vergi Dairesi</th>
                             <th>Vergi Numarası</th>
                             <th>Posta Kodu</th>
@@ -35,6 +36,7 @@
                         {
                             <tr>
                                 <td>@store.Name</td>
+                                <td>@store.AppUser.FullName</td>
                                 <td>@store.TaxOffice</td>
                                 <td>@store.TaxNumber</td>
                                 <td>@store.PostalCode</td>

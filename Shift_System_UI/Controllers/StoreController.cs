@@ -22,9 +22,7 @@ namespace Shift_System_UI.Controllers
         //Mağazalar ve mağazalara ait modüllerin görünümü
         public async Task<IActionResult> Index()
         {
-            var moduleNames = await _DbContext.ModulePackages.Select(mp => mp.Name).ToListAsync();
-            var stores = await _DbContext.Stores.Include(x => x.City).ToListAsync();
-
+            var stores = await _DbContext.Stores.Include(x => x.AppUser).Include(x => x.City).ToListAsync();
             return View(stores);
         }
 

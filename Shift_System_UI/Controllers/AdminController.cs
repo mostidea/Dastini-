@@ -277,6 +277,9 @@ namespace Shift_System_UI.Controllers
             // var isNormalAdmin = await _userManager.GetUserAsync(User);
             //   bool isUserInRole = await _userManager.IsInRoleAsync(isNormalAdmin, "SuperAdmin");
             // ViewBag.IsSuperAdmin = isUserInRole;
+            var _cityList = await _DbContext.Cities
+       .Select(x => new { Id = x.Id, Name = x.Name }).ToListAsync();
+            ViewBag.CityList = _cityList;
             var model = new CreateUserViewModel
             {
                 Roles = roles
