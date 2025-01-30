@@ -44,10 +44,6 @@ namespace Shift_System.Application.Features.Orders
                 {
                     return Result<Guid>.Failure($"Ürün bulunamadı veya silinmiş: {detailDto.ProductId}");
                 }
-                //if (product.Stock < detailDto.Quantity)
-                //{
-                //    return Result<Guid>.Failure($"Stok yetersiz: {product.Name}");
-                //}
                 totalPrice += (decimal)product.Price * detailDto.Quantity;
             }
             string orderNumber;
@@ -62,7 +58,6 @@ namespace Shift_System.Application.Features.Orders
                 OperationTypeId = Guid.Parse("4a34ae67-9b15-4cb7-a477-08dd4054b2a4"),
                 Description = !string.IsNullOrWhiteSpace(command.Description) ? command.Description : null,
                 OrderNumber = orderNumber, // Oluşturulan order number burada atanıyor
-                IsPaid = true,
                 StoreId = command.StoreId,
                 TotalPrice = totalPrice,
             };

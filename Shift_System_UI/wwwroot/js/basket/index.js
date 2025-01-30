@@ -1,7 +1,8 @@
 ﻿
 $(document).ready(function () {
+
     loadBasket();
-    // Sepeti yükleyen fonksiyon
+
     function loadBasket() {
         $.ajax({
             url: '/Basket/GetBasket',
@@ -9,55 +10,56 @@ $(document).ready(function () {
             success: function (response) {
                 if (response.success) {
                     if (response.data.length === 0) {
-                        $('#basket-content').html('<tr><td class="text-center" colspan="5">Sepetiniz boş</td></tr>');
+                        $('#basket-content').html('<tr><td class="text-center" colspan="7">Sepetiniz boş</td></tr>');
+                        updateSummary(0); // Eğer sepet boşsa toplamı sıfırla
                     } else {
                         renderBasketTable(response.data);
                     }
                 }
             },
             error: function () {
-
                 Swal.fire("Hata", "Sepet yüklenemedi. Lütfen tekrar deneyin", "error");
             }
         });
     }
 
-    // Sepet içeriğini tabloda gösteren fonksiyon
     function renderBasketTable(items) {
         let html = '';
-        let total = 0;
+        let total = calculateTotal(items);
+        let totalWithTax = calculateTotalWithTax(total, 18); // %18 KDV
+
         items.forEach(item => {
             let subTotal = item.price * item.quantity;
-            total += subTotal;
             html += `
                 <tr>
-                    <td>
-                        <img src="${item.imageUrl || ''}" alt="${item.productName}" class="rounded" width="50" height="50" style="margin-right: 10px;">
-                     </td>
-                       <td class="shoping__cart__price">
-                        <a style="color:black;" href="/Products/Details/${item.productId}">${item.productName}</a>
-                    </td>
-                          <td> ${item.code} </td>
-                       <td> ₺${item.price.toFixed(2)} </td>
-                    <td>
-                        <div class="quantity">
-                            <input type="number" value="${item.quantity}" min="1" class="form-control update-quantity" style="width: 125px;" data-product-id="${item.productId}">
-                        </div>
-                    </td>
-                    <td>
-                        ₺${subTotal.toFixed(2)}
-                    </td>
-                    <td>
-                        <button class="btn btn-danger btn-sm remove-item" data-product-id="${item.productId}">  <i class="fas fa-times"></i>   </button>
-                    </td>
+                    <td><img src="${item.imageUrl || ''}" alt="${item.productName}" class="rounded" width="50" height="50"></td>
+                    <td><a href="/Products/Details/${item.productId}" style="color:black;">${item.productName}</a></td>
+                    <td>${item.code}</td>
+                    <td>₺${item.price.toFixed(2)}</td>
+                    <td><input type="number" value="${item.quantity}" min="1" class="form-control update-quantity" data-product-id="${item.productId}" style="width: 80px;"></td>
+                    <td>₺${subTotal.toFixed(2)}</td>
+                    <td><button class="btn btn-danger btn-sm remove-item" data-product-id="${item.productId}"><i class="fas fa-times"></i></button></td>
                 </tr>
             `;
         });
-        // Tablodaki verileri güncelle
+
         $('#basket-content').html(html);
-        // Ödeme özetini güncelle
+        updateSummary(total, totalWithTax);
+    }
+
+    function calculateTotal(items) {
+        return items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    }
+
+    function calculateTotalWithTax(total, taxRate) {
+        return total + (total * taxRate / 100);
+    }
+
+    function updateSummary(total, totalWithTax) {
+        let taxAmount = totalWithTax - total;
         $('#subtotal').text(`₺${total.toFixed(2)}`);
-        $('#total').text(`₺${total.toFixed(2)}`);
+        $('#tax').text(`₺${taxAmount.toFixed(2)}`);
+        $('#total').text(`₺${totalWithTax.toFixed(2)}`);
     }
 
     // Miktarı güncelleme işlemi
