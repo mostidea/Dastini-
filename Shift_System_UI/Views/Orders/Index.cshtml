@@ -80,13 +80,13 @@
                                 <td>@item.CreatedDate.Value.ToString("dd/MM/yyyy")</td>
                                 <td>@item.Description</td>
                                 <td>
-                                    @if (@item.IsPaid != true)
+                                    @if (@item.IsPaid == true)
                                     {
                                         <button class="btn btn-sm btn-info"> Tamamlandı </button>
                                     }
                                     else
                                     {
-                                        <button class="btn btn-sm btn-warning"> Hayır </button>
+                                        <button class="btn btn-sm btn-warning"> Tamamlanmadı </button>
                                     }
                                 </td>
                                 <td>

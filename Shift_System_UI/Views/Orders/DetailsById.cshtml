@@ -29,17 +29,21 @@
 <div class="card shadow-lg rounded-4">
 	<div class="card-header d-flex justify-content-between align-items-center">
 		<h5 class="card-title mb-0">
-			<i class="fas fa-boxes"></i>  Stok Sipariş Detayları [@Model.Select(x => x.Order.OrderNumber).FirstOrDefault()]
+			<i class="fas fa-boxes"></i>  Stok Sipariş Detayları - [@Model.Select(x => x.Order.OrderNumber).FirstOrDefault()]
 		</h5>
 	</div>
 	<div class="card-body">
 		@*  <div class="card-sub"> 	Detaylar    </div> *@  
-
-		Sipariş Tarihi : @Model.Select(x => x.Order.CreatedDate.Value.ToShortDateString()).FirstOrDefault()  <br />
+				Sipariş Tarihi : @Model.Select(x => x.Order.CreatedDate.Value.ToShortDateString()).FirstOrDefault()  <br />
 		Mağaza :  @Model.Select(x => x.Order.Store.Name).FirstOrDefault()  <br />
 		Açıklama : @Model.Select(x => x.Order.Description).FirstOrDefault()  <br />
 		<b> Toplam Tutar : </b>  @Model.Select(x => x.Order.TotalPrice.ToString("C")).FirstOrDefault()  <br />
 		Sipariş Durumu : <span class="badge bg-warning"> @Model.Select(x => x.Order.OperationType.Name).FirstOrDefault()  </span> <br />
+		Ödeme Durumu :
+		<span class="badge @(Model.Select(x => x.Order.IsPaid==true).FirstOrDefault() ? "bg-success" : "bg-secondary")">
+			@(Model.Select(x => x.Order.IsPaid == true).FirstOrDefault() ? "Tamamlandı" : "Beklemede")
+		</span>
+
 		@if (@Model.Select(x => x.Order.OperationTypeId == Guid.Parse("278A2E33-8BA7-465F-A478-08DD4054B2A1")).FirstOrDefault())
 		{
 			<p> <b> Red Cevabı : </b> @Model.Select(x => x.Order.RejectedAnswer).FirstOrDefault() </p>
@@ -54,32 +58,46 @@
 					<i class="fas fa-redo"></i> Tekrarla
 				</button>
 			}
-			@if (@Model.Select(x => x.Order.OperationTypeId == Guid.Parse("4A34AE67-9B15-4CB7-A477-08DD4054B2A4")).FirstOrDefault())
+			@if (@Model.Select(x => x.Order.IsPaid != true && x.Order.OperationTypeId == Guid.Parse("4A34AE67-9B15-4CB7-A477-08DD4054B2A4")).FirstOrDefault())
 			{
+				<br />
 				<button type="button" class="btn btn-sm btn-danger">
 					<i class="fas fa-times"></i> İptal Et
 				</button>
 			}
+			@if (@Model.Select(x => x.Order.IsPaid != true && x.Order.OperationTypeId != Guid.Parse("278A2E33-8BA7-465F-A478-08DD4054B2A4")).FirstOrDefault())
+			{
+				<button class="btn btn-sm btn-success">
+					<i class="fas fa-dollar"></i> Ödeme Yap
+				</button>
+			}
 		}
 
-		<center>
-			@if (isSuperAdmin)
+		@if (isSuperAdmin)
+		{
+			@if (@Model.Select(x => x.Order.OperationTypeId == Guid.Parse("4A34AE67-9B15-4CB7-A477-08DD4054B2A4")).FirstOrDefault())
 			{
-				@if (@Model.Select(x => x.Order.OperationTypeId == Guid.Parse("4A34AE67-9B15-4CB7-A477-08DD4054B2A4")).FirstOrDefault())
-				{
-					<button onclick="confirmOrder(this)" data-url="/Orders/ConfirmOrder/@Model.Select(x => x.OrderId).FirstOrDefault()" class="btn btn-sm btn-success">
-						<i class="fas fa-check"></i> Onayla
-					</button>
-					<button onclick="rejectOrder(this)" data-url="/Orders/RejectOrder/@Model.Select(x => x.OrderId).FirstOrDefault()" class="btn btn-sm btn-danger">
-						<i class="fas fa-times"></i> Reddet
-					</button>
-				}
+				<br />
+				<button onclick="confirmOrder(this)" data-url="/Orders/ConfirmOrder/@Model.Select(x => x.OrderId).FirstOrDefault()" class="btn btn-sm btn-success">
+					<i class="fas fa-check"></i> Siparişi Onayla
+				</button>
+				<button onclick="rejectOrder(this)" data-url="/Orders/RejectOrder/@Model.Select(x => x.OrderId).FirstOrDefault()" class="btn btn-sm btn-danger">
+					<i class="fas fa-times"></i> Reddet
+				</button>
 			}
-		</center>
+			@if (@Model.Select(x => x.Order.OperationTypeId != Guid.Parse("278A2E33-8BA7-465F-A478-08DD4054B2A1") && x.Order.IsPaid != true).FirstOrDefault())
+			{
+				<button onclick="confirmPay(this)" data-url="/Orders/ConfirmOrderPaid/@Model.Select(x => x.OrderId).FirstOrDefault()" class="btn btn-sm btn-success">
+					<i class="fas fa-dollar"></i> Ödeme Kaydı Tamamla
+				</button>
+			}
+		}
 
+		<br />
+		<br />
 		<div class="table-responsive">
-			<table class="table dataTable" id="datatable_2">
-				<thead>
+			<table class="table">
+				<thead class="table-light">
 					<tr>
 						<th>Görsel</th>
 						<th>Ürün Adı</th>
@@ -111,91 +129,10 @@
 				</tbody>
 			</table>
 		</div>
+
 	</div>
 </div>
 
-
 @section Scripts {
-	<script type="text/javascript">
-								function confirmOrder(button) {
-			const url = button.getAttribute("data-url");
-			Swal.fire({
-				text: "Bu siparişi onaylamak istediğinizden emin misiniz?",
-				icon: "question",
-				showCancelButton: true,
-				confirmButtonText: "Evet, Onayla",
-				cancelButtonText: "İptal"
-			}).then((result) => {
-				if (result.isConfirmed) {
-					fetch(url, { method: 'GET' })
-						.then(response => response.json())
-						.then(data => {
-							Swal.fire({
-								text: data.message,
-								icon: data.succeeded ? "success" : "error",
-								confirmButtonText: "Tamam"
-							}).then(() => {
-								if (data.succeeded) window.location.reload();
-							});
-						})
-						.catch(() => {
-							Swal.fire({
-								text: "Beklenmeyen bir hata oluştu.",
-								icon: "error",
-								confirmButtonText: "Tamam"
-							});
-						});
-				}
-			});
-		}
-
-
-		function rejectOrder(button) {
-			const url = button.getAttribute("data-url");
-			Swal.fire({
-				title: "Siparişi Reddet",
-				text: "Lütfen reddetme sebebini yazınız:",
-				input: "textarea",
-				inputAttributes: {
-					autocapitalize: "off",
-					//placeholder: "........"
-				},
-				icon: "warning",
-				showCancelButton: true,
-				confirmButtonText: "Evet, Reddet",
-				cancelButtonText: "İptal",
-				showLoaderOnConfirm: true,
-				preConfirm: (description) => {
-					if (!description) {
-						Swal.showValidationMessage("Reddetme sebebi zorunludur.");
-						return false;
-					}
-					return fetch(`${url}?rejectedAnswer=${encodeURIComponent(description)}`)
-						.then(response => {
-							if (!response.ok) {
-								throw new Error("Bir hata oluştu.");
-							}
-							return response.json();
-						})
-						.catch(error => {
-							Swal.showValidationMessage("Beklenmeyen bir hata oluştu.");
-						});
-				}
-			}).then((result) => {
-				if (result.isConfirmed && result.value) {
-					const data = result.value;
-					Swal.fire({
-						text: data.message,
-						icon: data.success ? "success" : "error",
-						confirmButtonText: "Tamam"
-					}).then(() => {
-						if (data.success) {
-							window.location.reload();
-						}
-					});
-				}
-			});
-		}
-
-	</script>
+	<script src="~/js/orders/detailsbyid.js"></script>
 }

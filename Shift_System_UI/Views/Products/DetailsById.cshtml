@@ -33,7 +33,7 @@
                                             <div class="p-1" style="display: flex; flex-direction: column; align-items: center;">
                                                 <img src="@image.ImageUrl" width="90" height="90" />
                                                 <div style="display: flex; flex-direction: row; gap: 5px; margin-top: 5px;">
-                                                    <button type="button" class="btn border-0 btn-sm btn-outline-danger"
+                                                    <button type="button" class="btn btn-sm btn-outline-danger"
                                                             data-url="@Url.Action("DeleteProductImage", "Products", new
                                                         {
                                                             ProductImageId = image.Id
@@ -41,7 +41,7 @@
                                                             onclick="deleteImage(this)">
                                                         <i class="fas fa-trash"></i>
                                                     </button>
-                                                    <button type="button" class="btn border-0 btn-sm btn-outline-info"
+                                                    <button type="button" class="btn btn-sm btn-outline-info"
                                                             data-url="@Url.Action("SetShowCaseCommand", "Products", new { ProductImageId = image.Id })"
                                                             onclick="setShowCaseImage(this)">
                                                         <i class="far fa-object-ungroup"></i>

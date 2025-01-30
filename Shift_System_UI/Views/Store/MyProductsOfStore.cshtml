@@ -10,6 +10,11 @@
 	</div>
 	<div class="card-body">
 
+
+		<p> -Kritik stok seviyesindeki ürünleriniz kırmızı ile belirtilmiştir </p>
+
+		<br />
+
 		@if (Model != null && Model.Any())
 		{
 			<div class="table-responsive">
@@ -20,9 +25,8 @@
 							<th>Ürün </th>
 							<th>Kategori </th>
 							<th>Stok Miktarı</th>
-							<th>Tarih</th>
-							<th>Açıklama</th>
-							<th>Tüm Görseller</th>
+							<th>Güncelleme Tarihi</th>
+							<th>Sipariş</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -41,20 +45,19 @@
 								<td>
 									@if (item.Quantity < 15)
 									{
-										<button class="btn btn-sm btn-danger  ">@item.Quantity</button> <!-- 15'ten az -->
+										<button class="btn btn-sm btn-danger">@item.Quantity</button> <!-- 15'ten az -->
 									}
 									else if (item.Quantity > 50)
 									{
-										<button class="btn btn-sm btn-success  "> @item.Quantity </button> <!-- 50'den fazla, hiçbir şey gösterme -->
+										<button class="btn btn-sm btn-success"> @item.Quantity </button> <!-- 50'den fazla, hiçbir şey gösterme -->
 									}
 									else
 									{
-										<button class="btn btn-warning  ">@item.Quantity</button> <!-- 15 ile 50 arasında -->
+										<button class="btn btn-warning">@item.Quantity</button> <!-- 15 ile 50 arasında -->
 									}
 								</td>
-								<td>  @item.CreatedDate </td>
-								<td>  @item.Product.Description </td>
-								<td> <button class="btn btn-sm btn-info" type="button">Detay</button>  </td>
+								<td>  @item.UpdatedDate </td>
+								<td> <button class="btn btn-sm btn-info" type="button"> Sepete Ekle <i class="fas fa-plus"> </i>  </button>  </td>
 							</tr>
 						}
 					</tbody>
