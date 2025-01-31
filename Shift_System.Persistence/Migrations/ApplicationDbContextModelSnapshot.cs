@@ -396,7 +396,7 @@ namespace Shift_System.Persistence.Migrations
 
                     b.HasIndex("CityId");
 
-                    b.ToTable("District");
+                    b.ToTable("Districts");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.ModuleOfStore", b =>
@@ -937,7 +937,7 @@ namespace Shift_System.Persistence.Migrations
 
                     b.HasIndex("ProductId");
 
-                    b.ToTable("ProductVariant");
+                    b.ToTable("ProductVariants");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.ShiftList", b =>
