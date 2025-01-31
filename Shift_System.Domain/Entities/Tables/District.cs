@@ -1,0 +1,10 @@
+﻿using Shift_System.Domain.Common;
+
+namespace Shift_System.Domain.Entities.Tables
+{
+    public class District : BaseAuditableEntity
+    {
+        public Guid CityId { get; set; }
+        public City City { get; set; }
+    }
+}

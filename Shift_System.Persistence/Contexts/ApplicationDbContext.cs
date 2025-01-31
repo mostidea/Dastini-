@@ -19,6 +19,8 @@ namespace Shift_System.Persistence.Contexts
         }
 
         public DbSet<City> Cities => Set<City>();
+        public DbSet<District> Districts => Set<District>();
+        public DbSet<ProductVariant> ProductVariants => Set<ProductVariant>();
         public DbSet<ProductStockOfStore> ProductStockOfStores => Set<ProductStockOfStore>();
         public DbSet<StoresLicence> StoresLicences => Set<StoresLicence>();
         public DbSet<PaymentCard> PaymentCards => Set<PaymentCard>();
@@ -49,6 +51,20 @@ namespace Shift_System.Persistence.Contexts
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.HasAnnotation("Relational:Collation", "Turkish_CI_AS");
+            /////////////////////////////////////////////////////////////////////////////////
+            // Product - ProductVariant (One-to-Many)
+            modelBuilder.Entity<ProductVariant>()
+                .HasOne(pv => pv.Product)
+                .WithMany(p => p.ProductVariants)
+                .HasForeignKey(pv => pv.ProductId)
+                .OnDelete(DeleteBehavior.Cascade); // Product silinirse
+            /////////////////////////////////////////////////////////////////////////////////
+            // City - District İlişkisi (One-to-Many)
+            modelBuilder.Entity<District>()
+                .HasOne(d => d.City)
+                .WithMany(c => c.Districts)
+                .HasForeignKey(d => d.CityId)
+                .OnDelete(DeleteBehavior.Cascade); // City silinirse bağlı 
             /////////////////////////////////////////////////////////////////////////////////
             modelBuilder.Entity<ModuleOfStore>()
      .HasOne(m => m.OperationType)

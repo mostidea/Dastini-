@@ -33,64 +33,78 @@
 		</h5>
 	</div>
 	<div class="card-body">
-		@*  <div class="card-sub"> 	Detaylar    </div> *@  
-		Sipariş Tarihi : @Model.Select(x => x.Order.CreatedDate.Value.ToShortDateString()).FirstOrDefault()  <br />
-		Mağaza :  @Model.Select(x => x.Order.Store.Name).FirstOrDefault()  <br />
-		Açıklama : @Model.Select(x => x.Order.Description).FirstOrDefault()  <br />
-		<b> Toplam Tutar (KDV'li) : </b>  @Model.Select(x => x.Order.TotalPrice.ToString("C")).FirstOrDefault()  <br />
-		Ödeme Durumu : <span class="badge @(Model.Select(x => x.Order.IsPaid==true).FirstOrDefault() ? "bg-success" : "bg-secondary")">
-			@(Model.Select(x => x.Order.IsPaid == true).FirstOrDefault() ? "Tamamlandı" : "Beklemede")
-		</span> <br />
-		Sipariş Durumu : <span class="badge bg-warning"> @Model.Select(x => x.Order.OperationType.Name).FirstOrDefault()  </span> <br />
-		@if (@Model.Select(x => x.Order.OperationTypeId == Guid.Parse("278A2E33-8BA7-465F-A478-08DD4054B2A1")).FirstOrDefault())
-		{
-			<p> <b> Red Cevabı : </b> @Model.Select(x => x.Order.RejectedAnswer).FirstOrDefault() </p>
-		}
 
-		@if (isAdmin)
-		{
-			<br />
-			@if (@Model.Select(x => x.Order.OperationTypeId == Guid.Parse("278A2E33-8BA7-465F-A478-08DD4054B2A4")).FirstOrDefault())
-			{
-				<button type="button" class="btn btn-sm btn-warning">
-					<i class="fas fa-redo"></i> Tekrarla
-				</button>
-			}
-			@if (@Model.Select(x => x.Order.IsPaid != true && x.Order.OperationTypeId == Guid.Parse("4A34AE67-9B15-4CB7-A477-08DD4054B2A4")).FirstOrDefault())
-			{
-				<br />
-				<button type="button" class="btn btn-sm btn-danger">
-					<i class="fas fa-times"></i> İptal Et
-				</button>
-			}
-			@if (@Model.Select(x => x.Order.IsPaid != true && x.Order.OperationTypeId != Guid.Parse("278A2E33-8BA7-465F-A478-08DD4054B2A4")
-					&& x.Order.OperationTypeId != Guid.Parse("278a2e33-8ba7-465f-a478-08dd4054b2a1")).FirstOrDefault())
-			{
-				<button class="btn btn-sm btn-success">
-					<i class="fas fa-dollar"></i> Ödeme Yap
-				</button>
-			}
-		}
+		<div class="row col-md-12">
+			<div class="col-md-6">
+				@* <div class="card-sub">  <b> 	Detaylar     </b>  </div> *@
+				<b> Fatura Bilgileri </b> <br />
+				Bayi Adı : @(Model.Select(x => x.Order.Store.Name).FirstOrDefault())  <br />
+				Ad Soyad : @(Model.Select(x => x.Order.Store.AppUser.FullName).FirstOrDefault())  <br />
+				İl : @(Model.Select(x => x.Order.Store.City.Name).FirstOrDefault())  <br />
+				İlçe : <br />
+				Adres : @(Model.Select(x => x.Order.Store.Address).FirstOrDefault())   <br />
+				Vergi Numarası : @(Model.Select(x => x.Order.Store.TaxNumber).FirstOrDefault())   <br />
+				Vergi Dairesi :  @(Model.Select(x => x.Order.Store.TaxOffice).FirstOrDefault()) <br />
+			</div>
+			<div class="col-md-6">
+				Sipariş Tarihi : @Model.Select(x => x.Order.CreatedDate.Value.ToShortDateString()).FirstOrDefault()  <br />
+				Sipariş Notu : @Model.Select(x => x.Order.Description).FirstOrDefault()  <br />
+				<b> Toplam Tutar (KDV'li) : </b>  @Model.Select(x => x.Order.TotalPrice.ToString("C")).FirstOrDefault()  <br />
+				Ödeme Durumu : <span class="badge @(Model.Select(x => x.Order.IsPaid==true).FirstOrDefault() ? "bg-success" : "bg-secondary")">
+					@(Model.Select(x => x.Order.IsPaid == true).FirstOrDefault() ? "Tamamlandı" : "Beklemede")
+				</span> <br />
+				Sipariş Durumu : <span class="badge bg-warning"> @Model.Select(x => x.Order.OperationType.Name).FirstOrDefault()  </span> <br />
+				@if (@Model.Select(x => x.Order.OperationTypeId == Guid.Parse("278A2E33-8BA7-465F-A478-08DD4054B2A1")).FirstOrDefault())
+				{
+					<p> <b> Red Cevabı : </b> @Model.Select(x => x.Order.RejectedAnswer).FirstOrDefault() </p>
+				}
+				@if (isAdmin)
+				{
+					<br />
+					@if (@Model.Select(x => x.Order.OperationTypeId == Guid.Parse("278A2E33-8BA7-465F-A478-08DD4054B2A4")).FirstOrDefault())
+					{
+						<button type="button" class="btn btn-sm btn-warning">
+							<i class="fas fa-redo"></i> Tekrarla
+						</button>
+					}
+					@if (@Model.Select(x => x.Order.IsPaid != true && x.Order.OperationTypeId == Guid.Parse("4A34AE67-9B15-4CB7-A477-08DD4054B2A4")).FirstOrDefault())
+					{
+						<br />
+						<button type="button" class="btn btn-sm btn-danger">
+							<i class="fas fa-times"></i> İptal Et
+						</button>
+					}
+					@if (@Model.Select(x => x.Order.IsPaid != true && x.Order.OperationTypeId != Guid.Parse("278A2E33-8BA7-465F-A478-08DD4054B2A4")
+										&& x.Order.OperationTypeId != Guid.Parse("278a2e33-8ba7-465f-a478-08dd4054b2a1")).FirstOrDefault())
+					{
+						<button class="btn btn-sm btn-success">
+							<i class="fas fa-dollar"></i> Ödeme Yap
+						</button>
+					}
+				}
 
-		@if (isSuperAdmin)
-		{
-			@if (@Model.Select(x => x.Order.OperationTypeId == Guid.Parse("4A34AE67-9B15-4CB7-A477-08DD4054B2A4")).FirstOrDefault())
-			{
-				<br />
-				<button onclick="confirmOrder(this)" data-url="/Orders/ConfirmOrder/@Model.Select(x => x.OrderId).FirstOrDefault()" class="btn btn-sm btn-success">
-					<i class="fas fa-check"></i> Siparişi Onayla
-				</button>
-				<button onclick="rejectOrder(this)" data-url="/Orders/RejectOrder/@Model.Select(x => x.OrderId).FirstOrDefault()" class="btn btn-sm btn-danger">
-					<i class="fas fa-times"></i> Reddet
-				</button>
-			}
-			@if (@Model.Select(x => x.Order.IsPaid != true).FirstOrDefault())
-			{
-				<button onclick="confirmPay(this)" data-url="/Orders/ConfirmOrderPaid/@Model.Select(x => x.OrderId).FirstOrDefault()" class="btn btn-sm btn-success">
-					<i class="fas fa-dollar"></i> Ödeme Kaydı Tamamla
-				</button>
-			}
-		}
+				@if (isSuperAdmin)
+				{
+					@if (@Model.Select(x => x.Order.OperationTypeId == Guid.Parse("4A34AE67-9B15-4CB7-A477-08DD4054B2A4")).FirstOrDefault())
+					{
+						<br />
+						<button onclick="confirmOrder(this)" data-url="/Orders/ConfirmOrder/@Model.Select(x => x.OrderId).FirstOrDefault()" class="btn btn-sm btn-success">
+							<i class="fas fa-check"></i> Siparişi Onayla
+						</button>
+						<button onclick="rejectOrder(this)" data-url="/Orders/RejectOrder/@Model.Select(x => x.OrderId).FirstOrDefault()" class="btn btn-sm btn-danger">
+							<i class="fas fa-times"></i> Reddet
+						</button>
+					}
+					@if (@Model.Select(x => x.Order.IsPaid != true).FirstOrDefault())
+					{
+						<button onclick="confirmPay(this)" data-url="/Orders/ConfirmOrderPaid/@Model.Select(x => x.OrderId).FirstOrDefault()" class="btn btn-sm btn-success">
+							<i class="fas fa-dollar"></i> Ödeme Kaydı Tamamla
+						</button>
+					}
+				}
+
+			</div>
+		</div>
 
 		<br />
 		<br />

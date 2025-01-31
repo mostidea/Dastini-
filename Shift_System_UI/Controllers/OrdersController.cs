@@ -35,79 +35,68 @@ namespace Shift_System_UI.Controllers
         [Authorize(Roles = "SuperAdmin,Admin")]
         public async Task<IActionResult> Index()
         {
-            //var _checkSuperAdmin = User.IsInRole("SuperAdmin");
-            //if (_checkSuperAdmin)
-            //{
-            //    var _result = await _DbContext.Orders.Include(x => x.OperationType).Include(x => x.OrderDetails)
-            //        .ThenInclude(od => od.Product).ToListAsync();
-            //    return View(_result);
-            //}
-            //else
-            //{
-            //    string _UserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            //    var _findStore = await _DbContext.Stores.FirstOrDefaultAsync(x => x.UserId == _UserId);
-            //    var _result = await _DbContext.Orders.Include(x => x.OperationType)
-            //        .Include(x => x.OrderDetails)
-            //        .ThenInclude(od => od.Product)
-            //        .Where(x => x.StoreId == _findStore.Id)
-            //        .ToListAsync();
-            //    return View(_result);
-            //}
             return View();
         }
 
 
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin,SuperAdmin")]
         [HttpGet]
-        public async Task<JsonResult> GetOrders(string dateFilter, int page = 1, int pageSize = 10)
+        public async Task<JsonResult> GetOrders(string dateFilter, int page = 1, int pageSize = 10, string sortColumn = "CreatedDate", string sortOrder = "desc")
         {
             using (var _cnn = DapperContext.CreateConnection())
             {
                 string _UserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-                // Kullanıcının mağazasını bul
-                string storeQuery = "SELECT Id FROM Stores WHERE UserId = @UserId";
-                var storeId = await _cnn.ExecuteScalarAsync<Guid?>(storeQuery, new { UserId = _UserId });
-                string dateCondition = "";
-                switch (dateFilter)
+                bool isSuperAdmin = User.IsInRole("SuperAdmin");
+                string storeCondition = "";
+                object parameters;
+                if (!isSuperAdmin)
                 {
-                    case "daily":
-                        dateCondition = "AND o.CreatedDate >= DATEADD(DAY, -1, GETDATE())";
-                        break;
-                    case "weekly":
-                        dateCondition = "AND o.CreatedDate >= DATEADD(WEEK, -1, GETDATE())";
-                        break;
-                    case "monthly":
-                        dateCondition = "AND o.CreatedDate >= DATEADD(MONTH, -1, GETDATE())";
-                        break;
-                    case "3months":
-                        dateCondition = "AND o.CreatedDate >= DATEADD(MONTH, -3, GETDATE())";
-                        break;
-                    case "all":
-                    default:
-                        dateCondition = "";
-                        break;
+                    string storeQuery = "SELECT Id FROM Stores WHERE UserId = @UserId";
+                    var storeId = await _cnn.ExecuteScalarAsync<Guid?>(storeQuery, new { UserId = _UserId });
+                    if (storeId == null)
+                    {
+                        return Json(new { success = false, message = "Kullanıcıya ait mağaza bulunamadı." });
+                    }
+                    storeCondition = "AND o.StoreId = @StoreId";
+                    parameters = new { StoreId = storeId, Offset = (page - 1) * pageSize, PageSize = pageSize };
                 }
+                else
+                {
+                    parameters = new { Offset = (page - 1) * pageSize, PageSize = pageSize };
+                }
+                string dateCondition = dateFilter switch
+                {
+                    "daily" => "AND o.CreatedDate >= DATEADD(DAY, -1, GETDATE())",
+                    "weekly" => "AND o.CreatedDate >= DATEADD(WEEK, -1, GETDATE())",
+                    "monthly" => "AND o.CreatedDate >= DATEADD(MONTH, -1, GETDATE())",
+                    "3months" => "AND o.CreatedDate >= DATEADD(MONTH, -3, GETDATE())",
+                    _ => ""
+                };
+                // SQL Injection önleme
+                string[] allowedColumns = { "OrderNumber", "TotalPrice", "OperationTypeName", "CreatedDate", "IsPaid" };
+                if (!allowedColumns.Contains(sortColumn))
+                {
+                    sortColumn = "CreatedDate";
+                }
+                sortOrder = sortOrder.ToLower() == "asc" ? "ASC" : "DESC";
                 string query = $@"
-            SELECT o.Id, o.OrderNumber, o.TotalPrice, o.IsPaid, o.CreatedDate, 
-                   ot.Name AS OperationTypeName, o.Description
-            FROM Orders o
-            LEFT JOIN OperationTypes ot ON o.OperationTypeId = ot.Id
-            WHERE o.StoreId = @StoreId {dateCondition}
-            ORDER BY o.CreatedDate DESC
-            OFFSET @Offset ROWS FETCH NEXT @PageSize ROWS ONLY;
-            SELECT COUNT(*) FROM Orders o WHERE o.StoreId = @StoreId {dateCondition};
-        ";
-                var parameters = new { StoreId = storeId, Offset = (page - 1) * pageSize, PageSize = pageSize };
+        SELECT o.Id, o.OrderNumber, o.TotalPrice, o.IsPaid, o.CreatedDate, 
+               ot.Name AS OperationTypeName, o.Description
+        FROM Orders o LEFT JOIN OperationTypes ot ON o.OperationTypeId = ot.Id
+        WHERE 1=1 {storeCondition} {dateCondition}
+        ORDER BY {sortColumn} {sortOrder}
+        OFFSET @Offset ROWS FETCH NEXT @PageSize ROWS ONLY;
+        SELECT COUNT(*) FROM Orders o WHERE 1=1 {storeCondition} {dateCondition};
+    ";
                 var multi = await _cnn.QueryMultipleAsync(query, parameters);
                 var orders = (await multi.ReadAsync()).ToList();
                 int totalCount = await multi.ReadFirstOrDefaultAsync<int>();
                 return Json(new { success = true, data = orders, totalCount = totalCount });
             }
         }
-
         [HttpGet]
-        [Authorize(Roles = "Admin")]
-        public async Task<JsonResult> SearchOrders(string orderNumber)
+        [Authorize(Roles = "Admin,SuperAdmin")]
+        public async Task<JsonResult> SearchOrders(string orderNumber, string sortColumn = "CreatedDate", string sortOrder = "desc")
         {
             using (var _cnn = DapperContext.CreateConnection())
             {
@@ -115,15 +104,50 @@ namespace Shift_System_UI.Controllers
                 {
                     return Json(new { success = false, message = "Arama için sipariş numarası giriniz." });
                 }
-                string query = @"
-            SELECT o.Id, o.OrderNumber, o.TotalPrice, o.IsPaid, o.CreatedDate, 
-                   ot.Name AS OperationTypeName, o.Description
-            FROM Orders o
-            LEFT JOIN OperationTypes ot ON o.OperationTypeId = ot.Id
-            WHERE o.OrderNumber LIKE @OrderNumber
-            ORDER BY o.CreatedDate DESC;
-        ";
-                var orders = await _cnn.QueryAsync(query, new { OrderNumber = $"%{orderNumber}%" });
+
+                string _UserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+                bool isSuperAdmin = User.IsInRole("SuperAdmin");
+
+                string storeCondition = "";
+                object parameters;
+
+                if (!isSuperAdmin)
+                {
+                    string storeQuery = "SELECT Id FROM Stores WHERE UserId = @UserId";
+                    var storeId = await _cnn.ExecuteScalarAsync<Guid?>(storeQuery, new { UserId = _UserId });
+
+                    if (storeId == null)
+                    {
+                        return Json(new { success = false, message = "Kullanıcıya ait mağaza bulunamadı." });
+                    }
+
+                    storeCondition = "AND o.StoreId = @StoreId";
+                    parameters = new { StoreId = storeId, OrderNumber = $"%{orderNumber}%" };
+                }
+                else
+                {
+                    parameters = new { OrderNumber = $"%{orderNumber}%" };
+                }
+
+                string[] allowedColumns = { "OrderNumber", "TotalPrice", "OperationTypeName", "CreatedDate", "IsPaid" };
+                if (!allowedColumns.Contains(sortColumn))
+                {
+                    sortColumn = "CreatedDate";
+                }
+
+                sortOrder = sortOrder.ToLower() == "asc" ? "ASC" : "DESC";
+
+                string query = $@"
+        SELECT o.Id, o.OrderNumber, o.TotalPrice, o.IsPaid, o.CreatedDate, 
+               ot.Name AS OperationTypeName, o.Description
+        FROM Orders o
+        LEFT JOIN OperationTypes ot ON o.OperationTypeId = ot.Id
+        WHERE o.OrderNumber LIKE @OrderNumber {storeCondition}
+        ORDER BY {sortColumn} {sortOrder};
+    ";
+
+                var orders = await _cnn.QueryAsync(query, parameters);
+
                 if (orders.Any())
                 {
                     return Json(new { success = true, data = orders });
@@ -134,8 +158,6 @@ namespace Shift_System_UI.Controllers
                 }
             }
         }
-
-
 
         //burada ise mağazanın siparişine ait sipariş Detayları modal içerisinde görüntülenir.
         //Eğer o sipariş, mağazaya ait değilse görüntülenmez ama superadmin görebilir.
@@ -150,6 +172,10 @@ namespace Shift_System_UI.Controllers
                     .Where(x => x.Order.Id == id)
                     .Include(x => x.Order)
                         .ThenInclude(o => o.Store)
+                            .ThenInclude(s => s.City) // Store -> City tablosu eklendi
+                    .Include(x => x.Order)
+                        .ThenInclude(o => o.Store)
+                            .ThenInclude(s => s.AppUser) // Store -> AppUser tablosu eklendi
                     .Include(x => x.Order)
                         .ThenInclude(o => o.OperationType)
                     .Include(x => x.Product)
@@ -160,7 +186,10 @@ namespace Shift_System_UI.Controllers
             else
             {
                 string _UserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-                var _findStore = await _DbContext.Stores.FirstOrDefaultAsync(x => x.UserId == _UserId);
+                var _findStore = await _DbContext.Stores
+                    .Include(s => s.City) // Store -> City tablosu
+                    .Include(s => s.AppUser) // Store -> AppUser tablosu
+                    .FirstOrDefaultAsync(x => x.UserId == _UserId);
                 if (_findStore == null)
                 {
                     return NotFound("Mağaza bulunamadı.");
@@ -169,14 +198,20 @@ namespace Shift_System_UI.Controllers
     .Where(x => x.Order.Id == id && x.Order.StoreId == _findStore.Id)
     .Include(x => x.Order)
         .ThenInclude(o => o.Store)
+            .ThenInclude(s => s.City) // Store -> City tablosu eklendi
+    .Include(x => x.Order)
+        .ThenInclude(o => o.Store)
+            .ThenInclude(s => s.AppUser) // Store -> AppUser tablosu eklendi
     .Include(x => x.Order)
         .ThenInclude(o => o.OperationType)
     .Include(x => x.Product)
         .ThenInclude(p => p.ProductImages)
     .ToListAsync();
+
                 return View(_result);
             }
         }
+
 
 
         //burada mağazanın stok sipariş kaydı yapılacak.
@@ -210,6 +245,7 @@ namespace Shift_System_UI.Controllers
             }
         }
 
+
         [Authorize(Roles = "SuperAdmin")]
         [HttpGet]
         public async Task<IActionResult> ConfirmOrder(Guid id)
@@ -219,6 +255,7 @@ namespace Shift_System_UI.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = "SuperAdmin")]
         public async Task<IActionResult> ConfirmOrderPaid(Guid id)
         {
             var _findOrder = await _DbContext.Orders.FindAsync(id);

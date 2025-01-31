@@ -1,5 +1,7 @@
 ﻿$(document).ready(function () {
     let currentPage = 1;
+    let currentSortColumn = "CreatedDate"; // Varsayılan sıralama sütunu
+    let currentSortOrder = "desc"; // Varsayılan sıralama yönü
 
     function loadOrders() {
         let dateFilter = $("#dateFilter").val();
@@ -14,12 +16,19 @@
         $.ajax({
             url: "/Orders/GetOrders",
             type: "GET",
-            data: { dateFilter: dateFilter, page: currentPage, pageSize: pageSize },
+            data: {
+                dateFilter: dateFilter,
+                page: currentPage,
+                pageSize: pageSize,
+                sortColumn: currentSortColumn,
+                sortOrder: currentSortOrder
+            },
             success: function (response) {
                 if (response.success) {
                     renderTable(response.data);
                     renderPagination(response.totalCount, pageSize);
                     updateTotalRecords(response.totalCount);
+                    updateSortIcons(); // Sıralama ikonlarını güncelle
                 } else {
                     alert("Siparişler yüklenirken hata oluştu.");
                 }
@@ -39,11 +48,16 @@
         $.ajax({
             url: "/Orders/SearchOrders",
             type: "GET",
-            data: { orderNumber: query },
+            data: {
+                orderNumber: query,
+                sortColumn: currentSortColumn, // Sıralama ekledi
+                sortOrder: currentSortOrder
+            },
             success: function (response) {
                 if (response.success) {
                     renderTable(response.data);
                     updateTotalRecords(response.data.length);
+                    updateSortIcons(); // İkonları güncelle
                 } else {
                     $("#orderTableBody").html("<tr><td colspan='7' class='text-center'>Sonuç bulunamadı.</td></tr>");
                 }
@@ -91,23 +105,9 @@
         $("#totalRecordsText").text(`Toplam Kayıt: ${count}`);
     }
 
-    $("#dateFilter, #pageSize").change(function () {
-        currentPage = 1;
-        loadOrders();
-    });
-
-    $("#searchInput").blur(function () {
-        let searchQuery = $(this).val().trim();
-        if (searchQuery.length > 0) {
-            searchOrders(searchQuery);
-        } else {
-            $("#orderTableBody").html("<tr><td colspan='7' class='text-center'>Lütfen bir filtre seçin.</td></tr>");
-        }
-    });
-
     function renderPagination(total, pageSize) {
         let totalPages = Math.ceil(total / pageSize);
-        let paginationHtml = `<nav><ul class="pagination">`;
+        let paginationHtml = `<nav><ul class="pagination justify-content-center flex-wrap">`;
 
         paginationHtml += `<li class="page-item ${currentPage === 1 ? 'disabled' : ''}">
             <a class="page-link" href="#" data-page="${currentPage - 1}">«</a>
@@ -136,4 +136,56 @@
             }
         });
     }
+
+    function updateSortIcons() {
+        $(".sortable .sort-icon").html(""); // Tüm ikonları temizle
+
+        $(".sortable").each(function () {
+            let column = $(this).data("column");
+
+            if (column === currentSortColumn) {
+                let icon = currentSortOrder === "asc" ? "▲" : "▼";
+                $(this).find(".sort-icon").html(icon);
+            }
+        });
+    }
+
+    $(".sortable").click(function () {
+        let column = $(this).data("column");
+        if (currentSortColumn === column) {
+            currentSortOrder = currentSortOrder === "asc" ? "desc" : "asc";
+        } else {
+            currentSortColumn = column;
+            currentSortOrder = "asc";
+        }
+        loadOrders();
+    });
+
+    $(".sortable").hover(
+        function () {
+            $(this).css("background-color", "#f8f9fa"); // Hover rengi
+            $(this).css("cursor", "pointer"); // El işareti
+        },
+        function () {
+            $(this).css("background-color", ""); // Eski rengine dön
+        }
+    );
+
+    $("#dateFilter, #pageSize").change(function () {
+        currentPage = 1;
+        loadOrders();
+    });
+
+    $("#searchInput").keypress(function (e) {
+        if (e.which === 13) { // Enter tuşuna basıldığında
+            let searchQuery = $(this).val().trim();
+            if (searchQuery.length > 0) {
+                searchOrders(searchQuery);
+            } else {
+                $("#orderTableBody").html("<tr><td colspan='7' class='text-center'>Lütfen bir filtre seçin.</td></tr>");
+            }
+        }
+    });
+
+    loadOrders(); // Sayfa yüklendiğinde siparişleri getir
 });
