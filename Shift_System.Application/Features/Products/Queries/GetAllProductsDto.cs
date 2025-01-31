@@ -10,7 +10,14 @@ namespace Shift_System.Application.Features.Products.Queries
         public string? ImageUrl { get; set; }
         public bool ShowCase { get; set; }
     }
-
+    public class ProductVariantDto
+    {
+        public Guid Id { get; set; }
+        public string Size { get; set; }
+        public string Color { get; set; }
+        public int Stock { get; set; }
+        public float Price { get; set; }
+    }
     public class GetAllProductsDto : IMapFrom<Product>
     {
         public string? Name { get; set; }
@@ -24,6 +31,8 @@ namespace Shift_System.Application.Features.Products.Queries
         public bool? IsDeleted { get; set; }
         public Guid Id { get; set; }
         public Guid SubCategoryId { get; set; }
+        public List<ProductVariantDto> ProductVariants { get; set; } = new List<ProductVariantDto>();
+
         public List<ProductImageDto> ProductImages { get; set; } = new List<ProductImageDto>();
 
         public void Mapping(Profile profile)
@@ -39,6 +48,17 @@ namespace Shift_System.Application.Features.Products.Queries
                             ImageUrl = $"/Uploads/ProductImages/{pi.ImageUrl}"
                         })
                 ))
+                   .ForMember(dest => dest.ProductVariants, opt => opt.MapFrom(src =>
+                src.ProductVariants
+                    .Select(pv => new ProductVariantDto
+                    {
+                        Id = pv.Id,
+                        Size = pv.Size,
+                        Color = pv.Color,
+                        Stock = pv.Stock,
+                        Price = pv.Price
+                    })
+            ))
                 .ForMember(dest => dest.QRCodeImage, opt => opt.MapFrom(src =>
                     string.IsNullOrEmpty(src.QRCodeImage)
                         ? null

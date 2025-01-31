@@ -16,9 +16,17 @@ namespace Shift_System.Application.Features.Products.Commands
         public int Stock { get; set; }
         public float Price { get; set; }
         public Guid SubCategoryId { get; set; }
+        public List<ProductVariantDto>? Variants { get; set; } = new List<ProductVariantDto>();
+
         public List<IFormFile>? ImageUrls { get; set; } = new List<IFormFile>();
     }
-
+    public record ProductVariantDto
+    {
+        public string Size { get; set; } = string.Empty;
+        public string Color { get; set; } = string.Empty;
+        public int Stock { get; set; }
+        public float Price { get; set; }
+    }
     internal class CreateProductCommandHandler : IRequestHandler<CreateProductCommand, Result<Guid>>
     {
         private readonly IUnitOfWork _unitOfWork;
@@ -69,6 +77,24 @@ namespace Shift_System.Application.Features.Products.Commands
                 QRCodeImage = qrCodeFileName // Veritabanına yalnızca dosya
             };
             await _unitOfWork.Repository<Product>().AddAsync(product);
+
+
+            // Varyantları ekle
+            if (command.Variants != null && command.Variants.Any())
+            {
+                foreach (var variant in command.Variants)
+                {
+                    var productVariant = new ProductVariant
+                    {
+                        ProductId = product.Id,
+                        Size = variant.Size,
+                        Color = variant.Color,
+                        Stock = variant.Stock,
+                        Price = variant.Price
+                    };
+                    await _unitOfWork.Repository<ProductVariant>().AddAsync(productVariant);
+                }
+            }
 
             // Mevcut resim sayısını kontrol etme (sadece IsDeleted == false olanları sayar)
             int existingImageCount = _unitOfWork.Repository<ProductImage>().Entities

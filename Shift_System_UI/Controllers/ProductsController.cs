@@ -1,10 +1,13 @@
-﻿using MediatR;
+﻿using System.Linq.Dynamic.Core;
+using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Shift_System.Application.Features.Products.Commands;
 using Shift_System.Application.Features.Products.Queries;
 using Shift_System.Application.Repositories;
 using Shift_System.Domain.Entities.Tables;
+using Shift_System.Shared.Helpers;
 
 namespace Shift_System_UI.Controllers
 {
@@ -42,6 +45,44 @@ namespace Shift_System_UI.Controllers
             var _result = await _Mediator.Send(query);
             return View(_result.Data?.FirstOrDefault());
         }
+
+
+        [HttpPost]
+        [Authorize(Roles = "SuperAdmin")]
+        public async Task<IActionResult> AddVariant([FromBody] Shift_System.Application.Features.Products.Queries.ProductVariantDto model)
+        {
+            var product = await _UnitOfWork.Repository<Product>().Entities.FirstOrDefaultAsync(x => x.Id == model.Id);
+            if (product == null)
+                return NotFound("Ürün bulunamadı.");
+
+            var variant = new ProductVariant
+            {
+                ProductId = product.Id,
+                Size = model.Size,
+                Color = model.Color,
+                Stock = model.Stock,
+                Price = model.Price
+            };
+
+            await _UnitOfWork.Repository<ProductVariant>().AddAsync(variant);
+            await _UnitOfWork.Save(new CancellationToken());
+            return Ok(new { succeeded = true, message = Messages.Added_Success_TR });
+        }
+
+        [HttpGet]
+        [Authorize(Roles = "SuperAdmin")]
+        public async Task<IActionResult> DeleteVariant(Guid id)
+        {
+            var variant = await _UnitOfWork.Repository<ProductVariant>().Entities.FirstOrDefaultAsync(x => x.Id == id);
+            if (variant == null)
+                return NotFound("Varyant bulunamadı.");
+
+            await _UnitOfWork.Repository<ProductVariant>().DeleteAsync(variant);
+            await _UnitOfWork.Save(new CancellationToken());
+            return Ok(new { succeeded = true, message = Messages.Deleted_Success_TR });
+        }
+
+
 
         [Authorize(Roles = "SuperAdmin")]
         [HttpGet]

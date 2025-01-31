@@ -1,10 +1,46 @@
 ﻿
 
 
+
 $(document).ready(function () {
+    let variantIndex = 1;
+
+    // Yeni Varyant Ekleme
+    $('#addVariantBtn').click(function () {
+        let newVariant = `
+            <div class="variantRow row mb-2">
+                <div class="col-md-3">
+                    <input type="text" class="form-control" name="Variants[${variantIndex}].Size" placeholder="Beden">
+                </div>
+                <div class="col-md-3">
+                    <input type="text" class="form-control" name="Variants[${variantIndex}].Color" placeholder="Renk">
+                </div>
+                <div class="col-md-3">
+                    <input type="number" class="form-control" name="Variants[${variantIndex}].Stock" placeholder="Stok">
+                </div>
+                <div class="col-md-3">
+                    <input type="number" class="form-control" name="Variants[${variantIndex}].Price" placeholder="Fiyat" step="0.01">
+                </div>
+                <div class="col-md-12 text-end">
+                    <button type="button" class="btn btn-danger btn-sm removeVariant">
+                        <i class="fas fa-trash"></i> Sil
+                    </button>
+                </div>
+            </div>`;
+        $('#variantContainer').append(newVariant);
+        variantIndex++;
+    });
+
+    // Varyant Silme
+    $(document).on('click', '.removeVariant', function () {
+        $(this).closest('.variantRow').remove();
+    });
+
+    // Ürün Ekleme Formu Gönderme
     $('#addProductForm').submit(function (e) {
-        e.preventDefault(); // Sayfa yenilemesini engelle
+        e.preventDefault();
         var formData = new FormData(this);
+
         $.ajax({
             url: '/Products/AddProduct',
             type: 'POST',
@@ -13,7 +49,7 @@ $(document).ready(function () {
             contentType: false,
             success: function (response) {
                 if (response.succeeded) {
-                    $('#addProductModal').modal('hide'); // Modalı kapat
+                    $('#addProductModal').modal('hide');
                     Swal.fire({
                         title: "Başarılı!",
                         text: response.message,
@@ -35,13 +71,15 @@ $(document).ready(function () {
                 Swal.fire({
                     icon: 'error',
                     title: 'Hata!',
-                    text: response,
+                    text: "İşlem başarısız oldu.",
                     confirmButtonText: 'Tamam'
                 });
             }
         });
     });
 });
+
+
 
 function deleteProduct(id) {
     swal({
@@ -183,3 +221,60 @@ function setShowCaseImage(button) {
     });
 }
 
+
+
+
+
+
+
+function addVariant(productId) {
+    let size = $('#variantSize').val();
+    let color = $('#variantColor').val();
+    let stock = $('#variantStock').val();
+    let price = $('#variantPrice').val();
+
+    if (!size || !color || !stock || !price) {
+        Swal.fire('Uyarı', 'Lütfen tüm alanları doldurun!', 'warning');
+        return;
+    }
+
+    $.ajax({
+        url: '/Products/AddVariant',
+        type: 'POST',
+        contentType: 'application/json',
+        data: JSON.stringify({
+            Id: productId,
+            Size: size,
+            Color: color,
+            Stock: parseInt(stock),
+            Price: parseFloat(price)
+        }),
+        success: function (response) {
+            Swal.fire('Başarılı!', response.message, 'success').then(() => location.reload());
+        },
+        error: function () {
+            Swal.fire('Hata!', 'Varyant eklenirken bir hata oluştu.', 'error');
+        }
+    });
+}
+
+function deleteVariant(variantId) {
+    Swal.fire({
+        title: "Onayla",
+        text: "Bu varyantı silmek istediğinizden emin misiniz?",
+        icon: "question",
+        showCancelButton: true,
+        confirmButtonText: "Evet, Sil",
+        cancelButtonText: "İptal"
+    }).then((result) => {
+        if (result.isConfirmed) {
+            $.ajax({
+                url: `/Products/DeleteVariant/${variantId}`,
+                type: 'GET',
+                success: function (response) {
+                    Swal.fire('Başarılı!', response.message, 'success').then(() => location.reload());
+                }
+            });
+        }
+    });
+}
