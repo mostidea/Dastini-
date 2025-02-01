@@ -12,7 +12,7 @@ namespace Shift_System.Domain.Entities.Tables
         public int Stock { get; set; } = 0; // Bu beden ve renk kombinasyonu için stok miktarı
         public float Price { get; set; } // Fiyat (Eğer her varyant için fiyat farklı olabilir)
 
-        // Opsiyonel: Eğer her varyant için ayrı bir görsel eklenirse
-        public string? VariantImage { get; set; }
+        public ICollection<OrderDetail> OrderDetails { get; set; } = new List<OrderDetail>();
+
     }
 }
