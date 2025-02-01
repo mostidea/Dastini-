@@ -1,45 +1,158 @@
 ﻿$(document).ready(function () {
+    let pageSize = 50; // Varsayılan sayfa boyutu
+    loadProducts();
 
-    // Sepete ekle butonuna tıklandığında AJAX isteği gönder
-    $('.add-to-basket').on('click', function (e) {
-        e.preventDefault(); // Sayfa yenilenmesini engelle
-        var productId = $(this).data('product-id');
-        var productName = $(this).data('product-name');
-        var productCode = $(this).data('product-code');
-        var productPrice = $(this).data('product-price');
-        var productPrice = $(this).data('product-price');
-        var productImage = $(this).data('imageurl');
+    function loadProducts(page = 1, searchQuery = "") {
+        pageSize = parseInt($("#pageSizeSelect").val()) || 50;
         $.ajax({
-            url: '/Basket/AddToBasket',
-            type: 'POST',
-            data: {
-                productCode: productCode,
-                productimage: productImage,
-                productId: productId,
-                productName: productName,
-                price: productPrice,
-                quantity: 1
-            },
+            url: "/Products/GetProducts",
+            type: "GET",
+            data: { searchQuery: searchQuery, page: page, pageSize: pageSize, sortColumn: "Name", sortOrder: "asc" },
+            success: function (response) {
+                let tbody = $("#tblprods tbody");
+                tbody.empty();
+
+                if (response.success && response.data.length > 0) {
+                    $.each(response.data, function (index, product) {
+                        let imageUrl = product.ImageUrl ? `/uploads/productimages/${product.ImageUrl}` : '/images/no-image.png';
+
+                        let row = `<tr>
+                                       <td><img src="${imageUrl}" width="40" height="40" /></td>
+                            <td>${product.Name}</td>
+                            <td>${product.Code}</td>
+                            <td>${product.Price.toFixed(2)} ₺</td>
+                            <td>${product.Stock}</td>
+                            <td>
+                                <button type="button" class="btn btn-info btn-sm view-details" data-product-id="${product.Id}">
+                                    <i class="fas fa-eye"></i> Görüntüle
+                                </button>
+                            </td>
+                          
+                        </tr>`;
+                        tbody.append(row);
+                    });
+
+                    paginate(response.totalCount, page);
+                } else {
+                    tbody.append(`<tr><td colspan="7" class="text-center text-danger fw-bold">Aradığınız kriterlere uygun ürün bulunamadı.</td></tr>`);
+                    $("#pagination").empty();
+                }
+            }
+        });
+    }
+
+    function paginate(totalCount, currentPage) {
+        let pageCount = Math.ceil(totalCount / pageSize);
+        let pagination = $("#pagination");
+        pagination.empty();
+
+        if (pageCount > 1) {
+            pagination.append(`<li class="page-item ${currentPage === 1 ? 'disabled' : ''}">
+                <a class="page-link" href="#" data-page="${currentPage - 1}">«</a>
+            </li>`);
+
+            for (let i = 1; i <= pageCount; i++) {
+                pagination.append(`<li class="page-item ${i === currentPage ? 'active' : ''}">
+                    <a class="page-link" href="#" data-page="${i}">${i}</a>
+                </li>`);
+            }
+
+            pagination.append(`<li class="page-item ${currentPage === pageCount ? 'disabled' : ''}">
+                <a class="page-link" href="#" data-page="${currentPage + 1}">»</a>
+            </li>`);
+        }
+
+        $(".page-link").click(function (e) {
+            e.preventDefault();
+            let page = parseInt($(this).data("page"));
+            if (!isNaN(page)) {
+                loadProducts(page, $("#search").val());
+            }
+        });
+    }
+
+    // Enter tuşuna basınca arama yap
+    $("#search").keypress(function (e) {
+        if (e.which === 13) {
+            loadProducts(1, $(this).val());
+        }
+    });
+
+    // Arama kutusu boşaltıldığında liste otomatik yenilensin
+    $("#search").on("input", function () {
+        if ($(this).val().trim() === "") {
+            loadProducts(1, "");
+        }
+    });
+
+    // Sayfa boyutu değiştiğinde ürünleri tekrar yükle
+    $("#pageSizeSelect").change(function () {
+        loadProducts(1, $("#search").val());
+    });
+
+    $(document).on("click", ".view-details", function () {
+        let productId = $(this).data("product-id");
+
+        $.ajax({
+            url: "/Products/GetProductDetails",
+            type: "GET",
+            data: { productId: productId },
             success: function (response) {
                 if (response.success) {
-                    Swal.fire("Bilgi", "Ürün Sepete Eklendi!", "success");
+                    $("#productModalLabel").text(response.product.Name + " Detaylar");
+
+                    let imageUrl = response.product.ImageUrl ? `/uploads/productimages/${response.product.ImageUrl}` : "/images/no-image.png";
+                    $("#productImage").attr("src", imageUrl);
+
+                    $("#productCode").text(response.product.Code);
+                    $("#productPrice").text(response.product.Price.toFixed(2) + " ₺");
+                    $("#productStock").text(response.product.Stock);
+
+                    let variantList = $("#variantList");
+                    variantList.empty();
+
+                    if (response.variants.length > 0) {
+                        $.each(response.variants, function (index, variant) {
+                            variantList.append(`<tr>
+                                <td>${variant.Size}</td>
+                                <td>${variant.Color}</td>
+                                <td>${variant.Stock}</td>
+                                <td>${variant.Price.toFixed(2)} ₺</td>
+                                <td><button class="btn btn-primary btn-sm add-variant-to-basket"
+                                    data-product-id="${response.product.Id}"
+                                    data-variant-id="${variant.Id}"
+                                    data-product-name="${response.product.Name}"
+                                    data-product-code="${response.product.Code}"
+                                    data-product-price="${variant.Price}"
+                                    data-image-url="${response.product.ImageUrl || '/images/no-image.png'}">
+                                    Sepete Ekle  <i class="fas fa-shopping-bag"></i>   </button></td>
+                            </tr>`);
+                        });
+                    } else {
+                        variantList.append(`<tr><td colspan="5" class="text-center">Bu ürüne ait varyant bulunmamaktadır.</td></tr>`);
+                    }
+
+                    $("#productModal").modal("show");
                 } else {
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Hata!',
-                        text: 'Ürün sepete eklenemedi.',
-                        confirmButtonText: 'Tamam'
-                    });
+                    alert("Hata oluştu: " + response.message);
                 }
-            },
-            error: function () {
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Hata!',
-                    text: 'Bir hata oluştu, lütfen tekrar deneyin.',
-                    confirmButtonText: 'Tamam'
-                });
             }
         });
     });
+
+
+    $(document).on("click", ".add-variant-to-basket, .add-to-basket", function () {
+        let productId = $(this).data("product-id");
+        let productVariantId = $(this).data("variant-id") || null;
+        let productName = $(this).data("product-name");
+        let productCode = $(this).data("product-code");
+        let price = parseFloat($(this).data("product-price"));
+        let imageUrl = $(this).data("image-url");
+
+        $.post("/Basket/AddToBasket", { productId, productVariantId, productName, productCode, price, imageUrl }, function (response) {
+            //alert(response.message);
+            Swal.fire("Bilgi", response.message,"info")
+        });
+    });
+
 });

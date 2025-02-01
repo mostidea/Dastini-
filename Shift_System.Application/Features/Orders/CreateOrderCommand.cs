@@ -19,6 +19,7 @@ namespace Shift_System.Application.Features.Orders
     public class CreateOrderDetailDto
     {
         public Guid ProductId { get; set; }
+        public Guid? ProductVariantId { get; set; }
         public int Quantity { get; set; }
     }
 
@@ -50,7 +51,7 @@ namespace Shift_System.Application.Features.Orders
             do
             {
                 var todayDate = DateTime.Now.ToString("yyyyMMdd");
-                var randomCounter = new Random().Next(10, 99); // 10 ile 99 arasında rastgele bir sayı
+                var randomCounter = new Random().Next(1, 9999); // 10 ile 99 arasında rastgele bir sayı
                 orderNumber = $"SP{todayDate}-{randomCounter}";
             } while (await _unitOfWork.Repository<Order>().Entities.AnyAsync(o => o.OrderNumber == orderNumber));
             var order = new Order
@@ -71,6 +72,7 @@ namespace Shift_System.Application.Features.Orders
                     {
                         OrderId = order.Id,
                         ProductId = detailDto.ProductId,
+                        ProductVariantId = detailDto.ProductVariantId,
                         Quantity = detailDto.Quantity,
                         UnitPrice = (decimal)product.Price,
                     };

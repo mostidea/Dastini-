@@ -1,4 +1,5 @@
 ﻿using System.Linq.Dynamic.Core;
+using Dapper;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -7,6 +8,7 @@ using Shift_System.Application.Features.Products.Commands;
 using Shift_System.Application.Features.Products.Queries;
 using Shift_System.Application.Repositories;
 using Shift_System.Domain.Entities.Tables;
+using Shift_System.Persistence.Contexts;
 using Shift_System.Shared.Helpers;
 
 namespace Shift_System_UI.Controllers
@@ -118,11 +120,74 @@ namespace Shift_System_UI.Controllers
         //burası bayilerin ürünleri görebileceği arayabileceği ve sepete ekleyebileceği kısmım.
         [Authorize(Roles = "Admin")]
         [HttpGet]
-        public async Task<IActionResult> List()
+        public IActionResult List()
         {
-            var resultData = await _Mediator.Send(new GetAllProductsQuery());
-            return View(resultData.Data);
+            return View();
         }
+
+        [Authorize(Roles = "Admin")]
+        [HttpGet]
+        public async Task<JsonResult> GetProducts(string searchQuery = "", int page = 1, int pageSize = 1, string sortColumn = "Name", string sortOrder = "asc")
+        {
+            using (var _cnn = DapperContext.CreateConnection())
+            {
+                object parameters = new { SearchQuery = $"%{searchQuery}%", Offset = (page - 1) * pageSize, PageSize = pageSize };
+                string[] allowedColumns = { "Name", "Code", "Price", "Stock" };
+                if (!allowedColumns.Contains(sortColumn))
+                {
+                    sortColumn = "Name";
+                }
+                sortOrder = sortOrder.ToLower() == "asc" ? "ASC" : "DESC";
+                string query = $@"
+            SELECT p.Id, p.Name, p.Code, p.Price, p.Stock, 
+                   (SELECT TOP 1 ImageUrl FROM ProductImages pi WHERE pi.ProductId = p.Id AND pi.ShowCase = 1) AS ImageUrl
+            FROM Products p
+            WHERE p.Name LIKE @SearchQuery OR p.Code LIKE @SearchQuery
+            ORDER BY {sortColumn} {sortOrder}
+            OFFSET @Offset ROWS FETCH NEXT @PageSize ROWS ONLY;
+            SELECT COUNT(*) FROM Products p WHERE p.Name LIKE @SearchQuery OR p.Code LIKE @SearchQuery;
+        ";
+                var multi = await _cnn.QueryMultipleAsync(query, parameters);
+                var products = (await multi.ReadAsync()).ToList();
+                int totalCount = await multi.ReadFirstOrDefaultAsync<int>();
+                return Json(new { success = true, data = products, totalCount = totalCount });
+            }
+        }
+
+        [Authorize(Roles = "Admin")]
+        [HttpGet]
+        public async Task<JsonResult> GetProductDetails(Guid productId)
+        {
+            try
+            {
+                using (var _cnn = DapperContext.CreateConnection())
+                {
+                    // Ürünü getir
+                    string productQuery = @"
+                SELECT p.Id, p.Name, p.Code, p.Price, p.Stock, 
+                       (SELECT TOP 1 ImageUrl FROM ProductImages pi WHERE pi.ProductId = p.Id AND pi.ShowCase = 1) AS ImageUrl
+                FROM Products p
+                WHERE p.Id = @ProductId";
+                    var product = await _cnn.QueryFirstOrDefaultAsync(productQuery, new { ProductId = productId });
+                    if (product == null)
+                    {
+                        return Json(new { success = false, message = "Ürün bulunamadı." });
+                    }
+                    // Varyantları getir
+                    string variantQuery = @"
+                SELECT Id, Name, Stock, Price ,Size, Color
+                FROM ProductVariants 
+                WHERE ProductId = @ProductId";
+                    var variants = await _cnn.QueryAsync(variantQuery, new { ProductId = productId });
+                    return Json(new { success = true, product = product, variants = variants });
+                }
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = "Bir hata oluştu: " + ex.Message });
+            }
+        }
+
 
     }
 }

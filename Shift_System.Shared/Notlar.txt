@@ -4,3 +4,48 @@
 -Eğer mağaza siparişi reddederse merkez depo ekranına düşecek ve oradan kargolanacak.
 -ödeme, kargo gibi işlemler her mağaza için modüler yapıda olacak ve kayıt altına alınacak.
 -
+
+************************************************************************** SQL NOTLAR **************************************************************************
+
+--DECLARE @LoopCount INT = 100  -- Kaç tane kopya eklemek istiyorsan buraya yaz
+--DECLARE @Counter INT = 0
+--DECLARE @StoreId UNIQUEIDENTIFIER
+--DECLARE @BaseNumber INT = 70  -- OrderNumber için başlangıç numarası
+---- Geçerli bir StoreId al
+--SELECT TOP 1 @StoreId = Id FROM Stores WHERE Id = '7f994ef7-a82b-4a9a-eee1-08dd40f80d7f'
+---- Eğer StoreId yoksa işlemi durdur
+--IF @StoreId IS NULL
+--BEGIN
+--    PRINT 'Hata: Belirtilen StoreId bulunamadı. Kayıt eklenmiyor.'
+--    RETURN
+--END
+--WHILE @Counter < @LoopCount
+--BEGIN
+--    INSERT INTO Orders (Id, OrderNumber, TotalPrice, OperationTypeId, IsPaid, StoreId, CreatedDate, Description)
+--    SELECT 
+--        NEWID() AS Id,  -- HER KAYIT İÇİN FARKLI GUID
+--        'SP' + CONVERT(NVARCHAR, GETDATE(), 112) + '-' + CAST(@BaseNumber + @Counter AS NVARCHAR) AS OrderNumber,
+--        890.00 AS TotalPrice,
+--        '278A2E33-8BA7-465F-A478-08DD4054B2A4', -- OperationTypeId
+--        1 AS IsPaid,
+--        @StoreId AS StoreId,  -- SADECE GEÇERLİ STORE ID KULLAN
+--        GETDATE() AS CreatedDate,
+--        'HIZLI GÖNDERİNN İLK SİPARİŞİM !!!' AS Description
+--    SET @Counter = @Counter + 1
+--END
+--PRINT 'Başarıyla ' + CAST(@LoopCount AS NVARCHAR) + ' kayıt eklendi.'
+
+--delete from OrderDetails 
+--delete from Orders
+--delete from ProductStockOfStores
+--delete from Stores
+--delete from AspNetUsers where UserName!='superadmin_User'
+--delete from ModuleOfStores
+--delete from Notifications
+--delete from ProductImages
+--delete from Products
+--delete from OrderDetails
+--delete from Products where Name !='DJFNJ34H65'
+
+select * from Products
+select * from ProductVariants

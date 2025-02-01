@@ -212,8 +212,6 @@ namespace Shift_System_UI.Controllers
             }
         }
 
-
-
         //burada mağazanın stok sipariş kaydı yapılacak.
         [HttpGet]
         [Authorize(Roles = "Admin")]
@@ -226,9 +224,9 @@ namespace Shift_System_UI.Controllers
             {
                 StoreId = _findStore.Id,
                 Description = _description,
-
                 OrderDetails = basket.Select(item => new CreateOrderDetailDto
                 {
+                    ProductVariantId = item.ProductVariantId,
                     ProductId = item.ProductId,
                     Quantity = item.Quantity
                 }).ToList()
@@ -244,7 +242,6 @@ namespace Shift_System_UI.Controllers
                 return Json(result);
             }
         }
-
 
         [Authorize(Roles = "SuperAdmin")]
         [HttpGet]

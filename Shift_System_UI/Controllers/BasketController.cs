@@ -17,10 +17,10 @@ namespace Shift_System_UI.Controllers
         }
 
         [HttpPost]
-        public IActionResult AddToBasket(Guid productId, string productName, string productCode, decimal price, int quantity = 1, string? productimage = null)
+        public IActionResult AddToBasket(Guid productId, Guid productVariantId, string productName, string productCode, decimal price, int quantity = 1, string? productImage = null)
         {
             var basket = HttpContext.Session.GetObjectFromJson<List<BasketItem>>(BasketSessionKey) ?? new List<BasketItem>();
-            var existingItem = basket.FirstOrDefault(i => i.ProductId == productId);
+            var existingItem = basket.FirstOrDefault(i => i.ProductId == productId && i.ProductVariantId == productVariantId);
             if (existingItem != null)
             {
                 existingItem.Quantity += quantity;
@@ -29,9 +29,10 @@ namespace Shift_System_UI.Controllers
             {
                 basket.Add(new BasketItem
                 {
-                    ImageUrl = productimage,
+                    ImageUrl = productImage,
                     Code = productCode,
                     ProductId = productId,
+                    ProductVariantId = productVariantId,
                     ProductName = productName,
                     Price = price,
                     Quantity = quantity
