@@ -15,7 +15,7 @@ namespace Shift_System.Application.Features.Products.Queries
         public Guid Id { get; set; }
         public string Size { get; set; }
         public string Color { get; set; }
-        public int Stock { get; set; }
+        public int? Stock { get; set; }
         public float Price { get; set; }
     }
     public class GetAllProductsDto : IMapFrom<Product>

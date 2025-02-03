@@ -41,11 +41,12 @@ namespace Shift_System.Application.Features.Orders
                     return Result<Guid>.Failure($"Ürün adedi minimum 1 olmalıdır. Hatalı ürün ID: {detailDto.ProductId}");
                 }
                 var product = await _unitOfWork.Repository<Product>().GetByIdAsync(detailDto.ProductId);
-                if (product == null || product.IsDeleted == true)
-                {
-                    return Result<Guid>.Failure($"Ürün bulunamadı veya silinmiş: {detailDto.ProductId}");
-                }
-                totalPrice += (decimal)product.Price * detailDto.Quantity;
+                var productVariant = await _unitOfWork.Repository<ProductVariant>().Entities.FirstOrDefaultAsync(x => x.ProductId == detailDto.ProductId);
+                //if (product == null || product.IsDeleted == true)
+                //{
+                //    return Result<Guid>.Failure($"Ürün bulunamadı veya silinmiş: {detailDto.ProductId}");
+                //}
+                totalPrice += (decimal)productVariant.Price * detailDto.Quantity;
             }
             string orderNumber;
             do
@@ -60,7 +61,7 @@ namespace Shift_System.Application.Features.Orders
                 Description = !string.IsNullOrWhiteSpace(command.Description) ? command.Description : null,
                 OrderNumber = orderNumber, // Oluşturulan order number burada atanıyor
                 StoreId = command.StoreId,
-                TotalPrice = totalPrice,
+                TotalPrice = totalPrice * 1.18m,
             };
             await _unitOfWork.Repository<Order>().AddAsync(order);
             try
@@ -68,13 +69,14 @@ namespace Shift_System.Application.Features.Orders
                 foreach (var detailDto in command.OrderDetails)
                 {
                     var product = await _unitOfWork.Repository<Product>().GetByIdAsync(detailDto.ProductId);
+                    var productVariant = await _unitOfWork.Repository<ProductVariant>().Entities.FirstOrDefaultAsync(x => x.ProductId == detailDto.ProductId);
                     var orderDetail = new OrderDetail
                     {
                         OrderId = order.Id,
                         ProductId = detailDto.ProductId,
                         ProductVariantId = detailDto.ProductVariantId,
                         Quantity = detailDto.Quantity,
-                        UnitPrice = (decimal)product.Price,
+                        UnitPrice = (decimal)productVariant.Price,
                     };
                     await _unitOfWork.Repository<OrderDetail>().AddAsync(orderDetail);
                     await _unitOfWork.Repository<Product>().UpdateAsync(product);

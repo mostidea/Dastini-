@@ -49,7 +49,7 @@
 			<div class="col-md-6">
 				Sipariş Tarihi : @Model.Select(x => x.Order.CreatedDate.Value.ToShortDateString()).FirstOrDefault()  <br />
 				Sipariş Notu : @Model.Select(x => x.Order.Description).FirstOrDefault()  <br />
-				<b> Toplam Tutar (KDV'li) : </b>  @Model.Select(x => x.Order.TotalPrice.ToString("C")).FirstOrDefault()  <br />
+				<b> Toplam Tutar (%18 KDV'li) : </b>  @Model.Select(x => x.Order.TotalPrice.ToString("C")).FirstOrDefault()  <br />
 				Ödeme Durumu : <span class="badge @(Model.Select(x => x.Order.IsPaid==true).FirstOrDefault() ? "bg-success" : "bg-secondary")">
 					@(Model.Select(x => x.Order.IsPaid == true).FirstOrDefault() ? "Tamamlandı" : "Beklemede")
 				</span> <br />
@@ -89,7 +89,7 @@
 					{
 						<br />
 						<button onclick="confirmOrder(this)" data-url="/Orders/ConfirmOrder/@Model.Select(x => x.OrderId).FirstOrDefault()" class="btn btn-sm btn-success">
-							<i class="fas fa-check"></i> Siparişi Onayla
+							<i class="fas fa-check"></i> Siparişi Tamamla
 						</button>
 						<button onclick="rejectOrder(this)" data-url="/Orders/RejectOrder/@Model.Select(x => x.OrderId).FirstOrDefault()" class="btn btn-sm btn-danger">
 							<i class="fas fa-times"></i> Reddet
@@ -114,6 +114,8 @@
 					<tr>
 						<th>Görsel</th>
 						<th>Ürün Adı</th>
+						<th>Renk</th>
+						<th>Beden</th>
 						<th> Adet </th>
 						<th> Birim Fiyat </th>
 						<th scope="col"> Ara Toplam </th>
@@ -131,12 +133,11 @@
 								}
 							</td>
 							<td> @item.Product.Name  </td>
-							<td> @item.Quantity  </td>
+							<td> @item.ProductVariant.Color </td>
+							<td> @item.ProductVariant.Size </td>
+							<td> @item.Quantity </td>
 							<td>@(item.UnitPrice.HasValue ? item.UnitPrice.Value.ToString("C") : "0.00 ₺")</td>
 							<td>@(item.UnitPrice.HasValue ? (item.UnitPrice.Value * item.Quantity).ToString("C") : "0.00 ₺")</td>
-
-
-
 						</tr>
 					}
 				</tbody>

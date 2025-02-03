@@ -32,13 +32,15 @@ $(document).ready(function () {
             let subTotal = item.price * item.quantity;
             html += `
                 <tr>
-                    <td><img src="${item.imageUrl || ''}" alt="${item.productName}" class="rounded" width="50" height="50"></td>
-                    <td><a href="/Products/Details/${item.productId}" style="color:black;">${item.productName}</a></td>
+                    <td><img src="${item.imageUrl || ''}"  class="rounded" width="50" height="50"></td>
+                    <td><a style="color:black;">${item.productName}</a></td>
                     <td>${item.code}</td>
+                    <td>${item.size}</td>
+                    <td>${item.color}</td>
                     <td>₺${item.price.toFixed(2)}</td>
-                    <td><input type="number" value="${item.quantity}" min="1" class="form-control update-quantity" data-product-id="${item.productId}" style="width: 80px;"></td>
+                    <td><input type="number" value="${item.quantity}" min="1" class="form-control update-quantity" data-product-id="${item.productVariantId}" style="width: 80px;"></td>
                     <td>₺${subTotal.toFixed(2)}</td>
-                    <td><button class="btn btn-danger btn-sm remove-item" data-product-id="${item.productId}"><i class="fas fa-times"></i></button></td>
+                    <td><button class="btn btn-danger btn-sm remove-item" data-product-id="${item.productVariantId}"><i class="fas fa-times"></i></button></td>
                 </tr>
             `;
         });

@@ -42,8 +42,9 @@ namespace Shift_System.Application.Interfaces
                 else
                 {
                     var _addModel = new ProductStockOfStore()
-                    {
+                    { 
                         ProductId = detail.ProductId,
+                        ProductVariantId = detail.ProductVariantId,
                         StoreId = _findOrder.StoreId,
                         Quantity = detail.Quantity,
                     };

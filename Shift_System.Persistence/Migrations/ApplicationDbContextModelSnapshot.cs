@@ -766,17 +766,11 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<string>("Name")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<float>("Price")
-                        .HasColumnType("real");
-
                     b.Property<string>("QRCodeImage")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool?>("Status")
                         .HasColumnType("bit");
-
-                    b.Property<int?>("Stock")
-                        .HasColumnType("int");
 
                     b.Property<Guid>("SubCategoryId")
                         .HasColumnType("uniqueidentifier");
@@ -864,6 +858,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<Guid?>("ProductId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid?>("ProductVariantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<int>("Quantity")
                         .HasColumnType("int");
 
@@ -883,6 +880,8 @@ namespace Shift_System.Persistence.Migrations
 
                     b.HasIndex("ProductId");
 
+                    b.HasIndex("ProductVariantId");
+
                     b.HasIndex("StoreId");
 
                     b.ToTable("ProductStockOfStores");
@@ -895,7 +894,6 @@ namespace Shift_System.Persistence.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Color")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<Guid?>("CreatedBy")
@@ -920,13 +918,12 @@ namespace Shift_System.Persistence.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Size")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool?>("Status")
                         .HasColumnType("bit");
 
-                    b.Property<int>("Stock")
+                    b.Property<int?>("Stock")
                         .HasColumnType("int");
 
                     b.Property<Guid?>("UpdatedBy")
@@ -1468,12 +1465,19 @@ namespace Shift_System.Persistence.Migrations
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Cascade);
 
+                    b.HasOne("Shift_System.Domain.Entities.Tables.ProductVariant", "ProductVariant")
+                        .WithMany("ProductStockOfStores")
+                        .HasForeignKey("ProductVariantId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("Shift_System.Domain.Entities.Tables.Store", "Store")
                         .WithMany("ProductStockOfStores")
                         .HasForeignKey("StoreId")
                         .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Product");
+
+                    b.Navigation("ProductVariant");
 
                     b.Navigation("Store");
                 });
@@ -1620,6 +1624,8 @@ namespace Shift_System.Persistence.Migrations
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.ProductVariant", b =>
                 {
                     b.Navigation("OrderDetails");
+
+                    b.Navigation("ProductStockOfStores");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Store", b =>

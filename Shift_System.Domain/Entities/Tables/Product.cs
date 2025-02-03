@@ -9,9 +9,8 @@ namespace Shift_System.Domain.Entities.Tables
 
         public string? Code { get; set; }
         public int? Discount { get; set; } = 0;
-        public int? Stock { get; set; } = 0;
-        public float Price { get; set; }
-
+        
+   
         // SubCategory ile ilişki
         public Guid SubCategoryId { get; set; }
         public SubCategory? SubCategory { get; set; }

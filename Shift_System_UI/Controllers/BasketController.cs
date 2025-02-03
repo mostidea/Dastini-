@@ -17,10 +17,10 @@ namespace Shift_System_UI.Controllers
         }
 
         [HttpPost]
-        public IActionResult AddToBasket(Guid productId, Guid productVariantId, string productName, string productCode, decimal price, int quantity = 1, string? productImage = null)
+        public IActionResult AddToBasket(Guid productId, Guid productVariantId, string size, string color, string productName, string productCode, decimal price, int quantity = 1, string productImage = null)
         {
             var basket = HttpContext.Session.GetObjectFromJson<List<BasketItem>>(BasketSessionKey) ?? new List<BasketItem>();
-            var existingItem = basket.FirstOrDefault(i => i.ProductId == productId && i.ProductVariantId == productVariantId);
+            var existingItem = basket.FirstOrDefault(i => i.ProductVariantId == productVariantId);
             if (existingItem != null)
             {
                 existingItem.Quantity += quantity;
@@ -30,6 +30,8 @@ namespace Shift_System_UI.Controllers
                 basket.Add(new BasketItem
                 {
                     ImageUrl = productImage,
+                    Color = color,
+                    Size = size,
                     Code = productCode,
                     ProductId = productId,
                     ProductVariantId = productVariantId,
@@ -57,7 +59,7 @@ namespace Shift_System_UI.Controllers
             {
                 return Json(new { success = false, message = "Sepetiniz boş." });
             }
-            var item = basket.FirstOrDefault(i => i.ProductId == productId);
+            var item = basket.FirstOrDefault(i => i.ProductVariantId == productId);
             if (item != null)
             {
                 item.Quantity = quantity;
@@ -78,7 +80,7 @@ namespace Shift_System_UI.Controllers
             {
                 return Json(new { success = false, message = "Sepetiniz boş." });
             }
-            var item = basket.FirstOrDefault(i => i.ProductId == productId);
+            var item = basket.FirstOrDefault(i => i.ProductVariantId == productId);
             if (item != null)
             {
                 basket.Remove(item);

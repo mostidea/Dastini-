@@ -10,16 +10,16 @@ $(document).ready(function () {
         let newVariant = `
             <div class="variantRow row mb-2">
                 <div class="col-md-3">
-                    <input type="text" class="form-control" name="Variants[${variantIndex}].Size" placeholder="Beden">
+                    <input type="text" class="form-control" required name="Variants[${variantIndex}].Size" placeholder="Beden">
                 </div>
                 <div class="col-md-3">
-                    <input type="text" class="form-control" name="Variants[${variantIndex}].Color" placeholder="Renk">
+                    <input type="text" class="form-control" required name="Variants[${variantIndex}].Color" placeholder="Renk">
                 </div>
                 <div class="col-md-3">
-                    <input type="number" class="form-control" name="Variants[${variantIndex}].Stock" placeholder="Stok">
+                    <input type="number" class="form-control" required name="Variants[${variantIndex}].Stock" placeholder="Stok">
                 </div>
                 <div class="col-md-3">
-                    <input type="number" class="form-control" name="Variants[${variantIndex}].Price" placeholder="Fiyat" step="0.01">
+                    <input type="number" class="form-control" required name="Variants[${variantIndex}].Price" placeholder="Fiyat" step="0.01">
                 </div>
                 <div class="col-md-12 text-end">
                     <button type="button" class="btn btn-danger btn-sm removeVariant">
@@ -78,7 +78,6 @@ $(document).ready(function () {
         });
     });
 });
-
 
 
 function deleteProduct(id) {

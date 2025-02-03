@@ -20,9 +20,7 @@
                                        <td><img src="${imageUrl}" width="40" height="40" /></td>
                             <td>${product.Name}</td>
                             <td>${product.Code}</td>
-                            <td>${product.Price.toFixed(2)} ₺</td>
-                            <td>${product.Stock}</td>
-                            <td>
+                                                       <td>
                                 <button type="button" class="btn btn-info btn-sm view-details" data-product-id="${product.Id}">
                                     <i class="fas fa-eye"></i> Görüntüle
                                 </button>
@@ -92,7 +90,6 @@
 
     $(document).on("click", ".view-details", function () {
         let productId = $(this).data("product-id");
-
         $.ajax({
             url: "/Products/GetProductDetails",
             type: "GET",
@@ -104,13 +101,12 @@
                     let imageUrl = response.product.ImageUrl ? `/uploads/productimages/${response.product.ImageUrl}` : "/images/no-image.png";
                     $("#productImage").attr("src", imageUrl);
 
+                    $("#productImage").data("image-url", imageUrl); 
                     $("#productCode").text(response.product.Code);
-                    $("#productPrice").text(response.product.Price.toFixed(2) + " ₺");
-                    $("#productStock").text(response.product.Stock);
+                    $("#productDescription").text(response.product.Description);
 
                     let variantList = $("#variantList");
                     variantList.empty();
-
                     if (response.variants.length > 0) {
                         $.each(response.variants, function (index, variant) {
                             variantList.append(`<tr>
@@ -118,13 +114,14 @@
                                 <td>${variant.Color}</td>
                                 <td>${variant.Stock}</td>
                                 <td>${variant.Price.toFixed(2)} ₺</td>
-                                <td><button class="btn btn-primary btn-sm add-variant-to-basket"
+                                <td><button class="btn btn-info btn-sm add-variant-to-basket"
                                     data-product-id="${response.product.Id}"
                                     data-variant-id="${variant.Id}"
+                                    data-variant-size="${variant.Size}"
+                                    data-variant-color="${variant.Color}"
                                     data-product-name="${response.product.Name}"
                                     data-product-code="${response.product.Code}"
-                                    data-product-price="${variant.Price}"
-                                    data-image-url="${response.product.ImageUrl || '/images/no-image.png'}">
+                                    data-product-price="${variant.Price}" >
                                     Sepete Ekle  <i class="fas fa-shopping-bag"></i>   </button></td>
                             </tr>`);
                         });
@@ -140,18 +137,21 @@
         });
     });
 
-
     $(document).on("click", ".add-variant-to-basket, .add-to-basket", function () {
         let productId = $(this).data("product-id");
         let productVariantId = $(this).data("variant-id") || null;
         let productName = $(this).data("product-name");
         let productCode = $(this).data("product-code");
+        let size = $(this).data("variant-size");
+        let color = $(this).data("variant-color");
         let price = parseFloat($(this).data("product-price"));
-        let imageUrl = $(this).data("image-url");
+        //let imageUrl = $("#productImage").attr("src") || "/images/no-image.png";
+        //let imageUrl = $("#productImage").data("image-url") || "/images/no-image.png";
+        let productImage = $("#productImage").attr("src") || "/images/no-image.png";
 
-        $.post("/Basket/AddToBasket", { productId, productVariantId, productName, productCode, price, imageUrl }, function (response) {
+        $.post("/Basket/AddToBasket", { productId, productVariantId, size, color, productName, productCode, price, productImage }, function (response) {
             //alert(response.message);
-            Swal.fire("Bilgi", response.message,"info")
+            Swal.fire("Bilgi", response.message, "info")
         });
     });
 

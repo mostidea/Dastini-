@@ -10,9 +10,7 @@
 	</div>
 	<div class="card-body">
 
-
 		<p> -Kritik stok seviyesindeki ürünleriniz kırmızı ile belirtilmiştir </p>
-
 		<br />
 
 		@if (Model != null && Model.Any())
@@ -23,10 +21,11 @@
 						<tr>
 							<th>Görsel </th>
 							<th>Ürün </th>
+							<th>Ürün Kodu </th>
 							<th>Kategori </th>
-							<th>Stok Miktarı</th>
-							<th>Güncelleme Tarihi</th>
-							<th>Sipariş</th>
+							<th>Renk </th>
+							<th>Beden </th>
+							<th>Kalan Stok Miktarı</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -41,7 +40,15 @@
 									}
 								</td>
 								<td>  @item.Product.Name </td>
+								<td>  @item.Product.Code </td>
 								<td>  @item.Product.SubCategory.Name  </td>
+
+								<td>
+									@(item.Product.ProductVariants.FirstOrDefault()?.Color ?? "Bilinmiyor")
+								</td>
+								<td>
+									@(item.Product.ProductVariants.FirstOrDefault()?.Size ?? "Bilinmiyor")
+								</td>
 								<td>
 									@if (item.Quantity < 15)
 									{
@@ -56,8 +63,6 @@
 										<button class="btn btn-warning">@item.Quantity</button> <!-- 15 ile 50 arasında -->
 									}
 								</td>
-								<td>  @item.UpdatedDate </td>
-								<td> <button class="btn btn-sm btn-info" type="button"> Sepete Ekle <i class="fas fa-plus"> </i>  </button>  </td>
 							</tr>
 						}
 					</tbody>
@@ -68,52 +73,6 @@
 		{
 			<span style="font-size:medium" class="badge bg-warning">@Messages.Data_Not_Found_TR</span>
 		}
-
-		@* 	<div class="table-responsive">
-        <table class="table dataTable checkbox-all" id="datatable_2">
-        <thead>
-        <tr>
-        <th> GÖRSEL </th>
-        <th>ÜrÜn Adı </th>
-        <th>MİKTAR </th>
-        <th>KAYIT TARİHİ </th>
-        </tr>
-        </thead>
-        <tbody>
-        @if (Model != null && Model.Any())
-        {
-        @foreach (var item in Model)
-        {
-        var firstImage = item.Product.ProductImages.FirstOrDefault(x => x.ProductId == item.ProductId);
-        <tr>
-        <td class="ps-0">
-        <img src="~/uploads/productImages/@firstImage.ImageUrl" class="hover-zoom" style="width: 40px; height: 40px;" />
-        </td>
-        <td> @item.Product.Name </td>
-        <td>
-        @if (item.Quantity < 15)
-        {
-        <span class="badge bg-danger">@item.Quantity</span> <!-- 15'ten az -->
-        }
-        else if (item.Quantity > 50)
-        {
-        <span class="badge bg-success"> @item.Quantity </span> <!-- 50'den fazla, hiçbir şey gösterme -->
-        }
-        else
-        {
-        <span class="badge bg-warning">@item.Quantity</span> <!-- 15 ile 50 arasında -->
-        }
-        </td>
-        <td> @item.CreatedDate </td>
-        </tr>
-        }
-        }
-
-        </tbody>
-        </table>
-        </div>
-        *@
-
 
 	</div>
 </div>

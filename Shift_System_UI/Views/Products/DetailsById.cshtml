@@ -31,7 +31,7 @@
 									<div class="position-relative d-inline-block" style="margin-right: 15px; margin-bottom: 15px;">
 										<div class="card hover-zoom" style="width: 125px; border: 4px solid @(image.ShowCase == true ? "green" : "#ddd");">
 											<div class="p-1" style="display: flex; flex-direction: column; align-items: center;">
-												<img src="@image.ImageUrl" width="90" height="90" />
+												<img src="@image.ImageUrl" width="60" height="60" />
 												<div style="display: flex; flex-direction: row; gap: 5px; margin-top: 5px;">
 													<button type="button" class="btn btn-sm btn-outline-danger"
 															data-url="@Url.Action("DeleteProductImage", "Products", new
@@ -70,36 +70,12 @@
 						</div>
 
 						<div class="row mb-3">
-							<div class="col-md-3   d-flex align-items-center">Fiyat:</div>
-							<div class="col-md-9">
-								<input type="text" class="form-control" id="productPrice" name="Price" value="@Model.Price.ToString("F2")" required />
-							</div>
-						</div>
-
-						<div class="row mb-3">
 							<div class="col-md-3  d-flex align-items-center">Görsel:</div>
 							<div class="col-md-9">
 								<input type="file" class="form-control" name="ImageUrls" multiple />
 							</div>
 						</div>
 
-						<div class="row mb-3">
-							<div class="col-md-3  ">Durum:</div>
-							<div class="col-md-9 ">
-								<span class="badge @(Model.Status == true ? "bg-success" : Model.Status == false ? "bg-danger" : "bg-secondary")">
-									@(Model.Status == true ? "Aktif" : Model.Status == false ? "Pasif" : "-")
-								</span>
-							</div>
-						</div>
-
-						<div class="row mb-3">
-							<div class="col-md-3  ">Silindi Mi?:</div>
-							<div class="col-md-9 ">
-								<span class="badge @(Model.IsDeleted == true ? "bg-success" : Model.IsDeleted == false ? "bg-danger" : "bg-secondary")">
-									@(Model.IsDeleted == true ? "Evet" : Model.IsDeleted == false ? "Hayır" : "-")
-								</span>
-							</div>
-						</div>
 					</div>
 
 					<div class="col-md-6">
@@ -144,9 +120,9 @@
 
 			<div class="row">
 				<!-- Sol Tarafta Varyant Ekleme Formu -->
-				<div class="col-md-6">
+				<div class="col-md-5">
 					<div class="card shadow-lg rounded-4 p-3">
-						<h6 class="fw-bold">Varyant Ekle</h6>
+						<h6 class="fw-bold">Seçenek Ekle</h6>
 						<div class="row">
 							<div class="col-md-6 mb-3">
 								<label for="variantSize" class="form-label">Beden</label>
@@ -169,16 +145,16 @@
 						</div>
 						<div class="text-center">
 							<button class="btn btn-info" onclick="addVariant('@Model.Id')">
-								<i class="fas fa-plus"></i> Varyant Ekle
+								<i class="fas fa-plus"></i> Ekle
 							</button>
 						</div>
 					</div>
 				</div>
 
 				<!-- Sağ Tarafta Varyant Listesi -->
-				<div class="col-md-6">
+				<div class="col-md-7">
 					<div class="card shadow-lg rounded-4 p-3">
-						<h6 class="fw-bold">Mevcut Varyantlar</h6>
+						<h6 class="fw-bold">Mevcut Seçenekler</h6>
 						<div class="table-responsive">
 							<table class="table mb-0 table-hover">
 								<thead class="table-light">
@@ -211,7 +187,7 @@
 									else
 									{
 										<tr>
-											<td colspan="5" class="text-center">Varyant bulunmamaktadır.</td>
+											<td colspan="5" class="text-center"> Ürün Seçeneği Bulunamadı </td>
 										</tr>
 									}
 								</tbody>

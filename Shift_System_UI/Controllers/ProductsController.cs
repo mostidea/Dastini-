@@ -117,6 +117,8 @@ namespace Shift_System_UI.Controllers
 
 
 
+
+
         //burası bayilerin ürünleri görebileceği arayabileceği ve sepete ekleyebileceği kısmım.
         [Authorize(Roles = "Admin")]
         [HttpGet]
@@ -138,11 +140,9 @@ namespace Shift_System_UI.Controllers
                     sortColumn = "Name";
                 }
                 sortOrder = sortOrder.ToLower() == "asc" ? "ASC" : "DESC";
-                string query = $@"
-            SELECT p.Id, p.Name, p.Code, p.Price, p.Stock, 
+                string query = $@" SELECT p.Id, p.Name, p.Code, 
                    (SELECT TOP 1 ImageUrl FROM ProductImages pi WHERE pi.ProductId = p.Id AND pi.ShowCase = 1) AS ImageUrl
-            FROM Products p
-            WHERE p.Name LIKE @SearchQuery OR p.Code LIKE @SearchQuery
+            FROM Products p WHERE p.Name LIKE @SearchQuery OR p.Code LIKE @SearchQuery
             ORDER BY {sortColumn} {sortOrder}
             OFFSET @Offset ROWS FETCH NEXT @PageSize ROWS ONLY;
             SELECT COUNT(*) FROM Products p WHERE p.Name LIKE @SearchQuery OR p.Code LIKE @SearchQuery;
@@ -162,10 +162,8 @@ namespace Shift_System_UI.Controllers
             {
                 using (var _cnn = DapperContext.CreateConnection())
                 {
-                    // Ürünü getir
                     string productQuery = @"
-                SELECT p.Id, p.Name, p.Code, p.Price, p.Stock, 
-                       (SELECT TOP 1 ImageUrl FROM ProductImages pi WHERE pi.ProductId = p.Id AND pi.ShowCase = 1) AS ImageUrl
+                SELECT p.Id, p.Name, p.Code,p.Description, (SELECT TOP 1 ImageUrl FROM ProductImages pi WHERE pi.ProductId = p.Id AND pi.ShowCase = 1) AS ImageUrl
                 FROM Products p
                 WHERE p.Id = @ProductId";
                     var product = await _cnn.QueryFirstOrDefaultAsync(productQuery, new { ProductId = productId });
@@ -173,10 +171,8 @@ namespace Shift_System_UI.Controllers
                     {
                         return Json(new { success = false, message = "Ürün bulunamadı." });
                     }
-                    // Varyantları getir
                     string variantQuery = @"
-                SELECT Id, Name, Stock, Price ,Size, Color
-                FROM ProductVariants 
+                SELECT Id, Name, Stock,  Price , Size , Color FROM ProductVariants 
                 WHERE ProductId = @ProductId";
                     var variants = await _cnn.QueryAsync(variantQuery, new { ProductId = productId });
                     return Json(new { success = true, product = product, variants = variants });
@@ -187,7 +183,6 @@ namespace Shift_System_UI.Controllers
                 return Json(new { success = false, message = "Bir hata oluştu: " + ex.Message });
             }
         }
-
 
     }
 }

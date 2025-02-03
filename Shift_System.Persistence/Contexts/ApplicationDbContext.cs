@@ -52,6 +52,12 @@ namespace Shift_System.Persistence.Contexts
         {
             modelBuilder.HasAnnotation("Relational:Collation", "Turkish_CI_AS");
             /////////////////////////////////////////////////////////////////////////////////
+            modelBuilder.Entity<ProductStockOfStore>()
+         .HasOne(p => p.ProductVariant)
+         .WithMany(v => v.ProductStockOfStores)
+         .HasForeignKey(p => p.ProductVariantId)
+         .OnDelete(DeleteBehavior.Restrict); // Cascade yerine Restrict kullanıldı
+            /////////////////////////////////////////////////////////////////////////////////
             // Product - ProductVariant (One-to-Many)
             modelBuilder.Entity<ProductVariant>()
                 .HasOne(pv => pv.Product)

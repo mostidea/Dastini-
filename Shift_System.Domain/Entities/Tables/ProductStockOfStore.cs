@@ -11,5 +11,8 @@ namespace Shift_System.Domain.Entities.Tables
 
         public Guid? ProductId { get; set; }
         public Product? Product { get; set; }
+
+        public Guid? ProductVariantId { get; set; }
+        public ProductVariant? ProductVariant { get; set; }
     }
 }

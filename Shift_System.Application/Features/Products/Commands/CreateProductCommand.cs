@@ -13,8 +13,6 @@ namespace Shift_System.Application.Features.Products.Commands
     {
         public string Name { get; set; }
         public string? Description { get; set; }
-        public int Stock { get; set; }
-        public float Price { get; set; }
         public Guid SubCategoryId { get; set; }
         public List<ProductVariantDto>? Variants { get; set; } = new List<ProductVariantDto>();
 
@@ -62,14 +60,28 @@ namespace Shift_System.Application.Features.Products.Commands
 
             // Barkod ve QR kod dosyalarını oluştur
             //var barcodeFileName = BarcodeHelper.GenerateBarcode($"Product: {command.Name}, Price: {command.Price}", barcodeFolderPath);
-            var qrCodeFileName = QRCodeHelper.GenerateQRCode($"Product: {command.Name}, Price: {command.Price}", qrCodeFolderPath);
+            var qrCodeFileName = QRCodeHelper.GenerateQRCode($"Product: {command.Name}", qrCodeFolderPath);
+
+            string GenerateProductCode(string productName)
+            {
+                string consonants = "bcçdfgğhjklmnprsştvyzBCÇDFGĞHJKLMNPRSŞTVYZ";
+                string productCode = new string(productName.Where(c => consonants.Contains(c)).ToArray());
+                if (string.IsNullOrEmpty(productCode))
+                {
+                    productCode = productName.Length > 3 ? productName.Substring(0, 3) : productName;
+                }
+                return productCode.ToUpper() + new Random().Next(100, 999);
+            }
+
+            string productCode = GenerateProductCode(command.Name);
 
             // Ürün oluşturma
             var product = new Product
             {
                 Name = command.Name,
-                Stock = command.Stock,
-                Price = command.Price,
+                //Stock = command.Stock,
+                Code = productCode, // Ürün kodu eklendi!
+
                 Description = command.Description,
                 SubCategoryId = command.SubCategoryId,
                 CreatedDate = DateTime.Now,
@@ -78,23 +90,22 @@ namespace Shift_System.Application.Features.Products.Commands
             };
             await _unitOfWork.Repository<Product>().AddAsync(product);
 
-
-            // Varyantları ekle
-            if (command.Variants != null && command.Variants.Any())
+            //// Varyantları ekle
+            //if (command.Variants != null && command.Variants.Any())
+            //{
+            foreach (var variant in command.Variants)
             {
-                foreach (var variant in command.Variants)
+                var productVariant = new ProductVariant
                 {
-                    var productVariant = new ProductVariant
-                    {
-                        ProductId = product.Id,
-                        Size = variant.Size,
-                        Color = variant.Color,
-                        Stock = variant.Stock,
-                        Price = variant.Price
-                    };
-                    await _unitOfWork.Repository<ProductVariant>().AddAsync(productVariant);
-                }
+                    ProductId = product.Id,
+                    Size = variant.Size,
+                    Color = variant.Color,
+                    Stock = variant.Stock,
+                    Price = variant.Price
+                };
+                await _unitOfWork.Repository<ProductVariant>().AddAsync(productVariant);
             }
+            //}
 
             // Mevcut resim sayısını kontrol etme (sadece IsDeleted == false olanları sayar)
             int existingImageCount = _unitOfWork.Repository<ProductImage>().Entities

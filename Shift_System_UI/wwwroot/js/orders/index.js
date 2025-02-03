@@ -80,7 +80,7 @@
                     <td><button class="btn btn-sm ${getStatusClass(item.OperationTypeName)}">${item.OperationTypeName}</button></td>
                     <td>${new Date(item.CreatedDate).toLocaleDateString()}</td>
                     <td>${item.Description}</td>
-                    <td><button class="btn btn-sm ${item.IsPaid ? 'btn-info' : 'btn-warning'}">${item.IsPaid ? 'Tamamlandı' : 'Tamamlanmadı'}</button></td>
+                    <td><button class="btn btn-sm ${item.IsPaid ? 'btn-info' : 'btn-warning'}">${item.IsPaid ? 'Tamamlandı' : 'Beklemede'}</button></td>
                     <td><a href="/Orders/DetailsById/${item.Id}" class="btn btn-sm btn-info"><i class="fas fa-edit"></i> Detay</a></td>
                 </tr>
             `;

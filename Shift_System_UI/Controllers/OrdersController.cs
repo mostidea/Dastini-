@@ -180,6 +180,8 @@ namespace Shift_System_UI.Controllers
                         .ThenInclude(o => o.OperationType)
                     .Include(x => x.Product)
                         .ThenInclude(p => p.ProductImages)
+                    .Include(x => x.Product)
+                        .ThenInclude(p => p.ProductVariants) // Product -> ProductVariants tablosu eklendi
                     .ToListAsync();
                 return View(_result);
             }
@@ -206,8 +208,9 @@ namespace Shift_System_UI.Controllers
         .ThenInclude(o => o.OperationType)
     .Include(x => x.Product)
         .ThenInclude(p => p.ProductImages)
+    .Include(x => x.Product)
+        .ThenInclude(p => p.ProductVariants) // Product -> ProductVariants tablosu eklendi
     .ToListAsync();
-
                 return View(_result);
             }
         }
