@@ -99,7 +99,10 @@
                     $("#productModalLabel").text(response.product.Name + " Detaylar");
 
                     let imageUrl = response.product.ImageUrl ? `/uploads/productimages/${response.product.ImageUrl}` : "/images/no-image.png";
+                    let QRCodeImage = response.product.ImageUrl ? `/uploads/qrcodes/${response.product.QRCodeImage}` : "/images/no-image.png";
+
                     $("#productImage").attr("src", imageUrl);
+                    $("#productQRCodeImage").attr("src", QRCodeImage);
 
                     $("#productImage").data("image-url", imageUrl); 
                     $("#productCode").text(response.product.Code);

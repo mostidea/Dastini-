@@ -163,7 +163,7 @@ namespace Shift_System_UI.Controllers
                 using (var _cnn = DapperContext.CreateConnection())
                 {
                     string productQuery = @"
-                SELECT p.Id, p.Name, p.Code,p.Description, (SELECT TOP 1 ImageUrl FROM ProductImages pi WHERE pi.ProductId = p.Id AND pi.ShowCase = 1) AS ImageUrl
+                SELECT p.Id, p.Name , p.QRCodeImage , p.Code,p.Description, (SELECT TOP 1 ImageUrl FROM ProductImages pi WHERE pi.ProductId = p.Id AND pi.ShowCase = 1) AS ImageUrl
                 FROM Products p
                 WHERE p.Id = @ProductId";
                     var product = await _cnn.QueryFirstOrDefaultAsync(productQuery, new { ProductId = productId });
