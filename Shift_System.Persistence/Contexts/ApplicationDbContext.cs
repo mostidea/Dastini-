@@ -25,6 +25,7 @@ namespace Shift_System.Persistence.Contexts
         public DbSet<StoresLicence> StoresLicences => Set<StoresLicence>();
         public DbSet<PaymentCard> PaymentCards => Set<PaymentCard>();
         public DbSet<Ticket> Tickets => Set<Ticket>();
+        public DbSet<TicketAnswer> TicketAnswers => Set<TicketAnswer>();
         //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         public DbSet<Banner> Banners => Set<Banner>();
         public DbSet<Slider> Sliders => Set<Slider>();
@@ -51,6 +52,31 @@ namespace Shift_System.Persistence.Contexts
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.HasAnnotation("Relational:Collation", "Turkish_CI_AS");
+            /////////////////////////////////////////////////////////////////////////////////
+            // 🔥 Ticket ile AppUser arasındaki ilişki (Bir kullanıcı birçok ticket açabilir)
+            modelBuilder.Entity<Ticket>()
+                .HasOne(t => t.AppUser)
+                .WithMany(u => u.Tickets)
+                .HasForeignKey(t => t.UserId)
+                .OnDelete(DeleteBehavior.Restrict); // Kullanıcı silinirse ticketlar silinmez
+            // 🔥 TicketAnswer ile AppUser arasındaki ilişki (Yanıtı veren kişi)
+            modelBuilder.Entity<TicketAnswer>()
+                .HasOne(ta => ta.User)
+                .WithMany(u => u.TicketAnswers)
+                .HasForeignKey(ta => ta.UserId)
+                .OnDelete(DeleteBehavior.Restrict);
+            // 🔥 TicketAnswer ile Ticket arasındaki ilişki (Bir ticket, birden fazla yanıt alabilir)
+            modelBuilder.Entity<TicketAnswer>()
+                .HasOne(ta => ta.Ticket)
+                .WithMany(t => t.TicketAnswers)
+                .HasForeignKey(ta => ta.TicketId)
+                .OnDelete(DeleteBehavior.Cascade);
+            /////////////////////////////////////////////////////////////////////////////////
+            modelBuilder.Entity<Ticket>()
+        .HasOne(t => t.AppUser) // Ticket'in bir kullanıcısı olabilir
+        .WithMany(u => u.Tickets) // Kullanıcının birden fazla Ticket'ı olabilir
+        .HasForeignKey(t => t.UserId) // Foreign Key olarak UserId kullanılıyor
+        .OnDelete(DeleteBehavior.Cascade); // Kullan
             /////////////////////////////////////////////////////////////////////////////////
             modelBuilder.Entity<ProductStockOfStore>()
          .HasOne(p => p.ProductVariant)

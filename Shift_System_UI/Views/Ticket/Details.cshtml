@@ -1,0 +1,248 @@
+﻿@using Shift_System.Domain.Entities.Tables
+@model Ticket
+@using Microsoft.AspNetCore.Identity
+@using Shift_System.Shared.Helpers
+@inject SignInManager<AppUser> SignInManager
+@inject UserManager<AppUser> UserManager
+
+@{
+	// Giriş yapan kullanıcının kimlik doğrulamasını kontrol edin
+	var user = await UserManager.GetUserAsync(User); // Kullanıcıyı al
+	List<string> roles = new List<string>();
+	bool isSuperAdmin = false;
+	bool isAdmin = false;
+	if (user != null) // Eğer kullanıcı null değilse
+	{
+		roles = (await UserManager.GetRolesAsync(user)).ToList(); // Rolleri al
+		isAdmin = roles.Contains("Admin");
+		isSuperAdmin = roles.Contains("SuperAdmin");
+	}
+}
+
+<div class="card shadow-lg rounded-4">
+	<div class="card-header">
+		<h5 class="card-title">
+			<i class="fas fa-ticket-alt"></i> Destek Talebi Detayları
+		</h5>
+	</div>
+	<div class="card-body">
+
+		<!-- SOL TARAF: Talep Bilgileri -->
+		<div class="row col-md-12">
+			<div class="table-responsive">
+				<table class="table table-bordered">
+					<tr>
+						<th style="width: 20%;">Konu</th>
+						<td style="width: 80%;">@Model.Subject</td>
+					</tr>
+					<tr>
+						<th style="width: 20%;">Talebi Oluşturan</th>
+						<td style="width: 80%;">@Model.AppUser.FullName</td>
+					</tr>
+					<tr>
+						<th style="width: 20%;">Oluşturulma Tarihi</th>
+						<td style="width: 80%;">@Model.CreatedDate </td>
+					</tr>
+					<tr>
+						<th style="width: 20%;">Durum</th>
+						<td style="width: 80%;">
+							@if (Model.UserApproved)
+							{
+								<span class="badge bg-success">Kapandı</span>
+							}
+							else
+							{
+								<span class="badge bg-warning">Açık</span>
+							}
+						</td>
+					</tr>
+					<tr>
+						<th style="width: 20%;">Mesaj</th>
+						<td style="width: 80%;">@Model.Description</td>
+					</tr>
+				</table>
+			</div>
+		</div>
+
+
+		<!-- SAĞ TARAF: İşlemler -->
+		<div class="row col-md-12 text-end">
+			@if (!string.IsNullOrEmpty(Model.FilePath))
+			{
+				<p>
+					<button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#fileModal">
+						<i class="fas fa-file-alt"></i> Dosyayı Görüntüle
+					</button>
+				</p>
+			}
+			<p>
+				@if (!Model.UserApproved)
+				{
+					<button class="btn btn-warning btn-sm" id="closeTicketBtn" data-ticket-id="@Model.Id">
+						<i class="fas fa-times"></i> Talebi Kapat
+					</button>
+				}
+			</p>
+		</div>
+
+		<!-- TALAP YANITLARI -->
+		<div class="row">
+			<div class="col-md-12">
+				<h5>Yanıtlar</h5>
+				<div class="list-group">
+					@if (Model.TicketAnswers.Any())
+					{
+						@foreach (var answer in Model.TicketAnswers)
+						{
+							<div class="list-group-item">
+								<p><strong>@answer.User.FullName</strong> @answer.CreatedDate </p>
+								<p>@answer.Message</p>
+							</div>
+						}
+					}
+					else
+					{
+						<p class="text-muted">Henüz yanıt yok.</p>
+					}
+				</div>
+			</div>
+		</div>
+
+
+		<hr>
+
+		<!-- YANIT EKLEME FORMU -->
+		@if (!Model.UserApproved)
+
+		{
+			@if (User.IsInRole("Admin") || User.IsInRole("SuperAdmin"))
+			{
+				<h5>Yanıt Ekle</h5>
+				<form id="addAnswerForm">
+					<input type="hidden" id="ticketId" value="@Model.Id">
+					<div class="mb-3">
+						<textarea class="form-control" id="answerMessage" placeholder="Yanıtınızı yazın..." required></textarea>
+					</div>
+					<button type="submit" class="btn btn-sm btn-primary"> <i class="fas fa-paper-plane"></i> Gönder </button>
+				</form>
+			}
+		}
+		else
+		{
+			@* <p class="text-danger"><strong>❌ Bu talep kapatılmıştır, yeni yanıt ekleyemezsiniz.</strong></p> *@
+		}
+
+	</div>
+</div>
+
+<div class="modal fade" id="fileModal" tabindex="-1" aria-labelledby="fileModalLabel" aria-hidden="true">
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="fileModalLabel">Ek Dosya</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+			<div class="modal-body text-center">
+				@if (!string.IsNullOrEmpty(Model.FilePath))
+				{
+					<iframe src="@Model.FilePath" width="100%" height="500px"></iframe>
+				}
+				else
+				{
+					<p class="text-muted">Görüntülenecek dosya bulunamadı.</p>
+				}
+			</div>
+		</div>
+	</div>
+</div>
+
+@section Scripts {
+	<script type="text/javascript">
+			 $(document).ready(function () {
+
+			$("#closeTicketBtn").click(function () {
+				var ticketId = $(this).data("ticket-id");
+
+				Swal.fire({
+					title: "Emin misiniz?",
+					text: "Bu talebi kapattığınızda artık yanıt eklenemeyecek!",
+					icon: "warning",
+					showCancelButton: true,
+										confirmButtonText: "Evet, Kapat!",
+					cancelButtonText: "İptal"
+				}).then((result) => {
+					if (result.isConfirmed) {
+						$.ajax({
+							url: "/Ticket/CloseTicket",
+							type: "POST",
+							data: { ticketId: ticketId },
+							success: function (response) {
+								if (response.success) {
+									Swal.fire({
+										title: "Başarılı!",
+										text: response.message,
+										icon: "success"
+									}).then(() => {
+										location.reload(); // 🔥 Sayfayı yenile
+									});
+								} else {
+									Swal.fire({
+										title: "Hata!",
+										text: response.message,
+										icon: "error"
+									});
+								}
+							},
+							error: function () {
+								Swal.fire({
+									title: "Hata!",
+									text: "Bir hata oluştu, lütfen tekrar deneyin.",
+									icon: "error"
+								});
+							}
+						});
+					}
+				});
+			});
+
+			// YANIT EKLEME FORMU
+			$("#addAnswerForm").submit(function (e) {
+				e.preventDefault();
+
+				var ticketId = $("#ticketId").val();
+				var message = $("#answerMessage").val();
+
+				$.ajax({
+					url: "/Ticket/AddTicketAnswer",
+					type: "POST",
+					data: { TicketId: ticketId, Message: message },
+					success: function (response) {
+						if (response.success) {
+							Swal.fire({
+								title: "Başarılı!",
+								text: response.message,
+								icon: "success"
+							}).then(() => {
+								location.reload(); // 🔥 Sayfayı yenile
+							});
+						} else {
+							Swal.fire({
+								title: "Hata!",
+								text: response.message,
+								icon: "error"
+							});
+						}
+					},
+					error: function () {
+						Swal.fire({
+							title: "Hata!",
+							text: "Bir hata oluştu, lütfen tekrar deneyin.",
+							icon: "error"
+						});
+					}
+				});
+			});
+		});
+
+	</script>
+}
