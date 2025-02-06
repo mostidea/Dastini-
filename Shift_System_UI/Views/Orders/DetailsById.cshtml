@@ -98,6 +98,7 @@
 					}
 					@if (@Model.Select(x => x.Order.IsPaid != true).FirstOrDefault())
 					{
+						<br />
 						<button onclick="confirmPay(this)" data-url="/Orders/ConfirmOrderPaid/@Model.Select(x => x.OrderId).FirstOrDefault()" class="btn btn-sm btn-success">
 							<i class="fas fa-dollar"></i> Ödeme Kaydı Tamamla
 						</button>

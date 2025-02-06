@@ -139,8 +139,8 @@
                             let barcodeImageUrl = variant.BarcodeImage ? `/uploads/barcodes/${variant.BarcodeImage}` : "/images/no-image.png";
 
                             variantList.append(`<tr>
-                            <td><img src="${qrCodeImageUrl}" width="70" height="70" alt="QR Code" class="zoom-image"></td>
-                            <td><img src="${barcodeImageUrl}" width="120" height="70" alt="Barcode" class="zoom-image"></td>
+                            <td><img src="${qrCodeImageUrl}" width="30" height="30" alt="QR Code" class="zoom-image"></td>
+                            <td><img src="${barcodeImageUrl}" width="30" height="30" alt="Barcode" class="zoom-image"></td>
                             <td>${variant.Code}</td>
                             <td>${variant.Size}</td>
                             <td>${variant.Color}</td>

@@ -31,7 +31,9 @@
 					<tbody>
 						@foreach (var item in Model)
 						{
-							var firstImage = item.Product.ProductImages.Where(x => x.Showcase != false && x.ProductId == item.ProductId).FirstOrDefault();
+							var firstImage = item.Product.ProductImages.FirstOrDefault(x => x.Showcase == true);
+							var variant = item.Product.ProductVariants.FirstOrDefault(v => v.Id == item.ProductVariantId); // ✅ Doğru varyantı al
+
 							<tr>
 								<td>
 									@if (firstImage != null)
@@ -39,17 +41,11 @@
 										<img src="~/uploads/productimages/@firstImage.ImageUrl" width="40" height="40">
 									}
 								</td>
-								<td>  @item.Product.Name </td>
-								<td>
-									@(item.Product.ProductVariants.FirstOrDefault()?.Code ?? "Bilinmiyor")
-								</td>
-								<td>  @item.Product.SubCategory.Name  </td>
-								<td>
-									@(item.Product.ProductVariants.FirstOrDefault()?.Color ?? "Bilinmiyor")
-								</td>
-								<td>
-									@(item.Product.ProductVariants.FirstOrDefault()?.Size ?? "Bilinmiyor")
-								</td>
+								<td>@item.Product.Name</td>
+								<td>@(variant?.Code ?? "Bilinmiyor")</td>  <!-- ✅ Doğru varyant kodu -->
+								<td>@item.Product.SubCategory.Name</td>
+								<td>@(variant?.Color ?? "Bilinmiyor")</td>  <!-- ✅ Doğru varyant rengi -->
+								<td>@(variant?.Size ?? "Bilinmiyor")</td>  <!-- ✅ Doğru varyant bedeni -->
 								<td>
 									@if (item.Quantity < 15)
 									{
@@ -57,7 +53,7 @@
 									}
 									else if (item.Quantity > 50)
 									{
-										<button class="btn btn-sm btn-success"> @item.Quantity </button> <!-- 50'den fazla, hiçbir şey gösterme -->
+										<button class="btn btn-sm btn-success"> @item.Quantity </button> <!-- 50'den fazla -->
 									}
 									else
 									{
@@ -67,6 +63,7 @@
 							</tr>
 						}
 					</tbody>
+
 				</table>
 			</div>
 		}

@@ -34,21 +34,25 @@ namespace Shift_System_UI.Controllers
             return View();
         }
 
-        //mağazam stoğumdaki ürünler
         [HttpGet]
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> MyProductsOfStore()
         {
             var _Userid = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            var _data = await _DbContext.ProductStockOfStores
-        .Include(x => x.Store).Include(x => x.Product).ThenInclude(x => x.ProductImages)
-        .Include(x => x.Product).ThenInclude(x => x.SubCategory).Include(x => x.Product)
-            .ThenInclude(x => x.ProductVariants) // Product -> ProductVariants bağlantısı
-        .ToListAsync();
-            var _result = _data.Where(x => x.Store.UserId == _Userid);
-            return View(_result);
-        }
 
+            var _data = await _DbContext.ProductStockOfStores
+                .Where(x => x.Store.UserId == _Userid) // ✅ Doğrudan DB'de filtreleme yap
+                .Include(x => x.Store)
+                .Include(x => x.Product)
+                    .ThenInclude(x => x.ProductImages)
+                .Include(x => x.Product)
+                    .ThenInclude(x => x.SubCategory)
+                .Include(x => x.Product)
+                    .ThenInclude(x => x.ProductVariants)
+                .ToListAsync();
+
+            return View(_data);
+        }
 
 
 
