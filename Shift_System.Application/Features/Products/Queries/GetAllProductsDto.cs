@@ -13,6 +13,7 @@ namespace Shift_System.Application.Features.Products.Queries
     public class ProductVariantDto
     {
         public Guid Id { get; set; }
+        public string Code { get; set; }
         public string Size { get; set; }
         public string Color { get; set; }
         public int? Stock { get; set; }
@@ -57,6 +58,7 @@ namespace Shift_System.Application.Features.Products.Queries
                     .Select(pv => new ProductVariantDto
                     {
                         Id = pv.Id,
+                        Code= pv.Code,
                         Size = pv.Size,
                         Color = pv.Color,
                         Stock = pv.Stock,

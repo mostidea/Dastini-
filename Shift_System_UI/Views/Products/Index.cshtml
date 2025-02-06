@@ -1,31 +1,8 @@
 ﻿@using Shift_System.Application.Features.Products.Queries
 @using Shift_System.Domain.Entities.Tables
 @model IEnumerable<GetAllProductsDto>
-@using Shift_System.Domain.Entities.Tables
-@using Microsoft.AspNetCore.Identity
 @using Shift_System.Shared.Helpers
-@inject SignInManager<AppUser> SignInManager
-@inject UserManager<AppUser> UserManager
 
-@{
-	var user = await UserManager.GetUserAsync(User);
-	string fullname = "";
-	string usermail = "";
-	string picturepath = "";
-	List<string> roles = new List<string>();
-	bool isSuperAdmin = false;
-	bool isAdmin = false;
-
-	if (user != null)
-	{
-		fullname = user.FullName;
-		usermail = user.Email;
-		picturepath = user.Picture;
-		roles = (await UserManager.GetRolesAsync(user)).ToList();
-		isAdmin = roles.Contains("Admin");
-		isSuperAdmin = roles.Contains("SuperAdmin");
-	}
-}
 
 <div class="modal fade" id="qrBarCodeModal" tabindex="-1" aria-labelledby="qrCodeModalLabel" aria-hidden="true">
 	<div class="modal-dialog modal-sm modal-dialog-centered">
@@ -41,130 +18,6 @@
 	</div>
 </div>
 
-<!-- Ürün Ekleme Modal -->
-<div class="modal fade" id="addProductModal" tabindex="-1" role="dialog" aria-labelledby="addProductModalLabel" aria-hidden="true">
-	<div class="modal-dialog modal-dialog-centered modal-lg" role="document">
-		<div class="modal-content">
-			<div class="modal-body p-0">
-				<div class="card mb-0">
-					<div class="card-header text-left">
-						<h3 class="fw-bolder"> <i class="fas fa-box-open"></i> @StaticValueHelpers.ProductAdd   </h3>
-					</div>
-					<div class="card-body">
-						<form id="addProductForm" method="post" enctype="multipart/form-data">
-							<div class="row">
-								<!-- Ürün Adı -->
-								<div class="col-md-6 mb-3">
-									<label for="productName" class="form-label">Ürün Adı</label>
-									<input type="text" class="form-control" id="productName" name="Name" required>
-								</div>
-								<!-- Fiyat -->
-								<div class="col-md-6 mb-3">
-									<label for="productSubCategory" class="form-label">Alt Kategori</label>
-									<select class="form-select" id="productSubCategory" name="SubCategoryId" required>
-										@foreach (var subCategory in ViewBag.SubCategoryList)
-										{
-											<option value="@subCategory.Id">@subCategory.Name</option>
-										}
-									</select>
-								</div>
-							</div>
-
-							<div class="row">
-								<div class="col-md-12 mb-3">
-									<label for="productImages" class="form-label"> @StaticValueHelpers.Images </label>
-									<input type="file" class="form-control" id="productImages" required name="ImageUrls" multiple>
-								</div>
-							</div>
-							<div class="row">
-								<div class="col-md-12 mb-3">
-									<label for="productDescription" class="form-label"> @StaticValueHelpers.Description </label>
-									<textarea class="form-control" id="productDescription" required name="Description" rows="3" placeholder="Ürün açıklamasını buraya yazın..."></textarea>
-								</div>
-							</div>
-
-							<div class="row">
-								<div class="mb-3">
-									<label for="productVariants" class="form-label"> Ürün Seçenekleri </label> <hr />
-								 
-									<div id="variantContainer">
-										<div class="variantRow row mb-2">
-											<div class="col-md-3">
-												<input type="text" class="form-control" name="Variants[0].Size" required placeholder="Beden">
-											</div>
-											<div class="col-md-3">
-												<input type="text" class="form-control" name="Variants[0].Color" required placeholder="Renk">
-											</div>
-											<div class="col-md-3">
-												<input type="number" class="form-control" name="Variants[0].Stock" required placeholder="Stok">
-											</div>
-											<div class="col-md-3">
-												<input type="number" class="form-control" name="Variants[0].Price" required placeholder="Fiyat (TL)" step="0.01">
-											</div>
-										</div>
-									</div>
-									<button type="button" class="btn btn-success btn-sm mt-2" id="addVariantBtn">
-										<i class="fas fa-plus"></i> Varyant Ekle
-									</button>
-								</div>
-							</div>
-
-							<div class="text-center">
-								<button type="submit" class="btn btn-info "> <i class="fa fa-check"></i> @StaticValueHelpers.Save </button>
-							</div>
-						</form>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-</div>
-
-<div class="modal fade" id="productEditModal" tabindex="-1" role="dialog" aria-labelledby="productEditModalLabel" aria-hidden="true">
-	<div class="modal-dialog modal-dialog-centered modal-lg" role="document">
-		<div class="modal-content">
-			<div class="modal-header">
-				<h5 class="modal-title" id="productEditModalLabel">  @StaticValueHelpers.ProductUpdate  </h5>
-				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-			</div>
-			<div class="modal-body">
-				<form id="productEditForm">
-					<div class="mb-3">
-						<label for="productName" class="form-label">Ürün Adı</label>
-						<input type="text" class="form-control" id="productName" name="productName" required>
-					</div>
-					<div class="mb-3">
-						<label for="productStock" class="form-label">Stok</label>
-						<input type="number" class="form-control" id="productStock" name="productStock" required>
-					</div>
-					<div class="mb-3">
-						<label for="productPrice" class="form-label">Fiyat</label>
-						<input type="text" class="form-control" id="productPrice" name="productPrice" required>
-					</div>
-					<div class="mb-3">
-						<label for="productStatus" class="form-label">Durum</label>
-						<select class="form-select" id="productStatus" name="productStatus">
-							<option value="true">Aktif</option>
-							<option value="false">Pasif</option>
-						</select>
-					</div>
-					<div class="mb-3">
-						<label for="productDescription" class="form-label">Açıklama</label>
-						<textarea class="form-control" id="productDescription" name="productDescription" rows="3"></textarea>
-					</div>
-					<div class="mb-3">
-						<label for="productImages" class="form-label">Görseller</label>
-						<div id="productImages" class="d-flex flex-wrap gap-2">
-						</div>
-					</div>
-					<div class="text-end">
-						<button type="submit" class="btn btn-info"> @StaticValueHelpers.Update </button>
-					</div>
-				</form>
-			</div>
-		</div>
-	</div>
-</div>
 
 <div class="card shadow-lg rounded-4">
 	<div class="card-header d-flex justify-content-between align-items-center">
@@ -174,24 +27,21 @@
 
 		<div class="row g-3 mb-4">
 			<div class="col-md-6">
-				<button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#addProductModal">
-					<i class="fas fa-plus-circle"></i> @StaticValueHelpers.ProductAdd
-				</button>
-				<button class="btn btn-secondary">
-					<i class="fas fa-file-alt"></i> Excel' den Ürün Ekle
-				</button>
+
+				<a href="/Products/NewProduct/" class="btn btn-info">
+					<i class="fas fa-plus-circle"></i> Ürün Ekle
+				</a>
+
 			</div>
 
 			<div class="table-responsive">
 				<table class="table dataTable" id="datatable_2">
 					<thead>
 						<tr>
-							@* <th>QR Kod</th> *@
-							@* <th>Barkod</th> *@
+
 							<th>Vitrin Görseli</th>
 							<th>Ürün Adı</th>
-							<th>Ürün Kodu</th>
-							<th>İşlemler</th>
+												<th>İşlemler</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -199,48 +49,36 @@
 						{
 							@foreach (var product in Model)
 							{
-								<tr>
-								@* 	<td>
-										<button type="button" class="btn btn-link p-0 hover-zoom" data-bs-toggle="modal" data-bs-target="#qrBarCodeModal" onclick="showQRandBarcode('@product.QRCodeImage')" >
-											<div style="width: 25px; height: 25px; background-size: cover; background-image: url('@product.QRCodeImage');"></div>
-										</button>
-									</td>
-									<td>
-										<button type="button" class="btn btn-link p-0 hover-zoom" data-bs-toggle="modal" data-bs-target="#qrBarCodeModal" onclick="showQRandBarcode('@product.BarcodeImage')">
-											<div style="width: 25px; height: 25px; background-size: cover; background-image: url('@product.BarcodeImage');"></div>
-										</button>
-									</td> *@
-									<td>
+										<tr>
+
+											<td>
 										@if (product.ProductImages.Any())
 										{
 											@foreach (var imageUrl in product.ProductImages.Where(x => x.ShowCase == true))
 											{
-												<img src="@imageUrl.ImageUrl" class="hover-zoom" width="25" height="25" />
+																<img src="@imageUrl.ImageUrl" class="hover-zoom" width="25" height="25" />
 											}
 										}
 										else
 										{
-											<span> @StaticValueHelpers.NoImages  </span>
+														<span> @StaticValueHelpers.NoImages  </span>
 										}
-									</td>
-									<td>@product.Name</td>
-									<td>@product.Code</td>
-									<td>
-										<a type="button" class="btn btn-info btn-sm" href="/Products/DetailsById/@product.Id">
-											<i class="fas fa-edit"></i>
-										</a>
-										<button type="button" class="btn btn-sm btn-danger" onclick="deleteProduct('@product.Id')">
-											<i class="fas fa-trash-alt"></i>
-										</button>
-									</td>
-								</tr>
+											</td>
+											<td>@product.Name</td>
+									 
+											<td>
+												<a type="button" class="btn btn-info btn-sm" href="/Products/DetailsById/@product.Id">
+													<i class="fas fa-edit"></i> Düzenle
+												</a>
+											</td>
+										</tr>
 							}
 						}
 						else
 						{
-							<tr>
-								<td colspan="9" class="text-center">  @Messages.Data_Not_Found_TR </td>
-							</tr>
+								<tr>
+									<td colspan="9" class="text-center">  @Messages.Data_Not_Found_TR </td>
+								</tr>
 						}
 					</tbody>
 				</table>
@@ -252,10 +90,8 @@
 
 
 @section Scripts {
-	<script type="text/javascript">
-		// function showQRandBarcode(imageUrl) {
-		// 	document.getElementById('modalQRBarCodeImage').src = imageUrl;
-		// }
-	</script>
-	<script src="~/js/products/index.js"></script>
+		<script type="text/javascript">
+
+		</script>
+		<script src="~/js/products/index.js"></script>
 }

@@ -1,4 +1,9 @@
-﻿
+﻿<style>
+	.hover-zoom:hover {
+		transform: scale(1.2);
+	}
+</style>
+
 <div class="card shadow-lg rounded-4">
 	<div class="card-header d-flex justify-content-between align-items-center">
 		<h5 class="card-title mb-0"><i class="fas fa-cube"></i> Ana Merkezdeki Ürünler </h5>
@@ -36,24 +41,25 @@
 </div>
 
 <div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="productModalLabel" aria-hidden="true">
-	<div class="modal-dialog modal-lg">
+	<div class="modal-dialog modal-xl">
 		<div class="modal-content">
 			<div class="modal-header">
 				<h5 class="modal-title" id="productModalLabel">Ürün Detayı</h5>
 				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			</div>
 			<div class="modal-body">
-				<img id="productQRCodeImage" class="img-fluid mb-3" src="" width="100" height="100">
-				<img id="productImage" class="img-fluid mb-3" src="" width="100" height="100">
-				<p><strong>Ürün Kodu : </strong> <span id="productCode"></span></p>
+				<!-- 📌 Ürün Görselleri -->
+				<div id="productImagesContainer" class="d-flex flex-row gap-2 mb-3 overflow-auto"></div>
+				@* <p><strong>Ürün Kodu : </strong> <span id="productCode"></span></p> *@
 				<p><strong>Açıklama : </strong> <span id="productDescription"></span></p>
-				@* <p><strong>Fiyat:</strong> <span id="productPrice"></span></p> *@
-				@* <p><strong>Stok:</strong> <span id="productStock"></span></p> *@
 				<h5>Ürün Seçenekleri</h5>
 				<div class="table-responsive">
 					<table class="table">
 						<thead class="table-light">
 							<tr>
+								<th>QR</th>
+								<th>Barkod</th>
+								<th>Ürün Kodu</th>
 								<th>Beden</th>
 								<th>Renk</th>
 								<th>Merkez Stok</th>

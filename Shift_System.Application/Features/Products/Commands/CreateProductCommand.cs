@@ -62,26 +62,28 @@ namespace Shift_System.Application.Features.Products.Commands
             string barcodeFileName = BarcodeHelper.GenerateBarcode(barcodeValue, barcodeFolderPath);
             string qrCodeFileName = QRCodeHelper.GenerateQRCode($"Product: {command.Name}", qrCodeFolderPath);
 
-            string GenerateProductCode(string productName)
+            // 🔹 Varyant için ürün kodu üretme fonksiyonu
+            string GenerateVariantCode(string productName, string size, string color)
             {
                 string consonants = "bcçdfgğhjklmnprsştvyzBCÇDFGĞHJKLMNPRSŞTVYZ";
-                string productCode = new string(productName.Where(c => consonants.Contains(c)).ToArray());
-                if (string.IsNullOrEmpty(productCode))
-                {
-                    productCode = productName.Length > 3 ? productName.Substring(0, 3) : productName;
-                }
-                return productCode.ToUpper() + new Random().Next(100, 999);
-            }
+                string productBase = new string(productName.Where(c => consonants.Contains(c)).ToArray());
 
-            string productCode = GenerateProductCode(command.Name);
+                if (string.IsNullOrEmpty(productBase))
+                {
+                    productBase = productName.Length > 3 ? productName.Substring(0, 3) : productName;
+                }
+
+                // 🔹 Ürün koduna Beden ve Renk ekleyelim
+                string sizePart = !string.IsNullOrEmpty(size) ? size.Substring(0, Math.Min(2, size.Length)).ToUpper() : "XX";
+                string colorPart = !string.IsNullOrEmpty(color) ? color.Substring(0, Math.Min(2, color.Length)).ToUpper() : "XX";
+
+                return $"{productBase.ToUpper()}-{sizePart}{colorPart}-{new Random().Next(100, 999)}";
+            }
 
             // Ürün oluşturma
             var product = new Product
             {
                 Name = command.Name,
-                //Stock = command.Stock,
-                Code = productCode, // Ürün kodu eklendi!
-
                 Description = command.Description,
                 SubCategoryId = command.SubCategoryId,
                 CreatedDate = DateTime.Now,
@@ -100,6 +102,7 @@ namespace Shift_System.Application.Features.Products.Commands
                 string variantBarcodeImage = BarcodeHelper.GenerateBarcode(variantBarcode, barcodeFolderPath);
                 string variantQRCode = $"Product: {command.Name}, Size: {variant.Size}, Color: {variant.Color}";
                 string variantQRCodeImage = QRCodeHelper.GenerateQRCode(variantQRCode, qrCodeFolderPath);
+                string variantCode = GenerateVariantCode(command.Name, variant.Size, variant.Color);
 
                 var productVariant = new ProductVariant
                 {
@@ -108,7 +111,8 @@ namespace Shift_System.Application.Features.Products.Commands
                     Color = variant.Color,
                     Stock = variant.Stock,
                     Price = variant.Price,
-
+                    // 📌 Varyanta özel ÜRÜN KODU, Barkod ve QR kod bilgisi ekle
+                    Code = variantCode,
                     // 📌 Varyanta özel barkod ve QR kod bilgisi ekle
                     Barcode = variantBarcode,
                     BarcodeImage = variantBarcodeImage,

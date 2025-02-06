@@ -7,6 +7,7 @@ namespace Shift_System.Domain.Entities.Tables
         public Guid ProductId { get; set; }  // Ürün ile ilişki
         public Product Product { get; set; }
 
+        public string? Code { get; set; } // Beden (S, M, L, XL, vs.)
         public string? Size { get; set; } // Beden (S, M, L, XL, vs.)
         public string? Color { get; set; } // Renk (Mavi, Kırmızı, Siyah, vs.)
         public int? Stock { get; set; } = 0; // Bu beden ve renk kombinasyonu için stok miktarı

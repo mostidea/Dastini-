@@ -61,6 +61,7 @@ namespace Shift_System.Application.Features.Orders
                 Description = !string.IsNullOrWhiteSpace(command.Description) ? command.Description : null,
                 OrderNumber = orderNumber, // Oluşturulan order number burada atanıyor
                 StoreId = command.StoreId,
+                TotalPriceVatFree = totalPrice,
                 TotalPrice = totalPrice * 1.18m,
             };
             await _unitOfWork.Repository<Order>().AddAsync(order);

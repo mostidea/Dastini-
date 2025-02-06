@@ -88,6 +88,23 @@
         loadProducts(1, $("#search").val());
     });
 
+    $(document).on("click", ".add-variant-to-basket, .add-to-basket", function () {
+        let productId = $(this).data("product-id");
+        let productVariantId = $(this).data("variant-id") || null;
+        let productName = $(this).data("product-name");
+        let productCode = $(this).data("product-code");
+        let size = $(this).data("variant-size");
+        let color = $(this).data("variant-color");
+        let price = parseFloat($(this).data("product-price"));
+
+        // 🔹 Ürün görselini al (ilk gelen görseli kullan)
+        let productImage = $("#productImagesContainer img:first").attr("src") || "/images/no-image.png";
+
+        $.post("/Basket/AddToBasket", { productId, productVariantId, size, color, productName, productCode, price, productImage }, function (response) {
+            Swal.fire("Bilgi", response.message, "info");
+        });
+    });
+
     $(document).on("click", ".view-details", function () {
         let productId = $(this).data("product-id");
         $.ajax({
@@ -97,39 +114,54 @@
             success: function (response) {
                 if (response.success) {
                     $("#productModalLabel").text(response.product.Name + " Detaylar");
-
-                    let imageUrl = response.product.ImageUrl ? `/uploads/productimages/${response.product.ImageUrl}` : "/images/no-image.png";
-                    let QRCodeImage = response.product.ImageUrl ? `/uploads/qrcodes/${response.product.QRCodeImage}` : "/images/no-image.png";
-
-                    $("#productImage").attr("src", imageUrl);
-                    $("#productQRCodeImage").attr("src", QRCodeImage);
-
-                    $("#productImage").data("image-url", imageUrl); 
                     $("#productCode").text(response.product.Code);
                     $("#productDescription").text(response.product.Description);
 
+                    // 📌 Ürün görsellerini göster
+                    let imagesContainer = $("#productImagesContainer");
+                    imagesContainer.empty();
+
+                    if (response.images && response.images.length > 0) {
+                        $.each(response.images, function (index, imageUrl) {
+                            let fullUrl = `/uploads/productimages/${imageUrl}`;
+                            imagesContainer.append(`<img src="${fullUrl}" class="img-thumbnail product-image zoom-image" width="100" height="100">`);
+                        });
+                    } else {
+                        imagesContainer.append(`<img src="/images/no-image.png" class="img-thumbnail product-image" width="100" height="100">`);
+                    }
+
+                    // 📌 Ürün varyantlarını göster
                     let variantList = $("#variantList");
                     variantList.empty();
                     if (response.variants.length > 0) {
                         $.each(response.variants, function (index, variant) {
+                            let qrCodeImageUrl = variant.QRCodeImage ? `/uploads/qrcodes/${variant.QRCodeImage}` : "/images/no-image.png";
+                            let barcodeImageUrl = variant.BarcodeImage ? `/uploads/barcodes/${variant.BarcodeImage}` : "/images/no-image.png";
+
                             variantList.append(`<tr>
-                                <td>${variant.Size}</td>
-                                <td>${variant.Color}</td>
-                                <td>${variant.Stock}</td>
-                                <td>${variant.Price.toFixed(2)} ₺</td>
-                                <td><button class="btn btn-info btn-sm add-variant-to-basket"
+                            <td><img src="${qrCodeImageUrl}" width="70" height="70" alt="QR Code" class="zoom-image"></td>
+                            <td><img src="${barcodeImageUrl}" width="120" height="70" alt="Barcode" class="zoom-image"></td>
+                            <td>${variant.Code}</td>
+                            <td>${variant.Size}</td>
+                            <td>${variant.Color}</td>
+                            <td>${variant.Stock}</td>
+                            <td>${variant.Price.toFixed(2)} ₺</td>
+                            <td>
+                                <button class="btn btn-info btn-sm add-variant-to-basket"
                                     data-product-id="${response.product.Id}"
                                     data-variant-id="${variant.Id}"
                                     data-variant-size="${variant.Size}"
                                     data-variant-color="${variant.Color}"
                                     data-product-name="${response.product.Name}"
                                     data-product-code="${response.product.Code}"
-                                    data-product-price="${variant.Price}" >
-                                    Sepete Ekle  <i class="fas fa-shopping-bag"></i>   </button></td>
-                            </tr>`);
+                                    data-product-price="${variant.Price}">
+                                    Sepete Ekle  <i class="fas fa-shopping-bag"></i>
+                                </button>
+                            </td>
+                        </tr>`);
                         });
                     } else {
-                        variantList.append(`<tr><td colspan="5" class="text-center">Bu ürüne ait varyant bulunmamaktadır.</td></tr>`);
+                        variantList.append(`<tr><td colspan="7" class="text-center">Bu ürüne ait varyant bulunmamaktadır.</td></tr>`);
                     }
 
                     $("#productModal").modal("show");
@@ -140,22 +172,22 @@
         });
     });
 
-    $(document).on("click", ".add-variant-to-basket, .add-to-basket", function () {
-        let productId = $(this).data("product-id");
-        let productVariantId = $(this).data("variant-id") || null;
-        let productName = $(this).data("product-name");
-        let productCode = $(this).data("product-code");
-        let size = $(this).data("variant-size");
-        let color = $(this).data("variant-color");
-        let price = parseFloat($(this).data("product-price"));
-        //let imageUrl = $("#productImage").attr("src") || "/images/no-image.png";
-        //let imageUrl = $("#productImage").data("image-url") || "/images/no-image.png";
-        let productImage = $("#productImage").attr("src") || "/images/no-image.png";
+    // 🖼️ Ürün, QR ve Barkod üzerine gelince büyütme efekti ekleyelim
+    $(document).on("mouseenter", ".zoom-image", function () {
+        let imageUrl = $(this).attr("src");
 
-        $.post("/Basket/AddToBasket", { productId, productVariantId, size, color, productName, productCode, price, productImage }, function (response) {
-            //alert(response.message);
-            Swal.fire("Bilgi", response.message, "info")
-        });
+        // Önizleme kutusu ekleyelim
+        $("body").append(`
+    <div id="imagePreview" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+        background: white; padding: 10px; border: 2px solid #ddd; box-shadow: 0px 0px 10px rgba(0,0,0,0.5);
+        z-index: 10000;">
+        <img src="${imageUrl}" style="max-width: 300px; max-height: 300px;">
+    </div>`);
+    });
+
+    // 🚀 Fare çıkınca önizlemeyi kapatalım
+    $(document).on("mouseleave", ".zoom-image", function () {
+        $("#imagePreview").remove();
     });
 
 });

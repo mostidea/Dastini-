@@ -28,7 +28,7 @@ namespace Shift_System_UI.Controllers
         [HttpGet]
         public async Task<IActionResult> Index()
         {
-            ViewBag.SubCategoryList = _UnitOfWork.Repository<SubCategory>().Entities.ToList();
+
             var resultData = await _Mediator.Send(new GetAllProductsQuery());
             return View(resultData.Data);
         }
@@ -38,6 +38,14 @@ namespace Shift_System_UI.Controllers
         public async Task<IActionResult> AddProduct([FromForm] CreateProductCommand command)
         {
             return Json(await _Mediator.Send(command));
+        }
+
+        [Authorize(Roles = "SuperAdmin")]
+        [HttpGet]
+        public IActionResult NewProduct()
+        {
+            ViewBag.SubCategoryList = _UnitOfWork.Repository<SubCategory>().Entities.ToList();
+            return View();
         }
 
         [Authorize(Roles = "SuperAdmin")]
@@ -54,6 +62,8 @@ namespace Shift_System_UI.Controllers
         public async Task<IActionResult> AddVariant([FromBody] Shift_System.Application.Features.Products.Queries.ProductVariantDto model)
         {
             var product = await _UnitOfWork.Repository<Product>().Entities.FirstOrDefaultAsync(x => x.Id == model.Id);
+            if (product == null)
+                return NotFound("Ürün bulunamadı.");
 
             // 📌 Klasör yolları
             string barcodeFolderPath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System_UI", "wwwroot", "Uploads", "Barcodes");
@@ -61,6 +71,9 @@ namespace Shift_System_UI.Controllers
 
             Directory.CreateDirectory(barcodeFolderPath);
             Directory.CreateDirectory(qrCodeFolderPath);
+
+            // 🔹 Yeni varyant kodu oluştur
+            string variantCode = GenerateVariantCode(product.Name, model.Size, model.Color);
 
             // 📌 Yeni barkod ve QR kod oluştur
             string variantBarcode = BarcodeHelper.GenerateEAN13Barcode();
@@ -76,6 +89,9 @@ namespace Shift_System_UI.Controllers
                 Stock = model.Stock,
                 Price = model.Price,
 
+                // 🔹 Üretilen varyant kodu eklendi
+                Code = variantCode,
+
                 // 📌 Barkod ve QR kod bilgisi ekleniyor
                 Barcode = variantBarcode,
                 BarcodeImage = variantBarcodeImage,
@@ -88,29 +104,39 @@ namespace Shift_System_UI.Controllers
 
             return Ok(new { succeeded = true, message = Messages.Added_Success_TR });
         }
+        private string GenerateVariantCode(string productName, string size, string color)
+        {
+            string consonants = "bcçdfgğhjklmnprsştvyzBCÇDFGĞHJKLMNPRSŞTVYZ";
+            string productBase = new string(productName.Where(c => consonants.Contains(c)).ToArray());
 
+            if (string.IsNullOrEmpty(productBase))
+            {
+                productBase = productName.Length > 3 ? productName.Substring(0, 3) : productName;
+            }
+
+            // 🔹 Beden ve Renk bilgisini ekleyelim
+            string sizePart = !string.IsNullOrEmpty(size) ? size.Substring(0, Math.Min(2, size.Length)).ToUpper() : "XX";
+            string colorPart = !string.IsNullOrEmpty(color) ? color.Substring(0, Math.Min(2, color.Length)).ToUpper() : "XX";
+
+            return $"{productBase.ToUpper()}-{sizePart}{colorPart}-{new Random().Next(100, 999)}";
+        }
 
         [HttpGet]
         [Authorize(Roles = "SuperAdmin")]
         public async Task<IActionResult> DeleteVariant(Guid id)
         {
             var variant = await _UnitOfWork.Repository<ProductVariant>().Entities.FirstOrDefaultAsync(x => x.Id == id);
-            if (variant == null)
-                return NotFound("Varyant bulunamadı.");
-
             await _UnitOfWork.Repository<ProductVariant>().DeleteAsync(variant);
             await _UnitOfWork.Save(new CancellationToken());
             return Ok(new { succeeded = true, message = Messages.Deleted_Success_TR });
         }
 
-
-
-        [Authorize(Roles = "SuperAdmin")]
-        [HttpGet]
-        public async Task<IActionResult> DeleteProduct(DeleteProductCommand command)
-        {
-            return Json(await _Mediator.Send(command));
-        }
+        //[Authorize(Roles = "SuperAdmin")]
+        //[HttpGet]
+        //public async Task<IActionResult> DeleteProduct(DeleteProductCommand command)
+        //{
+        //    return Json(await _Mediator.Send(command));
+        //}
 
         [Authorize(Roles = "SuperAdmin")]
         [HttpPost]
@@ -138,6 +164,10 @@ namespace Shift_System_UI.Controllers
 
 
 
+
+
+
+
         //burası bayilerin ürünleri görebileceği arayabileceği ve sepete ekleyebileceği kısmım.
         [Authorize(Roles = "Admin")]
         [HttpGet]
@@ -153,18 +183,18 @@ namespace Shift_System_UI.Controllers
             using (var _cnn = DapperContext.CreateConnection())
             {
                 object parameters = new { SearchQuery = $"%{searchQuery}%", Offset = (page - 1) * pageSize, PageSize = pageSize };
-                string[] allowedColumns = { "Name", "Code", "Price", "Stock" };
+                string[] allowedColumns = { "Name", "Price", "Stock" };
                 if (!allowedColumns.Contains(sortColumn))
                 {
                     sortColumn = "Name";
                 }
                 sortOrder = sortOrder.ToLower() == "asc" ? "ASC" : "DESC";
-                string query = $@" SELECT p.Id, p.Name, p.Code, 
+                string query = $@" SELECT p.Id, p.Name,  
                    (SELECT TOP 1 ImageUrl FROM ProductImages pi WHERE pi.ProductId = p.Id AND pi.ShowCase = 1) AS ImageUrl
-            FROM Products p WHERE p.Name LIKE @SearchQuery OR p.Code LIKE @SearchQuery
+            FROM Products p WHERE p.Name LIKE @SearchQuery  
             ORDER BY {sortColumn} {sortOrder}
             OFFSET @Offset ROWS FETCH NEXT @PageSize ROWS ONLY;
-            SELECT COUNT(*) FROM Products p WHERE p.Name LIKE @SearchQuery OR p.Code LIKE @SearchQuery;
+            SELECT COUNT(*) FROM Products p WHERE p.Name LIKE @SearchQuery ;
         ";
                 var multi = await _cnn.QueryMultipleAsync(query, parameters);
                 var products = (await multi.ReadAsync()).ToList();
@@ -172,6 +202,7 @@ namespace Shift_System_UI.Controllers
                 return Json(new { success = true, data = products, totalCount = totalCount });
             }
         }
+
 
         [Authorize(Roles = "Admin")]
         [HttpGet]
@@ -182,19 +213,30 @@ namespace Shift_System_UI.Controllers
                 using (var _cnn = DapperContext.CreateConnection())
                 {
                     string productQuery = @"
-                SELECT p.Id, p.Name , p.QRCodeImage , p.Code,p.Description, (SELECT TOP 1 ImageUrl FROM ProductImages pi WHERE pi.ProductId = p.Id AND pi.ShowCase = 1) AS ImageUrl
+                SELECT p.Id, p.Name, p.Description
                 FROM Products p
                 WHERE p.Id = @ProductId";
+
                     var product = await _cnn.QueryFirstOrDefaultAsync(productQuery, new { ProductId = productId });
                     if (product == null)
                     {
                         return Json(new { success = false, message = "Ürün bulunamadı." });
                     }
+
+                    // 📌 Tüm görselleri getir
+                    string imagesQuery = @"
+                SELECT ImageUrl FROM ProductImages 
+                WHERE ProductId = @ProductId";
+                    var images = await _cnn.QueryAsync<string>(imagesQuery, new { ProductId = productId });
+
+                    // 📌 Ürün varyantlarını getir
                     string variantQuery = @"
-                SELECT Id, Name, Stock,  Price , Size , Color FROM ProductVariants 
+                SELECT Id, Name, QRCodeImage, BarcodeImage, Code , Stock, Price, Size, Color 
+                FROM ProductVariants 
                 WHERE ProductId = @ProductId";
                     var variants = await _cnn.QueryAsync(variantQuery, new { ProductId = productId });
-                    return Json(new { success = true, product = product, variants = variants });
+
+                    return Json(new { success = true, product = product, images = images, variants = variants });
                 }
             }
             catch (Exception ex)

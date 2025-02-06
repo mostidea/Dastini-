@@ -20,7 +20,7 @@
 					<thead class="table-light">
 						<tr>
 							<th>Görsel </th>
-							<th>Ürün </th>
+							<th>Ürün Adı </th>
 							<th>Ürün Kodu </th>
 							<th>Kategori </th>
 							<th>Renk </th>
@@ -40,9 +40,10 @@
 									}
 								</td>
 								<td>  @item.Product.Name </td>
-								<td>  @item.Product.Code </td>
+								<td>
+									@(item.Product.ProductVariants.FirstOrDefault()?.Code ?? "Bilinmiyor")
+								</td>
 								<td>  @item.Product.SubCategory.Name  </td>
-
 								<td>
 									@(item.Product.ProductVariants.FirstOrDefault()?.Color ?? "Bilinmiyor")
 								</td>

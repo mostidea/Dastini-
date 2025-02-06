@@ -80,51 +80,6 @@ $(document).ready(function () {
 });
 
 
-function deleteProduct(id) {
-    swal({
-        title: "Onayla",
-        text: "Bu kaydı silmek istediğinizden emin misiniz?",
-        icon: "warning",
-        buttons: ["İptal", "Evet, Sil"],
-        dangerMode: true
-    }).then((isConfirmed) => {
-        if (isConfirmed) {
-            $.ajax({
-                url: `/Products/DeleteProduct?id=${id}`, // id route parametresi olarak gönderiliyor
-                type: 'get',
-                contentType: 'application/json',
-                success: function (data) {
-                    if (data.succeeded) {
-                        swal({
-                            title: "Başarılı!",
-                            text: data.message,
-                            icon: "success",
-                            button: "Tamam"
-                        }).then(() => {
-                            window.location.reload(); // Sayfayı yenile
-                        });
-                    } else {
-                        swal({
-                            title: "Hata!",
-                            text: data.message,
-                            icon: "error",
-                            button: "Tamam"
-                        });
-                    }
-                },
-                error: function (data) {
-                    swal({
-                        title: "Hata!",
-                        text: data.message,
-                        icon: "error",
-                        button: "Tamam"
-                    });
-                }
-            });
-        }
-    });
-}
-
 function deleteImage(button) {
     const url = button.getAttribute("data-url");
 
