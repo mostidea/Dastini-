@@ -8,6 +8,21 @@
 	}
 </style>
 
+<div class="modal fade" id="qrBarCodeModal" tabindex="-1" aria-labelledby="qrCodeModalLabel" aria-hidden="true">
+	<div class="modal-dialog modal-sm modal-dialog-centered">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="qrCodeModalLabel">QR / Barkod</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+			</div>
+			<div class="modal-body text-center">
+				<img id="modalQRBarCodeImage" src="" alt="QR veya Barkod" style="max-width: 100%; height: auto;" />
+			</div>
+		</div>
+	</div>
+</div>
+
+
 @if (Model != null)
 {
 	<div class="card shadow-lg rounded-4">
@@ -159,6 +174,8 @@
 							<table class="table mb-0 table-hover">
 								<thead class="table-light">
 									<tr>
+										<th>QR Code</th>
+										<th>Barcode</th>
 										<th>Beden</th>
 										<th>Renk</th>
 										<th>Stok</th>
@@ -172,6 +189,28 @@
 										@foreach (var variant in Model.ProductVariants)
 										{
 											<tr>
+												<td>
+													@if (!string.IsNullOrEmpty(variant.QRCodeImage))
+													{
+														<button type="button" class="btn btn-link p-0 hover-zoom"
+																data-bs-toggle="modal"
+																data-bs-target="#qrBarCodeModal"
+																onclick="showQRandBarcode('@variant.QRCodeImage')">
+															<div style="width: 25px; height: 25px; background-size: cover; background-image: url('@variant.QRCodeImage');"></div>
+														</button>
+													}
+												</td>
+												<td>
+													@if (!string.IsNullOrEmpty(variant.BarcodeImage))
+													{
+														<button type="button" class="btn btn-link p-0 hover-zoom"
+																data-bs-toggle="modal"
+																data-bs-target="#qrBarCodeModal"
+																onclick="showQRandBarcode('@variant.BarcodeImage')">
+															<div style="width: 25px; height: 25px; background-size: cover; background-image: url('@variant.BarcodeImage');"></div>
+														</button>
+													}
+												</td>
 												<td>@variant.Size</td>
 												<td>@variant.Color</td>
 												<td>@variant.Stock</td>
@@ -187,12 +226,13 @@
 									else
 									{
 										<tr>
-											<td colspan="5" class="text-center"> Ürün Seçeneği Bulunamadı </td>
+											<td colspan="7" class="text-center"> Ürün Seçeneği Bulunamadı </td>
 										</tr>
 									}
 								</tbody>
 							</table>
 						</div>
+
 					</div>
 				</div>
 			</div>
@@ -206,5 +246,14 @@ else
 }
 
 @section Scripts {
-	<script src="~/js/products/index.js"></script>
+
+	<script type="text/javascript">
+
+				function showQRandBarcode(imageUrl) {
+			document.getElementById("modalQRBarCodeImage").src = imageUrl;
+		}
+	</script>
+
+	<script src="~/js/products/index.js"> </script>
+
 }

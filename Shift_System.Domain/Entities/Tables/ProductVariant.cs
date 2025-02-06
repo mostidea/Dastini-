@@ -12,6 +12,13 @@ namespace Shift_System.Domain.Entities.Tables
         public int? Stock { get; set; } = 0; // Bu beden ve renk kombinasyonu için stok miktarı
         public float Price { get; set; } // Fiyat (Eğer her varyant için fiyat farklı olabilir)
 
+        // 📌 Her varyantın kendi barkodu ve QR kodu olacak
+        public string Barcode { get; set; } = string.Empty;
+        public string BarcodeImage { get; set; } = string.Empty;
+
+        public string QRCode { get; set; } = string.Empty;
+        public string QRCodeImage { get; set; } = string.Empty;
+
         public ICollection<OrderDetail> OrderDetails { get; set; } = new List<OrderDetail>();
         public ICollection<ProductStockOfStore> ProductStockOfStores { get; set; } = new List<ProductStockOfStore>();
 

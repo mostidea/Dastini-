@@ -48,7 +48,6 @@ namespace Shift_System_UI.Controllers
             return View(_result.Data?.FirstOrDefault());
         }
 
-
         [HttpPost]
         [Authorize(Roles = "SuperAdmin")]
         public async Task<IActionResult> AddVariant([FromBody] Shift_System.Application.Features.Products.Queries.ProductVariantDto model)

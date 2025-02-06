@@ -52,15 +52,15 @@ namespace Shift_System.Application.Features.Products.Commands
                 return Result<Guid>.Failure(Messages.Data_Already_Exists);
             }
 
-            var barcodeFolderPath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System_UI", "wwwroot", "Uploads", "Barcodes");
-            var qrCodeFolderPath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System_UI", "wwwroot", "Uploads", "QRCodes");
+            string barcodeFolderPath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System_UI", "wwwroot", "Uploads", "Barcodes");
+            string qrCodeFolderPath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System_UI", "wwwroot", "Uploads", "QRCodes");
 
             Directory.CreateDirectory(barcodeFolderPath);
             Directory.CreateDirectory(qrCodeFolderPath);
 
-            // Barkod ve QR kod dosyalarını oluştur
-            //var barcodeFileName = BarcodeHelper.GenerateBarcode($"Product: {command.Name}, Price: {command.Price}", barcodeFolderPath);
-            var qrCodeFileName = QRCodeHelper.GenerateQRCode($"Product: {command.Name}", qrCodeFolderPath);
+            string barcodeValue = BarcodeHelper.GenerateEAN13Barcode();
+            string barcodeFileName = BarcodeHelper.GenerateBarcode(barcodeValue, barcodeFolderPath);
+            string qrCodeFileName = QRCodeHelper.GenerateQRCode($"Product: {command.Name}", qrCodeFolderPath);
 
             string GenerateProductCode(string productName)
             {
@@ -85,8 +85,7 @@ namespace Shift_System.Application.Features.Products.Commands
                 Description = command.Description,
                 SubCategoryId = command.SubCategoryId,
                 CreatedDate = DateTime.Now,
-                //BarcodeImage = barcodeFileName,
-                QRCodeImage = qrCodeFileName // Veritabanına yalnızca dosya
+
             };
             await _unitOfWork.Repository<Product>().AddAsync(product);
 
@@ -95,14 +94,29 @@ namespace Shift_System.Application.Features.Products.Commands
             //{
             foreach (var variant in command.Variants)
             {
+
+                // 📌 Her varyant için ayrı barkod ve QR kod oluştur
+                string variantBarcode = BarcodeHelper.GenerateEAN13Barcode();
+                string variantBarcodeImage = BarcodeHelper.GenerateBarcode(variantBarcode, barcodeFolderPath);
+                string variantQRCode = $"Product: {command.Name}, Size: {variant.Size}, Color: {variant.Color}";
+                string variantQRCodeImage = QRCodeHelper.GenerateQRCode(variantQRCode, qrCodeFolderPath);
+
                 var productVariant = new ProductVariant
                 {
                     ProductId = product.Id,
                     Size = variant.Size,
                     Color = variant.Color,
                     Stock = variant.Stock,
-                    Price = variant.Price
+                    Price = variant.Price,
+
+                    // 📌 Varyanta özel barkod ve QR kod bilgisi ekle
+                    Barcode = variantBarcode,
+                    BarcodeImage = variantBarcodeImage,
+
+                    QRCode = variantQRCode,
+                    QRCodeImage = variantQRCodeImage
                 };
+
                 await _unitOfWork.Repository<ProductVariant>().AddAsync(productVariant);
             }
             //}
@@ -141,8 +155,10 @@ namespace Shift_System.Application.Features.Products.Commands
                             await imageFile.CopyToAsync(stream, cancellationToken);
                         }
 
+                        bool isShowcase = command.ImageUrls.Count == 1;
                         var productImage = new ProductImage
                         {
+                            Showcase = isShowcase, // Showcase yalnızca bir resim varsa true olacak
                             ProductId = product.Id,
                             ImageUrl = uniqueFileName,
                             CreatedDate = DateTime.Now

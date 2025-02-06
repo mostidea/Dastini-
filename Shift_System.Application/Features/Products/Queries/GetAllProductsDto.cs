@@ -17,7 +17,11 @@ namespace Shift_System.Application.Features.Products.Queries
         public string Color { get; set; }
         public int? Stock { get; set; }
         public float Price { get; set; }
+
+        public string? BarcodeImage { get; set; } // ✅ Barkod görsel yolu
+        public string? QRCodeImage { get; set; } // ✅ QR kod görsel yolu
     }
+
     public class GetAllProductsDto : IMapFrom<Product>
     {
         public string? Name { get; set; }
@@ -56,18 +60,20 @@ namespace Shift_System.Application.Features.Products.Queries
                         Size = pv.Size,
                         Color = pv.Color,
                         Stock = pv.Stock,
-                        Price = pv.Price
+                        Price = pv.Price,
+                        BarcodeImage = string.IsNullOrEmpty(pv.BarcodeImage) ? null : $"/Uploads/Barcodes/{pv.BarcodeImage}",
+                        QRCodeImage = string.IsNullOrEmpty(pv.QRCodeImage) ? null : $"/Uploads/QRCodes/{pv.QRCodeImage}"
                     })
-            ))
-                .ForMember(dest => dest.QRCodeImage, opt => opt.MapFrom(src =>
-                    string.IsNullOrEmpty(src.QRCodeImage)
-                        ? null
-                        : $"/Uploads/QRCodes/{src.QRCodeImage}" // QR kod dosya yolunu ayarla
-                )).ForMember(dest => dest.BarcodeImage, opt => opt.MapFrom(src =>
-                    string.IsNullOrEmpty(src.BarcodeImage)
-                        ? null
-                        : $"/Uploads/Barcodes/{src.BarcodeImage}" // BarcodeImage dosya yolunu ayarla
-                ));
+            ));
+            //.ForMember(dest => dest.QRCodeImage, opt => opt.MapFrom(src =>
+            //    string.IsNullOrEmpty(src.QRCodeImage)
+            //        ? null
+            //        : $"/Uploads/QRCodes/{src.QRCodeImage}" // QR kod dosya yolunu ayarla
+            //)).ForMember(dest => dest.BarcodeImage, opt => opt.MapFrom(src =>
+            //    string.IsNullOrEmpty(src.BarcodeImage)
+            //        ? null
+            //        : $"/Uploads/Barcodes/{src.BarcodeImage}" // BarcodeImage dosya yolunu ayarla
+            //));
         }
     }
 }
