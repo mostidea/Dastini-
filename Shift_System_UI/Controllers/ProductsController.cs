@@ -168,6 +168,7 @@ namespace Shift_System_UI.Controllers
 
 
 
+
         //burası bayilerin ürünleri görebileceği arayabileceği ve sepete ekleyebileceği kısmım.
         [Authorize(Roles = "Admin")]
         [HttpGet]
@@ -176,29 +177,48 @@ namespace Shift_System_UI.Controllers
             return View();
         }
 
+
         [Authorize(Roles = "Admin")]
         [HttpGet]
         public async Task<JsonResult> GetProducts(string searchQuery = "", int page = 1, int pageSize = 1, string sortColumn = "Name", string sortOrder = "asc")
         {
             using (var _cnn = DapperContext.CreateConnection())
             {
-                object parameters = new { SearchQuery = $"%{searchQuery}%", Offset = (page - 1) * pageSize, PageSize = pageSize };
+                object parameters = new
+                {
+                    SearchQuery = $"%{searchQuery}%",
+                    Offset = (page - 1) * pageSize,
+                    PageSize = pageSize
+                };
+
                 string[] allowedColumns = { "Name", "Price", "Stock" };
                 if (!allowedColumns.Contains(sortColumn))
                 {
                     sortColumn = "Name";
                 }
                 sortOrder = sortOrder.ToLower() == "asc" ? "ASC" : "DESC";
-                string query = $@" SELECT p.Id, p.Name,  
-                   (SELECT TOP 1 ImageUrl FROM ProductImages pi WHERE pi.ProductId = p.Id AND pi.ShowCase = 1) AS ImageUrl
-            FROM Products p WHERE p.Name LIKE @SearchQuery  
+
+                string query = $@"
+            WITH FilteredProducts AS (
+                SELECT DISTINCT p.Id, p.Name, 
+                    (SELECT TOP 1 ImageUrl FROM ProductImages pi WHERE pi.ProductId = p.Id AND pi.ShowCase = 1) AS ImageUrl
+                FROM Products p
+                LEFT JOIN ProductVariants pv ON pv.ProductId = p.Id
+                WHERE p.Name LIKE @SearchQuery OR pv.Code LIKE @SearchQuery
+            )
+            SELECT * FROM FilteredProducts 
             ORDER BY {sortColumn} {sortOrder}
             OFFSET @Offset ROWS FETCH NEXT @PageSize ROWS ONLY;
-            SELECT COUNT(*) FROM Products p WHERE p.Name LIKE @SearchQuery ;
+
+            SELECT COUNT(*) FROM Products p
+            LEFT JOIN ProductVariants pv ON pv.ProductId = p.Id
+            WHERE p.Name LIKE @SearchQuery OR pv.Code LIKE @SearchQuery;
         ";
+
                 var multi = await _cnn.QueryMultipleAsync(query, parameters);
                 var products = (await multi.ReadAsync()).ToList();
                 int totalCount = await multi.ReadFirstOrDefaultAsync<int>();
+
                 return Json(new { success = true, data = products, totalCount = totalCount });
             }
         }
