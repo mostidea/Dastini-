@@ -4,6 +4,7 @@ using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Shift_System.Application.Extensions;
 using Shift_System.Application.Features.Products.Commands;
 using Shift_System.Application.Features.Products.Queries;
 using Shift_System.Application.Repositories;
@@ -53,8 +54,19 @@ namespace Shift_System_UI.Controllers
         public async Task<IActionResult> AddVariant([FromBody] Shift_System.Application.Features.Products.Queries.ProductVariantDto model)
         {
             var product = await _UnitOfWork.Repository<Product>().Entities.FirstOrDefaultAsync(x => x.Id == model.Id);
-            if (product == null)
-                return NotFound("Ürün bulunamadı.");
+
+            // 📌 Klasör yolları
+            string barcodeFolderPath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System_UI", "wwwroot", "Uploads", "Barcodes");
+            string qrCodeFolderPath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System_UI", "wwwroot", "Uploads", "QRCodes");
+
+            Directory.CreateDirectory(barcodeFolderPath);
+            Directory.CreateDirectory(qrCodeFolderPath);
+
+            // 📌 Yeni barkod ve QR kod oluştur
+            string variantBarcode = BarcodeHelper.GenerateEAN13Barcode();
+            string variantBarcodeImage = BarcodeHelper.GenerateBarcode(variantBarcode, barcodeFolderPath);
+            string variantQRCode = $"Product: {product.Name}, Size: {model.Size}, Color: {model.Color}";
+            string variantQRCodeImage = QRCodeHelper.GenerateQRCode(variantQRCode, qrCodeFolderPath);
 
             var variant = new ProductVariant
             {
@@ -62,13 +74,21 @@ namespace Shift_System_UI.Controllers
                 Size = model.Size,
                 Color = model.Color,
                 Stock = model.Stock,
-                Price = model.Price
+                Price = model.Price,
+
+                // 📌 Barkod ve QR kod bilgisi ekleniyor
+                Barcode = variantBarcode,
+                BarcodeImage = variantBarcodeImage,
+                QRCode = variantQRCode,
+                QRCodeImage = variantQRCodeImage
             };
 
             await _UnitOfWork.Repository<ProductVariant>().AddAsync(variant);
             await _UnitOfWork.Save(new CancellationToken());
+
             return Ok(new { succeeded = true, message = Messages.Added_Success_TR });
         }
+
 
         [HttpGet]
         [Authorize(Roles = "SuperAdmin")]
