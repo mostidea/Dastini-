@@ -52,15 +52,16 @@ namespace Shift_System_UI.Controllers
             string _UserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             bool isSuperAdmin = User.IsInRole("SuperAdmin");
             var ticket = await _DbContext.Tickets.Include(t => t.AppUser) // Ticket sahibi
-                            .Include(t => t.OperationType).Include(t => t.TicketAnswers) // Ticket cevapları
-                                .ThenInclude(a => a.User) // Yanıtı veren kişi
-                            .FirstOrDefaultAsync(t => t.Id == id);
-            //if (!isSuperAdmin && ticket.UserId != _UserId)
-            //{
-            //    return Forbid();
-            //}
+    .Include(t => t.OperationType).Include(t => t.TicketAnswers) // Ticket cevapları
+        .ThenInclude(a => a.User).FirstOrDefaultAsync(t => t.Id == id);
+            // 🛑 Eğer kullanıcı SuperAdmin değilse, Ticket'in UserId'si ile karşılaştır
+            if (!isSuperAdmin && ticket.UserId != _UserId)
+            {
+                return View();
+            }
             return View(ticket);
         }
+
 
         [HttpPost]
         public async Task<IActionResult> AddTicketAnswer([FromForm] AddTicketAnswerDto answerDto)

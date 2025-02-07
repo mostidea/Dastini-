@@ -66,9 +66,10 @@
             data: JSON.stringify({ id: categoryId, status: status }),
             success: function (response) {
                 if (response.success) {
-                    Swal.fire("Başarılı!", "Kategori durumu güncellendi.", "success");
+                    //Swal.fire("Başarılı!", "Kategori durumu güncellendi.", "success");
+                    Swal.fire("Başarılı!", "Kategori durumu güncellendi.", "success").then(() => location.reload());
                 } else {
-                    Swal.fire("Hata!", "Kategori durumu güncellenemedi.", "error");
+                    Swal.fire("Hata!", response.message, "error").then(() => location.reload());
                 }
             }
         });
@@ -86,9 +87,9 @@
             data: JSON.stringify({ id: subCategoryId, status: status }),
             success: function (response) {
                 if (response.success) {
-                    Swal.fire("Başarılı!", "Alt kategori durumu güncellendi.", "success");
+                    Swal.fire("Başarılı!", "Alt kategori durumu güncellendi.", "success").then(() => location.reload());
                 } else {
-                    Swal.fire("Hata!", "Alt kategori durumu güncellenemedi.", "error");
+                    Swal.fire("Hata!", response.message, "error").then(() => location.reload());
                 }
             }
         });

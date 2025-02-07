@@ -7,166 +7,122 @@
 @inject UserManager<AppUser> UserManager
 
 @{
-	// Giriş yapan kullanıcının kimlik doğrulamasını kontrol edin
-	var user = await UserManager.GetUserAsync(User); // Kullanıcıyı al
-	List<string> roles = new List<string>();
-	bool isSuperAdmin = false;
-	bool isAdmin = false;
-	if (user != null) // Eğer kullanıcı null değilse
-	{
-		roles = (await UserManager.GetRolesAsync(user)).ToList(); // Rolleri al
-		isAdmin = roles.Contains("Admin");
-		isSuperAdmin = roles.Contains("SuperAdmin");
-	}
+    // Giriş yapan kullanıcının kimlik doğrulamasını kontrol edin
+    var user = await UserManager.GetUserAsync(User); // Kullanıcıyı al
+    List<string> roles = new List<string>();
+    bool isSuperAdmin = false;
+    bool isAdmin = false;
+    if (user != null) // Eğer kullanıcı null değilse
+    {
+        roles = (await UserManager.GetRolesAsync(user)).ToList(); // Rolleri al
+        isAdmin = roles.Contains("Admin");
+        isSuperAdmin = roles.Contains("SuperAdmin");
+    }
 }
 
 <div class="card shadow-lg rounded-4">
-	<div class="card-header d-flex justify-content-between align-items-center">
-		<h5 class="card-title mb-0">
-			<i class="fas fa-store"></i> Destek Talepleri
-		</h5>
-	</div>
-	<div class="card-body">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="card-title mb-0">
+            <i class="fas fa-store"></i> Destek Talepleri
+        </h5>
+    </div>
+    <div class="card-body">
 
-		@if (isAdmin)
-		{
-			<div class="col-md-6">
-				<button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#addTicketModal">
-					<i class="fas fa-plus-circle"></i> Talep Oluştur
-				</button>
-			</div> <br />
-		}
+        @if (isAdmin)
+        {
+            <div class="col-md-6">
+                <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#addTicketModal">
+                    <i class="fas fa-plus-circle"></i> Talep Oluştur
+                </button>
+            </div> <br />
+        }
 
-		@if (Model != null && Model.Any())
-		{
-			<div class="table-responsive">
-				<table class="table dataTable" id="datatable_2">
-					<thead>
-						<tr>
-							<th> Talep Numarası </th>
-							<th> Konu </th>
-							<th> Tarih </th>
-							<th> Durum </th>
-							<th> Detay </th>
-						</tr>
-					</thead>
-					<tbody id="ticketTableBody">
-						@foreach (var ticket in Model)
-						{
-							<tr>
-								<td>@ticket.TicketNumber</td>
-								<td>@ticket.Subject</td>
-								<td>@ticket.CreatedDate </td>
-								<td>
-									@if (ticket.UserApproved==true)
-									{
-										<span class="badge bg-success">Talep Kapandı</span>
-									}
-									else
-									{
-										<span class="badge bg-warning">Açık</span>
-									}
-								</td>
-								<td>
-									<a href="/Ticket/Details?ticketId=@ticket.Id" class="btn btn-sm btn-info">
-										<i class="fas fa-eye"></i> Detay
-									</a>
-								</td>
-							</tr>
-						}
-					</tbody>
-				</table>
-			</div>
-		}
-		else
-		{
-			<span style="font-size:medium" class="badge bg-warning">@Messages.Data_Not_Found_TR</span>
-		}
-	</div>
+        @if (Model != null && Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table dataTable" id="datatable_2">
+                    <thead>
+                        <tr>
+                            <th> Talep Numarası </th>
+                            <th> Konu </th>
+                            <th> Tarih </th>
+                            <th> Durum </th>
+                            <th> Detay </th>
+                        </tr>
+                    </thead>
+                    <tbody id="ticketTableBody">
+                        @foreach (var ticket in Model)
+                        {
+                            <tr>
+                                <td>@ticket.TicketNumber</td>
+                                <td>@ticket.Subject</td>
+                                <td>@ticket.CreatedDate </td>
+                                <td>
+                                    @if (ticket.UserApproved == true)
+                                    {
+                                        <button class="btn btn-sm btn-success">Talep Kapandı</button>
+                                    }
+                                    else
+                                    {
+                                        <button class="btn btn-sm btn-warning">Açık</button>
+                                    }
+                                </td>
+                                <td>
+                                    <a href="/Ticket/Details?id=@ticket.Id" class="btn btn-sm btn-info">
+                                        <i class="fas fa-eye"></i> Detay
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <span style="font-size:medium" class="badge bg-warning">@Messages.Data_Not_Found_TR</span>
+        }
+    </div>
 </div>
 
 <!-- Ticket Oluşturma Modalı -->
 <div class="modal fade" id="addTicketModal" tabindex="-1" aria-labelledby="addTicketModalLabel" aria-hidden="true">
-	<div class="modal-dialog modal-lg">
-		<div class="modal-content">
-			<div class="modal-header">
-				<h5 class="modal-title" id="addTicketModalLabel"> Destek Talebi Oluştur</h5>
-				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-			</div>
-			<div class="modal-body">
-				<form id="addTicketForm">
-					
-					<div class="mb-3">
-						<label for="operationTypeId" class="form-label"> Konu </label>
-						<select class="form-control" id="subject" name="subject">
-							<option value="Sipariş">Sipariş</option>
-							<option value="Ödeme">Ödeme</option>
-							<option value="Ürün Sorunları">Ürün Sorunları</option>
-							<option value="Genel Destek">Genel Destek</option>
-						</select>
-					</div>
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addTicketModalLabel"> Destek Talebi Oluştur</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addTicketForm">
 
-					<div class="mb-3">
-						<label for="subject" class="form-label"> Açıklama </label>
-						<textarea rows="5" class="form-control" name="description" required> </textarea>
-					</div>
+                    <div class="mb-3">
+                        <label for="operationTypeId" class="form-label"> Konu </label>
+                        <select class="form-control" id="subject" name="subject">
+                            <option value="Sipariş">Sipariş</option>
+                            <option value="Ödeme">Ödeme</option>
+                            <option value="Ürün Sorunları">Ürün Sorunları</option>
+                            <option value="Genel Destek">Genel Destek</option>
+                        </select>
+                    </div>
 
-					<div class="mb-3">
-						<label for="file" class="form-label">Dosya Ekle</label>
-						<input type="file" class="form-control" id="file" name="File">
-					</div>
-					<button type="submit" class="btn w-100 btn-primary">Gönder</button>
-				</form>
-			</div>
-		</div>
-	</div>
+                    <div class="mb-3">
+                        <label for="subject" class="form-label"> Açıklama </label>
+                        <textarea rows="5" class="form-control" name="description" required> </textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="file" class="form-label">Dosya Ekle</label>
+                        <input type="file" class="form-control" id="file" name="File">
+                    </div>
+                    <button type="submit" class="btn w-100 btn-primary">Gönder</button>
+                </form>
+            </div>
+        </div>
+    </div>
 </div>
 
 @section Scripts {
-	<script type="text/javascript">
-		$(document).ready(function () {
-			$("#addTicketForm").submit(function (e) {
-				e.preventDefault(); // Sayfanın yenilenmesini önle
-
-				var formData = new FormData(this);
-
-				$.ajax({
-					url: "/Ticket/AddTicket", // Controller Action Endpoint
-					type: "POST",
-					data: formData,
-					contentType: false,
-					processData: false,
-					success: function (response) {
-						if (response.success) {
-							Swal.fire({
-								title: "Başarılı!",
-								text: response.message,
-								icon: "success"
-							}).then(() => {
-								location.reload(); // 🔥 Sayfayı yenile
-							});
-
-							// Modalı kapat (sayfa yenilenmeden kapatmak istersen)
-							$("#addTicketModal").modal("hide");
-
-						} else {
-							Swal.fire({
-								title: "Hata!",
-								text: response.message,
-								icon: "error"
-							});
-						}
-					},
-					error: function () {
-						Swal.fire({
-							title: "Hata!",
-							text: "Bir hata oluştu, lütfen tekrar deneyin.",
-							icon: "error"
-						});
-					}
-				});
-			});
-		});
-	</script>
+    <script src="~/js/ticket/index.js"></script>
 }
 

@@ -46,16 +46,11 @@
 					<tr>
 						<th style="width: 20%;">Durum</th>
 						<td style="width: 80%;">
-							@if (Model.UserApproved)
-							{
-								<span class="badge bg-success">Kapandı</span>
-							}
-							else
-							{
-								<span class="badge bg-warning">Açık</span>
-							}
+							<button class="btn btn-sm @(Model.UserApproved ? "btn-success" : "btn-warning")">
+								@(Model.UserApproved ? "Kapandı" : "Açık")
+							</button>
 						</td>
-					</tr>
+											</tr>
 					<tr>
 						<th style="width: 20%;">Mesaj</th>
 						<td style="width: 80%;">@Model.Description</td>

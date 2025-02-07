@@ -80,7 +80,7 @@ namespace Shift_System_UI.Controllers
         public async Task<IActionResult> Notifications()
         {
             var _Userid = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            var _result = await _DbContext.Notifications.Include(x => x.AppUser).Include(x => x.OperationType).Where(x => x.AppUserId == _Userid).ToListAsync();
+            var _result = await _DbContext.Notifications.Include(x => x.AppUser).Include(x => x.OperationType).Where(x => x.AppUserId == _Userid).OrderByDescending(x => x.CreatedDate).ToListAsync();
             return View(_result);
         }
 
@@ -116,6 +116,7 @@ namespace Shift_System_UI.Controllers
             await _DbContext.SaveChangesAsync();
             return Json(new { succeeded = true, message = Messages.Deleted_Success_TR });
         }
+
 
 
 
