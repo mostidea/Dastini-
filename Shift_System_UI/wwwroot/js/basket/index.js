@@ -146,7 +146,10 @@ $(document).ready(function () {
                 }
                 else if (response.succeeded === true) {
                     loadBasket();
+                    $('#description').val("");
+                    updateSummary(0, 0);
                     Swal.fire("Bilgi", response.message, "success");
+                  
                 } else {
                     Swal.fire("Hata", response.message, "error");
                 }

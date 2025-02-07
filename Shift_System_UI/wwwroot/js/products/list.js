@@ -19,8 +19,7 @@
                         let row = `<tr>
                                        <td><img src="${imageUrl}" width="40" height="40" /></td>
                             <td>${product.Name}</td>
-                            <td>${product.Code}</td>
-                                                       <td>
+                                                                                  <td>
                                 <button type="button" class="btn btn-info btn-sm view-details" data-product-id="${product.Id}">
                                     <i class="fas fa-eye"></i> Görüntüle
                                 </button>
@@ -153,7 +152,7 @@
                                     data-variant-size="${variant.Size}"
                                     data-variant-color="${variant.Color}"
                                     data-product-name="${response.product.Name}"
-                                    data-product-code="${response.product.Code}"
+                                    data-product-code="${variant.Code}"
                                     data-product-price="${variant.Price}">
                                     Sepete Ekle  <i class="fas fa-shopping-bag"></i>
                                 </button>
