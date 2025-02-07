@@ -73,6 +73,7 @@ namespace Shift_System.Application.Interfaces
             {
                 Description = _MessageCompare,
                 AppUserId = Guid.Parse(storeOwnerId).ToString(),
+                DataId = _findOrder.Id,
                 OperationTypeId = Guid.Parse("278a2e33-8ba7-465f-a478-08dd4054b2a4"),
             };
 

@@ -1,10 +1,13 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc.Authorization;
+using Microsoft.EntityFrameworkCore;
 using Shift_System.Application;
 using Shift_System.Application.Extensions;
 using Shift_System.Infrastructure.Extensions;
 using Shift_System.Infrastructure.Services;
+using Shift_System.Persistence.Contexts;
 using Shift_System.Persistence.Extensions;
+using Shift_System_UI.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -68,7 +71,10 @@ app.MapHub<NotificationHub>("/notificationHub");
 using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
+    var dbContext = services.GetRequiredService<ApplicationDbContext>();
     await RoleAndUserInitialization.InitializeRolesAndSuperAdminAsync(services, builder.Configuration);
+    await SeedData.SeedDatabaseAsync(dbContext);
+
 }
 
 // Configure the HTTP request pipeline.

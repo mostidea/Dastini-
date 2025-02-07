@@ -92,7 +92,7 @@
         switch (status) {
             case "Sipariş Tamamlandı":
                 return "btn-success";
-            case "Reddedildi":
+            case "Sipariş Reddedildi":
                 return "btn-danger";
             case "Beklemede":
                 return "btn-warning";

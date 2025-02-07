@@ -5,8 +5,6 @@ namespace Shift_System.Domain.Entities.Tables
     public class Product : BaseAuditableEntity
     {
 
-        public int? Discount { get; set; } = 0;
-
         // SubCategory ile ilişki
         public Guid SubCategoryId { get; set; }
         public SubCategory? SubCategory { get; set; }

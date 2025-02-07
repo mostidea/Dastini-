@@ -1,4 +1,6 @@
-﻿using Dapper;
+﻿using System.Diagnostics;
+using System.Security.Claims;
+using Dapper;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Localization;
@@ -11,8 +13,6 @@ using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Persistence.Contexts;
 using Shift_System.Shared.Helpers;
-using System.Diagnostics;
-using System.Security.Claims;
 
 namespace Shift_System_UI.Controllers
 {
@@ -85,6 +85,24 @@ namespace Shift_System_UI.Controllers
         }
 
         [HttpGet]
+        public async Task<IActionResult> ViewDetail(Guid operationTypeId, Guid dataId, Guid notifId)
+        {
+            var _findType = await _DbContext.OperationTypes.FindAsync(operationTypeId);
+            var _findNotifi = await _DbContext.Notifications.FindAsync(notifId);
+            _findNotifi.Status = true;
+            await _DbContext.SaveChangesAsync();
+            if (_findType.Name == "Sipariş Tamamlandı" || _findType.Name == "Sipariş Reddedildi")
+            {
+                return Redirect("/Orders/DetailsById/" + _findNotifi.DataId);
+            }
+            else if (_findType.Name == "Talep Yanıtlandı" || _findType.Name == "Yeni Talep")
+            {
+                return Redirect("/Ticket/Details/" + _findNotifi.DataId);
+            }
+            return Redirect("");
+        }
+
+        [HttpGet]
         public async Task<IActionResult> DeleteNotification(Guid id)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -102,8 +120,6 @@ namespace Shift_System_UI.Controllers
 
 
 
-
-
         [HttpGet]
         public async Task<IActionResult> GetCities()
         {
@@ -115,11 +131,6 @@ namespace Shift_System_UI.Controllers
                 return Json(citiesList);
             }
         }
-
-
-
-
-
 
         [HttpGet]
         public IActionResult Privacy()

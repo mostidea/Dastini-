@@ -137,6 +137,7 @@
 			<div class="col-md-12">
 				<div class="card shadow-lg rounded-4 p-3">
 					<h6 class="fw-bold">Seçenek Ekle</h6>
+
 					<div class="row">
 						<div class="col-md-3 mb-3">
 							<label for="variantSize" class="form-label">Beden</label>
@@ -146,21 +147,21 @@
 							<label for="variantColor" class="form-label">Renk</label>
 							<input type="text" class="form-control" id="variantColor" placeholder="Renk">
 						</div>
-						<div class="col-md-3 mb-3">
+						<div class="col-md-2 mb-3">
 							<label for="variantStock" class="form-label">Stok</label>
 							<input type="number" class="form-control" id="variantStock" placeholder="Stok">
 						</div>
-						<div class="col-md-3 mb-3">
+						<div class="col-md-2 mb-3">
 							<label for="variantPrice" class="form-label">Fiyat</label>
 							<input type="number" class="form-control" id="variantPrice" placeholder="Fiyat" step="0.01">
 						</div>
+						<div class="col-md-2 mb-3 d-flex align-items-end">
+							<button class="btn btn-info w-100" onclick="addVariant('@Model.Id')">
+								<i class="fas fa-plus"></i> Ekle
+							</button>
+						</div>
 					</div>
 
-					<div class="text-center">
-						<button class="btn btn-info" onclick="addVariant('@Model.Id')">
-							<i class="fas fa-plus"></i> Ekle
-						</button>
-					</div>
 				</div>
 			</div>
 

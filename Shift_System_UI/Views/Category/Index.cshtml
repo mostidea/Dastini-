@@ -43,9 +43,9 @@
 			@foreach (var category in Model.Categories)
 			{
 				<div class="col-md-4">
-					<div class="card">
-						<div class="card-header bg-info d-flex justify-content-between align-items-center">
-							<h6>@category.Name</h6>
+					<div class="card shadow-sm border-0">
+						<div class="card-header bg-info d-flex justify-content-between align-items-center p-2">
+							<span class="fw-semibold text-dark" style="font-size: 0.9rem;">@category.Name</span>
 							<div class="form-check form-switch">
 								<input class="form-check-input category-status-toggle" type="checkbox"
 									   id="categoryToggle-@category.Id"
@@ -55,13 +55,12 @@
 						<ul class="list-group list-group-flush" id="subcategoryList-@category.Id">
 							@foreach (var subCategory in Model.SubCategories.Where(sc => sc.CategoryId == category.Id))
 							{
-								<li class="list-group-item d-flex justify-content-between align-items-center" style="font-size:medium">
-									- &nbsp; @subCategory.Name
+								<li class="list-group-item d-flex justify-content-between align-items-center p-2" style="font-size:0.85rem;">
+									<span class="text-muted"> @subCategory.Name </span>
 									<div class="form-check form-switch">
 										<input class="form-check-input subcategory-status-toggle" type="checkbox"
 											   id="subCategoryToggle-@subCategory.Id"
 											   data-subcategory-id="@subCategory.Id" @(subCategory.Status ?? false ? "checked" : "")>
-
 									</div>
 								</li>
 							}

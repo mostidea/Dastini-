@@ -41,10 +41,6 @@ namespace Shift_System_UI.Controllers
         public async Task<IActionResult> UpdateTicketStatus(Guid ticketId, bool isApproved)
         {
             var ticket = await _DbContext.Tickets.FirstOrDefaultAsync(t => t.Id == ticketId);
-            if (ticket == null)
-            {
-                return Json(new { success = false, message = Messages.Data_Not_Found_TR });
-            }
             ticket.UserApproved = isApproved;
             await _DbContext.SaveChangesAsync();
             return Json(new { success = true, message = Messages.Updated_Success_TR });
@@ -55,10 +51,8 @@ namespace Shift_System_UI.Controllers
         {
             string _UserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             bool isSuperAdmin = User.IsInRole("SuperAdmin");
-            var ticket = await _DbContext.Tickets
-                            .Include(t => t.AppUser) // Ticket sahibi
-                            .Include(t => t.OperationType)
-                            .Include(t => t.TicketAnswers) // Ticket cevapları
+            var ticket = await _DbContext.Tickets.Include(t => t.AppUser) // Ticket sahibi
+                            .Include(t => t.OperationType).Include(t => t.TicketAnswers) // Ticket cevapları
                                 .ThenInclude(a => a.User) // Yanıtı veren kişi
                             .FirstOrDefaultAsync(t => t.Id == ticketId);
             if (!isSuperAdmin && ticket.UserId != _UserId)
@@ -85,14 +79,14 @@ namespace Shift_System_UI.Controllers
             await _DbContext.TicketAnswers.AddAsync(newAnswer);
             string notificationUserId = isSuperAdmin ? ticket.UserId : await _DbContext.Users
     .Where(u => _DbContext.UserRoles.Any(ur => ur.UserId == u.Id && ur.RoleId == _DbContext.Roles.FirstOrDefault(r => r.Name == "SuperAdmin").Id))
-    .Select(u => u.Id)
-    .FirstOrDefaultAsync(); // 🔥 Eğer SuperAdmin ise ticket sahibine, değilse SuperAdmin'e gönder
+    .Select(u => u.Id).FirstOrDefaultAsync(); // 🔥 Eğer SuperAdmin ise ticket sahibine, değilse SuperAdmin'e gönder
             var _MessageCompare = ticket.TicketNumber + " numaralı ticket yanıtlandı.";
             var _notifiDto = new Notification
             {
                 Description = _MessageCompare,
+                DataId = ticket.Id,
                 AppUserId = notificationUserId,
-                OperationTypeId = Guid.Parse("278a2e33-8ba7-465f-a478-08dd4054b2a4"),
+                OperationTypeId = Guid.Parse("8e263287-e71b-4dab-8c6d-d82cce820b28"),
             };
             await _DbContext.Notifications.AddAsync(_notifiDto);
             await _DbContext.SaveChangesAsync();
@@ -126,22 +120,23 @@ namespace Shift_System_UI.Controllers
                 Subject = ticketDto.Subject,
                 Description = ticketDto.Description,
                 UserId = _UserId,
-                OperationTypeId = Guid.Parse("4a34ae67-9b15-4cb7-a477-08dd4054b2a4"),
+                OperationTypeId = Guid.Parse("443c06c8-b35a-4078-8380-b808256263ac"),
                 CreatedDate = DateTime.Now,
                 FilePath = filePath,
                 UserApproved = false,
                 TicketNumber = ticketNumber
             };
             await _DbContext.Tickets.AddAsync(newTicket);
-                        var superAdmin = await _DbContext.Users.FirstOrDefaultAsync(u => u.UserName == "superadmin_User");
+            var superAdmin = await _DbContext.Users.FirstOrDefaultAsync(u => u.UserName == "superadmin_User");
             if (superAdmin != null)
             {
                 var _MessageCompare = ticketNumber + " numaralı ticket oluşturuldu.";
                 var _notifiDto = new Notification
                 {
+                    DataId = newTicket.Id,
                     Description = _MessageCompare,
                     AppUserId = superAdmin.Id,
-                    OperationTypeId = Guid.Parse("278a2e33-8ba7-465f-a478-08dd4054b2a4"),
+                    OperationTypeId = Guid.Parse("443c06c8-b35a-4078-8380-b808256263ac"),
                 };
                 await _DbContext.Notifications.AddAsync(_notifiDto);
                 await _DbContext.SaveChangesAsync();

@@ -282,6 +282,7 @@ namespace Shift_System_UI.Controllers
             var _dtoNotifi = new Notification
             {
                 Description = _messageCompare,
+                DataId = id,
                 OperationTypeId = Guid.Parse("278A2E33-8BA7-465F-A478-08DD4054B2A1"),
                 AppUserId = storeOwnerId,
             };

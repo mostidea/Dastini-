@@ -2,11 +2,12 @@
     // Kategori Ekleme
     $('#categoryForm').on('submit', function (e) {
         e.preventDefault();
-        const categoryName = $('#categoryName').val();
-        if (!categoryName.trim()) {
-            swal('Kategori adı boş olamaz!');
+        const categoryName = $('#categoryName').val().trim();
+        if (!categoryName) {
+            Swal.fire("Uyarı", "Kategori adı boş olamaz!", "warning");
             return;
         }
+
         $.ajax({
             url: '/Category/AddCategory',
             type: 'POST',
@@ -14,11 +15,14 @@
             data: JSON.stringify({ Name: categoryName }),
             success: function (response) {
                 if (response.success) {
-                    Swal.fire("Kategori başarıyla eklendi!", "", "success").then(() => {
-                        location.reload();
-                    });
+                    //Swal.mixin({
+                    //    toast: !0, position: "top-end", showConfirmButton: !1, timer: 3e3,
+                    //    timerProgressBar: !0, didOpen: e => { e.addEventListener("mouseenter", Swal.stopTimer), e.addEventListener("mouseleave", Swal.resumeTimer) }
+                    //}).fire({ icon: "success", title: "Kategori Eklendi" }).then(() => location.reload());
+
+                    Swal.fire("Başarılı!", "Kategori eklendi.", "success").then(() => location.reload());
                 } else {
-                    Swal.fire(response.message || 'Bir hata oluştu!');
+                    Swal.fire("Hata!", response.message || "Kategori eklenemedi.", "error");
                 }
             }
         });
@@ -27,12 +31,14 @@
     // Alt Kategori Ekleme
     $('#subCategoryForm').on('submit', function (e) {
         e.preventDefault();
-        const subCategoryName = $('#subCategoryName').val();
+        const subCategoryName = $('#subCategoryName').val().trim();
         const categoryId = $('#categoryId').val();
-        if (!subCategoryName.trim() || !categoryId) {
-            swal('Alt kategori adı ve kategori seçimi gereklidir!');
+
+        if (!subCategoryName || !categoryId) {
+            Swal.fire("Uyarı", "Alt kategori adı ve kategori seçimi gereklidir!", "warning");
             return;
         }
+
         $.ajax({
             url: '/Category/AddSubCategory',
             type: 'POST',
@@ -40,23 +46,19 @@
             data: JSON.stringify({ Name: subCategoryName, CategoryId: categoryId }),
             success: function (response) {
                 if (response.success) {
-                    Swal.fire("Alt kategori başarıyla eklendi!", "", "success").then(() => {
-                        location.reload();
-                    });
+                    Swal.fire("Başarılı!", "Alt kategori eklendi.", "success").then(() => location.reload());
                 } else {
-                    Swal.fire(response.message || 'Bir hata oluştu!');
+                    Swal.fire("Hata!", response.message || "Alt kategori eklenemedi.", "error");
                 }
             }
         });
     });
-});
 
-
-$(document).ready(function () {
-    // Category Status Toggle
+    // Kategori Durumu Güncelleme
     $('.category-status-toggle').on('change', function () {
         const categoryId = $(this).data('category-id');
         const status = $(this).is(':checked');
+
         $.ajax({
             url: '/Category/ToggleCategoryStatus',
             type: 'POST',
@@ -64,18 +66,19 @@ $(document).ready(function () {
             data: JSON.stringify({ id: categoryId, status: status }),
             success: function (response) {
                 if (response.success) {
-                    Swal.fire("Kategori durumu güncellendi!", "", "success");
+                    Swal.fire("Başarılı!", "Kategori durumu güncellendi.", "success");
                 } else {
-                    Swal.fire("Kategori durumu güncellenemedi!", "", "error");
+                    Swal.fire("Hata!", "Kategori durumu güncellenemedi.", "error");
                 }
             }
         });
     });
 
-    // SubCategory Status Toggle
+    // Alt Kategori Durumu Güncelleme
     $('.subcategory-status-toggle').on('change', function () {
         const subCategoryId = $(this).data('subcategory-id');
         const status = $(this).is(':checked');
+
         $.ajax({
             url: '/Category/ToggleSubCategoryStatus',
             type: 'POST',
@@ -83,9 +86,9 @@ $(document).ready(function () {
             data: JSON.stringify({ id: subCategoryId, status: status }),
             success: function (response) {
                 if (response.success) {
-                    Swal.fire("Alt kategori durumu güncellendi!", "", "success");
+                    Swal.fire("Başarılı!", "Alt kategori durumu güncellendi.", "success");
                 } else {
-                    Swal.fire("Alt kategori durumu güncellenemedi!", "", "error");
+                    Swal.fire("Hata!", "Alt kategori durumu güncellenemedi.", "error");
                 }
             }
         });
