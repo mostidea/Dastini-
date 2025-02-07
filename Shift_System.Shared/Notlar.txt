@@ -34,18 +34,25 @@
 --    SET @Counter = @Counter + 1
 --END
 --PRINT 'Başarıyla ' + CAST(@LoopCount AS NVARCHAR) + ' kayıt eklendi.'
+delete from OrderDetails 
+delete from Orders
+delete from ProductStockOfStores
+delete from ModuleOfStores
+delete from ProductImages
+delete from Products
+delete from ProductVariants
+delete from TicketAnswers
+delete from Tickets
+delete from Notifications
+delete from SubCategories
+delete from Categories
+delete from AspNetUsers where UserName != 'superadmin_User'
+--INSERT INTO Cities (Id, Name)
+--VALUES 
+--    (NEWID(), 'Istanbul'),
+--    (NEWID(), 'Ankara'),
+--    (NEWID(), 'Izmir'),
+--    (NEWID(), 'Bursa'),
+--    (NEWID(), 'Antalya');
 
---delete from OrderDetails 
---delete from Orders
---delete from ProductStockOfStores
---delete from Stores
---delete from AspNetUsers where UserName!='superadmin_User'
---delete from ModuleOfStores
---delete from Notifications
---delete from ProductImages
---delete from Products
---delete from OrderDetails
---delete from Products where Name !='DJFNJ34H65'
-
-select * from Products
-select * from ProductVariants
+select * from Tickets where Id='1667dbe0-0764-4715-11d9-08dd476e4a25'
