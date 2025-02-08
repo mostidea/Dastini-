@@ -110,18 +110,18 @@
         let paginationHtml = `<nav><ul class="pagination justify-content-center flex-wrap">`;
 
         paginationHtml += `<li class="page-item ${currentPage === 1 ? 'disabled' : ''}">
-            <a class="page-link" href="#" data-page="${currentPage - 1}">«</a>
-        </li>`;
+        <a class="page-link" href="#" data-page="${currentPage - 1}">«</a>
+    </li>`;
 
         for (let i = 1; i <= totalPages; i++) {
-            paginationHtml += `<li class="page-item ${i === currentPage ? 'active' : ''}">
-                <a class="page-link" href="#" data-page="${i}">${i}</a>
-            </li>`;
+            paginationHtml += `<li class="page-item ${i === currentPage ? 'bg-info text-white' : ''}">
+            <a class="page-link ${i === currentPage ? 'bg-info text-white' : ''}" href="#" data-page="${i}">${i}</a>
+        </li>`;
         }
 
         paginationHtml += `<li class="page-item ${currentPage === totalPages ? 'disabled' : ''}">
-            <a class="page-link" href="#" data-page="${currentPage + 1}">»</a>
-        </li>`;
+        <a class="page-link" href="#" data-page="${currentPage + 1}">»</a>
+    </li>`;
 
         paginationHtml += `</ul></nav>`;
 
@@ -136,6 +136,7 @@
             }
         });
     }
+
 
     function updateSortIcons() {
         $(".sortable .sort-icon").html(""); // Tüm ikonları temizle

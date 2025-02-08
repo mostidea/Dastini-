@@ -45,18 +45,18 @@
 
         if (pageCount > 1) {
             pagination.append(`<li class="page-item ${currentPage === 1 ? 'disabled' : ''}">
-                <a class="page-link" href="#" data-page="${currentPage - 1}">«</a>
-            </li>`);
+            <a class="page-link" href="#" data-page="${currentPage - 1}">«</a>
+        </li>`);
 
             for (let i = 1; i <= pageCount; i++) {
-                pagination.append(`<li class="page-item ${i === currentPage ? 'active' : ''}">
-                    <a class="page-link" href="#" data-page="${i}">${i}</a>
-                </li>`);
+                pagination.append(`<li class="page-item ${i === currentPage ? 'bg-info text-white' : ''}">
+                <a class="page-link ${i === currentPage ? 'bg-info text-white' : ''}" href="#" data-page="${i}">${i}</a>
+            </li>`);
             }
 
             pagination.append(`<li class="page-item ${currentPage === pageCount ? 'disabled' : ''}">
-                <a class="page-link" href="#" data-page="${currentPage + 1}">»</a>
-            </li>`);
+            <a class="page-link" href="#" data-page="${currentPage + 1}">»</a>
+        </li>`);
         }
 
         $(".page-link").click(function (e) {
@@ -67,6 +67,7 @@
             }
         });
     }
+
 
     // Enter tuşuna basınca arama yap
     $("#search").keypress(function (e) {

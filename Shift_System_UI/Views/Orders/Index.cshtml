@@ -8,90 +8,89 @@
 @inject UserManager<AppUser> UserManager
 
 @{
-	// Giriş yapan kullanıcının kimlik doğrulamasını kontrol edin
-	var user = await UserManager.GetUserAsync(User); // Kullanıcıyı al
-	string fullname = "";
-	string usermail = "";
-	string picturepath = "";
-	List<string> roles = new List<string>();
-	bool isSuperAdmin = false;
-	bool isAdmin = false;
+    // Giriş yapan kullanıcının kimlik doğrulamasını kontrol edin
+    var user = await UserManager.GetUserAsync(User); // Kullanıcıyı al
+    string fullname = "";
+    string usermail = "";
+    string picturepath = "";
+    List<string> roles = new List<string>();
+    bool isSuperAdmin = false;
+    bool isAdmin = false;
 
-	if (user != null) // Eğer kullanıcı null değilse
-	{
-		fullname = user.FullName;
-		usermail = user.Email;
-		picturepath = user.Picture;
-		roles = (await UserManager.GetRolesAsync(user)).ToList(); // Rolleri al
-		isAdmin = roles.Contains("Admin");
-		isSuperAdmin = roles.Contains("SuperAdmin");
-	}
+    if (user != null) // Eğer kullanıcı null değilse
+    {
+        fullname = user.FullName;
+        usermail = user.Email;
+        picturepath = user.Picture;
+        roles = (await UserManager.GetRolesAsync(user)).ToList(); // Rolleri al
+        isAdmin = roles.Contains("Admin");
+        isSuperAdmin = roles.Contains("SuperAdmin");
+    }
 }
 
 <div class="card shadow-lg rounded-4">
-	<div class="card-header d-flex justify-content-between align-items-center">
-		<h5 class="card-title mb-0">
-			<i class="fas fa-boxes"></i>
-			Ana Merkez Siparişleri
-		</h5>
-		<div>
-			<select id="dateFilter" class="form-select">
-				<option value="">Sipariş Filtrele</option>
-				<option value="all">Tüm Siparişler</option>
-				<option value="daily">Günlük Siparişler</option>
-				<option value="weekly">Haftalık Siparişler</option>
-				<option value="monthly">Aylık Siparişler</option>
-				<option value="3months">Son 3 Ay Siparişler</option>
-			</select>
-			<select id="pageSize" class="form-select">
-				<option value="50" selected>50 Kayıt</option>
-				<option value="250">250 Kayıt</option>
-				<option value="500">500 Kayıt</option>
-				<option value="750">750 Kayıt</option>
-				<option value="1000">1000 Kayıt</option>
-				<option value="1250">1250 Kayıt</option>
-				<option value="1500">1500 Kayıt</option>
-				<option value="1750">1750 Kayıt</option>
-				<option value="2000">2000 Kayıt</option>
-			</select>
-		</div>
-	</div>
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="card-title mb-0">
+            <i class="fas fa-boxes"></i>
+            Ana Merkez Siparişleri
+        </h5>
+        <div>
+            <select id="dateFilter" class="form-select">
+                <option value="">Sipariş Filtrele</option>
+                <option value="all">Tüm Siparişler</option>
+                <option value="daily">Günlük Siparişler</option>
+                <option value="weekly">Haftalık Siparişler</option>
+                <option value="monthly">Aylık Siparişler</option>
+                <option value="3months">Son 3 Ay Siparişler</option>
+            </select>
+            <select id="pageSize" class="form-select">
+                <option selected value="250">250 Kayıt</option>
+                <option value="500">500 Kayıt</option>
+                <option value="750">750 Kayıt</option>
+                <option value="1000">1000 Kayıt</option>
+                <option value="1250">1250 Kayıt</option>
+                <option value="1500">1500 Kayıt</option>
+                <option value="1750">1750 Kayıt</option>
+                <option value="2000">2000 Kayıt</option>
+            </select>
+        </div>
+    </div>
 
-	<div class="card-body">
+    <div class="card-body">
 
-		<div class="d-flex justify-content-between align-items-center mb-3">
-			<span id="totalRecordsText">Toplam Kayıt: 0</span>
-			<input type="text" id="searchInput" class="form-control w-25" placeholder="Sipariş No ile Ara...">
-		</div>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <span id="totalRecordsText">Toplam Kayıt: 0</span>
+            <input type="text" id="searchInput" class="form-control w-25" placeholder="Sipariş No ile Ara...">
+        </div>
 
-		<div class="table-responsive browser_users">
-			<table class="table mb-0">
-				<thead class="table-light">
-					<tr>
-						<th class="sortable" data-column="OrderNumber">Sipariş No <span class="sort-icon"></span></th>
-						<th class="sortable" data-column="TotalPrice">Toplam Fiyat <span class="sort-icon"></span></th>
-						<th class="sortable" data-column="OperationTypeName">Durum <span class="sort-icon"></span></th>
-						<th class="sortable" data-column="CreatedDate">Tarih <span class="sort-icon"></span></th>
-						<th>Açıklama</th>
-						<th class="sortable" data-column="IsPaid">Ödeme <span class="sort-icon"></span></th>
-						<th>İşlemler</th>
-					</tr>
-				</thead>
-				<tbody id="orderTableBody">
-					<tr><td colspan="7" class="text-center">Lütfen bir filtre seçin.</td></tr>
-				</tbody>
-			</table>
-		</div>
-		<div id="pagination" class="text-center mt-3">
-			<nav>
-				<ul class="pagination justify-content-center flex-wrap">
-				</ul>
-			</nav>
-		</div>
+        <div class="table-responsive browser_users">
+            <table class="table mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="sortable" data-column="OrderNumber">Sipariş No <span class="sort-icon"></span></th>
+                        <th class="sortable" data-column="TotalPrice">Toplam Fiyat <span class="sort-icon"></span></th>
+                        <th class="sortable" data-column="OperationTypeName">Durum <span class="sort-icon"></span></th>
+                        <th class="sortable" data-column="CreatedDate">Tarih <span class="sort-icon"></span></th>
+                        <th>Açıklama</th>
+                        <th class="sortable" data-column="IsPaid">Ödeme <span class="sort-icon"></span></th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody id="orderTableBody">
+                    <tr><td colspan="7" class="text-center">Lütfen bir filtre seçin.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div id="pagination" class="text-center mt-3">
+            <nav>
+                <ul class="pagination justify-content-center flex-wrap">
+                </ul>
+            </nav>
+        </div>
 
-	</div>
+    </div>
 </div>
 
 @section Scripts {
-	<script src="~/js/orders/index.js"></script>
+    <script src="~/js/orders/index.js"></script>
 }

@@ -1,80 +1,85 @@
 ﻿
 <style>
-	.hover-zoom:hover {
-		transform: scale(1.2);
-	}
+    .hover-zoom:hover {
+        transform: scale(1.2);
+    }
 </style>
 
 <div class="card shadow-lg rounded-4">
-	<div class="card-header d-flex justify-content-between align-items-center">
-		<h5 class="card-title mb-0"><i class="fas fa-cube"></i> Ana Merkezdeki Ürünler </h5>
-		<div class="d-flex">
-			<select id="pageSizeSelect" class="form-control ms-2">
-				<option value="50" selected>50</option>
-				<option value="100">100</option>
-				<option value="200">200</option>
-				<option value="300">300</option>
-				<option value="400">400</option>
-				<option value="500">500</option>
-			</select>
-		</div>
-	</div>
-	<div class="card-body">
-		<input type="text" id="search" class="form-control w-100" placeholder="Ürün adı veya kodu ara">
-		<br />
-		<div class="table-responsive">
-			<table id="tblprods" class="table">
-				<thead class="table-light">
-					<tr>
-						<th>Görsel</th>
-						<th>Ürün Adı</th>
-						<th>Detay</th>
-					</tr>
-				</thead>
-				<tbody></tbody>
-			</table>
-		</div>
-		<nav>
-			<ul id="pagination" class="pagination justify-content-center"></ul>
-		</nav>
-	</div>
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="card-title mb-0"><i class="fas fa-cube"></i> Ana Merkezdeki Ürünler </h5>
+
+        <!-- 📌 Listelenen Kayıt Sayısı Sağda ve Aynı Satırda -->
+        <div class="d-flex align-items-center gap-2">
+            <span>Listelenen Kayıt Sayısı:</span>
+            <select id="pageSizeSelect" class="form-select w-auto">
+                <option value="100" selected>100</option>
+                <option value="200">200</option>
+                <option value="300">300</option>
+                <option value="400">400</option>
+                <option value="500">500</option>
+                <option value="750">750</option>
+                <option value="1000">1000</option>
+            </select>
+        </div>
+
+    </div>
+    <div class="card-body">
+        <input type="text" id="search" class="form-control w-100" placeholder="Ürün adı veya kodu ara">
+        <br />
+        <div class="table-responsive">
+            <table id="tblprods" class="table">
+                <thead class="table-light">
+                    <tr>
+                        <th>Görsel</th>
+                        <th>Ürün Adı</th>
+                        <th>Detay</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <nav>
+            <ul id="pagination" class="pagination justify-content-center"></ul>
+        </nav>
+    </div>
 </div>
 
 <div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="productModalLabel" aria-hidden="true">
-	<div class="modal-dialog modal-xl">
-		<div class="modal-content">
-			<div class="modal-header">
-				<h5 class="modal-title" id="productModalLabel">Ürün Detayı</h5>
-				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-			</div>
-			<div class="modal-body">
-				<!-- 📌 Ürün Görselleri -->
-				<div id="productImagesContainer" class="d-flex flex-row gap-2 mb-3 overflow-auto"></div>
-				@* <p><strong>Ürün Kodu : </strong> <span id="productCode"></span></p> *@
-				<p><strong>Açıklama : </strong> <span id="productDescription"></span></p>
-				<h5>Ürün Seçenekleri</h5>
-				<div class="table-responsive">
-					<table class="table">
-						<thead class="table-light">
-							<tr>
-								<th>QR</th>
-								<th>Barkod</th>
-								<th>Ürün Kodu</th>
-								<th>Beden</th>
-								<th>Renk</th>
-								<th>Merkez Stok</th>
-								<th>Fiyat</th>
-								<th>İşlemler</th>
-							</tr>
-						</thead>
-						<tbody id="variantList"></tbody>
-					</table>
-				</div>
-			</div>
-		</div>
-	</div>
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="productModalLabel">Ürün Detayı</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <!-- 📌 Ürün Görselleri -->
+                <div id="productImagesContainer" class="d-flex flex-row gap-2 mb-3 overflow-auto"></div>
+                @* <p><strong>Ürün Kodu : </strong> <span id="productCode"></span></p> *@
+                <p><strong>Açıklama : </strong> <span id="productDescription"></span></p>
+                <h5>Ürün Seçenekleri</h5>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead class="table-light">
+                            <tr>
+                                <th>QR</th>
+                                <th>Barkod</th>
+                                <th>Ürün Kodu</th>
+                                <th>Beden</th>
+                                <th>Renk</th>
+                                <th>Merkez Stok</th>
+                                <th>Fiyat</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody id="variantList"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 
 @section Scripts {
-	<script src="~/js/products/list.js"></script>
+    <script src="~/js/products/list.js"></script>
 }

@@ -180,6 +180,7 @@
 									<th>Renk</th>
 									<th>Stok</th>
 									<th>Fiyat</th>
+									<th>Durum</th>
 									<th>İşlemler</th>
 								</tr>
 							</thead>
@@ -217,10 +218,19 @@
 											<td>@variant.Stock</td>
 											<td>@variant.Price</td>
 											<td>
-												<button class="btn btn-sm btn-danger" onclick="deleteVariant('@variant.Id')">
-													<i class="fas fa-trash"></i> Pasif Yap
+												<button class="btn btn-sm @(variant.Status == true ? "btn-info" : "btn-warning")">
+													@(variant.Status == true ? "Aktif" : "Pasif")
 												</button>
 											</td>
+
+											<td>
+												<button class="btn btn-sm @(variant.Status == true ? "btn-danger" : "btn-info")"
+														onclick="deleteVariant('@variant.Id')">
+													<i class="fas @(variant.Status == true ? "fa-times" : "fa-check")"></i>
+													@(variant.Status == true ? "Pasif Yap" : "Aktif Yap")
+												</button>
+											</td>
+
 										</tr>
 									}
 								}

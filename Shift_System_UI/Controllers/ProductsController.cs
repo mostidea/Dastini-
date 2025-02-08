@@ -88,7 +88,7 @@ namespace Shift_System_UI.Controllers
                 Color = model.Color,
                 Stock = model.Stock,
                 Price = model.Price,
-
+                Status=true,
                 // 🔹 Üretilen varyant kodu eklendi
                 Code = variantCode,
 
@@ -121,24 +121,33 @@ namespace Shift_System_UI.Controllers
             return $"{productBase.ToUpper()}-{sizePart}{colorPart}-{new Random().Next(100, 999)}";
         }
 
-        [HttpGet]
-        [Authorize(Roles = "SuperAdmin")]
-        public async Task<IActionResult> DeleteVariant(Guid id)
-        {
-            var variant = await _UnitOfWork.Repository<ProductVariant>().Entities.FirstOrDefaultAsync(x => x.Id == id);
-            await _UnitOfWork.Repository<ProductVariant>().DeleteAsync(variant);
-            await _UnitOfWork.Save(new CancellationToken());
-            return Ok(new { succeeded = true, message = Messages.Deleted_Success_TR });
-        }
+		[HttpGet]
+		[Authorize(Roles = "SuperAdmin")]
+		public async Task<IActionResult> DeleteVariant(Guid id)
+		{
+			var variant = await _UnitOfWork.Repository<ProductVariant>().Entities.FirstOrDefaultAsync(x => x.Id == id);
+			if (variant == null)
+			{
+				return NotFound(new { succeeded = false, message = "Varyant bulunamadı." });
+			}
 
-        //[Authorize(Roles = "SuperAdmin")]
-        //[HttpGet]
-        //public async Task<IActionResult> DeleteProduct(DeleteProductCommand command)
-        //{
-        //    return Json(await _Mediator.Send(command));
-        //}
+			// Durumu tersine çevir (Aktifse Pasif yap, Pasifse Aktif yap)
+			variant.Status = !variant.Status;
+			await _UnitOfWork.Repository<ProductVariant>().UpdateAsync(variant);
+			await _UnitOfWork.Save(new CancellationToken());
 
-        [Authorize(Roles = "SuperAdmin")]
+			return Ok(new { succeeded = true, message = Messages.Updated_Success_TR });
+		}
+
+
+		//[Authorize(Roles = "SuperAdmin")]
+		//[HttpGet]
+		//public async Task<IActionResult> DeleteProduct(DeleteProductCommand command)
+		//{
+		//    return Json(await _Mediator.Send(command));
+		//}
+
+		[Authorize(Roles = "SuperAdmin")]
         [HttpPost]
         public async Task<IActionResult> UpdateProduct([FromForm] UpdateProductsCommand command)
         {
