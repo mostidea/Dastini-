@@ -120,13 +120,13 @@ $("#apiBtn").click(function () {
 
 
 $(document).ready(function () {
-
+    // Kullanıcının ilk girişinde şifre değiştirme kontrolü
     $.ajax({
         url: '/Home/CheckFirstLogin', // API'ye GET isteği at
         type: 'GET',
         success: function (response) {
             if (response === true) {
-                // Eğer kullanıcı zaten Home/ChangePassword sayfasında değilse yönlendir
+                // Eğer kullanıcı Home/ChangePassword sayfasında değilse yönlendir
                 if (window.location.pathname !== "/Home/ChangePassword") {
                     window.location.href = "/Home/ChangePassword"; // Sayfayı yönlendir
                 }
@@ -137,10 +137,37 @@ $(document).ready(function () {
         }
     });
 
+    // ✅ Bildirim sayısını güncelleyen fonksiyon
+    function updateNotificationCount() {
+        $.ajax({
+            url: '/Home/GetUnReadNotificationCount', // API çağrısı yaparak bildirim sayısını al
+            type: 'GET',
+            success: function (count) {
+                let notificationBadge = $("#notificationBadge"); // Bildirim badge'ini seç
+                if (count > 0) {
+                    notificationBadge.text(count).show(); // Eğer 0'dan büyükse göster
+                } else {
+                    notificationBadge.hide(); // Eğer 0 ise badge gizlenir
+                }
+            },
+            error: function () {
+                console.error("Bildirim sayısı güncellenirken hata oluştu.");
+            }
+        });
+    }
+
+    // ✅ Sayfa yüklendiğinde bildirimi güncelle
+    updateNotificationCount();
+
+    // ✅ SignalR Bağlantısı Kuruluyor
     const connection = new signalR.HubConnectionBuilder()
         .withUrl("/notificationHub").build();
+
+    // ✅ Bildirim alındığında çalışacak event
     connection.on("ReceiveNotification", function (message) {
-        // Yeni bildirimi `notification` div'ine ekle ve yanıp sönmesi için sınıf ekle
+        console.log("Yeni bildirim alındı:", message);
+
+        // ✅ Bildirimi ekrana yazdır
         const notificationDiv = $(".notification");
         notificationDiv.html(`
             <div style="font-size:medium;" class="alert alert-warning shadow-sm border-theme-white-2 blink" role="alert">
@@ -150,12 +177,17 @@ $(document).ready(function () {
                 <strong>Yeni Bildirim!</strong> <br /> <br /> ${message}
             </div>
         `);
-        // 5 saniye sonra yanıp sönme efektini kaldır
+
+        // ✅ 5 saniye sonra yanıp sönme efektini kaldır
         setTimeout(() => {
             notificationDiv.find(".blink").removeClass("blink");
-        }, 999999);
+        }, 5000);
+
+        // ✅ Bildirim sayısını güncelle
+        updateNotificationCount();
     });
 
+    // ✅ SignalR bağlantısını başlat
     connection.start().then(() => console.log("SignalR bağlantısı kuruldu."))
         .catch(err => console.error("SignalR bağlantı hatası:", err.toString()));
 });

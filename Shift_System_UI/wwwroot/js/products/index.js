@@ -215,10 +215,10 @@ function addVariant(productId) {
 function deleteVariant(variantId) {
     Swal.fire({
         title: "Onayla",
-        text: "Bu varyantı silmek istediğinizden emin misiniz?",
+        text: "Bu varyantın durumunu değiştirmek istediğinizden emin misiniz?",
         icon: "question",
         showCancelButton: true,
-        confirmButtonText: "Evet, Sil",
+        confirmButtonText: "Evet, Güncelle",
         cancelButtonText: "İptal"
     }).then((result) => {
         if (result.isConfirmed) {

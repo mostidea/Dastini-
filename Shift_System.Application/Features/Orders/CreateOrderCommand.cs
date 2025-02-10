@@ -1,5 +1,7 @@
 ﻿using System.Text.Json.Serialization;
 using MediatR;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;
 using Shift_System.Application.Common.Mappings;
 using Shift_System.Application.Repositories;
@@ -26,10 +28,14 @@ namespace Shift_System.Application.Features.Orders
     internal class CreateOrderCommandHandler : IRequestHandler<CreateOrderCommand, Result<Guid>>
     {
         private readonly IUnitOfWork _unitOfWork;
+        private readonly IHubContext<NotificationHub> _HubContext;
+        private readonly UserManager<AppUser> _UserManager;
 
-        public CreateOrderCommandHandler(IUnitOfWork unitOfWork)
+        public CreateOrderCommandHandler(IUnitOfWork unitOfWork, IHubContext<NotificationHub> hubContext, UserManager<AppUser> userManager)
         {
             _unitOfWork = unitOfWork;
+            _HubContext = hubContext;
+            _UserManager = userManager;
         }
         public async Task<Result<Guid>> Handle(CreateOrderCommand command, CancellationToken cancellationToken)
         {
@@ -92,6 +98,22 @@ namespace Shift_System.Application.Features.Orders
                 await _unitOfWork.Save(cancellationToken);
                 return Result<Guid>.Failure($"Sipariş kaydedilirken bir hata oluştu: {ex.Message}");
             }
+
+            var OwnerUserId = _UserManager.Users.FirstOrDefaultAsync(x => x.UserName == "superadmin_User").Result.Id;
+            string _MessageCompare = order.OrderNumber + " numaralı stok siparişi geldi";
+            var _notifiDto = new Notification
+            {
+                Description = _MessageCompare,
+                AppUserId = Guid.Parse(OwnerUserId).ToString(),
+                DataId = order.Id,
+                OperationTypeId = Guid.Parse("69d9d78a-c71e-4ee7-a8f5-44325a7b792a"),
+            };
+
+            await _unitOfWork.Repository<Notification>().AddAsync(_notifiDto);
+            await _unitOfWork.Save(cancellationToken);
+
+            await _HubContext.Clients.User(OwnerUserId).SendAsync("ReceiveNotification", _MessageCompare);
+
             return Result<Guid>.Success(order.Id, Messages.Added_Success_TR);
         }
     }

@@ -33,29 +33,30 @@
 				<table class="table table-bordered">
 					<tr>
 						<th style="width: 20%;">Konu</th>
-						<td style="width: 80%;">@Model.Subject</td>
+						<td style="width: 30%;">@Model.Subject</td>
+						<th style="width: 20%;">Talep Numarası</th>
+						<td style="width: 30%;">@Model.TicketNumber</td>
 					</tr>
 					<tr>
-						<th style="width: 20%;">Talebi Oluşturan</th>
-						<td style="width: 80%;">@Model.AppUser.FullName</td>
+						<th>Talebi Oluşturan</th>
+						<td>@Model.AppUser.FullName</td>
+						<th>Oluşturulma Tarihi</th>
+						<td>@Model.CreatedDate</td>
 					</tr>
 					<tr>
-						<th style="width: 20%;">Oluşturulma Tarihi</th>
-						<td style="width: 80%;">@Model.CreatedDate </td>
-					</tr>
-					<tr>
-						<th style="width: 20%;">Durum</th>
-						<td style="width: 80%;">
+						<th>Durum</th>
+						<td colspan="3">
 							<button class="btn btn-sm @(Model.UserApproved ? "btn-success" : "btn-warning")">
 								@(Model.UserApproved ? "Kapandı" : "Açık")
 							</button>
 						</td>
-											</tr>
+					</tr>
 					<tr>
-						<th style="width: 20%;">Mesaj</th>
-						<td style="width: 80%;">@Model.Description</td>
+						<th>Mesaj</th>
+						<td colspan="3">@Model.Description</td>
 					</tr>
 				</table>
+
 			</div>
 		</div>
 

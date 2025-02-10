@@ -36,7 +36,7 @@ namespace Shift_System.Application.Interfaces
 
             foreach (var detail in _findDetails)
             {
-                // 🔹 Stok kontrolü artık hem ProductId hem de ProductVariantId ile yapılıyor
+                // 🔹 Mağaza stoğuna ekle
                 var existingStock = await _unitOfWork.Repository<ProductStockOfStore>().Entities
                     .FirstOrDefaultAsync(x => x.ProductId == detail.ProductId
                                             && x.ProductVariantId == detail.ProductVariantId
@@ -44,19 +44,28 @@ namespace Shift_System.Application.Interfaces
 
                 if (existingStock != null)
                 {
-                    existingStock.Quantity += detail.Quantity; // Varyant varsa miktarı artır
+                    existingStock.Quantity += detail.Quantity; // Stok artır
                 }
                 else
                 {
-                    // 🔹 Eğer varyanta özel stok yoksa yeni ekle
                     var _addModel = new ProductStockOfStore()
                     {
                         ProductId = detail.ProductId,
-                        ProductVariantId = detail.ProductVariantId, // Varyant ekleniyor!
+                        ProductVariantId = detail.ProductVariantId,
                         StoreId = _findOrder.StoreId,
                         Quantity = detail.Quantity,
                     };
                     await _unitOfWork.Repository<ProductStockOfStore>().AddAsync(_addModel);
+                }
+
+                // ✅ **Ana Stoktan Düşme İşlemi (ProductVariant üzerinden)**
+                var productVariant = await _unitOfWork.Repository<ProductVariant>().Entities
+                    .FirstOrDefaultAsync(x => x.Id == detail.ProductVariantId);
+                if (productVariant != null)
+                {
+                    productVariant.Stock -= detail.Quantity; // **Ana Stoktan düş**
+                    if (productVariant.Stock < 0) productVariant.Stock = 0; // Negatif stok olmasın
+                    await _unitOfWork.Repository<ProductVariant>().UpdateAsync(productVariant);
                 }
             }
 

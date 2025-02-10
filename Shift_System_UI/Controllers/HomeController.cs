@@ -37,7 +37,7 @@ namespace Shift_System_UI.Controllers
         }
 
         [HttpGet]
-        public IActionResult Index2()
+        public IActionResult Index()
         {
             return View();
         }
@@ -117,6 +117,13 @@ namespace Shift_System_UI.Controllers
             return Json(new { succeeded = true, message = Messages.Deleted_Success_TR });
         }
 
+        [HttpGet]
+        public IActionResult GetUnReadNotificationCount()
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var count = _DbContext.Notifications.Count(x => x.AppUserId == userId && x.Status != true);
+            return Json(count);
+        }
 
 
 
