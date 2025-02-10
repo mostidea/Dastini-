@@ -232,3 +232,53 @@ function deleteVariant(variantId) {
         }
     });
 }
+
+
+
+
+
+$(document).ready(function () {
+    $("#uploadButton").click(function () {
+        let excelFile = $("#excelFile")[0].files[0];
+        let zipFile = $("#imageZipFile")[0].files[0];
+
+        if (!excelFile || !zipFile) {
+            Swal.fire("Uyarı", "Lütfen Excel ve ZIP dosyalarını seçin!", "warning");
+            return;
+        }
+
+        let formData = new FormData();
+        formData.append("ExcelFile", excelFile);
+        formData.append("ImageZipFile", zipFile); // ✅ ZIP dosyasını da ekliyoruz
+
+        $.ajax({
+            url: "/Products/ImportProducts",
+            type: "POST",
+            data: formData,
+            contentType: false,
+            processData: false,
+            beforeSend: function () {
+                $("#uploadButton").prop("disabled", true).html('<i class="fas fa-spinner fa-spin"></i> Yükleniyor...');
+            },
+            success: function (response) {
+                Swal.fire({
+                    title: "Başarılı!",
+                    text: "Ürünler başarıyla yüklendi.",
+                    icon: "success",
+                    confirmButtonText: "Tamam"
+                }).then(() => {
+                    location.reload();
+                });
+            },
+            error: function (xhr) {
+                let errorMsg = xhr.responseJSON?.message || "Yükleme sırasında hata oluştu.";
+                // showMessage(errorMsg, "danger");
+                Swal.fire("HATA", errorMsg, "danger");
+            },
+            complete: function () {
+                $("#uploadButton").prop("disabled", false).html('<i class="fas fa-cloud-upload-alt"></i> Yükle');
+            }
+        });
+    });
+
+});

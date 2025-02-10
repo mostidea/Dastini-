@@ -92,19 +92,14 @@
 									</td>
 									<td>@product.Name</td>
 
-									<!-- ✅ Stok Durumu Kontrolü -->
 									<td>
 										@{
 											int totalStock = product.ProductVariants.Sum(x => x.Stock ?? 0);
 										}
 
 										<button class="btn btn-sm
-                            @(totalStock < 15 ? "btn-danger" :
-                              totalStock >= 15 && totalStock <= 50 ? "btn-warning" :
-                              "btn-success")">
-											@(totalStock < 15 ? "Kritik Stok" :
-																					totalStock >= 15 && totalStock <= 50 ? "Normal" :
-																					"İyi")
+                            @(totalStock < 15 ? "btn-danger" : totalStock >= 15 && totalStock <= 50 ? "btn-warning" :   "btn-success")">
+											@(totalStock < 15 ? "Kritik Stok" :	totalStock >= 15 && totalStock <= 50 ? "Normal" : "İyi")
 										</button>
 									</td>
 
@@ -134,59 +129,6 @@
 
 @section Scripts {
 	<script type="text/javascript">
-
-
-		$(document).ready(function () {
-			$("#uploadButton").click(function () {
-				let excelFile = $("#excelFile")[0].files[0];
-				let zipFile = $("#imageZipFile")[0].files[0];
-
-				if (!excelFile || !zipFile) {
-					showMessage("Lütfen Excel ve ZIP dosyalarını seçin!", "danger");
-					return;
-				}
-
-				let formData = new FormData();
-				formData.append("ExcelFile", excelFile);
-				formData.append("ImageZipFile", zipFile); // ✅ ZIP dosyasını da ekliyoruz
-
-				$.ajax({
-					url: "/Products/ImportProducts",
-					type: "POST",
-					data: formData,
-					contentType: false,
-					processData: false,
-					beforeSend: function () {
-						$("#uploadButton").prop("disabled", true).html('<i class="fas fa-spinner fa-spin"></i> Yükleniyor...');
-					},
-					success: function (response) {
-						Swal.fire({
-							title: "Başarılı!",
-							text: "Ürünler başarıyla yüklendi.",
-							icon: "success",
-							confirmButtonText: "Tamam"
-						}).then(() => {
-							location.reload();
-						});
-					},
-					error: function (xhr) {
-						let errorMsg = xhr.responseJSON?.message || "Yükleme sırasında hata oluştu.";
-						showMessage(errorMsg, "danger");
-					},
-					complete: function () {
-						$("#uploadButton").prop("disabled", false).html('<i class="fas fa-cloud-upload-alt"></i> Yükle');
-					}
-				});
-			});
-
-			// function showMessage(message, type) {
-			//     let statusDiv = $("#uploadStatus");
-			//     statusDiv.removeClass("d-none alert-success alert-danger").addClass(`alert-${type}`).text(message);
-			// }
-
-
-		});
-
 
 	</script>
 	<script src="~/js/products/index.js"></script>
