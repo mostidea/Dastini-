@@ -92,7 +92,7 @@
 		@if (!Model.UserApproved)
 
 		{
-			@if (User.IsInRole("Admin") || User.IsInRole("SuperAdmin"))
+			@if (User.IsInRole("Dealer") || User.IsInRole("SuperAdmin"))
 			{
 				<h5>Yanıt Ekle</h5>
 				<form id="addAnswerForm">
