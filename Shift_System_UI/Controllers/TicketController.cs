@@ -11,7 +11,7 @@ using Shift_System.Shared.Helpers;
 
 namespace Shift_System_UI.Controllers
 {
-    [Authorize(Roles = "SuperAdmin,Admin")]
+    [Authorize(Roles = "SuperAdmin,Dealer")]
     public class TicketController : Controller
     {
         private readonly ApplicationDbContext _DbContext;

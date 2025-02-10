@@ -32,14 +32,13 @@ namespace Shift_System_UI.Controllers
         // burada mağazanın verdiği stok siparişleri listelenecek
         // eğer superadmin ise tüm stok siparişleri görüyor ama bayi ise sadece kendi stok siparişlerini görüyor
         [HttpGet]
-        [Authorize(Roles = "SuperAdmin,Admin")]
+        [Authorize(Roles = "SuperAdmin,OrdersAdmin,Dealer")]
         public async Task<IActionResult> Index()
         {
             return View();
         }
 
-
-        [Authorize(Roles = "Admin,SuperAdmin")]
+        [Authorize(Roles = "Dealer,SuperAdmin,OrdersAdmin")]
         [HttpGet]
         public async Task<JsonResult> GetOrders(string dateFilter, int page = 1, int pageSize = 10, string sortColumn = "CreatedDate", string sortOrder = "desc")
         {
@@ -47,9 +46,10 @@ namespace Shift_System_UI.Controllers
             {
                 string _UserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
                 bool isSuperAdmin = User.IsInRole("SuperAdmin");
+                bool isOrdersAdmin = User.IsInRole("OrdersAdmin");
                 string storeCondition = "";
                 object parameters;
-                if (!isSuperAdmin)
+                if (!isSuperAdmin && !isOrdersAdmin)
                 {
                     string storeQuery = "SELECT Id FROM Stores WHERE UserId = @UserId";
                     var storeId = await _cnn.ExecuteScalarAsync<Guid?>(storeQuery, new { UserId = _UserId });
@@ -95,7 +95,7 @@ namespace Shift_System_UI.Controllers
             }
         }
         [HttpGet]
-        [Authorize(Roles = "Admin,SuperAdmin")]
+        [Authorize(Roles = "Dealer,SuperAdmin,OrdersAdmin")]
         public async Task<JsonResult> SearchOrders(string orderNumber, string sortColumn = "CreatedDate", string sortOrder = "desc")
         {
             using (var _cnn = DapperContext.CreateConnection())
@@ -162,11 +162,12 @@ namespace Shift_System_UI.Controllers
         //burada ise mağazanın siparişine ait sipariş Detayları modal içerisinde görüntülenir.
         //Eğer o sipariş, mağazaya ait değilse görüntülenmez ama superadmin görebilir.
         [HttpGet]
-        [Authorize(Roles = "SuperAdmin,Admin")]
+        [Authorize(Roles = "SuperAdmin,OrdersAdmin,Dealer")]
         public async Task<IActionResult> DetailsById(Guid id)
         {
+            var _checkOrdersAdmin = User.IsInRole("OrdersAdmin");
             var _checkSuperAdmin = User.IsInRole("SuperAdmin");
-            if (_checkSuperAdmin)
+            if (_checkSuperAdmin || _checkOrdersAdmin)
             {
                 var _result = await _DbContext.OrderDetails
                     .Where(x => x.Order.Id == id)
@@ -217,7 +218,7 @@ namespace Shift_System_UI.Controllers
 
         //burada mağazanın stok sipariş kaydı yapılacak.
         [HttpGet]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Dealer")]
         public async Task<IActionResult> AddOrder(string? _description)
         {
             string _UserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -246,7 +247,7 @@ namespace Shift_System_UI.Controllers
             }
         }
 
-        [Authorize(Roles = "SuperAdmin")]
+        [Authorize(Roles = "SuperAdmin,OrdersAdmin")]
         [HttpGet]
         public async Task<IActionResult> ConfirmOrder(Guid id)
         {
@@ -255,7 +256,7 @@ namespace Shift_System_UI.Controllers
         }
 
         [HttpGet]
-        [Authorize(Roles = "SuperAdmin")]
+        [Authorize(Roles = "SuperAdmin,OrdersAdmin")]
         public async Task<IActionResult> ConfirmOrderPaid(Guid id)
         {
             var _findOrder = await _DbContext.Orders.FindAsync(id);
@@ -265,7 +266,7 @@ namespace Shift_System_UI.Controllers
             return Json(new { success = true, message = Messages.PaymentSuccess });
         }
 
-        [Authorize(Roles = "SuperAdmin")]
+        [Authorize(Roles = "SuperAdmin,OrdersAdmin")]
         [HttpGet]
         public async Task<IActionResult> RejectOrder(Guid id, string rejectedAnswer)
         {

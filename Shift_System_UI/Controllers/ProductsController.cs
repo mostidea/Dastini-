@@ -199,15 +199,14 @@ namespace Shift_System_UI.Controllers
 
 
         //burası bayilerin ürünleri görebileceği arayabileceği ve sepete ekleyebileceği kısmım.
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Dealer")]
         [HttpGet]
         public IActionResult List()
         {
             return View();
         }
 
-
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Dealer")]
         [HttpGet]
         public async Task<JsonResult> GetProducts(string searchQuery = "", int page = 1, int pageSize = 1, string sortColumn = "Name", string sortOrder = "asc")
         {
@@ -252,8 +251,7 @@ namespace Shift_System_UI.Controllers
             }
         }
 
-
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Dealer")]
         [HttpGet]
         public async Task<JsonResult> GetProductDetails(Guid productId)
         {

@@ -18,7 +18,7 @@ namespace Shift_System_UI.Controllers
         }
 
         [HttpGet]
-        [Authorize(Roles = "SuperAdmin")]
+        [Authorize(Roles = "SuperAdmin,OrdersAdmin,Dealer")]
         //Mağazalar ve mağazalara ait modüllerin görünümü
         public async Task<IActionResult> Index()
         {
@@ -26,16 +26,55 @@ namespace Shift_System_UI.Controllers
             return View(stores);
         }
 
+        [HttpGet]
+        [Authorize(Roles = "SuperAdmin,OrdersAdmin,Dealer")]
+        //Mağazalar ve mağazalara ait modüllerin görünümü
+        public async Task<IActionResult> EditById(Guid id)
+        {
+            var _cities = await _DbContext.Cities.ToListAsync();
+            ViewBag.CityList = _cities;
+            var _result = await _DbContext.Stores.Include(x => x.City).Include(x => x.AppUser).Where(x => x.Id == id).FirstOrDefaultAsync();
+            return View(_result);
+        }
+
+        [HttpPost]
+        [Authorize(Roles = "SuperAdmin,OrdersAdmin,Dealer")]
+        public async Task<IActionResult> UpdateStore([FromBody] UpdateStoreDto model)
+        {
+            if (model == null || model.Id == Guid.Empty)
+            {
+                return BadRequest(new { succeeded = false, message = "Geçersiz mağaza bilgileri." });
+            }
+            var store = await _DbContext.Stores.FirstOrDefaultAsync(x => x.Id == model.Id);
+            store.Name = model.Name;
+            store.PostalCode = model.PostalCode;
+            store.TaxNumber = model.TaxNumber;
+            store.TaxOffice = model.TaxOffice;
+            store.PhoneNumber = model.PhoneNumber;
+            _DbContext.Stores.Update(store);
+            await _DbContext.SaveChangesAsync();
+            return Ok(new { succeeded = true, message = Messages.Updated_Success_TR });
+        }
+
+
+
+
+
+
+
+
+
+
         //mağazam bayi anasayfa
         [HttpGet]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Dealer")]
         public IActionResult Dashboard()
         {
             return View();
         }
 
         [HttpGet]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Dealer")]
         public async Task<IActionResult> MyProductsOfStore()
         {
             var _Userid = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -54,11 +93,9 @@ namespace Shift_System_UI.Controllers
             return View(_data);
         }
 
-
-
         //mağazam abonelik bilgileri
         [HttpGet]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Dealer")]
         public async Task<IActionResult> Subscriptions()
         {
             var _Userid = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -85,7 +122,6 @@ namespace Shift_System_UI.Controllers
             await _DbContext.SaveChangesAsync();
             return Json(new { success = true, message = Messages.Updated_Success_TR });
         }
-
 
     }
 }

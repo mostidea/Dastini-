@@ -11,11 +11,11 @@
     var user = await UserManager.GetUserAsync(User); // Kullanıcıyı al
     List<string> roles = new List<string>();
     bool isSuperAdmin = false;
-    bool isAdmin = false;
+    bool isDealer = false;
     if (user != null) // Eğer kullanıcı null değilse
     {
         roles = (await UserManager.GetRolesAsync(user)).ToList(); // Rolleri al
-        isAdmin = roles.Contains("Admin");
+        isDealer = roles.Contains("Dealer");
         isSuperAdmin = roles.Contains("SuperAdmin");
     }
 }
@@ -28,7 +28,7 @@
     </div>
     <div class="card-body">
 
-        @if (isAdmin)
+        @if (isDealer)
         {
             <div class="col-md-6">
                 <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#addTicketModal">

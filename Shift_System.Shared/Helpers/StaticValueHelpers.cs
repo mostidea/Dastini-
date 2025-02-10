@@ -66,7 +66,6 @@
         public const string UnauthorizedMessage = "Bu işlem için yetkiniz yok";
         public const string NotFoundMessage = "Aradığınız içerik bulunamadı";
         // Rotalar ve URL'ler
-        public const string DashboardPath = "/Home/Dashboard/";
         public const string LogoutPath = "/Account/Logout/";
         public const string RegisterPath = "/Account/Register/";
         public const string ProfilePath = "/Account/Profile/";

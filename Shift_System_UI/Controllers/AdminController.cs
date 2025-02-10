@@ -12,7 +12,6 @@ using Shift_System.Shared.Helpers;
 
 namespace Shift_System_UI.Controllers
 {
-    [Authorize(Roles = "SuperAdmin")]
     public class AdminController : Controller
     {
         private readonly UserManager<AppUser> _userManager;
@@ -265,20 +264,34 @@ namespace Shift_System_UI.Controllers
             return Json(true);
         }
 
+
+
         [HttpGet]
+        [Authorize(Roles = "SuperAdmin,UserAdmin")]
         public async Task<IActionResult> CreateUser()
         {
-            var roles = _roleManager.Roles.ToList();
+            var currentUser = await _userManager.GetUserAsync(User);
+            bool isSuperAdmin = await _userManager.IsInRoleAsync(currentUser, "SuperAdmin");
+            List<IdentityRole> roles;
+            if (isSuperAdmin)
+            {
+                roles = _roleManager.Roles.Where(x => x.Name != "SuperAdmin").ToList();
+            }
+            else
+            {
+                // SuperAdmin değilse, sadece SuperAdmin ve UserAdmin dışındaki rolleri getir
+                roles = _roleManager.Roles
+                    .Where(r => r.Name != "SuperAdmin" && r.Name != "UserAdmin")
+                    .ToList();
+            }
             if (roles == null || roles.Count == 0)
             {
                 TempData["Message"] = Messages.Role_Not_Found_TR;
                 return RedirectToAction("Page");
             }
-            // var isNormalAdmin = await _userManager.GetUserAsync(User);
-            //   bool isUserInRole = await _userManager.IsInRoleAsync(isNormalAdmin, "SuperAdmin");
-            // ViewBag.IsSuperAdmin = isUserInRole;
             var _cityList = await _DbContext.Cities
-       .Select(x => new { Id = x.Id, Name = x.Name }).ToListAsync();
+    .Select(x => new { Id = x.Id, Name = x.Name })
+    .ToListAsync();
             ViewBag.CityList = _cityList;
             var model = new CreateUserViewModel
             {
@@ -288,6 +301,7 @@ namespace Shift_System_UI.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "SuperAdmin,UserAdmin")]
         public async Task<IActionResult> CreateUser(CreateUserViewModel model)
         {
             var currentUsername = User.Identity.Name;
@@ -295,6 +309,8 @@ namespace Shift_System_UI.Controllers
             var result = await _UserCreateService.CreateUserAsync(model, currentUsername, currentUserId);
             return Json(new { success = result.Success, message = result.Message });
         }
+
+
 
         [HttpPost]
         public async Task<IActionResult> ToggleUserStatus(Guid id, bool status)

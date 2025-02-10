@@ -12,14 +12,14 @@
 	string picturepath = "";
 	List<string> roles = new List<string>();
 	bool isSuperAdmin = false;
-	bool isAdmin = false;
+	bool isDealer = false;
 	if (user != null) // Eğer kullanıcı null değilse
 	{
 		fullname = user.FullName;
 		usermail = user.Email;
 		picturepath = user.Picture;
 		roles = (await UserManager.GetRolesAsync(user)).ToList(); // Rolleri al
-		isAdmin = roles.Contains("Admin");
+		isDealer = roles.Contains("Dealer");
 		isSuperAdmin = roles.Contains("SuperAdmin");
 	}
 	else
@@ -389,7 +389,7 @@
 									</a>
 								</li>
 
-								@if (isAdmin)
+								@if (isDealer)
 								{
 									<li class="nav-item">
 										<a class="nav-link" href="/Store/Subscriptions/" role="button">
@@ -495,6 +495,8 @@
                         </a>
                         </li> *@
 								}
+
+
 
 								<li class="nav-item">
 									<a class="nav-link" href="/Ticket/Index/" role="button">

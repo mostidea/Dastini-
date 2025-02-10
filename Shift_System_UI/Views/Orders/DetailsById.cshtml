@@ -14,14 +14,14 @@
 	string picturepath = "";
 	List<string> roles = new List<string>();
 	bool isSuperAdmin = false;
-	bool isAdmin = false;
+	bool isDealer = false;
 	if (user != null) // Eğer kullanıcı null değilse
 	{
 		fullname = user.FullName;
 		usermail = user.Email;
 		picturepath = user.Picture;
 		roles = (await UserManager.GetRolesAsync(user)).ToList(); // Rolleri al
-		isAdmin = roles.Contains("Admin");
+		isDealer = roles.Contains("Dealer");
 		isSuperAdmin = roles.Contains("SuperAdmin");
 	}
 }
@@ -59,7 +59,7 @@
 				{
 					<p> <b> Red Cevabı : </b> @Model.Select(x => x.Order.RejectedAnswer).FirstOrDefault() </p>
 				}
-				@if (isAdmin)
+				@if (isDealer)
 				{
 					<br />
 					@if (@Model.Select(x => x.Order.OperationTypeId == Guid.Parse("278A2E33-8BA7-465F-A478-08DD4054B2A4")).FirstOrDefault())

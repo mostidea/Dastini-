@@ -16,7 +16,7 @@ using Shift_System.Shared.Helpers;
 
 namespace Shift_System_UI.Controllers
 {
-    [Authorize(Roles = "SuperAdmin,Admin")]
+
     public class HomeController : Controller
     {
         private readonly IMediator _Mediator;
@@ -28,12 +28,6 @@ namespace Shift_System_UI.Controllers
             _Mediator = mediator;
             _UnitOfWork = unitOfWork;
             _DbContext = dbContext;
-        }
-
-        [HttpGet]
-        public IActionResult Dashboard()
-        {
-            return View();
         }
 
         [HttpGet]

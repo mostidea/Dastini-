@@ -5,7 +5,7 @@ using Shift_System.Shared.Helpers;
 
 namespace Shift_System_UI.Controllers
 {
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Dealer")]
     public class BasketController : Controller
     {
         private const string BasketSessionKey = "Basket";
