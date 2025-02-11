@@ -54,3 +54,9 @@
             console.error("Hata:", error);
         });
 }
+
+
+function showImagePreview(imageUrl) {
+    $("#modalPreviewImage").attr("src", imageUrl);
+    $("#imagePreviewModal").modal("show");
+}

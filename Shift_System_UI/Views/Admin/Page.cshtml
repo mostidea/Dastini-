@@ -89,7 +89,7 @@
 				<form action="/Admin/DeleteRole" method="post">
 					<div class="mb-3">
 						<label for="roleToDelete" class="form-label">Silinecek Rolü Seçin:</label>
-						<select disabled name="roleToDelete" id="roleToDelete" class="form-control" required>
+						<select   name="roleToDelete" id="roleToDelete" class="form-control" required>
 							<option value="">Rol Seçin</option>
 							@foreach (var role in Model.Roles)
 							{
@@ -97,7 +97,7 @@
 							}
 						</select>
 					</div>
-					<button disabled type="submit" class="btn btn-secondary w-100">
+					<button   type="submit" class="btn btn-secondary w-100">
 						<i class="fas fa-trash-alt"></i> Rol Sil
 					</button>
 				</form>

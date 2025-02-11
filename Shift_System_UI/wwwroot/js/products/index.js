@@ -1,6 +1,36 @@
 ﻿
 
+document.addEventListener("DOMContentLoaded", function () {
+    document.getElementById("productImages").addEventListener("change", function (event) {
+        let previewContainer = document.getElementById("imagePreview");
+        previewContainer.innerHTML = ""; // Önceki içerikleri temizle
 
+        if (event.target.files.length === 0) {
+            previewContainer.innerHTML = "<p class='text-muted'>Görselleri seçtiğinizde burada önizleme yapılacaktır.</p>";
+            return;
+        }
+
+        Array.from(event.target.files).forEach(file => {
+            if (file.type.startsWith("image/")) { // Sadece görselleri işle
+                let reader = new FileReader();
+                reader.onload = function (e) {
+                    let imgElement = document.createElement("img");
+                    imgElement.src = e.target.result;
+                    imgElement.className = "img-thumbnail";
+                    imgElement.style.width = "80px";
+                    imgElement.style.height = "80px";
+                    imgElement.style.objectFit = "cover";
+                    imgElement.style.borderRadius = "8px";
+                    imgElement.style.cursor = "pointer";
+                    imgElement.title = file.name;
+
+                    previewContainer.appendChild(imgElement);
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    });
+});
 
 $(document).ready(function () {
     let variantIndex = 1;
@@ -10,19 +40,19 @@ $(document).ready(function () {
         let newVariant = `
             <div class="variantRow row mb-2">
                 <div class="col-md-3">
-                    <input type="text" class="form-control" required name="Variants[${variantIndex}].Size" placeholder="Beden">
+                    <input type="text" class="form-control form-control-sm" required name="Variants[${variantIndex}].Size" placeholder="Beden">
                 </div>
                 <div class="col-md-3">
-                    <input type="text" class="form-control" required name="Variants[${variantIndex}].Color" placeholder="Renk">
+                    <input type="text" class="form-control form-control-sm" required name="Variants[${variantIndex}].Color" placeholder="Renk">
                 </div>
-                <div class="col-md-3">
-                    <input type="number" class="form-control" required name="Variants[${variantIndex}].Stock" placeholder="Stok">
+                <div class="col-md-2">
+                    <input type="number" class="form-control form-control-sm" required name="Variants[${variantIndex}].Stock" placeholder="Stok">
                 </div>
-                <div class="col-md-3">
-                    <input type="number" class="form-control" required name="Variants[${variantIndex}].Price" placeholder="Fiyat" step="0.01">
+                <div class="col-md-2">
+                    <input type="number" class="form-control form-control-sm" required name="Variants[${variantIndex}].Price" placeholder="Fiyat" step="0.01">
                 </div>
-                <div class="col-md-12 text-end">
-                    <button type="button" class="btn btn-danger btn-sm removeVariant">
+                <div class="col-md-2">
+                    <button type="button" class="btn btn-danger w-100 btn-sm removeVariant">
                         <i class="fas fa-trash"></i> Sil
                     </button>
                 </div>

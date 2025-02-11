@@ -36,7 +36,7 @@
 
 		<div class="row col-md-12">
 			<div class="col-md-6">
-				@* <div class="card-sub">  <b> 	Detaylar     </b>  </div> *@
+				@* <div class="card-sub">  <b> 	Detaylar </b>  </div> *@
 				<b> Fatura Bilgileri </b> <br />
 				Bayi Adı : @(Model.Select(x => x.Order.Store.Name).FirstOrDefault())  <br />
 				Ad Soyad : @(Model.Select(x => x.Order.Store.AppUser.FullName).FirstOrDefault())  <br />
@@ -83,7 +83,6 @@
 						</button>
 					}
 				}
-
 				@if (isSuperAdmin)
 				{
 					@if (@Model.Select(x => x.Order.OperationTypeId == Guid.Parse("4A34AE67-9B15-4CB7-A477-08DD4054B2A4")).FirstOrDefault())
@@ -98,6 +97,7 @@
 					}
 					@if (@Model.Select(x => x.Order.IsPaid != true).FirstOrDefault())
 					{
+						<br />
 						<br />
 						<button onclick="confirmPay(this)" data-url="/Orders/ConfirmOrderPaid/@Model.Select(x => x.OrderId).FirstOrDefault()" class="btn btn-sm btn-success">
 							<i class="fas fa-dollar"></i> Ödeme Kaydı Tamamla

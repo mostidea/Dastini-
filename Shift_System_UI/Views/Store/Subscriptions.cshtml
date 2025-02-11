@@ -15,14 +15,6 @@
 				Aşağıda mevcut abonelik işlemlerini yapabilirsiniz  :
 			</div>
 
-			<div class="row g-3 align-items-center mb-4">
-				<div class="col-md-5 d-flex align-items-center">
-					<button class="btn btn-danger">
-						<i class="fas fa-ban"></i> Tüm Abonelikleri İptal Et
-					</button>
-				</div>
-			</div>
-
 			<div class="table-responsive">
 				<table id="datatable_2" class="table datatable">
 					<thead>
@@ -33,6 +25,7 @@
 							<th>Kalan Süre </th>
 							<th>Periyot</th>
 							<th>Durum</th>
+							<th>Kayıt Tarihi</th>
 							<th>İşlemler</th>
 						</tr>
 					</thead>
@@ -51,7 +44,8 @@
 									@formattedDuration
 								</td>
 								<td>@item.ModulePackage.Period  </td>
-								<td>  <span class="badge bg-warning"> @item.OperationType.Name  </span>  </td>
+								<td>  <button class="btn btn-sm btn-info"> @item.OperationType.Name  </button>  </td>
+								<td>  <button class="btn btn-sm btn-info"> @item.CreatedDate </button>  </td>
 								<td>
 									<div class="justify-content-between">
 										<button class="btn btn-sm btn-primary">

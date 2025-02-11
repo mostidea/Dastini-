@@ -32,7 +32,9 @@ namespace Shift_System_UI.Data
                 new OperationType { Id = Guid.Parse("278A2E33-8BA7-465F-A478-08DD4054B2A1"), Name = "Sipariş Reddedildi" },
                 new OperationType { Id = Guid.Parse("89dbd569-4806-47a1-837b-88e741bc2338"), Name = "Talep Kapandı" },
                 new OperationType { Id = Guid.Parse("443c06c8-b35a-4078-8380-b808256263ac"), Name = "Yeni Talep" },
-                new OperationType { Id = Guid.Parse("8e263287-e71b-4dab-8c6d-d82cce820b28"), Name = "Talep Yanıtlandı" }
+                new OperationType { Id = Guid.Parse("8e263287-e71b-4dab-8c6d-d82cce820b28"), Name = "Talep Yanıtlandı" },
+                new OperationType { Id = Guid.Parse("4b697d6f-56b5-4293-65eb-08dd4766adc6"), Name = "Aktif" },
+                new OperationType { Id = Guid.Parse("4b697d6f-56b5-4293-65eb-08dd4766adc6"), Name = "Aktif" }
                 });
             }
 
@@ -40,16 +42,13 @@ namespace Shift_System_UI.Data
             if (!AdminRoleCheck.Any())
             {
                 dbContext.Roles.AddRange(new[]
-                {   new IdentityRole { Id = "278A2E33-8BA7-465F-A478-08DD4054B2A4", Name = "Admin", NormalizedName="ADMIN" },
-                  new IdentityRole { Id = "451d3d03-78e9-48cb-8f0f-d4342e21cd1f", Name = "User", NormalizedName="USER" },
-                  new IdentityRole { Id = "0d6fc4fc-e2d6-4c57-bc37-02f5f5ef2d46", Name = "Products", NormalizedName="PRODUCTS" }
-
+                {   new IdentityRole { Id = "278A2E33-8BA7-465F-A478-08DD4054B2A4", Name = "Admin", NormalizedName="ADMIN" }
                 });
             }
 
             if (!dbContext.Cities.Any()) // Eğer daha önce iller eklenmemişse ekle
             {
-                string[] turkeyCities= new string[]
+                string[] turkeyCities = new string[]
                 {
         "Adana", "Adıyaman", "Afyonkarahisar", "Ağrı", "Amasya", "Ankara", "Antalya", "Artvin", "Aydın", "Balıkesir",
         "Bilecik", "Bingöl", "Bitlis", "Bolu", "Burdur", "Bursa", "Çanakkale", "Çankırı", "Çorum", "Denizli",

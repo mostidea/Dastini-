@@ -46,7 +46,7 @@ namespace Shift_System_UI.Controllers
 
         [Authorize(Roles = "SuperAdmin")]
         [HttpGet]
-        public IActionResult NewProduct()
+        public IActionResult New()
         {
             ViewBag.SubCategoryList = _UnitOfWork.Repository<SubCategory>().Entities.ToList();
             return View();
