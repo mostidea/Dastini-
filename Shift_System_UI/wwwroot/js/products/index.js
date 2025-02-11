@@ -1,36 +1,41 @@
 ﻿
 
-document.addEventListener("DOMContentLoaded", function () {
-    document.getElementById("productImages").addEventListener("change", function (event) {
-        let previewContainer = document.getElementById("imagePreview");
-        previewContainer.innerHTML = ""; // Önceki içerikleri temizle
+
+$(document).ready(function () {
+    $("#productImages").change(function (event) {
+        let previewContainer = $("#imagePreview");
+        previewContainer.html(""); // Önceki içerikleri temizle
 
         if (event.target.files.length === 0) {
-            previewContainer.innerHTML = "<p class='text-muted'>Görselleri seçtiğinizde burada önizleme yapılacaktır.</p>";
+            previewContainer.html("<p class='text-muted'>Görselleri seçtiğinizde burada önizleme yapılacaktır.</p>");
             return;
         }
 
-        Array.from(event.target.files).forEach(file => {
+        $.each(event.target.files, function (index, file) {
             if (file.type.startsWith("image/")) { // Sadece görselleri işle
                 let reader = new FileReader();
                 reader.onload = function (e) {
-                    let imgElement = document.createElement("img");
-                    imgElement.src = e.target.result;
-                    imgElement.className = "img-thumbnail";
-                    imgElement.style.width = "80px";
-                    imgElement.style.height = "80px";
-                    imgElement.style.objectFit = "cover";
-                    imgElement.style.borderRadius = "8px";
-                    imgElement.style.cursor = "pointer";
-                    imgElement.title = file.name;
+                    let imgElement = $("<img>")
+                        .attr("src", e.target.result)
+                        .addClass("img-thumbnail")
+                        .css({
+                            "width": "80px",
+                            "height": "80px",
+                            "object-fit": "cover",
+                            "border-radius": "8px",
+                            "cursor": "pointer"
+                        })
+                        .attr("title", file.name);
 
-                    previewContainer.appendChild(imgElement);
+                    previewContainer.append(imgElement);
                 };
                 reader.readAsDataURL(file);
             }
         });
     });
 });
+
+
 
 $(document).ready(function () {
     let variantIndex = 1;
