@@ -1,12 +1,14 @@
-﻿using ExcelDataReader;
+﻿using System.Data;
+using System.IO.Compression;
+using ExcelDataReader;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Shift_System.Application.Extensions;
+using Shift_System.Application.Features.Products.Queries;
 using Shift_System.Application.Repositories;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Shared.Helpers;
-using System.Data;
-using System.IO.Compression;
 
 namespace Shift_System.Application.Interfaces
 {
@@ -19,6 +21,7 @@ namespace Shift_System.Application.Interfaces
     public interface IProductService
     {
         Task<Result<Guid>> ImportProductsFromExcel(ImportProductDto dto);
+        Task<IActionResult> AddVariant(Shift_System.Application.Features.Products.Queries.ProductVariantDto model);
     }
 
     public class ProductService : IProductService
@@ -196,7 +199,6 @@ namespace Shift_System.Application.Interfaces
             return extractedFiles;
         }
 
-
         private string GenerateVariantCode(string productName, string size, string color)
         {
             string consonants = "bcçdfgğhjklmnprsştvyzBCÇDFGĞHJKLMNPRSŞTVYZ";
@@ -204,6 +206,65 @@ namespace Shift_System.Application.Interfaces
 
             if (string.IsNullOrEmpty(productBase))
                 productBase = productName.Length > 3 ? productName.Substring(0, 3) : productName;
+
+            string sizePart = !string.IsNullOrEmpty(size) ? size.Substring(0, Math.Min(2, size.Length)).ToUpper() : "XX";
+            string colorPart = !string.IsNullOrEmpty(color) ? color.Substring(0, Math.Min(2, color.Length)).ToUpper() : "XX";
+
+            return $"{productBase.ToUpper()}-{sizePart}{colorPart}-{new Random().Next(100, 999)}";
+        }
+
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
+
+        public async Task<IActionResult> AddVariant(ProductVariantDto model)
+        {
+            var product = await _unitOfWork.Repository<Product>().Entities.FirstOrDefaultAsync(x => x.Id == model.Id);
+            if (product == null)
+            {
+                return new JsonResult(new { succeeded = false, message = Messages.Data_Not_Found_TR });
+            }
+            string barcodeFolderPath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System_UI", "wwwroot", "Uploads", "Barcodes");
+            string qrCodeFolderPath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System_UI", "wwwroot", "Uploads", "QRCodes");
+            Directory.CreateDirectory(barcodeFolderPath);
+            Directory.CreateDirectory(qrCodeFolderPath);
+            string variantCode = GenerateVariantCodeSingle(product.Name, model.Size, model.Color);
+            string variantBarcode = BarcodeHelper.GenerateEAN13Barcode();
+            string variantBarcodeImage = BarcodeHelper.GenerateBarcode(variantBarcode, barcodeFolderPath);
+            string variantQRCode = $"Product: {product.Name}, Size: {model.Size}, Color: {model.Color}";
+            string variantQRCodeImage = QRCodeHelper.GenerateQRCode(variantQRCode, qrCodeFolderPath);
+            var variant = new ProductVariant
+            {
+                ProductId = product.Id,
+                Size = model.Size,
+                Color = model.Color,
+                Stock = model.Stock,
+                Price = model.Price,
+                Status = true,
+                Code = variantCode,
+                Barcode = variantBarcode,
+                BarcodeImage = variantBarcodeImage,
+                QRCode = variantQRCode,
+                QRCodeImage = variantQRCodeImage
+            };
+            await _unitOfWork.Repository<ProductVariant>().AddAsync(variant);
+            await _unitOfWork.Save(new CancellationToken());
+            return new JsonResult(new { succeeded = true, message = Messages.Added_Success_TR });
+        }
+
+        private string GenerateVariantCodeSingle(string productName, string size, string color)
+        {
+            string consonants = "bcçdfgğhjklmnprsştvyzBCÇDFGĞHJKLMNPRSŞTVYZ";
+            string productBase = new string(productName.Where(c => consonants.Contains(c)).ToArray());
+
+            if (string.IsNullOrEmpty(productBase))
+            {
+                productBase = productName.Length > 3 ? productName.Substring(0, 3) : productName;
+            }
 
             string sizePart = !string.IsNullOrEmpty(size) ? size.Substring(0, Math.Min(2, size.Length)).ToUpper() : "XX";
             string colorPart = !string.IsNullOrEmpty(color) ? color.Substring(0, Math.Min(2, color.Length)).ToUpper() : "XX";

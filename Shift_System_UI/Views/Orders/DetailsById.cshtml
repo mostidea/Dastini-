@@ -55,28 +55,28 @@
 					@(Model.Select(x => x.Order.IsPaid == true).FirstOrDefault() ? "Tamamlandı" : "Beklemede")
 				</span> <br />
 				Sipariş Durumu : <span class="badge bg-warning"> @Model.Select(x => x.Order.OperationType.Name).FirstOrDefault()  </span> <br />
-				@if (@Model.Select(x => x.Order.OperationTypeId == Guid.Parse("278A2E33-8BA7-465F-A478-08DD4054B2A1")).FirstOrDefault())
+				@if (@Model.Select(x => x.Order.OperationTypeId == Guid.Parse(StaticValueHelpers.OrderRejectedOperationTypeId)).FirstOrDefault())
 				{
 					<p> <b> Red Cevabı : </b> @Model.Select(x => x.Order.RejectedAnswer).FirstOrDefault() </p>
 				}
 				@if (isDealer)
 				{
 					<br />
-					@if (@Model.Select(x => x.Order.OperationTypeId == Guid.Parse("278A2E33-8BA7-465F-A478-08DD4054B2A4")).FirstOrDefault())
+					@if (@Model.Select(x => x.Order.OperationTypeId == Guid.Parse(StaticValueHelpers.OrderCompletedOperationTypeId)).FirstOrDefault())
 					{
 						<button type="button" class="btn btn-sm btn-warning">
 							<i class="fas fa-redo"></i> Tekrarla
 						</button>
 					}
-					@if (@Model.Select(x => x.Order.IsPaid != true && x.Order.OperationTypeId == Guid.Parse("4A34AE67-9B15-4CB7-A477-08DD4054B2A4")).FirstOrDefault())
+					@if (@Model.Select(x => x.Order.IsPaid != true && x.Order.OperationTypeId == Guid.Parse(StaticValueHelpers.OrderWaitingOperationTypeId)).FirstOrDefault())
 					{
 						<br />
 						<button type="button" class="btn btn-sm btn-danger">
 							<i class="fas fa-times"></i> İptal Et
 						</button>
 					}
-					@if (@Model.Select(x => x.Order.IsPaid != true && x.Order.OperationTypeId != Guid.Parse("278A2E33-8BA7-465F-A478-08DD4054B2A4")
-										&& x.Order.OperationTypeId != Guid.Parse("278a2e33-8ba7-465f-a478-08dd4054b2a1")).FirstOrDefault())
+					@if (@Model.Select(x => x.Order.IsPaid != true && x.Order.OperationTypeId != Guid.Parse(StaticValueHelpers.OrderCompletedOperationTypeId)
+										&& x.Order.OperationTypeId != Guid.Parse(StaticValueHelpers.OrderRejectedOperationTypeId)).FirstOrDefault())
 					{
 						<button class="btn btn-sm btn-success">
 							<i class="fas fa-dollar"></i> Ödeme Yap
@@ -85,7 +85,7 @@
 				}
 				@if (isSuperAdmin)
 				{
-					@if (@Model.Select(x => x.Order.OperationTypeId == Guid.Parse("4A34AE67-9B15-4CB7-A477-08DD4054B2A4")).FirstOrDefault())
+					@if (@Model.Select(x => x.Order.OperationTypeId == Guid.Parse(StaticValueHelpers.OrderWaitingOperationTypeId)).FirstOrDefault())
 					{
 						<br />
 						<button onclick="confirmOrder(this)" data-url="/Orders/ConfirmOrder/@Model.Select(x => x.OrderId).FirstOrDefault()" class="btn btn-sm btn-success">

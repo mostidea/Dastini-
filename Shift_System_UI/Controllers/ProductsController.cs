@@ -65,49 +65,8 @@ namespace Shift_System_UI.Controllers
         [Authorize(Roles = "SuperAdmin")]
         public async Task<IActionResult> AddVariant([FromBody] Shift_System.Application.Features.Products.Queries.ProductVariantDto model)
         {
-            var product = await _UnitOfWork.Repository<Product>().Entities.FirstOrDefaultAsync(x => x.Id == model.Id);
-            string barcodeFolderPath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System_UI", "wwwroot", "Uploads", "Barcodes");
-            string qrCodeFolderPath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System_UI", "wwwroot", "Uploads", "QRCodes");
-
-            Directory.CreateDirectory(barcodeFolderPath);
-            Directory.CreateDirectory(qrCodeFolderPath);
-
-            string variantCode = GenerateVariantCode(product.Name, model.Size, model.Color);
-            string variantBarcode = BarcodeHelper.GenerateEAN13Barcode();
-            string variantBarcodeImage = BarcodeHelper.GenerateBarcode(variantBarcode, barcodeFolderPath);
-            string variantQRCode = $"Product: {product.Name}, Size: {model.Size}, Color: {model.Color}";
-            string variantQRCodeImage = QRCodeHelper.GenerateQRCode(variantQRCode, qrCodeFolderPath);
-            var variant = new ProductVariant
-            {
-                ProductId = product.Id,
-                Size = model.Size,
-                Color = model.Color,
-                Stock = model.Stock,
-                Price = model.Price,
-                Status = true,
-                Code = variantCode,
-                Barcode = variantBarcode,
-                BarcodeImage = variantBarcodeImage,
-                QRCode = variantQRCode,
-                QRCodeImage = variantQRCodeImage
-            };
-            await _UnitOfWork.Repository<ProductVariant>().AddAsync(variant);
-            await _UnitOfWork.Save(new CancellationToken());
-            return Ok(new { succeeded = true, message = Messages.Added_Success_TR });
+            return await _ProductService.AddVariant(model);
         }
-        private string GenerateVariantCode(string productName, string size, string color)
-        {
-            string consonants = "bcçdfgğhjklmnprsştvyzBCÇDFGĞHJKLMNPRSŞTVYZ";
-            string productBase = new string(productName.Where(c => consonants.Contains(c)).ToArray());
-            if (string.IsNullOrEmpty(productBase))
-            {
-                productBase = productName.Length > 3 ? productName.Substring(0, 3) : productName;
-            }
-            string sizePart = !string.IsNullOrEmpty(size) ? size.Substring(0, Math.Min(2, size.Length)).ToUpper() : "XX";
-            string colorPart = !string.IsNullOrEmpty(color) ? color.Substring(0, Math.Min(2, color.Length)).ToUpper() : "XX";
-            return $"{productBase.ToUpper()}-{sizePart}{colorPart}-{new Random().Next(100, 999)}";
-        }
-
 
         [HttpGet]
         [Authorize(Roles = "SuperAdmin")]
@@ -116,7 +75,7 @@ namespace Shift_System_UI.Controllers
             var variant = await _UnitOfWork.Repository<ProductVariant>().Entities.FirstOrDefaultAsync(x => x.Id == id);
             if (variant == null)
             {
-                return NotFound(new { succeeded = false, message = "Varyant bulunamadı." });
+                return NotFound(new { succeeded = false, message = Messages.Data_Not_Found_TR });
             }
             variant.Status = variant.Status != true;
             await _UnitOfWork.Repository<ProductVariant>().UpdateAsync(variant);

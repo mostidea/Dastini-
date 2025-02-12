@@ -2,6 +2,7 @@
 {
     public static class Messages
     {
+        public const string TicketClosedSuccess = "Talep Başarıyla Kapatıldı!";
         public const string PaymentSuccess = "Ödeme Kaydı Başarıyla Yapıldı!";
         public const string NotificationNotFound = "Bildirim Türü Bulunamadı!";
         public const string OrderConfirmNotification = "Stok Siparişiniz Onaylanmıştır!";

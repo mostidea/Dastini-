@@ -121,5 +121,18 @@
         public const string Error403 = "Erişim engellendi (403)";
         public const string Error404 = "Sayfa bulunamadı (404)";
         public const string Error500 = "Sunucu hatası (500)";
+
+
+
+        public const string OrderWaitingOperationTypeId = "4A34AE67-9B15-4CB7-A477-08DD4054B2A4";
+        public const string OrderRejectedOperationTypeId = "278A2E33-8BA7-465F-A478-08DD4054B2A1";
+        public const string OrderCompletedOperationTypeId = "278A2E33-8BA7-465F-A478-08DD4054B2A4";
+
+
+        public const string TicketAnsweredOperationTypeId = "8E263287-E71B-4DAB-8C6D-D82CCE820B28";
+        public const string NewTicketOperationTypeId = "443C06C8-B35A-4078-8380-B808256263AC";
+        public const string CloseTicketOperationTypeId = "89DBD569-4806-47A1-837B-88E741BC2338";
+
+
     }
 }

@@ -284,13 +284,14 @@ namespace Shift_System_UI.Controllers
             {
                 Description = _messageCompare,
                 DataId = id,
-                OperationTypeId = Guid.Parse("278A2E33-8BA7-465F-A478-08DD4054B2A1"),
+                OperationTypeId = Guid.Parse(StaticValueHelpers.OrderRejectedOperationTypeId),
                 AppUserId = storeOwnerId,
             };
 
             await _DbContext.Notifications.AddAsync(_dtoNotifi);
             await _DbContext.SaveChangesAsync();
-            _findOrder.OperationTypeId = Guid.Parse("278A2E33-8BA7-465F-A478-08DD4054B2A1");
+            //_findOrder.OperationTypeId = Guid.Parse("278A2E33-8BA7-465F-A478-08DD4054B2A1");
+            _findOrder.OperationTypeId = Guid.Parse(StaticValueHelpers.OrderRejectedOperationTypeId);
 
             await _HubContext.Clients.User(storeOwnerId).SendAsync("ReceiveNotification", _messageCompare);
             await _DbContext.SaveChangesAsync();

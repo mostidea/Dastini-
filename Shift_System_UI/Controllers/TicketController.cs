@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;
 using Shift_System.Application;
+using Shift_System.Application.Interfaces;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Persistence.Contexts;
@@ -16,10 +17,13 @@ namespace Shift_System_UI.Controllers
     {
         private readonly ApplicationDbContext _DbContext;
         private readonly IHubContext<NotificationHub> _HubContext;
-        public TicketController(ApplicationDbContext dbContext, IHubContext<NotificationHub> hubContext)
+        private readonly ITicketService _TicketService;
+
+        public TicketController(ApplicationDbContext dbContext, IHubContext<NotificationHub> hubContext, ITicketService ticketService)
         {
             _DbContext = dbContext;
             _HubContext = hubContext;
+            _TicketService = ticketService;
         }
 
         [HttpGet]
@@ -87,7 +91,7 @@ namespace Shift_System_UI.Controllers
                 Description = _MessageCompare,
                 DataId = ticket.Id,
                 AppUserId = notificationUserId,
-                OperationTypeId = Guid.Parse("8e263287-e71b-4dab-8c6d-d82cce820b28"),
+                OperationTypeId = Guid.Parse(StaticValueHelpers.TicketAnsweredOperationTypeId),
             };
             await _DbContext.Notifications.AddAsync(_notifiDto);
             await _DbContext.SaveChangesAsync();
@@ -95,56 +99,14 @@ namespace Shift_System_UI.Controllers
             return Json(new { success = true, message = "Yanıt başarıyla eklendi!" });
         }
 
+
         [HttpPost]
         public async Task<IActionResult> AddTicket([FromForm] AddTicketDto ticketDto)
         {
-            string _UserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            string filePath = null;
-            var uploadsFolderPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "uploads", "tickets");
-            if (!Directory.Exists(uploadsFolderPath))
-            {
-                Directory.CreateDirectory(uploadsFolderPath);
-            }
-            if (ticketDto.File != null && ticketDto.File.Length > 0)
-            {
-                string uniqueFileName = $"{Guid.NewGuid()}_{ticketDto.File.FileName}";
-                filePath = Path.Combine(uploadsFolderPath, uniqueFileName);
-                using (var stream = new FileStream(filePath, FileMode.Create))
-                {
-                    await ticketDto.File.CopyToAsync(stream);
-                }
-                filePath = $"/uploads/tickets/{uniqueFileName}";
-            }
-            string ticketNumber = DateTime.Now.ToString("yyyyMMdd") + "-" + new Random().Next(100000, 999999);
-            var newTicket = new Ticket
-            {
-                Subject = ticketDto.Subject,
-                Description = ticketDto.Description,
-                UserId = _UserId,
-                OperationTypeId = Guid.Parse("443c06c8-b35a-4078-8380-b808256263ac"),
-                CreatedDate = DateTime.Now,
-                FilePath = filePath,
-                UserApproved = false,
-                TicketNumber = ticketNumber
-            };
-            await _DbContext.Tickets.AddAsync(newTicket);
-            var superAdmin = await _DbContext.Users.FirstOrDefaultAsync(u => u.UserName == "superadmin_User");
-            if (superAdmin != null)
-            {
-                var _MessageCompare = ticketNumber + " numaralı ticket oluşturuldu.";
-                var _notifiDto = new Notification
-                {
-                    DataId = newTicket.Id,
-                    Description = _MessageCompare,
-                    AppUserId = superAdmin.Id,
-                    OperationTypeId = Guid.Parse("443c06c8-b35a-4078-8380-b808256263ac"),
-                };
-                await _DbContext.Notifications.AddAsync(_notifiDto);
-                await _DbContext.SaveChangesAsync();
-                await _HubContext.Clients.User(superAdmin.Id).SendAsync("ReceiveNotification", _MessageCompare);
-            }
-            return Json(new { success = true, message = Messages.Added_Success_TR });
+            string userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            return await _TicketService.AddTicket(ticketDto, userId);
         }
+
 
         [HttpPost]
         public async Task<IActionResult> CloseTicket(Guid ticketId)
@@ -153,9 +115,9 @@ namespace Shift_System_UI.Controllers
             bool isSuperAdmin = User.IsInRole("SuperAdmin");
             var ticket = await _DbContext.Tickets.FirstOrDefaultAsync(t => t.Id == ticketId);
             ticket.UserApproved = true;
-            ticket.OperationTypeId = Guid.Parse("89dbd569-4806-47a1-837b-88e741bc2338");
+            ticket.OperationTypeId = Guid.Parse(StaticValueHelpers.CloseTicketOperationTypeId);
             await _DbContext.SaveChangesAsync();
-            return Json(new { success = true, message = "Talep başarıyla kapatıldı!" });
+            return Json(new { success = true, message = Messages.TicketClosedSuccess });
         }
 
     }
