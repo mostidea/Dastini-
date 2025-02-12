@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc.Authorization;
-using Microsoft.EntityFrameworkCore;
 using Shift_System.Application;
 using Shift_System.Application.Extensions;
 using Shift_System.Infrastructure.Extensions;
@@ -74,7 +73,6 @@ using (var scope = app.Services.CreateScope())
     var dbContext = services.GetRequiredService<ApplicationDbContext>();
     await RoleAndUserInitialization.InitializeRolesAndSuperAdminAsync(services, builder.Configuration);
     await SeedData.SeedDatabaseAsync(dbContext);
-
 }
 
 // Configure the HTTP request pipeline.

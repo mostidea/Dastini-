@@ -1,9 +1,9 @@
-﻿using Dapper;
+﻿using System.Linq.Dynamic.Core;
+using Dapper;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Shift_System.Application.Extensions;
 using Shift_System.Application.Features.Products.Commands;
 using Shift_System.Application.Features.Products.Queries;
 using Shift_System.Application.Interfaces;
@@ -11,7 +11,6 @@ using Shift_System.Application.Repositories;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Persistence.Contexts;
 using Shift_System.Shared.Helpers;
-using System.Linq.Dynamic.Core;
 
 namespace Shift_System_UI.Controllers
 {
@@ -114,6 +113,16 @@ namespace Shift_System_UI.Controllers
         }
 
 
+
+
+
+
+
+        [AllowAnonymous]
+        public IActionResult All()
+        {
+            return View();  
+        }
 
 
 
