@@ -77,7 +77,7 @@ $(document).ready(function () {
         var formData = new FormData(this);
 
         $.ajax({
-            url: '/Products/AddProduct',
+            url: '/Panel/Products/AddProduct',
             type: 'POST',
             data: formData,
             processData: false,
@@ -155,7 +155,7 @@ $(document).ready(function () {
         e.preventDefault(); // Sayfa yenilemesini engelle
         var formData = new FormData(this);
         $.ajax({
-            url: '/Products/UpdateProduct', // Güncelleme işlemi için URL
+            url: '/Panel/Products/UpdateProduct', // Güncelleme işlemi için URL
             type: 'POST',
             data: formData,
             processData: false,
@@ -228,7 +228,7 @@ function addVariant(productId) {
     }
 
     $.ajax({
-        url: '/Products/AddVariant',
+        url: '/Panel/Products/AddVariant',
         type: 'POST',
         contentType: 'application/json',
         data: JSON.stringify({
@@ -258,7 +258,7 @@ function deleteVariant(variantId) {
     }).then((result) => {
         if (result.isConfirmed) {
             $.ajax({
-                url: `/Products/DeleteVariant/${variantId}`,
+                url: `/Panel/Products/DeleteVariant/${variantId}`,
                 type: 'GET',
                 success: function (response) {
                     Swal.fire('Başarılı!', response.message, 'success').then(() => location.reload());
@@ -287,7 +287,7 @@ $(document).ready(function () {
         formData.append("ImageZipFile", zipFile); // ✅ ZIP dosyasını da ekliyoruz
 
         $.ajax({
-            url: "/Products/ImportProducts",
+            url: "/Panel/Products/ImportProducts",
             type: "POST",
             data: formData,
             contentType: false,

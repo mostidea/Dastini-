@@ -5,7 +5,7 @@ $(document).ready(function () {
 
     function loadBasket() {
         $.ajax({
-            url: '/Basket/GetBasket',
+            url: '/Panel/Basket/GetBasket',
             type: 'GET',
             success: function (response) {
                 if (response.success) {
@@ -69,7 +69,7 @@ $(document).ready(function () {
         let productId = $(this).data('product-id');
         let quantity = parseInt($(this).val());
         $.ajax({
-            url: '/Basket/UpdateQuantity',
+            url: '/Panel/Basket/UpdateQuantity',
             type: 'POST',
             data: { productId: productId, quantity: quantity },
             success: function (response) {
@@ -89,7 +89,7 @@ $(document).ready(function () {
     $(document).on('click', '.remove-item', function () {
         let productId = $(this).data('product-id');
         $.ajax({
-            url: '/Basket/RemoveFromBasket',
+            url: '/Panel/Basket/RemoveFromBasket',
             type: 'POST',
             data: { productId: productId },
             success: function (response) {
@@ -108,7 +108,7 @@ $(document).ready(function () {
     // Sepeti tamamen temizleme işlemi
     $('#clear-basket').on('click', function () {
         $.ajax({
-            url: '/Basket/ClearBasket',
+            url: '/Panel/Basket/ClearBasket',
             type: 'POST',
             success: function (response) {
                 if (response.success) {
@@ -130,7 +130,7 @@ $(document).ready(function () {
         e.preventDefault();
         var description = $('#description').val();
         $.ajax({
-            url: '/Orders/AddOrder',
+            url: '/Panel/Orders/AddOrder',
             type: 'GET',
             data: { _description: description }, // Açıklama değerini gönder
             success: function (response) {

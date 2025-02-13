@@ -1,0 +1,537 @@
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Shift_System.Application.DTOs.Email;
+using Shift_System.Application.Interfaces;
+using Shift_System.Domain.Entities.Models;
+using Shift_System.Domain.Entities.Tables;
+using Shift_System.Infrastructure.Services;
+using Shift_System.Persistence.Contexts;
+using Shift_System.Shared.Helpers;
+
+namespace Shift_System_UI.Areas.Panel.Controllers
+{
+    [Area("Panel")] // Bu satır çok önemli!
+    public class AdminController : Controller
+    {
+        private readonly UserManager<AppUser> _userManager;
+        private readonly RoleManager<IdentityRole> _roleManager;
+        private readonly ApplicationDbContext _DbContext;
+        private readonly IEmailService _emailService;
+        private readonly IConfiguration _configuration;
+        private readonly ISmsService _SmsService;
+        private readonly IWebHostEnvironment _env;
+        private readonly IRoleAssignmentService _RoleAssignmentService;
+        private readonly IUserCreateService _UserCreateService;
+        private readonly IUserEditRoleService _UserEditRoleService;
+        private readonly IUserManagementService _UserManagementService;
+        private readonly IUserRoleService _UserRoleService;
+        private readonly WebSiteSettingService _WebSiteSettingService;
+
+        public AdminController(UserManager<AppUser> userManager, RoleManager<IdentityRole> roleManager, ApplicationDbContext dbContext, IEmailService emailService,
+    IConfiguration configuration, IWebHostEnvironment env, ISmsService smsService, IRoleAssignmentService roleAssignmentService, IUserCreateService userCreateService, IUserEditRoleService userEditRoleService, IUserManagementService userManagementService, IUserRoleService userRoleService, WebSiteSettingService webSiteSettingService)
+        {
+            _userManager = userManager;
+            _roleManager = roleManager;
+            _DbContext = dbContext;
+            _emailService = emailService;
+            _configuration = configuration;
+            _env = env;
+            _SmsService = smsService;
+            _RoleAssignmentService = roleAssignmentService;
+            _UserCreateService = userCreateService;
+            _UserEditRoleService = userEditRoleService;
+            _UserManagementService = userManagementService;
+            _UserRoleService = userRoleService;
+            _WebSiteSettingService = webSiteSettingService;
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Page()
+        {
+            var superAdminUserName = User.Identity.Name;
+            var model = await _RoleAssignmentService.GetRoleAssignmentViewModelAsync(superAdminUserName);
+            return View(model);
+        }
+
+        [HttpGet]
+        public JsonResult GetAdminUsers()
+        {
+            var superadmin = _userManager.GetUserAsync(User).Result?.UserName;
+            var adminUsers = _userManager.GetUsersInRoleAsync("Admin").Result
+                .Select(u => new { u.Id, u.UserName }).Where(x => x.UserName != superadmin)
+                .ToList();
+            return Json(adminUsers);
+        }
+
+        [HttpGet]
+        public JsonResult GetUsersWithoutCreatedBy()
+        {
+            var superadmin = _userManager.GetUserAsync(User).Result?.UserName;
+            var users = _DbContext.Users
+                .Where(u => u.CreatedBy == null && u.UserName != superadmin)
+                .Select(u => new { u.Id, u.UserName })
+                .ToList();
+            return Json(users);
+        }
+
+        [HttpPost]
+        public JsonResult AssignAdminToUser(string adminUserId, string targetUserId)
+        {
+            try
+            {
+                var targetUser = _DbContext.Users.FirstOrDefault(u => u.Id == targetUserId);
+                if (targetUser != null)
+                {
+                    targetUser.CreatedBy = Guid.Parse(adminUserId);
+                    _DbContext.SaveChanges();
+                    return Json(new { success = true, message = Messages.Assign_Success_To_Admin });
+                }
+                else
+                {
+                    return Json(new { success = false, message = Messages.User_Not_Found_TR });
+                }
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = $"Bir hata oluştu: {ex.Message}" });
+            }
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> AssignRole(RoleAssignmentModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                // ModelState içindeki hataları loglayın veya hata mesajını gösterin
+                foreach (var modelError in ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    Console.WriteLine(modelError.ErrorMessage); // Hata mesajını konsola yazdırabilirsiniz
+                }
+
+                TempData["Message"] = Messages.Invalid_Input_TR; // "Geçersiz model verisi!" yerine Messages sınıfı kullanıldı
+                return RedirectToAction("Page");
+            }
+
+            var user = await _userManager.FindByNameAsync(model.Username);
+            if (user == null)
+            {
+                TempData["Message"] = Messages.User_Not_Found_TR; // Kullanıcı bulunamadı mesajı
+                return RedirectToAction("Page");
+            }
+
+            var roleExists = await _roleManager.RoleExistsAsync(model.RoleName);
+            if (!roleExists)
+            {
+                TempData["Message"] = Messages.Role_Not_Found_TR; // Rol bulunamadı mesajı
+                return RedirectToAction("Page");
+            }
+
+            var result = await _userManager.AddToRoleAsync(user, model.RoleName);
+            if (result.Succeeded)
+            {
+                TempData["Message"] = Messages.Role_Assigned_Successfully_TR; // Rol başarıyla atandı mesajı
+            }
+            else
+            {
+                TempData["Message"] = Messages.Role_Assignment_Failed_TR; // Rol atama başarısız mesajı
+            }
+
+            return RedirectToAction("Page");
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> CreateRole(string roleName)
+        {
+            if (string.IsNullOrWhiteSpace(roleName))
+            {
+                TempData["Message"] = Messages.Invalid_Input_TR; // Geçersiz giriş mesajı
+                return RedirectToAction("Page");
+            }
+            var roleExists = await _roleManager.RoleExistsAsync(roleName);
+            if (roleExists)
+            {
+                TempData["Message"] = Messages.Role_Already_Exists_TR; // Rol zaten var mesajı
+                return RedirectToAction("Page");
+            }
+            var result = await _roleManager.CreateAsync(new IdentityRole(roleName));
+            if (result.Succeeded)
+            {
+                TempData["Message"] = Messages.Role_Created_Successfully_TR; // Rol başarıyla oluşturuldu mesajı
+            }
+            else
+            {
+                TempData["Message"] = Messages.Role_Creation_Failed_TR; // Rol oluşturma başarısız mesajı
+            }
+            return RedirectToAction("Page");
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> DeleteRole(string roleToDelete)
+        {
+            if (string.IsNullOrEmpty(roleToDelete))
+            {
+                TempData["Message"] = "Rol seçilmedi.";
+                return RedirectToAction("Page"); // Yönlendirme işlemini güncelleyin.
+            }
+            var role = await _roleManager.FindByNameAsync(roleToDelete);
+            if (role == null)
+            {
+                TempData["Message"] = "Rol bulunamadı.";
+                return RedirectToAction("Page");
+            }
+            var result = await _roleManager.DeleteAsync(role);
+            if (result.Succeeded)
+            {
+                TempData["Message"] = "Rol başarıyla silindi.";
+            }
+            else
+            {
+                TempData["Message"] = "Rol silinirken bir hata oluştu.";
+            }
+            return RedirectToAction("Page");
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> WebSiteSettings()
+        {
+            var defaultSettings = new List<WebSiteSetting>
+    {
+        new WebSiteSetting { Name = "Logo" },
+        new WebSiteSetting { Name = "Başlık", }
+    };
+            foreach (var setting in defaultSettings)
+            {
+                if (!await _DbContext.WebSiteSettings.AnyAsync(x => x.Name == setting.Name))
+                    await _DbContext.AddAsync(setting);
+            }
+            await _DbContext.SaveChangesAsync();
+            return View(await _DbContext.WebSiteSettings.ToListAsync());
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> WebSiteSettingSave(Guid id, string value, IFormFile? file)
+        {
+            var result = await _WebSiteSettingService.UpdateSettingAsync(id, value, file);
+            if (result.Success)
+            {
+                return Json(new { success = true, message = result.Message });
+            }
+            return Json(new { success = false, message = result.Message });
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> SendSingleEmail(string emailAddress, string subject, string content)
+        {
+            var request = new EmailRequestDto
+            {
+                From = _configuration["SmtpSettings:SendMailFromAddress"],
+                To = emailAddress,
+                Subject = subject,
+                Body = content
+            };
+            try
+            {
+                await _emailService.SendAsync(request);
+                return Json(new { success = true, message = Messages.Email_Sent_Success_TR });
+            }
+            catch
+            {
+                return Json(new { success = false, message = Messages.Email_Sent_Failed_TR });
+            }
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> SendAllEmails(string subject, string content)
+        {
+            var allUsers = _userManager.Users.Select(u => u.Email).ToList();
+            var fromAddress = _configuration["SmtpSettings:SendMailFromAddress"];
+            try
+            {
+                await _emailService.SendToMultipleAsync(allUsers, subject, content, fromAddress);
+                return Json(new { success = true, message = Messages.Email_Sent_Success_TR });
+            }
+            catch
+            {
+                return Json(new { success = false, message = Messages.Email_Sent_Failed_TR });
+            }
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> SmsSend(SmsSendModel model)
+        {
+            await _SmsService.SendSmsAsync(model);
+            return Json(true);
+        }
+
+
+
+        [HttpGet]
+        [Authorize(Roles = "SuperAdmin,UserAdmin")]
+        public async Task<IActionResult> CreateUser()
+        {
+            var currentUser = await _userManager.GetUserAsync(User);
+            bool isSuperAdmin = await _userManager.IsInRoleAsync(currentUser, "SuperAdmin");
+            List<IdentityRole> roles;
+            if (isSuperAdmin)
+            {
+                roles = _roleManager.Roles.Where(x => x.Name != "SuperAdmin").ToList();
+            }
+            else
+            {
+                // SuperAdmin değilse, sadece SuperAdmin ve UserAdmin dışındaki rolleri getir
+                roles = _roleManager.Roles
+                    .Where(r => r.Name != "SuperAdmin" && r.Name != "UserAdmin")
+                    .ToList();
+            }
+            if (roles == null || roles.Count == 0)
+            {
+                TempData["Message"] = Messages.Role_Not_Found_TR;
+                return RedirectToAction("Page");
+            }
+            var _cityList = await _DbContext.Cities
+    .Select(x => new { x.Id, x.Name })
+    .ToListAsync();
+            ViewBag.CityList = _cityList;
+            var model = new CreateUserViewModel
+            {
+                Roles = roles
+            };
+            return View(model);
+        }
+
+        [HttpPost]
+        [Authorize(Roles = "SuperAdmin,UserAdmin")]
+        public async Task<IActionResult> CreateUser(CreateUserViewModel model)
+        {
+            var currentUsername = User.Identity.Name;
+            var currentUserId = _userManager.GetUserId(User);
+            var result = await _UserCreateService.CreateUserAsync(model, currentUsername, currentUserId);
+            return Json(new { success = result.Success, message = result.Message });
+        }
+
+
+
+        [HttpPost]
+        public async Task<IActionResult> ToggleUserStatus(Guid id, bool status)
+        {
+            var user = await _userManager.FindByIdAsync(id.ToString());
+            if (user == null)
+            {
+                return Json(new { success = false, message = Messages.User_Not_Found_TR });
+            }
+            user.Status = status;
+            var result = await _userManager.UpdateAsync(user);
+            if (result.Succeeded)
+            {
+                return Json(new { success = true, message = Messages.User_Update_Success_TR });
+            }
+            else
+            {
+                return Json(new { success = false, message = Messages.User_Update_Failed_TR });
+            }
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> UserEditRoles(Guid id)
+        {
+            var currentUser = await _userManager.GetUserAsync(User);
+            var result = await _UserRoleService.GetUserRolesAsync(id, currentUser);
+            if (!result.Success)
+            {
+                return Json(new { success = result.Success, message = result.Message });
+            }
+            return Json(result.Data);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> UserEditRoles(UserRolesEditViewModelForWeb model)
+        {
+            var result = await _UserEditRoleService.EditUserRolesAsync(model);
+            return Json(new { success = result.Success, message = result.Message });
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> UsersOfAdmin()
+        {
+            var currentUser = await _userManager.GetUserAsync(User);
+            var isSuperAdmin = await _userManager.IsInRoleAsync(currentUser, "SuperAdmin");
+            var model = await _UserManagementService.GetUsersOfAdminAsync(currentUser, isSuperAdmin);
+            return View(model);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> UnlockUser(string userId)
+        {
+            var user = await _userManager.FindByIdAsync(userId);
+            user.LockoutEnd = null;
+            _DbContext.Users.Update(user);
+            await _DbContext.SaveChangesAsync();
+            return Json(new { succeeded = true, message = Messages.UserBanRemove });
+        }
+
+    }
+}
+
+
+//Ayarlar Kısmı (Kaldırıldı)
+//[HttpGet]
+//public IActionResult Settings()
+//{
+//    var webFilePath = Path.Combine(Directory.GetCurrentDirectory(), "appsettings.json");
+//    var apiFilePath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System.WebAPI", "appsettings.json");
+//    var emailTemplatePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "EmailTemplate.html");
+//    var model = new SettingsViewModel
+//    {
+//        WebJsonContent = System.IO.File.ReadAllText(webFilePath),
+//        ApiJsonContent = System.IO.File.ReadAllText(apiFilePath),
+//        EmailTemplateContent = System.IO.File.Exists(emailTemplatePath) ? System.IO.File.ReadAllText(emailTemplatePath) : ""
+//    };
+//    return View(model);
+//}
+//[HttpPost]
+//public IActionResult SaveSettings(SettingsViewModel model)
+//{
+//    try
+//    {
+//        var webFilePath = Path.Combine(Directory.GetCurrentDirectory(), "appsettings.json");
+//        var apiFilePath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System.WebAPI", "appsettings.json");
+//        var emailTemplatePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "EmailTemplate.html");
+
+//        if (!string.IsNullOrEmpty(model.WebJsonContent))
+//        {
+//            JObject.Parse(model.WebJsonContent);
+//            System.IO.File.WriteAllText(webFilePath, model.WebJsonContent);
+//        }
+
+//        if (!string.IsNullOrEmpty(model.ApiJsonContent))
+//        {
+//            JObject.Parse(model.ApiJsonContent);
+//            System.IO.File.WriteAllText(apiFilePath, model.ApiJsonContent);
+//        }
+
+//        if (!string.IsNullOrEmpty(model.EmailTemplateContent))
+//        {
+//            System.IO.File.WriteAllText(emailTemplatePath, model.EmailTemplateContent);
+//        }
+
+//        TempData["SuccessMessage"] = Messages.Data_Saved_Successfully_TR;
+//    }
+//    catch (Exception ex)
+//    {
+//        TempData["ErrorMessage"] = $"Bir hata oluştu: {ex.Message}";
+//    }
+
+//    return RedirectToAction("Settings");
+//}
+//[HttpPost]
+//public IActionResult SetFolderPermission([FromBody] PermissionRequestModel request)
+//{
+//    try
+//    {
+//        string folderPath = Path.Combine(_env.WebRootPath, request.Folder);
+
+//        if (!Directory.Exists(folderPath))
+//        {
+//            Directory.CreateDirectory(folderPath);
+//        }
+
+//        AddFolderPermissions(folderPath, request.User, FileSystemRights.Modify);
+
+//        return Json("İzinler başarıyla eklendi.");
+//    }
+//    catch (Exception ex)
+//    {
+//        return StatusCode(500, "Beklenmeyen bir hata oluştu: " + ex.Message);
+//    }
+//}
+//[HttpPost]
+//public IActionResult RemoveFolderPermission([FromBody] PermissionRequestModel request)
+//{
+//    try
+//    {
+//        string folderPath = Path.Combine(_env.WebRootPath, request.Folder);
+
+//        if (!Directory.Exists(folderPath))
+//        {
+//            return NotFound("Belirtilen klasör bulunamadı.");
+//        }
+
+//        RemoveFolderPermissions(folderPath, request.User);
+
+//        return Json("İzinler başarıyla kaldırıldı.");
+//    }
+//    catch (Exception ex)
+//    {
+//        return StatusCode(500, "Beklenmeyen bir hata oluştu: " + ex.Message);
+//    }
+//}
+//public void AddFolderPermissions(string folderPath, string user, FileSystemRights rights)
+//{
+//    DirectoryInfo directoryInfo = new(folderPath);
+//    DirectorySecurity directorySecurity = directoryInfo.GetAccessControl();
+
+//    FileSystemAccessRule accessRule = new(
+//        user,
+//        rights,
+//        InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit,
+//        PropagationFlags.None,
+//        AccessControlType.Allow
+//    );
+
+//    directorySecurity.AddAccessRule(accessRule);
+//    directoryInfo.SetAccessControl(directorySecurity);
+//}
+//public void RemoveFolderPermissions(string folderPath, string user)
+//{
+//    DirectoryInfo directoryInfo = new(folderPath);
+//    DirectorySecurity directorySecurity = directoryInfo.GetAccessControl();
+
+//    FileSystemAccessRule accessRule = new(
+//        user,
+//        FileSystemRights.Modify,
+//        InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit,
+//        PropagationFlags.None,
+//        AccessControlType.Allow
+//    );
+
+//    directorySecurity.RemoveAccessRuleSpecific(accessRule);
+//    directoryInfo.SetAccessControl(directorySecurity);
+//}
+//[HttpPost]
+//public IActionResult DeleteAllUserRoles()
+//{
+//    try
+//    {
+//        var superadmin = _userManager.GetUserAsync(User).Result?.Id;
+//        var userRoles = _DbContext.UserRoles.Where(x => x.UserId != superadmin).ToList();
+//        _DbContext.UserRoles.RemoveRange(userRoles);
+//        _DbContext.SaveChanges();
+//        return Json(new { success = true, message = Messages.All_User_Roles_Deleted });
+//    }
+//    catch (Exception ex)
+//    {
+//        return Json(new { success = false, message = $"Bir hata oluştu: {ex.Message}" });
+//    }
+//}
+//[HttpPost]
+//public IActionResult DeactivateAllUsers()
+//{
+//    try
+//    {
+//        var superadmin = _userManager.GetUserAsync(User).Result?.UserName;
+//        var users = _DbContext.Users.Where(x => x.UserName != superadmin).ToList();
+//        foreach (var user in users)
+//        {
+//            user.Status = false;
+//        }
+//        _DbContext.SaveChanges();
+//        return Json(new { success = true, message = Messages.All_Users_DeActive });
+//    }
+//    catch (Exception ex)
+//    {
+//        return Json(new { success = false, message = $"Bir hata oluştu: {ex.Message}" });
+//    }
+//}
+

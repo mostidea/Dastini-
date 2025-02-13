@@ -20,7 +20,7 @@
         formData.append("value", textInput.value);
     }
 
-    fetch('/Admin/WebSiteSettingSave', {
+    fetch('/Panel/Admin/WebSiteSettingSave', {
         method: 'POST',
         body: formData
     })

@@ -5,7 +5,7 @@
     function loadProducts(page = 1, searchQuery = "") {
         pageSize = parseInt($("#pageSizeSelect").val()) || 50;
         $.ajax({
-            url: "/Products/GetProducts",
+            url: "/Panel/Products/GetProducts",
             type: "GET",
             data: { searchQuery: searchQuery, page: page, pageSize: pageSize, sortColumn: "Name", sortOrder: "asc" },
             success: function (response) {
@@ -108,7 +108,7 @@
     $(document).on("click", ".view-details", function () {
         let productId = $(this).data("product-id");
         $.ajax({
-            url: "/Products/GetProductDetails",
+            url: "/Panel/Products/GetProductDetails",
             type: "GET",
             data: { productId: productId },
             success: function (response) {

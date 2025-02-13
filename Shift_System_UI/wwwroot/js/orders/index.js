@@ -14,7 +14,7 @@
         }
 
         $.ajax({
-            url: "/Orders/GetOrders",
+            url: "/Panel/Orders/GetOrders",
             type: "GET",
             data: {
                 dateFilter: dateFilter,
@@ -46,7 +46,7 @@
         }
 
         $.ajax({
-            url: "/Orders/SearchOrders",
+            url: "/Panel/Orders/SearchOrders",
             type: "GET",
             data: {
                 orderNumber: query,
@@ -81,7 +81,7 @@
                     <td>${new Date(item.CreatedDate).toLocaleDateString()}</td>
                     <td>${item.Description}</td>
                     <td><button class="btn btn-sm ${item.IsPaid ? 'btn-info' : 'btn-warning'}">${item.IsPaid ? 'Tamamlandı' : 'Beklemede'}</button></td>
-                    <td><a href="/Orders/DetailsById/${item.Id}" class="btn btn-sm btn-info"><i class="fas fa-edit"></i> Detay</a></td>
+                    <td><a href="/Panel/Orders/DetailsById/${item.Id}" class="btn btn-sm btn-info"><i class="fas fa-edit"></i> Detay</a></td>
                 </tr>
             `;
         });

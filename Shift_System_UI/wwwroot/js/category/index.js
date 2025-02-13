@@ -9,7 +9,7 @@
         }
 
         $.ajax({
-            url: '/Category/AddCategory',
+            url: '/Panel/Category/AddCategory',
             type: 'POST',
             contentType: 'application/json',
             data: JSON.stringify({ Name: categoryName }),
@@ -40,7 +40,7 @@
         }
 
         $.ajax({
-            url: '/Category/AddSubCategory',
+            url: '/Panel/Category/AddSubCategory',
             type: 'POST',
             contentType: 'application/json',
             data: JSON.stringify({ Name: subCategoryName, CategoryId: categoryId }),
@@ -60,7 +60,7 @@
         const status = $(this).is(':checked');
 
         $.ajax({
-            url: '/Category/ToggleCategoryStatus',
+            url: '/Panel/Category/ToggleCategoryStatus',
             type: 'POST',
             contentType: 'application/json',
             data: JSON.stringify({ id: categoryId, status: status }),
@@ -81,7 +81,7 @@
         const status = $(this).is(':checked');
 
         $.ajax({
-            url: '/Category/ToggleSubCategoryStatus',
+            url: '/Panel/Category/ToggleSubCategoryStatus',
             type: 'POST',
             contentType: 'application/json',
             data: JSON.stringify({ id: subCategoryId, status: status }),

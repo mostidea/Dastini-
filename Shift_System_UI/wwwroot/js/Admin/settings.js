@@ -86,7 +86,7 @@
             }).then((willAssign) => {
                 if (willAssign) {
                     $.ajax({
-                        url: '/Admin/AssignAdminToUser',
+                        url: '/Panel/Admin/AssignAdminToUser',
                         type: 'POST',
                         data: { adminUserId: adminUserId, targetUserId: targetUserId },
                         success: function (response) {
@@ -118,7 +118,7 @@
         }).then((willDelete) => {
             if (willDelete) {
                 $.ajax({
-                    url: '/Admin/DeleteAllUserRoles',
+                    url: '/Panel/Admin/DeleteAllUserRoles',
                     type: 'POST',
                     success: function (response) {
                         if (response.success) {
@@ -146,7 +146,7 @@
         }).then((willDeactivate) => {
             if (willDeactivate) {
                 $.ajax({
-                    url: '/Admin/DeactivateAllUsers',
+                    url: '/Panel/Admin/DeactivateAllUsers',
                     type: 'POST',
                     success: function (response) {
                         if (response.success) {
@@ -170,7 +170,7 @@
         var content = $('#singleEmailContent').val();
 
         $.ajax({
-            url: '/Admin/SendSingleEmail',
+            url: '/Panel/Admin/SendSingleEmail',
             type: 'POST',
             data: { emailAddress: emailAddress, subject: subject, content: content },
             success: function (response) {
@@ -192,7 +192,7 @@
         var content = $('#allEmailContent').val();
 
         $.ajax({
-            url: '/Admin/SendAllEmails',
+            url: '/Panel/Admin/SendAllEmails',
             type: 'POST',
             data: { subject: subject, content: content },
             success: function (response) {
@@ -235,7 +235,7 @@
         }
 
         $.ajax({
-            url: '/Admin/SetFolderPermission/',
+            url: '/Panel/Admin/SetFolderPermission/',
             type: 'POST',
             contentType: 'application/json',
             data: JSON.stringify({ user: user, folder: folderPath }),
@@ -274,7 +274,7 @@
         }
 
         $.ajax({
-            url: '/Admin/RemoveFolderPermission/',
+            url: '/Panel/Admin/RemoveFolderPermission/',
             type: 'POST',
             contentType: 'application/json',
             data: JSON.stringify({ user: user, folder: folderPath }),

@@ -12,7 +12,7 @@ function deleteNotification(notificationId) {
 	}).then((result) => {
 		if (result.isConfirmed) {
 			$.ajax({
-				url: `/Home/DeleteNotification/${notificationId}`,
+				url: `/Panel/Home/DeleteNotification/${notificationId}`,
 				type: "GET",
 				success: function (response) {
 					if (response.succeeded) {

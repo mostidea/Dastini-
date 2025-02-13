@@ -9,11 +9,11 @@ $("#loginBtn").on("click", function (event) {
     };
     $.ajax({
         type: "POST",
-        url: "/Auth/Login/",
+        url: "/Panel/Auth/Login/",
         data: _data,
         success: function (response) {
             if (response == true) {
-                window.location.href = "/Store/Dashboard/";
+                window.location.href = "/Panel/Store/Dashboard/";
             } else {
                 //Hata mesajını swal ile göster
                 //Swal.fire(response, "Uyarı", {

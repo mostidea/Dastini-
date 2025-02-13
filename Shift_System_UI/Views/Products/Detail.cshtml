@@ -1,0 +1,175 @@
+﻿@using static Shift_System_UI.Controllers.ProductsController
+@model ProductDetailViewModel
+
+@{
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="section block-product-content">
+	<div class="container">
+		<div class="row">
+			<!-- Ürün Resimleri -->
+			<div class="col-lg-4">
+				<div class="detail-gallery">
+					<div class="slider-nav-thumbnails">
+						@foreach (var image in Model.Images.Take(7))
+						{
+										<div>
+											<div class="item-thumb"><img src="/uploads/productimages/@image" alt="@Model.Name"></div>
+										</div>
+						}
+					</div>
+					<div class="box-main-gallery big">
+						<a class="zoom-image glightbox" href="/uploads/productimages/@Model.Images.First()"></a>
+						<div class="product-image-slider">
+							@foreach (var image in Model.Images)
+							{
+											<figure class="border-radius-10">
+												<a class="glightbox" href="/uploads/productimages/@image">
+													<img src="/uploads/productimages/@image" alt="@Model.Name">
+												</a>
+											</figure>
+							}
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Ürün Bilgileri -->
+			<div class="col-lg-6">
+				<div class="box-product-info">
+					<label class="flash-sale-red">Extra 2% off</label>
+					<h2 class="font-2xl-bold">@Model.Name</h2>
+					<div class="block-price">
+						<span class="price-main">
+							@(Model.Variants.Any() ? Model.Variants.First().Price.ToString("C") : "Fiyat Bilgisi Yok")
+						</span>
+					</div>
+					<div class="block-view">
+						<p class="font-md neutral-900">@Model.Description</p>
+					</div>
+
+					<!-- Renk Seçenekleri -->
+					<div class="block-color">
+						<span>Renk Seçenekleri :</span>
+						 <div class="box-list-sizes">
+							<div class="list-sizes">
+								@foreach (var color in Model.Variants.Select(v => v.Color).Distinct())
+								{
+												<span class="item-size">@color</span>
+									@* <li>
+											<span class="box-circle-color">
+												<a class="color-@color.ToLower()" href="#">@color</a>
+											</span>
+										</li> *@
+								}
+
+					</div>
+					</div>
+					</div>
+
+					<!-- Beden Seçenekleri -->
+					<div class="block-size">
+						<span>Beden Seçenekleri :</span>
+						<div class="box-list-sizes">
+							<div class="list-sizes">
+								@foreach (var size in Model.Variants.Select(v => v.Size).Distinct())
+								{
+												<span class="item-size">@size</span>
+								}
+							</div>
+						</div>
+					</div>
+
+					<div class="block-quantity">
+						<div class="font-sm neutral-500 mb-15">Stock: <strong>@Model.Variants.Sum(v => v.Stock)</strong></div>
+					</div>
+
+					<div class="box-form-cart">
+						<a class="btn btn-brand-1-border" href="#"> Favorilere Ekle </a>
+						<a class="btn btn-brand-1-xl" href="#">Sepete Ekle </a>
+					</div>
+
+					<div class="box-product-tag d-flex justify-content-between align-items-end">
+						<div class="box-tag-left">
+							<p class="font-xs mb-5"><span class="neutral-500">SKU:</span><span class="neutral-900">@Model.Id</span></p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Ürün Açıklamaları ve Detaylar -->
+		<div class="box-detail-product">
+			<ul class="nav-tabs nav-tab-product" role="tablist">
+				<li class="nav-item" role="presentation">
+					<button class="nav-link active" id="description-tab" data-bs-toggle="tab" data-bs-target="#description" type="button" role="tab">Description</button>
+				</li>
+				<li class="nav-item" role="presentation">
+					<button class="nav-link" id="ingredients-tab" data-bs-toggle="tab" data-bs-target="#ingredients" type="button" role="tab">Ingredients</button>
+				</li>
+				<li class="nav-item" role="presentation">
+					<button class="nav-link" id="vendor-tab" data-bs-toggle="tab" data-bs-target="#vendor" type="button" role="tab">Vendor</button>
+				</li>
+			</ul>
+			<div class="tab-content">
+				<div class="tab-pane fade show active" id="description" role="tabpanel">
+					<div class="row">
+						<div class="col-lg-9 mx-auto">
+							<p>@Model.Description</p>
+						</div>
+					</div>
+				</div>
+				<div class="tab-pane fade" id="ingredients" role="tabpanel">
+					<div class="table-responsive">
+						<table class="table table-striped">
+							<tbody>
+								<tr>
+									<th>Color</th>
+									<td>@(Model.Variants.Any() ? Model.Variants.First().Color : "Unknown")</td>
+								</tr>
+								<tr>
+									<th>Size</th>
+									<td>@(Model.Variants.Any() ? Model.Variants.First().Size : "Unknown")</td>
+								</tr>
+								<tr>
+									<th>Stock</th>
+									<td>@Model.Variants.Sum(v => v.Stock)</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+				<div class="tab-pane fade" id="vendor" role="tabpanel">
+					<div class="table-responsive">
+						<table class="table table-striped">
+							<tbody>
+								<tr>
+									<th>Product ID</th>
+									<td>@Model.Id</td>
+								</tr>
+								<tr>
+									<th>Category</th>
+									<td>Example Category</td>
+								</tr>
+								<tr>
+									<th>Tags</th>
+									<td>Fashion, Clothing</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+
+
+@section Scripts {
+				<script type="text/javascript">
+
+				</script>
+
+}

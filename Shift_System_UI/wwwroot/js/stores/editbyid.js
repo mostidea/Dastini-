@@ -10,7 +10,7 @@
         };
 
         $.ajax({
-            url: "/Store/UpdateStore",
+            url: "/Panel/Store/UpdateStore",
             type: "POST",
             contentType: "application/json",
             data: JSON.stringify(storeData),

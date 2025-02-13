@@ -13,7 +13,7 @@
 		}).then((result) => {
 			if (result.isConfirmed) {
 				$.ajax({
-					url: "/Ticket/CloseTicket",
+					url: "/Panel/Ticket/CloseTicket",
 					type: "POST",
 					data: { ticketId: ticketId },
 					success: function (response) {
@@ -53,7 +53,7 @@
 		var message = $("#answerMessage").val();
 
 		$.ajax({
-			url: "/Ticket/AddTicketAnswer",
+			url: "/Panel/Ticket/AddTicketAnswer",
 			type: "POST",
 			data: { TicketId: ticketId, Message: message },
 			success: function (response) {

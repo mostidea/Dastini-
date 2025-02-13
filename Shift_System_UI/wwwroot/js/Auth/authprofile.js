@@ -13,7 +13,7 @@
         e.preventDefault();
         const formData = new FormData(this);
         $.ajax({
-            url: '/Auth/UploadUserPicture',
+            url: '/Panel/Auth/UploadUserPicture',
             type: 'POST',
             data: formData,
             processData: false,
@@ -36,7 +36,7 @@
     // Resim silme işlemi
     $('#deletePicture').on('click', function () {
         $.ajax({
-            url: '/Auth/DeleteUserPicture',
+            url: '/Panel/Auth/DeleteUserPicture',
             type: 'POST',
             success: function (response) {
                 if (response.success) {
@@ -64,7 +64,7 @@ function updateUserInfo() {
     };
 
     $.ajax({
-        url: '/Auth/UpdateUserInfo',
+        url: '/Panel/Auth/UpdateUserInfo',
         type: 'POST',
         data: userInfo,
         success: function (response) {
@@ -84,7 +84,7 @@ function updateUserInfo() {
 // Kullanıcı bilgilerini getirme fonksiyonu
 function getUserInfo() {
     $.ajax({
-        url: '/Auth/GetUserInfo',
+        url: '/Panel/Auth/GetUserInfo',
         type: 'GET',
         success: function (response) {
             if (response.success) {
@@ -114,7 +114,7 @@ function getUserInfo() {
 function updatePostalCode() {
     var postalcode = $("#postalcode").val(); // jQuery ile input değerini al
     $.ajax({
-        url: '/Store/StorePostalCodeUpdate?postalcode=' + postalcode, // API URL
+        url: '/Panel/Store/StorePostalCodeUpdate?postalcode=' + postalcode, // API URL
         type: 'POST', // HTTP method
         contentType: 'application/json', // JSON formatında gönderim
         success: function (data) {

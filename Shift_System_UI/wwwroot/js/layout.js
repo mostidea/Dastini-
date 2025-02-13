@@ -4,10 +4,10 @@ var _passwordapi = $("#passwordapi").val();
 $("#logoutbtn").click(function () {
     $.ajax({
         type: "GET",
-        url: "/Auth/Logout", // Logout action
+        url: "/Panel/Auth/Logout", // Logout action
         success: function (data) {
             if (data === true) {
-                window.location.href = "/Account/Login/";
+                window.location.href = "/Panel/Account/Login/";
             }
         },
         error: function (err) {
@@ -74,7 +74,7 @@ $("#apiBtn").click(function () {
 
         $.ajax({
             type: "POST",
-            url: "/Auth/ApiLogin",
+            url: "/Panel/Auth/ApiLogin",
             data: { password: _passwordapi }, // Şifreyi gönderin
             success: function (response) {
                 // Spinner'ı gizle
@@ -122,13 +122,13 @@ $("#apiBtn").click(function () {
 $(document).ready(function () {
     // Kullanıcının ilk girişinde şifre değiştirme kontrolü
     $.ajax({
-        url: '/Home/CheckFirstLogin', // API'ye GET isteği at
+        url: '/Panel/Home/CheckFirstLogin', // API'ye GET isteği at
         type: 'GET',
         success: function (response) {
             if (response === true) {
                 // Eğer kullanıcı Home/ChangePassword sayfasında değilse yönlendir
-                if (window.location.pathname !== "/Home/ChangePassword") {
-                    window.location.href = "/Home/ChangePassword"; // Sayfayı yönlendir
+                if (window.location.pathname !== "/Panel/Home/ChangePassword") {
+                    window.location.href = "/Panel/Home/ChangePassword"; // Sayfayı yönlendir
                 }
             }
         },
@@ -140,7 +140,7 @@ $(document).ready(function () {
     // ✅ Bildirim sayısını güncelleyen fonksiyon
     function updateNotificationCount() {
         $.ajax({
-            url: '/Home/GetUnReadNotificationCount', // API çağrısı yaparak bildirim sayısını al
+            url: '/Panel/Home/GetUnReadNotificationCount', // API çağrısı yaparak bildirim sayısını al
             type: 'GET',
             success: function (count) {
                 let notificationBadge = $("#notificationBadge"); // Bildirim badge'ini seç

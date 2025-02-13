@@ -5,7 +5,7 @@
 		var formData = new FormData(this);
 
 		$.ajax({
-			url: "/Ticket/AddTicket", // Controller Action Endpoint
+			url: "/Panel/Ticket/AddTicket", // Controller Action Endpoint
 			type: "POST",
 			data: formData,
 			contentType: false,

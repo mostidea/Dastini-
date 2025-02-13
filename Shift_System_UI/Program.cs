@@ -58,8 +58,8 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.Cookie.HttpOnly = false;
     options.Cookie.SecurePolicy = CookieSecurePolicy.None; // Geliþtirme için uygun. Yayýn aþamasýnda sadece https istekler için Always yap
     options.ExpireTimeSpan = TimeSpan.FromMinutes(99999);
-    options.LoginPath = "/Account/Login/";
-    options.AccessDeniedPath = "/Auth/AccessDenied/";
+    options.LoginPath = "/Panel/Account/Login/";
+    options.AccessDeniedPath = "/Panel/Auth/AccessDenied/";
     options.SlidingExpiration = true; // Her istekle birlikte süresini uzat
 });
 
@@ -78,11 +78,11 @@ using (var scope = app.Services.CreateScope())
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Home/Error");
+    app.UseExceptionHandler("/Panel/Home/Error");
     app.UseHsts();
 }
 
-app.UseStatusCodePagesWithReExecute("/Auth/Page404/", "?code={0}");
+app.UseStatusCodePagesWithReExecute("/Panel/Auth/Page404/", "?code={0}");
 app.UseSession(); // Session middleware'i kullanýma alýn
 app.UseHttpsRedirection();
 app.UseStaticFiles();
@@ -90,6 +90,17 @@ app.UseRouting();
 app.UseAuthentication(); // Ensure authentication middleware is in the correct order
 app.UseAuthorization(); // Authorization middleware should come after authentication
 
-app.MapDefaultControllerRoute();
+//app.MapDefaultControllerRoute();
+
+app.UseEndpoints(endpoints =>
+{
+    endpoints.MapControllerRoute(
+        name: "areas",
+        pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}");
+
+    endpoints.MapControllerRoute(
+        name: "default",
+        pattern: "{controller=Home}/{action=Index}/{id?}");
+});
 
 app.Run();

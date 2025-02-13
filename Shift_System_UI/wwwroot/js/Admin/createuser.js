@@ -54,7 +54,7 @@
         // Form verilerini al ve gönder
         var formData = $('#createUserForm').serialize();
         $.ajax({
-            url: '/Admin/CreateUser',
+            url: '/Panel/Admin/CreateUser',
             type: 'POST',
             data: formData,
             success: function (response) {

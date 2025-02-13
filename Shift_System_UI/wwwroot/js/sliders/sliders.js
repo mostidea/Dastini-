@@ -5,7 +5,7 @@ $(document).ready(function () {
         e.preventDefault();
         var formData = new FormData(this);
         $.ajax({
-            url: '/BannerSlider/AddSlider', // Backend'deki action
+            url: '/Panel/BannerSlider/AddSlider', // Backend'deki action
             type: 'POST',
             data: formData,
             processData: false,
@@ -52,7 +52,7 @@ $(document).ready(function () {
         }).then((willDelete) => {
             if (willDelete) {
                 $.ajax({
-                    url: '/BannerSlider/DeleteSlider?id=' + sliderId, // Backend'deki silme action
+                    url: '/Panel/BannerSlider/DeleteSlider?id=' + sliderId, // Backend'deki silme action
                     type: 'GET',
                     //data: { id: sliderId }, // Slider ID'sini gönder
                     success: function (response) {
@@ -102,7 +102,7 @@ $(document).ready(function () {
         }).then((willDelete) => {
             if (willDelete) {
                 $.ajax({
-                    url: '/BannerSlider/DeleteBanner?id=' + bannerid,
+                    url: '/Panel/BannerSlider/DeleteBanner?id=' + bannerid,
                     type: 'GET',
                     success: function (response) {
                         if (response.succeeded) {

@@ -21,7 +21,7 @@ document.getElementById('userEditRolesForm').addEventListener('submit', function
 
 function loadUserEditRolesModal(userId) {
     $.ajax({
-        url: `/Admin/UserEditRoles/${userId}`,
+        url: `/Panel/Admin/UserEditRoles/${userId}`,
         type: 'GET',
         success: function (data) {
             $('#rolesContainer').html('');
@@ -47,7 +47,7 @@ function loadUserEditRolesModal(userId) {
 
 function toggleStatus(userId, status) {
     $.ajax({
-        url: `/Admin/ToggleUserStatus`, // Bu endpoint'i controller'da oluşturmalısınız
+        url: `/Panel/Admin/ToggleUserStatus`, // Bu endpoint'i controller'da oluşturmalısınız
         type: 'POST',
         data: {
             id: userId,
