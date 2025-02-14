@@ -37,7 +37,7 @@
 	<meta name="description" content="Index page">
 	<meta name="keywords" content="index, page">
 	<meta name="author" content="">
-	<link rel="shortcut icon" type="image/x-icon" href="~/kidifytheme/assets/imgs/template/favicon.svg">
+	@* <link rel="shortcut icon" type="image/x-icon" href="~/kidifytheme/assets/imgs/template/favicon.svg"> *@
 	<link href="~/kidifytheme/assets/css/stylee209.css?v=1.0.0" rel="stylesheet">
 	<title> @await Component.InvokeAsync("HeaderTitleMarket")   </title>
 </head>
@@ -45,8 +45,9 @@
 	<div id="preloader-active">
 		<div class="preloader d-flex align-items-center justify-content-center">
 			<div class="preloader-inner position-relative">
-				<div class="page-loading text-center">
-					<img class="d-inline-block" src="~/kidifytheme/assets/imgs/template/favicon.svg" alt="Kidify">
+				<div class="page-loading">
+					@* <img class="d-inline-block" src="~/kidifytheme/assets/imgs/template/favicon.svg" alt="Kidify"> *@
+					@await Component.InvokeAsync("SiteLogoMarket")
 					<div class="page-loading-inner">
 						<div></div>
 						<div></div>
@@ -61,14 +62,14 @@
 			<div class="container">
 				<div class="main-header">
 					<div class="header-logo">
-						<a href="">
-						 @await Component.InvokeAsync("SiteLogoMarket") 
+						<a href="/Home/">
+							@await Component.InvokeAsync("SiteLogoMarket")
 							@* <img alt="kidify" src="~/kidifytheme/assets/imgs/template/logo.svg" > *@  </a>
 					</div>
 					<div class="header-search">
 						<div class="box-formsearch">
 							<form action="#">
-								<input class="form-control" type="text" placeholder="Search">
+								<input class="form-control" type="text" placeholder="Ürün adı veya ürün kodu ile ara">
 								<input class="btn-search" type="submit" value="">
 							</form>
 						</div>
@@ -134,31 +135,52 @@
 							<nav class="nav-main-menu d-none d-xl-block">
 								<ul class="main-menu">
 									<li class="has-mega-menu">
-										<a class="active" href="index.html">Home</a>
-										<div class="sub-menu">
-											<div class="menu-inner">
-												<div class="col-menu">
-													<h6 class="font-lg-bold mb-10">Homepage</h6>
-													<a href="index.html">Homepage 1</a>
-
-												</div>
-
-											</div>
-										</div>
+										<a class="active" href="/Home/"> <i class="fas fa-home"></i>  Anasayfa</a>
 									</li>
-
+									<li class="has-mega-menu">
+										<a class="active" href="/Products/">  <i class="fas fa-boxes"></i>  Ürünler </a>
+									</li>
+									<li class="has-mega-menu">
+										<a class="active" href="">  <i class="fas fa-boxes"></i>  Favorilerim   </a>
+									</li>
+									<li class="has-mega-menu">
+										<a class="active" href="">  <i class="fas fa-boxes"></i>  Siparişlerim </a>
+									</li>
 								</ul>
 							</nav>
 						</div>
 					</div>
 					<div class="head-support">
 						<a class="phone-support" href="#">+ 9999  </a>
-
 					</div>
 				</div>
 			</div>
 		</div>
 	</header>
+
+	<header class="header sticky-bar header-style-1">
+		<div class="box-top-header header-style-3 bg-3">
+			<div class="container">
+				<div class="top-header">
+
+					<div class="header-top-info">
+						<p class="neutrl-0 font-sm">FREE SHIPPING & SHOPPER ON ORDERS ABOVE €75 - IN STORE PICKUPS & RETURNS</p>
+					</div>
+					<div class="lang-currency">
+						<div class="dropdown mr-10">
+							<button class="btn btn-line-bottom dropdown-toggle" id="dropdownLangHead" type="button" data-bs-toggle="dropdown" aria-expanded="false">Dil </button>
+							<ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownLangHead">
+								<li><a class="dropdown-item" href="#">Türkçe</a></li>
+								<li><a class="dropdown-item" href="#">İngilizce</a></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</header>
+
+
 	<div class="mobile-header-active mobile-header-wrapper-style perfect-scrollbar">
 		<div class="mobile-header-wrapper-inner">
 			<div class="mobile-header-content-area">
@@ -191,79 +213,81 @@
 
 	</main>
 
-	   <footer class="footer">
-	  <div class="footer-1">
-		<div class="container">
-		  <div class="row">
-			<div class="col-lg-3 col-md-3 mb-30 wow animate__animated animate__fadeIn" data-wow-delay=".0s">
-			  <h5 class="neutral-900 text-uppercase mb-30">CONTACT</h5>
-			  <p class="neutral-900 font-lg desc-company">Monday to Friday 8 a.m - 5 p.m</p>
-			  <p class="neutral-900 font-lg phone-footer">+01 456 789</p>
-			  <p class="neutral-900 font-lg phone-footer">+01 567 890</p>
-			  <p class="neutral-900 font-lg email-footer">contact@kidify.com</p>
+	<footer class="footer">
+		<div class="footer-1">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-3 col-md-3 mb-30 wow animate__animated animate__fadeIn" data-wow-delay=".0s">
+						<h5 class="neutral-900 text-uppercase mb-30">CONTACT</h5>
+						<p class="neutral-900 font-lg desc-company">Monday to Friday 8 a.m - 5 p.m</p>
+						<p class="neutral-900 font-lg phone-footer">+01 456 789</p>
+						<p class="neutral-900 font-lg phone-footer">+01 567 890</p>
+						<p class="neutral-900 font-lg email-footer">contact@kidify.com</p>
+					</div>
+					<div class="col-lg-9 mb-30">
+						<div class="row">
+							<div class="col-lg-3 col-md-6 mb-30 wow animate__animated animate__fadeIn" data-wow-delay=".1s">
+								<h5 class="neutral-900 text-uppercase mb-30">Company</h5>
+								<ul class="menu-footer">
+									<li><a href="about.html">About us</a></li>
+
+								</ul>
+							</div>
+							<div class="col-lg-3 col-md-6 mb-30 wow animate__animated animate__fadeIn" data-wow-delay=".2s">
+								<h5 class="neutral-900 text-uppercase mb-30">Customers</h5>
+								<ul class="menu-footer">
+									<li><a href="contact.html">Contact us</a></li>
+
+								</ul>
+							</div>
+							<div class="col-lg-3 col-md-6 mb-30 wow animate__animated animate__fadeIn" data-wow-delay=".3s">
+								<h5 class="neutral-900 text-uppercase mb-30">SUPPORT</h5>
+								<ul class="menu-footer">
+									<li><a href="#">Shipping Info</a></li>
+
+								</ul>
+							</div>
+							<div class="col-lg-3 col-md-6 mb-30 wow animate__animated animate__fadeIn" data-wow-delay=".4s">
+								<h5 class="neutral-900 text-uppercase mb-30">social</h5>
+								<ul class="menu-footer">
+									<li><a class="facebook" href="#">Facebook</a></li>
+									<li><a class="twitter" href="#">Twitter</a></li>
+									<li><a class="instagram" href="#">Instagram</a></li>
+
+									<li><a class="youtube" href="#">Youtube</a></li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
 			</div>
-			<div class="col-lg-9 mb-30">
-			  <div class="row">
-				<div class="col-lg-3 col-md-6 mb-30 wow animate__animated animate__fadeIn" data-wow-delay=".1s">
-				  <h5 class="neutral-900 text-uppercase mb-30">Company</h5>
-				  <ul class="menu-footer">
-					<li><a href="about.html">About us</a></li>
-					<li><a href="#">Our Experts</a></li>
-					<li><a href="#">Services & Price</a></li>
-					<li><a href="blog-2.html">Latest News</a></li>
-					<li><a href="#">Support Center</a></li>
-				  </ul>
-				</div>
-				<div class="col-lg-3 col-md-6 mb-30 wow animate__animated animate__fadeIn" data-wow-delay=".2s">
-				  <h5 class="neutral-900 text-uppercase mb-30">Customers</h5>
-				  <ul class="menu-footer">
-					<li><a href="contact.html">Contact us</a></li>
-					<li><a href="#">Payment & Tax</a></li>
-					<li><a href="#">Bonus Point</a></li>
-					<li><a href="#">Supply Chain</a></li>
-					<li><a href="#">Student Discount</a></li>
-				  </ul>
-				</div>
-				<div class="col-lg-3 col-md-6 mb-30 wow animate__animated animate__fadeIn" data-wow-delay=".3s">
-				  <h5 class="neutral-900 text-uppercase mb-30">SUPPORT</h5>
-				  <ul class="menu-footer">
-					<li><a href="#">Shipping Info</a></li>
-					<li><a href="#">Returns</a></li>
-					<li><a href="#">Refund</a></li>
-					<li><a href="#">How To Order</a></li>
-					<li><a href="#">How To Track</a></li>
-				  </ul>
-				</div>
-				<div class="col-lg-3 col-md-6 mb-30 wow animate__animated animate__fadeIn" data-wow-delay=".4s">
-				  <h5 class="neutral-900 text-uppercase mb-30">social</h5>
-				  <ul class="menu-footer">
-					<li><a class="facebook" href="#">Facebook</a></li>
-					<li><a class="twitter" href="#">Twitter</a></li>
-					<li><a class="instagram" href="#">Instagram</a></li>
-					<li><a class="pinterest" href="#">Pinterest</a></li>
-					<li><a class="youtube" href="#">Youtube</a></li>
-				  </ul>
-				</div>
-			  </div>
-			</div>
-		  </div>
 		</div>
-	  </div>
-	  <div class="footer-2">
-		<div class="container">
-		  <div class="footer-bottom">
-			<div class="row align-items-center">
-			  <div class="col-lg-3 col-md-12 text-center text-lg-start mb-20 wow animate__animated animate__fadeIn" data-wow-delay=".0s"><a href="index.html"><img src="assets/imgs/template/logo-footer.svg" alt="kidify"></a></div>
-			  <div class="col-lg-6 col-md-12 text-center mb-20 wow animate__animated animate__fadeIn" data-wow-delay=".0s"><span class="body-p1 neutral-900 mr-5">©2023</span><a href="#">Kidify</a>. All rights reserved</div>
-			  <div class="col-lg-3 col-md-12 text-center text-lg-end mb-20 wow animate__animated animate__fadeIn" data-wow-delay=".0s">
-				<div class="d-flex justify-content-center justify-content-lg-end align-items-center box-all-payments">
-				  <div class="d-inline-block box-payments"><img src="assets/imgs/template/icons/mastercard.svg" alt="kidify"><img src="assets/imgs/template/icons/googlepay.svg" alt="kidify"><img src="assets/imgs/template/icons/payoneer.svg" alt="kidify"><img src="assets/imgs/template/icons/applepay.html" alt="kidify"><img src="assets/imgs/template/icons/paypal.html" alt="kidify"></div>
+		<div class="footer-2">
+			<div class="container">
+				<div class="footer-bottom">
+					<div class="row align-items-center">
+						<div class="col-lg-3 col-md-12 text-center text-lg-start mb-20 wow animate__animated animate__fadeIn" data-wow-delay=".0s">
+							<a href="/Home/">
+								@* <img src="assets/imgs/template/logo-footer.svg" alt="kidify"> *@
+								@await Component.InvokeAsync("SiteLogoMarket")
+							</a>
+						</div>
+						<div class="col-lg-6 col-md-12 text-center mb-20 wow animate__animated animate__fadeIn" data-wow-delay=".0s"><span class="body-p1 neutral-900 mr-5">©2023</span><a href="#">Kidify</a>. All rights reserved</div>
+						<div class="col-lg-3 col-md-12 text-center text-lg-end mb-20 wow animate__animated animate__fadeIn" data-wow-delay=".0s">
+							<div class="d-flex justify-content-center justify-content-lg-end align-items-center box-all-payments">
+								<div class="d-inline-block box-payments">
+									<img src="~/kidifytheme/assets/imgs/template/icons/mastercard.svg" alt="kidify">
+									<img src="~/kidifytheme/assets/imgs/template/icons/googlepay.svg" alt="kidify">
+									<img src="~/kidifytheme/assets/imgs/template/icons/payoneer.svg" alt="kidify">
+									<img src="~/kidifytheme/assets/imgs/template/icons/applepay.html" alt="kidify">
+									<img src="~/kidifytheme/assets/imgs/template/icons/paypal.html" alt="kidify">
+								</div>
+							</div>
+						</div>
+					</div>
 				</div>
-			  </div>
 			</div>
-		  </div>
 		</div>
-	  </div>
 	</footer>
 
 	<script src="~/kidifytheme/assets/js/vendors/modernizr-3.6.0.min.js"></script>

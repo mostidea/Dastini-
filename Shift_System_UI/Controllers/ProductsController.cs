@@ -16,61 +16,52 @@ namespace Shift_System_UI.Controllers
         }
 
 
-
-
-        public IActionResult Index()
+        [HttpGet]
+        public async Task<IActionResult> Index()
         {
-            return View();
+            var _result = await _DbContext.Products.Include(x => x.ProductImages).ToListAsync();
+            return View(_result);
         }
 
 
-
-
-
+        [HttpGet]
+        public async Task<IActionResult> FilterDynamic()
+        {
+            return Json(true);
+        }
 
 
         [HttpGet]
         public async Task<IActionResult> Detail(Guid productId)
         {
-            // Örnek bir ürün ID kullanılıyor (test amaçlı)
-            productId = Guid.Parse("e1f15f1b-8c01-4dde-3ea1-08dd4c326237");
-
-            var product = await _DbContext.Products
-                .Where(p => p.Id == productId)
-                .Select(p => new ProductDetailViewModel
-                {
-                    Id = p.Id,
-                    Name = p.Name,
-                    Description = p.Description,
-                    Images = _DbContext.ProductImages
-                        .Where(pi => pi.ProductId == productId)
-                        .Select(pi => pi.ImageUrl)
-                        .ToList(),
-                    Variants = _DbContext.ProductVariants
-                        .Where(v => v.Status == true && v.ProductId == productId)
-                        .Select(v => new ProductVariantViewModel
-                        {
-                            Id = v.Id,
-                            Name = v.Name,
-                            QRCodeImage = v.QRCodeImage,
-                            BarcodeImage = v.BarcodeImage,
-                            Code = v.Code,
-                            Stock = v.Stock ?? 0, // Nullable int dönüşümü
-                            Price = (decimal)v.Price, // float → decimal dönüşüm
-                            Size = v.Size,
-                            Color = v.Color
-                        })
-                        .ToList()
-                })
-                .FirstOrDefaultAsync();
-
-            if (product == null)
+            var product = await _DbContext.Products.Where(p => p.Id == productId).Select(p => new ProductDetailViewModel
             {
-                return NotFound();
-            }
-
+                Id = p.Id,
+                Name = p.Name,
+                Description = p.Description,
+                Images = _DbContext.ProductImages
+               .Where(pi => pi.ProductId == productId)
+               .Select(pi => pi.ImageUrl)
+               .ToList(),
+                Variants = _DbContext.ProductVariants
+               .Where(v => v.Status == true && v.ProductId == productId)
+               .Select(v => new ProductVariantViewModel
+               {
+                   Id = v.Id,
+                   Name = v.Name,
+                   QRCodeImage = v.QRCodeImage,
+                   BarcodeImage = v.BarcodeImage,
+                   Code = v.Code,
+                   Stock = v.Stock ?? 0,
+                   Price = (decimal)v.Price,
+                   Size = v.Size,
+                   Color = v.Color
+               })
+               .ToList()
+            }).FirstOrDefaultAsync();
             return View(product);
         }
+
 
         public class ProductDetailViewModel
         {
@@ -82,6 +73,7 @@ namespace Shift_System_UI.Controllers
             public List<string> Images { get; set; } = new List<string>();
             public List<ProductVariantViewModel> Variants { get; set; } = new List<ProductVariantViewModel>();
         }
+
 
         public class ProductVariantViewModel
         {

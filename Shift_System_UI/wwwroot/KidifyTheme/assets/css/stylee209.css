@@ -3223,10 +3223,12 @@ a.follow-vendor {
 }
 
 .page-loading {
-  width: 100px;
-  height: 100px;
-  display: inline-block;
-  overflow: hidden;
+   /* width: 100px;
+    height: 100px;*/
+    width: auto;
+    height: auto;
+    display: inline-block;
+    overflow: hidden;
 }
 
 @keyframes page-loading-inner-o {

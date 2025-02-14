@@ -14,9 +14,9 @@
 					<div class="slider-nav-thumbnails">
 						@foreach (var image in Model.Images.Take(7))
 						{
-										<div>
-											<div class="item-thumb"><img src="/uploads/productimages/@image" alt="@Model.Name"></div>
-										</div>
+							<div>
+								<div class="item-thumb"><img src="/uploads/productimages/@image" alt="@Model.Name"></div>
+							</div>
 						}
 					</div>
 					<div class="box-main-gallery big">
@@ -24,11 +24,11 @@
 						<div class="product-image-slider">
 							@foreach (var image in Model.Images)
 							{
-											<figure class="border-radius-10">
-												<a class="glightbox" href="/uploads/productimages/@image">
-													<img src="/uploads/productimages/@image" alt="@Model.Name">
-												</a>
-											</figure>
+								<figure class="border-radius-10">
+									<a class="glightbox" href="/uploads/productimages/@image">
+										<img src="/uploads/productimages/@image" alt="@Model.Name">
+									</a>
+								</figure>
 							}
 						</div>
 					</div>
@@ -36,7 +36,7 @@
 			</div>
 
 			<!-- Ürün Bilgileri -->
-			<div class="col-lg-6">
+			<div class="col-lg-5">
 				<div class="box-product-info">
 					<label class="flash-sale-red">Extra 2% off</label>
 					<h2 class="font-2xl-bold">@Model.Name</h2>
@@ -49,33 +49,14 @@
 						<p class="font-md neutral-900">@Model.Description</p>
 					</div>
 
-					<!-- Renk Seçenekleri -->
-					<div class="block-color">
-						<span>Renk Seçenekleri :</span>
-						 <div class="box-list-sizes">
-							<div class="list-sizes">
-								@foreach (var color in Model.Variants.Select(v => v.Color).Distinct())
-								{
-												<span class="item-size">@color</span>
-									@* <li>
-											<span class="box-circle-color">
-												<a class="color-@color.ToLower()" href="#">@color</a>
-											</span>
-										</li> *@
-								}
-
-					</div>
-					</div>
-					</div>
-
 					<!-- Beden Seçenekleri -->
 					<div class="block-size">
-						<span>Beden Seçenekleri :</span>
+						<span>Renk Ve Beden Seçenekleri :</span>
 						<div class="box-list-sizes">
 							<div class="list-sizes">
-								@foreach (var size in Model.Variants.Select(v => v.Size).Distinct())
+								@foreach (var item in Model.Variants)
 								{
-												<span class="item-size">@size</span>
+									<span class="item-size">@item.Color / @item.Size </span>
 								}
 							</div>
 						</div>
@@ -86,8 +67,8 @@
 					</div>
 
 					<div class="box-form-cart">
-						<a class="btn btn-brand-1-border" href="#"> Favorilere Ekle </a>
-						<a class="btn btn-brand-1-xl" href="#">Sepete Ekle </a>
+						<a class="btn btn-brand-1-border" id="btnFavouriteDetail"> Favorilere Ekle </a>
+						<a class="btn btn-brand-1-xl" id="btnCartAddDetail">Sepete Ekle </a>
 					</div>
 
 					<div class="box-product-tag d-flex justify-content-between align-items-end">
@@ -97,6 +78,66 @@
 					</div>
 				</div>
 			</div>
+
+
+			<div class="col-lg-2">
+				<div class="box-product-right-2">
+					<div class="d-flex align-content-center align-seft-center mb-15">
+						@* <img class="mr-5" src="assets/imgs/page/product/vendor-logo.png" alt="Kidify"> *@
+						<div class="text-md text-bold">Wooki fashion</div>
+					</div>
+					<div class="row mb-15">
+						<div class="col-lg-4">
+							<p class="text-bold text-sm">4.6 / 4</p>
+							<div class="text-xs neutral-500"> 50.2k+ </div>
+						</div>
+						<div class="col-lg-4">
+							<p class="text-bold text-sm">7.8k+</p>
+							<div class="text-xs neutral-500">Follower</div>
+						</div>
+						<div class="col-lg-4">
+							<p class="text-bold text-sm">99%</p>
+							<div class="text-xs neutral-500">Responsive</div>
+						</div>
+					</div>
+					<div class="d-flex mb-30 align-items-center"><a class="btn-vendor mr-15" href="#">Visit Store</a><a class="follow-vendor" href="#">+ Follow Store</a></div>
+					<div class="hr mb-20"></div>
+					<div class="row mb-20">
+						<div class="col-6 d-flex mb-15">
+							<img class="mr-5" src="assets/imgs/template/icons/icon-secure.svg" alt="">
+							<p class="text-xs">Garanti Süresi</p>
+						</div>
+						<div class="col-6 d-flex mb-15">
+							<img class="mr-52" src="assets/imgs/template/icons/icon-secure.svg" alt="">
+							<p class="text-xs">Fast Shiping</p>
+						</div>
+						<div class="col-6 d-flex">
+							<img class="mr-5" src="assets/imgs/template/icons/icon-secure.svg" alt="">
+							<p class="text-xs">30 Day Returns</p>
+						</div>
+						<div class="col-6 d-flex">
+							<img class="mr-5" src="assets/imgs/template/icons/icon-secure.svg" alt="">
+							<p class="text-xs">Open Check</p>
+						</div>
+					</div>
+					<div class="hr mb-20"></div>
+					<ul class="vendor-features mb-20">
+						<li class="neutral-500">Warranty period:<span> 1 Year</span></li>
+
+					</ul>
+					<div class="hr mb-20"></div>
+					<div class="row mb-15">
+						<div class="col-6">
+							<div class="text-bold text-sm">Delivery Options</div>
+						</div>
+						<div class="col-6 text-end"><a class="text-xs" href="#">CHANGE</a></div>
+					</div>
+					<p><strong>John Smith</strong><br>456 Park Avenue South, Apt 7B<br>New York, NY 10016</p>
+					<div class="text-bold text-xs mt-15">Estimated delivery time</div>
+					<P>Get by 8-10 May</P>
+				</div>
+			</div>
+
 		</div>
 
 		<!-- Ürün Açıklamaları ve Detaylar -->
@@ -162,14 +203,14 @@
 				</div>
 			</div>
 		</div>
+
+
 	</div>
 </section>
 
-
-
 @section Scripts {
-				<script type="text/javascript">
+	<script type="text/javascript">
 
-				</script>
+	</script>
 
 }
