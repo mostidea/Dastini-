@@ -34,7 +34,7 @@ namespace Shift_System_UI.Data
                 new OperationType { Id = Guid.Parse("443c06c8-b35a-4078-8380-b808256263ac"), Name = "Yeni Talep" },
                 new OperationType { Id = Guid.Parse("8e263287-e71b-4dab-8c6d-d82cce820b28"), Name = "Talep Yanıtlandı" },
                 new OperationType { Id = Guid.Parse("4b697d6f-56b5-4293-65eb-08dd4766adc6"), Name = "Aktif" },
-                new OperationType { Id = Guid.Parse("4b697d6f-56b5-4293-65eb-08dd4766adc6"), Name = "Aktif" }
+                new OperationType { Id = Guid.Parse("02a85b97-44bf-468e-a851-cc25491f0b08"), Name = "Pasif" }
                 });
             }
 

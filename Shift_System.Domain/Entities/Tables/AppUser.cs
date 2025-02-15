@@ -21,5 +21,7 @@ namespace Shift_System.Domain.Entities.Tables
         public ICollection<UserLog> UserLogs { get; set; } = new List<UserLog>();
         public ICollection<Ticket> Tickets { get; set; } = new List<Ticket>();
         public ICollection<TicketAnswer>  TicketAnswers{ get; set; } = new List<TicketAnswer>();
+        public ICollection<Favourite> Favourites { get; set; } = new List<Favourite>();
+
     }
 }

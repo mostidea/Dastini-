@@ -48,6 +48,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
         [HttpGet]
         public IActionResult New()
         {
+            ViewBag.BrandList = _UnitOfWork.Repository<Brand>().Entities.ToList();
             ViewBag.SubCategoryList = _UnitOfWork.Repository<SubCategory>().Entities.ToList();
             return View();
         }
@@ -56,9 +57,10 @@ namespace Shift_System_UI.Areas.Panel.Controllers
         [HttpGet]
         public async Task<IActionResult> DetailsById(GetProductsByIdQuery query)
         {
+            ViewBag.BrandList = _UnitOfWork.Repository<Brand>().Entities.ToList();
             ViewBag.SubCategoryList = _UnitOfWork.Repository<SubCategory>().Entities.ToList();
             var _result = await _Mediator.Send(query);
-            return View(_result.Data?.FirstOrDefault());
+            return View(_result.Data.FirstOrDefault());
         }
 
         [HttpPost]
@@ -117,14 +119,10 @@ namespace Shift_System_UI.Areas.Panel.Controllers
 
 
 
-
-
-             public IActionResult All()
+        public IActionResult All()
         {
             return View();
         }
-
-
 
 
 
@@ -138,9 +136,6 @@ namespace Shift_System_UI.Areas.Panel.Controllers
 
             return Ok(result);
         }
-
-
-
 
 
 

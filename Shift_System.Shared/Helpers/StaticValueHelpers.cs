@@ -53,6 +53,7 @@
         public const string Campaigns = "Kampanyalar";
         public const string Subscriptions = "Abonelikler";
         public const string SearchProduct = "Ürün Arama Ekranı";
+        public const string Brands = "Markalar";
         ///////
         /// // Genel Ayarlar
         public const string AppName = "Shift System";

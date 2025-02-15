@@ -1,7 +1,9 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Shift_System.Persistence.Contexts;
+using Shift_System_UI.Models;
 
 namespace Shift_System_UI.Controllers
 {
@@ -15,21 +17,12 @@ namespace Shift_System_UI.Controllers
             _DbContext = dbContext;
         }
 
-
         [HttpGet]
         public async Task<IActionResult> Index()
         {
             var _result = await _DbContext.Products.Include(x => x.ProductImages).ToListAsync();
             return View(_result);
         }
-
-
-        [HttpGet]
-        public async Task<IActionResult> FilterDynamic()
-        {
-            return Json(true);
-        }
-
 
         [HttpGet]
         public async Task<IActionResult> Detail(Guid productId)
@@ -63,29 +56,14 @@ namespace Shift_System_UI.Controllers
         }
 
 
-        public class ProductDetailViewModel
-        {
-            public Guid Id { get; set; }
-            public string Name { get; set; }
-            public string Description { get; set; }
-            public decimal Price { get; set; }
-            public decimal? OldPrice { get; set; }
-            public List<string> Images { get; set; } = new List<string>();
-            public List<ProductVariantViewModel> Variants { get; set; } = new List<ProductVariantViewModel>();
-        }
 
-
-        public class ProductVariantViewModel
+        [HttpGet]
+        [Authorize]
+        public async Task<IActionResult> Favourites()
         {
-            public Guid Id { get; set; }
-            public string Name { get; set; }
-            public string QRCodeImage { get; set; }
-            public string BarcodeImage { get; set; }
-            public string Code { get; set; }
-            public int Stock { get; set; }
-            public decimal Price { get; set; }
-            public string Size { get; set; }
-            public string Color { get; set; }
+            var _UserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var _result = await _DbContext.Favourites.Where(x => x.UserId == _UserId).Include(x => x.Product).ThenInclude(x => x.ProductImages).ToListAsync();
+            return View(_result);
         }
 
 

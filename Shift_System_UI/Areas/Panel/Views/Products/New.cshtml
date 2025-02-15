@@ -8,13 +8,13 @@
 
 		<form id="addProductForm" method="post" enctype="multipart/form-data">
 			<div class="row">
-				<!-- Ürün Adı -->
+				 
 				<div class="col-md-6 mb-3">
 					<label for="productName" class="form-label ">Ürün Adı</label>
 					<input type="text" class="form-control form-control-sm" id="productName" name="Name" required>
 				</div>
-				<!-- Fiyat -->
-				<div class="col-md-6 mb-3">
+			 
+				<div class="col-md-3 mb-3">
 					<label for="productSubCategory" class="form-label">Alt Kategori</label>
 					<select class="form-select form-select-sm" id="productSubCategory" name="SubCategoryId" required>
 						@foreach (var subCategory in ViewBag.SubCategoryList)
@@ -23,6 +23,17 @@
 						}
 					</select>
 				</div>
+
+				<div class="col-md-3 mb-3">
+					<label for="productBrand" class="form-label">Marka </label>
+					<select class="form-select form-select-sm" id="productBrand" name="BrandId" required>
+						@foreach (var brand in ViewBag.BrandList)
+						{
+							<option value="@brand.Id">@brand.Name</option>
+						}
+					</select>
+				</div>
+
 			</div>
 
 			<div class="row">
@@ -67,6 +78,7 @@
 					</button>
 				</div>
 			</div>
+		
 			<hr />
 			<div class="text-center">
 				<button type="submit" class="btn btn-info btn-sm"> <i class="fa fa-check"></i> @StaticValueHelpers.Save </button>

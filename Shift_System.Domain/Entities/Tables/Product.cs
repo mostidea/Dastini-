@@ -9,6 +9,12 @@ namespace Shift_System.Domain.Entities.Tables
         public Guid SubCategoryId { get; set; }
         public SubCategory? SubCategory { get; set; }
 
+
+        // SubCategory ile ilişki
+        public Guid BrandId { get; set; }
+        public Brand? Brand { get; set; }
+
+
         // ProductImages ile ilişki
         public ICollection<ProductImage> ProductImages { get; set; } = new List<ProductImage>();
 

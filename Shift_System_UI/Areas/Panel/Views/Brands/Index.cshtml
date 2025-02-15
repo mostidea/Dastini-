@@ -1,0 +1,57 @@
+﻿@using Shift_System.Domain.Entities.Tables
+@using Shift_System.Shared.Helpers
+@model IEnumerable<Brand>
+
+<div class="card shadow-lg rounded-4">
+	<div class="card-header d-flex justify-content-between align-items-center">
+		<h5 class="card-title mb-0"> <i class="fas fa-user"></i>  @StaticValueHelpers.Brands </h5>
+	</div>
+	<div class="card-body">
+
+		<div class="col-md-4">
+			<label class="d-block">&nbsp;</label> <!-- Boşluk ayarı için -->
+			<button class="btn btn-sm btn-info" id="uploadButton">
+				<i class="fas fa-plus-circle"></i> Marka Ekle
+			</button>
+		</div>
+
+		<br />
+
+		<div class="table-responsive">
+			<table class="table dataTable" id="datatable_2">
+				<thead>
+					<tr>
+						<th>Logo Görsel </th>
+						<th>Marka Adı</th>
+						<th>Marka Adı</th>
+					</tr>
+				</thead>
+				<tbody>
+					@if (Model != null && Model.Any())
+					{
+						@foreach (var item in Model)
+						{
+							<tr>
+								<td> @item.LogoUrl </td>
+								<td> @item.Name </td>
+								<td>
+									<a type="button" class="btn btn-info btn-sm" href="@item.Id">
+										<i class="fas fa-edit"></i> Düzenle
+									</a>
+								</td>
+							</tr>
+						}
+					}
+					else
+					{
+						<tr>
+							<td colspan="9" class="text-center">  @Messages.Data_Not_Found_TR </td>
+						</tr>
+					}
+				</tbody>
+			</table>
+
+		</div>
+
+	</div>
+</div> 

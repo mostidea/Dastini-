@@ -1,20 +1,25 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Shift_System.Persistence.Contexts;
 
 namespace Shift_System_UI.Controllers
 {
     [AllowAnonymous]
     public class HomeController : Controller
     {
-        public HomeController()
+        private readonly ApplicationDbContext _DbContext;
+        public HomeController(ApplicationDbContext dbContext)
         {
-
+            _DbContext = dbContext;
         }
 
+        [HttpGet]
         public IActionResult Index()
         {
-            return View();
+            var _result = _DbContext.Brands.ToList();
+            return View(_result);
         }
+
 
     }
 }

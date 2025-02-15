@@ -22,7 +22,6 @@
 	</div>
 </div>
 
-
 <div class="card shadow-lg rounded-4">
 	<div class="card-header  d-flex justify-content-between align-items-center">
 		<h5 class="card-title mb-0">
@@ -77,6 +76,7 @@
 
 					</div>
 
+
 					<div class="col-md-6">
 						<div class="row mb-3">
 							<div class="col-md-3 d-flex align-items-center">Ürün Adı:</div>
@@ -97,8 +97,8 @@
 					<div class="col-md-6">
 
 						<div class="row mb-3">
-							<div class="col-md-3   d-flex align-items-center">Alt Kategori:</div>
-							<div class="col-md-9">
+							<div class="col-md-3 d-flex align-items-center">Alt Kategori:</div>
+							<div class="col-md-3">
 								<select class="form-select form-select-sm" id="productSubCategory" name="SubCategoryId" required>
 									@foreach (var subCategory in ViewBag.SubCategoryList)
 									{
@@ -108,6 +108,19 @@
 									}
 								</select>
 							</div>
+
+							<div class="col-md-3 d-flex align-items-center">Marka:</div>
+							<div class="col-md-3">
+								<select class="form-select form-select-sm" id="productBrand" name="BrandId" required>
+									@foreach (var brand in ViewBag.BrandList)
+									{
+										<option value="@brand.Id">
+											@brand.Name
+										</option>
+									}
+								</select>
+							</div>
+
 						</div>
 
 						<div class="row mb-3">
@@ -258,14 +271,12 @@
 	</div>
 </div>
 
-
 @section Scripts {
 
 	<script type="text/javascript">
-						function showQRandBarcode(imageUrl) {
+		function showQRandBarcode(imageUrl) {
 			document.getElementById("modalQRBarCodeImage").src = imageUrl;
 		}
-
 	</script>
 
 	<script src="~/js/products/index.js"> </script>

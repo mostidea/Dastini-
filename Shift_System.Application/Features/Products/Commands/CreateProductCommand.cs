@@ -14,6 +14,7 @@ namespace Shift_System.Application.Features.Products.Commands
         public string Name { get; set; }
         public string? Description { get; set; }
         public Guid SubCategoryId { get; set; }
+        public Guid BrandId { get; set; }
         public List<ProductVariantDto>? Variants { get; set; } = new List<ProductVariantDto>();
 
         public List<IFormFile>? ImageUrls { get; set; } = new List<IFormFile>();
@@ -41,6 +42,12 @@ namespace Shift_System.Application.Features.Products.Commands
             // Alt kategori kontrolü
             var subCategoryExists = _unitOfWork.Repository<SubCategory>().Entities.Any(x => x.Id == command.SubCategoryId);
             if (!subCategoryExists)
+            {
+                return Result<Guid>.Failure(Messages.Invalid_ID_TR);
+            }
+
+            var brandExists = _unitOfWork.Repository<Brand>().Entities.Any(x => x.Id == command.BrandId);
+            if (!brandExists)
             {
                 return Result<Guid>.Failure(Messages.Invalid_ID_TR);
             }
@@ -86,8 +93,7 @@ namespace Shift_System.Application.Features.Products.Commands
                 Name = command.Name,
                 Description = command.Description,
                 SubCategoryId = command.SubCategoryId,
-                CreatedDate = DateTime.Now,
-
+                BrandId = command.BrandId,
             };
             await _unitOfWork.Repository<Product>().AddAsync(product);
 
@@ -165,7 +171,6 @@ namespace Shift_System.Application.Features.Products.Commands
                             Showcase = isShowcase, // Showcase yalnızca bir resim varsa true olacak
                             ProductId = product.Id,
                             ImageUrl = uniqueFileName,
-                            CreatedDate = DateTime.Now
                         };
                         await _unitOfWork.Repository<ProductImage>().AddAsync(productImage);
                     }

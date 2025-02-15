@@ -29,7 +29,7 @@ namespace Shift_System.Application.Features.Products.Queries
 
         public async Task<Result<List<GetAllProductsDto>>> Handle(GetProductsByIdQuery query, CancellationToken cancellationToken)
         {
-            var productsQuery = _unitOfWork.Repository<Product>().Entities.Where(p => p.Id == query.Id);
+            var productsQuery = _unitOfWork.Repository<Product>().Entities.Where(p => p.Id == query.Id).Include(x=>x.Brand);
             var _products = await productsQuery
                 .ProjectTo<GetAllProductsDto>(_mapper.ConfigurationProvider)
                 .ToListAsync(cancellationToken);
