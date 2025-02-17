@@ -76,7 +76,6 @@
 
 					</div>
 
-
 					<div class="col-md-6">
 						<div class="row mb-3">
 							<div class="col-md-3 d-flex align-items-center">Ürün Adı:</div>
@@ -230,8 +229,8 @@
 											<td>@variant.Code</td>
 											<td>@variant.Size</td>
 											<td>@variant.Color</td>
-											<td>@variant.Stock</td>
-											<td>@variant.Price</td>
+											<td> <input type="text" value="@variant.Stock" class="form-control w-50 form-control-sm" />  </td>
+											<td> <input type="text" value="@variant.Price" class="form-control w-50 form-control-sm" />  </td>
 											<td>
 												<button class="btn btn-sm @(variant.Status != true ? "btn-warning" : "btn-info")">
 													@(variant.Status != true ? "Pasif" : "Aktif")
@@ -245,7 +244,6 @@
 													@(variant.Status == true ? "Pasif Yap" : "Aktif Yap")
 												</button>
 											</td>
-
 
 										</tr>
 									}

@@ -82,7 +82,6 @@
 
   <ItemGroup>
     <Folder Include="wwwroot\jsMarket\" />
-    <Folder Include="wwwroot\Uploads\" />
   </ItemGroup>
 
 </Project>

@@ -87,6 +87,7 @@ namespace Shift_System.Application.Interfaces
                 var stock = int.TryParse(row[5]?.ToString(), out var stk) ? stk : 0;
                 var price = float.TryParse(row[6]?.ToString(), out var prc) ? prc : 0;
                 var imageNames = row[7]?.ToString()?.Trim().Split(';');
+                var brandId = Guid.Parse(row[8]?.ToString());
 
                 if (string.IsNullOrEmpty(productName))
                     continue;
@@ -107,7 +108,7 @@ namespace Shift_System.Application.Interfaces
                         Name = productName,
                         Description = description,
                         SubCategoryId = subCategory.Id,
-                        CreatedDate = DateTime.Now
+                        BrandId = brandId,
                     };
 
                     await _unitOfWork.Repository<Product>().AddAsync(existingProduct);
@@ -133,7 +134,8 @@ namespace Shift_System.Application.Interfaces
                     Barcode = barcodeValue,
                     BarcodeImage = barcodeImage,
                     QRCode = qrCodeValue,
-                    QRCodeImage = qrCodeImage
+                    QRCodeImage = qrCodeImage,
+                    Status = true
                 };
 
                 await _unitOfWork.Repository<ProductVariant>().AddAsync(variant);

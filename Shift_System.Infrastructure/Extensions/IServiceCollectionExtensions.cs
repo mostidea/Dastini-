@@ -35,6 +35,7 @@ namespace Shift_System.Infrastructure.Extensions
                .AddScoped<INotificationService, NotificationService>()
                .AddScoped<IProductService, ProductService>()
                .AddScoped<ITicketService, TicketService>()
+               .AddScoped<IBrandService, BrandService>()
             .AddSingleton<EncryptionHelper>();
             ////////////////////////////////////////////////////////////////////////////////
         }

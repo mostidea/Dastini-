@@ -21,10 +21,10 @@
 							<div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 wow animate__animated animate__fadeIn" data-wow-delay=".1s">
 								<div class="cardProduct wow fadeInUp">
 									<div class="cardImage">
-										<label class="lbl-hot">hot</label><a href="/Products/Detail/@item.ProductId">
+										<label class="lbl-hot">hot</label><a href="/Products/Detail/@item.ProductVariantId">
 											<img class="imageMain"
-												 width="230" height="230" src="~/Uploads/ProductImages/@item.Product.ProductImages.FirstOrDefault(x=>x.ProductId==item.ProductId && x.Showcase==true).ImageUrl" alt="kidify">
-											<img width="230" height="230" class="imageHover" src="~/Uploads/ProductImages/@item.Product.ProductImages.FirstOrDefault(x=>x.ProductId==item.ProductId && x.Showcase!=true).ImageUrl" alt="kidify">
+												 width="230" height="230" src="~/Uploads/ProductImages/@item.ProductVariant.Product.ProductImages.FirstOrDefault(x=>x.ProductId==item.ProductVariantId && x.Showcase==true).ImageUrl" alt="kidify">
+											<img width="230" height="230" class="imageHover" src="~/Uploads/ProductImages/@item.ProductVariant.Product.ProductImages.FirstOrDefault(x=>x.ProductId==item.ProductVariantId && x.Showcase!=true).ImageUrl" alt="kidify">
 										</a>
 										<div class="button-select"><a href="product-single.html">Add to Cart</a></div>
 										<div class="box-quick-button">
@@ -49,7 +49,7 @@
 									</div>
 									<div class="cardInfo">
 										<a href="product-single.html">
-											<h6 class="font-md-bold cardTitle"> @item.Product.Name </h6>
+											<h6 class="font-md-bold cardTitle"> @item.ProductVariant.Product.Name </h6>
 										</a>
 										<p class="font-lg cardDesc">$16.00</p>
 									</div>

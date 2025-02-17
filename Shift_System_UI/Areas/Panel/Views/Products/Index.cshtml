@@ -18,18 +18,28 @@
 	</div>
 </div>
 
-
 <div class="card shadow-lg rounded-4">
 	<div class="card-header d-flex justify-content-between align-items-center">
 		<h5 class="card-title mb-0"> <i class="fas fa-cube"></i> @StaticValueHelpers.Products </h5>
 	</div>
 	<div class="card-body">
 
-		<div class="d-flex justify-content-between align-items-center mb-3">
-			<a href="/uploads/ProductImportTemplate.xlsx" class="btn btn-sm btn-secondary">
-				<i class="fas fa-file-download"></i> Şablonu İndir
-			</a>
+		<div class="row g-2">
+			<div class="col-auto">
+				<a href="/uploads/ProductImportTemplate.xlsx" class="btn btn-sm btn-info">
+					<i class="fas fa-file-download"></i> Excel Şablonu İndir
+				</a>
+			</div>
+			<div class="col-auto">
+				<a href="/uploads/resimler.zip" class="btn btn-sm btn-secondary">
+					<i class="fas fa-file-download"></i> Görseller Şablonu İndir
+				</a>
+			</div>
 		</div>
+		<p>
+			<small>İndirdiğiniz dosyaları aşağıdan seçip yükleyebilirsiniz...</small>
+		</p>
+		<hr />
 
 		<div class="row g-3 align-items-center">
 			<div class="col-md-4">
@@ -48,9 +58,9 @@
 			</div>
 		</div>
 
-		@*     <div class="mt-3">
+		@*      <div class="mt-3">
         <div id="uploadStatus" class="alert d-none"></div>
-        </div> *@
+        </div>   *@
 
 		<hr />
 
@@ -99,7 +109,7 @@
 
 										<button class="btn btn-sm
                             @(totalStock < 15 ? "btn-danger" : totalStock >= 15 && totalStock <= 50 ? "btn-warning" :   "btn-success")">
-											@(totalStock < 15 ? "Kritik Stok" :	totalStock >= 15 && totalStock <= 50 ? "Normal" : "İyi")
+											@(totalStock < 15 ? "Kritik Stok" : totalStock >= 15 && totalStock <= 50 ? "Normal" : "İyi")
 										</button>
 									</td>
 

@@ -5,7 +5,6 @@
 
 @model IEnumerable<Product>
 
-
 <section class="section block-shop-head">
 	<div class="container">
 		<h1 class="font-4xl-bold neutral-900">Baby Clothing</h1>
@@ -55,11 +54,11 @@
 					<div class="row">
 						@foreach (var item in Model)
 						{
-									<div class="col-xl-4 col-sm-6">
-										<div class="cardProduct wow fadeInUp">
-											<div class="cardImage text-center">
+							<div class="col-xl-4 col-sm-6">
+								<div class="cardProduct wow fadeInUp">
+									<div class="cardImage text-center">
 										@* <label class="lbl-hot">hot</label> *@
-												<a href="/Products/Detail?productId=@item.Id">
+										<a href="/Products/Detail?productId=@item.Id">
 											@{
 												var mainImage = item.ProductImages.FirstOrDefault(x => x.Showcase == true);
 												var hoverImage = item.ProductImages.FirstOrDefault(x => x.Showcase == false) ?? mainImage;
@@ -67,99 +66,64 @@
 
 											@if (mainImage != null)
 											{
-											<img class="imageMain" width="230" height="230" src="/uploads/productimages/@mainImage.ImageUrl" alt="kidify">
+												<img class="imageMain" width="230" height="230" src="/uploads/productimages/@mainImage.ImageUrl" alt="kidify">
 											}
 
 											@if (hoverImage != null)
 											{
-									    	<img class="imageHover" width="230" height="230" src="/uploads/productimages/@hoverImage.ImageUrl" alt="kidify">
+												<img class="imageHover" width="230" height="230" src="/uploads/productimages/@hoverImage.ImageUrl" alt="kidify">
 											}
 
-												</a>
-												<div class="button-select"><a href="/Products/Detail?productId=@item.Id">Ürüne Git </a></div>
-												<div class="box-quick-button">
-													<a class="btn" aria-label="Quick view" data-bs-toggle="modal" data-bs-target="#quickViewModal">
-														<svg class="d-inline-flex align-items-center justify-content-center" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-															<path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"></path>
-															<path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-														</svg>
-													</a><a class="btn" href="#">
-														<svg class="d-inline-flex align-items-center justify-content-center" width="18" height="18" viewbox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-															<path d="M14.25 3.75L15.75 5.25M15.75 5.25L14.25 6.75M15.75 5.25H5.25" stroke="#294646" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-															<path d="M3.75 14.25L2.25 12.75M2.25 12.75L3.75 11.25M2.25 12.75L12.75 12.75" stroke="#294646" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-															<path d="M2.25 8.25C2.25 6.59315 3.59315 5.25 5.25 5.25" stroke="#294646" stroke-width="1.5" stroke-linecap="round"></path>
-															<path d="M15.75 9.75C15.75 11.4069 14.4069 12.75 12.75 12.75" stroke="#294646" stroke-width="1.5" stroke-linecap="round"></path>
-														</svg>
-													</a><a class="btn" href="#">
-														<svg class="d-inline-flex align-items-center justify-content-center" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-															<path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"></path>
-														</svg>
-													</a>
-												</div>
-											</div>
-											<div class="cardInfo">
-												<a href="/Products/Detail?productId=@item.Id">
-													<h6 class="font-md-bold cardTitle"> @item.Name </h6>
-												</a>
-												<p class="font-lg cardDesc"> $16.00 </p>
-											</div>
+										</a>
+										<div class="button-select"><a href="/Products/Detail?productId=@item.Id">Ürüne Git </a></div>
+										<div class="box-quick-button">
+											<a class="btn" href="#">
+												<svg class="d-inline-flex align-items-center justify-content-center" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+													<path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"></path>
+												</svg>
+											</a>
 										</div>
 									</div>
+									<div class="cardInfo">
+										<a href="/Products/Detail?productId=@item.Id">
+											<h6 class="font-md-bold cardTitle"> @item.Name </h6>
+										</a>
+										<p class="font-lg cardDesc"> $16.00 </p>
+									</div>
+								</div>
+							</div>
 						}
 					</div>
 				</div>
-				<nav class="box-pagination">
-					<ul class="pagination">
-						<li class="page-item">
-							<a class="page-link page-prev" href="#">
-								<svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-									<path stroke-linecap="round" stroke-linejoin="round" d="M19.5 12h-15m0 0l6.75 6.75M4.5 12l6.75-6.75"></path>
-								</svg>
-							</a>
-						</li>
-						<li class="page-item"><a class="page-link" href="#">1</a></li>
-						<li class="page-item"><a class="page-link active" href="#">2</a></li>
-						<li class="page-item"><a class="page-link" href="#">3</a></li>
-						<li class="page-item"><a class="page-link" href="#">...</a></li>
-						<li class="page-item"><a class="page-link" href="#">10</a></li>
-						<li class="page-item">
-							<a class="page-link page-next" href="#">
-								<svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-									<path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h15m0 0l-6.75-6.75M19.5 12l-6.75 6.75"></path>
-								</svg>
-							</a>
-						</li>
-					</ul>
-				</nav>
+
 			</div>
 			<div class="col-lg-3 order-lg-first">
 				<div class="sidebar-left">
 					<div class="box-filters-sidebar">
 						<div class="row">
 							<div class="col-lg-12 col-md-6">
-								<h5 class="font-3xl-bold mt-5">Filter</h5>
+								<h5 class="font-3xl-bold mt-5"> Filtrele </h5>
 								<div class="block-filter">
-									<h6 class="item-collapse">Categories</h6>
+									<h6 class="item-collapse">Kategoriler</h6>
 									<div class="box-collapse">
 										<ul class="list-filter-checkbox">
-											<li>
-												<label class="cb-container">
-													<input type="checkbox"><span class="text-small">Womens</span><span class="checkmark"></span>
-												</label><span class="number-item">136</span>
-											</li>
 
-											<li>
-												<label class="cb-container">
-													<input type="checkbox"><span class="text-small">Family Outfits</span><span class="checkmark"></span>
-												</label><span class="number-item">56</span>
-											</li>
+											@foreach (var item in ViewBag.CatList)
+											{
+												<li>
+													<label class="cb-container">
+														<input type="checkbox"><span class="text-small"> @item.Name </span><span class="checkmark"></span>
+													</label>   @* <span class="number-item">136</span> *@
+												</li>
+											}
+
 										</ul>
 									</div>
 								</div>
 							</div>
 							<div class="col-lg-12 col-md-6">
 								<div class="block-filter">
-									<h6 class="title-filter">Price</h6>
+									<h6 class="title-filter"> Fiyat </h6>
 									<div class="box-collapse">
 										<div class="box-slider-range mt-20 mb-25">
 											<div class="row mb-20">
@@ -188,64 +152,84 @@
 									</div>
 								</div>
 							</div>
+
+
+							<!-- Beden Seçenekleri -->
 							<div class="col-lg-12 col-md-6">
 								<div class="block-filter">
-									<h6 class="item-collapse">Size</h6>
+									<h6 class="item-collapse">Beden</h6>
 									<div class="box-collapse">
-										<div class="block-size">
-											<div class="list-sizes"><span class="item-size">XS</span><span class="item-size active">S</span><span class="item-size">M</span><span class="item-size">XL</span><span class="item-size">XXL</span></div>
-										</div>
-									</div>
-								</div>
-							</div>
-							<div class="col-lg-12 col-md-6">
-								<div class="block-filter">
-									<h6 class="item-collapse">Colors</h6>
-									<div class="box-collapse">
-										<ul class="list-color">
-											<li class="active"><span class="box-circle-color"><a class="color-red active" href="#"></a></span><span class="font-xs">Red</span></li>
-											<li><span class="box-circle-color"><a class="color-green" href="#"></a></span><span class="font-xs">Green</span></li>
-											<li><span class="box-circle-color"><a class="color-orange" href="#"></a></span><span class="font-xs">Orange</span></li>
-											<li><span class="box-circle-color"><a class="color-yellow" href="#"></a></span><span class="font-xs">Yellow</span></li>
-											<li><span class="box-circle-color"><a class="color-blue" href="#"></a></span><span class="font-xs">Blue</span></li>
-											<li><span class="box-circle-color"><a class="color-gray" href="#"></a></span><span class="font-xs">Gray</span></li>
-											<li><span class="box-circle-color"><a class="color-brown" href="#"></a></span><span class="font-xs">Brown</span></li>
-											<li><span class="box-circle-color"><a class="color-cyan" href="#"></a></span><span class="font-xs">Cyan</span></li>
-											<li><span class="box-circle-color"><a class="color-cyan-2" href="#"></a></span><span class="font-xs">Cyan 2</span></li>
-											<li><span class="box-circle-color"><a class="color-purple" href="#"></a></span><span class="font-xs">Purple</span></li>
+										<ul class="list-filter-checkbox d-flex flex-wrap gap-2">
+											@foreach (var size in Model.SelectMany(p => p.ProductVariants).Select(v => v.Size).Distinct())
+											{
+												<li style="list-style: none;">
+													<label class="cb-container">
+														<input type="checkbox">
+														<span class="text-small">@size</span>
+														<span class="checkmark"></span>
+													</label>
+												</li>
+											}
 										</ul>
 									</div>
 								</div>
 							</div>
+
+
+
+							<!-- Renk Seçenekleri -->
 							<div class="col-lg-12 col-md-6">
 								<div class="block-filter">
-									<h6 class="item-collapse">Brand</h6>
+									<h6 class="item-collapse">Renkler</h6>
 									<div class="box-collapse">
 										<ul class="list-filter-checkbox">
-											<li>
-												<label class="cb-container">
-													<input type="checkbox"><span class="text-small">Seraphine</span><span class="checkmark"></span>
-												</label><span class="number-item">136</span>
-											</li>
-											<li>
-												<label class="cb-container">
-													<input type="checkbox"><span class="text-small">Monica + Andy</span><span class="checkmark"></span>
-												</label><span class="number-item">136</span>
-											</li>
-
+											@foreach (var color in Model.SelectMany(p => p.ProductVariants).Select(v => v.Color).Distinct())
+											{
+												<li>
+													<label class="cb-container">
+														<input type="checkbox">
+														<span class="text-small">@color</span>
+														<span class="checkmark"></span>
+													</label>
+												</li>
+											}
 										</ul>
 									</div>
 								</div>
 							</div>
+
+							<!-- Marka Seçenekleri -->
 							<div class="col-lg-12 col-md-6">
 								<div class="block-filter">
-									<h6 class="item-collapse">Tags</h6>
+									<h6 class="item-collapse">Markalar</h6>
 									<div class="box-collapse">
-										<a class="btn btn-tag mr-10 mb-10" href="product-list-2.html">Top Rated</a>
-										<a class="btn btn-tag mr-10 mb-10" href="product-list-2.html">Outfits</a>
+										<ul class="list-filter-checkbox">
+											@foreach (var item in ViewBag.BrandList)
+											{
+												<li>
+													<label class="cb-container">
+														<input type="checkbox">
+														<span class="text-small">@item.Name</span>
+														<span class="checkmark"></span>
+													</label>
+												</li>
+											}
+										</ul>
 									</div>
 								</div>
 							</div>
+
+							<hr />
+
+							<div class="row">
+								<div class="col-md-7">
+									<a class="btn btn-light" id="filterClearBtn"> Temizle </a>
+								</div>
+								<div class="col-md-3">
+									<a class="btn btn-brand-1-xl" id="btnCartAddDetail">Uygula</a>
+								</div>
+							</div>
+
 						</div>
 					</div>
 				</div>

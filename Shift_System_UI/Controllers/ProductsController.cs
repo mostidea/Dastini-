@@ -20,9 +20,15 @@ namespace Shift_System_UI.Controllers
         [HttpGet]
         public async Task<IActionResult> Index()
         {
-            var _result = await _DbContext.Products.Include(x => x.ProductImages).ToListAsync();
-            return View(_result);
+            ViewBag.CatList = await _DbContext.SubCategories.Where(x => x.Status == true).ToListAsync();
+            ViewBag.BrandList = await _DbContext.Brands.Where(x => x.Status == true).ToListAsync();
+                        var _result = await _DbContext.Products
+                .Include(x => x.ProductImages)
+                .Include(x => x.ProductVariants) 
+                .ToListAsync();
+                        return View(_result);
         }
+
 
         [HttpGet]
         public async Task<IActionResult> Detail(Guid productId)
@@ -56,16 +62,36 @@ namespace Shift_System_UI.Controllers
         }
 
 
-
         [HttpGet]
         [Authorize]
         public async Task<IActionResult> Favourites()
         {
             var _UserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            var _result = await _DbContext.Favourites.Where(x => x.UserId == _UserId).Include(x => x.Product).ThenInclude(x => x.ProductImages).ToListAsync();
+            var _result = await _DbContext.Favourites.Where(x => x.UserId == _UserId).Include(x => x.ProductVariant).ThenInclude(x => x.Product).ThenInclude(x => x.ProductImages).ToListAsync();
             return View(_result);
         }
 
 
+
+        //[HttpPost]
+        //public IActionResult AddFavourite(AddFavouriteProductModel model)
+        //{
+        //    model.UserId
+        //    var _dto = new Favourite()
+        //    {
+        //        pro
+        //    };
+
+        //    return Json(true);
+        //}
+
+        //public class AddFavouriteProductModel
+        //{
+        //    public Guid ProductVariantId { get; set; }
+        //    public Guid UserId { get; set; }
+        //}
+
+
     }
 }
+

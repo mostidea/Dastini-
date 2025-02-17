@@ -22,6 +22,7 @@ namespace Shift_System.Domain.Entities.Tables
 
         public ICollection<OrderDetail> OrderDetails { get; set; } = new List<OrderDetail>();
         public ICollection<ProductStockOfStore> ProductStockOfStores { get; set; } = new List<ProductStockOfStore>();
+        public ICollection<Favourite> Favourites { get; set; } = new List<Favourite>();
 
     }
 }

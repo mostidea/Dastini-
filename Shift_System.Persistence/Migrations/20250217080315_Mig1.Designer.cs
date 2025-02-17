@@ -12,8 +12,8 @@ using Shift_System.Persistence.Contexts;
 namespace Shift_System.Persistence.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20250215101010_Mig1335678566576")]
-    partial class Mig1335678566576
+    [Migration("20250217080315_Mig1")]
+    partial class Mig1
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -461,7 +461,7 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<string>("Name")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<Guid>("ProductId")
+                    b.Property<Guid>("ProductVariantId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<bool?>("Status")
@@ -479,7 +479,7 @@ namespace Shift_System.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("ProductId");
+                    b.HasIndex("ProductVariantId");
 
                     b.HasIndex("UserId");
 
@@ -1524,10 +1524,10 @@ namespace Shift_System.Persistence.Migrations
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Favourite", b =>
                 {
-                    b.HasOne("Shift_System.Domain.Entities.Tables.Product", "Product")
-                        .WithMany()
-                        .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                    b.HasOne("Shift_System.Domain.Entities.Tables.ProductVariant", "ProductVariant")
+                        .WithMany("Favourites")
+                        .HasForeignKey("ProductVariantId")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Shift_System.Domain.Entities.Tables.AppUser", "User")
@@ -1536,7 +1536,7 @@ namespace Shift_System.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Product");
+                    b.Navigation("ProductVariant");
 
                     b.Navigation("User");
                 });
@@ -1853,6 +1853,8 @@ namespace Shift_System.Persistence.Migrations
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.ProductVariant", b =>
                 {
+                    b.Navigation("Favourites");
+
                     b.Navigation("OrderDetails");
 
                     b.Navigation("ProductStockOfStores");

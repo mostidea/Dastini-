@@ -86,7 +86,6 @@ namespace Shift_System_UI.Areas.Panel.Controllers
         }
 
 
-
         //[Authorize(Roles = "SuperAdmin")]
         //[HttpGet]
         //public async Task<IActionResult> DeleteProduct(DeleteProductCommand command)
@@ -114,7 +113,6 @@ namespace Shift_System_UI.Areas.Panel.Controllers
         {
             return Ok(await _Mediator.Send(command));
         }
-
 
 
 

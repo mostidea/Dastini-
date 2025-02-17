@@ -18,7 +18,7 @@ namespace Shift_System.Persistence.Contexts
             _dispatcher = dispatcher;
         }
 
-        public DbSet<Favourite>  Favourites => Set<Favourite>();
+        public DbSet<Favourite> Favourites => Set<Favourite>();
         public DbSet<Brand> Brands => Set<Brand>();
         public DbSet<City> Cities => Set<City>();
         public DbSet<District> Districts => Set<District>();
@@ -54,19 +54,19 @@ namespace Shift_System.Persistence.Contexts
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.HasAnnotation("Relational:Collation", "Turkish_CI_AS");
-            /////////////////////////////////////////////////////////////////////////////////
+            ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
             // 📌 Kullanıcı - Favoriler (1-N) İlişkisi
             modelBuilder.Entity<Favourite>()
-                .HasOne(f => f.User)
-                .WithMany(u => u.Favourites) // Bir kullanıcının birden fazla favorisi olabilir
-                .HasForeignKey(f => f.UserId)
-                .OnDelete(DeleteBehavior.Cascade); // Kullanıcı silinirse favorileri de silinsin
-                // 📌 Ürün - Favoriler (1-N) İlişkisi
+     .HasOne(f => f.User)
+     .WithMany(u => u.Favourites)
+     .HasForeignKey(f => f.UserId)
+     .OnDelete(DeleteBehavior.Cascade);
+            // 📌 Ürün Varyantı - Favoriler (1-N) İlişkisi
             modelBuilder.Entity<Favourite>()
-                .HasOne(f => f.Product)
-                .WithMany() // Ürünün favori ilişkisi var ama koleksiyon tutmuyor
-                .HasForeignKey(f => f.ProductId)
-                .OnDelete(DeleteBehavior.Cascade); // Ürün silin
+                .HasOne(f => f.ProductVariant)
+                .WithMany(pv => pv.Favourites) // Ürünün favori ilişkisi var
+                .HasForeignKey(f => f.ProductVariantId)
+                .OnDelete(DeleteBehavior.Restrict); // Ürün silinirse favoriler kalır
             /////////////////////////////////////////////////////////////////////////////////
             modelBuilder.Entity<Product>()
     .HasOne(p => p.Brand)  // Ürün bir markaya ait

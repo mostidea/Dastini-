@@ -7,7 +7,7 @@ namespace Shift_System.Domain.Entities.Tables
         public string UserId { get; set; }  // Kullanıcı ile ilişki
         public AppUser User { get; set; }
 
-        public Guid ProductId { get; set; } // Ürün ile ilişki
-        public Product Product { get; set; }
+        public Guid ProductVariantId { get; set; } // Ürün ile ilişki
+        public ProductVariant ProductVariant { get; set; }
     }
 }
