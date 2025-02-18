@@ -39,7 +39,7 @@
 			<div class="col-lg-5">
 				<div class="box-product-info">
 					<label class="flash-sale-red">Extra 2% off</label>
-					<h2 class="font-2xl-bold">@Model.Name</h2>
+					<h2 class="font-2xl-bold"> @Model.Name </h2>
 					<div class="block-price">
 						<span class="price-main">
 							@(Model.Variants.Any() ? Model.Variants.First().Price.ToString("C") : "Fiyat Bilgisi Yok")
@@ -49,18 +49,28 @@
 						<p class="font-md neutral-900">@Model.Description</p>
 					</div>
 
-					<!-- Beden Seçenekleri -->
+					<!-- Beden ve Renk Seçenekleri -->
 					<div class="block-size">
-						<span>Renk Ve Beden Seçenekleri :</span>
+						<span>Renk ve Beden Seçenekleri :</span>
 						<div class="box-list-sizes">
 							<div class="list-sizes">
-								@foreach (var item in Model.Variants)
+								@foreach (var variant in Model.Variants)
 								{
-									<span class="item-size">@item.Color / @item.Size </span>
+									<span class="item-size variant-option"
+										  data-id="@variant.Id"
+										  data-size="@variant.Size"
+										  data-color="@variant.Color"
+										  data-code="@variant.Code"
+										  data-stock="@variant.Stock"
+										  data-price="@variant.Price"
+										  data-image="@variant.QRCodeImage">
+										@variant.Color / @variant.Size
+									</span>
 								}
 							</div>
 						</div>
 					</div>
+
 
 					<div class="block-quantity">
 						<div class="font-sm neutral-500 mb-15">Stock: <strong>@Model.Variants.Sum(v => v.Stock)</strong></div>
@@ -206,9 +216,103 @@
 	</div>
 </section>
 
+
+
 @section Scripts {
 	<script type="text/javascript">
+		let selectedVariant = null;
 
+		$(document).ready(function () {
+			// Varyant seçimlerini yönet
+			$(".variant-option").on("click", function () {
+				$(".variant-option").removeClass("active");
+				$(this).addClass("active");
+
+				// Seçili varyantın bilgilerini al
+				selectedVariant = {
+					id: $(this).data("id"),
+					size: $(this).data("size"),
+					color: $(this).data("color"),
+					code: $(this).data("code"),
+					stock: $(this).data("stock"),
+					price: $(this).data("price"),
+					image: $(this).data("image")
+				};
+			});
+
+			// Favorilere ekleme butonuna tıklama olayı (AJAX ile)
+			$("#btnFavouriteDetail").on("click", function () {
+				if (!selectedVariant) {
+					Swal.fire({
+						icon: "warning",
+						title: "Varyant Seçimi!",
+						text: "Lütfen bir beden ve renk seçiniz!",
+						confirmButtonText: "Tamam"
+					});
+					return;
+				}
+
+				$.ajax({
+					url: "/Products/AddFavourite?ProductVariantId=" + selectedVariant.id,
+					type: "POST",
+					success: function (response) {
+						Swal.fire({
+							icon: response.success ? "success" : "warning",
+							title: response.success ? "Başarılı!" : "Uyarı!",
+							text: response.message
+						});
+					},
+					error: function () {
+						Swal.fire({
+							icon: "error",
+							title: "Bağlantı Hatası!",
+							text: "Lütfen tekrar deneyin.",
+							confirmButtonText: "Tamam"
+						});
+					}
+				});
+			});
+
+			// Sepete ekleme butonu (AJAX ile)
+			$("#btnCartAddDetail").on("click", function () {
+				if (!selectedVariant) {
+					Swal.fire({
+						icon: "warning",
+						title: "Varyant Seçimi!",
+						text: "Lütfen bir beden ve renk seçiniz!"
+					});
+					return;
+				}
+
+				$.ajax({
+					url: "/Basket/AddToBasket",
+					type: "POST",
+					data: {
+						productId: "@Model.Id",
+						productVariantId: selectedVariant.id,
+						size: selectedVariant.size,
+						color: selectedVariant.color,
+						productName: "@Model.Name",
+						productCode: selectedVariant.code,
+						price: selectedVariant.price,
+						quantity: 1
+					},
+					success: function (response) {
+						Swal.fire({
+							icon: response.success ? "success" : "error",
+							title: response.success ? "Başarılı!" : "Hata!",
+							text: response.message
+						});
+					},
+					error: function () {
+						Swal.fire({
+							icon: "error",
+							title: "Bağlantı Hatası!",
+							text: "Lütfen tekrar deneyin."
+						});
+					}
+				});
+			});
+		});
 	</script>
-
 }

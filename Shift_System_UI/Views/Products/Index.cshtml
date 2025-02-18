@@ -1,160 +1,69 @@
-﻿@using Shift_System.Domain.Entities.Tables
+﻿ @using Shift_System.Domain.Entities.Tables
+@model IEnumerable<Product>
+
 @{
 	Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
+ @using Shift_System.Domain.Entities.Tables
 @model IEnumerable<Product>
 
-<section class="section block-shop-head">
-	<div class="container">
-		<h1 class="font-4xl-bold neutral-900">Baby Clothing</h1>
-		<div class="breadcrumbs">
-			<ul>
-				<li><a href="#">Home </a></li>
-				<li><a href="#">Shop</a></li>
-				<li> <a href="#">Boys Clothing</a></li>
-			</ul>
-		</div>
-		<div class="box-tags-head"> <a class="btn btn-tag" href="#">Top Rated</a><a class="btn btn-tag" href="#">Two-piece Outfits</a><a class="btn btn-tag" href="#">T-Shirts</a><a class="btn btn-tag" href="#">Boy Polo Shirts</a><a class="btn btn-tag" href="#">Boy Tanks</a><a class="btn btn-tag" href="#">Shoes</a><a class="btn btn-tag" href="#">Boys Denim</a><a class="btn btn-tag" href="#">Toddler Boys Bottoms</a><a class="btn btn-tag" href="#">Boy Swimwear</a><a class="btn btn-tag" href="#">Boys Interior</a></div>
-	</div>
-</section>
+@{
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
 <section class="section content-products">
 	<div class="container">
 		<div class="row">
-			<div class="col-lg-9 order-lg-last">
-				<div class="box-filter-top">
-					<div class="number-product">
-						<p class="body-p2 neutral-medium-dark">Showing 9 of 18 products</p>
-					</div>
-					<div class="box-sort">
-						<div class="box-sortby d-flex align-items-center">
-							<div class="dropdown dropdown-sort">
-								<button class="btn dropdown-toggle" id="dropdownSort2" type="button" data-bs-toggle="dropdown" aria-expanded="false">Latest products</button>
-								<ul class="dropdown-menu dropdown-menu-light" aria-labelledby="dropdownSort2" style="margin: 0px;">
-									<li><a class="dropdown-item active" href="#">Default Sorting</a></li>
-									<li><a class="dropdown-item" href="#">Oldest products</a></li>
-									<li><a class="dropdown-item" href="#">Latest products </a></li>
-								</ul>
-							</div>
-						</div>
-						<div class="box-sortby d-flex align-items-center">
-							<div class="dropdown dropdown-sort">
-								<button class="btn dropdown-toggle" id="dropdownSort" type="button" data-bs-toggle="dropdown" aria-expanded="false">30 items</button>
-								<ul class="dropdown-menu dropdown-menu-light" aria-labelledby="dropdownSort" style="margin: 0px;">
-									<li><a class="dropdown-item active" href="#">30 items</a></li>
-									<li><a class="dropdown-item" href="#">50 items</a></li>
-									<li><a class="dropdown-item" href="#">100 items </a></li>
-								</ul>
-							</div>
-						</div>
-						<div class="box-view-style"> <a class="view-type view-grid active" href="#"></a><a class="view-type view-list" href="#"></a></div>
-					</div>
-				</div>
-				<div class="box-product-lists">
-					<div class="row">
-						@foreach (var item in Model)
-						{
-							<div class="col-xl-4 col-sm-6">
-								<div class="cardProduct wow fadeInUp">
-									<div class="cardImage text-center">
-										@* <label class="lbl-hot">hot</label> *@
-										<a href="/Products/Detail?productId=@item.Id">
-											@{
-												var mainImage = item.ProductImages.FirstOrDefault(x => x.Showcase == true);
-												var hoverImage = item.ProductImages.FirstOrDefault(x => x.Showcase == false) ?? mainImage;
-											}
-
-											@if (mainImage != null)
-											{
-												<img class="imageMain" width="230" height="230" src="/uploads/productimages/@mainImage.ImageUrl" alt="kidify">
-											}
-
-											@if (hoverImage != null)
-											{
-												<img class="imageHover" width="230" height="230" src="/uploads/productimages/@hoverImage.ImageUrl" alt="kidify">
-											}
-
-										</a>
-										<div class="button-select"><a href="/Products/Detail?productId=@item.Id">Ürüne Git </a></div>
-										<div class="box-quick-button">
-											<a class="btn" href="#">
-												<svg class="d-inline-flex align-items-center justify-content-center" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-													<path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"></path>
-												</svg>
-											</a>
-										</div>
-									</div>
-									<div class="cardInfo">
-										<a href="/Products/Detail?productId=@item.Id">
-											<h6 class="font-md-bold cardTitle"> @item.Name </h6>
-										</a>
-										<p class="font-lg cardDesc"> $16.00 </p>
-									</div>
-								</div>
-							</div>
-						}
-					</div>
-				</div>
-
-			</div>
+			<!-- Filtreler -->
 			<div class="col-lg-3 order-lg-first">
 				<div class="sidebar-left">
 					<div class="box-filters-sidebar">
 						<div class="row">
+							<!-- Kategori -->
 							<div class="col-lg-12 col-md-6">
-								<h5 class="font-3xl-bold mt-5"> Filtrele </h5>
+								<h5 class="font-3xl-bold mt-5">Filtrele</h5>
 								<div class="block-filter">
 									<h6 class="item-collapse">Kategoriler</h6>
 									<div class="box-collapse">
 										<ul class="list-filter-checkbox">
-
-											@foreach (var item in ViewBag.CatList)
+											@foreach (var cat in ViewBag.CatList)
 											{
 												<li>
 													<label class="cb-container">
-														<input type="checkbox"><span class="text-small"> @item.Name </span><span class="checkmark"></span>
-													</label>   @* <span class="number-item">136</span> *@
+														<input type="checkbox" class="filter-category" value="@cat.Id">
+														<span class="text-small"> @cat.Name </span>
+														<span class="checkmark"></span>
+													</label>
 												</li>
 											}
-
 										</ul>
 									</div>
 								</div>
 							</div>
+
+							<!-- Marka -->
 							<div class="col-lg-12 col-md-6">
 								<div class="block-filter">
-									<h6 class="title-filter"> Fiyat </h6>
+									<h6 class="item-collapse">Markalar</h6>
 									<div class="box-collapse">
-										<div class="box-slider-range mt-20 mb-25">
-											<div class="row mb-20">
-												<div class="col-sm-12">
-													<div id="slider-range"></div>
-												</div>
-											</div>
-											<div class="row">
-												<div class="col-lg-12">
-													<label class="lb-slider font-sm neutral-500 mr-5">Price Range:</label><span class="min-value-money font-sm neutral-900"></span>
-													<label class="lb-slider font-sm neutral-900"></label>-<span class="max-value-money font-sm neutral-900"></span>
-												</div>
-												<div class="col-lg-12">
-													<input class="form-control min-value" type="hidden" name="min-value" value="">
-													<input class="form-control max-value" type="hidden" name="max-value" value="">
-												</div>
-											</div>
-										</div>
 										<ul class="list-filter-checkbox">
-											<li>
-												<label class="cb-container">
-													<input type="checkbox"><span class="text-small">$100 - $200</span><span class="checkmark"></span>
-												</label><span class="number-item">12</span>
-											</li>
+											@foreach (var brand in ViewBag.BrandList)
+											{
+												<li>
+													<label class="cb-container">
+														<input type="checkbox" class="filter-brand" value="@brand.Id">
+														<span class="text-small">@brand.Name</span>
+														<span class="checkmark"></span>
+													</label>
+												</li>
+											}
 										</ul>
 									</div>
 								</div>
 							</div>
 
-
-							<!-- Beden Seçenekleri -->
+							<!-- Beden -->
 							<div class="col-lg-12 col-md-6">
 								<div class="block-filter">
 									<h6 class="item-collapse">Beden</h6>
@@ -164,7 +73,7 @@
 											{
 												<li style="list-style: none;">
 													<label class="cb-container">
-														<input type="checkbox">
+														<input type="checkbox" class="filter-size" value="@size">
 														<span class="text-small">@size</span>
 														<span class="checkmark"></span>
 													</label>
@@ -175,9 +84,7 @@
 								</div>
 							</div>
 
-
-
-							<!-- Renk Seçenekleri -->
+							<!-- Renk -->
 							<div class="col-lg-12 col-md-6">
 								<div class="block-filter">
 									<h6 class="item-collapse">Renkler</h6>
@@ -187,7 +94,7 @@
 											{
 												<li>
 													<label class="cb-container">
-														<input type="checkbox">
+														<input type="checkbox" class="filter-color" value="@color">
 														<span class="text-small">@color</span>
 														<span class="checkmark"></span>
 													</label>
@@ -198,45 +105,110 @@
 								</div>
 							</div>
 
-							<!-- Marka Seçenekleri -->
-							<div class="col-lg-12 col-md-6">
-								<div class="block-filter">
-									<h6 class="item-collapse">Markalar</h6>
-									<div class="box-collapse">
-										<ul class="list-filter-checkbox">
-											@foreach (var item in ViewBag.BrandList)
-											{
-												<li>
-													<label class="cb-container">
-														<input type="checkbox">
-														<span class="text-small">@item.Name</span>
-														<span class="checkmark"></span>
-													</label>
-												</li>
-											}
-										</ul>
-									</div>
-								</div>
-							</div>
-
 							<hr />
-
-							<div class="row">
-								<div class="col-md-7">
-									<a class="btn btn-light" id="filterClearBtn"> Temizle </a>
-								</div>
-								<div class="col-md-3">
-									<a class="btn btn-brand-1-xl" id="btnCartAddDetail">Uygula</a>
-								</div>
+							<div class="mt-10">
+								<button id="btnClearFilters" class="btn btn-neutral-200-sm-sq">Temizle</button>
+								<button id="btnApplyFilters" class="btn btn-brand-1-sm-sq mr-15">Uygula</button>
 							</div>
-
 						</div>
 					</div>
+				</div>
+			</div>
+
+			<!-- Ürün Listesi -->
+			<div class="col-lg-9 order-lg-last">
+				<div class="row" id="productContainer">
+					@* İlk yüklenen ürünler burada görünecek *@
+					@foreach (var item in Model)
+					{
+						@Html.Partial("_ProductListPartial", new List<Product> { item })
+					}
+				</div>
+
+				<!-- Daha Fazla Yükle Butonu -->
+				<div class="text-center mt-30">
+					<button id="btnLoadMore" class="btn btn-brand-1-sm-sq mr-15">Daha Fazla Ürün Yükle</button>
 				</div>
 			</div>
 		</div>
 	</div>
 </section>
+
+@section Scripts {
+	<script src="~/jsmarket/products/index.js"></script>
+	<script type="text/javascript">
+		$(function () {
+			var skip = @Model.Count();
+			var take = 50;
+
+			$("#btnApplyFilters").on("click", function () {
+				skip = 0;
+				$("#productContainer").empty();
+				loadProducts(true);
+			});
+
+			// Daha Fazla Yükle butonuna tıklama
+			$("#btnLoadMore").on("click", function () {
+				loadProducts(false);
+			});
+
+			function loadProducts(resetFilters) {
+				var sizes = $(".filter-size:checked").map(function () { return $(this).val(); }).get();
+				var colors = $(".filter-color:checked").map(function () { return $(this).val(); }).get();
+				var categories = $(".filter-category:checked").map(function () { return $(this).val(); }).get();
+				var brands = $(".filter-brand:checked").map(function () { return $(this).val(); }).get();
+
+				$.ajax({
+					url: '@Url.Action("FilterProducts", "Products")',
+					type: "GET",
+					traditional: true, // Dizi parametrelerinin doğru serileştirilmesi için
+					data: {
+						sizes: sizes,
+						colors: colors,
+						categoryIds: categories,
+						brandIds: brands,
+						skip: skip,
+						take: take
+					},
+					success: function (response) {
+						$("#productContainer").append(response);
+						skip += take;
+					},
+					error: function (xhr, status, error) {
+						console.error(error);
+					}
+				});
+			}
+
+			// Temizle butonu, filtreleri sıfırlayabilir
+			$("#btnClearFilters").on("click", function () {
+				$("input[type='checkbox']").prop("checked", false);
+				skip = 0;
+				$("#productContainer").empty();
+				loadProducts(true);
+			});
+		});
+	</script>
+}
+
+
+@*  <section class="section block-shop-head">
+	<div class="container">
+		<h3 class="font-4xl-bold neutral-900">Baby Clothing</h3>
+		<div class="breadcrumbs">
+			<ul>
+				<li><a href="#">Home </a></li>
+				<li><a href="#">Shop</a></li>
+				<li> <a href="#">Boys Clothing</a></li>
+			</ul>
+		</div>
+		<div class="box-tags-head">
+			<a class="btn btn-tag" href="#">Top Rated</a>
+			<a class="btn btn-tag" href="#">Two-piece Outfits</a>
+			<a class="btn btn-tag" href="#">T-Shirts</a>
+		</div>
+	</div>
+</section> *@
 
 <div class="box-popup-search perfect-scrollbar">
 	<div class="box-search-overlay"></div>

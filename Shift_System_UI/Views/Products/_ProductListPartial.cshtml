@@ -1,0 +1,37 @@
+﻿@using Shift_System.Domain.Entities.Tables
+@model IEnumerable<Product>
+
+@foreach (var item in Model)
+{
+    <div class="col-xl-4 col-sm-6">
+        <div class="cardProduct wow fadeInUp">
+            <div class="cardImage text-center">
+                <a href="/Products/Detail?productId=@item.Id">
+                    @{
+                        var mainImage = item.ProductImages.FirstOrDefault(x => x.Showcase == true);
+                        var hoverImage = item.ProductImages.FirstOrDefault(x => x.Showcase == false) ?? mainImage;
+                    }
+
+                    @if (mainImage != null)
+                    {
+                        <img class="imageMain" width="230" height="230" src="/uploads/productimages/@mainImage.ImageUrl" alt="@item.Name">
+                    }
+
+                    @if (hoverImage != null)
+                    {
+                        <img class="imageHover" width="230" height="230" src="/uploads/productimages/@hoverImage.ImageUrl" alt="@item.Name">
+                    }
+                </a>
+                <div class="button-select">
+                    <a href="/Products/Detail?productId=@item.Id">Ürüne Git</a>
+                </div>
+            </div>
+            <div class="cardInfo">
+                <a href="/Products/Detail?productId=@item.Id">
+                    <h6 class="font-md-bold cardTitle">@item.Name</h6>
+                </a>
+                <p class="font-lg cardDesc">$16.00</p>
+            </div>
+        </div>
+    </div>
+}

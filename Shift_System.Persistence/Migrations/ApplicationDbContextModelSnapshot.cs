@@ -156,6 +156,59 @@ namespace Shift_System.Persistence.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Address", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("AddressLine1")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("AppUserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<Guid?>("CityId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid?>("DistrictId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool?>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool?>("Status")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AppUserId");
+
+                    b.HasIndex("CityId");
+
+                    b.HasIndex("DistrictId");
+
+                    b.ToTable("Addresses");
+                });
+
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.AppUser", b =>
                 {
                     b.Property<string>("Id")
@@ -777,6 +830,62 @@ namespace Shift_System.Persistence.Migrations
                     b.HasIndex("ProductVariantId");
 
                     b.ToTable("OrderDetails");
+                });
+
+            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.OrdersMarket", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("AddressId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("AppUserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<Guid?>("CityId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool?>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("IsMarket")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool?>("Status")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("TrackingNumber")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AddressId");
+
+                    b.HasIndex("AppUserId");
+
+                    b.HasIndex("CityId");
+
+                    b.ToTable("OrdersMarkets");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.PaymentCard", b =>
@@ -1508,6 +1617,30 @@ namespace Shift_System.Persistence.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Address", b =>
+                {
+                    b.HasOne("Shift_System.Domain.Entities.Tables.AppUser", "AppUser")
+                        .WithMany("Addresses")
+                        .HasForeignKey("AppUserId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("Shift_System.Domain.Entities.Tables.City", "City")
+                        .WithMany("Addresses")
+                        .HasForeignKey("CityId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Shift_System.Domain.Entities.Tables.District", "District")
+                        .WithMany("Addresses")
+                        .HasForeignKey("DistrictId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("AppUser");
+
+                    b.Navigation("City");
+
+                    b.Navigation("District");
+                });
+
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.District", b =>
                 {
                     b.HasOne("Shift_System.Domain.Entities.Tables.City", "City")
@@ -1616,6 +1749,27 @@ namespace Shift_System.Persistence.Migrations
                     b.Navigation("Product");
 
                     b.Navigation("ProductVariant");
+                });
+
+            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.OrdersMarket", b =>
+                {
+                    b.HasOne("Shift_System.Domain.Entities.Tables.Address", "Address")
+                        .WithMany("OrdersMarkets")
+                        .HasForeignKey("AddressId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Shift_System.Domain.Entities.Tables.AppUser", "AppUser")
+                        .WithMany("OrdersMarkets")
+                        .HasForeignKey("AppUserId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Shift_System.Domain.Entities.Tables.City", null)
+                        .WithMany("OrdersMarkets")
+                        .HasForeignKey("CityId");
+
+                    b.Navigation("Address");
+
+                    b.Navigation("AppUser");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Product", b =>
@@ -1777,11 +1931,20 @@ namespace Shift_System.Persistence.Migrations
                     b.Navigation("OperationType");
                 });
 
+            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Address", b =>
+                {
+                    b.Navigation("OrdersMarkets");
+                });
+
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.AppUser", b =>
                 {
+                    b.Navigation("Addresses");
+
                     b.Navigation("Favourites");
 
                     b.Navigation("Notifications");
+
+                    b.Navigation("OrdersMarkets");
 
                     b.Navigation("Stores");
 
@@ -1809,9 +1972,18 @@ namespace Shift_System.Persistence.Migrations
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.City", b =>
                 {
+                    b.Navigation("Addresses");
+
                     b.Navigation("Districts");
 
+                    b.Navigation("OrdersMarkets");
+
                     b.Navigation("Stores");
+                });
+
+            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.District", b =>
+                {
+                    b.Navigation("Addresses");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.ModulePackage", b =>

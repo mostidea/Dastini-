@@ -2,12 +2,13 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Shift_System.Domain.Entities.Tables;
 using Shift_System.Persistence.Contexts;
 using Shift_System_UI.Models;
 
 namespace Shift_System_UI.Controllers
 {
-    [AllowAnonymous]
+
     public class ProductsController : Controller
     {
         private readonly ApplicationDbContext _DbContext;
@@ -17,23 +18,79 @@ namespace Shift_System_UI.Controllers
             _DbContext = dbContext;
         }
 
+        //[AllowAnonymous]
+        //[HttpGet]
+        //public async Task<IActionResult> Index()
+        //{
+        //    ViewBag.CatList = await _DbContext.SubCategories.Where(x => x.Status == true).ToListAsync();
+        //    ViewBag.BrandList = await _DbContext.Brands.Where(x => x.Status == true).ToListAsync();
+        //    var _result = await _DbContext.Products.Include(x => x.ProductImages).Include(x => x.ProductVariants).ToListAsync();
+        //    return View(_result);
+        //}
+
+
+        // Ana ürün sayfası
+
+        // Ana ürün sayfası
+        [AllowAnonymous]
         [HttpGet]
         public async Task<IActionResult> Index()
         {
+            // Filtre için kullanılacak ek listeler
             ViewBag.CatList = await _DbContext.SubCategories.Where(x => x.Status == true).ToListAsync();
             ViewBag.BrandList = await _DbContext.Brands.Where(x => x.Status == true).ToListAsync();
-                        var _result = await _DbContext.Products
+
+            // İlk 9 ürün getirilir
+            var products = await _DbContext.Products
                 .Include(x => x.ProductImages)
-                .Include(x => x.ProductVariants) 
+                .Include(x => x.ProductVariants)
+                .Take(50)
                 .ToListAsync();
-                        return View(_result);
+
+            return View(products);
+        }
+
+        [AllowAnonymous]
+        [HttpGet]
+        public async Task<IActionResult> FilterProducts(string[] sizes, string[] colors, Guid[] categoryIds, Guid[] brandIds, int skip = 0, int take = 50)
+        {
+            IQueryable<Product> query = _DbContext.Products
+                .Include(x => x.ProductImages)
+                .Include(x => x.ProductVariants)
+                .AsQueryable();
+
+            if (sizes != null && sizes.Any())
+            {
+                query = query.Where(p => p.ProductVariants.Any(v => sizes.Contains(v.Size)));
+            }
+            if (colors != null && colors.Any())
+            {
+                query = query.Where(p => p.ProductVariants.Any(v => colors.Contains(v.Color)));
+            }
+            if (categoryIds != null && categoryIds.Any())
+            {
+                query = query.Where(p => categoryIds.Contains(p.SubCategoryId));
+            }
+            if (brandIds != null && brandIds.Any())
+            {
+                query = query.Where(p => brandIds.Contains(p.BrandId));
+            }
+
+            var filteredProducts = await query
+                .OrderBy(p => p.Name)
+                .Skip(skip)
+                .Take(take)
+                .ToListAsync();
+
+            return PartialView("_ProductListPartial", filteredProducts);
         }
 
 
         [HttpGet]
-        public async Task<IActionResult> Detail(Guid productId)
+        [AllowAnonymous]
+        public IActionResult Detail(Guid productId)
         {
-            var product = await _DbContext.Products.Where(p => p.Id == productId).Select(p => new ProductDetailViewModel
+            var product = _DbContext.Products.Where(p => p.Id == productId).Select(p => new ProductDetailViewModel
             {
                 Id = p.Id,
                 Name = p.Name,
@@ -57,40 +114,59 @@ namespace Shift_System_UI.Controllers
                    Color = v.Color
                })
                .ToList()
-            }).FirstOrDefaultAsync();
+            }).FirstOrDefault();
             return View(product);
         }
 
-
         [HttpGet]
-        [Authorize]
         public async Task<IActionResult> Favourites()
         {
-            var _UserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            var _result = await _DbContext.Favourites.Where(x => x.UserId == _UserId).Include(x => x.ProductVariant).ThenInclude(x => x.Product).ThenInclude(x => x.ProductImages).ToListAsync();
-            return View(_result);
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var favourites = await _DbContext.Favourites
+                .Where(x => x.UserId == userId)
+                .Include(x => x.ProductVariant)
+                    .ThenInclude(pv => pv.Product)
+                        .ThenInclude(p => p.ProductImages)
+                .ToListAsync();
+            return View(favourites);
         }
 
+        [HttpPost]
+        [AllowAnonymous]
+        public async Task<IActionResult> AddFavourite(Guid ProductVariantId)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (userId == null)
+            {
+                return Json(new { success = false, message = "Lütfen giriş yapınız!" });
+            }
+            var existingFavourite = await _DbContext.Favourites.FirstOrDefaultAsync(f => f.ProductVariantId == ProductVariantId && f.UserId == userId);
+            if (existingFavourite != null)
+            {
+                return Json(new { success = false, message = "Bu ürün zaten favorilere eklenmiş!" });
+            }
+            var favourite = new Favourite()
+            {
+                ProductVariantId = ProductVariantId,
+                UserId = userId
+            };
+            await _DbContext.Favourites.AddAsync(favourite);
+            await _DbContext.SaveChangesAsync();
+            return Json(new { success = true, message = "Ürün favorilere eklendi!" });
+        }
 
-
-        //[HttpPost]
-        //public IActionResult AddFavourite(AddFavouriteProductModel model)
-        //{
-        //    model.UserId
-        //    var _dto = new Favourite()
-        //    {
-        //        pro
-        //    };
-
-        //    return Json(true);
-        //}
-
-        //public class AddFavouriteProductModel
-        //{
-        //    public Guid ProductVariantId { get; set; }
-        //    public Guid UserId { get; set; }
-        //}
-
+        [HttpGet]
+        public async Task<IActionResult> DeleteFavourite(Guid id)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var favourite = await _DbContext.Favourites.FindAsync(id);
+            if (favourite != null && favourite.UserId == userId)
+            {
+                _DbContext.Favourites.Remove(favourite);
+                await _DbContext.SaveChangesAsync();
+            }
+            return Redirect("/Products/Favourites/");
+        }
 
     }
 }

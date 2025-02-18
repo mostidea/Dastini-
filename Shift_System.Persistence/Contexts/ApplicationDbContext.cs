@@ -18,6 +18,9 @@ namespace Shift_System.Persistence.Contexts
             _dispatcher = dispatcher;
         }
 
+        public DbSet<OrderDetailMarket> OrderDetailMarkets => Set<OrderDetailMarket>();
+        public DbSet<OrderMarket> OrdersMarkets => Set<OrderMarket>();
+        public DbSet<Address> Addresses => Set<Address>();
         public DbSet<Favourite> Favourites => Set<Favourite>();
         public DbSet<Brand> Brands => Set<Brand>();
         public DbSet<City> Cities => Set<City>();
@@ -54,6 +57,45 @@ namespace Shift_System.Persistence.Contexts
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.HasAnnotation("Relational:Collation", "Turkish_CI_AS");
+            ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+            // 📌 Şehir - İlçeler (1-N) İlişkisi (Cascading Silme)
+            modelBuilder.Entity<District>()
+                .HasOne(d => d.City)
+                .WithMany(c => c.Districts)
+                .HasForeignKey(d => d.CityId)
+                .OnDelete(DeleteBehavior.Cascade); // Şehir silinirse ilçeler de silinsin
+                                                   ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+                                                   // 📌 Kullanıcı - Adres (1-N) İlişkisi
+            modelBuilder.Entity<Address>()
+                .HasOne(a => a.AppUser)
+                .WithMany(u => u.Addresses)
+                .HasForeignKey(a => a.AppUserId)
+                .OnDelete(DeleteBehavior.Cascade); // Kullanıcı silinirse adresler de silinsin
+                                                   // 📌 Şehir - Adresler (1-N) İlişkisi
+            modelBuilder.Entity<Address>()
+                .HasOne(a => a.City)
+                .WithMany(c => c.Addresses)
+                .HasForeignKey(a => a.CityId)
+                .OnDelete(DeleteBehavior.Restrict); // Şehir silindiğinde adreslerin CityId’si NULL olmasın
+                                                    // 📌 İlçe - Adresler (1-N) İlişkisi (HATA BURADAYDI, Restrict yaptım)
+            modelBuilder.Entity<Address>()
+                .HasOne(a => a.District)
+                .WithMany(d => d.Addresses)
+                .HasForeignKey(a => a.DistrictId)
+                .OnDelete(DeleteBehavior.Restrict); // İlçe silindiğinde adreslerin DistrictId’si NULL olmasın
+                                                    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+                                                    // 📌 Kullanıcı - Siparişler (1-N) İlişkisi
+            modelBuilder.Entity<OrderMarket>()
+                .HasOne(o => o.AppUser)
+                .WithMany(u => u.OrdersMarkets)
+                .HasForeignKey(o => o.AppUserId)
+                .OnDelete(DeleteBehavior.Restrict); // Kullanıcı silindiğinde siparişlerin AppUserId’si NULL olmasın
+                                                    // 📌 Adres - Siparişler (1-N) İlişkisi
+            modelBuilder.Entity<OrderMarket>()
+                .HasOne(o => o.Address)
+                .WithMany(a => a.OrdersMarkets)
+                .HasForeignKey(o => o.AddressId)
+                .OnDelete(DeleteBehavior.SetNull); // Adres silindiğinde sipar
             ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
             // 📌 Kullanıcı - Favoriler (1-N) İlişkisi
             modelBuilder.Entity<Favourite>()
@@ -111,14 +153,7 @@ namespace Shift_System.Persistence.Contexts
                 .WithMany(p => p.ProductVariants)
                 .HasForeignKey(pv => pv.ProductId)
                 .OnDelete(DeleteBehavior.Cascade); // Product silinirse
-            /////////////////////////////////////////////////////////////////////////////////
-            // City - District İlişkisi (One-to-Many)
-            modelBuilder.Entity<District>()
-                .HasOne(d => d.City)
-                .WithMany(c => c.Districts)
-                .HasForeignKey(d => d.CityId)
-                .OnDelete(DeleteBehavior.Cascade); // City silinirse bağlı 
-            /////////////////////////////////////////////////////////////////////////////////
+                                                   /////////////////////////////////////////////////////////////////////////////////
             modelBuilder.Entity<ModuleOfStore>()
      .HasOne(m => m.OperationType)
      .WithMany(o => o.ModuleOfStores)
@@ -184,7 +219,7 @@ namespace Shift_System.Persistence.Contexts
 .WithMany(b => b.Sliders)
 .HasForeignKey(s => s.BannerId)
 .OnDelete(DeleteBehavior.Cascade); // Cascade davranışı
-                                   // UsersOfModule ile AppUser arasındaki ilişki
+                                   // UsersOfModule ile AppUser arasındaki ilişki 
             modelBuilder.Entity<ModuleOfStore>()
                 .HasOne(uom => uom.Store)
                 .WithMany(au => au.ModuleOfStores)

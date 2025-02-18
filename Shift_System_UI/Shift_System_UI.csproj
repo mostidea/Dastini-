@@ -80,8 +80,4 @@
     <ProjectReference Include="..\Shift_System.Persistence\Shift_System.Persistence.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="wwwroot\jsMarket\" />
-  </ItemGroup>
-
 </Project>

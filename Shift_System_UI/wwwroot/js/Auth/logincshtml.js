@@ -13,7 +13,7 @@ $("#loginBtn").on("click", function (event) {
         data: _data,
         success: function (response) {
             if (response == true) {
-                window.location.href = "/Panel/Store/Dashboard/";
+                window.location.href = "/Home/Index/";
             } else {
                 //Hata mesajını swal ile göster
                 //Swal.fire(response, "Uyarı", {
