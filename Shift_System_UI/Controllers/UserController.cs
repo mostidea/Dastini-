@@ -51,7 +51,7 @@ namespace Shift_System_UI.Controllers
 
             var newAddress = new Address
             {
-                Name= model.Name,
+                Name = model.Name,
                 AppUserId = User.FindFirstValue(ClaimTypes.NameIdentifier),
                 AddressLine1 = model.AddressLine1,
                 CityId = model.CityId,
@@ -140,13 +140,7 @@ namespace Shift_System_UI.Controllers
         }
 
 
-        public class AddressViewModel
-        {
-            public List<Address> Addresses { get; set; }
-            public List<City> Cities { get; set; }
-            public List<OrderMarket> MarketOrders { get; set; }
-            public AppUser LoggedInUser { get; set; } // Login olan kullanıcıyı buraya ekledik
-        }
+
 
 
     }
