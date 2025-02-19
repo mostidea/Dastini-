@@ -62,8 +62,9 @@ namespace Shift_System.Persistence.Contexts
           .HasOne(o => o.Store)
           .WithMany(s => s.OrderMarkets)
           .HasForeignKey(o => o.StoreId)
-          .OnDelete(DeleteBehavior.Cascade);
-            ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+          .OnDelete(DeleteBehavior.Restrict);  // ✅ Cascade yerine Restrict yapıldı
+                                               // 🔥 Tamamen devre dışı bırak
+                                               ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
             modelBuilder.Entity<OrderMarket>()
             .HasOne(o => o.OperationType)
             .WithMany(ot => ot.OrderMarkets)
@@ -198,28 +199,27 @@ namespace Shift_System.Persistence.Contexts
                 .WithMany(ot => ot.Orders)
                 .HasForeignKey(o => o.OperationTypeId)
                 .OnDelete(DeleteBehavior.SetNull); // OperationType silin
-            //////////////////////////////////////////////////////////////////////////////////
-            // Store -> Order (One-to-Many)
-            modelBuilder.Entity<Order>()
-                .HasOne(o => o.Store)
-                .WithMany(s => s.Orders)
-                .HasForeignKey(o => o.StoreId)
-                .OnDelete(DeleteBehavior.Cascade);
-            //////////////////////////////////////////////////////////////////////////////////
-            // Store -> ProductStockOfStore (One-to-Many)
-            modelBuilder.Entity<ProductStockOfStore>()
-                .HasOne(ps => ps.Store)
-                .WithMany(s => s.ProductStockOfStores)
-                .HasForeignKey(ps => ps.StoreId)
-                .OnDelete(DeleteBehavior.Restrict); // Cascade yerine Restrict kullanıldı.
-                                                    // Product -> ProductStockOfStore (One-to-Many)
-            modelBuilder.Entity<ProductStockOfStore>()
-                .HasOne(ps => ps.Product)
-                .WithMany(p => p.ProductStockOfStores)
-                .HasForeignKey(ps => ps.ProductId)
-                .OnDelete(DeleteBehavior.Cascade); // Eğer bu ilişkiyi Ca
                                                    //////////////////////////////////////////////////////////////////////////////////
-                                                   // Order ve Store arasında bire çok ilişki tanımlanıyor
+                                                   // Store -> Order (One-to-Many)
+            modelBuilder.Entity<Order>()
+        .HasOne(o => o.Store)
+        .WithMany(s => s.Orders)
+        .HasForeignKey(o => o.StoreId)
+        .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<ProductStockOfStore>()
+.HasOne(ps => ps.Store)
+.WithMany(s => s.ProductStockOfStores)
+.HasForeignKey(ps => ps.StoreId)
+.OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<ProductStockOfStore>()
+.HasOne(ps => ps.Product)
+.WithMany(p => p.ProductStockOfStores)
+.HasForeignKey(ps => ps.ProductId)
+.OnDelete(DeleteBehavior.Cascade); // Eğer bu ilişkiyi Ca
+                                   //////////////////////////////////////////////////////////////////////////////////
+                                   // Order ve Store arasında bire çok ilişki tanımlanıyor
             modelBuilder.Entity<Order>()
                 .HasOne(o => o.Store) // Order sınıfındaki Store navigasyon özelliği
                 .WithMany(s => s.Orders) // Store sınıfındaki Orders koleksiyonu

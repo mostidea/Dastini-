@@ -128,3 +128,23 @@
     });
 
 });
+
+
+
+
+$('#btnCheckout').on('click', function () {
+    let addressId = $('#selectedAddress').val();
+    if (!addressId) {
+        Swal.fire("Hata", "Lütfen bir adres seçiniz!", "error");
+        return;
+    }
+    $.post('/Basket/AddOrder', { addressId: addressId }, function (response) {
+        if (response.success) {
+            Swal.fire("Başarılı", "Siparişiniz oluşturuldu!", "success").then(() => {
+                window.location.href = "/Orders/Index";
+            });
+        } else {
+            Swal.fire("Hata", response.message, "error");
+        }
+    });
+});

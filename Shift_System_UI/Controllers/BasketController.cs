@@ -1,8 +1,11 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Shift_System.Domain.Entities.Models;
+using Shift_System.Domain.Entities.Tables;
 using Shift_System.Persistence.Contexts;
 using Shift_System.Shared.Helpers;
+using System.Security.Claims;
 
 namespace Shift_System_UI.Controllers
 {
@@ -18,8 +21,19 @@ namespace Shift_System_UI.Controllers
         }
 
         [HttpGet]
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
+            var citylist = await _DbContext.Cities.ToListAsync();
+            var districtlist = await _DbContext.Districts.ToListAsync();
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var addresses = new List<Address>();
+            if (!string.IsNullOrEmpty(userId))
+            {
+                addresses = await _DbContext.Addresses
+                    .Where(a => a.AppUserId == userId)
+                    .ToListAsync();
+            }
+            ViewBag.UserAddresses = addresses;
             return View();
         }
 
@@ -113,6 +127,53 @@ namespace Shift_System_UI.Controllers
         {
             HttpContext.Session.Remove(BasketMarketSessionKey);
             return Json(new { success = true, message = "Sepet temizlendi." });
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> AddOrder(Guid addressId)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (string.IsNullOrEmpty(userId))
+            {
+                return Json(new { success = false, message = "Giriş yapmalısınız!" });
+            }
+            var basket = HttpContext.Session.GetObjectFromJson<List<BasketItem>>(BasketMarketSessionKey);
+            if (basket == null || !basket.Any())
+            {
+                return Json(new { success = false, message = "Sepetiniz boş!" });
+            }
+            var totalPrice = basket.Sum(item => item.Price * item.Quantity);
+            string orderNumber;
+            do
+            {
+                var todayDate = DateTime.Now.ToString("yyyyMMdd");
+                var randomCounter = new Random().Next(1, 9999); // 10 ile 99 arasında rastgele bir sayı
+                orderNumber = $"SP{todayDate}-{randomCounter}";
+            } while (await _DbContext.OrdersMarkets.AnyAsync(o => o.OrderNumber == orderNumber));
+            var order = new OrderMarket
+            {
+                OrderNumber = orderNumber,
+                AppUserId = userId,
+                AddressId = addressId,
+                TotalPrice = totalPrice,
+            };
+            _DbContext.OrdersMarkets.Add(order);
+            await _DbContext.SaveChangesAsync();
+            foreach (var item in basket)
+            {
+                var orderDetail = new OrderDetailMarket
+                {
+                    OrderMarketId = order.Id,
+                    ProductId = item.ProductId,
+                    ProductVariantId = item.ProductVariantId,
+                    Quantity = item.Quantity,
+                    UnitPrice = item.Price
+                };
+                _DbContext.OrderDetailMarkets.Add(orderDetail);
+            }
+            await _DbContext.SaveChangesAsync();
+            HttpContext.Session.Remove(BasketMarketSessionKey);
+            return Json(new { success = true, message = "Sipariş oluşturuldu!" });
         }
     }
 }

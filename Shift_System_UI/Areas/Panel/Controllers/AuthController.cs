@@ -1,11 +1,11 @@
-﻿using System.Text;
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Shared.Helpers;
+using System.Text;
 
 namespace Shift_System_UI.Areas.Panel.Controllers
 {
@@ -171,29 +171,31 @@ namespace Shift_System_UI.Areas.Panel.Controllers
 
         [HttpPost]
         [AllowAnonymous]
-        public async Task<JsonResult> Login(string username, string password)
+        public async Task<IActionResult> Login(string username, string password)
         {
             var user = await _userManager.FindByNameAsync(username);
             if (user == null)
             {
-                return Json(Messages.User_Not_Found_TR);
+                return Json(new { success = false, message = Messages.User_Not_Found_TR });
             }
             if (!user.Status)
             {
-                return Json(Messages.Account_Not_Activated_TR);
+                return Json(new { success = false, message = Messages.Account_Not_Activated_TR });
             }
             var result = await _signInManager.PasswordSignInAsync(username, password, true, true);
             if (!result.Succeeded)
             {
-                return Json(Messages.Password_Failed_TR);
+                return Json(new { success = false, message = Messages.Password_Failed_TR });
             }
             try
             {
-                return Json(true);
+                var roles = await _userManager.GetRolesAsync(user);
+                bool isPanel = roles.Any(role => role == "SuperAdmin" || role == "Dealer" || role == "Admin");
+                return Json(new { success = true, redirectUrl = isPanel ? "/Panel/Home/" : "/Home/Index/" });
             }
             catch (Exception ex)
             {
-                return Json(Messages.Operation_Failed_TR + " " + ex.Message);
+                return Json(new { success = false, message = Messages.Operation_Failed_TR + " " + ex.Message });
             }
         }
 

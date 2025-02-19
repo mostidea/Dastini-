@@ -3,46 +3,33 @@
 $("#loginBtn").on("click", function (event) {
     document.getElementById("loginBtn").disabled = true;
     document.getElementById("spinnerlogin").style.display = "block";
+
     let _data = {
         username: $("#username").val(),
         password: $("#password").val()
     };
+
     $.ajax({
         type: "POST",
         url: "/Panel/Auth/Login/",
         data: _data,
         success: function (response) {
-            if (response == true) {
-                window.location.href = "/Home/Index/";
+            if (response.success) {
+                window.location.href = response.redirectUrl; // ✅ Doğru yönlendirme yapılıyor
             } else {
-                //Hata mesajını swal ile göster
-                //Swal.fire(response, "Uyarı", {
-                //    icon: "warning",
-                //    buttons: {
-                //        confirm: {
-                //            className: "btn btn-warning",
-                //        },
-                //    },
-                //});
-                Swal.fire(response, "", "warning");
+                Swal.fire(response.message, "", "warning");
                 document.getElementById("spinnerlogin").style.display = "none";
                 document.getElementById("loginBtn").disabled = false;
             }
         },
         error: function (xhr, textStatus, errorThrown) {
-            Swal.fire(errorThrown, "", {
-                icon: "warning",
-                buttons: {
-                    confirm: {
-                        className: "btn btn-warning",
-                    },
-                },
-            });
+            Swal.fire("Hata", "Giriş sırasında bir hata oluştu!", "error");
             document.getElementById("spinnerlogin").style.display = "none";
             document.getElementById("loginBtn").disabled = false;
         }
     });
 });
+
 
 
 //$("#registerBtn").on("click", function (event) {

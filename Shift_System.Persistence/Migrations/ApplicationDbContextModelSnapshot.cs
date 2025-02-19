@@ -930,6 +930,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<bool?>("Status")
                         .HasColumnType("bit");
 
+                    b.Property<Guid?>("StoreId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<decimal>("TotalPrice")
                         .HasColumnType("decimal(18,2)");
 
@@ -951,6 +954,8 @@ namespace Shift_System.Persistence.Migrations
                     b.HasIndex("CityId");
 
                     b.HasIndex("OperationTypeId");
+
+                    b.HasIndex("StoreId");
 
                     b.ToTable("OrdersMarkets");
                 });
@@ -1862,11 +1867,18 @@ namespace Shift_System.Persistence.Migrations
                         .HasForeignKey("OperationTypeId")
                         .OnDelete(DeleteBehavior.SetNull);
 
+                    b.HasOne("Shift_System.Domain.Entities.Tables.Store", "Store")
+                        .WithMany("OrderMarkets")
+                        .HasForeignKey("StoreId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.Navigation("Address");
 
                     b.Navigation("AppUser");
 
                     b.Navigation("OperationType");
+
+                    b.Navigation("Store");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Product", b =>
@@ -2135,6 +2147,8 @@ namespace Shift_System.Persistence.Migrations
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Store", b =>
                 {
                     b.Navigation("ModuleOfStores");
+
+                    b.Navigation("OrderMarkets");
 
                     b.Navigation("Orders");
 

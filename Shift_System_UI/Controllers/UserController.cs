@@ -11,7 +11,7 @@ namespace Shift_System_UI.Controllers
     public class UserController : Controller
     {
         private readonly IUnitOfWork _UnitOfWork;
-        private readonly UserManager<AppUser> _UserManager; // Identity'den UserManager eklendi
+        private readonly UserManager<AppUser> _UserManager;
 
         public UserController(IUnitOfWork unitOfWork, UserManager<AppUser> userManager)
         {
@@ -23,10 +23,11 @@ namespace Shift_System_UI.Controllers
         public async Task<IActionResult> Index()
         {
             var _UserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            var addresses = await _UnitOfWork.Repository<Address>().Entities.Include(x => x.City)
-    .Include(x => x.District).Where(x => x.AppUserId == _UserId).ToListAsync();
+            var addresses = await _UnitOfWork.Repository<Address>().Entities
+                .Include(x => x.City).Include(x => x.District).Where(x => x.AppUserId == _UserId).ToListAsync();
             var cities = await _UnitOfWork.Repository<City>().Entities.ToListAsync();
-            var marketOrders = await _UnitOfWork.Repository<OrderMarket>().Entities.Where(x => x.AppUserId == _UserId).ToListAsync();
+            var marketOrders = await _UnitOfWork.Repository<OrderMarket>().Entities.Where(x => x.AppUserId == _UserId)
+                .Include(x => x.OperationType).OrderByDescending(x => x.CreatedDate).ToListAsync();
             var loggedInUser = await _UserManager.FindByIdAsync(_UserId);
             var model = new AddressViewModel
             {
@@ -37,8 +38,6 @@ namespace Shift_System_UI.Controllers
             };
             return View(model);
         }
-
-
 
         [HttpPost]
         public async Task<IActionResult> AddAddress([FromBody] AddressDto model)
@@ -138,10 +137,6 @@ namespace Shift_System_UI.Controllers
                 postalCode = address.PostalCode
             });
         }
-
-
-
-
 
     }
 }
