@@ -1,6 +1,5 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Persistence.Contexts;
 using Shift_System.Shared.Helpers;
@@ -23,35 +22,6 @@ namespace Shift_System_UI.Controllers
         {
             return View();
         }
-
-        //[HttpPost]
-        //public IActionResult AddToBasket(Guid productId, Guid productVariantId, string size, string color, string productName, string productCode, decimal price, int quantity = 1, string productImage = null)
-        //{
-        //    var basket = HttpContext.Session.GetObjectFromJson<List<BasketItem>>(BasketMarketSessionKey) ?? new List<BasketItem>();
-        //    var existingItem = basket.FirstOrDefault(i => i.ProductVariantId == productVariantId);
-        //    if (existingItem != null)
-        //    {
-        //        existingItem.Quantity += quantity;
-        //    }
-        //    else
-        //    {
-        //        basket.Add(new BasketItem
-        //        {
-        //            ImageUrl = productImage,
-        //            Color = color,
-        //            Size = size,
-        //            Code = productCode,
-        //            ProductId = productId,
-        //            ProductVariantId = productVariantId,
-        //            ProductName = productName,
-        //            Price = price,
-        //            Quantity = quantity
-        //        });
-        //    }
-        //    HttpContext.Session.SetObjectAsJson(BasketMarketSessionKey, basket);
-        //    return Json(new { success = true, message = "Ürün sepete eklendi!" });
-        //}
-
 
         [HttpPost]
         public IActionResult AddToBasket(Guid productId, Guid productVariantId, string size, string color, string productName, string productCode, decimal price, int quantity = 1)
@@ -88,7 +58,6 @@ namespace Shift_System_UI.Controllers
             HttpContext.Session.SetObjectAsJson(BasketMarketSessionKey, basket);
             return Json(new { success = true, message = "Ürün sepete eklendi!" });
         }
-
 
         [HttpGet]
         public IActionResult GetBasket()

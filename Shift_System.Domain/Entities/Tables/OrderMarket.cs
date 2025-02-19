@@ -4,7 +4,9 @@ namespace Shift_System.Domain.Entities.Tables
 {
     public class OrderMarket : BaseAuditableEntity
     {
-        public bool? IsMarket { get; set; }
+        public decimal TotalPrice { get; set; }
+
+        public string? OrderNumber { get; set; }
         public string? TrackingNumber { get; set; }
 
         public string? AppUserId { get; set; }
@@ -13,5 +15,12 @@ namespace Shift_System.Domain.Entities.Tables
         public Guid? AddressId { get; set; }
         public Address? Address { get; set; }
 
+
+        public Guid? StoreId { get; set; }
+        public Store? Store { get; set; }
+
+
+        public Guid? OperationTypeId { get; set; }
+        public OperationType? OperationType { get; set; }
     }
 }

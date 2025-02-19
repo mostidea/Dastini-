@@ -18,6 +18,7 @@ namespace Shift_System.Domain.Entities.Tables
         public AppUser AppUser { get; set; }
 
         public ICollection<Order> Orders { get; set; } = new List<Order>();
+        public ICollection<OrderMarket>  OrderMarkets { get; set; } = new List<OrderMarket>();
         public ICollection<ModuleOfStore> ModuleOfStores { get; set; } = new List<ModuleOfStore>();
         public ICollection<ProductStockOfStore> ProductStockOfStores { get; set; } = new List<ProductStockOfStore>();
     }

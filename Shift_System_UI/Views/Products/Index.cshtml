@@ -2,188 +2,203 @@
 @model IEnumerable<Product>
 
 @{
-	Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
 <section class="section content-products">
-	<div class="container">
-		<div class="row">
-			<!-- Filtreler -->
-			<div class="col-lg-3 order-lg-first">
-				<div class="sidebar-left">
-					<div class="box-filters-sidebar">
-						<div class="row">
-							<!-- Kategori -->
-							<div class="col-lg-12 col-md-6">
-								<h5 class="font-3xl-bold mt-5">Filtrele</h5>
-								<div class="block-filter">
-									<h6 class="item-collapse">Kategoriler</h6>
-									<div class="box-collapse">
-										<ul class="list-filter-checkbox">
-											@foreach (var cat in ViewBag.CatList)
-											{
-												<li>
-													<label class="cb-container">
-														<input type="checkbox" class="filter-category" value="@cat.Id">
-														<span class="text-small"> @cat.Name </span>
-														<span class="checkmark"></span>
-													</label>
-												</li>
-											}
-										</ul>
-									</div>
-								</div>
-							</div>
+    <div class="container">
+        <div class="row">
+            <!-- Filtreler -->
+            <div class="col-lg-3 order-lg-first">
+                <div class="sidebar-left">
+                    <div class="box-filters-sidebar">
+                        <div class="row">
+                            <!-- Kategori -->
+                            <div class="col-lg-12 col-md-6">
+                                <h5 class="font-3xl-bold mt-5">Filtrele</h5>
+                                <div class="block-filter">
+                                    <h6 class="item-collapse">Kategoriler</h6>
+                                    <div class="box-collapse">
+                                        <ul class="list-filter-checkbox">
+                                            @foreach (var cat in ViewBag.CatList)
+                                            {
+                                                <li>
+                                                    <label class="cb-container">
+                                                        <input type="checkbox" class="filter-category" value="@cat.Id">
+                                                        <span class="text-small"> @cat.Name </span>
+                                                        <span class="checkmark"></span>
+                                                    </label>
+                                                </li>
+                                            }
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
 
-							<!-- Marka -->
-							<div class="col-lg-12 col-md-6">
-								<div class="block-filter">
-									<h6 class="item-collapse">Markalar</h6>
-									<div class="box-collapse">
-										<ul class="list-filter-checkbox">
-											@foreach (var brand in ViewBag.BrandList)
-											{
-												<li>
-													<label class="cb-container">
-														<input type="checkbox" class="filter-brand" value="@brand.Id">
-														<span class="text-small">@brand.Name</span>
-														<span class="checkmark"></span>
-													</label>
-												</li>
-											}
-										</ul>
-									</div>
-								</div>
-							</div>
+                            <!-- Marka -->
+                            <div class="col-lg-12 col-md-6">
+                                <div class="block-filter">
+                                    <h6 class="item-collapse">Markalar</h6>
+                                    <div class="box-collapse">
+                                        <ul class="list-filter-checkbox">
+                                            @foreach (var brand in ViewBag.BrandList)
+                                            {
+                                                <li>
+                                                    <label class="cb-container">
+                                                        <input type="checkbox" class="filter-brand" value="@brand.Id">
+                                                        <span class="text-small">@brand.Name</span>
+                                                        <span class="checkmark"></span>
+                                                    </label>
+                                                </li>
+                                            }
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
 
-							<!-- Beden -->
-							<div class="col-lg-12 col-md-6">
-								<div class="block-filter">
-									<h6 class="item-collapse">Beden</h6>
-									<div class="box-collapse">
-										<ul class="list-filter-checkbox d-flex flex-wrap gap-2">
-											@foreach (var size in Model.SelectMany(p => p.ProductVariants).Select(v => v.Size).Distinct())
-											{
-												<li style="list-style: none;">
-													<label class="cb-container">
-														<input type="checkbox" class="filter-size" value="@size">
-														<span class="text-small">@size</span>
-														<span class="checkmark"></span>
-													</label>
-												</li>
-											}
-										</ul>
-									</div>
-								</div>
-							</div>
+                            <!-- Beden -->
+                            <div class="col-lg-12 col-md-6">
+                                <div class="block-filter">
+                                    <h6 class="item-collapse">Beden</h6>
+                                    <div class="box-collapse">
+                                        <ul class="list-filter-checkbox d-flex flex-wrap gap-2">
+                                            @foreach (var size in Model.SelectMany(p => p.ProductVariants).Select(v => v.Size).Distinct())
+                                            {
+                                                <li style="list-style: none;">
+                                                    <label class="cb-container">
+                                                        <input type="checkbox" class="filter-size" value="@size">
+                                                        <span class="text-small">@size</span>
+                                                        <span class="checkmark"></span>
+                                                    </label>
+                                                </li>
+                                            }
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
 
-							<!-- Renk -->
-							<div class="col-lg-12 col-md-6">
-								<div class="block-filter">
-									<h6 class="item-collapse">Renkler</h6>
-									<div class="box-collapse">
-										<ul class="list-filter-checkbox">
-											@foreach (var color in Model.SelectMany(p => p.ProductVariants).Select(v => v.Color).Distinct())
-											{
-												<li>
-													<label class="cb-container">
-														<input type="checkbox" class="filter-color" value="@color">
-														<span class="text-small">@color</span>
-														<span class="checkmark"></span>
-													</label>
-												</li>
-											}
-										</ul>
-									</div>
-								</div>
-							</div>
+                            <!-- Renk -->
+                            <div class="col-lg-12 col-md-6">
+                                <div class="block-filter">
+                                    <h6 class="item-collapse">Renkler</h6>
+                                    <div class="box-collapse">
+                                        <ul class="list-filter-checkbox">
+                                            @foreach (var color in Model.SelectMany(p => p.ProductVariants).Select(v => v.Color).Distinct())
+                                            {
+                                                <li>
+                                                    <label class="cb-container">
+                                                        <input type="checkbox" class="filter-color" value="@color">
+                                                        <span class="text-small">@color</span>
+                                                        <span class="checkmark"></span>
+                                                    </label>
+                                                </li>
+                                            }
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
 
-							<hr />
-							<div class="mt-10 text-center">
-								<button id="btnClearFilters" class="btn btn-neutral-200-sm-sq">Temizle</button>
-								@* <button id="btnApplyFilters" class="btn btn-brand-1-sm-sq mr-15">Uygula</button> *@
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
+                            <hr />
+                            <div class="mt-10 text-center">
+                                <button id="btnClearFilters" class="btn btn-neutral-200-sm-sq">Temizle</button>
+                                @* <button id="btnApplyFilters" class="btn btn-brand-1-sm-sq mr-15">Uygula</button> *@
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-			<!-- Ürün Listesi -->
-			<div class="col-lg-9 order-lg-last">
-				<div class="row" id="productContainer">
-					@* İlk yüklenen ürünler burada görünecek *@
-					@foreach (var item in Model)
-					{
-						@Html.Partial("_ProductListPartial", new List<Product> { item })
-					}
-				</div>
+            <!-- Ürün Listesi -->
+            <div class="col-lg-9 order-lg-last">
+                <div class="row" id="productContainer">
+                    @* İlk yüklenen ürünler burada görünecek *@
+                    @if (ViewBag.SearchTerm != null)
+                    {
+                        <center>
+                            <b>
+                                <p style="font-size:large">
+                                    @ViewBag.SearchTerm
+                                    ile ilgili ürün sonuçları
+                                </p>
+                            </b>
+                        </center>
+                        <br />
+                        <br />
+                        <br />
+                        <br />
+                    }
+                    @foreach (var item in Model)
+                    {
+                        @Html.Partial("_ProductListPartial", new List<Product> { item })
+                    }
+                </div>
 
-				<!-- Daha Fazla Yükle Butonu -->
-				<div class="text-center mt-30">
-					<button id="btnLoadMore" class="btn btn-brand-1-sm-sq mr-15">Daha Fazla Ürün Yükle</button>
-				</div>
-			</div>
-		</div>
-	</div>
+                <!-- Daha Fazla Yükle Butonu -->
+                <div class="text-center mt-30">
+                    <button id="btnLoadMore" class="btn btn-brand-1-sm-sq mr-15">Daha Fazla Ürün Yükle</button>
+                </div>
+            </div>
+        </div>
+    </div>
 </section>
 
 @section Scripts {
-	<script src="~/jsmarket/products/index.js"></script>
-	<script type="text/javascript">
-				 $(function () {
-			var skip = @Model.Count();
-			var take = 50;
+    <script src="~/jsmarket/products/index.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            var skip = @Model.Count();
+            var take = 50;
 
-			// Filtre checkbox'larında herhangi bir değişiklik olduğunda çalışacak event
-			$(".filter-size, .filter-color, .filter-category, .filter-brand").on("change", function () {
-				skip = 0;
-				$("#productContainer").empty();
-				loadProducts(true);
-			});
+            // Filtre checkbox'larında herhangi bir değişiklik olduğunda çalışacak event
+            $(".filter-size, .filter-color, .filter-category, .filter-brand").on("change", function () {
+                skip = 0;
+                $("#productContainer").empty();
+                loadProducts(true);
+            });
 
-			// "Daha Fazla Yükle" butonuna tıklama
-			$("#btnLoadMore").on("click", function () {
-				loadProducts(false);
-			});
+            // "Daha Fazla Yükle" butonuna tıklama
+            $("#btnLoadMore").on("click", function () {
+                loadProducts(false);
+            });
 
-			function loadProducts(resetFilters) {
-				var sizes = $(".filter-size:checked").map(function () { return $(this).val(); }).get();
-				var colors = $(".filter-color:checked").map(function () { return $(this).val(); }).get();
-				var categories = $(".filter-category:checked").map(function () { return $(this).val(); }).get();
-				var brands = $(".filter-brand:checked").map(function () { return $(this).val(); }).get();
+            function loadProducts(resetFilters) {
+                var sizes = $(".filter-size:checked").map(function () { return $(this).val(); }).get();
+                var colors = $(".filter-color:checked").map(function () { return $(this).val(); }).get();
+                var categories = $(".filter-category:checked").map(function () { return $(this).val(); }).get();
+                var brands = $(".filter-brand:checked").map(function () { return $(this).val(); }).get();
 
-				$.ajax({
-					url: '@Url.Action("FilterProducts", "Products")',
-					type: "GET",
-					traditional: true, // Dizi parametrelerinin doğru serileştirilmesi için
-					data: {
-						sizes: sizes,
-						colors: colors,
-						categoryIds: categories,
-						brandIds: brands,
-						skip: skip,
-						take: take
-					},
-					success: function (response) {
-						$("#productContainer").append(response);
-						skip += take;
-					},
-					error: function (xhr, status, error) {
-						console.error(error);
-					}
-				});
-			}
+                $.ajax({
+                    url: '@Url.Action("FilterProducts", "Products")',
+                    type: "GET",
+                    traditional: true, // Dizi parametrelerinin doğru serileştirilmesi için
+                    data: {
+                        sizes: sizes,
+                        colors: colors,
+                        categoryIds: categories,
+                        brandIds: brands,
+                        skip: skip,
+                        take: take
+                    },
+                    success: function (response) {
+                        $("#productContainer").append(response);
+                        skip += take;
+                    },
+                    error: function (xhr, status, error) {
+                        console.error(error);
+                    }
+                });
+            }
 
-			// Temizle butonu, filtreleri sıfırlar ve ilk ürünleri yükler
-			$("#btnClearFilters").on("click", function () {
-				$("input[type='checkbox']").prop("checked", false);
-				skip = 0;
-				$("#productContainer").empty();
-				loadProducts(true);
-			});
-		});
+            // Temizle butonu, filtreleri sıfırlar ve ilk ürünleri yükler
+            $("#btnClearFilters").on("click", function () {
+                $("input[type='checkbox']").prop("checked", false);
+                skip = 0;
+                $("#productContainer").empty();
+                loadProducts(true);
+            });
+        });
 
-	</script>
+    </script>
 }
 
 
@@ -207,143 +222,143 @@
 </section> *@
 
 <div class="box-popup-search perfect-scrollbar">
-	<div class="box-search-overlay"></div>
-	<div class="box-search-wrapper">
-		<a class="btn-close-popup" href="#">
-			<svg class="icon-16 d-inline-flex align-items-center justify-content-center" fill="#111111" stroke="#111111" width="24" height="24" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-				<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-			</svg>
-		</a>
-		<h5 class="mb-15">Search products</h5>
-		<form action="#">
-			<div class="form-group">
-				<input class="form-control search-icon" type="text" placeholder="Enter keyword">
-			</div>
-		</form>
-		<div class="box-quick-search"><span class="text-17 neutral-medium-dark mr-5">Quick search:</span><a class="text-17" href="#">T-Shirt</a><a class="text-17" href="#">Jeans</a><a class="text-17" href="#">Mens</a></div>
-		<h5 class="mb-15 mt-30">Category</h5>
-		<form action="#">
-			<div class="form-group">
-				<select class="form-control arrow-select">
-					<option>All Categories</option>
-					<option>Animals & Pet Supplies</option>
-					<option>Baby & Toddler</option>
-					<option>Boys' Clothing</option>
-					<option>Baby Care</option>
-					<option>Safety Equipment</option>
-					<option>Activity & Gear</option>
-					<option>Baby Shoes</option>
-					<option>Children's Shoes</option>
-					<option>Family Outfits</option>
-					<option>Womens</option>
-				</select>
-			</div>
-		</form>
-		<div class="block-filter mt-30">
-			<h5 class="item-collapse">Price</h5>
-			<div class="box-collapse">
-				<div class="box-slider-range mt-20 mb-25">
-					<div class="row mb-20">
-						<div class="col-sm-12">
-							<div id="slider-range-popup"></div>
-						</div>
-					</div>
-					<div class="row">
-						<div class="col-lg-12">
-							<label class="lb-slider font-sm neutral-500 mr-5">Price Range:</label><span class="min-value-money font-sm neutral-900"></span>
-							<label class="lb-slider font-sm neutral-900"></label>-<span class="max-value-money font-sm neutral-900"></span>
-						</div>
-						<div class="col-lg-12">
-							<input class="form-control min-value" type="hidden" name="min-value" value="">
-							<input class="form-control max-value" type="hidden" name="max-value" value="">
-						</div>
-					</div>
-				</div>
-				<ul class="list-filter-checkbox">
-					<li>
-						<label class="cb-container">
-							<input type="checkbox"><span class="text-small">$100 - $200</span><span class="checkmark"></span>
-						</label><span class="number-item">12</span>
-					</li>
-					<li>
-						<label class="cb-container">
-							<input type="checkbox"><span class="text-small">$200 - $400</span><span class="checkmark"></span>
-						</label><span class="number-item">24</span>
-					</li>
-					<li>
-						<label class="cb-container">
-							<input type="checkbox"><span class="text-small">$400 - $600</span><span class="checkmark"></span>
-						</label><span class="number-item">54</span>
-					</li>
-					<li>
-						<label class="cb-container">
-							<input type="checkbox"><span class="text-small">$600 - $800</span><span class="checkmark"></span>
-						</label><span class="number-item">78</span>
-					</li>
-					<li>
-						<label class="cb-container">
-							<input type="checkbox"><span class="text-small">Over $1000</span><span class="checkmark"></span>
-						</label><span class="number-item">125</span>
-					</li>
-				</ul>
-			</div>
-		</div>
-		<div class="block-filter mt-30">
-			<h5 class="item-collapse">Size</h5>
-			<div class="box-collapse">
-				<div class="block-size">
-					<div class="list-sizes"><span class="item-size">XS</span><span class="item-size active">S</span><span class="item-size">M</span><span class="item-size">XL</span><span class="item-size">XXL</span></div>
-				</div>
-			</div>
-		</div>
-		<div class="block-filter mt-30">
-			<h5 class="item-collapse mb-5">Colors</h5>
-			<div class="box-collapse">
-				<ul class="list-color">
-					<li class="active"><span class="box-circle-color"><a class="color-red active" href="#"></a></span><span class="font-xs">Red</span></li>
-					<li><span class="box-circle-color"><a class="color-green" href="#"></a></span><span class="font-xs">Green</span></li>
-					<li><span class="box-circle-color"><a class="color-orange" href="#"></a></span><span class="font-xs">Orange</span></li>
-					<li><span class="box-circle-color"><a class="color-yellow" href="#"></a></span><span class="font-xs">Yellow</span></li>
-					<li><span class="box-circle-color"><a class="color-blue" href="#"></a></span><span class="font-xs">Blue</span></li>
-					<li><span class="box-circle-color"><a class="color-gray" href="#"></a></span><span class="font-xs">Gray</span></li>
-					<li><span class="box-circle-color"><a class="color-brown" href="#"></a></span><span class="font-xs">Brown</span></li>
-					<li><span class="box-circle-color"><a class="color-cyan" href="#"></a></span><span class="font-xs">Cyan</span></li>
-					<li><span class="box-circle-color"><a class="color-cyan-2" href="#"></a></span><span class="font-xs">Cyan 2</span></li>
-					<li><span class="box-circle-color"><a class="color-purple" href="#"></a></span><span class="font-xs">Purple</span></li>
-				</ul>
-			</div>
-		</div>
-		<div class="block-filter mt-30">
-			<h5 class="item-collapse mb-15">Brand</h5>
-			<div class="box-collapse">
-				<ul class="list-filter-checkbox">
-					<li>
-						<label class="cb-container">
-							<input type="checkbox"><span class="text-small">Seraphine</span><span class="checkmark"></span>
-						</label><span class="number-item">136</span>
-					</li>
-					<li>
-						<label class="cb-container">
-							<input type="checkbox"><span class="text-small">Monica + Andy</span><span class="checkmark"></span>
-						</label><span class="number-item">136</span>
-					</li>
-					<li>
-						<label class="cb-container">
-							<input type="checkbox"><span class="text-small">Maisonette</span><span class="checkmark"></span>
-						</label><span class="number-item">136</span>
-					</li>
-					<li>
-						<label class="cb-container">
-							<input type="checkbox"><span class="text-small">Pink Chicken</span><span class="checkmark"></span>
-						</label><span class="number-item">136</span>
-					</li>
-					<li>
-						<label class="cb-container">
-							<input type="checkbox"><span class="text-small">Hanna Andersson</span><span class="checkmark"></span>
-						</label><span class="number-item">136</span>
-					</li>
-				</ul>
-			</div>
-		</div>
-	</div>
+    <div class="box-search-overlay"></div>
+    <div class="box-search-wrapper">
+        <a class="btn-close-popup" href="#">
+            <svg class="icon-16 d-inline-flex align-items-center justify-content-center" fill="#111111" stroke="#111111" width="24" height="24" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </a>
+        <h5 class="mb-15">Search products</h5>
+        <form action="#">
+            <div class="form-group">
+                <input class="form-control search-icon" type="text" placeholder="Enter keyword">
+            </div>
+        </form>
+        <div class="box-quick-search"><span class="text-17 neutral-medium-dark mr-5">Quick search:</span><a class="text-17" href="#">T-Shirt</a><a class="text-17" href="#">Jeans</a><a class="text-17" href="#">Mens</a></div>
+        <h5 class="mb-15 mt-30">Category</h5>
+        <form action="#">
+            <div class="form-group">
+                <select class="form-control arrow-select">
+                    <option>All Categories</option>
+                    <option>Animals & Pet Supplies</option>
+                    <option>Baby & Toddler</option>
+                    <option>Boys' Clothing</option>
+                    <option>Baby Care</option>
+                    <option>Safety Equipment</option>
+                    <option>Activity & Gear</option>
+                    <option>Baby Shoes</option>
+                    <option>Children's Shoes</option>
+                    <option>Family Outfits</option>
+                    <option>Womens</option>
+                </select>
+            </div>
+        </form>
+        <div class="block-filter mt-30">
+            <h5 class="item-collapse">Price</h5>
+            <div class="box-collapse">
+                <div class="box-slider-range mt-20 mb-25">
+                    <div class="row mb-20">
+                        <div class="col-sm-12">
+                            <div id="slider-range-popup"></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <label class="lb-slider font-sm neutral-500 mr-5">Price Range:</label><span class="min-value-money font-sm neutral-900"></span>
+                            <label class="lb-slider font-sm neutral-900"></label>-<span class="max-value-money font-sm neutral-900"></span>
+                        </div>
+                        <div class="col-lg-12">
+                            <input class="form-control min-value" type="hidden" name="min-value" value="">
+                            <input class="form-control max-value" type="hidden" name="max-value" value="">
+                        </div>
+                    </div>
+                </div>
+                <ul class="list-filter-checkbox">
+                    <li>
+                        <label class="cb-container">
+                            <input type="checkbox"><span class="text-small">$100 - $200</span><span class="checkmark"></span>
+                        </label><span class="number-item">12</span>
+                    </li>
+                    <li>
+                        <label class="cb-container">
+                            <input type="checkbox"><span class="text-small">$200 - $400</span><span class="checkmark"></span>
+                        </label><span class="number-item">24</span>
+                    </li>
+                    <li>
+                        <label class="cb-container">
+                            <input type="checkbox"><span class="text-small">$400 - $600</span><span class="checkmark"></span>
+                        </label><span class="number-item">54</span>
+                    </li>
+                    <li>
+                        <label class="cb-container">
+                            <input type="checkbox"><span class="text-small">$600 - $800</span><span class="checkmark"></span>
+                        </label><span class="number-item">78</span>
+                    </li>
+                    <li>
+                        <label class="cb-container">
+                            <input type="checkbox"><span class="text-small">Over $1000</span><span class="checkmark"></span>
+                        </label><span class="number-item">125</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="block-filter mt-30">
+            <h5 class="item-collapse">Size</h5>
+            <div class="box-collapse">
+                <div class="block-size">
+                    <div class="list-sizes"><span class="item-size">XS</span><span class="item-size active">S</span><span class="item-size">M</span><span class="item-size">XL</span><span class="item-size">XXL</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="block-filter mt-30">
+            <h5 class="item-collapse mb-5">Colors</h5>
+            <div class="box-collapse">
+                <ul class="list-color">
+                    <li class="active"><span class="box-circle-color"><a class="color-red active" href="#"></a></span><span class="font-xs">Red</span></li>
+                    <li><span class="box-circle-color"><a class="color-green" href="#"></a></span><span class="font-xs">Green</span></li>
+                    <li><span class="box-circle-color"><a class="color-orange" href="#"></a></span><span class="font-xs">Orange</span></li>
+                    <li><span class="box-circle-color"><a class="color-yellow" href="#"></a></span><span class="font-xs">Yellow</span></li>
+                    <li><span class="box-circle-color"><a class="color-blue" href="#"></a></span><span class="font-xs">Blue</span></li>
+                    <li><span class="box-circle-color"><a class="color-gray" href="#"></a></span><span class="font-xs">Gray</span></li>
+                    <li><span class="box-circle-color"><a class="color-brown" href="#"></a></span><span class="font-xs">Brown</span></li>
+                    <li><span class="box-circle-color"><a class="color-cyan" href="#"></a></span><span class="font-xs">Cyan</span></li>
+                    <li><span class="box-circle-color"><a class="color-cyan-2" href="#"></a></span><span class="font-xs">Cyan 2</span></li>
+                    <li><span class="box-circle-color"><a class="color-purple" href="#"></a></span><span class="font-xs">Purple</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="block-filter mt-30">
+            <h5 class="item-collapse mb-15">Brand</h5>
+            <div class="box-collapse">
+                <ul class="list-filter-checkbox">
+                    <li>
+                        <label class="cb-container">
+                            <input type="checkbox"><span class="text-small">Seraphine</span><span class="checkmark"></span>
+                        </label><span class="number-item">136</span>
+                    </li>
+                    <li>
+                        <label class="cb-container">
+                            <input type="checkbox"><span class="text-small">Monica + Andy</span><span class="checkmark"></span>
+                        </label><span class="number-item">136</span>
+                    </li>
+                    <li>
+                        <label class="cb-container">
+                            <input type="checkbox"><span class="text-small">Maisonette</span><span class="checkmark"></span>
+                        </label><span class="number-item">136</span>
+                    </li>
+                    <li>
+                        <label class="cb-container">
+                            <input type="checkbox"><span class="text-small">Pink Chicken</span><span class="checkmark"></span>
+                        </label><span class="number-item">136</span>
+                    </li>
+                    <li>
+                        <label class="cb-container">
+                            <input type="checkbox"><span class="text-small">Hanna Andersson</span><span class="checkmark"></span>
+                        </label><span class="number-item">136</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
 </div>

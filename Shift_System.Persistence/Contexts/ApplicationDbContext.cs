@@ -58,6 +58,18 @@ namespace Shift_System.Persistence.Contexts
         {
             modelBuilder.HasAnnotation("Relational:Collation", "Turkish_CI_AS");
             ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+            modelBuilder.Entity<OrderMarket>()
+          .HasOne(o => o.Store)
+          .WithMany(s => s.OrderMarkets)
+          .HasForeignKey(o => o.StoreId)
+          .OnDelete(DeleteBehavior.Cascade);
+            ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+            modelBuilder.Entity<OrderMarket>()
+            .HasOne(o => o.OperationType)
+            .WithMany(ot => ot.OrderMarkets)
+            .HasForeignKey(o => o.OperationTypeId)
+            .OnDelete(DeleteBehavior.SetNull); // OperationType silin
+            ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
             // OrderDetailMarket - Product ilişkisi
             modelBuilder.Entity<OrderDetailMarket>()
                 .HasOne(odm => odm.Product)

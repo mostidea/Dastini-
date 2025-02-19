@@ -918,14 +918,20 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<bool?>("IsDeleted")
                         .HasColumnType("bit");
 
-                    b.Property<bool?>("IsMarket")
-                        .HasColumnType("bit");
-
                     b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid?>("OperationTypeId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("OrderNumber")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool?>("Status")
                         .HasColumnType("bit");
+
+                    b.Property<decimal>("TotalPrice")
+                        .HasColumnType("decimal(18,2)");
 
                     b.Property<string>("TrackingNumber")
                         .HasColumnType("nvarchar(max)");
@@ -943,6 +949,8 @@ namespace Shift_System.Persistence.Migrations
                     b.HasIndex("AppUserId");
 
                     b.HasIndex("CityId");
+
+                    b.HasIndex("OperationTypeId");
 
                     b.ToTable("OrdersMarkets");
                 });
@@ -1849,9 +1857,16 @@ namespace Shift_System.Persistence.Migrations
                         .WithMany("OrdersMarkets")
                         .HasForeignKey("CityId");
 
+                    b.HasOne("Shift_System.Domain.Entities.Tables.OperationType", "OperationType")
+                        .WithMany("OrderMarkets")
+                        .HasForeignKey("OperationTypeId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.Navigation("Address");
 
                     b.Navigation("AppUser");
+
+                    b.Navigation("OperationType");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Product", b =>
@@ -2078,6 +2093,8 @@ namespace Shift_System.Persistence.Migrations
                     b.Navigation("ModuleOfStores");
 
                     b.Navigation("Notifications");
+
+                    b.Navigation("OrderMarkets");
 
                     b.Navigation("Orders");
 
