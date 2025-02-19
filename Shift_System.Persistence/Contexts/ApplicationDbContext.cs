@@ -58,6 +58,19 @@ namespace Shift_System.Persistence.Contexts
         {
             modelBuilder.HasAnnotation("Relational:Collation", "Turkish_CI_AS");
             ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+            // OrderDetailMarket - Product ilişkisi
+            modelBuilder.Entity<OrderDetailMarket>()
+                .HasOne(odm => odm.Product)
+                .WithMany(p => p.OrderDetailMarkets)
+                .HasForeignKey(odm => odm.ProductId)
+                .OnDelete(DeleteBehavior.Restrict); // Ürün silindiğinde OrderDetailMarket ilişkisi korunur
+            // OrderDetailMarket - ProductVariant ilişkisi
+            modelBuilder.Entity<OrderDetailMarket>()
+                .HasOne(odm => odm.ProductVariant)
+                .WithMany(pv => pv.OrderDetailMarkets)
+                .HasForeignKey(odm => odm.ProductVariantId)
+                .OnDelete(DeleteBehavior.Restrict); // Ürün varyantı silindiğinde OrderDetailMarket ilişkisi korunur
+            ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
             // 📌 Şehir - İlçeler (1-N) İlişkisi (Cascading Silme)
             modelBuilder.Entity<District>()
                 .HasOne(d => d.City)

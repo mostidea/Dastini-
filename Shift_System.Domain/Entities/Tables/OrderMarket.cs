@@ -10,8 +10,8 @@ namespace Shift_System.Domain.Entities.Tables
         public string? AppUserId { get; set; }
         public AppUser? AppUser { get; set; }
 
-
         public Guid? AddressId { get; set; }
         public Address? Address { get; set; }
+
     }
 }

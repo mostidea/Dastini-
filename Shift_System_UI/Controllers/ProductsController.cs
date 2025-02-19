@@ -32,6 +32,7 @@ namespace Shift_System_UI.Controllers
         // Ana ürün sayfası
 
         // Ana ürün sayfası
+
         [AllowAnonymous]
         [HttpGet]
         public async Task<IActionResult> Index()
@@ -39,7 +40,6 @@ namespace Shift_System_UI.Controllers
             // Filtre için kullanılacak ek listeler
             ViewBag.CatList = await _DbContext.SubCategories.Where(x => x.Status == true).ToListAsync();
             ViewBag.BrandList = await _DbContext.Brands.Where(x => x.Status == true).ToListAsync();
-
             // İlk 9 ürün getirilir
             var products = await _DbContext.Products
                 .Include(x => x.ProductImages)

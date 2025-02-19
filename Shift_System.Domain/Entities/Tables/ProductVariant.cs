@@ -21,6 +21,7 @@ namespace Shift_System.Domain.Entities.Tables
         public string QRCodeImage { get; set; } = string.Empty;
 
         public ICollection<OrderDetail> OrderDetails { get; set; } = new List<OrderDetail>();
+        public ICollection<OrderDetailMarket>  OrderDetailMarkets { get; set; } = new List<OrderDetailMarket>();
         public ICollection<ProductStockOfStore> ProductStockOfStores { get; set; } = new List<ProductStockOfStore>();
         public ICollection<Favourite> Favourites { get; set; } = new List<Favourite>();
 

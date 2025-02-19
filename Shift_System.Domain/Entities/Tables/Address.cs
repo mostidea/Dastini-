@@ -13,9 +13,10 @@ namespace Shift_System.Domain.Entities.Tables
         public Guid? DistrictId { get; set; }
         public District? District { get; set; }
 
-
         public string? AddressLine1 { get; set; }
+        public string? PostalCode { get; set; }
 
         public ICollection<OrderMarket> OrdersMarkets { get; set; } = new List<OrderMarket>();
+
     }
 }

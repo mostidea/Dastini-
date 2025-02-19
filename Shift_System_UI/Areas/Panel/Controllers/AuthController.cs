@@ -10,7 +10,7 @@ using Shift_System.Shared.Helpers;
 namespace Shift_System_UI.Areas.Panel.Controllers
 {
     [Area("Panel")] // Bu satır çok önemli!
-        public class AuthController : Controller
+    public class AuthController : Controller
     {
         private readonly SignInManager<AppUser> _signInManager;
         private readonly UserManager<AppUser> _userManager;
@@ -197,6 +197,12 @@ namespace Shift_System_UI.Areas.Panel.Controllers
             }
         }
 
+        [HttpGet]
+        public IActionResult Register()
+        {
+            return View();
+        }
+
         [HttpPost]
         [AllowAnonymous]
         public async Task<JsonResult> Register(RegistrationModel model)
@@ -326,13 +332,6 @@ namespace Shift_System_UI.Areas.Panel.Controllers
 
         [AllowAnonymous]
         public IActionResult Page404()
-        {
-            return View();
-        }
-
-        [AllowAnonymous]
-        [HttpGet]
-        public IActionResult PageCare()
         {
             return View();
         }

@@ -123,11 +123,11 @@
 
 
 						@if (isDealer || isSuperAdmin)
-						{ 
-								<br />
-								<a href="/Panel/Home/Index/" class="btn btn-brand-1-sm-sq">
-									Panel İşlemleri 
-								</a>
+						{
+							<br />
+							<a href="/Panel/Home/Index/" class="btn btn-brand-1-sm-sq">
+								Panel İşlemleri
+							</a>
 						}
 
 						<div class="burger-icon burger-icon-white"><span class="burger-icon-top"></span><span class="burger-icon-mid"></span><span class="burger-icon-bottom"></span></div>
@@ -144,36 +144,42 @@
 								<ul class="main-menu">
 									<li class="has-mega-menu">
 										<a class="active" href="/Home/"> Anasayfa </a>
-									</li>
+									</li> 
 									<li class="has-mega-menu">
 										<a class="active" href="/Products/"> Ürünler </a>
-									</li>
+									</li> 
 									<li class="has-mega-menu">
 										<a class="active" href="/Products/Favourites/"> Favorilerim </a>
-									</li>
+									</li> 
 									<li class="has-mega-menu">
-										<a class="active" href="/Orders/Index/"> Siparişlerim </a>
-									</li>
+										<a class="active" href="/Orders/"> Siparişlerim </a>
+									</li>  
 									<li class="has-mega-menu">
-										<a class="active" href="/Campaign/Index/"> Kampanyalar </a>
-									</li>
+										<a class="active" href="/User/Index/"> Hesabım </a>
+									</li> 
+									<li class="has-mega-menu">
+										<a class="active" href="/Campaign/"> Kampanyalar </a>
+									</li> 
 								</ul>
 							</nav>
 						</div>
 					</div>
 					<div class="head-support">
-						@*  <a class="phone-support" href="#"> + 9999  </a>  *@
+						@*  <a class="phone-support" href="#"> + 9999  </a>  *@ 
 						@if (user != null)
 						{
-								<a id="logoutbtn" class="btn btn-brand-1-sm-sq">
-									Çıkış Yap
-								</a>
+							<a id="logoutbtn" class="btn btn-brand-1-sm-sq">
+								Çıkış Yap
+							</a>
 						}
 						else
 						{
-									<a href="/Panel/Account/Login/" class="btn btn-brand-1-sm-sq">
-									Giriş Yap
-									</a>
+							<a href="/Panel/Account/Login/" class="btn btn-brand-1-sm-sq">
+								Giriş Yap
+							</a>
+							<a href="/Panel/Auth/Register/" class="btn btn-brand-1-sm-sq">
+								Kayıt Ol
+							</a>
 						}
 					</div>
 				</div>

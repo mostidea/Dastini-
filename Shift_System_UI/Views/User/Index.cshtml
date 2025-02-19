@@ -1,0 +1,221 @@
+﻿@using Shift_System.Domain.Entities.Tables
+@using static Shift_System_UI.Controllers.UserController
+@model AddressViewModel
+
+@{
+	Layout = "~/Views/Shared/_Layout.cshtml";
+	var cities = ViewBag.Cities as List<City>;
+}
+
+<main class="main">
+	<div class="container">
+		<div class="top-head-blog">
+			<div class="text-center">
+				<h2 style="font-size:xx-large" class="font-4xl-bold">  Hesabım  </h2>
+				<div class="breadcrumbs d-inline-block">
+					<ul>
+						<li><a href="#"> Home </a></li>
+						<li><a href="#"> Shop </a></li>
+						<li><a href="#"> My Account </a></li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		<div class="row mb-80">
+			<div class="col-lg-10 m-auto">
+				<div class="row">
+					<div class="col-md-3">
+						<div class="dashboard-menu">
+							<ul class="nav flex-column" role="tablist">
+								<li class="nav-item"><a class="nav-link" id="orders-tab" data-bs-toggle="tab" href="#orders" role="tab" aria-controls="orders" aria-selected="false"><i class="fi-rs-shopping-bag mr-10"></i> Siparişlerim </a></li>
+								<li class="nav-item"><a class="nav-link" id="track-orders-tab" data-bs-toggle="tab" href="#track-orders" role="tab" aria-controls="track-orders" aria-selected="false"><i class="fi-rs-shopping-cart-check mr-10"></i>Track Your Order</a></li>
+								<li class="nav-item"><a class="nav-link" id="address-tab" data-bs-toggle="tab" href="#address" role="tab" aria-controls="address" aria-selected="true"><i class="fi-rs-marker mr-10"></i> Adreslerim </a></li>
+								<li class="nav-item"><a class="nav-link" id="account-detail-tab" data-bs-toggle="tab" href="#account-detail" role="tab" aria-controls="account-detail" aria-selected="true"><i class="fi-rs-user mr-10"></i> Hesap Bilgileri </a></li>
+							</ul>
+						</div>
+					</div>
+					<div class="col-md-9">
+						<div class="tab-content account dashboard-content pl-50">
+							<div class="tab-pane fade" id="orders" role="tabpanel" aria-labelledby="orders-tab">
+								<div class="card">
+									<div class="card-header">
+										<h3 class="mb-0"> Siparişlerim  </h3>
+									</div>
+									<div class="card-body">
+										<div class="table-responsive">
+											<table class="table">
+												<thead>
+													<tr></tr>
+												<th>Order</th>
+												<th>Date</th>
+												<th>Status</th>
+												<th>Total</th>
+												<th>Actions</th>
+												</thead>
+												<tbody>
+													<tr></tr>
+												<td>#1357</td>
+												<td>March 45, 2023</td>
+												<td>Processing</td>
+												<td>$125.00 for 2 item</td>
+												<td><a class="btn-small d-block" href="#">View</a></td>
+												<tr></tr>
+												<td>#2468</td>
+												<td>June 29, 2023</td>
+												<td>Completed</td>
+												<td>$364.00 for 5 item</td>
+												<td><a class="btn-small d-block" href="#">View</a></td>
+												<tr></tr>
+												<td>#2366</td>
+												<td>August 02, 2023</td>
+												<td>Completed</td>
+												<td>$280.00 for 3 item</td>
+												<td><a class="btn-small d-block" href="#">View</a></td>
+												</tbody>
+											</table>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="tab-pane fade" id="track-orders" role="tabpanel" aria-labelledby="track-orders-tab">
+								<div class="card">
+									<div class="card-header">
+										<h3 class="mb-0">Orders tracking</h3>
+									</div>
+									<div class="card-body contact-from-area">
+										<p>To track your order please enter your OrderID in the box below and press &quot;Track&quot; button. This was given to you on your receipt and in the confirmation email you should have received.</p>
+									</div>
+									<div class="row">
+										<div class="col-lg-8">
+											<form class="contact-form-style mt-30 mb-50 pl-20" action="#" method="post">
+												<div class="input-style mb-20 form-group">
+													<label class="mb-5">Order ID</label>
+													<input class="form-control" name="order-id" placeholder="Found in your order confirmation email" type="text">
+												</div>
+												<div class="input-style mb-20 form-group">
+													<label class="mb-5">Billing email</label>
+													<input class="form-control" name="billing-email" placeholder="Email you used during checkout" type="email">
+												</div>
+												<div class="form-group">
+													<button class="btn btn-brand-1-medium" type="submit">Track</button>
+												</div>
+											</form>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="tab-pane fade" id="address" role="tabpanel" aria-labelledby="address-tab">
+								<button class="btn btn-brand-1-medium col-md-4" type="button" onclick="openAddressModal()" name="submit" value="Submit"> Adres Ekle </button> <br /> <br />
+								<div class="row">
+									@foreach (var item in Model.Addresses)
+									{
+										<div class="col-lg-6">
+											<div class="card mb-3 mb-lg-0">
+												<div class="card-header">
+													<h3 class="mb-0">@item.Name </h3>
+												</div>
+												<div class="card-body">
+													<address>
+														3522 Interstate <br> @item.AddressLine1  <br>  @item.District.Name  <br>
+														@item.City.Name
+													</address>
+													<p>
+
+													</p>
+													<a class="btn-small" href="#"> Detay </a>
+												</div>
+											</div>
+										</div>
+									}
+								</div>
+							</div>
+							<div class="tab-pane fade" id="account-detail" role="tabpanel" aria-labelledby="account-detail-tab">
+								<div class="card">
+									<div class="card-header">
+										<h5>Hesap Detayları </h5>
+									</div>
+									<div class="card-body">
+										<form method="post" name="enq">
+											<div class="row">
+												<div class="form-group col-md-6">
+													<label> Ad Soyad <span class="required">*</span></label>
+													<input class="form-control" value="@Model.LoggedInUser.FullName" required="" name="name" type="text">
+												</div>
+												<div class="form-group col-md-12">
+													<label> Kullanıcı Adı  <span class="required">*</span></label>
+													<input class="form-control" value="@Model.LoggedInUser.UserName" required="" name="dname" type="text">
+												</div>
+												<div class="form-group col-md-12">
+													<label>Email Address<span class="required">*</span></label>
+													<input class="form-control" value="@Model.LoggedInUser.Email" required="" name="email" type="email">
+												</div>
+
+												<div class="col-md-12">
+													<div class="form-group">
+														<button class="btn btn-brand-1-medium" type="submit" name="submit" value="Submit"> Kaydet </button>
+													</div>
+												</div>
+											</div>
+										</form>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</main>
+
+<div id="addressModal" class="modal fade" tabindex="-1">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">Adres Ekle / Güncelle</h5>
+			 
+			</div>
+			<div class="modal-body">
+				<input type="hidden" id="addressId">
+			
+				<div class="form-group">
+					<label>Başlık</label>
+					<textarea class="form-control" id="addressTitle"></textarea>
+				</div>
+			
+				<div class="form-group">
+					<label>Adres</label>
+					<textarea class="form-control" id="addressLine1"></textarea>
+				</div>
+				<div class="form-group">
+					<label>Şehir</label>
+					<select class="form-control" id="cityId" onchange="loadDistricts()">
+						<option value="">Seçiniz</option>
+						@foreach (var city in Model.Cities)
+						{
+							<option value="@city.Id">@city.Name</option>
+						}
+					</select>
+				</div>
+				<div class="form-group">
+					<label>İlçe</label>
+					<select class="form-control" id="districtId">
+						<option value="">Önce şehir seçiniz</option>
+					</select>
+				</div>
+				<div class="form-group">
+					<label>Posta Kodu</label>
+					<input type="text" class="form-control" id="postalCode">
+				</div>
+			</div>
+			<div class="modal-footer">
+				 
+				<button type="button" class="btn btn-brand-1-medium " onclick="saveAddress()">Kaydet</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+@section Scripts {
+	<script src="~/jsmarket/address/index.js"></script>
+}

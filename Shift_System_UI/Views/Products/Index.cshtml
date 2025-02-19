@@ -99,9 +99,9 @@
 							</div>
 
 							<hr />
-							<div class="mt-10">
+							<div class="mt-10 text-center">
 								<button id="btnClearFilters" class="btn btn-neutral-200-sm-sq">Temizle</button>
-								<button id="btnApplyFilters" class="btn btn-brand-1-sm-sq mr-15">Uygula</button>
+								@* <button id="btnApplyFilters" class="btn btn-brand-1-sm-sq mr-15">Uygula</button> *@
 							</div>
 						</div>
 					</div>
@@ -130,17 +130,18 @@
 @section Scripts {
 	<script src="~/jsmarket/products/index.js"></script>
 	<script type="text/javascript">
-		$(function () {
+				 $(function () {
 			var skip = @Model.Count();
 			var take = 50;
 
-			$("#btnApplyFilters").on("click", function () {
+			// Filtre checkbox'larında herhangi bir değişiklik olduğunda çalışacak event
+			$(".filter-size, .filter-color, .filter-category, .filter-brand").on("change", function () {
 				skip = 0;
 				$("#productContainer").empty();
 				loadProducts(true);
 			});
 
-			// Daha Fazla Yükle butonuna tıklama
+			// "Daha Fazla Yükle" butonuna tıklama
 			$("#btnLoadMore").on("click", function () {
 				loadProducts(false);
 			});
@@ -173,7 +174,7 @@
 				});
 			}
 
-			// Temizle butonu, filtreleri sıfırlayabilir
+			// Temizle butonu, filtreleri sıfırlar ve ilk ürünleri yükler
 			$("#btnClearFilters").on("click", function () {
 				$("input[type='checkbox']").prop("checked", false);
 				skip = 0;
@@ -181,8 +182,10 @@
 				loadProducts(true);
 			});
 		});
+
 	</script>
 }
+
 
 
 @*  <section class="section block-shop-head">
