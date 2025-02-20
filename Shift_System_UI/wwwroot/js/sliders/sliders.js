@@ -136,3 +136,81 @@ $(document).ready(function () {
         });
     });
 });
+
+
+
+$(document).ready(function () {
+    $('#addBannerForm').on('submit', function (e) {
+        e.preventDefault();
+        var formData = new FormData(this);
+        $.ajax({
+            url: '/Panel/BannerSlider/AddBanner',
+            type: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (response) {
+                if (response.succeeded) {
+                    Swal.fire({
+                        title: "Başarılı!",
+                        text: response.message,
+                        icon: "success",
+                        button: "Tamam"
+                    }).then(() => {
+                        location.reload();
+                    });
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Hata!',
+                        text: response.message
+                    });
+                }
+            },
+            error: function () {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Hata!',
+                    text: "Bir hata oluştu. Lütfen tekrar deneyiniz."
+                });
+            }
+        });
+    });
+
+    $('#updateBannerForm').on('submit', function (e) {
+        e.preventDefault();
+        var formData = new FormData(this);
+        $.ajax({
+            url: '/Panel/BannerSlider/UpdateBanner',
+            type: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (response) {
+                if (response.succeeded) {
+                    Swal.fire({
+                        title: "Başarılı!",
+                        text: response.message,
+                        icon: "success",
+                        button: "Tamam"
+                    }).then(() => {
+                        location.reload();
+                    });
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Hata!',
+                        text: response.message
+                    });
+                }
+            },
+            error: function () {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Hata!',
+                    text: "Bir hata oluştu. Lütfen tekrar deneyiniz."
+                });
+            }
+        });
+    });
+});

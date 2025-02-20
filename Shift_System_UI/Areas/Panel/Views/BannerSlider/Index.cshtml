@@ -2,62 +2,91 @@
 @using Shift_System.Shared.Helpers
 @model IEnumerable<Banner>
 
-<div class="card shadow-lg rounded-4">
-    <div class="card-header   d-flex justify-content-between align-items-center">
-        <h5 class="card-title mb-0">  <i class="fas fa-image"></i> @StaticValueHelpers.Banners  </h5>
-    </div>
 
-    <div class="card-body">
-        <div class="row g-3 align-items-center mb-4">
-            <div class="col-md-5 d-flex align-items-center">
-                <button class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#addBannerModal">
-                    <i class="fas fa-plus-circle"></i> @StaticValueHelpers.BannerAdd
-                </button>
-            </div>
-        </div>
-        <br />
-
-        <div class="row">
-            @foreach (var item in Model)
-            {
-                <div class="col-md-4">
-                    <div class="card card-post card-round">
-                        <img class="card-img-top" src="@Url.Content(item.ImageUrl)"
-                             alt="Card image cap" />
-                        <div class="card-body">
-                            <div class="d-flex">
-                                <div class="avatar">
-                                </div>
-                                <div class="info-post ms-2">
-                                    <p class="username">  @item.Name </p>
-                                </div>
-                            </div>
-                            <div class="separator-solid"></div>
-                            <p class="card-category text-info mb-1">
-                                <a href="#"> @item.Name  </a>
-                            </p>
-                            <p class="card-text">
-                                @item.Description
-                            </p>
-                            <center>
-                                <div class="d-flex justify-content-center gap-2">
-                                    <a href="/Panel/BannerSlider/SlidersByBannerId/@item.Id" class="btn btn-secondary col-6">
-                                        <i class="fas fa-edit"></i> @StaticValueHelpers.Edit
-                                    </a>
-                                    <button id="btnDeleteBanner" data-id="@item.Id" class="btn btn-danger col-6">
-                                        <i class="fas fa-trash"></i> @StaticValueHelpers.Delete
-                                    </button>
-                                </div>
-                            </center>
-                        </div>
-                    </div>
-                </div>
-            }
-        </div>
-    </div>
+<div class="modal fade" id="addBannerModal" tabindex="-1">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">Banner Ekle</h5>
+			</div>
+			<div class="modal-body">
+				<form id="addBannerForm" enctype="multipart/form-data">
+					<div class="form-group">
+						<label>Ad</label>
+						<input type="text" class="form-control" name="Name" required>
+					</div>
+					<div class="form-group">
+						<label>Açıklama</label>
+						<textarea class="form-control" name="Description"></textarea>
+					</div>
+					<div class="form-group">
+						<label>Görsel</label>
+						<input type="file" class="form-control" name="ImageFile" accept="image/*" required>
+					</div>
+					<button type="submit" class="btn btn-primary mt-3">Kaydet</button>
+				</form>
+			</div>
+		</div>
+	</div>
 </div>
 
 
+
+<div class="card shadow-lg rounded-4">
+	<div class="card-header   d-flex justify-content-between align-items-center">
+		<h5 class="card-title mb-0">  <i class="fas fa-image"></i> @StaticValueHelpers.Banners  </h5>
+	</div>
+
+	<div class="card-body">
+		<div class="row g-3 align-items-center mb-4">
+			<div class="col-md-5 d-flex align-items-center">
+				<button class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#addBannerModal">
+					<i class="fas fa-plus-circle"></i> @StaticValueHelpers.BannerAdd
+				</button>
+			</div>
+		</div>
+		<br />
+
+		<div class="row">
+			@foreach (var item in Model)
+			{
+				<div class="col-md-4">
+					<div class="card card-post card-round">
+						<img class="card-img-top" src="@Url.Content(item.ImageUrl)"
+							 alt="Card image cap" />
+						<div class="card-body">
+							<div class="d-flex">
+								<div class="avatar">
+								</div>
+								<div class="info-post ms-2">
+									<p class="username">  @item.Name </p>
+								</div>
+							</div>
+							<div class="separator-solid"></div>
+							<p class="card-category text-info mb-1">
+								<a href="#"> @item.Name  </a>
+							</p>
+							<p class="card-text">
+								@item.Description
+							</p>
+							<center>
+								<div class="d-flex justify-content-center gap-2">
+									<a href="/Panel/BannerSlider/SlidersByBannerId/@item.Id" class="btn btn-secondary col-6">
+										<i class="fas fa-edit"></i> @StaticValueHelpers.Edit
+									</a>
+									<button id="btnDeleteBanner" data-id="@item.Id" class="btn btn-danger col-6">
+										<i class="fas fa-trash"></i> @StaticValueHelpers.Delete
+									</button>
+								</div>
+							</center>
+						</div>
+					</div>
+				</div>
+			}
+		</div>
+	</div>
+</div>
+
 @section Scripts {
-    <script src="~/js/sliders/sliders.js"></script>
+	<script src="~/js/sliders/sliders.js"></script>
 }

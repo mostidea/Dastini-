@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Shift_System.Application.Repositories;
+using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Shared.Helpers;
 
@@ -11,17 +12,22 @@ namespace Shift_System.Application.Interfaces
         public Guid BannerId { get; set; }
         public string? Name { get; set; }
         public string? Description { get; set; }
-        public IFormFile? ImageFile { get; set; } // Tek görsel dosya
+        public IFormFile? ImageFile { get; set; }
     }
 
     public interface ISliderService
     {
         Task<Result<List<Slider>>> GetSliders();
-        Task<Result<Guid>> DeleteBanner(Guid id);
-        Task<Result<Guid>> DeleteSlider(Guid id);
         Task<Result<Guid>> AddSlider(CreateSliderDto slider);
+        Task<Result<Guid>> DeleteSlider(Guid id);
         Task<Result<List<Slider>>> GetSlidersByBannerId(Guid id);
+
+        // Yeni eklenen Banner işlemleri
+        Task<Result<Guid>> AddBanner(CreateBannerDto banner);
+        Task<Result<Guid>> UpdateBanner(UpdateBannerDto banner);
+        Task<Result<Guid>> DeleteBanner(Guid id);
     }
+
 
     public class SliderService : ISliderService
     {
@@ -40,37 +46,90 @@ namespace Shift_System.Application.Interfaces
                 BannerId = dto.BannerId,
                 Name = dto.Name,
                 Description = dto.Description,
-                ImageUrl = "~/uploads/BannersSliders/" + uniqueFileName,
+                ImageUrl = "~/Uploads/BannersSliders/" + uniqueFileName,
                 Status = true,
             };
+
             await _UnitOfWork.Repository<Slider>().AddAsync(slider);
             await _UnitOfWork.Save(new CancellationToken());
+
             if (dto.ImageFile == null || dto.ImageFile.Length == 0)
             {
                 return Result<Guid>.Failure(Messages.Required_Field_Missing_TR); // Görsel zorunlu
             }
+
             var uploadFolderPath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System_UI", "wwwroot", "Uploads", "BannersSliders");
             Directory.CreateDirectory(uploadFolderPath);
-            var fileExtension = Path.GetExtension(dto.ImageFile.FileName).ToLowerInvariant();
-            var allowedImageExtensions = new List<string> { ".jpg", ".jpeg", ".png", ".gif" };
-            if (!allowedImageExtensions.Contains(fileExtension))
-            {
-                return Result<Guid>.Failure(Messages.Invalid_File_Type_TR); // Geçersiz format
-            }
+
             var filePath = Path.Combine(uploadFolderPath, uniqueFileName);
-            try
+            using (var stream = new FileStream(filePath, FileMode.Create))
             {
+                await dto.ImageFile.CopyToAsync(stream, new CancellationToken());
+            }
+
+            return await Result<Guid>.SuccessAsync(Messages.Added_Success_TR);
+        }
+
+        public async Task<Result<Guid>> AddBanner(CreateBannerDto dto)
+        {
+            var uniqueFileName = $"{Guid.NewGuid()}_{dto.ImageFile.FileName}";
+            var banner = new Banner
+            {
+                Name = dto.Name,
+                Description = dto.Description,
+                ImageUrl = "~/Uploads/Banners/" + uniqueFileName
+            };
+
+            await _UnitOfWork.Repository<Banner>().AddAsync(banner);
+            await _UnitOfWork.Save(new CancellationToken());
+
+            if (dto.ImageFile == null || dto.ImageFile.Length == 0)
+            {
+                return Result<Guid>.Failure("Görsel yüklenmedi!");
+            }
+
+            var uploadFolderPath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System_UI", "wwwroot", "Uploads", "Banners");
+            Directory.CreateDirectory(uploadFolderPath);
+
+            var filePath = Path.Combine(uploadFolderPath, uniqueFileName);
+            using (var stream = new FileStream(filePath, FileMode.Create))
+            {
+                await dto.ImageFile.CopyToAsync(stream);
+            }
+
+            return Result<Guid>.Success(banner.Id);
+        }
+
+        public async Task<Result<Guid>> UpdateBanner(UpdateBannerDto dto)
+        {
+            var banner = await _UnitOfWork.Repository<Banner>().Entities.FirstOrDefaultAsync(x => x.Id == dto.Id);
+            if (banner == null)
+            {
+                return Result<Guid>.Failure("Banner bulunamadı!");
+            }
+
+            banner.Name = dto.Name;
+            banner.Description = dto.Description;
+
+            if (dto.ImageFile != null && dto.ImageFile.Length > 0)
+            {
+                var uniqueFileName = $"{Guid.NewGuid()}_{dto.ImageFile.FileName}";
+                banner.ImageUrl = "~/Uploads/Banners/" + uniqueFileName;
+
+                var uploadFolderPath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System_UI", "wwwroot", "Uploads", "Banners");
+                Directory.CreateDirectory(uploadFolderPath);
+
+                var filePath = Path.Combine(uploadFolderPath, uniqueFileName);
                 using (var stream = new FileStream(filePath, FileMode.Create))
                 {
-                    await dto.ImageFile.CopyToAsync(stream, new CancellationToken());
+                    await dto.ImageFile.CopyToAsync(stream);
                 }
             }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Dosya yüklenirken hata oluştu: {ex.Message}");
-                throw new Exception(Messages.Unexpected_Error_TR, ex);
-            }
-            return await Result<Guid>.SuccessAsync(Messages.Added_Success_TR);
+
+            await _UnitOfWork.Repository<Banner>().UpdateAsync(banner);
+            await _UnitOfWork.Save(new CancellationToken());
+
+            return Result<Guid>.Success(banner.Id);
         }
 
         public async Task<Result<Guid>> DeleteBanner(Guid id)
@@ -80,6 +139,7 @@ namespace Shift_System.Application.Interfaces
             {
                 return await Result<Guid>.FailureAsync(Messages.Data_Not_Found_TR);
             }
+
             foreach (var slider in findBanner.Sliders)
             {
                 var filePath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System_UI", "wwwroot", "Uploads", "BannersSliders", Path.GetFileName(slider.ImageUrl));
@@ -88,8 +148,16 @@ namespace Shift_System.Application.Interfaces
                     File.Delete(filePath);
                 }
             }
+
+            var bannerFilePath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System_UI", "wwwroot", "Uploads", "Banners", Path.GetFileName(findBanner.ImageUrl));
+            if (File.Exists(bannerFilePath))
+            {
+                File.Delete(bannerFilePath);
+            }
+
             await _UnitOfWork.Repository<Banner>().DeleteAsync(findBanner);
             await _UnitOfWork.Save(new CancellationToken());
+
             return await Result<Guid>.SuccessAsync(Messages.Deleted_Success_TR);
         }
 
@@ -100,13 +168,16 @@ namespace Shift_System.Application.Interfaces
             {
                 return await Result<Guid>.FailureAsync(Messages.Data_Not_Found_TR);
             }
-            await _UnitOfWork.Repository<Slider>().DeleteAsync(findSlider);
-            await _UnitOfWork.Save(new CancellationToken());
+
             var filePath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System_UI", "wwwroot", "Uploads", "BannersSliders", Path.GetFileName(findSlider.ImageUrl));
             if (File.Exists(filePath))
             {
                 File.Delete(filePath);
             }
+
+            await _UnitOfWork.Repository<Slider>().DeleteAsync(findSlider);
+            await _UnitOfWork.Save(new CancellationToken());
+
             return await Result<Guid>.SuccessAsync(Messages.Deleted_Success_TR);
         }
 
@@ -122,4 +193,5 @@ namespace Shift_System.Application.Interfaces
             return await Result<List<Slider>>.SuccessAsync(_result, Messages.Data_Listed);
         }
     }
+
 }

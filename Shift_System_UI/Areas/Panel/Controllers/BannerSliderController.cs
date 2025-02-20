@@ -2,7 +2,9 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Shift_System.Application.Interfaces;
+using Shift_System.Domain.Entities.Models;
 using Shift_System.Persistence.Contexts;
+using Shift_System.Shared.Helpers;
 
 namespace Shift_System_UI.Areas.Panel.Controllers
 {
@@ -57,6 +59,31 @@ namespace Shift_System_UI.Areas.Panel.Controllers
         {
             var _result = await _SliderService.DeleteBanner(id);
             return Json(_result);
+        }
+
+
+
+
+        [HttpPost]
+        public async Task<IActionResult> AddBanner([FromForm] CreateBannerDto dto)
+        {
+            var result = await _SliderService.AddBanner(dto);
+            if (result.Succeeded)
+            {
+                return Json(new { succeeded = true, message = "Banner başarıyla eklendi!" });
+            }
+            return Json(new { succeeded = false, message = Messages.Operation_Failed_TR });
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> UpdateBanner([FromForm] UpdateBannerDto dto)
+        {
+            var result = await _SliderService.UpdateBanner(dto);
+            if (result.Succeeded)
+            {
+                return Json(new { succeeded = true, message = "Banner başarıyla güncellendi!" });
+            }
+            return Json(new { succeeded = false, message = Messages.Operation_Failed_TR });
         }
 
     }
