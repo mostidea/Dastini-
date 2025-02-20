@@ -46,7 +46,7 @@ namespace Shift_System_UI.Data
                 });
             }
 
-            if (!dbContext.Cities.Any()) // Eğer daha önce iller eklenmemişse ekle
+            if (!dbContext.Cities.Any())
             {
                 string[] turkeyCities = new string[]
                 {
@@ -68,7 +68,6 @@ namespace Shift_System_UI.Data
                 dbContext.Cities.AddRange(cityList); // Tüm şehirleri ekle
             }
 
-
             //// **Alt kategorileri kontrol et, eksikse ekle**
             //if (!dbContext.SubCategories.Any())
             //{
@@ -80,18 +79,6 @@ namespace Shift_System_UI.Data
             //});
             //}
 
-            //// **Örnek bir ürün ekleyelim (Eğer ürün yoksa)**
-            //if (!dbContext.Products.Any())
-            //{
-            //    dbContext.Products.Add(new Product
-            //    {
-            //        Id = Guid.NewGuid(),
-            //        Name = "Örnek Telefon",
-            //        Description = "Bu bir örnek üründür.",
-            //        SubCategoryId = dbContext.SubCategories.First().Id,
-            //        CreatedDate = DateTime.Now
-            //    });
-            //}
 
             // **Değişiklikleri kaydet**
             await dbContext.SaveChangesAsync();
