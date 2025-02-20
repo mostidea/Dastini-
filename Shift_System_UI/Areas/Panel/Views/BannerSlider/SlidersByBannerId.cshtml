@@ -9,7 +9,7 @@
     <div class="card-body">
 
         <div class="card-sub">
-            <img width="140" height="100" src="@Url.Content(ViewBag.FindBanner.ImageUrl)" />
+            <img width="140" height="100" src="~/Uploads/BannersSliders/@ViewBag.FindBanner.ImageUrl" />
         </div>
         <br />
         <div class="row g-3 align-items-center mb-4">
@@ -39,7 +39,7 @@
                         {
                             <tr>
                                 <td>
-                                    <img width="140" height="100" src="@Url.Content(item.ImageUrl)" />
+                                    <img width="140" height="100" src="~/Uploads/BannersSliders/@item.ImageUrl" />
                                 </td>
                                 <td>@item.Name</td>
                                 <td>@item.Description</td>
