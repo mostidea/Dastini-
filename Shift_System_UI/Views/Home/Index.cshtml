@@ -18,19 +18,19 @@
                             <div class="box-banner-home1">
                                 <div class="box-cover-image wow animate__animated animate__fadeInLeft"
                                      style="background-image:url(/Uploads/BannersSliders/@item.ImageUrl)">
-                                </div>
+                                </div>  
                                 <div class="box-banner-info">
-                                    <div class="block-sale wow animate__animated animate__fadeInTop">
-                                        @* <img src="/KidifyTheme/assets/imgs/page/homepage1/sale.png" alt="Kidify"> *@
-                                        <img src="~/Uploads/BannersSliders/@item.ImageUrl">
-                                    </div>
-                                    <div class="blockleaf rotateme">
-                                        <img src="~/Uploads/BannersSliders/@item.ImageUrl">
-                                    </div>
+                                    @* <div class="block-sale wow animate__animated animate__fadeInTop"> *@
+                                        @* <img src="~/Uploads/BannersSliders/@item.ImageUrl" alt="Kidify">  *@
+                                   @* <img src="~/Uploads/BannersSliders/@item.ImageUrl"  >  *@
+                                     @* </div>  *@
+                                  @*      <div class="blockleaf rotateme">
+                                <img src="~/Uploads/BannersSliders/@item.ImageUrl">
+                                </div> *@
                                     <div class="block-info-banner">
-                                        <p class="font-3xl-bold neutral-900 title-line mb-10 wow animate__animated animate__zoomIn">Winter</p>
+                                        <p class="font-3xl-bold neutral-900 title-line mb-10 wow animate__animated animate__zoomIn"> @item.Name </p>
                                         <h2 class="heading-banner mb-10 wow animate__animated animate__zoomIn"><span class="text-up">sale off</span><span class="text-under">sale off</span></h2>
-                                        <h4 class="heading-4 title-line-2 mb-30 wow animate__animated animate__zoomIn">Anything for your baby</h4>
+                                        <h4 class="heading-4 title-line-2 mb-30 wow animate__animated animate__zoomIn"> @item.Description  </h4>
                                         <div class="text-center mt-10">
                                             <a class="btn btn-double-border wow animate__animated animate__zoomIn" href="#"><span> Detaylar </span></a>
                                         </div>
