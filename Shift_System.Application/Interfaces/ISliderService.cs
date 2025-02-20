@@ -88,7 +88,7 @@ namespace Shift_System.Application.Interfaces
                 return Result<Guid>.Failure("Görsel yüklenmedi!");
             }
 
-            var uploadFolderPath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System_UI", "wwwroot", "Uploads", "Banners");
+            var uploadFolderPath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System_UI", "wwwroot", "Uploads", "BannersSliders");
             Directory.CreateDirectory(uploadFolderPath);
 
             var filePath = Path.Combine(uploadFolderPath, uniqueFileName);
@@ -116,7 +116,7 @@ namespace Shift_System.Application.Interfaces
                 var uniqueFileName = $"{Guid.NewGuid()}_{dto.ImageFile.FileName}";
                 banner.ImageUrl = "~/Uploads/Banners/" + uniqueFileName;
 
-                var uploadFolderPath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System_UI", "wwwroot", "Uploads", "Banners");
+                var uploadFolderPath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System_UI", "wwwroot", "Uploads", "BannersSliders");
                 Directory.CreateDirectory(uploadFolderPath);
 
                 var filePath = Path.Combine(uploadFolderPath, uniqueFileName);
@@ -149,7 +149,7 @@ namespace Shift_System.Application.Interfaces
                 }
             }
 
-            var bannerFilePath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System_UI", "wwwroot", "Uploads", "Banners", Path.GetFileName(findBanner.ImageUrl));
+            var bannerFilePath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System_UI", "wwwroot", "Uploads", "BannersSliders", Path.GetFileName(findBanner.ImageUrl));
             if (File.Exists(bannerFilePath))
             {
                 File.Delete(bannerFilePath);
