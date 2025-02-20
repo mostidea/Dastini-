@@ -57,23 +57,12 @@
             {
                 <div class="col-md-4">
                     <div class="card card-post card-round">
-                        <img class="card-img-top" src="~/Uploads/BannersSliders/@item.ImageUrl"
+                        <img width="55" height="310" class="card-img-top" src="~/Uploads/BannersSliders/@item.ImageUrl"
                              alt="Card image cap" />
                         <div class="card-body">
-                            <div class="d-flex">
-                                <div class="avatar">
-                                </div>
-                                <div class="info-post ms-2">
-                                    <p class="username">  @item.Name </p>
-                                </div>
-                            </div>
-                            <div class="separator-solid"></div>
-                            <p class="card-category text-info mb-1">
-                                <a href="#"> @item.Name  </a>
-                            </p>
-                            <p class="card-text">
-                                @item.Description
-                            </p>
+                            <p class="username"> @item.Name </p>
+                            <p> <a href="#"> @item.Name </a> </p>
+                            <p> @item.Description </p>
                             <center>
                                 <div class="d-flex justify-content-center gap-2">
                                     <a href="/Panel/BannerSlider/SlidersByBannerId/@item.Id" class="btn btn-sm btn-secondary col-6">
