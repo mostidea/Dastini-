@@ -1,5 +1,6 @@
 ﻿@using Shift_System.Domain.Entities.Tables
-@model IEnumerable<Brand>
+@using static Shift_System_UI.Controllers.HomeController
+@model HomeViewModel
 
 @{
 	Layout = "~/Views/Shared/_Layout.cshtml";
@@ -10,56 +11,35 @@
 		<div class="box-swiper">
 			<div class="swiper-container swiper-banner pb-0">
 				<div class="swiper-wrapper">
-					<div class="swiper-slide">
-						<div class="box-banner-home1">
-							<div class="box-cover-image wow animate__animated animate__fadeInLeft" style="background-image:url(/KidifyTheme/assets/imgs/page/homepage1/banner.png)"></div>
-							<div class="box-banner-info">
-								<div class="block-sale wow animate__animated animate__fadeInTop">
-									<img src="/KidifyTheme/assets/imgs/page/homepage1/sale.png" alt="Kidify">
-								</div>
-								<div class="blockleaf rotateme">
-									<img src="/KidifyTheme/assets/imgs/page/homepage1/leaf.png" alt="Kidify">
-								</div>
-								<div class="block-info-banner">
-									<p class="font-3xl-bold neutral-900 title-line mb-10 wow animate__animated animate__zoomIn">Winter</p>
-									<h2 class="heading-banner mb-10 wow animate__animated animate__zoomIn"><span class="text-up">sale off</span><span class="text-under">sale off</span></h2>
-									<h4 class="heading-4 title-line-2 mb-30 wow animate__animated animate__zoomIn">Anything for your baby</h4>
-									<div class="text-center mt-10">
-										<a class="btn btn-double-border wow animate__animated animate__zoomIn" href="#"><span>View All Deals</span></a>
-										<a class="btn btn-arrow-right wow animate__animated animate__zoomIn" href="#">
-											Learn More
-											<img src="/KidifyTheme/assets/imgs/template/icons/arrow.svg" alt="Kidify">
-										</a>
+
+					@foreach (var item in Model.Banners)
+					{
+							<div class="swiper-slide">
+								<div class="box-banner-home1">
+									<div class="box-cover-image wow animate__animated animate__fadeInLeft"
+										 style="background-image:url(/Uploads/ProductImages/@item.ImageUrl)">
+									</div>
+									<div class="box-banner-info">
+										<div class="block-sale wow animate__animated animate__fadeInTop">
+										@* <img src="/KidifyTheme/assets/imgs/page/homepage1/sale.png" alt="Kidify"> *@
+											<img src="~/Uploads/ProductImages/@item.ImageUrl">
+										</div>
+										<div class="blockleaf rotateme">
+											<img src="~/Uploads/ProductImages/@item.ImageUrl">
+										</div>
+										<div class="block-info-banner">
+											<p class="font-3xl-bold neutral-900 title-line mb-10 wow animate__animated animate__zoomIn">Winter</p>
+											<h2 class="heading-banner mb-10 wow animate__animated animate__zoomIn"><span class="text-up">sale off</span><span class="text-under">sale off</span></h2>
+											<h4 class="heading-4 title-line-2 mb-30 wow animate__animated animate__zoomIn">Anything for your baby</h4>
+											<div class="text-center mt-10">
+												<a class="btn btn-double-border wow animate__animated animate__zoomIn" href="#"><span> Detaylar </span></a>
+											</div>
+										</div>
 									</div>
 								</div>
 							</div>
-						</div>
-					</div>
-					<div class="swiper-slide">
-						<div class="box-banner-home1">
-							<div class="box-cover-image wow animate__animated animate__fadeInLeft" style="background-image:url(/KidifyTheme/assets/imgs/page/homepage1/banner2.png)"></div>
-							<div class="box-banner-info wow animate__animated animate__zoomIn">
-								<div class="block-sale wow animate__animated animate__fadeInTop">
-									<img src="/KidifyTheme/assets/imgs/page/homepage1/sale.png" alt="Kidify">
-								</div>
-								<div class="blockleaf rotateme">
-									<img src="/KidifyTheme/assets/imgs/page/homepage1/star.png" alt="Kidify">
-								</div>
-								<div class="block-info-banner">
-									<p class="font-3xl-bold neutral-900 title-line mb-10 wow animate__animated animate__zoomIn">Winter</p>
-									<h2 class="heading-banner mb-10 wow animate__animated animate__zoomIn"><span class="text-up">sale off</span><span class="text-under">sale off</span></h2>
-									<h4 class="heading-4 title-line-2 mb-30 wow animate__animated animate__zoomIn">Anything for your baby</h4>
-									<div class="text-center mt-10">
-										<a class="btn btn-double-border wow animate__animated animate__zoomIn" href="#"><span>View All Deals</span></a>
-										<a class="btn btn-arrow-right wow animate__animated animate__zoomIn" href="#">
-											Learn More
-											<img src="/KidifyTheme/assets/imgs/template/icons/arrow.svg" alt="Kidify">
-										</a>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
+					}
+
 				</div>
 				<div class="box-pagination-button">
 					<div class="swiper-pagination swiper-pagination-banner"></div>
@@ -74,16 +54,16 @@
 		<div class="box-swiper">
 			<div class="swiper-container swiper-9-items pb-0">
 				<div class="swiper-wrapper">
-					@foreach (var item in Model)
+					@foreach (var item in Model.Brands)
 					{
-						<div class="swiper-slide">
-							<div class="cardCategory">
-								<div class="cardImage">
-									<a href="#"><img src="~/Uploads/Brands/@item.LogoUrl" alt="kidify">  </a>
+							<div class="swiper-slide">
+								<div class="cardCategory">
+									<div class="cardImage">
+										<a href="#"><img src="~/Uploads/Brands/@item.LogoUrl" alt="kidify">  </a>
+									</div>
+									<div class="cardInfo"><a href="#">  @item.Name  </a></div>
 								</div>
-								<div class="cardInfo"><a href="#">  @item.Name  </a></div>
 							</div>
-						</div>
 					}
 				</div>
 			</div>
@@ -98,24 +78,24 @@
 	<div class="container">
 		<div class="row">
 			@foreach (var feature in new[]
-					{
+							{
 			new { Img = "30day.svg", Title = "30 DAY RETURNS", Desc = "No-nonsense return policy if you are not happy" },
 			new { Img = "fastshipping.svg", Title = "FAST SHIPPING", Desc = "Your precious package is expedited and insured" },
 			new { Img = "certify.svg", Title = "GLOBAL CERTIFIED", Desc = "5 star reviews from reputable units around the world" },
 			new { Img = "payment.svg", Title = "SECURE PAYMENT", Desc = "Pay with the smartest and most secure apps" }
 			})
 			{
-				<div class="col-xl-3 col-md-6">
-					<div class="cardFeature wow animate__animated animate__fadeIn">
-						<div class="cardImage">
-							<img src="/KidifyTheme/assets/imgs/page/homepage2/@feature.Img" alt="kidify">
-						</div>
-						<div class="cardInfo">
-							<h6 class="font-16-bold neutral-900">@feature.Title</h6>
-							<p class="font-sm neutral-500">@feature.Desc</p>
+					<div class="col-xl-3 col-md-6">
+						<div class="cardFeature wow animate__animated animate__fadeIn">
+							<div class="cardImage">
+								<img src="/KidifyTheme/assets/imgs/page/homepage2/@feature.Img" alt="kidify">
+							</div>
+							<div class="cardInfo">
+								<h6 class="font-16-bold neutral-900">@feature.Title</h6>
+								<p class="font-sm neutral-500">@feature.Desc</p>
+							</div>
 						</div>
 					</div>
-				</div>
 			}
 		</div>
 	</div>
@@ -141,23 +121,23 @@
 				<div class="swiper-wrapper">
 					@for (int i = 12; i <= 15; i++)
 					{
-						<div class="swiper-slide wow animate__animated animate__fadeIn">
-							<div class="cardProduct wow fadeInUp">
-								<div class="cardImage">
-									<label class="lbl-hot">hot</label>
-									<a href="product-single.html">
-										<img class="imageMain" src="/KidifyTheme/assets/imgs/page/homepage1/product@(i).png" alt="kidify">
-										<img class="imageHover" src="/KidifyTheme/assets/imgs/page/homepage1/product@(i+1).png" alt="kidify">
-									</a>
-								</div>
-								<div class="cardInfo">
-									<a href="product-single.html">
-										<h6 class="font-md-bold cardTitle">Product @(i)</h6>
-									</a>
-									<p class="font-lg cardDesc">$16.00</p>
+							<div class="swiper-slide wow animate__animated animate__fadeIn">
+								<div class="cardProduct wow fadeInUp">
+									<div class="cardImage">
+										<label class="lbl-hot">hot</label>
+										<a href="product-single.html">
+											<img class="imageMain" src="/KidifyTheme/assets/imgs/page/homepage1/product@(i).png" alt="kidify">
+											<img class="imageHover" src="/KidifyTheme/assets/imgs/page/homepage1/product@(i+1).png" alt="kidify">
+										</a>
+									</div>
+									<div class="cardInfo">
+										<a href="product-single.html">
+											<h6 class="font-md-bold cardTitle">Product @(i)</h6>
+										</a>
+										<p class="font-lg cardDesc">$16.00</p>
+									</div>
 								</div>
 							</div>
-						</div>
 					}
 				</div>
 			</div>

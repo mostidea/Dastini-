@@ -1,0 +1,33 @@
+﻿
+.dashboard-menu {
+    background: #f8f9fa; /* Hafif gri arka plan */
+    padding: 15px;
+    border-radius: 8px;
+}
+
+    .dashboard-menu .nav-link {
+        display: flex;
+        align-items: center;
+        padding: 10px 12px;
+        font-weight: 500;
+        color: #333; /* Normalde koyu renk */
+        border-radius: 6px;
+        transition: background 0.3s ease-in-out, color 0.3s ease-in-out;
+    }
+
+        .dashboard-menu .nav-link i {
+            font-size: 16px;
+            margin-right: 8px;
+            color: #333; /* Normalde koyu renk */
+        }
+
+        /* Aktif (tıklanan) menü öğesi */
+        .dashboard-menu .nav-link.active {
+            background: #D084B7; /* Görseldeki pembe-mor tonu */
+            color: white !important; /* Beyaz yazı */
+        }
+
+            /* Aktif öğenin ikonu da beyaz olmalı */
+            .dashboard-menu .nav-link.active i {
+                color: white !important;
+            }

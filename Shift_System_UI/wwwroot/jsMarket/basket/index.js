@@ -141,7 +141,7 @@ $('#btnCheckout').on('click', function () {
     $.post('/Basket/AddOrder', { addressId: addressId }, function (response) {
         if (response.success) {
             Swal.fire("Başarılı", "Siparişiniz oluşturuldu!", "success").then(() => {
-                window.location.href = "/Orders/Index";
+                window.location.href = "/User/";
             });
         } else {
             Swal.fire("Hata", response.message, "error");

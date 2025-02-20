@@ -1,5 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Shift_System.Domain.Entities.Tables;
 using Shift_System.Persistence.Contexts;
 
 namespace Shift_System_UI.Controllers
@@ -14,12 +16,23 @@ namespace Shift_System_UI.Controllers
         }
 
         [HttpGet]
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            var _result = _DbContext.Brands.ToList();
-            return View(_result);
+            var banners = await _DbContext.Banners.Include(x => x.Sliders).ToListAsync();
+            var brands = await _DbContext.Brands.ToListAsync();
+            var viewModel = new HomeViewModel
+            {
+                Banners = banners,
+                Brands = brands
+            };
+            return View(viewModel);
         }
 
+        public class HomeViewModel
+        {
+            public List<Banner> Banners { get; set; }
+            public List<Brand> Brands { get; set; }
+        }
 
     }
 }

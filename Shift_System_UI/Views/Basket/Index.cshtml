@@ -29,7 +29,7 @@
             </div>
 
             <div class="row">
-
+                <!-- İndirim Kodu Alanı -->
                 <div class="col-lg-5 mb-30">
                     <div class="box-form-discount">
                         <div class="box-form-discount-inner">
@@ -39,7 +39,7 @@
                     </div>
                 </div>
 
-
+                <!-- Alışverişe Devam Et ve Sepeti Temizle -->
                 <div class="col-lg-3 mb-30">
                     <div class="box-button-checkout">
                         <a class="btn btn-brand-1-border-2 mr-10" href="/Products/">
@@ -49,33 +49,47 @@
                     </div>
                 </div>
 
+                <!-- Ödeme ve Adres Seçimi -->
                 <div class="col-lg-4 mb-30">
                     <div class="box-cart-total">
-                        <div class="item-total"><span class="font-sm">Subtotal</span><span class="font-md-bold" id="subtotal">₺0.00</span></div>
-                        <div class="item-total"><span class="font-sm">Tax (18%)</span><span class="font-md-bold" id="tax">₺0.00</span></div>
-                        <div class="item-total border-0"><span class="font-sm">Total</span><span class="font-xl-bold" id="total">₺0.00</span></div>
+                        <div class="item-total">
+                            <span class="font-sm">Subtotal</span>
+                            <span class="font-md-bold" id="subtotal">₺0.00</span>
+                        </div>
+                        <div class="item-total">
+                            <span class="font-sm">Tax (18%)</span>
+                            <span class="font-md-bold" id="tax">₺0.00</span>
+                        </div>
+                        <div class="item-total border-0">
+                            <span class="font-sm">Total</span>
+                            <span class="font-xl-bold" id="total">₺0.00</span>
+                        </div>
 
-                        <!-- Kullanıcının adreslerini listeleyen dropdown -->
-                        <select class="form-control mt-3" id="selectedAddress">
-                            <option value="">Adres Seçiniz</option>
-                            @foreach (var address in ViewBag.UserAddresses as List<Address>)
-                            {
-                                <option value="@address.Id">@address.AddressLine1</option>
-                            }
-                        </select>
+                        <!-- Adres Seçimi Alanı -->
+                        <div class="mt-4 p-3 border rounded bg-light">
+                            <h5 class="text-center font-lg-bold mb-3">Teslimat Adresini Seçiniz</h5>
+                            <select class="form-control" id="selectedAddress">
+                                <option value="">Adres Seçiniz</option>
+                                @foreach (var address in ViewBag.UserAddresses as List<Address>)
+                                {
+                                        <option value="@address.Id">
+                                        @address.AddressLine1, @address.District.Name / @address.City.Name
+                                        </option>
+                                }
+                            </select>
+                        </div>
 
-                        <a class="btn btn-brand-1-xl-bold w-100 font-sm-bold mt-3" id="btnCheckout">Proceed To CheckOut</a>
+                        <!-- Siparişi Tamamla Butonu -->
+                        <a class="btn btn-brand-1-xl-bold w-100 font-sm-bold mt-4" id="btnCheckout">
+                            Proceed To CheckOut
+                        </a>
                     </div>
                 </div>
-
-
             </div>
-
         </div>
     </div>
 </section>
 
 @section Scripts {
-    <script src="~/jsMarket/basket/index.js"></script>
+        <script src="~/jsMarket/basket/index.js"></script>
 }
-

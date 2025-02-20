@@ -1,17 +1,12 @@
 ﻿
 
-
-
-
 $(document).ready(function () {
     $("#searchInput").on("input", function () {
         let searchTerm = $(this).val().trim();
-
         if (searchTerm.length < 2) {
             $("#searchResults").hide(); // 🔥 2 karakterden azsa dropdown kapanacak
             return;
         }
-
         $.ajax({
             url: "/Products/SearchSuggestions",
             type: "GET",
@@ -19,7 +14,6 @@ $(document).ready(function () {
             success: function (response) {
                 if (response.success && response.data.length > 0) {
                     let html = "";
-
                     response.data.forEach(product => {
                         html += `
                             <a href="/Products/Detail?productId=${product.id}">
@@ -27,10 +21,9 @@ $(document).ready(function () {
                                 <span>${product.name}</span>
                             </a>`;
                     });
-
                     $("#searchResults").html(html).show();
                 } else {
-                    $("#searchResults").html('<div class="no-results">Sonuç bulunamadı</div>').show();
+                    $("#searchResults").html('<div style="font-size:large;color:red;" class="no-results">Sonuç bulunamadı</div>').show();
                 }
             },
             error: function () {
@@ -53,9 +46,6 @@ $(document).ready(function () {
 });
 
 
-
-
-
 $("#logoutbtn").click(function () {
     $.ajax({
         type: "GET",
@@ -70,6 +60,4 @@ $("#logoutbtn").click(function () {
         }
     });
 });
-
-
 

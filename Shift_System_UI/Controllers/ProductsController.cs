@@ -156,6 +156,7 @@ namespace Shift_System_UI.Controllers
         }
 
         [HttpPost]
+        [AllowAnonymous]
         public async Task<IActionResult> AddFavourite(Guid ProductVariantId)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
