@@ -8,6 +8,6 @@ namespace Shift_System.Domain.Entities.Tables
         public City City { get; set; }
 
         public ICollection<Address> Addresses { get; set; } = new List<Address>();
-
+        public ICollection<OrderMarket> OrderMarkets { get; set; } = new List<OrderMarket>();
     }
 }

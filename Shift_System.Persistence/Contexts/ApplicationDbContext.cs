@@ -58,6 +58,19 @@ namespace Shift_System.Persistence.Contexts
         {
             modelBuilder.HasAnnotation("Relational:Collation", "Turkish_CI_AS");
             ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+            // OrderMarket -> City ilişkisi
+            modelBuilder.Entity<OrderMarket>()
+                .HasOne(o => o.City)
+                .WithMany(c => c.OrdersMarkets)
+                .HasForeignKey(o => o.CityId)
+                .OnDelete(DeleteBehavior.Restrict);
+            // OrderMarket -> District ilişkisi
+            modelBuilder.Entity<OrderMarket>()
+                .HasOne(o => o.District)
+                .WithMany(d => d.OrderMarkets)
+                .HasForeignKey(o => o.DistrictId)
+                .OnDelete(DeleteBehavior.Restrict);
+            ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
             modelBuilder.Entity<OrderMarket>()
           .HasOne(o => o.Store)
           .WithMany(s => s.OrderMarkets)

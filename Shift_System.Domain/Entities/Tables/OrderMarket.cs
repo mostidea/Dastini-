@@ -16,9 +16,19 @@ namespace Shift_System.Domain.Entities.Tables
         public Address? Address { get; set; }
 
 
+        /// Eğer login değilse bu bilgiler tutulacak.
+        public Guid? CityId { get; set; }
+        public City? City { get; set; }
+        public Guid? DistrictId { get; set; }
+        public District? District { get; set; }
+        public string? AddressLine1 { get; set; }
+        public string? AddressLine2 { get; set; }
+        public string? PostalCode { get; set; }
+        /// Eğer login değilse bu bilgiler tutulacak.
+
+
         public Guid? StoreId { get; set; }
         public Store? Store { get; set; }
-
 
         public Guid? OperationTypeId { get; set; }
         public OperationType? OperationType { get; set; }
