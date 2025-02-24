@@ -1,10 +1,12 @@
 ﻿using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Shift_System.Application.Repositories;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
+using Shift_System.Shared.Helpers;
 
 namespace Shift_System_UI.Controllers
 {
@@ -16,7 +18,7 @@ namespace Shift_System_UI.Controllers
         public UserController(IUnitOfWork unitOfWork, UserManager<AppUser> userManager)
         {
             _UnitOfWork = unitOfWork;
-            _UserManager = userManager; // Kullanıcıyı almak için UserManager kullanacağız
+            _UserManager = userManager;
         }
 
         [HttpGet]
@@ -68,14 +70,14 @@ namespace Shift_System_UI.Controllers
         public async Task<IActionResult> UpdateAddress([FromBody] AddressDto model)
         {
             if (!ModelState.IsValid)
-                return Json(new { success = false, message = "Geçersiz veri! Lütfen tüm alanları doldurun." });
+                return Json(new { success = false, message = Messages.Invalid_Input_TR });
 
             if (!model.Id.HasValue)
                 return Json(new { success = false, message = "Adres ID bulunamadı!" });
 
             var existingAddress = await _UnitOfWork.Repository<Address>().GetByIdAsync(model.Id.Value);
             if (existingAddress == null)
-                return Json(new { success = false, message = "Adres bulunamadı!" });
+                return Json(new { success = false, message = Messages.Data_Not_Found_TR });
 
             existingAddress.AddressLine1 = model.AddressLine1;
             existingAddress.Name = model.Name;
@@ -86,7 +88,7 @@ namespace Shift_System_UI.Controllers
             await _UnitOfWork.Repository<Address>().UpdateAsync(existingAddress);
             await _UnitOfWork.Save(new CancellationToken());
 
-            return Json(new { success = true, message = "Adres başarıyla güncellendi!" });
+            return Json(new { success = true, message = Messages.Updated_Success_TR });
         }
 
         [HttpPost]
@@ -94,12 +96,12 @@ namespace Shift_System_UI.Controllers
         {
             var address = await _UnitOfWork.Repository<Address>().GetByIdAsync(id);
             if (address == null)
-                return Json(new { success = false, message = "Adres bulunamadı!" });
+                return Json(new { success = false, message = Messages.Data_Not_Found_TR });
 
             await _UnitOfWork.Repository<Address>().DeleteAsync(address);
             await _UnitOfWork.Save(new CancellationToken());
 
-            return Json(new { success = true, message = "Adres başarıyla silindi!" });
+            return Json(new { success = true, message = Messages.Deleted_Success_TR });
         }
 
         [HttpGet]

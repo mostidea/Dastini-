@@ -1846,7 +1846,7 @@ namespace Shift_System.Persistence.Migrations
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.OrderDetailMarket", b =>
                 {
                     b.HasOne("Shift_System.Domain.Entities.Tables.OrderMarket", "Order")
-                        .WithMany()
+                        .WithMany("OrderDetailMarkets")
                         .HasForeignKey("OrderMarketId");
 
                     b.HasOne("Shift_System.Domain.Entities.Tables.Product", "Product")
@@ -2150,6 +2150,11 @@ namespace Shift_System.Persistence.Migrations
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Order", b =>
                 {
                     b.Navigation("OrderDetails");
+                });
+
+            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.OrderMarket", b =>
+                {
+                    b.Navigation("OrderDetailMarkets");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Product", b =>

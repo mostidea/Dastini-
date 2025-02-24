@@ -9,7 +9,7 @@
 				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			</div>
 			<div class="modal-body p-15">
-				<form id="userEditRolesForm" action="/Admin/UserEditRoles" method="post">
+				<form id="userEditRolesForm" action="/Panel/Admin/UserEditRoles" method="post">
 					<input type="hidden" id="UserId" name="UserId" />
 					<div id="rolesContainer"></div>
 					<div class="text-center">
@@ -38,7 +38,7 @@
 			<!-- Kullanıcılara Rol Atama Bölümü -->
 			<div class="col-md-4 border-end pe-4">
 				<h6>Kullanıcıya Rol Ata</h6>
-				<form action="/Admin/AssignRole" method="post">
+				<form action="/Panel/Admin/AssignRole" method="post">
 					<div class="mb-3">
 						<label for="Username" class="form-label">Kullanıcı Seçin:</label>
 						<select name="Username" id="Username" class="form-control" required>
@@ -69,7 +69,7 @@
 			<!-- Yeni Rol Ekleme Bölümü -->
 			<div class="col-md-4 ps-4 border-end pe-4">
 				<h6>Rol Oluştur</h6>
-				<form action="/Admin/CreateRole" method="post">
+				<form action="/Panel/Admin/CreateRole" method="post">
 					<div class="mb-3">
 						<label for="roleName" class="form-label">Rol İsmi:</label>
 						<input type="text" min="3" name="roleName" id="roleName"
@@ -84,7 +84,7 @@
 			<!-- Rol Silme Alanı -->
 			<div class="col-md-4 ps-4">
 				<h6>Rol Sil</h6>
-				<form action="/Admin/DeleteRole" method="post">
+				<form action="/Panel/Admin/DeleteRole" method="post">
 					<div class="mb-3">
 						<label for="roleToDelete" class="form-label">Silinecek Rolü Seçin:</label>
 						<select name="roleToDelete" id="roleToDelete" class="form-control" required>

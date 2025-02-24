@@ -38,9 +38,9 @@
             });
 
             // Mağaza seçildi ama rol "Admin" değilse uyarı
-            if (selectedRole.toLowerCase() !== 'admin') {
+            if (selectedRole.toLowerCase() !== 'dealer') {
                 isValid = false;
-                Swal.fire("Uyarı", "Mağaza için kullanıcı oluştururken rol seçimi 'Admin' olmalıdır.", "warning");
+                Swal.fire("Uyarı", "Mağaza için kullanıcı oluştururken rol seçimi 'Dealer' olmalıdır.", "warning");
                 return;
             }
         }

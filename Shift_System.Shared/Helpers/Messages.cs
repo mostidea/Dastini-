@@ -2,6 +2,9 @@
 {
     public static class Messages
     {
+        public const string BasketCleared = "Sepet Temizlendi!";
+        public const string BasketNull = "Sepetiniz Boş!";
+        public const string OrderCreated = "Sipariş Başarıyla Oluşturuldu!";
         public const string TicketClosedSuccess = "Talep Başarıyla Kapatıldı!";
         public const string PaymentSuccess = "Ödeme Kaydı Başarıyla Yapıldı!";
         public const string NotificationNotFound = "Bildirim Türü Bulunamadı!";

@@ -65,19 +65,63 @@
                             <span class="font-xl-bold" id="total">₺0.00</span>
                         </div>
 
+
                         <!-- Adres Seçimi Alanı -->
                         <div class="mt-4 p-3 border rounded bg-light">
                             <h5 class="text-center font-lg-bold mb-3">Teslimat Adresini Seçiniz</h5>
-                            <select class="form-control" id="selectedAddress">
-                                <option value="">Adres Seçiniz</option>
-                                @foreach (var address in ViewBag.UserAddresses as List<Address>)
-                                {
+
+                            @if (User.Identity.IsAuthenticated)
+                            {
+                                <!-- Kullanıcı giriş yaptıysa, adres listesini göster -->
+                                <select class="form-control" id="selectedAddress">
+                                    <option value="">Adres Seçiniz</option>
+                                    @foreach (var address in ViewBag.UserAddresses as List<Address>)
+                                    {
                                         <option value="@address.Id">
-                                        @address.AddressLine1, @address.District.Name / @address.City.Name
+                                            @address.AddressLine1, @address.District.Name / @address.City.Name
                                         </option>
-                                }
-                            </select>
+                                    }
+                                </select>
+                            }
+                            else
+                            {
+                                <!-- Kullanıcı giriş yapmadıysa, elle adres bilgisi gireceği alanları göster -->
+                                <div class="form-group">
+                                    <label for="city">Şehir</label>
+                                    <select class="form-control" id="city">
+                                        <option value="">Şehir Seçiniz</option>
+                                        @foreach (var city in ViewBag.CityList as List<City>)
+                                        {
+                                            <option value="@city.Id">@city.Name</option>
+                                        }
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="district">İlçe</label>
+                                    <select class="form-control" id="district">
+                                        <option value="">Önce Şehir Seçiniz</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="addressLine1">Adres Satırı 1</label>
+                                    <input type="text" class="form-control" id="addressLine1" placeholder="Örn: Mahalle, Sokak, Bina No">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="addressLine2">Adres Satırı 2 (Opsiyonel)</label>
+                                    <input type="text" class="form-control" id="addressLine2" placeholder="Örn: Daire No, Blok">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="postalCode">Posta Kodu</label>
+                                    <input type="text" class="form-control" id="postalCode" placeholder="Örn: 34000">
+                                </div>
+                            }
                         </div>
+
+
 
                         <!-- Siparişi Tamamla Butonu -->
                         <a class="btn btn-brand-1-xl-bold w-100 font-sm-bold mt-4" id="btnCheckout">

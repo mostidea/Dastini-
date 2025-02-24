@@ -15,7 +15,6 @@ namespace Shift_System.Domain.Entities.Tables
         public Guid? AddressId { get; set; }
         public Address? Address { get; set; }
 
-
         /// Eğer login değilse bu bilgiler tutulacak.
         public Guid? CityId { get; set; }
         public City? City { get; set; }
@@ -26,11 +25,12 @@ namespace Shift_System.Domain.Entities.Tables
         public string? PostalCode { get; set; }
         /// Eğer login değilse bu bilgiler tutulacak.
 
-
         public Guid? StoreId { get; set; }
         public Store? Store { get; set; }
 
         public Guid? OperationTypeId { get; set; }
         public OperationType? OperationType { get; set; }
+
+        public ICollection<OrderDetailMarket>  OrderDetailMarkets { get; set; } = new List<OrderDetailMarket>();
     }
 }

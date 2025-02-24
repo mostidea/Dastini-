@@ -1,5 +1,4 @@
 ﻿$(document).ready(function () {
-
     loadBasket();
 
     function loadBasket() {
@@ -10,7 +9,7 @@
                 if (response.success) {
                     if (response.data.length === 0) {
                         $('#basket-content').html('<tr><td class="text-center" colspan="7">Sepetiniz boş</td></tr>');
-                        updateSummary(0);
+                        updateSummary(0, 0);
                     } else {
                         renderBasketTable(response.data);
                     }
@@ -30,29 +29,29 @@
         items.forEach(item => {
             let subTotal = item.price * item.quantity;
             html += `
-						<tr>
-							<td><img src="${item.imageUrl || ''}" class="rounded" width="50" height="50"></td>
-							<td><a style="color:black;">${item.productName}</a></td>
-							<td>${item.size}</td>
-							<td>${item.color}</td>
-							<td>₺${item.price.toFixed(2)}</td>
-							<td>
-								<div class="product-quantity">
-									<div class="quantity">
-										<span class="icon icon-minus d-flex align-items-center update-quantity" data-product-id="${item.productVariantId}" data-change="-1">
-											<svg width="24" height="24" fill="none"><path d="M17.75 11.25H6.25" stroke="currentColor" stroke-width="2"/></svg>
-										</span>
-										<input class="input-quantity border-0 text-center" type="text" value="${item.quantity}" min="1" data-product-id="${item.productVariantId}">
-										<span class="icon icon-plus d-flex align-items-center update-quantity" data-product-id="${item.productVariantId}" data-change="1">
-											<svg width="24" height="24" fill="none"><path d="M17.75 11.25H12.75V17.75H11.25V11.25H6.25" stroke="currentColor" stroke-width="2"/></svg>
-										</span>
-									</div>
-								</div>
-							</td>
-							<td>₺${subTotal.toFixed(2)}</td>
-							<td><button class="btn btn-danger btn-sm remove-item" data-product-id="${item.productVariantId}"><i class="fas fa-times"></i></button></td>
-						</tr>
-					`;
+                <tr>
+                    <td><img src="${item.imageUrl || ''}" class="rounded" width="50" height="50"></td>
+                    <td><a style="color:black;">${item.productName}</a></td>
+                    <td>${item.size}</td>
+                    <td>${item.color}</td>
+                    <td>₺${item.price.toFixed(2)}</td>
+                    <td>
+                        <div class="product-quantity">
+                            <div class="quantity">
+                                <span class="icon icon-minus d-flex align-items-center update-quantity" data-product-id="${item.productVariantId}" data-change="-1">
+                                    <svg width="24" height="24" fill="none"><path d="M17.75 11.25H6.25" stroke="currentColor" stroke-width="2"/></svg>
+                                </span>
+                                <input class="input-quantity border-0 text-center" type="text" value="${item.quantity}" min="1" data-product-id="${item.productVariantId}">
+                                <span class="icon icon-plus d-flex align-items-center update-quantity" data-product-id="${item.productVariantId}" data-change="1">
+                                    <svg width="24" height="24" fill="none"><path d="M17.75 11.25H12.75V17.75H11.25V11.25H6.25" stroke="currentColor" stroke-width="2"/></svg>
+                                </span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>₺${subTotal.toFixed(2)}</td>
+                    <td><button class="btn btn-danger btn-sm remove-item" data-product-id="${item.productVariantId}"><i class="fas fa-times"></i></button></td>
+                </tr>
+            `;
         });
 
         $('#basket-content').html(html);
@@ -107,22 +106,53 @@
         $.post('/Basket/ClearBasket', function (response) {
             if (response.success) {
                 loadBasket();
-                Swal.fire("Temizlendi!");
+                Swal.fire(response.message);
             } else {
                 Swal.fire("Hata", response.message, "error");
             }
         });
     });
 
-    // Siparişi tamamlama işlemi
+
     $('#btnCheckout').on('click', function () {
-        $.post('/Orders/AddOrder', function (response) {
+        let userLoggedIn = $('#selectedAddress').length > 0;
+        let requestData;
+
+        if (userLoggedIn) {
+            let addressId = $('#selectedAddress').val();
+            if (!addressId) {
+                Swal.fire("Uyarı", "Lütfen bir adres seçiniz!", "warning");
+                return;
+            }
+            requestData = { addressId: addressId };
+        } else {
+            let cityId = $('#city').val();
+            let districtId = $('#district').val();
+            let addressLine1 = $('#addressLine1').val();
+            let addressLine2 = $('#addressLine2').val();
+            let postalCode = $('#postalCode').val();
+
+            if (!cityId || !districtId || !addressLine1 || !postalCode) {
+                Swal.fire("Uyarı", "Lütfen tüm adres bilgilerini doldurunuz!", "warning");
+                return;
+            }
+
+            requestData = {
+                cityId: cityId,
+                districtId: districtId,
+                addressLine1: addressLine1,
+                addressLine2: addressLine2,
+                postalCode: postalCode
+            };
+        }
+
+        $.post('/Basket/AddOrder', requestData, function (response) {
             if (response.success) {
-                Swal.fire("Başarılı", "Siparişiniz alındı!", "success").then(() => {
-                    loadBasket();
+                Swal.fire("Başarılı", "Siparişiniz oluşturuldu!", "success").then(() => {
+                    window.location.href = `/Basket/OrderConfirmation?orderId=${response.orderId}`;
                 });
             } else {
-                Swal.fire("Hata", response.message, "error");
+                Swal.fire("Uyarı", response.message, "warning");
             }
         });
     });
@@ -131,20 +161,33 @@
 
 
 
-
-$('#btnCheckout').on('click', function () {
-    let addressId = $('#selectedAddress').val();
-    if (!addressId) {
-        Swal.fire("Hata", "Lütfen bir adres seçiniz!", "error");
-        return;
-    }
-    $.post('/Basket/AddOrder', { addressId: addressId }, function (response) {
-        if (response.success) {
-            Swal.fire("Başarılı", "Siparişiniz oluşturuldu!", "success").then(() => {
-                window.location.href = "/User/";
+$(document).ready(function () {
+    $('#city').change(function () {
+        var cityId = $(this).val();
+        if (cityId) {
+            $.ajax({
+                url: '/Basket/GetDistrictsByCityId',
+                type: 'GET',
+                data: { cityId: cityId },
+                dataType: 'json',
+                success: function (response) {
+                    if (response.length > 0) {
+                        $('#district').html('<option value="">İlçe Seçiniz</option>');
+                        $.each(response, function (index, item) {
+                            $('#district').append(`<option value="${item.id}">${item.name}</option>`);
+                        });
+                    } else {
+                        $('#district').html('<option value="">Bu şehre ait ilçe bulunamadı.</option>');
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error("Hata:", error);
+                    Swal.fire("Hata", "İlçeler yüklenirken bir hata oluştu.", "error");
+                }
             });
         } else {
-            Swal.fire("Hata", response.message, "error");
+            $('#district').html('<option value="">Önce Şehir Seçiniz</option>');
         }
     });
 });
+

@@ -1,0 +1,62 @@
+﻿@using Shift_System.Domain.Entities.Tables
+@model OrderMarket
+
+@{
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<br />
+<div class="container mt-5">
+	<div class="card shadow-sm p-4">
+		<h5 class="text-center text-success">Sipariş Başarıyla Alındı!</h5>
+		<p class="text-center">Aşağıda sipariş detaylarını bulabilirsiniz.</p>
+
+		<hr>
+
+		<h6>Sipariş Bilgileri</h6>
+		<ul>
+			<li><strong>Sipariş Numarası:</strong> @Model.OrderNumber</li>
+			<li><strong>Tarih:</strong> @Model.CreatedDate </li>
+			<li><strong>Toplam Tutar:</strong> ₺@Model.TotalPrice.ToString("N2")</li>
+		</ul>
+
+		<br />
+		<h6>Sipariş Edilen Ürünler</h6>
+
+		<div class="table-responsive">
+			<table class="table table-striped table-cart">
+				<thead>
+					<tr>
+						<th>Görsel</th>
+						<th>Ürün</th>
+						<th>Adet</th>
+						<th>Birim Fiyat</th>
+						<th>Toplam</th>
+					</tr>
+				</thead>
+				<tbody>
+					@foreach (var item in Model.OrderDetailMarkets)
+					{
+						var productImage = item.Product?.ProductImages?.FirstOrDefault(x => x.Showcase == true)?.ImageUrl ??
+						item.Product?.ProductImages?.FirstOrDefault()?.ImageUrl ??
+						"default.jpg"; // Varsayılan görsel
+
+						<tr>
+							<td>
+								<img src="/uploads/productimages/@productImage" alt="@item.Product.Name" class="img-fluid rounded" width="70">
+							</td>
+							<td>@item.Product.Name</td>
+							<td>@item.Quantity</td>
+							<td>₺@item.UnitPrice </td>
+							<td>₺@(item.Quantity * item.UnitPrice)</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+
+		<div class="text-center mt-4">
+			<a href="/" class="btn btn-brand-1-bold">Ana Sayfaya Dön</a>
+		</div>
+	</div>
+</div>
