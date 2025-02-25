@@ -156,61 +156,6 @@ namespace Shift_System_UI.Controllers
                 return Json(new { success = false, message = "Lütfen tüm adres bilgilerini doldurunuz!" });
             }
 
-            Guid? selectedCityId = isUserLoggedIn ? await _DbContext.Addresses.Where(a => a.Id == addressId).Select(a => a.CityId).FirstOrDefaultAsync()
-                : cityId;
-
-            if (selectedCityId == null)
-            {
-                return Json(new { success = false, message = "Şehir bilgisi bulunamadı!" });
-            }
-
-            var selectedCity = await _DbContext.Cities.FirstOrDefaultAsync(c => c.Id == selectedCityId);
-            if (selectedCity == null || string.IsNullOrEmpty(selectedCity.Lat) || string.IsNullOrEmpty(selectedCity.Long))
-            {
-                return Json(new { success = false, message = "Sipariş verilen şehrin konum bilgisi eksik!" });
-            }
-
-            if (!double.TryParse(selectedCity.Lat, out double cityLat) || !double.TryParse(selectedCity.Long, out double cityLong))
-            {
-                return Json(new { success = false, message = "Sipariş verilen şehrin koordinatları geçersiz!" });
-            }
-
-            var selectedStore = await _DbContext.Stores
-                .Where(s => s.CityId == selectedCityId)
-                .OrderBy(s => s.CreatedDate)
-                .FirstOrDefaultAsync();
-
-            if (selectedStore == null)
-            {
-                var allCities = await _DbContext.Cities
-                    .Where(c => !string.IsNullOrEmpty(c.Lat) && !string.IsNullOrEmpty(c.Long) && c.Id != selectedCityId)
-                    .ToListAsync();
-
-                var nearestCity = allCities
-                    .Select(c => new
-                    {
-                        City = c,
-                        Distance = GetDistance(cityLat, cityLong, double.Parse(c.Lat), double.Parse(c.Long))
-                    })
-                    .OrderBy(c => c.Distance)
-                    .FirstOrDefault()?.City;
-
-                if (nearestCity != null)
-                {
-                    selectedStore = await _DbContext.Stores
-                        .Where(s => s.CityId == nearestCity.Id)
-                        .OrderBy(s => s.CreatedDate)
-                        .FirstOrDefaultAsync();
-                }
-            }
-
-            selectedStore ??= await _DbContext.Stores.OrderBy(s => s.CreatedDate).FirstOrDefaultAsync();
-
-            if (selectedStore == null)
-            {
-                return Json(new { success = false, message = "Sistemde hiçbir mağaza bulunamadı!" });
-            }
-
             string orderNumber;
             do
             {
@@ -230,8 +175,6 @@ namespace Shift_System_UI.Controllers
                 AddressLine2 = isUserLoggedIn ? null : addressLine2,
                 PostalCode = isUserLoggedIn ? null : postalCode,
                 TotalPrice = basket.Sum(item => item.Price * item.Quantity),
-                StoreId = selectedStore.Id,
-                CreatedDate = DateTime.Now
             };
 
             _DbContext.OrdersMarkets.Add(order);
@@ -255,21 +198,8 @@ namespace Shift_System_UI.Controllers
 
             return Json(new { success = true, orderId = order.Id, message = Messages.OrderCreated });
         }
-        private static double GetDistance(double lat1, double lon1, double lat2, double lon2)
-        {
-            const double R = 6371; // Dünya yarıçapı (km)
-            double dLat = ToRadians(lat2 - lat1);
-            double dLon = ToRadians(lon2 - lon1);
-            double a = Math.Sin(dLat / 2) * Math.Sin(dLat / 2) +
-                       Math.Cos(ToRadians(lat1)) * Math.Cos(ToRadians(lat2)) *
-                       Math.Sin(dLon / 2) * Math.Sin(dLon / 2);
-            double c = 2 * Math.Atan2(Math.Sqrt(a), Math.Sqrt(1 - a));
-            return R * c; // Kilometre cinsinden mesafe
-        }
-        private static double ToRadians(double degrees)
-        {
-            return degrees * (Math.PI / 180);
-        }
+
+
 
 
 

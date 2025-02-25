@@ -4,6 +4,10 @@ namespace Shift_System.Domain.Entities.Tables
 {
     public class Address : BaseAuditableEntity
     {
+        public double? Latitude { get; set; }  // Yeni alan
+        public double? Longitude { get; set; } // Yeni alan
+
+
         public string? AppUserId { get; set; }
         public AppUser? AppUser { get; set; }
 

@@ -1,5 +1,4 @@
 ﻿using System.Security.Claims;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -7,6 +6,7 @@ using Shift_System.Application.Repositories;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Shared.Helpers;
+using Shift_System_UI.Data;
 
 namespace Shift_System_UI.Controllers
 {
@@ -15,10 +15,13 @@ namespace Shift_System_UI.Controllers
         private readonly IUnitOfWork _UnitOfWork;
         private readonly UserManager<AppUser> _UserManager;
 
-        public UserController(IUnitOfWork unitOfWork, UserManager<AppUser> userManager)
+        private readonly GoogleGeocodingService _geocodingService;
+
+        public UserController(IUnitOfWork unitOfWork, UserManager<AppUser> userManager, GoogleGeocodingService geocodingService)
         {
             _UnitOfWork = unitOfWork;
             _UserManager = userManager;
+            _geocodingService = geocodingService;
         }
 
         [HttpGet]
@@ -50,6 +53,9 @@ namespace Shift_System_UI.Controllers
             if (model.CityId == Guid.Empty || model.DistrictId == Guid.Empty)
                 return Json(new { success = false, message = "Lütfen şehir ve ilçe seçiniz." });
 
+            var fullAddress = $"{model.AddressLine1}, {model.DistrictId}, {model.CityId}";  
+            var coordinates = await _geocodingService.GetCoordinatesAsync(fullAddress);
+
             var newAddress = new Address
             {
                 Name = model.Name,
@@ -57,7 +63,9 @@ namespace Shift_System_UI.Controllers
                 AddressLine1 = model.AddressLine1,
                 CityId = model.CityId,
                 DistrictId = model.DistrictId,
-                PostalCode = model.PostalCode
+                PostalCode = model.PostalCode,
+                Latitude = coordinates.Latitude,   
+                Longitude = coordinates.Longitude  
             };
 
             await _UnitOfWork.Repository<Address>().AddAsync(newAddress);
@@ -65,6 +73,7 @@ namespace Shift_System_UI.Controllers
 
             return Json(new { success = true, message = "Adres başarıyla eklendi!" });
         }
+
 
         [HttpPost]
         public async Task<IActionResult> UpdateAddress([FromBody] AddressDto model)
@@ -79,17 +88,23 @@ namespace Shift_System_UI.Controllers
             if (existingAddress == null)
                 return Json(new { success = false, message = Messages.Data_Not_Found_TR });
 
+            var fullAddress = $"{model.AddressLine1}, {model.DistrictId}, {model.CityId}";
+            var coordinates = await _geocodingService.GetCoordinatesAsync(fullAddress);
+
             existingAddress.AddressLine1 = model.AddressLine1;
             existingAddress.Name = model.Name;
             existingAddress.CityId = model.CityId;
             existingAddress.DistrictId = model.DistrictId;
             existingAddress.PostalCode = model.PostalCode;
+            existingAddress.Latitude = coordinates.Latitude ?? existingAddress.Latitude;  // Yeni koordinatlar eklendi
+            existingAddress.Longitude = coordinates.Longitude ?? existingAddress.Longitude;
 
             await _UnitOfWork.Repository<Address>().UpdateAsync(existingAddress);
             await _UnitOfWork.Save(new CancellationToken());
 
             return Json(new { success = true, message = Messages.Updated_Success_TR });
         }
+
 
         [HttpPost]
         public async Task<IActionResult> DeleteAddress([FromBody] Guid id)
@@ -139,6 +154,7 @@ namespace Shift_System_UI.Controllers
                 postalCode = address.PostalCode
             });
         }
+
 
     }
 }
