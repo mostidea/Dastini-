@@ -1,0 +1,10 @@
+﻿@using Shift_System.Domain.Entities.Tables
+@model IEnumerable<OrderMarket>
+
+
+<h3> @ViewBag.CityName    </h3>
+
+@foreach (var item in Model)
+{
+	<p> @item.OrderNumber   </p>
+}
