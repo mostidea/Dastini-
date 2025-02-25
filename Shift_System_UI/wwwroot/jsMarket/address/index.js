@@ -14,10 +14,11 @@ function saveAddress() {
         AddressLine1: $("#addressLine1").val(),
         CityId: $("#cityId").val(),
         DistrictId: $("#districtId").val(),
+        NeighbourhoodId: $("#neighbourhoodId").val(),
         PostalCode: $("#postalCode").val()
     };
 
-    if (!data.AddressLine1 || !data.CityId || !data.DistrictId || !data.PostalCode) {
+    if (!data.AddressLine1 || !data.CityId || !data.DistrictId || !data.NeighbourhoodId || !data.PostalCode) {
         Swal.fire("Uyarı!", "Lütfen tüm alanları doldurunuz.", "warning");
         return;
     }
@@ -41,6 +42,7 @@ function saveAddress() {
         }
     });
 }
+
 
 function deleteAddress(id) {
     Swal.fire({
@@ -93,6 +95,31 @@ function loadDistricts() {
         }
     });
 }
+
+// 📌 İlçe seçildiğinde mahalleleri getir
+$("#districtId").change(function () {
+    var districtId = $(this).val();
+    if (!districtId) return;
+
+    $.ajax({
+        url: "/User/GetNeighbourhoodsByDistrictId?districtId=" + districtId,
+        type: "GET",
+        success: function (response) {
+            if (!response.success) {
+                Swal.fire("Hata!", "Mahalleler yüklenirken hata oluştu!", "error");
+                return;
+            }
+            $("#neighbourhoodId").empty().append('<option value="">Mahalle Seçiniz</option>');
+            response.data.forEach(function (neighbourhood) {
+                $("#neighbourhoodId").append(`<option value="${neighbourhood.id}">${neighbourhood.name}</option>`);
+            });
+        },
+        error: function () {
+            Swal.fire("Hata!", "Mahalleler yüklenirken hata oluştu!", "error");
+        }
+    });
+});
+
 
 
 function editAddress(id) {

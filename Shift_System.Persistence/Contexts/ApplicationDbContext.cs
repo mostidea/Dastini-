@@ -18,6 +18,7 @@ namespace Shift_System.Persistence.Contexts
             _dispatcher = dispatcher;
         }
 
+        public DbSet<Neighbourhood> Neighbourhoods => Set<Neighbourhood>();
         public DbSet<OrderDetailMarket> OrderDetailMarkets => Set<OrderDetailMarket>();
         public DbSet<OrderMarket> OrdersMarkets => Set<OrderMarket>();
         public DbSet<Address> Addresses => Set<Address>();
@@ -57,6 +58,25 @@ namespace Shift_System.Persistence.Contexts
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.HasAnnotation("Relational:Collation", "Turkish_CI_AS");
+            ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+            // OrderMarket - Neighbourhood İlişkisi
+            modelBuilder.Entity<OrderMarket>()
+                .HasOne(o => o.Neighbourhood)
+                .WithMany(n => n.OrderMarkets)
+                .HasForeignKey(o => o.NeighbourhoodId)
+                .OnDelete(DeleteBehavior.Restrict); // Silme kısıtı eklenebilir
+            ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+            modelBuilder.Entity<Address>()
+                  .HasOne(a => a.Neighbourhood)
+                  .WithMany(n => n.Addresses)
+                  .HasForeignKey(a => a.NeighbourhoodId)
+                  .OnDelete(DeleteBehavior.Restrict);
+            ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+            modelBuilder.Entity<Neighbourhood>()
+                .HasOne(n => n.District)
+                .WithMany(d => d.Neighbourhoods)
+                .HasForeignKey(n => n.DistrictId)
+                .OnDelete(DeleteBehavior.Cascade);
             ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
             // OrderMarket -> City ilişkisi
             modelBuilder.Entity<OrderMarket>()

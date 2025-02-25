@@ -128,11 +128,12 @@
         } else {
             let cityId = $('#city').val();
             let districtId = $('#district').val();
+            let neighbourhoodId = $('#neighbourhood').val(); // Mahalle seçimi
             let addressLine1 = $('#addressLine1').val();
             let addressLine2 = $('#addressLine2').val();
             let postalCode = $('#postalCode').val();
 
-            if (!cityId || !districtId || !addressLine1 || !postalCode) {
+            if (!cityId || !districtId || !neighbourhoodId || !addressLine1 || !postalCode) {
                 Swal.fire("Uyarı", "Lütfen tüm adres bilgilerini doldurunuz!", "warning");
                 return;
             }
@@ -140,6 +141,7 @@
             requestData = {
                 cityId: cityId,
                 districtId: districtId,
+                neighbourhoodId: neighbourhoodId, // Mahalle ekleniyor
                 addressLine1: addressLine1,
                 addressLine2: addressLine2,
                 postalCode: postalCode
@@ -157,8 +159,8 @@
         });
     });
 
-});
 
+});
 
 
 $(document).ready(function () {
@@ -180,14 +182,45 @@ $(document).ready(function () {
                         $('#district').html('<option value="">Bu şehre ait ilçe bulunamadı.</option>');
                     }
                 },
-                error: function (xhr, status, error) {
-                    console.error("Hata:", error);
+                error: function () {
                     Swal.fire("Hata", "İlçeler yüklenirken bir hata oluştu.", "error");
                 }
             });
         } else {
             $('#district').html('<option value="">Önce Şehir Seçiniz</option>');
+            $('#neighbourhood').html('<option value="">Önce İlçe Seçiniz</option>');
+        }
+    });
+
+});
+
+$(document).ready(function () {
+    $('#district').change(function () {
+        var districtId = $(this).val();
+        if (districtId) {
+            $.ajax({
+                url: '/Basket/GetNeighbourhoodsByDistrictId',
+                type: 'GET',
+                data: { districtId: districtId },
+                dataType: 'json',
+                success: function (response) {
+                    if (response.success && response.data.length > 0) {
+                        $('#neighbourhood').html('<option value="">Mahalle Seçiniz</option>');
+                        $.each(response.data, function (index, item) {
+                            $('#neighbourhood').append(`<option value="${item.id}">${item.name}</option>`);
+                        });
+                    } else {
+                        $('#neighbourhood').html('<option value="">Bu ilçeye ait mahalle bulunamadı.</option>');
+                    }
+                },
+                error: function () {
+                    Swal.fire("Hata", "Mahalleler yüklenirken bir hata oluştu.", "error");
+                }
+            });
+        } else {
+            $('#neighbourhood').html('<option value="">Önce İlçe Seçiniz</option>');
         }
     });
 });
+
 

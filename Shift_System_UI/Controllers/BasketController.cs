@@ -1,5 +1,4 @@
-﻿using System.Security.Claims;
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Shift_System.Application.Repositories;
@@ -7,6 +6,7 @@ using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Persistence.Contexts;
 using Shift_System.Shared.Helpers;
+using System.Security.Claims;
 
 namespace Shift_System_UI.Controllers
 {
@@ -134,8 +134,10 @@ namespace Shift_System_UI.Controllers
 
 
 
+
+
         [HttpPost]
-        public async Task<IActionResult> AddOrder(Guid? addressId, Guid? cityId, Guid? districtId, string? addressLine1, string? addressLine2, string? postalCode)
+        public async Task<IActionResult> AddOrder(Guid? addressId, Guid? cityId, Guid? districtId, Guid? neighbourhoodId, string? addressLine1, string? addressLine2, string? postalCode)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             bool isUserLoggedIn = !string.IsNullOrEmpty(userId);
@@ -143,7 +145,7 @@ namespace Shift_System_UI.Controllers
             var basket = HttpContext.Session.GetObjectFromJson<List<BasketItem>>(BasketMarketSessionKey);
             if (basket == null || !basket.Any())
             {
-                return Json(new { success = false, message = Messages.BasketNull });
+                return Json(new { success = false, message = "Sepetiniz boş!" });
             }
 
             if (isUserLoggedIn && addressId == null)
@@ -151,7 +153,7 @@ namespace Shift_System_UI.Controllers
                 return Json(new { success = false, message = "Lütfen bir adres seçiniz!" });
             }
 
-            if (!isUserLoggedIn && (cityId == null || districtId == null || string.IsNullOrEmpty(addressLine1) || string.IsNullOrEmpty(postalCode)))
+            if (!isUserLoggedIn && (cityId == null || districtId == null || neighbourhoodId == null || string.IsNullOrEmpty(addressLine1) || string.IsNullOrEmpty(postalCode)))
             {
                 return Json(new { success = false, message = "Lütfen tüm adres bilgilerini doldurunuz!" });
             }
@@ -171,6 +173,7 @@ namespace Shift_System_UI.Controllers
                 AddressId = isUserLoggedIn ? addressId : null,
                 CityId = isUserLoggedIn ? null : cityId,
                 DistrictId = isUserLoggedIn ? null : districtId,
+                NeighbourhoodId = isUserLoggedIn ? null : neighbourhoodId,
                 AddressLine1 = isUserLoggedIn ? null : addressLine1,
                 AddressLine2 = isUserLoggedIn ? null : addressLine2,
                 PostalCode = isUserLoggedIn ? null : postalCode,
@@ -196,18 +199,21 @@ namespace Shift_System_UI.Controllers
             await _DbContext.SaveChangesAsync();
             HttpContext.Session.Remove(BasketMarketSessionKey);
 
-            return Json(new { success = true, orderId = order.Id, message = Messages.OrderCreated });
+            return Json(new { success = true, orderId = order.Id, message = "Siparişiniz başarıyla oluşturuldu!" });
         }
 
+        [HttpGet]
+        public async Task<IActionResult> GetNeighbourhoodsByDistrictId(Guid districtId)
+        {
+            if (districtId == Guid.Empty)
+                return Json(new { success = false, message = "İlçe ID geçersiz!" });
 
+            var neighbourhoods = await _UnitOfWork.Repository<Neighbourhood>().Entities
+                .Where(n => n.DistrictId == districtId)
+                .ToListAsync();
 
-
-
-
-
-
-
-
+            return Json(new { success = true, data = neighbourhoods });
+        }
 
         [HttpGet]
         public async Task<IActionResult> GetDistrictsByCityId(Guid cityId)

@@ -195,6 +195,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<string>("Name")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<Guid?>("NeighbourhoodId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<string>("PostalCode")
                         .HasColumnType("nvarchar(max)");
 
@@ -214,6 +217,8 @@ namespace Shift_System.Persistence.Migrations
                     b.HasIndex("CityId");
 
                     b.HasIndex("DistrictId");
+
+                    b.HasIndex("NeighbourhoodId");
 
                     b.ToTable("Addresses");
                 });
@@ -648,6 +653,46 @@ namespace Shift_System.Persistence.Migrations
                     b.ToTable("ModulePackages");
                 });
 
+            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Neighbourhood", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("DistrictId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool?>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool?>("Status")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DistrictId");
+
+                    b.ToTable("Neighbourhoods");
+                });
+
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Notification", b =>
                 {
                     b.Property<Guid>("Id")
@@ -942,6 +987,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<string>("Name")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<Guid?>("NeighbourhoodId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<Guid?>("OperationTypeId")
                         .HasColumnType("uniqueidentifier");
 
@@ -978,6 +1026,8 @@ namespace Shift_System.Persistence.Migrations
                     b.HasIndex("CityId");
 
                     b.HasIndex("DistrictId");
+
+                    b.HasIndex("NeighbourhoodId");
 
                     b.HasIndex("OperationTypeId");
 
@@ -1732,11 +1782,18 @@ namespace Shift_System.Persistence.Migrations
                         .HasForeignKey("DistrictId")
                         .OnDelete(DeleteBehavior.Restrict);
 
+                    b.HasOne("Shift_System.Domain.Entities.Tables.Neighbourhood", "Neighbourhood")
+                        .WithMany("Addresses")
+                        .HasForeignKey("NeighbourhoodId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.Navigation("AppUser");
 
                     b.Navigation("City");
 
                     b.Navigation("District");
+
+                    b.Navigation("Neighbourhood");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.District", b =>
@@ -1792,6 +1849,17 @@ namespace Shift_System.Persistence.Migrations
                     b.Navigation("OperationType");
 
                     b.Navigation("Store");
+                });
+
+            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Neighbourhood", b =>
+                {
+                    b.HasOne("Shift_System.Domain.Entities.Tables.District", "District")
+                        .WithMany("Neighbourhoods")
+                        .HasForeignKey("DistrictId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("District");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Notification", b =>
@@ -1894,6 +1962,11 @@ namespace Shift_System.Persistence.Migrations
                         .HasForeignKey("DistrictId")
                         .OnDelete(DeleteBehavior.Restrict);
 
+                    b.HasOne("Shift_System.Domain.Entities.Tables.Neighbourhood", "Neighbourhood")
+                        .WithMany("OrderMarkets")
+                        .HasForeignKey("NeighbourhoodId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("Shift_System.Domain.Entities.Tables.OperationType", "OperationType")
                         .WithMany("OrderMarkets")
                         .HasForeignKey("OperationTypeId")
@@ -1911,6 +1984,8 @@ namespace Shift_System.Persistence.Migrations
                     b.Navigation("City");
 
                     b.Navigation("District");
+
+                    b.Navigation("Neighbourhood");
 
                     b.Navigation("OperationType");
 
@@ -2130,12 +2205,21 @@ namespace Shift_System.Persistence.Migrations
                 {
                     b.Navigation("Addresses");
 
+                    b.Navigation("Neighbourhoods");
+
                     b.Navigation("OrderMarkets");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.ModulePackage", b =>
                 {
                     b.Navigation("ModuleOfStores");
+                });
+
+            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Neighbourhood", b =>
+                {
+                    b.Navigation("Addresses");
+
+                    b.Navigation("OrderMarkets");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.OperationType", b =>

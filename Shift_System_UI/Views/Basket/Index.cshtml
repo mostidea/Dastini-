@@ -105,6 +105,13 @@
                                 </div>
 
                                 <div class="form-group">
+                                    <label for="neighbourhood">Mahalle</label>
+                                    <select class="form-control" id="neighbourhood">
+                                        <option value="">Önce İlçe Seçiniz</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
                                     <label for="addressLine1">Adres Satırı 1</label>
                                     <input type="text" class="form-control" id="addressLine1" placeholder="Örn: Mahalle, Sokak, Bina No">
                                 </div>
@@ -121,8 +128,6 @@
                             }
                         </div>
 
-
-
                         <!-- Siparişi Tamamla Butonu -->
                         <a class="btn btn-brand-1-xl-bold w-100 font-sm-bold mt-4" id="btnCheckout">
                             Proceed To CheckOut
@@ -135,5 +140,5 @@
 </section>
 
 @section Scripts {
-        <script src="~/jsMarket/basket/index.js"></script>
+    <script src="~/jsMarket/basket/index.js"></script>
 }

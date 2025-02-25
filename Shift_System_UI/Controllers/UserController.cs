@@ -1,12 +1,11 @@
-﻿using System.Security.Claims;
-using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Shift_System.Application.Repositories;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Shared.Helpers;
-using Shift_System_UI.Data;
+using System.Security.Claims;
 
 namespace Shift_System_UI.Controllers
 {
@@ -15,13 +14,10 @@ namespace Shift_System_UI.Controllers
         private readonly IUnitOfWork _UnitOfWork;
         private readonly UserManager<AppUser> _UserManager;
 
-        private readonly GoogleGeocodingService _geocodingService;
-
-        public UserController(IUnitOfWork unitOfWork, UserManager<AppUser> userManager, GoogleGeocodingService geocodingService)
+        public UserController(IUnitOfWork unitOfWork, UserManager<AppUser> userManager)
         {
             _UnitOfWork = unitOfWork;
             _UserManager = userManager;
-            _geocodingService = geocodingService;
         }
 
         [HttpGet]
@@ -50,11 +46,8 @@ namespace Shift_System_UI.Controllers
             if (!ModelState.IsValid)
                 return Json(new { success = false, message = "Geçersiz veri! Lütfen tüm alanları doldurun." });
 
-            if (model.CityId == Guid.Empty || model.DistrictId == Guid.Empty)
-                return Json(new { success = false, message = "Lütfen şehir ve ilçe seçiniz." });
-
-            var fullAddress = $"{model.AddressLine1}, {model.DistrictId}, {model.CityId}";  
-            var coordinates = await _geocodingService.GetCoordinatesAsync(fullAddress);
+            if (model.CityId == Guid.Empty || model.DistrictId == Guid.Empty || model.NeighbourhoodId == Guid.Empty)
+                return Json(new { success = false, message = "Lütfen şehir, ilçe ve mahalle seçiniz." });
 
             var newAddress = new Address
             {
@@ -63,9 +56,8 @@ namespace Shift_System_UI.Controllers
                 AddressLine1 = model.AddressLine1,
                 CityId = model.CityId,
                 DistrictId = model.DistrictId,
+                NeighbourhoodId = model.NeighbourhoodId,
                 PostalCode = model.PostalCode,
-                Latitude = coordinates.Latitude,   
-                Longitude = coordinates.Longitude  
             };
 
             await _UnitOfWork.Repository<Address>().AddAsync(newAddress);
@@ -74,37 +66,31 @@ namespace Shift_System_UI.Controllers
             return Json(new { success = true, message = "Adres başarıyla eklendi!" });
         }
 
-
         [HttpPost]
         public async Task<IActionResult> UpdateAddress([FromBody] AddressDto model)
         {
             if (!ModelState.IsValid)
-                return Json(new { success = false, message = Messages.Invalid_Input_TR });
+                return Json(new { success = false, message = "Geçersiz veri!" });
 
             if (!model.Id.HasValue)
                 return Json(new { success = false, message = "Adres ID bulunamadı!" });
 
             var existingAddress = await _UnitOfWork.Repository<Address>().GetByIdAsync(model.Id.Value);
             if (existingAddress == null)
-                return Json(new { success = false, message = Messages.Data_Not_Found_TR });
-
-            var fullAddress = $"{model.AddressLine1}, {model.DistrictId}, {model.CityId}";
-            var coordinates = await _geocodingService.GetCoordinatesAsync(fullAddress);
+                return Json(new { success = false, message = "Adres bulunamadı!" });
 
             existingAddress.AddressLine1 = model.AddressLine1;
             existingAddress.Name = model.Name;
             existingAddress.CityId = model.CityId;
             existingAddress.DistrictId = model.DistrictId;
+            existingAddress.NeighbourhoodId = model.NeighbourhoodId;
             existingAddress.PostalCode = model.PostalCode;
-            existingAddress.Latitude = coordinates.Latitude ?? existingAddress.Latitude;  // Yeni koordinatlar eklendi
-            existingAddress.Longitude = coordinates.Longitude ?? existingAddress.Longitude;
 
             await _UnitOfWork.Repository<Address>().UpdateAsync(existingAddress);
             await _UnitOfWork.Save(new CancellationToken());
 
-            return Json(new { success = true, message = Messages.Updated_Success_TR });
+            return Json(new { success = true, message = "Adres başarıyla güncellendi!" });
         }
-
 
         [HttpPost]
         public async Task<IActionResult> DeleteAddress([FromBody] Guid id)
@@ -124,12 +110,19 @@ namespace Shift_System_UI.Controllers
         {
             if (cityId == Guid.Empty)
                 return Json(new { success = false, message = "Şehir ID geçersiz!" });
-
             var districts = await _UnitOfWork.Repository<District>().Entities
-                .Where(d => d.CityId == cityId)
-                .ToListAsync();
-
+    .Where(d => d.CityId == cityId)
+    .ToListAsync();
             return Json(districts);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetNeighbourhoodsByDistrictId(Guid districtId)
+        {
+            var neighbourhoods = await _UnitOfWork.Repository<Neighbourhood>().Entities
+                .Where(n => n.DistrictId == districtId)
+                .ToListAsync();
+            return Json(new { success = true, data = neighbourhoods });
         }
 
         [HttpGet]
@@ -138,6 +131,7 @@ namespace Shift_System_UI.Controllers
             var address = await _UnitOfWork.Repository<Address>().Entities
                 .Include(a => a.City)
                 .Include(a => a.District)
+                .Include(a => a.Neighbourhood)
                 .FirstOrDefaultAsync(a => a.Id == id);
 
             if (address == null)
@@ -151,10 +145,10 @@ namespace Shift_System_UI.Controllers
                 name = address.Name,
                 cityId = address.CityId,
                 districtId = address.DistrictId,
+                neighbourhoodId = address.NeighbourhoodId,
                 postalCode = address.PostalCode
             });
         }
-
 
     }
 }

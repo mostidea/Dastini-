@@ -4,8 +4,9 @@ namespace Shift_System.Domain.Entities.Tables
 {
     public class Address : BaseAuditableEntity
     {
-        public double? Latitude { get; set; }  // Yeni alan
-        public double? Longitude { get; set; } // Yeni alan
+        public double? Latitude { get; set; }
+        public double? Longitude { get; set; }
+
 
 
         public string? AppUserId { get; set; }
@@ -16,6 +17,11 @@ namespace Shift_System.Domain.Entities.Tables
 
         public Guid? DistrictId { get; set; }
         public District? District { get; set; }
+
+        public Guid? NeighbourhoodId { get; set; }
+        public Neighbourhood? Neighbourhood { get; set; }
+
+
 
         public string? AddressLine1 { get; set; }
         public string? PostalCode { get; set; }

@@ -7,6 +7,7 @@
         public string AddressLine1 { get; set; }
         public Guid CityId { get; set; }
         public Guid DistrictId { get; set; }
+        public Guid NeighbourhoodId { get; set; }
         public string PostalCode { get; set; }
     }
 }

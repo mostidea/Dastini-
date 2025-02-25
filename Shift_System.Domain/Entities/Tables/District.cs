@@ -9,5 +9,6 @@ namespace Shift_System.Domain.Entities.Tables
 
         public ICollection<Address> Addresses { get; set; } = new List<Address>();
         public ICollection<OrderMarket> OrderMarkets { get; set; } = new List<OrderMarket>();
+        public ICollection<Neighbourhood>  Neighbourhoods { get; set; } = new List<Neighbourhood>();
     }
 }

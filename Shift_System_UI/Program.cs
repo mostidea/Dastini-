@@ -7,7 +7,6 @@ using Shift_System.Infrastructure.Services;
 using Shift_System.Persistence.Contexts;
 using Shift_System.Persistence.Extensions;
 using Shift_System_UI.Data;
-using static Shift_System_UI.Controllers.UserController;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,8 +14,6 @@ builder.Services.AddSignalR();
 
 // IHttpContextAccessor ekleyin
 builder.Services.AddHttpContextAccessor();
-
-builder.Services.AddHttpClient<GoogleGeocodingService>();
 
 // HttpClient servisini ekleyin
 builder.Services.AddHttpClient("ApiClient", client =>
