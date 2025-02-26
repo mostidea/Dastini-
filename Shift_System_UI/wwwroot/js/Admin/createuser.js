@@ -19,6 +19,13 @@
         toggleStoreDetails($(this).val());
     });
 
+    $('#RoleName').on('change', function () {
+        var selectedRole = $(this).val();
+        if (selectedRole.toLowerCase() === 'dealer') {
+            $('#IsStore').val('true').trigger('change'); // "Evet" yap ve değişiklik olayını tetikle
+        }
+    });
+
     $('#submitButton').on('click', function (e) {
         e.preventDefault();
 
