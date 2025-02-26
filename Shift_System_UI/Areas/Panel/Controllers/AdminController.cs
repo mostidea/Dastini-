@@ -313,6 +313,30 @@ namespace Shift_System_UI.Areas.Panel.Controllers
 
 
 
+        [HttpGet]
+        public async Task<IActionResult> GetDistricts(Guid cityId)
+        {
+            var districts = await _DbContext.Districts
+                .Where(d => d.CityId == cityId)
+                .Select(d => new { d.Id, d.Name })
+                .ToListAsync();
+
+            return Json(districts);
+        }
+        [HttpGet]
+        public async Task<IActionResult> GetNeighbourhoods(Guid districtId)
+        {
+            var neighbourhoods = await _DbContext.Neighbourhoods
+                .Where(n => n.DistrictId == districtId)
+                .Select(n => new { n.Id, n.Name })
+                .ToListAsync();
+
+            return Json(neighbourhoods);
+        }
+
+
+
+
         [HttpPost]
         public async Task<IActionResult> ToggleUserStatus(Guid id, bool status)
         {

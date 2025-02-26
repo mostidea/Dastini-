@@ -960,9 +960,6 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<string>("AddressLine1")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("AddressLine2")
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<string>("AppUserId")
                         .HasColumnType("nvarchar(450)");
 
@@ -1400,11 +1397,17 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<string>("Description")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<Guid?>("DistrictId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<bool?>("IsDeleted")
                         .HasColumnType("bit");
 
                     b.Property<string>("Name")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid?>("NeighbourhoodId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("PhoneNumber")
                         .HasColumnType("nvarchar(max)");
@@ -1434,6 +1437,10 @@ namespace Shift_System.Persistence.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("CityId");
+
+                    b.HasIndex("DistrictId");
+
+                    b.HasIndex("NeighbourhoodId");
 
                     b.HasIndex("UserId");
 
@@ -2075,6 +2082,16 @@ namespace Shift_System.Persistence.Migrations
                         .HasForeignKey("CityId")
                         .OnDelete(DeleteBehavior.SetNull);
 
+                    b.HasOne("Shift_System.Domain.Entities.Tables.District", "District")
+                        .WithMany("Stores")
+                        .HasForeignKey("DistrictId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Shift_System.Domain.Entities.Tables.Neighbourhood", "Neighbourhood")
+                        .WithMany("Stores")
+                        .HasForeignKey("NeighbourhoodId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("Shift_System.Domain.Entities.Tables.AppUser", "AppUser")
                         .WithMany("Stores")
                         .HasForeignKey("UserId")
@@ -2084,6 +2101,10 @@ namespace Shift_System.Persistence.Migrations
                     b.Navigation("AppUser");
 
                     b.Navigation("City");
+
+                    b.Navigation("District");
+
+                    b.Navigation("Neighbourhood");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.SubCategory", b =>
@@ -2208,6 +2229,8 @@ namespace Shift_System.Persistence.Migrations
                     b.Navigation("Neighbourhoods");
 
                     b.Navigation("OrderMarkets");
+
+                    b.Navigation("Stores");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.ModulePackage", b =>
@@ -2220,6 +2243,8 @@ namespace Shift_System.Persistence.Migrations
                     b.Navigation("Addresses");
 
                     b.Navigation("OrderMarkets");
+
+                    b.Navigation("Stores");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.OperationType", b =>

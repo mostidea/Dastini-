@@ -137,7 +137,7 @@ namespace Shift_System_UI.Controllers
 
 
         [HttpPost]
-        public async Task<IActionResult> AddOrder(Guid? addressId, Guid? cityId, Guid? districtId, Guid? neighbourhoodId, string? addressLine1, string? addressLine2, string? postalCode)
+        public async Task<IActionResult> AddOrder(Guid? addressId, Guid? cityId, Guid? districtId, Guid? neighbourhoodId, string? addressLine1, string? postalCode)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             bool isUserLoggedIn = !string.IsNullOrEmpty(userId);
@@ -175,7 +175,6 @@ namespace Shift_System_UI.Controllers
                 DistrictId = isUserLoggedIn ? null : districtId,
                 NeighbourhoodId = isUserLoggedIn ? null : neighbourhoodId,
                 AddressLine1 = isUserLoggedIn ? null : addressLine1,
-                AddressLine2 = isUserLoggedIn ? null : addressLine2,
                 PostalCode = isUserLoggedIn ? null : postalCode,
                 TotalPrice = basket.Sum(item => item.Price * item.Quantity),
             };

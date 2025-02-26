@@ -15,6 +15,8 @@ namespace Shift_System.Domain.Entities.Models
         public string? StorePhone { get; set; }
         public string? StoreName { get; set; }
         public Guid? CityId { get; set; }
+        public Guid? DistrictId { get; set; }
+        public Guid? NeighbourhoodId { get; set; }
         public string? Address { get; set; }
         public string? PostalCode { get; set; }
         public string? TaxOffice { get; set; }

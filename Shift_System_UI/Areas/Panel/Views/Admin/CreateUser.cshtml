@@ -85,15 +85,34 @@
 						<label for="StoreName" class="form-label">Mağaza Adı</label>
 						<input type="text" name="StoreName" class="form-control form-control-sm" />
 					</div>
+
 					<div class="col-md-4 mb-3">
 						<label for="City" class="form-label">İl</label>
 						<select name="CityId" id="City" class="form-control">
+							<option value="">İl Seçin</option>
 							@foreach (var city in ViewBag.CityList)
 							{
 								<option value="@city.Id">@city.Name</option>
 							}
 						</select>
 					</div>
+
+					<!-- İlçe Seçimi -->
+					<div class="col-md-4 mb-3">
+						<label for="District" class="form-label">İlçe</label>
+						<select name="DistrictId" id="District" class="form-control">
+							<option value="">Önce İl Seçin</option>
+						</select>
+					</div>
+
+					<!-- Mahalle Seçimi -->
+					<div class="col-md-4 mb-3">
+						<label for="Neighbourhood" class="form-label">Mahalle</label>
+						<select name="NeighbourhoodId" id="Neighbourhood" class="form-control">
+							<option value="">Önce İlçe Seçin</option>
+						</select>
+					</div>
+
 					<div class="col-md-4 mb-3">
 						<label for="Address" class="form-label">Adres</label>
 						<input type="text" name="Address" class="form-control form-control-sm" />

@@ -1,4 +1,6 @@
-﻿$(document).ready(function () {
+﻿
+
+$(document).ready(function () {
     loadBasket();
 
     function loadBasket() {
@@ -128,9 +130,8 @@
         } else {
             let cityId = $('#city').val();
             let districtId = $('#district').val();
-            let neighbourhoodId = $('#neighbourhood').val(); // Mahalle seçimi
+            let neighbourhoodId = $('#neighbourhood').val();
             let addressLine1 = $('#addressLine1').val();
-            let addressLine2 = $('#addressLine2').val();
             let postalCode = $('#postalCode').val();
 
             if (!cityId || !districtId || !neighbourhoodId || !addressLine1 || !postalCode) {
@@ -141,9 +142,8 @@
             requestData = {
                 cityId: cityId,
                 districtId: districtId,
-                neighbourhoodId: neighbourhoodId, // Mahalle ekleniyor
+                neighbourhoodId: neighbourhoodId,
                 addressLine1: addressLine1,
-                addressLine2: addressLine2,
                 postalCode: postalCode
             };
         }
@@ -158,7 +158,6 @@
             }
         });
     });
-
 
 });
 
@@ -222,5 +221,4 @@ $(document).ready(function () {
         }
     });
 });
-
 

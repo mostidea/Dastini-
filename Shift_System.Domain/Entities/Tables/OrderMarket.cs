@@ -5,19 +5,22 @@ namespace Shift_System.Domain.Entities.Tables
     public class OrderMarket : BaseAuditableEntity
     {
         public decimal TotalPrice { get; set; }
-
-        public string? OrderNumber { get; set; }
+                public string? OrderNumber { get; set; }
         public string? TrackingNumber { get; set; }
+
 
         public string? AppUserId { get; set; }
         public AppUser? AppUser { get; set; }
 
+
         public Guid? AddressId { get; set; }
         public Address? Address { get; set; }
+
 
         /// Eğer login değilse bu bilgiler tutulacak.
         public Guid? CityId { get; set; }
         public City? City { get; set; }
+
 
         public Guid? DistrictId { get; set; }
         public District? District { get; set; }
@@ -28,15 +31,17 @@ namespace Shift_System.Domain.Entities.Tables
 
 
         public string? AddressLine1 { get; set; }
-        public string? AddressLine2 { get; set; }
         public string? PostalCode { get; set; }
         /// Eğer login değilse bu bilgiler tutulacak.
+
 
         public Guid? StoreId { get; set; }
         public Store? Store { get; set; }
 
+
         public Guid? OperationTypeId { get; set; }
         public OperationType? OperationType { get; set; }
+
 
         public ICollection<OrderDetailMarket> OrderDetailMarkets { get; set; } = new List<OrderDetailMarket>();
     }
