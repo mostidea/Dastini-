@@ -1,12 +1,13 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Shift_System.Application.Interfaces;
 using Shift_System.Application.Repositories;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Persistence.Contexts;
 using Shift_System.Shared.Helpers;
-using System.Security.Claims;
 
 namespace Shift_System_UI.Controllers
 {
@@ -16,11 +17,15 @@ namespace Shift_System_UI.Controllers
         private const string BasketMarketSessionKey = "BasketMarket";
         private readonly ApplicationDbContext _DbContext;
         private readonly IUnitOfWork _UnitOfWork;
+        private readonly GeoLocationService _GeoLocationService;
+        private readonly IOrderServiceMarket _OrderServiceMarket;
 
-        public BasketController(ApplicationDbContext dbContext, IUnitOfWork unitOfWork)
+        public BasketController(ApplicationDbContext dbContext, IUnitOfWork unitOfWork, GeoLocationService geoLocationService, IOrderServiceMarket orderServiceMarket)
         {
             _DbContext = dbContext;
             _UnitOfWork = unitOfWork;
+            _GeoLocationService = geoLocationService;
+            _OrderServiceMarket = orderServiceMarket;
         }
 
         [HttpGet]
@@ -139,91 +144,29 @@ namespace Shift_System_UI.Controllers
         [HttpPost]
         public async Task<IActionResult> AddOrder(Guid? addressId, Guid? cityId, Guid? districtId, Guid? neighbourhoodId, string? addressLine1, string? postalCode)
         {
-            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            bool isUserLoggedIn = !string.IsNullOrEmpty(userId);
-
-            var basket = HttpContext.Session.GetObjectFromJson<List<BasketItem>>(BasketMarketSessionKey);
-            if (basket == null || !basket.Any())
-            {
-                return Json(new { success = false, message = "Sepetiniz boş!" });
-            }
-
-            if (isUserLoggedIn && addressId == null)
-            {
-                return Json(new { success = false, message = "Lütfen bir adres seçiniz!" });
-            }
-
-            if (!isUserLoggedIn && (cityId == null || districtId == null || neighbourhoodId == null || string.IsNullOrEmpty(addressLine1) || string.IsNullOrEmpty(postalCode)))
-            {
-                return Json(new { success = false, message = "Lütfen tüm adres bilgilerini doldurunuz!" });
-            }
-
-            string orderNumber;
-            do
-            {
-                var todayDate = DateTime.Now.ToString("yyyyMMdd");
-                var randomCounter = new Random().Next(1, 9999);
-                orderNumber = $"SP{todayDate}-{randomCounter}";
-            } while (await _DbContext.OrdersMarkets.AnyAsync(o => o.OrderNumber == orderNumber));
-
-            var order = new OrderMarket
-            {
-                OrderNumber = orderNumber,
-                AppUserId = isUserLoggedIn ? userId : null,
-                AddressId = isUserLoggedIn ? addressId : null,
-                CityId = isUserLoggedIn ? null : cityId,
-                DistrictId = isUserLoggedIn ? null : districtId,
-                NeighbourhoodId = isUserLoggedIn ? null : neighbourhoodId,
-                AddressLine1 = isUserLoggedIn ? null : addressLine1,
-                PostalCode = isUserLoggedIn ? null : postalCode,
-                TotalPrice = basket.Sum(item => item.Price * item.Quantity),
-            };
-
-            _DbContext.OrdersMarkets.Add(order);
-            await _DbContext.SaveChangesAsync();
-
-            foreach (var item in basket)
-            {
-                var orderDetail = new OrderDetailMarket
-                {
-                    OrderMarketId = order.Id,
-                    ProductId = item.ProductId,
-                    ProductVariantId = item.ProductVariantId,
-                    Quantity = item.Quantity,
-                    UnitPrice = item.Price
-                };
-                _DbContext.OrderDetailMarkets.Add(orderDetail);
-            }
-
-            await _DbContext.SaveChangesAsync();
-            HttpContext.Session.Remove(BasketMarketSessionKey);
-
-            return Json(new { success = true, orderId = order.Id, message = "Siparişiniz başarıyla oluşturuldu!" });
+            var result = await _OrderServiceMarket.AddOrder(addressId, cityId, districtId, neighbourhoodId, addressLine1, postalCode);
+            return Json(new { success = result.Success, message = result.Message, orderId = result.OrderId });
         }
+
+
+
+
+
+
 
         [HttpGet]
         public async Task<IActionResult> GetNeighbourhoodsByDistrictId(Guid districtId)
         {
-            if (districtId == Guid.Empty)
-                return Json(new { success = false, message = "İlçe ID geçersiz!" });
-
             var neighbourhoods = await _UnitOfWork.Repository<Neighbourhood>().Entities
-                .Where(n => n.DistrictId == districtId)
-                .ToListAsync();
-
+      .Where(n => n.DistrictId == districtId).ToListAsync();
             return Json(new { success = true, data = neighbourhoods });
         }
 
         [HttpGet]
         public async Task<IActionResult> GetDistrictsByCityId(Guid cityId)
         {
-            if (cityId == Guid.Empty)
-                return Json(new { success = false, message = "Şehir ID geçersiz!" });
-
             var districts = await _UnitOfWork.Repository<District>().Entities
-                .Where(d => d.CityId == cityId)
-                .ToListAsync();
-
+     .Where(d => d.CityId == cityId).ToListAsync();
             return Json(districts);
         }
 

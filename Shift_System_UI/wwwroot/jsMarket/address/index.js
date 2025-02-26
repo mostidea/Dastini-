@@ -19,7 +19,7 @@ function saveAddress() {
     };
 
     if (!data.AddressLine1 || !data.CityId || !data.DistrictId || !data.NeighbourhoodId || !data.PostalCode) {
-        Swal.fire("Uyarı!", "Lütfen tüm alanları doldurunuz.", "warning");
+        Swal.fire("", "Lütfen tüm alanları doldurunuz.", "warning");
         return;
     }
 
@@ -32,7 +32,7 @@ function saveAddress() {
         data: JSON.stringify(data),
         success: function (response) {
             if (response.success) {
-                Swal.fire("Başarılı!", response.message, "success").then(() => location.reload());
+                Swal.fire("", response.message, "success").then(() => location.reload());
             } else {
                 Swal.fire("Hata!", response.message, "error");
             }
@@ -63,7 +63,7 @@ function deleteAddress(id) {
                 data: JSON.stringify(id),
                 success: function (response) {
                     if (response.success) {
-                        Swal.fire("Silindi!", response.message, "success").then(() => location.reload());
+                        Swal.fire("", response.message, "success").then(() => location.reload());
                     } else {
                         Swal.fire("Hata!", response.message, "error");
                     }
@@ -119,7 +119,6 @@ $("#districtId").change(function () {
         }
     });
 });
-
 
 
 function editAddress(id) {

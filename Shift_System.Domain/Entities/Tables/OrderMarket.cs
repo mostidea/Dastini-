@@ -4,8 +4,14 @@ namespace Shift_System.Domain.Entities.Tables
 {
     public class OrderMarket : BaseAuditableEntity
     {
+
+        public double? Latitude { get; set; }
+        public double? Longitude { get; set; }
+
+
+
         public decimal TotalPrice { get; set; }
-                public string? OrderNumber { get; set; }
+        public string? OrderNumber { get; set; }
         public string? TrackingNumber { get; set; }
 
 

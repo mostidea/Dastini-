@@ -4,7 +4,6 @@ using Microsoft.OpenApi.Models;
 using Shift_System.Application;
 using Shift_System.Application.Extensions;
 using Shift_System.Application.Interfaces;
-using Shift_System.Infrastructure.Extensions;
 using Shift_System.Infrastructure.Services;
 using Shift_System.Persistence.Extensions;
 

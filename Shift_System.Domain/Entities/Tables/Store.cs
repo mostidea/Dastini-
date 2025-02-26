@@ -4,11 +4,16 @@ namespace Shift_System.Domain.Entities.Tables
 {
     public class Store : BaseAuditableEntity
     {
+        public double? Latitude { get; set; }
+        public double? Longitude { get; set; }
+
+
+
         public string? TaxNumber { get; set; }
         public string? TaxOffice { get; set; }
         public string? PostalCode { get; set; }
         public string? PhoneNumber { get; set; }
-       
+
 
 
         public Guid? CityId { get; set; }
@@ -31,7 +36,7 @@ namespace Shift_System.Domain.Entities.Tables
         public AppUser AppUser { get; set; }
 
         public ICollection<Order> Orders { get; set; } = new List<Order>();
-        public ICollection<OrderMarket>  OrderMarkets { get; set; } = new List<OrderMarket>();
+        public ICollection<OrderMarket> OrderMarkets { get; set; } = new List<OrderMarket>();
         public ICollection<ModuleOfStore> ModuleOfStores { get; set; } = new List<ModuleOfStore>();
         public ICollection<ProductStockOfStore> ProductStockOfStores { get; set; } = new List<ProductStockOfStore>();
     }

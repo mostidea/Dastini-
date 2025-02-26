@@ -8,7 +8,7 @@
 <section class="section block-product-content">
 	<div class="container">
 		<div class="row">
-			<!-- Ürün Resimleri -->
+
 			<div class="col-lg-4">
 				<div class="detail-gallery">
 					<div class="slider-nav-thumbnails">
@@ -35,7 +35,7 @@
 				</div>
 			</div>
 
-			<!-- Ürün Bilgileri -->
+
 			<div class="col-lg-5">
 				<div class="box-product-info">
 					<label class="flash-sale-red">Extra 2% off</label>
@@ -49,7 +49,7 @@
 						<p class="font-md neutral-900">@Model.Description</p>
 					</div>
 
-					<!-- Beden ve Renk Seçenekleri -->
+
 					<div class="block-size">
 						<span>Renk ve Beden Seçenekleri :</span>
 						<div class="box-list-sizes">
@@ -149,7 +149,6 @@
 
 		</div>
 
-		<!-- Ürün Açıklamaları ve Detaylar -->
 		<div class="box-detail-product">
 			<ul class="nav-tabs nav-tab-product" role="tablist">
 				<li class="nav-item" role="presentation">
@@ -216,11 +215,11 @@
 	</div>
 </section>
 
-
-
 @section Scripts {
+
 	<script type="text/javascript">
-		let selectedVariant = null;
+
+				let selectedVariant = null;
 
 		$(document).ready(function () {
 			// Varyant seçimlerini yönet
@@ -245,7 +244,6 @@
 				if (!selectedVariant) {
 					Swal.fire({
 						icon: "warning",
-						title: "Varyant Seçimi!",
 						text: "Lütfen bir beden ve renk seçiniz!",
 						confirmButtonText: "Tamam"
 					});
@@ -258,7 +256,7 @@
 					success: function (response) {
 						Swal.fire({
 							icon: response.success ? "success" : "warning",
-							title: response.success ? "Başarılı!" : "Uyarı!",
+							// title: response.success ? "Başarılı!" : "Uyarı!",
 							text: response.message
 						});
 					},
@@ -278,7 +276,6 @@
 				if (!selectedVariant) {
 					Swal.fire({
 						icon: "warning",
-						title: "Varyant Seçimi!",
 						text: "Lütfen bir beden ve renk seçiniz!"
 					});
 					return;
@@ -300,7 +297,7 @@
 					success: function (response) {
 						Swal.fire({
 							icon: response.success ? "success" : "error",
-							title: response.success ? "Başarılı!" : "Hata!",
+							// title: response.success ? "Başarılı!" : "Hata!",
 							text: response.message
 						});
 					},
@@ -314,5 +311,8 @@
 				});
 			});
 		});
+
 	</script>
+
+	@* <script src="~/jsmarket/products/detail.js">  </script> *@
 }

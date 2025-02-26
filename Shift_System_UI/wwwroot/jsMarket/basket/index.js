@@ -123,7 +123,7 @@ $(document).ready(function () {
         if (userLoggedIn) {
             let addressId = $('#selectedAddress').val();
             if (!addressId) {
-                Swal.fire("Uyarı", "Lütfen bir adres seçiniz!", "warning");
+                Swal.fire("", "Lütfen bir adres seçiniz!", "warning");
                 return;
             }
             requestData = { addressId: addressId };
@@ -135,7 +135,7 @@ $(document).ready(function () {
             let postalCode = $('#postalCode').val();
 
             if (!cityId || !districtId || !neighbourhoodId || !addressLine1 || !postalCode) {
-                Swal.fire("Uyarı", "Lütfen tüm adres bilgilerini doldurunuz!", "warning");
+                Swal.fire("", "Lütfen tüm adres bilgilerini doldurunuz!", "warning");
                 return;
             }
 
@@ -154,7 +154,7 @@ $(document).ready(function () {
                     window.location.href = `/Basket/OrderConfirmation?orderId=${response.orderId}`;
                 });
             } else {
-                Swal.fire("Uyarı", response.message, "warning");
+                Swal.fire("", response.message, "warning");
             }
         });
     });
