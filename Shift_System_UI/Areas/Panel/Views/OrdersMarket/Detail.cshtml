@@ -1,0 +1,85 @@
+﻿@using Shift_System.Domain.Entities.Tables
+@using Shift_System.Shared.Helpers
+@model IEnumerable<OrderDetailMarket>
+
+<div class="card shadow-lg rounded-4">
+	<div class="card-header d-flex justify-content-between align-items-center">
+		<h5 class="card-title mb-0">
+			<i class="fas fa-boxes"></i>  Müşteri Sipariş Detayları - [@Model.Select(x => x.OrderMarket.OrderNumber).FirstOrDefault()]
+		</h5>
+	</div>
+	<div class="card-body">
+
+		<div class="row col-md-12">
+			<div class="col-md-6">
+				<b class=""> Alıcı Bilgileri </b> <br /> <hr />
+
+				@if (Model.Select(x => x.OrderMarket.AddressId == null).FirstOrDefault())
+				{
+					<p> Ad Soyad : EWQEQWREGFDGFDHGFHGF   </p>
+					<p> E - Posta : DSGJDFSG@GMAİL.COM   </p>
+					@(Model.Select(x => x.OrderMarket.AddressLine1).FirstOrDefault())
+					@(Model.Select(x => x.OrderMarket.Neighbourhood.Name).FirstOrDefault())
+					@(Model.Select(x => x.OrderMarket.District.Name).FirstOrDefault())
+					@(Model.Select(x => x.OrderMarket.City.Name).FirstOrDefault())
+				}
+				else
+				{
+					@(Model.Select(x => x.OrderMarket.Address.AppUser.FullName).FirstOrDefault())
+					@(Model.Select(x => x.OrderMarket.Address.AppUser.PhoneNumber).FirstOrDefault())
+					@(Model.Select(x => x.OrderMarket.Address.AppUser.Email).FirstOrDefault())
+					@(Model.Select(x => x.OrderMarket.Address.City.Name).FirstOrDefault())
+					@(Model.Select(x => x.OrderMarket.Address.District.Name).FirstOrDefault())
+					@(Model.Select(x => x.OrderMarket.Address.Neighbourhood.Name).FirstOrDefault())
+				}
+
+			</div>
+			<div class="col-md-6">
+				<b> Fatura Bilgileri </b> <br /> <hr />
+				<button type="button" class="btn btn-info btn-sm">Fatura Oluştur </button>
+				<button type="button" class="btn btn-success btn-sm">Kargo Qr Oluştur </button>
+			</div>
+		</div>
+
+		<br />
+		<br />
+		<div class="table-responsive">
+			<table class="table dataTable" id="datatable_2">
+				<thead>
+					<tr>
+						<th>Görsel</th>
+						<th>Ürün Adı</th>
+						<th>Ürün Kodu</th>
+						<th>Renk</th>
+						<th>Beden</th>
+						<th> Adet </th>
+						<th> Birim Fiyat </th>
+						<th scope="col"> Ara Toplam </th>
+					</tr>
+				</thead>
+				<tbody>
+					@foreach (var item in Model)
+					{
+						var firstImage = item.Product.ProductImages.Where(x => x.Showcase != false && x.ProductId == item.ProductId).FirstOrDefault();
+						<tr>
+							<td>
+								@if (firstImage != null)
+								{
+									<img src="~/uploads/productimages/@firstImage.ImageUrl" width="35" height="35">
+								}
+							</td>
+							<td> @item.Product.Name  </td>
+							<td> @item.ProductVariant.Code </td>
+							<td> @item.ProductVariant.Color </td>
+							<td> @item.ProductVariant.Size </td>
+							<td> @item.Quantity </td>
+							<td>@(item.UnitPrice.HasValue ? item.UnitPrice.Value.ToString("C") : "0.00 ₺")</td>
+							<td>@(item.UnitPrice.HasValue ? (item.UnitPrice.Value * item.Quantity).ToString("C") : "0.00 ₺")</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+
+	</div>
+</div>

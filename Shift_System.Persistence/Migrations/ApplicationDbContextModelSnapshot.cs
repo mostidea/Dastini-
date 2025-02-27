@@ -978,6 +978,12 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<Guid?>("DistrictId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("Email")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FullName")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<bool?>("IsDeleted")
                         .HasColumnType("bit");
 
@@ -997,6 +1003,9 @@ namespace Shift_System.Persistence.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("OrderNumber")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PhoneNumber")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("PostalCode")
@@ -1938,7 +1947,7 @@ namespace Shift_System.Persistence.Migrations
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.OrderDetailMarket", b =>
                 {
-                    b.HasOne("Shift_System.Domain.Entities.Tables.OrderMarket", "Order")
+                    b.HasOne("Shift_System.Domain.Entities.Tables.OrderMarket", "OrderMarket")
                         .WithMany("OrderDetailMarkets")
                         .HasForeignKey("OrderMarketId");
 
@@ -1952,7 +1961,7 @@ namespace Shift_System.Persistence.Migrations
                         .HasForeignKey("ProductVariantId")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.Navigation("Order");
+                    b.Navigation("OrderMarket");
 
                     b.Navigation("Product");
 

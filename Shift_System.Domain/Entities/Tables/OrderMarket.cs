@@ -35,7 +35,9 @@ namespace Shift_System.Domain.Entities.Tables
         public Guid? NeighbourhoodId { get; set; }
         public Neighbourhood? Neighbourhood { get; set; }
 
-
+        public string? FullName { get; set; }
+        public string? PhoneNumber { get; set; }
+        public string? Email { get; set; }
         public string? AddressLine1 { get; set; }
         public string? PostalCode { get; set; }
         /// Eğer login değilse bu bilgiler tutulacak.

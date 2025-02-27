@@ -51,7 +51,7 @@ $(document).ready(function () {
                         </div>
                     </td>
                     <td>₺${subTotal.toFixed(2)}</td>
-                    <td><button class="btn btn-danger btn-sm remove-item" data-product-id="${item.productVariantId}"><i class="fas fa-times"></i></button></td>
+                    <td><button class="btn btn-brand-1-xl-bold remove-item" data-product-id="${item.productVariantId}"><i class="fas fa-times"></i> Sil </button></td>
                 </tr>
             `;
         });
@@ -108,13 +108,12 @@ $(document).ready(function () {
         $.post('/Basket/ClearBasket', function (response) {
             if (response.success) {
                 loadBasket();
-                Swal.fire(response.message);
+                Swal.fire("", response.message, "success");
             } else {
                 Swal.fire("Hata", response.message, "error");
             }
         });
     });
-
 
     $('#btnCheckout').on('click', function () {
         let userLoggedIn = $('#selectedAddress').length > 0;
@@ -133,6 +132,10 @@ $(document).ready(function () {
             let neighbourhoodId = $('#neighbourhood').val();
             let addressLine1 = $('#addressLine1').val();
             let postalCode = $('#postalCode').val();
+            let firstName = $('#firstName').val();
+            let lastName = $('#lastName').val();
+            let email = $('#email').val();
+            let phone = $('#phone').val();
 
             if (!cityId || !districtId || !neighbourhoodId || !addressLine1 || !postalCode) {
                 Swal.fire("", "Lütfen tüm adres bilgilerini doldurunuz!", "warning");
@@ -144,7 +147,10 @@ $(document).ready(function () {
                 districtId: districtId,
                 neighbourhoodId: neighbourhoodId,
                 addressLine1: addressLine1,
-                postalCode: postalCode
+                postalCode: postalCode,
+                fullName: firstName + " " + lastName,
+                email: email,
+                phone: phone
             };
         }
 
@@ -192,6 +198,7 @@ $(document).ready(function () {
     });
 
 });
+
 
 $(document).ready(function () {
     $('#district').change(function () {

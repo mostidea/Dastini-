@@ -4,74 +4,73 @@
 @model IEnumerable<ModulePackage>
 
 <div class="card shadow-lg rounded-4">
-    <div class="card-header   d-flex justify-content-between align-items-center">
-        <h5 class="card-title mb-0">
-            <i class="fas fa-code-branch"></i> @StaticValueHelpers.Modules
-        </h5>
-    </div>
- 
-    <div class="card-body">
-        <div class="table-responsive">
-            <table class="table">
-                <thead class="table-light">
-                    <tr>
-                        <th class="border-top-0">Modül Adı</th>
-                        <th class="border-top-0">Güncel Fiyat</th>
-                        <th class="border-top-0"> Yenileme Periyodu  </th>
-                        <th class="border-top-0">Açıklama</th>
-                        <th class="border-top-0">İşlemler</th>
-                       
-                    </tr>
-                </thead>
-                <tbody>
-                    @if (Model != null && Model.Any())
-                    {
-                        @foreach (var item in Model)
-                        {
-                            <tr>
-                                <td>@item.Name</td>
-                                <td>@item.Price</td>
-                                <td>@item.Period</td>
-                                <td>
-                                    @if (!string.IsNullOrEmpty(item.Description))
-                                    {
-                                        var truncatedDescription = item.Description.Length > 25
-                                        ? item.Description.Substring(0, 25) + "..."
-                                        : item.Description;
+	<div class="card-header   d-flex justify-content-between align-items-center">
+		<h5 class="card-title mb-0">
+			<i class="fas fa-code-branch"></i> @StaticValueHelpers.Modules
+		</h5>
+	</div>
 
-                                        <span>@truncatedDescription</span>
+	<div class="card-body">
+		<div class="table-responsive">
+			<table class="table">
+				<thead class="table-light">
+					<tr>
+						<th class="border-top-0">Modül Adı</th>
+						<th class="border-top-0">Güncel Fiyat</th>
+						<th class="border-top-0"> Yenileme Periyodu  </th>
+						<th class="border-top-0">Açıklama</th>
+						<th class="border-top-0">İşlemler</th>
 
-                                        @if (item.Description.Length > 25)
-                                        {
-                                            <button type="button" class="btn btn-sm btn-secondary"
-                                                    onclick="showFullDescription('@Html.Raw(HttpUtility.JavaScriptStringEncode(item.Description))')">
-                                                Devamını Oku
-                                            </button>
-                                        }
-                                    }
+					</tr>
+				</thead>
+				<tbody>
+					@if (Model != null && Model.Any())
+					{
+						@foreach (var item in Model)
+						{
+							<tr>
+								<td>@item.Name</td>
+								<td>@item.Price</td>
+								<td>@item.Period</td>
+								<td>
+									@if (!string.IsNullOrEmpty(item.Description))
+									{
+										var truncatedDescription = item.Description.Length > 25
+										? item.Description.Substring(0, 25) + "..."
+										: item.Description;
 
-                                </td>
-                                <td> <button type="button" class="btn btn-sm  btn-info"> <i class="fas fa-edit"> </i> Düzenle </button> </td>
-                            </tr>
-                        }
-                    }
-                    else
-                    {
-                        <tr>
-                            <td colspan="4" class="text-center">@Messages.Data_Not_Found_TR</td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
-        </div>
-    </div>
+										<span>@truncatedDescription</span>
 
+										@if (item.Description.Length > 25)
+										{
+											<button type="button" class="btn btn-sm btn-secondary"
+													onclick="showFullDescription('@Html.Raw(HttpUtility.JavaScriptStringEncode(item.Description))')">
+												Devamını Oku
+											</button>
+										}
+									}
+
+								</td>
+								<td> <button type="button" class="btn btn-sm  btn-info"> <i class="fas fa-edit"> </i> Düzenle </button> </td>
+							</tr>
+						}
+					}
+					else
+					{
+						<tr>
+							<td colspan="4" class="text-center">@Messages.Data_Not_Found_TR</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+	</div>
 </div>
 
 @section Scripts {
-    <script type="text/javascript">
-        function showFullDescription(description) {
-            Swal.fire("", description, "");
-        }
-    </script>
+	<script type="text/javascript">
+		function showFullDescription(description) {
+			Swal.fire("", description, "");
+		}
+	</script>
 } 

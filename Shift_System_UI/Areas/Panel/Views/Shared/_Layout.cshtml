@@ -383,6 +383,13 @@
 								</li>
 
 								<li class="nav-item">
+									<a class="nav-link" href="/Panel/OrdersMarket/Index/" role="button">
+										<i class="las la-store-alt menu-icon"></i>
+										<span> Müşteri Siparişleri </span>
+									</a>
+								</li>
+
+								<li class="nav-item">
 									<a class="nav-link" href="/Panel/Orders/Index/" role="button">
 										<i class="las la-file-invoice menu-icon"></i>
 										<span> Ana Merkez Siparişleri </span>
@@ -391,6 +398,7 @@
 
 								@if (isDealer)
 								{
+
 									<li class="nav-item">
 										<a class="nav-link" href="/Panel/Store/Subscriptions/" role="button">
 											<i class="las la-pen-nib menu-icon"></i>
@@ -501,8 +509,6 @@
                         </a>
                         </li> *@
 								}
-
-
 
 								<li class="nav-item">
 									<a class="nav-link" href="/Panel/Ticket/Index/" role="button">
@@ -635,7 +641,6 @@
 
 	<!-- Aktif edilecek -->
 	<script src="~/js/layout.js"> </script>
-
 
 	@await RenderSectionAsync("Scripts", required: false)
 

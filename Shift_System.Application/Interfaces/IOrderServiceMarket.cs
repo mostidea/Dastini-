@@ -10,7 +10,7 @@ namespace Shift_System.Application.Interfaces
 {
     public interface IOrderServiceMarket
     {
-        Task<(bool Success, string Message, Guid? OrderId)> AddOrder(Guid? addressId, Guid? cityId, Guid? districtId, Guid? neighbourhoodId, string? addressLine1, string? postalCode);
+        Task<(bool Success, string Message, Guid? OrderId)> AddOrder(Guid? addressId, Guid? cityId, Guid? districtId, Guid? neighbourhoodId, string? addressLine1, string? postalCode, string? fullname, string? email, string? phone);
     }
 
     public class OrderServiceMarket : IOrderServiceMarket
@@ -27,7 +27,7 @@ namespace Shift_System.Application.Interfaces
             _UnitOfWork = unitOfWork;
         }
 
-        public async Task<(bool Success, string Message, Guid? OrderId)> AddOrder(Guid? addressId, Guid? cityId, Guid? districtId, Guid? neighbourhoodId, string? addressLine1, string? postalCode)
+        public async Task<(bool Success, string Message, Guid? OrderId)> AddOrder(Guid? addressId, Guid? cityId, Guid? districtId, Guid? neighbourhoodId, string? addressLine1, string? postalCode,string? fullname,string? email, string? phone)
         {
             var userId = _HttpContextAccessor.HttpContext?.User.FindFirstValue(ClaimTypes.NameIdentifier);
             bool isUserLoggedIn = !string.IsNullOrEmpty(userId);
@@ -87,6 +87,9 @@ namespace Shift_System.Application.Interfaces
                 NeighbourhoodId = isUserLoggedIn ? null : neighbourhoodId,
                 AddressLine1 = isUserLoggedIn ? null : addressLine1,
                 PostalCode = isUserLoggedIn ? null : postalCode,
+                FullName = isUserLoggedIn ? null : fullname,
+                Email = isUserLoggedIn ? null : email,
+                PhoneNumber = isUserLoggedIn ? null : phone,
                 Latitude = latitude,
                 Longitude = longitude,
                 TotalPrice = basket.Sum(item => item.Price * item.Quantity),

@@ -133,26 +133,12 @@ namespace Shift_System_UI.Controllers
             return Json(new { success = true, message = Messages.BasketCleared });
         }
 
-
-
-
-
-
-
-
-
         [HttpPost]
-        public async Task<IActionResult> AddOrder(Guid? addressId, Guid? cityId, Guid? districtId, Guid? neighbourhoodId, string? addressLine1, string? postalCode)
+        public async Task<IActionResult> AddOrder(Guid? addressId, Guid? cityId, Guid? districtId, Guid? neighbourhoodId, string? addressLine1, string? postalCode, string? fullName, string? email, string? phone)
         {
-            var result = await _OrderServiceMarket.AddOrder(addressId, cityId, districtId, neighbourhoodId, addressLine1, postalCode);
+            var result = await _OrderServiceMarket.AddOrder(addressId, cityId, districtId, neighbourhoodId, addressLine1, postalCode, fullName, email, phone);
             return Json(new { success = result.Success, message = result.Message, orderId = result.OrderId });
         }
-
-
-
-
-
-
 
         [HttpGet]
         public async Task<IActionResult> GetNeighbourhoodsByDistrictId(Guid districtId)

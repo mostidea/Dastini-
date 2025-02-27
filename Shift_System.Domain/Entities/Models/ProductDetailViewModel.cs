@@ -1,6 +1,4 @@
-﻿using static Shift_System_UI.Controllers.ProductsController;
-
-namespace Shift_System_UI.Models
+﻿namespace Shift_System.Domain.Entities.Models
 {
     public class ProductDetailViewModel
     {
