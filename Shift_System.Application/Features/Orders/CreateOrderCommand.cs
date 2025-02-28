@@ -37,6 +37,7 @@ namespace Shift_System.Application.Features.Orders
             _HubContext = hubContext;
             _UserManager = userManager;
         }
+
         public async Task<Result<Guid>> Handle(CreateOrderCommand command, CancellationToken cancellationToken)
         {
             decimal totalPrice = 0;
@@ -63,7 +64,7 @@ namespace Shift_System.Application.Features.Orders
             } while (await _unitOfWork.Repository<Order>().Entities.AnyAsync(o => o.OrderNumber == orderNumber));
             var order = new Order
             {
-                OperationTypeId = Guid.Parse("4a34ae67-9b15-4cb7-a477-08dd4054b2a4"),
+                OperationTypeId =  Guid.Parse(StaticValueHelpers.OrderWaitingOperationTypeId),
                 Description = !string.IsNullOrWhiteSpace(command.Description) ? command.Description : null,
                 OrderNumber = orderNumber, // Oluşturulan order number burada atanıyor
                 StoreId = command.StoreId,
@@ -106,7 +107,7 @@ namespace Shift_System.Application.Features.Orders
                 Description = _MessageCompare,
                 AppUserId = Guid.Parse(OwnerUserId).ToString(),
                 DataId = order.Id,
-                OperationTypeId = Guid.Parse("69d9d78a-c71e-4ee7-a8f5-44325a7b792a"),
+                OperationTypeId = Guid.Parse(StaticValueHelpers.NewStockOrderOperationTypeId),
             };
 
             await _unitOfWork.Repository<Notification>().AddAsync(_notifiDto);

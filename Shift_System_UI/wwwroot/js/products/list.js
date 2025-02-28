@@ -100,7 +100,7 @@
         // 🔹 Ürün görselini al (ilk gelen görseli kullan)
         let productImage = $("#productImagesContainer img:first").attr("src") || "/images/no-image.png";
 
-        $.post("/Basket/AddToBasket", { productId, productVariantId, size, color, productName, productCode, price, productImage }, function (response) {
+        $.post("/Panel/Basket/AddToBasket", { productId, productVariantId, size, color, productName, productCode, price, productImage }, function (response) {
             Swal.fire("Bilgi", response.message, "info");
         });
     });

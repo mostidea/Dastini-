@@ -10,7 +10,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     public class OrdersMarketController : Controller
     {
         private readonly IUnitOfWork _UnitOfWork;
-        private const int PageSize = 100;
+        private const int PageSize = 250;
 
         public OrdersMarketController(IUnitOfWork unitOfWork)
         {
@@ -27,10 +27,17 @@ namespace Shift_System_UI.Areas.Panel.Controllers
                 .Where(x => x.Id == _findStore.CityId).Select(x => x.Name).FirstOrDefault();
             ViewBag.CityName = _findCity;
 
-            var ordersQuery = _UnitOfWork.Repository<OrderMarket>().Entities.Include(x => x.OperationType)
-                .Include(x => x.City).Include(x => x.District).Include(x => x.Neighbourhood)
+            var ordersQuery = _UnitOfWork.Repository<OrderMarket>().Entities
+                .Include(x => x.OperationType)
+                .Include(x => x.Address).ThenInclude(a => a.City)
+                .Include(x => x.Address).ThenInclude(a => a.District)
+                .Include(x => x.Address).ThenInclude(a => a.Neighbourhood)
+                .Include(x => x.City)
+                .Include(x => x.District)
+                .Include(x => x.Neighbourhood)
                 .Include(x => x.OrderDetailMarkets).ThenInclude(x => x.Product)
-                .Where(x => x.StoreId == _findStore.Id).OrderByDescending(x => x.CreatedDate);
+                .Where(x => x.StoreId == _findStore.Id)
+                .OrderByDescending(x => x.CreatedDate);
 
             int totalItems = ordersQuery.Count();
             var orders = ordersQuery.Skip((page - 1) * PageSize).Take(PageSize).ToList();
@@ -44,16 +51,32 @@ namespace Shift_System_UI.Areas.Panel.Controllers
         [HttpGet]
         public async Task<IActionResult> Detail(Guid id)
         {
-            var _find = await _UnitOfWork.Repository<OrderDetailMarket>().Entities
+            var orderDetails = await _UnitOfWork.Repository<OrderDetailMarket>().Entities
                 .Include(x => x.OrderMarket).ThenInclude(x => x.Address)
-                        .ThenInclude(x => x.AppUser).Include(x => x.OrderMarket)
-                    .ThenInclude(x => x.City).ThenInclude(x => x.Districts)
-                            .ThenInclude(x => x.Neighbourhoods).Include(x => x.Product)
-                    .ThenInclude(x => x.ProductVariants).ToListAsync();
+                    .ThenInclude(a => a.City)
+                .Include(x => x.OrderMarket).ThenInclude(x => x.Address)
+                    .ThenInclude(a => a.District)
+                .Include(x => x.OrderMarket).ThenInclude(x => x.Address)
+                    .ThenInclude(a => a.Neighbourhood)
+                .Include(x => x.OrderMarket).ThenInclude(x => x.City)
+                .Include(x => x.OrderMarket).ThenInclude(x => x.District)
+                .Include(x => x.OrderMarket).ThenInclude(x => x.Neighbourhood)
+                .Include(x => x.Product).ThenInclude(x => x.ProductVariants)
+                .Include(x => x.OrderMarket)
+                .Where(x => x.OrderMarketId == id)
+                .ToListAsync();
+            var storeId = orderDetails.First().OrderMarket.StoreId;
 
-            return View(_find);
+            List<ProductStockOfStore> stockList = new();
+            if (storeId.HasValue)
+            {
+                stockList = await _UnitOfWork.Repository<ProductStockOfStore>().Entities
+                    .Where(x => x.StoreId == storeId).ToListAsync();
+            }
+
+            ViewBag.StoreStockList = stockList;
+            return View(orderDetails);
         }
-
 
     }
 }

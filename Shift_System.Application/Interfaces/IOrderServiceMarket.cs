@@ -27,7 +27,8 @@ namespace Shift_System.Application.Interfaces
             _UnitOfWork = unitOfWork;
         }
 
-        public async Task<(bool Success, string Message, Guid? OrderId)> AddOrder(Guid? addressId, Guid? cityId, Guid? districtId, Guid? neighbourhoodId, string? addressLine1, string? postalCode,string? fullname,string? email, string? phone)
+
+        public async Task<(bool Success, string Message, Guid? OrderId)> AddOrder(Guid? addressId, Guid? cityId, Guid? districtId, Guid? neighbourhoodId, string? addressLine1, string? postalCode, string? fullname, string? email, string? phone)
         {
             var userId = _HttpContextAccessor.HttpContext?.User.FindFirstValue(ClaimTypes.NameIdentifier);
             bool isUserLoggedIn = !string.IsNullOrEmpty(userId);
@@ -40,7 +41,7 @@ namespace Shift_System.Application.Interfaces
 
             if (isUserLoggedIn && addressId == null)
             {
-                return (false, "Lütfen Aadres Seçiniz!", null);
+                return (false, "Lütfen Adres Seçiniz!", null);
             }
 
             double? latitude = null;
@@ -77,6 +78,24 @@ namespace Shift_System.Application.Interfaces
                 longitude = coordinates?.Longitude;
             }
 
+            // 📌 **Mağaza Kontrolü ve Stok Durumu**
+            var nearestStoreId = await FindNearestStore(latitude, longitude);
+
+            bool isStockAvailable = true;
+            foreach (var item in basket)
+            {
+                var stock = await _UnitOfWork.Repository<ProductStockOfStore>().Entities
+                    .Where(ps => ps.StoreId == nearestStoreId && ps.ProductId == item.ProductId && ps.ProductVariantId == item.ProductVariantId)
+                    .Select(ps => ps.Quantity)
+                    .FirstOrDefaultAsync();
+
+                if (stock < item.Quantity)
+                {
+                    isStockAvailable = false;
+                    break;
+                }
+            }
+
             var order = new OrderMarket
             {
                 OrderNumber = await GenerateOrderNumber(),
@@ -93,7 +112,9 @@ namespace Shift_System.Application.Interfaces
                 Latitude = latitude,
                 Longitude = longitude,
                 TotalPrice = basket.Sum(item => item.Price * item.Quantity),
-                StoreId = await FindNearestStore(latitude, longitude)
+                StoreId = isStockAvailable ? nearestStoreId : null, // 📌 **Eğer stok yetersizse, StoreId null olacak**
+                Description = isStockAvailable ? null : "Yetersiz stoktan dolayı iptal edildi",
+                OperationTypeId = Guid.Parse(StaticValueHelpers.OrderWaitingOperationTypeId)
             };
 
             await _UnitOfWork.Repository<OrderMarket>().AddAsync(order);
@@ -121,8 +142,9 @@ namespace Shift_System.Application.Interfaces
                 return (false, $"Sipariş kaydedilirken bir hata oluştu: {ex.Message}", null);
             }
 
-            return (true, "Siparişiniz başarıyla oluşturuldu!", order.Id);
+            return (true, isStockAvailable ? "Siparişiniz başarıyla oluşturuldu!" : "Siparişiniz yetersiz stok nedeniyle iptal edildi!", order.Id);
         }
+
 
         private async Task<Guid?> FindNearestStore(double? latitude, double? longitude)
         {

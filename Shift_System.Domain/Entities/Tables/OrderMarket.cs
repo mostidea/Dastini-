@@ -9,6 +9,9 @@ namespace Shift_System.Domain.Entities.Tables
         public double? Longitude { get; set; }
 
 
+        public bool? IsRejected { get; set; }
+        public string? RejectedAnswer { get; set; }
+
 
         public decimal TotalPrice { get; set; }
         public string? OrderNumber { get; set; }

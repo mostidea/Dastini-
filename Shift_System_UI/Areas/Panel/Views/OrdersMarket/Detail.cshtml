@@ -2,10 +2,15 @@
 @using Shift_System.Shared.Helpers
 @model IEnumerable<OrderDetailMarket>
 
+@{
+	var orderMarket = Model.First().OrderMarket;
+	var storeStockList = ViewBag.StoreStockList as List<ProductStockOfStore>;
+}
+
 <div class="card shadow-lg rounded-4">
 	<div class="card-header d-flex justify-content-between align-items-center">
 		<h5 class="card-title mb-0">
-			<i class="fas fa-boxes"></i>  Müşteri Sipariş Detayları - [@Model.Select(x => x.OrderMarket.OrderNumber).FirstOrDefault()]
+			<i class="fas fa-boxes"></i>  Müşteri Sipariş Detayları - [@orderMarket.OrderNumber]
 		</h5>
 	</div>
 	<div class="card-body">
@@ -14,35 +19,32 @@
 			<div class="col-md-6">
 				<b class=""> Alıcı Bilgileri </b> <br /> <hr />
 
-				@if (Model.Select(x => x.OrderMarket.AddressId == null).FirstOrDefault())
+				@if (orderMarket?.AddressId != null && orderMarket?.Address != null)
 				{
-					<p> Ad Soyad : EWQEQWREGFDGFDHGFHGF   </p>
-					<p> E - Posta : DSGJDFSG@GMAİL.COM   </p>
-					@(Model.Select(x => x.OrderMarket.AddressLine1).FirstOrDefault())
-					@(Model.Select(x => x.OrderMarket.Neighbourhood.Name).FirstOrDefault())
-					@(Model.Select(x => x.OrderMarket.District.Name).FirstOrDefault())
-					@(Model.Select(x => x.OrderMarket.City.Name).FirstOrDefault())
+					<p> Adres :   @(orderMarket.Address?.AddressLine1 ?? "Adres bilgisi yok") </p>
+					<p> Mahalle : @(orderMarket.Address?.Neighbourhood?.Name ?? "Mahalle bilgisi yok") </p>
+					<p> İlçe :    @(orderMarket.Address?.District?.Name ?? "İlçe bilgisi yok") </p>
+					<p> İl :      @(orderMarket.Address?.City?.Name ?? "Şehir bilgisi yok") </p>
 				}
 				else
 				{
-					@(Model.Select(x => x.OrderMarket.Address.AppUser.FullName).FirstOrDefault())
-					@(Model.Select(x => x.OrderMarket.Address.AppUser.PhoneNumber).FirstOrDefault())
-					@(Model.Select(x => x.OrderMarket.Address.AppUser.Email).FirstOrDefault())
-					@(Model.Select(x => x.OrderMarket.Address.City.Name).FirstOrDefault())
-					@(Model.Select(x => x.OrderMarket.Address.District.Name).FirstOrDefault())
-					@(Model.Select(x => x.OrderMarket.Address.Neighbourhood.Name).FirstOrDefault())
+					<p> Adres :   @(orderMarket?.AddressLine1 ?? "Adres bilgisi yok") </p>
+					<p> Mahalle : @(orderMarket?.Neighbourhood?.Name ?? "Mahalle bilgisi yok") </p>
+					<p> İlçe :    @(orderMarket?.District?.Name ?? "İlçe bilgisi yok") </p>
+					<p> İl :      @(orderMarket?.City?.Name ?? "Şehir bilgisi yok") </p>
 				}
-
 			</div>
+
 			<div class="col-md-6">
 				<b> Fatura Bilgileri </b> <br /> <hr />
 				<button type="button" class="btn btn-info btn-sm">Fatura Oluştur </button>
-				<button type="button" class="btn btn-success btn-sm">Kargo Qr Oluştur </button>
+				<button type="button" class="btn btn-success btn-sm">Kargo Qr Oluştur </button> 
+				<button type="button" class="btn btn-danger btn-sm"> İptal Et </button> 
 			</div>
 		</div>
 
 		<br />
-		<br />
+
 		<div class="table-responsive">
 			<table class="table dataTable" id="datatable_2">
 				<thead>
@@ -54,18 +56,18 @@
 						<th>Beden</th>
 						<th> Adet </th>
 						<th> Birim Fiyat </th>
-						<th scope="col"> Ara Toplam </th>
+						<th> Ara Toplam </th>
 					</tr>
 				</thead>
 				<tbody>
 					@foreach (var item in Model)
 					{
-						var firstImage = item.Product.ProductImages.Where(x => x.Showcase != false && x.ProductId == item.ProductId).FirstOrDefault();
+						var firstImage = item.Product.ProductImages.FirstOrDefault(x => x.Showcase.Value && x.ProductId == item.ProductId);
 						<tr>
 							<td>
 								@if (firstImage != null)
 								{
-									<img src="~/uploads/productimages/@firstImage.ImageUrl" width="35" height="35">
+									<img src="/uploads/productimages/@firstImage.ImageUrl" width="35" height="35">
 								}
 							</td>
 							<td> @item.Product.Name  </td>
@@ -81,5 +83,50 @@
 			</table>
 		</div>
 
+		@if (orderMarket.StoreId != null)
+		{
+			<hr />
+			<br />
+			<center> <h5>  Mağaza Stok Durumu</h5> </center>
+			<div class="table-responsive">
+				<table class="table dataTable" id="datatable_1">
+					<thead>
+						<tr>
+							<th>Ürün</th>
+							<th>Beden</th>
+							<th>Renk</th>
+							<th>Sipariş Edilen</th>
+							<th>Mağaza Stoku</th>
+							<th>Durum</th>
+						</tr>
+					</thead>
+					<tbody>
+						@foreach (var item in Model)
+						{
+							var stock = storeStockList?.FirstOrDefault(s => s.ProductId == item.ProductId && s.ProductVariantId == item.ProductVariantId);
+							int stockQuantity = stock?.Quantity ?? 0;
+
+							<tr>
+								<td>@item.Product.Name</td>
+								<td>@item.ProductVariant.Size </td>
+								<td>@item.ProductVariant.Color </td>
+								<td>@item.Quantity</td>
+								<td>@stockQuantity</td>
+								<td>
+									@if (stockQuantity >= item.Quantity)
+									{
+										<button class="btn btn-sm btn-success">Stokta Var</button>
+									}
+									else
+									{
+										<button class="btn btn-sm btn-danger">Yetersiz Stok</button>
+									}
+								</td>
+							</tr>
+						}
+					</tbody>
+				</table>
+			</div>
+		}
 	</div>
 </div>

@@ -85,7 +85,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
             var _findNotifi = await _DbContext.Notifications.FindAsync(notifId);
             _findNotifi.Status = true;
             await _DbContext.SaveChangesAsync();
-            if (_findType.Name == "Sipariş Tamamlandı" || _findType.Name == "Sipariş Reddedildi")
+            if (_findType.Name == "Sipariş Tamamlandı" || _findType.Name == "Sipariş Reddedildi" || _findType.Name == "Stok Ürün Siparişi")
             {
                 return Redirect("/Panel/Orders/DetailsById/" + _findNotifi.DataId);
             }
@@ -168,7 +168,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
 
 
 
-       
+
         [HttpGet]
         public IActionResult Deneme()
         {

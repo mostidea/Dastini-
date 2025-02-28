@@ -1,4 +1,5 @@
 ﻿@using Shift_System.Domain.Entities.Tables
+@using Shift_System.Shared.Helpers
 @model IEnumerable<OrderMarket>
 
 <div class="card shadow-lg rounded-4">
@@ -9,72 +10,98 @@
 	</div>
 
 	<center>
-		<h3> @ViewBag.CityName Mağazası Siparişleri </h3>
+		<h5> @ViewBag.CityName Mağazası Siparişleri </h5>
 	</center>
 
 	<div class="card-body">
-		<div class="table-responsive">
-			<table class="table dataTable" id="datatable_2">
-				<thead>
-					<tr>
-						<th class="border-top-0">Sipariş Numarası</th>
-						<th class="border-top-0">Oluşturulma Tarihi</th>
-						<th class="border-top-0">Şehir</th>
-						<th class="border-top-0">İlçe</th>
-						<th class="border-top-0">Mahalle</th>
-						<th class="border-top-0">Durum</th>
-						<th class="border-top-0">İşlemler</th>
-					</tr>
-				</thead>
-				<tbody>
-					@foreach (var item in Model)
-					{
-								<tr>
-									<td>@item.OrderNumber</td>
-									<td>@item.CreatedDate</td>
+
+		@if (Model != null && Model.Any())
+		{
+
+			<div class="table-responsive">
+				<table class="table dataTable" id="datatable_2">
+					<thead>
+						<tr>
+							<th class="border-top-0">Sipariş Numarası</th>
+							<th class="border-top-0">Sipariş Tarihi</th>
+							<th class="border-top-0">Şehir</th>
+							<th class="border-top-0">İlçe</th>
+							<th class="border-top-0">Mahalle</th>
+							<th class="border-top-0">Durum</th>
+							<th class="border-top-0">İşlemler</th>
+						</tr>
+					</thead>
+					<tbody>
+						@foreach (var item in Model)
+						{
+							<tr>
+								<td>@item.OrderNumber</td>
+								<td>@item.CreatedDate</td>
+
+								@if (item.AddressId != null && item.Address != null)
+								{
+									<td>@item.Address.City?.Name</td>
+									<td>@item.Address.District?.Name</td>
+									<td>@item.Address.Neighbourhood?.Name</td>
+								}
+								else
+								{
 									<td>@item.City?.Name</td>
 									<td>@item.District?.Name</td>
 									<td>@item.Neighbourhood?.Name</td>
-									<td>  <button class="btn btn-sm btn-warning"> @item.OperationType?.Name  </button>  </td>
-									<td>
-										<a href="/Panel/OrdersMarket/Detail/@item.Id" class="btn btn-sm btn-info">
-											<i class="fas fa-edit"></i> İşlemler
-										</a>
-									</td>
-								</tr>
-					}
-				</tbody>
-			</table>
-		</div>
+								}
 
-		<div id="pagination" class="text-center mt-3">
-			<nav>
-				<ul class="pagination justify-content-center flex-wrap">
+								<td>
+									<button class="btn btn-sm btn-warning">@item.OperationType?.Name</button>
+								</td>
+								<td>
+									<a href="/Panel/OrdersMarket/Detail/@item.Id" class="btn btn-sm btn-info">
+										<i class="fas fa-edit"></i> İşlemler
+									</a>
+								</td>
+							</tr>
+						}
+					</tbody>
 
-					@if (ViewBag.CurrentPage > 1)
-					{
-								<li class="page-item">
-									<a class="page-link" href="@Url.Action("Index", new { page = ViewBag.CurrentPage - 1 })">«</a>
-								</li>
-					}
+				</table>
+			</div>
 
-					@for (int i = 1; i <= ViewBag.TotalPages; i++)
-					{
-								<li class="page-item @(i == ViewBag.CurrentPage ? "bg-info text-white" : "")">
-									<a class="page-link @(i == ViewBag.CurrentPage ? "bg-info text-white" : "")"
-									   href="@Url.Action("Index", new { page = i })">@i</a>
-								</li>
-					}
+			<div id="pagination" class="text-center mt-3">
+				<nav>
+					<ul class="pagination justify-content-center flex-wrap">
 
-					@if (ViewBag.CurrentPage < ViewBag.TotalPages)
-					{
-								<li class="page-item">
-									<a class="page-link" href="@Url.Action("Index", new { page = ViewBag.CurrentPage + 1 })">»</a>
-								</li>
-					}
+						@if (ViewBag.CurrentPage > 1)
+						{
+							<li class="page-item">
+								<a class="page-link" href="@Url.Action("Index", new { page = ViewBag.CurrentPage - 1 })">«</a>
+							</li>
+						}
 
-				</ul>
-			</nav>
-		</div>
+						@for (int i = 1; i <= ViewBag.TotalPages; i++)
+						{
+							<li class="page-item @(i == ViewBag.CurrentPage ? "bg-info text-white" : "")">
+								<a class="page-link @(i == ViewBag.CurrentPage ? "bg-info text-white" : "")"
+								   href="@Url.Action("Index", new { page = i })">@i</a>
+							</li>
+						}
+
+						@if (ViewBag.CurrentPage < ViewBag.TotalPages)
+						{
+							<li class="page-item">
+								<a class="page-link" href="@Url.Action("Index", new { page = ViewBag.CurrentPage + 1 })">»</a>
+							</li>
+						}
+
+					</ul>
+				</nav>
+			</div>
+
+		}
+		else
+		{
+			<span class="badge bg-warning" style="font-size:medium"> @Messages.Data_Not_Found_TR  </span>
+		}
+
 	</div>
+
 </div>

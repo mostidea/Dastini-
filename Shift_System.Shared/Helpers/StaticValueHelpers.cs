@@ -124,10 +124,10 @@
         public const string Error500 = "Sunucu hatası (500)";
 
 
-
         public const string OrderWaitingOperationTypeId = "4A34AE67-9B15-4CB7-A477-08DD4054B2A4";
         public const string OrderRejectedOperationTypeId = "278A2E33-8BA7-465F-A478-08DD4054B2A1";
         public const string OrderCompletedOperationTypeId = "278A2E33-8BA7-465F-A478-08DD4054B2A4";
+        public const string NewStockOrderOperationTypeId = "69d9d78a-c71e-4ee7-a8f5-44325a7b792a";
 
 
         public const string TicketAnsweredOperationTypeId = "8E263287-E71B-4DAB-8C6D-D82CCE820B28";

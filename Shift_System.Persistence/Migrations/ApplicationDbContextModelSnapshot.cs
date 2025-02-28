@@ -987,6 +987,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<bool?>("IsDeleted")
                         .HasColumnType("bit");
 
+                    b.Property<bool?>("IsRejected")
+                        .HasColumnType("bit");
+
                     b.Property<double?>("Latitude")
                         .HasColumnType("float");
 
@@ -1009,6 +1012,9 @@ namespace Shift_System.Persistence.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("PostalCode")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("RejectedAnswer")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool?>("Status")

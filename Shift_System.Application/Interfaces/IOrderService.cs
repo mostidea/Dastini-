@@ -69,7 +69,7 @@ namespace Shift_System.Application.Interfaces
                 }
             }
 
-            _findOrder.OperationTypeId = Guid.Parse("278a2e33-8ba7-465f-a478-08dd4054b2a4");
+            _findOrder.OperationTypeId = Guid.Parse(StaticValueHelpers.OrderCompletedOperationTypeId);
 
             var storeOwnerId = await _unitOfWork.Repository<Store>().Entities
                 .Where(x => x.Id == _findOrder.StoreId)
@@ -83,7 +83,7 @@ namespace Shift_System.Application.Interfaces
                 Description = _MessageCompare,
                 AppUserId = Guid.Parse(storeOwnerId).ToString(),
                 DataId = _findOrder.Id,
-                OperationTypeId = Guid.Parse("278a2e33-8ba7-465f-a478-08dd4054b2a4"),
+                OperationTypeId = Guid.Parse(StaticValueHelpers.OrderWaitingOperationTypeId),
             };
 
             await _unitOfWork.Repository<Notification>().AddAsync(_notifiDto);
