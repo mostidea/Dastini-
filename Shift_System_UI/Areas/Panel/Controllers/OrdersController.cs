@@ -174,7 +174,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
                     .Where(x => x.Order.Id == id)
                     .Include(x => x.Order)
                         .ThenInclude(o => o.Store)
-                            .ThenInclude(s => s.City) // Store -> City tablosu eklendi
+                            .ThenInclude(s => s.City).ThenInclude(x=>x.Districts).ThenInclude(x=>x.Neighbourhoods) // Store -> City tablosu eklendi
                     .Include(x => x.Order)
                         .ThenInclude(o => o.Store)
                             .ThenInclude(s => s.AppUser) // Store -> AppUser tablosu eklendi
@@ -202,7 +202,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     .Where(x => x.Order.Id == id && x.Order.StoreId == _findStore.Id)
     .Include(x => x.Order)
         .ThenInclude(o => o.Store)
-            .ThenInclude(s => s.City) // Store -> City tablosu eklendi
+            .ThenInclude(s => s.City).ThenInclude(x => x.Districts).ThenInclude(x => x.Neighbourhoods) // Store -> City tablosu eklendi
     .Include(x => x.Order)
         .ThenInclude(o => o.Store)
             .ThenInclude(s => s.AppUser) // Store -> AppUser tablosu eklendi

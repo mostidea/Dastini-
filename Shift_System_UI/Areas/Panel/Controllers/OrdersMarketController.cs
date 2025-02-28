@@ -10,7 +10,6 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     public class OrdersMarketController : Controller
     {
         private readonly IUnitOfWork _UnitOfWork;
-        private const int PageSize = 250;
 
         public OrdersMarketController(IUnitOfWork unitOfWork)
         {
@@ -18,14 +17,10 @@ namespace Shift_System_UI.Areas.Panel.Controllers
         }
 
         [HttpGet]
-        public IActionResult Index(int page = 1)
+        public IActionResult Index(int page = 1, string searchOrderNumber = "", int pageSize = 250, string sortColumn = "CreatedDate", string sortOrder = "desc")
         {
             string _UserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            var _findStore = _UnitOfWork.Repository<Store>().Entities.FirstOrDefault(x => x.UserId == _UserId);
-
-            var _findCity = _UnitOfWork.Repository<City>().Entities
-                .Where(x => x.Id == _findStore.CityId).Select(x => x.Name).FirstOrDefault();
-            ViewBag.CityName = _findCity;
+            bool isSuperAdmin = User.IsInRole("SuperAdmin");
 
             var ordersQuery = _UnitOfWork.Repository<OrderMarket>().Entities
                 .Include(x => x.OperationType)
@@ -36,14 +31,49 @@ namespace Shift_System_UI.Areas.Panel.Controllers
                 .Include(x => x.District)
                 .Include(x => x.Neighbourhood)
                 .Include(x => x.OrderDetailMarkets).ThenInclude(x => x.Product)
-                .Where(x => x.StoreId == _findStore.Id)
-                .OrderByDescending(x => x.CreatedDate);
+                .AsQueryable();
 
+            if (!isSuperAdmin)
+            {
+                var _findStore = _UnitOfWork.Repository<Store>().Entities.FirstOrDefault(x => x.UserId == _UserId);
+                if (_findStore != null)
+                {
+                    ordersQuery = ordersQuery.Where(x => x.StoreId == _findStore.Id);
+                }
+            }
+
+            if (!string.IsNullOrWhiteSpace(searchOrderNumber))
+            {
+                ordersQuery = ordersQuery.Where(x => x.OrderNumber.Contains(searchOrderNumber));
+            }
+
+            List<string> validColumns = new List<string> { "OrderNumber", "CreatedDate" };
+            if (!validColumns.Contains(sortColumn))
+            {
+                sortColumn = "CreatedDate";
+            }
+
+            ordersQuery = sortOrder == "asc"
+                ? ordersQuery.OrderBy(x => EF.Property<object>(x, sortColumn))
+                : ordersQuery.OrderByDescending(x => EF.Property<object>(x, sortColumn));
+
+            // 📌 **Önce toplam kayıt sayısını al**
             int totalItems = ordersQuery.Count();
-            var orders = ordersQuery.Skip((page - 1) * PageSize).Take(PageSize).ToList();
+            int totalPages = (int)Math.Ceiling((double)totalItems / pageSize);
+
+            // 📌 **Hatalı `page` değerlerini düzelt**
+            if (page < 1) page = 1; // Negatif veya 0 olmamalı
+            if (totalPages == 0) totalPages = 1; // Eğer hiç kayıt yoksa sayfa en az 1 olmalı
+            if (page > totalPages) page = totalPages; // Sayfa sayısını aşmasını önle
+
+            var orders = ordersQuery.Skip((page - 1) * pageSize).Take(pageSize).ToList();
 
             ViewBag.CurrentPage = page;
-            ViewBag.TotalPages = (int)Math.Ceiling((double)totalItems / PageSize);
+            ViewBag.TotalPages = totalPages;
+            ViewBag.SearchOrderNumber = searchOrderNumber;
+            ViewBag.PageSize = pageSize;
+            ViewBag.SortColumn = sortColumn;
+            ViewBag.SortOrder = sortOrder;
 
             return View(orders);
         }

@@ -36,13 +36,13 @@
 
 		<div class="row col-md-12">
 			<div class="col-md-6">
-				@* <div class="card-sub">  <b> 	Detaylar </b>  </div> *@
+				@*  <div class="card-sub">   <b> 	Detaylar </b>  </div>  *@
 				<b> Fatura Bilgileri </b> <br />
 				Bayi Adı : @(Model.Select(x => x.Order.Store.Name).FirstOrDefault())  <br />
 				Ad Soyad : @(Model.Select(x => x.Order.Store.AppUser.FullName).FirstOrDefault())  <br />
-				İl : @(Model.Select(x => x.Order.Store.City.Name).FirstOrDefault())  <br />
-				İlçe : <br />
-				Adres : @(Model.Select(x => x.Order.Store.Address).FirstOrDefault())   <br />
+				Adres : @(Model.Select(x => x.Order.Store.Address).FirstOrDefault())
+				@(Model.Select(x => x.Order.Store.District.Name).FirstOrDefault()) , @(Model.Select(x => x.Order.Store.City.Name).FirstOrDefault())   <br />
+				Mahalle : @(Model.Select(x => x.Order.Store.Neighbourhood.Name).FirstOrDefault())  <br />
 				Vergi Numarası : @(Model.Select(x => x.Order.Store.TaxNumber).FirstOrDefault())   <br />
 				Vergi Dairesi :  @(Model.Select(x => x.Order.Store.TaxOffice).FirstOrDefault()) <br />
 			</div>
