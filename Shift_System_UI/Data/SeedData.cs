@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Persistence.Contexts;
 using System.Text.Json;
@@ -14,13 +15,24 @@ namespace Shift_System_UI.Data
             await dbContext.Database.MigrateAsync();
 
             // **Kategorileri kontrol et, eksikse ekle**
+            if (!dbContext.Stores.Any())
+            {
+                dbContext.Stores.AddRange(new[]
+                {
+                    new Store {  Name = "Elektronik" },
+                    new Store { Name = "Giyim" },
+                    new Store { Name = "Ev & Yaşam" }
+                });
+            }
+
+            // **Kategorileri kontrol et, eksikse ekle**
             if (!dbContext.Categories.Any())
             {
                 dbContext.Categories.AddRange(new[]
                 {
-                    new Category { Id = Guid.NewGuid(), Name = "Elektronik", CreatedDate = DateTime.Now },
-                    new Category { Id = Guid.NewGuid(), Name = "Giyim", CreatedDate = DateTime.Now },
-                    new Category { Id = Guid.NewGuid(), Name = "Ev & Yaşam", CreatedDate = DateTime.Now }
+                    new Category { Name = "Elektronik" },
+                    new Category {  Name = "Giyim" },
+                    new Category {  Name = "Ev & Yaşam" }
                 });
             }
 
@@ -63,7 +75,7 @@ namespace Shift_System_UI.Data
 
             // 📌 JSON Deserializasyonu
             var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
-            var provinces = JsonSerializer.Deserialize<List<ProvinceData>>(jsonData, options);
+            var provinces = JsonSerializer.Deserialize<List<ProvinceDataModel>>(jsonData, options);
 
             if (provinces == null || !provinces.Any()) return;
 
@@ -144,27 +156,11 @@ namespace Shift_System_UI.Data
         }
     }
 
-    // JSON Veri Modeli
-    public class ProvinceData
-    {
-        public string Name { get; set; }
-        public List<TownData> Towns { get; set; } = new();
-    }
 
-    public class TownData
-    {
-        public string Name { get; set; }
-        public List<DistrictData> Districts { get; set; } = new();
-    }
 
-    public class DistrictData
-    {
-        public string Name { get; set; }
-        public List<QuarterData> Quarters { get; set; } = new();
-    }
 
-    public class QuarterData
-    {
-        public string Name { get; set; }
-    }
+
+
+
+
 }

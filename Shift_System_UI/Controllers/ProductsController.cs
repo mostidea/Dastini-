@@ -1,14 +1,13 @@
-﻿using System.Security.Claims;
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Persistence.Contexts;
+using System.Security.Claims;
 
 namespace Shift_System_UI.Controllers
 {
-
     public class ProductsController : Controller
     {
         private readonly ApplicationDbContext _DbContext;
@@ -22,16 +21,10 @@ namespace Shift_System_UI.Controllers
         [HttpGet]
         public async Task<IActionResult> Index()
         {
-            // Filtre için kullanılacak ek listeler
             ViewBag.CatList = await _DbContext.SubCategories.Where(x => x.Status == true).ToListAsync();
             ViewBag.BrandList = await _DbContext.Brands.Where(x => x.Status == true).ToListAsync();
-            // İlk 9 ürün getirilir
-            var products = await _DbContext.Products
-                .Include(x => x.ProductImages)
-                .Include(x => x.ProductVariants)
-                .Take(50).OrderByDescending(x => x.CreatedDate)
-                .ToListAsync();
-
+            var products = await _DbContext.Products.Include(x => x.ProductImages)
+                .Include(x => x.ProductVariants).Take(50).OrderByDescending(x => x.CreatedDate).ToListAsync();
             return View(products);
         }
 
@@ -79,7 +72,6 @@ namespace Shift_System_UI.Controllers
             return View("Index", products);
         }
 
-
         [AllowAnonymous]
         [HttpGet]
         public async Task<IActionResult> SearchSuggestions(string searchTerm)
@@ -88,23 +80,17 @@ namespace Shift_System_UI.Controllers
             {
                 return Json(new { success = false, data = new List<object>() });
             }
-
-            var products = await _DbContext.Products
-        .Include(x => x.ProductImages)
-        .Where(p => p.Name.Contains(searchTerm) || p.ProductVariants.Any(v => v.Code.Contains(searchTerm)))
-        .Take(5)
-        .Select(p => new
-        {
-            Id = p.Id,
-            Name = p.Name,
-            ImageUrl = p.ProductImages.FirstOrDefault().ImageUrl ?? "default.jpg",
-            Price = (decimal?)p.ProductVariants.OrderBy(v => v.Price).FirstOrDefault().Price ?? 0m
-        })
-        .ToListAsync();
-
+            var products = await _DbContext.Products.Include(x => x.ProductImages)
+.Where(p => p.Name.Contains(searchTerm) || p.ProductVariants.Any(v => v.Code.Contains(searchTerm)))
+.Take(5).Select(p => new
+{
+    Id = p.Id,
+    Name = p.Name,
+    ImageUrl = p.ProductImages.FirstOrDefault().ImageUrl ?? "default.jpg",
+    Price = (decimal?)p.ProductVariants.OrderBy(v => v.Price).FirstOrDefault().Price ?? 0m
+}).ToListAsync();
             return Json(new { success = true, data = products });
         }
-
 
         [HttpGet]
         [AllowAnonymous]
@@ -138,20 +124,12 @@ namespace Shift_System_UI.Controllers
             return View(product);
         }
 
-
-
-
-        //Favori ürün işlemleri authorize gerekir.
         [HttpGet]
         public async Task<IActionResult> Favourites()
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            var favourites = await _DbContext.Favourites
-                .Where(x => x.UserId == userId)
-                .Include(x => x.ProductVariant)
-                    .ThenInclude(pv => pv.Product)
-                        .ThenInclude(p => p.ProductImages)
-                .ToListAsync();
+            var favourites = await _DbContext.Favourites.Where(x => x.UserId == userId).Include(x => x.ProductVariant)
+                    .ThenInclude(pv => pv.Product).ThenInclude(p => p.ProductImages).ToListAsync();
             return View(favourites);
         }
 

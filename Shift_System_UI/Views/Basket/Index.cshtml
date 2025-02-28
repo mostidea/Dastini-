@@ -28,143 +28,156 @@
 				</table>
 			</div>
 
-			<div class="row">
-				<!-- İndirim Kodu Alanı -->
-				<div class="col-lg-6 mb-30">
-					<div class="box-form-discount p-3 border rounded bg-light">
-						<div class="box-form-discount-inner d-flex">
-							<input class="form-control me-2" type="text" placeholder="Discount Code">
-							<button class="btn btn-apply">Apply</button>
-						</div>
-					</div>
-				</div>
+            <div class="row">
+                <!-- Ödeme, İndirim ve Adres Seçimi -->
+                <div class="col-12 mb-30">
+                    <div class="box-cart-total p-4 border rounded bg-light">
+                        <!-- İndirim Kodu ve Toplam Tutar -->
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="box-form-discount p-3 border rounded bg-white">
+                                    <div class="box-form-discount-inner d-flex">
+                                        <input class="form-control me-2" type="text" placeholder="Discount Code">
+                                        <button class="btn btn-apply">Apply</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-3 border rounded bg-white">
+                                    <div class="item-total d-flex justify-content-between">
+                                        <span class="font-sm">Subtotal</span>
+                                        <span class="font-md-bold" id="subtotal">₺0.00</span>
+                                    </div>
+                                    <div class="item-total d-flex justify-content-between">
+                                        <span class="font-sm">Tax (18%)</span>
+                                        <span class="font-md-bold" id="tax">₺0.00</span>
+                                    </div>
+                                    <div class="item-total d-flex justify-content-between border-0">
+                                        <span class="font-sm">Total</span>
+                                        <span class="font-xl-bold" id="total">₺0.00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
 
-				<!-- Ödeme ve Adres Seçimi -->
-				<div class="col-lg-6 mb-30">
-					<div class="box-cart-total p-4 border rounded bg-light">
-						<div class="item-total d-flex justify-content-between">
-							<span class="font-sm">Subtotal</span>
-							<span class="font-md-bold" id="subtotal">₺0.00</span>
-						</div>
-						<div class="item-total d-flex justify-content-between">
-							<span class="font-sm">Tax (18%)</span>
-							<span class="font-md-bold" id="tax">₺0.00</span>
-						</div>
-						<div class="item-total d-flex justify-content-between border-0">
-							<span class="font-sm">Total</span>
-							<span class="font-xl-bold" id="total">₺0.00</span>
-						</div>
+                        <!-- Adres Seçimi -->
+                        <div class="mt-4 p-3 border rounded bg-white">
+                            <h5 class="text-center font-lg-bold mb-3">Teslimat Adresini Seçiniz</h5>
 
-						<!-- Adres Seçimi Alanı -->
-						<div class="mt-4 p-3 border rounded bg-white">
-							<h5 class="text-center font-lg-bold mb-3">Teslimat Adresini Seçiniz</h5>
+                            @if (User.Identity.IsAuthenticated)
+                            {
+                                <select class="form-control" id="selectedAddress">
+                                    <option value="">Adres Seçiniz</option>
+                                    @foreach (var address in ViewBag.UserAddresses as List<Address>)
+                                    {
+                                        <option value="@address.Id">
+                                            @address.AddressLine1, @address.District.Name / @address.City.Name
+                                        </option>
+                                    }
+                                </select>
+                            }
+                            else
+                            {
+                                <small class="d-block text-center mb-2">Kayıtlı adreslerinizi görmek için giriş yapmalısınız</small>
 
-							@if (User.Identity.IsAuthenticated)
-							{
-								<select class="form-control" id="selectedAddress">
-									<option value="">Adres Seçiniz</option>
-									@foreach (var address in ViewBag.UserAddresses as List<Address>)
-									{
-										<option value="@address.Id">
-											@address.AddressLine1, @address.District.Name / @address.City.Name
-										</option>
-									}
-								</select>
-							}
-							else
-							{
-								<small class="d-block text-center mb-2">Kayıtlı adreslerinizi görmek için giriş yapmalısınız</small>
+                                <!-- Kullanıcı Bilgileri -->
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group mb-2">
+                                            <label for="firstName">Ad</label>
+                                            <input type="text" class="form-control" id="firstName" placeholder="Adınızı giriniz">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group mb-2">
+                                            <label for="lastName">Soyad</label>
+                                            <input type="text" class="form-control" id="lastName" placeholder="Soyadınızı giriniz">
+                                        </div>
+                                    </div>
+                                </div>
 
-								<!-- Kullanıcı Bilgileri -->
-								<div class="row">
-									<div class="col-md-6">
-										<div class="form-group mb-2">
-											<label for="firstName">Ad</label>
-											<input type="text" class="form-control" id="firstName" placeholder="Adınızı giriniz">
-										</div>
-									</div>
-									<div class="col-md-6">
-										<div class="form-group mb-2">
-											<label for="lastName">Soyad</label>
-											<input type="text" class="form-control" id="lastName" placeholder="Soyadınızı giriniz">
-										</div>
-									</div>
-								</div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group mb-2">
+                                            <label for="email">E-Posta</label>
+                                            <input type="email" class="form-control" id="email" placeholder="E-posta adresinizi giriniz">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group mb-2">
+                                            <label for="phone">Telefon</label>
+                                            <input type="tel" class="form-control" id="phone" placeholder="Telefon numaranızı giriniz">
+                                        </div>
+                                    </div>
+                                </div>
 
-								<div class="row">
-									<div class="col-md-6">
-										<div class="form-group mb-2">
-											<label for="email">E-Posta</label>
-											<input type="email" class="form-control" id="email" placeholder="E-posta adresinizi giriniz">
-										</div>
-									</div>
-									<div class="col-md-6">
-										<div class="form-group mb-2">
-											<label for="phone">Telefon</label>
-											<input type="tel" class="form-control" id="phone" placeholder="Telefon numaranızı giriniz">
-										</div>
-									</div>
-								</div>
+                                <!-- İl, İlçe, Mahalle - 3 Sütun Halinde -->
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="form-group mb-2">
+                                            <label for="city">Şehir</label>
+                                            <select class="form-control" id="city">
+                                                <option value="">Şehir Seçiniz</option>
+                                                @foreach (var city in ViewBag.CityList as List<City>)
+                                                {
+                                                    <option value="@city.Id">@city.Name</option>
+                                                }
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group mb-2">
+                                            <label for="district">İlçe</label>
+                                            <select class="form-control" id="district">
+                                                <option value="">Önce Şehir Seçiniz</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group mb-2">
+                                            <label for="neighbourhood">Mahalle</label>
+                                            <select class="form-control" id="neighbourhood">
+                                                <option value="">Önce İlçe Seçiniz</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
 
-								<!-- Manuel Adres Girişi -->
-								<div class="row">
-									<div class="col-md-6">
-										<div class="form-group mb-2">
-											<label for="city">Şehir</label>
-											<select class="form-control" id="city">
-												<option value="">Şehir Seçiniz</option>
-												@foreach (var city in ViewBag.CityList as List<City>)
-												{
-													<option value="@city.Id">@city.Name</option>
-												}
-											</select>
-										</div>
-										<div class="form-group mb-2">
-											<label for="district">İlçe</label>
-											<select class="form-control" id="district">
-												<option value="">Önce Şehir Seçiniz</option>
-											</select>
-										</div>
-									</div>
+                                <!-- Posta Kodu ve Adres -->
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group mb-2">
+                                            <label for="postalCode">Posta Kodu</label>
+                                            <input type="text" class="form-control" id="postalCode" placeholder="Örn: 34000">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group mb-2">
+                                            <label for="addressLine1">Adres Detay</label>
+                                            <input type="text" class="form-control" id="addressLine1" placeholder="Örn: Sokak, Bina No">
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
 
-									<div class="col-md-6">
-										<div class="form-group mb-2">
-											<label for="neighbourhood">Mahalle</label>
-											<select class="form-control" id="neighbourhood">
-												<option value="">Önce İlçe Seçiniz</option>
-											</select>
-										</div>
-										<div class="form-group mb-2">
-											<label for="postalCode">Posta Kodu</label>
-											<input type="text" class="form-control" id="postalCode" placeholder="Örn: 34000">
-										</div>
-									</div>
-								</div>
+                        <button class="btn btn-brand-1-xl-bold w-100 font-sm-bold mt-4" id="btnCheckout">
+                            Siparişi Onayla ve Ödeme Yap
+                        </button>
+                    </div>
+                </div>
 
-								<!-- Adres Satırı -->
-								<div class="form-group mt-3">
-									<label for="addressLine1">Adres Satırı 1</label>
-									<input type="text" class="form-control" id="addressLine1" placeholder="Örn: Sokak, Bina No">
-								</div>
-							}
-						</div>
+                <!-- Alışverişe Devam Et ve Sepeti Temizle -->
+                <div class="col-12 mt-3">
+                    <div class="d-flex justify-content-between">
+                        <a class="btn btn-brand-1-border-2" href="/Products/">
+                            Alışverişe Devam Et
+                        </a>
+                        <button class="btn btn-brand-1-bold" id="clear-basket">Sepeti Temizle</button>
+                    </div>
+                </div>
+            </div>
 
-						<button class="btn btn-brand-1-xl-bold w-100 font-sm-bold mt-4" id="btnCheckout">
-							Siparişi Onayla ve Ödeme Yap
-						</button>
-					</div>
-				</div>
-
-				<!-- Alışverişe Devam Et ve Sepeti Temizle -->
-				<div class="col-lg-12 mt-3">
-					<div class="d-flex justify-content-between">
-						<a class="btn btn-brand-1-border-2" href="/Products/">
-							Alışverişe Devam Et
-						</a>
-						<button class="btn btn-brand-1-bold" id="clear-basket">Sepeti Temizle</button>
-					</div>
-				</div>
-			</div>
 
 		</div>
 	</div>
