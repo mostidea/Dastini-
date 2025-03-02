@@ -95,16 +95,33 @@ namespace Shift_System_UI.Areas.Panel.Controllers
                 .Include(x => x.OrderMarket)
                 .Where(x => x.OrderMarketId == id)
                 .ToListAsync();
+
             var storeId = orderDetails.First().OrderMarket.StoreId;
 
-            List<ProductStockOfStore> stockList = new();
+            // Kullanıcının süper admin olup olmadığını kontrol et
+            bool isSuperAdmin = User.IsInRole("SuperAdmin");
+
+            List<ProductStockOfStore> storeStockList = new();
+            List<ProductVariant> productVariantStockList = new();
+
             if (storeId.HasValue)
             {
-                stockList = await _UnitOfWork.Repository<ProductStockOfStore>().Entities
+                // Mağaza stoklarını getir (Hem süper admin hem de mağaza sahibi için)
+                storeStockList = await _UnitOfWork.Repository<ProductStockOfStore>().Entities
                     .Where(x => x.StoreId == storeId).ToListAsync();
             }
 
-            ViewBag.StoreStockList = stockList;
+            if (isSuperAdmin)
+            {
+                // Süper admin ise tüm ürünlerin ana stok miktarlarını da getir
+                var productVariantIds = orderDetails.Select(x => x.ProductVariantId).Distinct();
+                productVariantStockList = await _UnitOfWork.Repository<ProductVariant>().Entities
+                    .Where(x => productVariantIds.Contains(x.Id)).ToListAsync();
+            }
+
+            ViewBag.StoreStockList = storeStockList;
+            ViewBag.MainStockList = isSuperAdmin ? productVariantStockList : null;
+
             return View(orderDetails);
         }
 
