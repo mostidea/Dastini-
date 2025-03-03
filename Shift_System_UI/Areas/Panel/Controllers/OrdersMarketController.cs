@@ -28,11 +28,8 @@ namespace Shift_System_UI.Areas.Panel.Controllers
                 .Include(x => x.OperationType)
                 .Include(x => x.Address).ThenInclude(a => a.City)
                 .Include(x => x.Address).ThenInclude(a => a.District)
-                .Include(x => x.Address).ThenInclude(a => a.Neighbourhood)
-                .Include(x => x.City)
-                .Include(x => x.District)
-                .Include(x => x.Neighbourhood)
-                .Include(x => x.OrderDetailMarkets).ThenInclude(x => x.Product)
+                .Include(x => x.Address).Include(x => x.City)
+                .Include(x => x.District).Include(x => x.OrderDetailMarkets).ThenInclude(x => x.Product)
                 .AsQueryable();
 
             if (!isSuperAdmin)

@@ -1,81 +1,115 @@
-﻿
+﻿@using Shift_System.Domain.Entities.Tables
+@model IEnumerable<Order>
+
 <div class="card shadow-lg rounded-4">
 	<div class="card-header d-flex justify-content-between align-items-center">
 		<h5 class="card-title mb-0">
-			<i class="fas fa-boxes"></i>
-			Ana Merkez Siparişleri
+			<i class="fas fa-boxes"></i> Ana Merkez Siparişleri
 		</h5>
 	</div>
 
 	<div class="card-body">
-
-		<!-- 📌 Toplam Kayıt Bilgisi (Üst Satır) -->
 		<div class="mb-2">
-			<span class="fw-bold text-dark">Toplam Kayıt: <span id="totalRecordsText" class="text-success fw-bold">4</span></span>
+			<span class="fw-bold text-dark">Toplam Kayıt: <span class="text-success fw-bold">@ViewBag.TotalItems</span></span>
 		</div>
+		<hr />
 
-		<!-- 📌 Filtreleme Alanı (Aynı Satırda 3 Eşit Parça) -->
-		<div class="row">
-			<!-- 🔍 Sipariş No Arama -->
-			<div class="col-md-4 d-flex align-items-center">
-				<label for="searchInput" class="me-2 fw-bold text-secondary">🔍 Sipariş No:</label>
-				<input type="text" id="searchInput" class="form-control form-control-sm" placeholder="Sipariş No giriniz..." style="flex: 1;">
-			</div>
 
-			<!-- 📅 Sipariş Filtresi -->
-			<div class="col-md-4 d-flex align-items-center">
-				<label for="dateFilter" class="me-2 fw-bold text-dark">📅 Sipariş Sıklığı:</label>
-				<select id="dateFilter" class="form-select form-select-sm" style="flex: 1;">
-					<option value="">Tümü</option>
-					<option value="daily">Günlük</option>
-					<option value="weekly">Haftalık</option>
-					<option value="monthly">Aylık</option>
-					<option value="3months">3 Ay</option>
-				</select>
-			</div>
+		<form method="get">
+			<div class="row mb-3 align-items-center">
+				<!-- Sipariş No Arama -->
+				<div class="col-md-4 d-flex align-items-center">
+					<label for="searchQuery" class="me-2 fw-bold text-dark">Sipariş No:</label>
+					<input type="text" id="searchQuery" name="searchQuery" class="form-control form-control-sm"
+						   placeholder="Sipariş No giriniz..." value="@ViewBag.SearchQuery" style="flex: 1;"
+						   onchange="this.form.submit()">
+				</div>
 
-			<!-- 📊 Kayıt Sayısı -->
-			<div class="col-md-4 d-flex align-items-center">
-				<label for="pageSize" class="me-2 fw-bold text-dark">📊 Listelenecek Kayıt Sayısı:</label>
-				<select id="pageSize" class="form-select form-select-sm" style="flex: 1;">
-					<option selected value="250">250</option>
-					<option value="500">500</option>
-					<option value="750">750</option>
-					<option value="1000">1000</option>
-					<option value="1250">1250</option>
-				</select>
+				<!-- Tarih Filtresi -->
+				<div class="col-md-4 d-flex align-items-center">
+					<label for="dateFilter" class="me-2 fw-bold text-dark">Sipariş Tarihi:</label>
+					<select id="dateFilter" name="dateFilter" class="form-select form-select-sm" style="flex: 1;"
+							onchange="this.form.submit()">
+						@foreach (var option in new List<string> { "", "daily", "weekly", "monthly", "3months" })
+						{
+							<option value="@option" selected="@(ViewBag.DateFilter == option ? "selected" : null)">
+								@(option == "" ? "Tümü" : option == "daily" ? "Günlük" :
+															option == "weekly" ? "Haftalık" : option == "monthly" ? "Aylık" : "3 Ay")
+							</option>
+						}
+					</select>
+				</div>
+
+				<!-- Sayfa Başına Kayıt Sayısı -->
+				<div class="col-md-4 d-flex align-items-center">
+					<label for="pageSize" class="me-2 fw-bold text-dark">Kayıt Sayısı:</label>
+					<select id="pageSize" name="pageSize" class="form-select form-select-sm" style="flex: 1;"
+							onchange="this.form.submit()">
+						@foreach (var size in new List<int> { 250, 500, 750, 1000 })
+						{
+							<option value="@size" selected="@(ViewBag.PageSize == size ? "selected" : null)">@size</option>
+						}
+					</select>
+				</div>
 			</div>
-		</div>
-	
-		<br />
-		<div class="table-responsive browser_users">
+		</form>
+
+
+		<div class="table-responsive mt-3">
 			<table class="table">
 				<thead class="table-light">
 					<tr>
-						<th class="sortable" data-column="OrderNumber">Sipariş No <span class="sort-icon"></span></th>
-						<th class="sortable" data-column="TotalPrice">Toplam Fiyat <span class="sort-icon"></span></th>
-						<th class="sortable" data-column="OperationTypeName">Durum <span class="sort-icon"></span></th>
-						<th class="sortable" data-column="CreatedDate">Tarih <span class="sort-icon"></span></th>
-						<th>Açıklama</th>
-						<th class="sortable" data-column="IsPaid">Ödeme <span class="sort-icon"></span></th>
+						<th>Sipariş No</th>
+						<th>Toplam Fiyat</th>
+						<th>Durum</th>
+						<th>Tarih</th>
+						<th>Ödeme</th>
 						<th>İşlemler</th>
 					</tr>
 				</thead>
-				<tbody id="orderTableBody">
-					<tr><td colspan="7" class="text-center">Lütfen bir filtre seçin.</td></tr>
+				<tbody>
+					@foreach (var item in Model)
+					{
+						<tr>
+							<td>@item.OrderNumber</td>
+							<td>₺@item.TotalPrice.ToString("F2")</td>
+							<td>@item.OperationType?.Name</td>
+							<td>@item.CreatedDate?.ToString("dd.MM.yyyy")</td>
+							<td>@(item.IsPaid ?? false ? "Tamamlandı" : "Beklemede")</td>
+							<td><a href="/Panel/Orders/DetailsById/@item.Id" class="btn btn-sm btn-info"><i class="fas fa-edit"></i> Detay</a></td>
+						</tr>
+					}
 				</tbody>
 			</table>
 		</div>
+
+		<!-- Pagination -->
 		<div id="pagination" class="text-center mt-3">
 			<nav>
 				<ul class="pagination justify-content-center flex-wrap">
+					@if (ViewBag.CurrentPage > 1)
+					{
+						<li class="page-item">
+							<a class="page-link" href="@Url.Action("Index", new { page = ViewBag.CurrentPage - 1, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, pageSize = ViewBag.PageSize, sortColumn = ViewBag.SortColumn, sortOrder = ViewBag.SortOrder })">«</a>
+						</li>
+					}
+
+					@for (int i = 1; i <= ViewBag.TotalPages; i++)
+					{
+						<li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+							<a class="page-link @(i == ViewBag.CurrentPage ? "bg-info text-white" : "")"
+							   href="@Url.Action("Index", new { page = i, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, pageSize = ViewBag.PageSize, sortColumn = ViewBag.SortColumn, sortOrder = ViewBag.SortOrder })">@i</a>
+						</li>
+					}
+
+					@if (ViewBag.CurrentPage < ViewBag.TotalPages)
+					{
+						<li class="page-item">
+							<a class="page-link" href="@Url.Action("Index", new { page = ViewBag.CurrentPage + 1, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, pageSize = ViewBag.PageSize, sortColumn = ViewBag.SortColumn, sortOrder = ViewBag.SortOrder })">»</a>
+						</li>
+					}
 				</ul>
 			</nav>
 		</div>
-
 	</div>
 </div>
-
-@section Scripts {
-	<script src="~/js/orders/index.js"></script>
-}
