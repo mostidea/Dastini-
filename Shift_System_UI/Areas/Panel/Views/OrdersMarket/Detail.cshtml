@@ -1,162 +1,252 @@
 ﻿@using Shift_System.Domain.Entities.Tables
 @using Shift_System.Shared.Helpers
 @model IEnumerable<OrderDetailMarket>
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<AppUser> SignInManager
+@inject UserManager<AppUser> UserManager
 
 @{
-    var orderMarket = Model.First().OrderMarket;
-    var storeStockList = ViewBag.StoreStockList as List<ProductStockOfStore>;
+	var user = await UserManager.GetUserAsync(User);
+	List<string> roles = new List<string>();
+	bool isSuperAdmin = false;
+	bool isDealer = false;
+	var orderMarket = Model.First().OrderMarket;
+	var storeStockList = ViewBag.StoreStockList as List<ProductStockOfStore>;
+	if (user != null)
+	{
+		roles = (await UserManager.GetRolesAsync(user)).ToList();
+		isDealer = roles.Contains("Dealer");
+		isSuperAdmin = roles.Contains("SuperAdmin");
+	}
 }
 
 <div class="card shadow-lg rounded-4">
-    <div class="card-header d-flex justify-content-between align-items-center">
-        <h5 class="card-title mb-0">
-            <i class="fas fa-boxes"></i>  Müşteri Sipariş Detayları - [@orderMarket.OrderNumber]
-        </h5>
-    </div>
-    <div class="card-body">
+	<div class="card-header d-flex justify-content-between align-items-center">
+		<h5 class="card-title mb-0">
+			<i class="fas fa-boxes"></i>  Müşteri Sipariş Detayları - [@orderMarket.OrderNumber]
+		</h5>
+	</div>
+	<div class="card-body">
 
-        <div class="row col-md-12">
-            <div class="col-md-6">
-                <b class=""> Alıcı Bilgileri </b> <br /> <hr />
+		<div class="d-flex justify-content-end">
+			<button class="btn btn-sm btn-secondary" onclick="printOrder()">
+				<i class="fas fa-print"></i> Siparişi Yazdır
+			</button>
+		</div>
+		<div class="row col-md-12">
+			<div class="col-md-6">
+				<b class=""> Alıcı Bilgileri </b> <br />  <hr />
 
-                @if (orderMarket?.AddressId != null && orderMarket?.Address != null)
-                {
-                    <p> Adres :   @(orderMarket.Address?.AddressLine1 ?? "Adres bilgisi yok") </p>
-                    <p> Mahalle : @(orderMarket.Address?.Neighbourhood?.Name ?? "Mahalle bilgisi yok") </p>
-                    <p> İlçe :    @(orderMarket.Address?.District?.Name ?? "İlçe bilgisi yok") </p>
-                    <p> İl :      @(orderMarket.Address?.City?.Name ?? "Şehir bilgisi yok") </p>
-                }
-                else
-                {
-                    <p> Adres :   @(orderMarket?.AddressLine1 ?? "Adres bilgisi yok") </p>
-                    <p> Mahalle : @(orderMarket?.Neighbourhood?.Name ?? "Mahalle bilgisi yok") </p>
-                    <p> İlçe :    @(orderMarket?.District?.Name ?? "İlçe bilgisi yok") </p>
-                    <p> İl :      @(orderMarket?.City?.Name ?? "Şehir bilgisi yok") </p>
-                }
-            </div>
+				@if (orderMarket?.AddressId != null && orderMarket?.Address != null)
+				{
+							<p> Ad Soyad : @orderMarket.Address?.AppUser.FullName  </p>
+					<p> Adres :   @orderMarket.Address?.AddressLine1 orderMarket.Address?.Neighbourhood?.Name  </p>
+					<p>  İlçe :  @orderMarket.Address?.District?.Name </p>
+					<p>  İl :  @orderMarket.Address?.City?.Name </p>
+				}
+				else
+				{
+								<p> Ad Soyad : @orderMarket?.FullName  </p>
+					<p> Adres :   @orderMarket?.AddressLine1 , @orderMarket?.Neighbourhood?.Name  </p>
+					<p> İlçe :  @orderMarket?.District?.Name  </p>
+					<p> İl :  @orderMarket?.City?.Name  </p>
+				}
+			</div>
 
-            <div class="col-md-6">
-                <b> Fatura Bilgileri </b> <br /> <hr />
-                <button type="button" class="btn btn-info btn-sm">Fatura Oluştur </button>
-                <button type="button" class="btn btn-success btn-sm">Kargo Qr Oluştur </button>
-                <button type="button" class="btn btn-danger btn-sm"> İptal Et </button>
-            </div>
-        </div>
+			<div class="col-md-6">
 
-        <br />
+				<b> Fatura Bilgileri </b> <br />  <hr />
+				@if (orderMarket?.AddressId != null)
+				{
+					<p>Ad Soyad : @orderMarket?.Address?.AppUser?.FullName</p>
+					<p>T.C No : 3443656867897687 </p>
+					<p>Mail Adres : @orderMarket?.Address?.AppUser?.Email</p>
+				}
+				else
+				{
+					<p>Ad Soyad : @orderMarket?.FullName</p>
+					<p>T.C No : 3443656867897687 </p>
+					<p>Mail Adres : @orderMarket?.Email</p>
+				}
+				<br />
+				@if (orderMarket?.IsRejected == true)
+				{
+					<p>Red Cevabı: @orderMarket?.RejectedAnswer</p>
+				}
+				<button type="button" class="btn btn-info btn-sm">Fatura Oluştur</button>
+				<button type="button" class="btn btn-success btn-sm">Kargo Qr Oluştur</button>
 
-        <div class="table-responsive">
-            <table class="table dataTable" id="datatable_1">
-                <thead>
-                    <tr>
-                        <th>Görsel</th>
-                        <th>Ürün Adı</th>
-                        <th>Ürün Kodu</th>
-                        <th>Renk</th>
-                        <th>Beden</th>
-                        <th> Adet </th>
-                        <th> Birim Fiyat </th>
-                        <th> Ara Toplam </th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var item in Model)
-                    {
-                        var firstImage = item.Product.ProductImages.FirstOrDefault(x => x.Showcase.Value && x.ProductId == item.ProductId);
-                        <tr>
-                            <td>
-                                @if (firstImage != null)
-                                {
-                                    <img src="/uploads/productimages/@firstImage.ImageUrl" width="35" height="35">
-                                }
-                            </td>
-                            <td> @item.Product.Name  </td>
-                            <td> @item.ProductVariant.Code </td>
-                            <td> @item.ProductVariant.Color </td>
-                            <td> @item.ProductVariant.Size </td>
-                            <td> @item.Quantity </td>
-                            <td>@(item.UnitPrice.HasValue ? item.UnitPrice.Value.ToString("C") : "0.00 ₺")</td>
-                            <td>@(item.UnitPrice.HasValue ? (item.UnitPrice.Value * item.Quantity).ToString("C") : "0.00 ₺")</td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
-        </div>
+				@if (isSuperAdmin)
+				{
+					<button type="button" class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#assignStoreModal">
+						Siparişi Mağazaya Ata
+					</button>
+				}
 
-        @if (User.IsInRole("SuperAdmin") && ViewBag.MainStockList != null)
-        {
-            <hr />
-            <br />
-            <center> <h5> Ana Stok Durumu</h5> </center>
-            <div class="table-responsive">
-                <table class="table dataTable" id="datatable_2">
-                    <thead>
-                        <tr>
-                            <th>Ürün</th>
-                            <th>Beden</th>
-                            <th>Renk</th>
-                            <th>Ana Stok Miktarı</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var item in ViewBag.MainStockList as List<ProductVariant>)
-                        {
-                            <tr>
-                                <td>@item.Product.Name</td>
-                                <td>@item.Size</td>
-                                <td>@item.Color</td>
-                                <td>@item.Stock</td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
-            </div>
-        }
+				<button type="button" class="btn btn-danger btn-sm">İptal Et</button>
+				<br /> <br />
+			</div>
+		</div>
 
-        @if (orderMarket.StoreId != null)
-        {
-            <hr />
-            <br />
-            <center> <h5>  Mağaza Stok Durumu</h5> </center>
-            <div class="table-responsive">
-                <table class="table dataTable" id="datatable_3">
-                    <thead>
-                        <tr>
-                            <th>Ürün</th>
-                            <th>Beden</th>
-                            <th>Renk</th>
-                            <th>Sipariş Edilen</th>
-                            <th>Mağaza Stoku</th>
-                            <th>Durum</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var item in Model)
-                        {
-                            var stock = storeStockList?.FirstOrDefault(s => s.ProductId == item.ProductId && s.ProductVariantId == item.ProductVariantId);
-                            int stockQuantity = stock?.Quantity ?? 0;
+		<div class="table-responsive">
+			<table class="table">
+				<thead class="table-light">
+					<tr>
+						<th>Görsel</th>
+						<th>Ürün Adı</th>
+						<th>Ürün Kodu</th>
+						<th>Renk</th>
+						<th>Beden</th>
+						<th> Adet </th>
+						<th> Birim Fiyat </th>
+						<th> Ara Toplam </th>
+					</tr>
+				</thead>
+				<tbody>
+					@foreach (var item in Model)
+					{
+						var firstImage = item.Product.ProductImages.FirstOrDefault(x => x.Showcase == true && x.ProductId == item.ProductId);
+						<tr>
+							<td>
+								@if (firstImage != null)
+								{
+									<img src="/uploads/productimages/@firstImage.ImageUrl" width="55" height="55">
+								}
+							</td>
+							<td> @item.Product.Name  </td>
+							<td> @item.ProductVariant.Code </td>
+							<td> @item.ProductVariant.Color </td>
+							<td> @item.ProductVariant.Size </td>
+							<td> @item.Quantity </td>
+							<td>@(item.UnitPrice.HasValue ? item.UnitPrice.Value.ToString("C") : "0.00 ₺")</td>
+							<td>@(item.UnitPrice.HasValue ? (item.UnitPrice.Value * item.Quantity).ToString("C") : "0.00 ₺")</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
 
-                            <tr>
-                                <td>@item.Product.Name</td>
-                                <td>@item.ProductVariant.Size </td>
-                                <td>@item.ProductVariant.Color </td>
-                                <td>@item.Quantity</td>
-                                <td>@stockQuantity</td>
-                                <td>
-                                    @if (stockQuantity >= item.Quantity)
-                                    {
-                                        <button class="btn btn-sm btn-success">Stokta Var</button>
-                                    }
-                                    else
-                                    {
-                                        <button class="btn btn-sm btn-danger">Yetersiz Stok</button>
-                                    }
-                                </td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
-            </div>
-        }
-    </div>
+		@if (User.IsInRole("SuperAdmin") && ViewBag.MainStockList != null)
+		{
+			<hr />
+			<center>	<h5> Ana Stok Durumu</h5>  </center>
+			<div class="table-responsive">
+				<table class="table dataTable" id="datatable_2">
+					<thead>
+						<tr>
+							<th>Ürün Adı </th>
+							<th>Beden</th>
+							<th>Renk</th>
+							<th>Stok Miktarı</th>
+						</tr>
+					</thead>
+					<tbody>
+						@foreach (var item in ViewBag.MainStockList as List<ProductVariant>)
+						{
+							<tr>
+								<td>@item.Product.Name</td>
+								<td>@item.Size</td>
+								<td>@item.Color</td>
+								<td>@item.Stock</td>
+							</tr>
+						}
+					</tbody>
+				</table>
+			</div>
+		}
+
+		@if (orderMarket.StoreId != null)
+		{
+			<center>  <h5>  @orderMarket?.Store.Name Mağazası Stok Durumu</h5>  </center>
+			<div class="table-responsive">
+				<table class="table dataTable" id="datatable_1">
+					<thead>
+						<tr>
+							<th>Ürün Adı</th>
+							<th>Beden</th>
+							<th>Renk</th>
+							<th>Sipariş Edilen</th>
+							<th>Mağaza Stoku</th>
+							<th>Durum</th>
+						</tr>
+					</thead>
+					<tbody>
+						@foreach (var item in Model)
+						{
+							var stock = storeStockList?.FirstOrDefault(s => s.ProductId == item.ProductId && s.ProductVariantId == item.ProductVariantId);
+							int stockQuantity = stock?.Quantity ?? 0;
+
+							<tr>
+								<td>@item.Product.Name</td>
+								<td>@item.ProductVariant.Size </td>
+								<td>@item.ProductVariant.Color </td>
+								<td>@item.Quantity</td>
+								<td>@stockQuantity</td>
+								<td>
+									@if (stockQuantity >= item.Quantity)
+									{
+										<button class="btn btn-sm btn-success">Stokta Var</button>
+									}
+									else
+									{
+										<button class="btn btn-sm btn-danger">Yetersiz Stok</button>
+									}
+								</td>
+							</tr>
+						}
+					</tbody>
+				</table>
+			</div>
+		}
+	</div>
 </div>
+
+<!-- Siparişi Mağazaya Ata Modalı -->
+<div class="modal fade" id="assignStoreModal" tabindex="-1" aria-labelledby="assignStoreModalLabel" aria-hidden="true">
+	<div class="modal-dialog modal-lg">
+		<!-- Büyük modal -->
+		<div class="modal-content">
+			<div class="modal-header bg-info text-white">
+				<h5 class="modal-title" id="assignStoreModalLabel">Siparişi Mağazaya Ata</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+			<div class="modal-body">
+				<input type="hidden" id="orderMarketId" value="@orderMarket.Id" />
+
+				<div class="table-responsive">
+					<table class="table dataTable" id="datatable_3">
+						<thead>
+							<tr>
+								<th>Mağaza Adı</th>
+								<th>Adres</th>
+								<th>Yetkili</th>
+								<th>İşlem</th>
+							</tr>
+						</thead>
+						<tbody>
+							@foreach (var store in ViewBag.Stores as List<Store>)
+							{
+								<tr>
+									<td>@store.Name</td>
+									<td>@store.Address</td>
+									<td>@store.AppUser.FullName</td>
+									<td>
+										<button class="btn btn-sm btn-info assignStoreBtn"
+												data-store-id="@store.Id">
+											<i class="fas fa-check-circle"></i> Ata
+										</button>
+									</td>
+								</tr>
+							}
+						</tbody>
+					</table>
+				</div>
+
+			</div>
+		</div>
+	</div>
+</div>
+
+@section Scripts {
+	<script src="~/js/ordersmarket/detail.js"></script>
+}

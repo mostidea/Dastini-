@@ -57,15 +57,6 @@ namespace Shift_System_UI.Areas.Panel.Controllers
             return Ok(new { succeeded = true, message = Messages.Updated_Success_TR });
         }
 
-
-
-
-
-
-
-
-
-
         //mağazam bayi anasayfa
         [HttpGet]
         [Authorize(Roles = "Dealer")]

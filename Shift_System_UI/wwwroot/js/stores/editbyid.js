@@ -1,7 +1,8 @@
-﻿$(document).ready(function () {
+﻿
+$(document).ready(function () {
     $("#updateStoreInfo").click(function () {
         let storeData = {
-            Id: "@Model.Id", // Mağaza ID
+            Id: $("#storeId").val(), // ✅ Model'den null gitmesini önlemek için input'tan alıyoruz
             Name: $("#storeName").val(),
             PostalCode: $("#postalCode").val(),
             TaxNumber: $("#taxNumber").val(),
@@ -24,7 +25,7 @@
                     icon: "success",
                     confirmButtonText: "Tamam"
                 }).then(() => {
-                    location.reload(); // ✅ Sayfa başarılı güncellemeden sonra yenileniyor
+                    location.reload(); // ✅ Güncelleme sonrası sayfayı yenile
                 });
             },
             error: function (xhr) {

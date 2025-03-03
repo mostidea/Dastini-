@@ -108,3 +108,8 @@ function rejectOrder(button) {
 		}
 	});
 }
+
+
+function printOrder() {
+	window.print();
+}

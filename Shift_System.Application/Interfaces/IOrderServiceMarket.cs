@@ -142,6 +142,7 @@ namespace Shift_System.Application.Interfaces
                 return (false, $"Sipariş kaydedilirken bir hata oluştu: {ex.Message}", null);
             }
 
+            _HttpContextAccessor.HttpContext.Session.Remove(BasketMarketSessionKey);
             return (true, isStockAvailable ? "Siparişiniz başarıyla oluşturuldu!" : "Siparişiniz yetersiz stok nedeniyle iptal edildi!", order.Id);
         }
 

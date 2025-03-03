@@ -1,7 +1,9 @@
 ﻿using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Shift_System.Application.Repositories;
+using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 
 namespace Shift_System_UI.Areas.Panel.Controllers
@@ -81,48 +83,73 @@ namespace Shift_System_UI.Areas.Panel.Controllers
         [HttpGet]
         public async Task<IActionResult> Detail(Guid id)
         {
-            var orderDetails = await _UnitOfWork.Repository<OrderDetailMarket>().Entities
-                .Include(x => x.OrderMarket).ThenInclude(x => x.Address)
-                    .ThenInclude(a => a.City)
-                .Include(x => x.OrderMarket).ThenInclude(x => x.Address)
-                    .ThenInclude(a => a.District)
-                .Include(x => x.OrderMarket).ThenInclude(x => x.Address)
-                    .ThenInclude(a => a.Neighbourhood)
-                .Include(x => x.OrderMarket).ThenInclude(x => x.City)
-                .Include(x => x.OrderMarket).ThenInclude(x => x.District)
-                .Include(x => x.OrderMarket).ThenInclude(x => x.Neighbourhood)
-                .Include(x => x.Product).ThenInclude(x => x.ProductVariants)
-                .Include(x => x.OrderMarket)
-                .Where(x => x.OrderMarketId == id)
-                .ToListAsync();
-
-            var storeId = orderDetails.First().OrderMarket.StoreId;
-
-            // Kullanıcının süper admin olup olmadığını kontrol et
+            ViewBag.Stores = await _UnitOfWork.Repository<Store>().Entities.Include(x => x.AppUser).ToListAsync();
+            string userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             bool isSuperAdmin = User.IsInRole("SuperAdmin");
-
-            List<ProductStockOfStore> storeStockList = new();
-            List<ProductVariant> productVariantStockList = new();
-
-            if (storeId.HasValue)
+            Guid? userStoreId = null;
+            if (!isSuperAdmin)
             {
-                // Mağaza stoklarını getir (Hem süper admin hem de mağaza sahibi için)
-                storeStockList = await _UnitOfWork.Repository<ProductStockOfStore>().Entities
-                    .Where(x => x.StoreId == storeId).ToListAsync();
+                var userStore = await _UnitOfWork.Repository<Store>().Entities
+                    .Where(s => s.UserId == userId)
+                    .Select(s => s.Id)
+                    .FirstOrDefaultAsync();
+                if (userStore == Guid.Empty)
+                {
+                    return new EmptyResult();
+                }
+                userStoreId = userStore;
             }
+            var orderDetails = await _UnitOfWork.Repository<OrderDetailMarket>().Entities
+      .Include(x => x.OrderMarket).ThenInclude(x => x.Address).ThenInclude(a => a.City)
+      .Include(x => x.OrderMarket).ThenInclude(x => x.Address).ThenInclude(a => a.District)
+      .Include(x => x.OrderMarket).ThenInclude(x => x.Address).ThenInclude(a => a.Neighbourhood)
+      .Include(x => x.OrderMarket).ThenInclude(x => x.City).Include(x => x.OrderMarket).ThenInclude(x => x.District)
+      .Include(x => x.OrderMarket).ThenInclude(x => x.Neighbourhood).Include(x => x.Product).ThenInclude(x => x.ProductVariants)
+      .Include(x => x.Product).ThenInclude(x => x.ProductImages).Include(x => x.OrderMarket).ThenInclude(x => x.AppUser)
+      .Include(x => x.OrderMarket).ThenInclude(x => x.Store).Include(x => x.OrderMarket).ThenInclude(x => x.OperationType)
+      .Where(x => x.OrderMarketId == id).ToListAsync();
 
-            if (isSuperAdmin)
+
+            if (!orderDetails.Any())
             {
-                // Süper admin ise tüm ürünlerin ana stok miktarlarını da getir
-                var productVariantIds = orderDetails.Select(x => x.ProductVariantId).Distinct();
-                productVariantStockList = await _UnitOfWork.Repository<ProductVariant>().Entities
-                    .Where(x => productVariantIds.Contains(x.Id)).ToListAsync();
+                return new EmptyResult(); // Hiçbir şey dönmüyor
             }
-
+            var orderMarket = orderDetails.First().OrderMarket;
+            // Eğer kullanıcı SuperAdmin değilse, siparişin StoreId'si ile karşılaştır
+            if (!isSuperAdmin && orderMarket.StoreId != userStoreId)
+            {
+                return new EmptyResult(); // Hiçbir şey dönmüyor
+            }
+            var storeStockList = orderMarket.StoreId.HasValue
+    ? await _UnitOfWork.Repository<ProductStockOfStore>().Entities
+        .Where(x => x.StoreId == orderMarket.StoreId).ToListAsync()
+    : new List<ProductStockOfStore>();
+            var productVariantStockList = isSuperAdmin
+    ? await _UnitOfWork.Repository<ProductVariant>().Entities
+        .Where(x => orderDetails.Select(d => d.ProductVariantId).Distinct().Contains(x.Id))
+        .ToListAsync()
+    : new List<ProductVariant>();
             ViewBag.StoreStockList = storeStockList;
             ViewBag.MainStockList = isSuperAdmin ? productVariantStockList : null;
-
             return View(orderDetails);
+        }
+
+        [Authorize(Roles = "SuperAdmin")]
+        [HttpPost]
+        public async Task<IActionResult> AssignStoreToOrderMarket([FromBody] AssignStoreModel model)
+        {
+            if (model == null || model.OrderMarketId == Guid.Empty || model.StoreId == Guid.Empty)
+            {
+                return BadRequest("Geçersiz veri.");
+            }
+            var orderMarket = await _UnitOfWork.Repository<OrderMarket>().Entities.FirstOrDefaultAsync(x => x.Id == model.OrderMarketId);
+            if (orderMarket == null)
+            {
+                return NotFound();
+            }
+            orderMarket.StoreId = model.StoreId;
+            await _UnitOfWork.Save(new CancellationToken());
+            return Ok(new { success = true, message = "Sipariş mağazaya başarıyla atandı." });
         }
 
     }

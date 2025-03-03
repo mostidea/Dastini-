@@ -34,10 +34,15 @@
 	</div>
 	<div class="card-body">
 
+		<div class="d-flex justify-content-end">
+			<button class="btn btn-sm btn-secondary" onclick="printOrder()">
+				<i class="fas fa-print"></i> Siparişi Yazdır
+			</button>
+		</div>
 		<div class="row col-md-12">
 			<div class="col-md-6">
 				@*  <div class="card-sub">   <b> 	Detaylar </b>  </div>  *@
-				<b> Fatura Bilgileri </b> <br />
+				<b> Fatura ve Adres Bilgileri </b> <br /> <hr />
 				Bayi Adı : @(Model.Select(x => x.Order.Store.Name).FirstOrDefault())  <br />
 				Ad Soyad : @(Model.Select(x => x.Order.Store.AppUser.FullName).FirstOrDefault())  <br />
 				Adres : @(Model.Select(x => x.Order.Store.Address).FirstOrDefault())
@@ -47,6 +52,7 @@
 				Vergi Dairesi :  @(Model.Select(x => x.Order.Store.TaxOffice).FirstOrDefault()) <br />
 			</div>
 			<div class="col-md-6">
+				<b> Sipariş Bilgileri </b> <br /> <hr />
 				Sipariş Tarihi : @Model.Select(x => x.Order.CreatedDate.Value.ToShortDateString()).FirstOrDefault()  <br />
 				Sipariş Notu : @Model.Select(x => x.Order.Description).FirstOrDefault()  <br />
 				<b> Toplam Tutar (KDV'siz) : </b>  @Model.Select(x => x.Order.TotalPriceVatFree.ToString("C")).FirstOrDefault()  <br />
@@ -111,7 +117,7 @@
 		<br />
 		<br />
 		<div class="table-responsive">
-			<table class="table dataTable" id="datatable_2">
+			<table class="table">
 				<thead class="table-light">
 					<tr>
 						<th>Görsel</th>
@@ -132,7 +138,7 @@
 							<td>
 								@if (firstImage != null)
 								{
-									<img src="~/uploads/productimages/@firstImage.ImageUrl" width="35" height="35">
+									<img src="~/uploads/productimages/@firstImage.ImageUrl" width="45" height="45">
 								}
 							</td>
 							<td> @item.Product.Name  </td>
