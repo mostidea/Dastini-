@@ -85,7 +85,6 @@ namespace Shift_System_UI.Areas.Panel.Controllers
             return Json(new { success = true });
         }
 
-
         [HttpPost]
         public async Task<IActionResult> ToggleSubCategoryStatus([FromBody] StatusUpdateModel model)
         {

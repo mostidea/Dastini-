@@ -2,7 +2,6 @@
 using System.Security.Claims;
 using Dapper;
 using MediatR;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -119,9 +118,6 @@ namespace Shift_System_UI.Areas.Panel.Controllers
             return Json(count);
         }
 
-
-
-
         [HttpGet]
         public async Task<IActionResult> GetCities()
         {
@@ -166,18 +162,11 @@ namespace Shift_System_UI.Areas.Panel.Controllers
             return View();
         }
 
-
-
-
         [HttpGet]
         public IActionResult Deneme()
         {
             return View();
         }
-
-
-
-
 
 
 
