@@ -100,5 +100,14 @@ namespace Shift_System_UI.Areas.Panel.Controllers
             HttpContext.Session.Remove(BasketSessionKey);
             return Json(new { success = true, message = "Sepet temizlendi." });
         }
+
+        [HttpGet]
+        public IActionResult GetBasketItemCount()
+        {
+            var basket = HttpContext.Session.GetObjectFromJson<List<BasketItem>>(BasketSessionKey) ?? new List<BasketItem>();
+            int itemCount = basket.Sum(item => item.Quantity); 
+            return Json(new { success = true, count = itemCount });
+        }
+
     }
 }

@@ -137,6 +137,9 @@ $(document).ready(function () {
         }
     });
 
+    // ✅ Sepet sayısını güncelleyen fonksiyon
+    updateBasketItemCount();
+
     // ✅ Bildirim sayısını güncelleyen fonksiyon
     function updateNotificationCount() {
         $.ajax({
@@ -191,6 +194,26 @@ $(document).ready(function () {
     connection.start().then(() => console.log("SignalR bağlantısı kuruldu."))
         .catch(err => console.error("SignalR bağlantı hatası:", err.toString()));
 });
+
+
+
+ 
+function updateBasketItemCount() {
+    $.ajax({
+        url: "/Panel/Basket/GetBasketItemCount",
+        type: "GET",
+        success: function (response) {
+            if (response.success) {
+                let basketItemCount = $("#basketItemCount");
+                if (response.count > 0) {
+                    basketItemCount.text(response.count).show();
+                } else {
+                    basketItemCount.hide();
+                }
+            }
+        }
+    });
+}
 
 
 

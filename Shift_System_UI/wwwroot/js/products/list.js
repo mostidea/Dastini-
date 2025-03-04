@@ -102,6 +102,7 @@
 
         $.post("/Panel/Basket/AddToBasket", { productId, productVariantId, size, color, productName, productCode, price, productImage }, function (response) {
             Swal.fire("Bilgi", response.message, "info");
+            updateBasketItemCount();
         });
     });
 
@@ -191,3 +192,25 @@
     });
 
 });
+
+
+
+
+
+function updateBasketItemCount() {
+    $.ajax({
+        url: "/Panel/Basket/GetBasketItemCount",
+        type: "GET",
+        success: function (response) {
+            if (response.success) {
+                let basketItemCount = $("#basketItemCount");
+                if (response.count > 0) {
+                    basketItemCount.text(response.count).show();
+                } else {
+                    basketItemCount.hide();
+                }
+            }
+        }
+    });
+}
+
