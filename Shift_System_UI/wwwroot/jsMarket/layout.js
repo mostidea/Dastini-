@@ -61,3 +61,33 @@ $("#logoutbtn").click(function () {
     });
 });
 
+
+
+$(document).ready(function () {
+    // 🔹 Sepet sayısını güncelleyen fonksiyon
+    function updateBasketCount() {
+        $.ajax({
+            url: "/Basket/GetBasketItemCount",
+            type: "GET",
+            success: function (response) {
+                if (response.success) {
+                    let basketCount = response.count;
+                    let basketBadge = $("#basketItemCount");
+
+                    if (basketCount > 0) {
+                        basketBadge.text(basketCount).show();
+                    } else {
+                        basketBadge.hide();
+                    }
+                }
+            },
+            error: function () {
+                console.error("Sepet sayısını alırken hata oluştu.");
+            }
+        });
+    }
+
+    // 🔹 Sayfa açıldığında sepet sayısını güncelle
+    updateBasketCount();
+
+});

@@ -44,20 +44,20 @@
 								<td>@item.Product.Name</td>
 								<td>@(variant?.Code ?? "Bilinmiyor")</td>  <!-- ✅ Doğru varyant kodu -->
 								<td>@item.Product.SubCategory.Name</td>
-								<td>@(variant?.Color ?? "Bilinmiyor")</td>  <!-- ✅ Doğru varyant rengi -->
+								<td>@(variant?.Color ?? "Bilinmiyor")</td>   <!-- ✅ Doğru varyant rengi -->
 								<td>@(variant?.Size ?? "Bilinmiyor")</td>  <!-- ✅ Doğru varyant bedeni -->
-								<td>
+								<td style="font-size:medium">
 									@if (item.Quantity < 15)
 									{
-										<button class="btn btn-sm btn-danger">@item.Quantity</button> <!-- 15'ten az -->
+										<span  class="badge bg-danger">@item.Quantity</span>  <!-- 15'ten az -->
 									}
 									else if (item.Quantity > 50)
 									{
-										<button class="btn btn-sm btn-info"> @item.Quantity </button> <!-- 50'den fazla -->
+										<span class="badge bg-info"> @item.Quantity </span>  <!-- 50'den fazla -->
 									}
 									else
 									{
-										<button class="btn btn-sm btn-warning">@item.Quantity</button> <!-- 15 ile 50 arasında -->
+										<span class="badge bg-warning">@item.Quantity</span>  <!-- 15 ile 50 arasında -->
 									}
 								</td>
 							</tr>

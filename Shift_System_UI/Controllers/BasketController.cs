@@ -164,5 +164,14 @@ namespace Shift_System_UI.Controllers
             return View(order);
         }
 
+
+        [HttpGet]
+        public IActionResult GetBasketItemCount()
+        {
+            var basket = HttpContext.Session.GetObjectFromJson<List<BasketItem>>(BasketMarketSessionKey) ?? new List<BasketItem>();
+            int itemCount = basket.Select(item => item.ProductVariantId ?? item.ProductId).Distinct().Count();
+            return Json(new { success = true, count = itemCount });
+        }
+
     }
 }

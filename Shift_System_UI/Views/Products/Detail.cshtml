@@ -219,9 +219,36 @@
 
 	<script type="text/javascript">
 
+			 
+
+
 				let selectedVariant = null;
 
 		$(document).ready(function () {
+
+				// 🔹 Sepet sayısını güncelleyen fonksiyon
+			function updateBasketCount() {
+				$.ajax({
+					url: "/Basket/GetBasketItemCount",
+					type: "GET",
+					success: function (response) {
+						if (response.success) {
+							let basketCount = response.count;
+							let basketBadge = $("#basketItemCount");
+
+							if (basketCount > 0) {
+								basketBadge.text(basketCount).show();
+							} else {
+								basketBadge.hide();
+							}
+						}
+					},
+					error: function () {
+						console.error("Sepet sayısını alırken hata oluştu.");
+					}
+				});
+			}
+
 			// Varyant seçimlerini yönet
 			$(".variant-option").on("click", function () {
 				$(".variant-option").removeClass("active");
@@ -300,6 +327,7 @@
 							// title: response.success ? "Başarılı!" : "Hata!",
 							text: response.message
 						});
+						updateBasketCount();
 					},
 					error: function () {
 						Swal.fire({

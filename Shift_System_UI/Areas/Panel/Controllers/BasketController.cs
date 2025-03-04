@@ -105,7 +105,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
         public IActionResult GetBasketItemCount()
         {
             var basket = HttpContext.Session.GetObjectFromJson<List<BasketItem>>(BasketSessionKey) ?? new List<BasketItem>();
-            int itemCount = basket.Sum(item => item.Quantity); 
+            int itemCount = basket.Select(item => item.ProductVariantId ?? item.ProductId).Distinct().Count();
             return Json(new { success = true, count = itemCount });
         }
 
