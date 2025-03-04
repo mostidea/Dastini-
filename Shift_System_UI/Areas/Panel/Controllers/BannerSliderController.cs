@@ -8,7 +8,7 @@ using Shift_System.Shared.Helpers;
 
 namespace Shift_System_UI.Areas.Panel.Controllers
 {
-	[Area("Panel")] // Bu satır çok önemli!
+    [Area("Panel")] // Bu satır çok önemli!
 	[Authorize(Roles = "SuperAdmin")]
 	public class BannerSliderController : Controller
 	{
@@ -60,7 +60,6 @@ namespace Shift_System_UI.Areas.Panel.Controllers
 			var _result = await _SliderService.DeleteBanner(id);
 			return Json(_result);
 		}
-
 
 		[HttpPost]
 		public async Task<IActionResult> AddBanner([FromForm] CreateBannerDto dto)

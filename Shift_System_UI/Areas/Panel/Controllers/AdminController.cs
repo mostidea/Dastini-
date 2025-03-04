@@ -60,8 +60,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
         {
             var superadmin = _userManager.GetUserAsync(User).Result?.UserName;
             var adminUsers = _userManager.GetUsersInRoleAsync("Admin").Result
-                .Select(u => new { u.Id, u.UserName }).Where(x => x.UserName != superadmin)
-                .ToList();
+                .Select(u => new { u.Id, u.UserName }).Where(x => x.UserName != superadmin).ToList();
             return Json(adminUsers);
         }
 
@@ -69,10 +68,8 @@ namespace Shift_System_UI.Areas.Panel.Controllers
         public JsonResult GetUsersWithoutCreatedBy()
         {
             var superadmin = _userManager.GetUserAsync(User).Result?.UserName;
-            var users = _DbContext.Users
-                .Where(u => u.CreatedBy == null && u.UserName != superadmin)
-                .Select(u => new { u.Id, u.UserName })
-                .ToList();
+            var users = _DbContext.Users.Where(u => u.CreatedBy == null && u.UserName != superadmin)
+                .Select(u => new { u.Id, u.UserName }).ToList();
             return Json(users);
         }
 
@@ -265,8 +262,6 @@ namespace Shift_System_UI.Areas.Panel.Controllers
             return Json(true);
         }
 
-
-
         [HttpGet]
         [Authorize(Roles = "SuperAdmin,UserAdmin")]
         public async Task<IActionResult> CreateUser()
@@ -311,8 +306,6 @@ namespace Shift_System_UI.Areas.Panel.Controllers
             return Json(new { success = result.Success, message = result.Message });
         }
 
-
-
         [HttpGet]
         public async Task<IActionResult> GetDistricts(Guid cityId)
         {
@@ -323,6 +316,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
 
             return Json(districts);
         }
+
         [HttpGet]
         public async Task<IActionResult> GetNeighbourhoods(Guid districtId)
         {
@@ -333,9 +327,6 @@ namespace Shift_System_UI.Areas.Panel.Controllers
 
             return Json(neighbourhoods);
         }
-
-
-
 
         [HttpPost]
         public async Task<IActionResult> ToggleUserStatus(Guid id, bool status)

@@ -11,6 +11,8 @@ namespace Shift_System.Application.Interfaces
     public interface IOrderServiceMarket
     {
         Task<(bool Success, string Message, Guid? OrderId)> AddOrder(Guid? addressId, Guid? cityId, Guid? districtId, Guid? neighbourhoodId, string? addressLine1, string? postalCode, string? fullname, string? email, string? phone);
+        Task<(List<OrderMarket> Orders, int TotalItems, int TotalPages, int CurrentPage)> GetOrdersAsync(int page, string searchOrderNumber, int pageSize, string sortColumn, string sortOrder);
+        Task<List<OrderDetailMarket>> GetOrderDetailsByIdAsync(Guid id);
     }
 
     public class OrderServiceMarket : IOrderServiceMarket
@@ -26,7 +28,6 @@ namespace Shift_System.Application.Interfaces
             _HttpContextAccessor = httpContextAccessor;
             _UnitOfWork = unitOfWork;
         }
-
 
         public async Task<(bool Success, string Message, Guid? OrderId)> AddOrder(Guid? addressId, Guid? cityId, Guid? districtId, Guid? neighbourhoodId, string? addressLine1, string? postalCode, string? fullname, string? email, string? phone)
         {
@@ -146,7 +147,6 @@ namespace Shift_System.Application.Interfaces
             return (true, isStockAvailable ? "Siparişiniz başarıyla oluşturuldu!" : "Siparişiniz yetersiz stok nedeniyle iptal edildi!", order.Id);
         }
 
-
         private async Task<Guid?> FindNearestStore(double? latitude, double? longitude)
         {
             if (latitude == null || longitude == null) return null;
@@ -187,5 +187,98 @@ namespace Shift_System.Application.Interfaces
             return orderNumber;
         }
 
+
+
+        public async Task<(List<OrderMarket> Orders, int TotalItems, int TotalPages, int CurrentPage)> GetOrdersAsync(int page, string searchOrderNumber, int pageSize, string sortColumn, string sortOrder)
+        {
+            string userId = _HttpContextAccessor.HttpContext.User.FindFirstValue(ClaimTypes.NameIdentifier);
+            bool isSuperAdmin = _HttpContextAccessor.HttpContext.User.IsInRole("SuperAdmin");
+
+            var ordersQuery = _UnitOfWork.Repository<OrderMarket>().Entities
+                .Include(x => x.OperationType)
+                .Include(x => x.Address).ThenInclude(a => a.City)
+                .Include(x => x.Address).ThenInclude(a => a.District)
+                .Include(x => x.City)
+                .Include(x => x.District)
+                .Include(x => x.OrderDetailMarkets).ThenInclude(x => x.Product)
+                .AsQueryable();
+
+            if (!isSuperAdmin)
+            {
+                var store = await _UnitOfWork.Repository<Store>().Entities.FirstOrDefaultAsync(x => x.UserId == userId);
+                if (store != null)
+                {
+                    ordersQuery = ordersQuery.Where(x => x.StoreId == store.Id);
+                }
+            }
+
+            if (!string.IsNullOrWhiteSpace(searchOrderNumber))
+            {
+                ordersQuery = ordersQuery.Where(x => x.OrderNumber.Contains(searchOrderNumber));
+            }
+
+            List<string> validColumns = new() { "OrderNumber", "CreatedDate" };
+            if (!validColumns.Contains(sortColumn))
+            {
+                sortColumn = "CreatedDate";
+            }
+
+            ordersQuery = sortOrder == "asc"
+                ? ordersQuery.OrderBy(x => EF.Property<object>(x, sortColumn))
+                : ordersQuery.OrderByDescending(x => EF.Property<object>(x, sortColumn));
+
+            int totalItems = await ordersQuery.CountAsync();
+            int totalPages = (int)Math.Ceiling((double)totalItems / pageSize);
+
+            if (page < 1) page = 1;
+            if (totalPages == 0) totalPages = 1;
+            if (page > totalPages) page = totalPages;
+
+            var orders = await ordersQuery.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
+
+            return (orders, totalItems, totalPages, page);
+        }
+
+        public async Task<List<OrderDetailMarket>> GetOrderDetailsByIdAsync(Guid id)
+        {
+            string userId = _HttpContextAccessor.HttpContext.User.FindFirstValue(ClaimTypes.NameIdentifier);
+            bool isSuperAdmin = _HttpContextAccessor.HttpContext.User.IsInRole("SuperAdmin");
+
+            var orderDetails = await _UnitOfWork.Repository<OrderDetailMarket>().Entities
+                .Include(x => x.OrderMarket).ThenInclude(x => x.Address).ThenInclude(a => a.City)
+                .Include(x => x.OrderMarket).ThenInclude(x => x.Address).ThenInclude(a => a.District)
+                .Include(x => x.OrderMarket).ThenInclude(x => x.Address).ThenInclude(a => a.Neighbourhood)
+                .Include(x => x.OrderMarket).ThenInclude(x => x.City)
+                .Include(x => x.OrderMarket).ThenInclude(x => x.District)
+                .Include(x => x.OrderMarket).ThenInclude(x => x.Neighbourhood)
+                .Include(x => x.Product).ThenInclude(x => x.ProductVariants)
+                .Include(x => x.Product).ThenInclude(x => x.ProductImages)
+                .Include(x => x.OrderMarket).ThenInclude(x => x.AppUser)
+                .Include(x => x.OrderMarket).ThenInclude(x => x.Store)
+                .Include(x => x.OrderMarket).ThenInclude(x => x.OperationType)
+                .Where(x => x.OrderMarketId == id)
+                .ToListAsync();
+
+            if (!orderDetails.Any())
+            {
+                return new List<OrderDetailMarket>();
+            }
+
+            var orderMarket = orderDetails.First().OrderMarket;
+            if (!isSuperAdmin)
+            {
+                var userStore = await _UnitOfWork.Repository<Store>().Entities
+                    .Where(s => s.UserId == userId)
+                    .Select(s => s.Id)
+                    .FirstOrDefaultAsync();
+
+                if (orderMarket.StoreId != userStore)
+                {
+                    return new List<OrderDetailMarket>();
+                }
+            }
+
+            return orderDetails;
+        }
     }
 }

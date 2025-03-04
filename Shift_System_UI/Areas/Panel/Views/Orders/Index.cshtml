@@ -93,9 +93,25 @@
 						<tr>
 							<td>@item.OrderNumber</td>
 							<td>₺@item.TotalPrice.ToString("F2")</td>
-							<td>@item.OperationType?.Name</td>
+							<td>
+								<button class="btn btn-sm
+        @(item.OperationType?.Name switch {
+            "Sipariş Reddedildi" => "btn-danger",
+            "Sipariş Tamamlandı" => "btn-success",
+            "Beklemede" => "btn-warning",
+            "Aktif" => "btn-primary",
+            "Stok Ürün Siparişi" => "btn-info",
+            _ => "btn-secondary"    })">
+									@item.OperationType?.Name
+								</button>
+							</td>
 							<td>@item.CreatedDate?.ToString("dd.MM.yyyy")</td>
-							<td>@(item.IsPaid ?? false ? "Tamamlandı" : "Beklemede")</td>
+							<td>
+								<button class="btn btn-sm
+        @(item.IsPaid == true ? "btn-success" : "btn-warning")">
+									@(item.IsPaid == true ? "Tamamlandı" : "Beklemede")
+								</button>
+							</td>
 							<td>
 								<a href="/Panel/Orders/DetailsById/@item.Id" class="btn btn-sm btn-info">
 									<i class="fas fa-edit"></i> Detay
