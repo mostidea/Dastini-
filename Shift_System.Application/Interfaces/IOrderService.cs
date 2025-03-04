@@ -100,7 +100,7 @@ namespace Shift_System.Application.Interfaces
                 Description = _MessageCompare,
                 AppUserId = Guid.Parse(storeOwnerId).ToString(),
                 DataId = _findOrder.Id,
-                OperationTypeId = Guid.Parse(StaticValueHelpers.OrderWaitingOperationTypeId),
+                OperationTypeId = Guid.Parse(StaticValueHelpers.NewStockOrderOperationTypeId),
             };
 
             await _unitOfWork.Repository<Notification>().AddAsync(_notifiDto);
