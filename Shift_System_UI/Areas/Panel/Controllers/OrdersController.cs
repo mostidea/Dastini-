@@ -33,9 +33,10 @@ namespace Shift_System_UI.Areas.Panel.Controllers
 
 
 
+
         [Authorize(Roles = "SuperAdmin,OrdersAdmin,Dealer")]
         [HttpGet]
-        public IActionResult Index(string dateFilter = "", int page = 1, string searchQuery = "", int pageSize = 250, string sortColumn = "CreatedDate", string sortOrder = "desc")
+        public async Task<IActionResult> Index(string dateFilter = "", int page = 1, string searchQuery = "", int pageSize = 250, string sortColumn = "CreatedDate", string sortOrder = "desc")
         {
             string userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             bool isSuperAdmin = User.IsInRole("SuperAdmin");
@@ -72,24 +73,34 @@ namespace Shift_System_UI.Areas.Panel.Controllers
                 _ => ordersQuery
             };
 
-            List<string> validColumns = new() { "OrderNumber", "TotalPrice", "OperationTypeName", "CreatedDate", "IsPaid" };
-            if (!validColumns.Contains(sortColumn))
+            // Sıralama için geçerli sütunlar
+            Dictionary<string, Expression<Func<Order, object>>> sortingColumns = new()
+    {
+        { "OrderNumber", o => o.OrderNumber },
+        { "TotalPrice", o => o.TotalPrice },
+        { "OperationTypeName", o => o.OperationType.Name },
+        { "CreatedDate", o => o.CreatedDate },
+        { "IsPaid", o => o.IsPaid }
+    };
+
+            if (!sortingColumns.ContainsKey(sortColumn))
             {
                 sortColumn = "CreatedDate";
             }
 
+            // Sıralama işlemi
             ordersQuery = sortOrder.ToLower() == "asc"
-                ? ordersQuery.OrderBy(o => EF.Property<object>(o, sortColumn))
-                : ordersQuery.OrderByDescending(o => EF.Property<object>(o, sortColumn));
+                ? ordersQuery.OrderBy(sortingColumns[sortColumn])
+                : ordersQuery.OrderByDescending(sortingColumns[sortColumn]);
 
-            int totalItems = ordersQuery.Count();
+            int totalItems = await ordersQuery.CountAsync();
             int totalPages = (int)Math.Ceiling((double)totalItems / pageSize);
 
             if (page < 1) page = 1;
             if (totalPages == 0) totalPages = 1;
             if (page > totalPages) page = totalPages;
 
-            var orders = ordersQuery.Skip((page - 1) * pageSize).Take(pageSize).ToList();
+            var orders = await ordersQuery.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
 
             ViewBag.CurrentPage = page;
             ViewBag.TotalPages = totalPages;

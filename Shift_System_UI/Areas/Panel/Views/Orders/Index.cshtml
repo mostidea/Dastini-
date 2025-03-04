@@ -59,11 +59,31 @@
 			<table class="table">
 				<thead class="table-light">
 					<tr>
-						<th>Sipariş No</th>
-						<th>Toplam Fiyat</th>
-						<th>Durum</th>
-						<th>Tarih</th>
-						<th>Ödeme</th>
+						<th>
+							<a href="@Url.Action("Index", new { page = ViewBag.CurrentPage, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, pageSize = ViewBag.PageSize, sortColumn = "OrderNumber", sortOrder = ViewBag.SortColumn == "OrderNumber" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
+								Sipariş No @(ViewBag.SortColumn == "OrderNumber" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
+							</a>
+						</th>
+						<th>
+							<a href="@Url.Action("Index", new { page = ViewBag.CurrentPage, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, pageSize = ViewBag.PageSize, sortColumn = "TotalPrice", sortOrder = ViewBag.SortColumn == "TotalPrice" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
+								Toplam Fiyat @(ViewBag.SortColumn == "TotalPrice" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
+							</a>
+						</th>
+						<th>
+							<a href="@Url.Action("Index", new { page = ViewBag.CurrentPage, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, pageSize = ViewBag.PageSize, sortColumn = "OperationTypeName", sortOrder = ViewBag.SortColumn == "OperationTypeName" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
+								Durum @(ViewBag.SortColumn == "OperationTypeName" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
+							</a>
+						</th>
+						<th>
+							<a href="@Url.Action("Index", new { page = ViewBag.CurrentPage, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, pageSize = ViewBag.PageSize, sortColumn = "CreatedDate", sortOrder = ViewBag.SortColumn == "CreatedDate" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
+								Tarih @(ViewBag.SortColumn == "CreatedDate" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
+							</a>
+						</th>
+						<th>
+							<a href="@Url.Action("Index", new { page = ViewBag.CurrentPage, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, pageSize = ViewBag.PageSize, sortColumn = "IsPaid", sortOrder = ViewBag.SortColumn == "IsPaid" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
+								Ödeme @(ViewBag.SortColumn == "IsPaid" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
+							</a>
+						</th>
 						<th>İşlemler</th>
 					</tr>
 				</thead>
@@ -76,12 +96,18 @@
 							<td>@item.OperationType?.Name</td>
 							<td>@item.CreatedDate?.ToString("dd.MM.yyyy")</td>
 							<td>@(item.IsPaid ?? false ? "Tamamlandı" : "Beklemede")</td>
-							<td><a href="/Panel/Orders/DetailsById/@item.Id" class="btn btn-sm btn-info"><i class="fas fa-edit"></i> Detay</a></td>
+							<td>
+								<a href="/Panel/Orders/DetailsById/@item.Id" class="btn btn-sm btn-info">
+									<i class="fas fa-edit"></i> Detay
+								</a>
+							</td>
 						</tr>
 					}
 				</tbody>
 			</table>
 		</div>
+
+
 
 		<!-- Pagination -->
 		<div id="pagination" class="text-center mt-3">

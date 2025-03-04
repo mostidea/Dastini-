@@ -49,8 +49,16 @@
 				<table class="table">
 					<thead class="table-light">
 						<tr>
-							<th><a href="@Url.Action("Index", new { page = ViewBag.CurrentPage, searchOrderNumber = ViewBag.SearchOrderNumber, pageSize = ViewBag.PageSize, sortColumn = "OrderNumber", sortOrder = ViewBag.SortOrder == "asc" ? "desc" : "asc" })">Sipariş Numarası</a></th>
-							<th><a href="@Url.Action("Index", new { page = ViewBag.CurrentPage, searchOrderNumber = ViewBag.SearchOrderNumber, pageSize = ViewBag.PageSize, sortColumn = "CreatedDate", sortOrder = ViewBag.SortOrder == "asc" ? "desc" : "asc" })">Sipariş Tarihi</a></th>
+							<th>
+								<a href="@Url.Action("Index", new { page = ViewBag.CurrentPage, searchOrderNumber = ViewBag.SearchOrderNumber, pageSize = ViewBag.PageSize, sortColumn = "OrderNumber", sortOrder = ViewBag.SortColumn == "OrderNumber" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
+									Sipariş Numarası @(ViewBag.SortColumn == "OrderNumber" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
+								</a>
+							</th>
+							<th>
+								<a href="@Url.Action("Index", new { page = ViewBag.CurrentPage, searchOrderNumber = ViewBag.SearchOrderNumber, pageSize = ViewBag.PageSize, sortColumn = "CreatedDate", sortOrder = ViewBag.SortColumn == "CreatedDate" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
+									Sipariş Tarihi @(ViewBag.SortColumn == "CreatedDate" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
+								</a>
+							</th>
 							<th>Şehir</th>
 							<th>İlçe</th>
 							<th>Tutar</th>
@@ -74,7 +82,7 @@
 									<td>@item.City?.Name</td>
 									<td>@item.District?.Name</td>
 								}
-								<td>@item.TotalPrice.ToString("C") </td>
+								<td>@item.TotalPrice.ToString("C")</td>
 								<td>
 									<button class="btn btn-sm btn-warning">@item.OperationType?.Name</button>
 								</td>
