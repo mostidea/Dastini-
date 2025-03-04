@@ -26,7 +26,6 @@
 							<th>Periyot</th>
 							<th>Durum</th>
 							<th>Kayıt Tarihi</th>
-							<th>İşlemler</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -44,18 +43,8 @@
 									@formattedDuration
 								</td>
 								<td>@item.ModulePackage.Period  </td>
-								<td>  <button class="btn btn-sm btn-info"> @item.OperationType.Name  </button>  </td>
-								<td>  <button class="btn btn-sm btn-info"> @item.CreatedDate </button>  </td>
-								<td>
-									<div class="justify-content-between">
-										<button class="btn btn-sm btn-primary">
-											<i class="fas fa-plus"></i> Uzat
-										</button>
-										<button class="btn btn-sm btn-danger">
-											<i class="fas fa-minus-circle"></i> İptal
-										</button>
-									</div>
-								</td>
+								<td>  <span style="font-size:smaller" class="badge bg-info"> @item.OperationType.Name  </span>  </td>
+								<td>  <span style="font-size:smaller" class="badge bg-info"> @item.CreatedDate </span>  </td>
 							</tr>
 						}
 					</tbody>
