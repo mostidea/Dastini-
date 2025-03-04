@@ -14,7 +14,6 @@
 		</div>
 		<hr />
 
-
 		<form method="get">
 			<div class="row mb-3 align-items-center">
 				<!-- Sipariş No Arama -->
@@ -94,23 +93,21 @@
 							<td>@item.OrderNumber</td>
 							<td>₺@item.TotalPrice.ToString("F2")</td>
 							<td>
-								<button class="btn btn-sm
-        @(item.OperationType?.Name switch {
-            "Sipariş Reddedildi" => "btn-danger",
-            "Sipariş Tamamlandı" => "btn-success",
-            "Beklemede" => "btn-warning",
-            "Aktif" => "btn-primary",
-            "Stok Ürün Siparişi" => "btn-info",
-            _ => "btn-secondary"    })">
+								<span style="font-size:smaller" class="badge @(item.OperationType?.Name switch {
+            "Sipariş Reddedildi" => "bg-danger",
+            "Sipariş Tamamlandı" => "bg-success",
+            "Beklemede" => "bg-warning",
+            "Aktif" => "bg-primary",
+            "Stok Ürün Siparişi" => "bg-info",
+            _ => "bg-secondary"    })">
 									@item.OperationType?.Name
-								</button>
+								</span>
 							</td>
 							<td>@item.CreatedDate?.ToString("dd.MM.yyyy")</td>
 							<td>
-								<button class="btn btn-sm
-        @(item.IsPaid == true ? "btn-success" : "btn-warning")">
+								<span style="font-size:smaller" class="badge @(item.IsPaid == true ? "bg-success" : "bg-warning")">
 									@(item.IsPaid == true ? "Tamamlandı" : "Beklemede")
-								</button>
+								</span>
 							</td>
 							<td>
 								<a href="/Panel/Orders/DetailsById/@item.Id" class="btn btn-sm btn-info">
@@ -122,8 +119,6 @@
 				</tbody>
 			</table>
 		</div>
-
-
 
 		<!-- Pagination -->
 		<div id="pagination" class="text-center mt-3">

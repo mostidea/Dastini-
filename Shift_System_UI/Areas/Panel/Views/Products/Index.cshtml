@@ -107,10 +107,10 @@
 											int totalStock = product.ProductVariants.Sum(x => x.Stock ?? 0);
 										}
 
-										<button class="btn btn-sm
-                            @(totalStock < 15 ? "btn-danger" : totalStock >= 15 && totalStock <= 50 ? "btn-warning" :   "btn-success")">
-											@(totalStock < 15 ? "Kritik Stok" : totalStock >= 15 && totalStock <= 50 ? "Normal" : "İyi")
-										</button>
+										<span style="font-size:smaller" class="badge @(totalStock < 15 ? "bg-danger" : totalStock >= 15 && 
+totalStock <= 50 ? "bg-warning" :   "bg-success")">
+											@(totalStock < 15 ? "Kritik" : totalStock >= 15 && totalStock <= 50 ? "Normal" : "İyi")
+										</span>
 									</td>
 
 									<td>

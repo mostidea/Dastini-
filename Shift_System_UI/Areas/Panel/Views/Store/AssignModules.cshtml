@@ -20,12 +20,12 @@
 						<select class="form-control form-control-sm" name="moduleId">
 							@foreach (var module in ViewBag.AvailableModules)
 							{
-										<option value="@module.Id">@module.Name</option>
+								<option value="@module.Id">@module.Name</option>
 							}
 						</select>
 					</div>
 
-										<div class="mb-3">
+					<div class="mb-3">
 						<label class="form-label">Süre (Gün)</label>
 						<input type="number" class="form-control form-control-sm" name="duration" min="1" required>
 					</div>
@@ -50,19 +50,35 @@
 	</div>
 
 	<div class="card-body">
+
 		<div class="row">
 			<div class="col-auto">
 				<button class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#assignModuleModal">
-					<i class="fas fa-plus"></i> Yeni Modül Ata
+					<i class="fas fa-plus"></i> Modül Ata
 				</button>
 			</div>
 		</div>
-	</div>
+		<br />
 
-	<div class="card-body">
-		<p><strong>Mağaza Adı:</strong> @ViewBag.StoreName</p>
-		<p><strong>Şehir:</strong> @ViewBag.StoreCity</p>
-		<p><strong>İlçe:</strong> @ViewBag.StoreDistrict</p>
+		<!-- Mağaza Bilgileri Tablosu -->
+		<div class="table-responsive">
+			<table class="table table-bordered">
+				<thead class="table-light">
+					<tr>
+						<th>Mağaza Adı</th>
+						<th>Şehir</th>
+						<th>İlçe</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>@ViewBag.StoreName</td>
+						<td>@ViewBag.StoreCity</td>
+						<td>@ViewBag.StoreDistrict</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
 
 		<div class="table-responsive">
 			<table class="table">
@@ -92,66 +108,47 @@
 
 						var statusClass = item.OperationType?.Name switch
 						{
-							"Sipariş Tamamlandı" => "btn-success",
-							"Aktif" => "btn-info",
-							"Pasif" => "btn-danger",
-							"Beklemede" => "btn-warning",
-							"Sipariş Reddedildi" => "btn-danger",
-							_ => "btn-secondary"
+							"Sipariş Tamamlandı" => "bg-success",
+							"Aktif" => "bg-info",
+							"Pasif" => "bg-danger",
+							"Beklemede" => "bg-warning",
+							"Sipariş Reddedildi" => "bg-danger",
+							_ => "bg-secondary"
 						};
 
-								<tr>
-									<td>@item.ModulePackage.Name</td>
-									<td>@item.StartDate.ToString("dd.MM.yyyy HH:mm")</td>
-									<td>@item.EndDate.ToString("dd.MM.yyyy HH:mm")</td>
-									<td>
-										<span class="btn btn-sm @(remainingTime.TotalSeconds > 0 ? "btn-warning" : "btn-danger")">
+						<tr>
+							<td>@item.ModulePackage.Name</td>
+							<td>@item.StartDate.ToString("dd.MM.yyyy HH:mm")</td>
+							<td>@item.EndDate.ToString("dd.MM.yyyy HH:mm")</td>
+							<td>
+								<span style="font-size:smaller" class="badge  @(remainingTime.TotalSeconds > 0 ? "bg-warning" : "bg-danger")">
 									@formattedRemainingTime
-										</span>
-									</td>
-							@* 	<td>
-								@if (!string.IsNullOrEmpty(item.Description))
-								{
-									var truncatedDescription = item.Description.Length > 25
-									? item.Description.Substring(0, 25) + "..."
-									: item.Description;
-																		<span>@truncatedDescription</span>
-									@if (item.Description.Length > 25)
-									{
-										<button class="btn btn-sm btn-secondary"
-												onclick="showFullDescription('@Html.Raw(HttpUtility.JavaScriptStringEncode(item.Description))')">
-											Devamını Oku
-										</button>
-									}
-								}
-							</td> *@
-											<td>@item.LicenceKey</td>
-									<td>
-										<button class="btn btn-sm @statusClass">@item.OperationType?.Name</button>
-									</td>
-									<td>
-
-										<button class="btn btn-sm btn-primary" onclick="extendModule('@item.Id')">
-											<i class="fas fa-clock"></i> Süre Uzat
-										</button>
+								</span>
+							</td>
+							<td>@item.LicenceKey</td>
+							<td>
+								<span style="font-size:smaller" class="badge @statusClass">@item.OperationType?.Name</span>
+							</td>
+							<td>
+								<button class="btn btn-sm btn-primary" onclick="extendModule('@item.Id')">
+									<i class="fas fa-clock"></i> Süre Uzat
+								</button>
 								@if (item.EndDate > DateTime.Now)
 								{
-													<button class="btn btn-sm btn-danger" onclick="stopModule('@item.Id')">
-														<i class="fas fa-ban"></i> Durdur
-													</button>
+									<button class="btn btn-sm btn-danger" onclick="stopModule('@item.Id')">
+										<i class="fas fa-ban"></i> Durdur
+									</button>
 								}
-
-									</td>
-								</tr>
+							</td>
+						</tr>
 					}
 				</tbody>
-
 			</table>
 		</div>
+
 	</div>
 </div>
 
-
 @section Scripts {
-			<script src="~/js/stores/assign.js"></script>
+	<script src="~/js/stores/assign.js"></script>
 }

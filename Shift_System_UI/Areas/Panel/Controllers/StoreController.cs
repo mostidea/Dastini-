@@ -76,14 +76,14 @@ namespace Shift_System_UI.Areas.Panel.Controllers
 
         [HttpPost]
         [Authorize(Roles = "SuperAdmin,StoreAdmin")]
-        public async Task<IActionResult> ExtendModule(Guid moduleId)
+        public async Task<IActionResult> ExtendModule(Guid moduleId, int duration)
         {
             var module = await _DbContext.ModuleOfStores.FindAsync(moduleId);
             if (module == null) return NotFound();
-            module.EndDate = module.EndDate.AddDays(30);
+            module.EndDate = module.EndDate.AddDays(duration); // 🔹 Kullanıcının girdiği süre kadar uzat
             module.OperationTypeId = Guid.Parse(StaticValueHelpers.ExtendModuleOperationTypeId);
             await _DbContext.SaveChangesAsync();
-            return Json(new { success = true, message = "Modül süresi uzatıldı." });
+            return Json(new { success = true, message = $"Modül süresi {duration} gün uzatıldı." });
         }
 
         [HttpPost]

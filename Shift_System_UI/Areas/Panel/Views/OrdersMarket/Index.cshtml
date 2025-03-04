@@ -84,16 +84,12 @@
 								}
 								<td>@item.TotalPrice.ToString("C")</td>
 								<td>
-									<button class="btn btn-sm
-        @(item.OperationType?.Name switch {
-            "Sipariş Reddedildi" => "btn-danger",
-            "Sipariş Tamamlandı" => "btn-success",
-            "Beklemede" => "btn-warning",
-            "Aktif" => "btn-primary",
-            "Stok Ürün Siparişi" => "btn-info",
-            _ => "btn-secondary"    })">
+									<span style="font-size:smaller" class="badge @(item.OperationType?.Name switch {
+            "Sipariş Reddedildi" => "bg-danger",  "Sipariş Tamamlandı" => "bg-success",
+            "Beklemede" => "bg-warning",    "Aktif" => "bg-primary",
+            "Stok Ürün Siparişi" => "bg-info",  _ => "bg-secondary"    })">
 										@item.OperationType?.Name
-									</button>
+									</span>
 								</td>
 								<td>
 									<a href="/Panel/OrdersMarket/Detail/@item.Id" class="btn btn-sm btn-info">

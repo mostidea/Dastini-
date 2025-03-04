@@ -26,21 +26,33 @@
         });
     });
 
-    // Modül Süresi Uzatma
+    // Modül Süresi Uzatma (Kullanıcıdan Gün Alarak)
     window.extendModule = function (moduleId) {
         Swal.fire({
             title: "Modül Süresini Uzat",
-            text: "Bu modülün süresini 30 gün uzatmak istediğinize emin misiniz?",
-            icon: "warning",
+            text: "Kaç gün uzatmak istiyorsunuz?",
+            icon: "question",
+            input: "number",
+            inputAttributes: {
+                min: 1,
+                step: 1
+            },
             showCancelButton: true,
             confirmButtonText: "Evet, uzat",
-            cancelButtonText: "İptal"
+            cancelButtonText: "İptal",
+            inputValidator: (value) => {
+                if (!value || value < 1) {
+                    return "Lütfen geçerli bir gün sayısı girin!";
+                }
+            }
         }).then((result) => {
             if (result.isConfirmed) {
+                let duration = result.value; // Kullanıcının girdiği gün sayısı
+
                 $.ajax({
                     type: "POST",
                     url: "/Panel/Store/ExtendModule",
-                    data: { moduleId: moduleId },
+                    data: { moduleId: moduleId, duration: duration },
                     success: function (response) {
                         if (response.success) {
                             Swal.fire("Başarılı!", response.message, "success").then(() => {

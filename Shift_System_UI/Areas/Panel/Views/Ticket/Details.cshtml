@@ -28,9 +28,9 @@
 					<tr>
 						<th>Durum</th>
 						<td colspan="3">
-							<button class="btn btn-sm @(Model.UserApproved ? "btn-success" : "btn-warning")">
+							<span style="font-size:smaller" class="badge @(Model.UserApproved ? "bg-success" : "bg-warning")">
 								@(Model.UserApproved ? "Kapandı" : "Açık")
-							</button>
+							</span>
 						</td>
 					</tr>
 					<tr>
