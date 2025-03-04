@@ -134,6 +134,8 @@
         public const string NewTicketOperationTypeId = "443C06C8-B35A-4078-8380-B808256263AC";
         public const string CloseTicketOperationTypeId = "89DBD569-4806-47A1-837B-88E741BC2338";
 
+        public const string ExtendModuleOperationTypeId = "4b697d6f-56b5-4293-65eb-08dd4766adc6";
+        public const string StopModuleOperationTypeId = "02a85b97-44bf-468e-a851-cc25491f0b08";
 
     }
 }

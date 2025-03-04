@@ -1,9 +1,9 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using System.Text.Json;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Persistence.Contexts;
-using System.Text.Json;
 
 namespace Shift_System_UI.Data
 {
@@ -14,45 +14,52 @@ namespace Shift_System_UI.Data
             // 📌 Eğer veritabanı yoksa oluştur
             await dbContext.Database.MigrateAsync();
 
-            // **Kategorileri kontrol et, eksikse ekle**
-            if (!dbContext.Stores.Any())
+            // 📌 ModulePackages kontrolü ve eklenmesi
+            if (!dbContext.ModulePackages.Any())
             {
-                dbContext.Stores.AddRange(new[]
+                dbContext.ModulePackages.AddRange(new[]
                 {
-                    new Store {  Name = "Elektronik" },
-                    new Store { Name = "Giyim" },
-                    new Store { Name = "Ev & Yaşam" }
-                });
+            new ModulePackage { Name = "Barkod" },
+            new ModulePackage { Name = "Fatura" },
+            new ModulePackage { Name = "Kargo" }
+        });
+
+                await dbContext.SaveChangesAsync(); // 📌 Kaydetmeyi unutma!
             }
 
-            // **Kategorileri kontrol et, eksikse ekle**
+            // 📌 Kategorileri kontrol et ve ekle
             if (!dbContext.Categories.Any())
             {
                 dbContext.Categories.AddRange(new[]
                 {
-                    new Category { Name = "Elektronik" },
-                    new Category {  Name = "Giyim" },
-                    new Category {  Name = "Ev & Yaşam" }
-                });
+            new Category { Name = "Elektronik" },
+            new Category { Name = "Giyim" },
+            new Category { Name = "Ev & Yaşam" }
+        });
+
+                await dbContext.SaveChangesAsync();
             }
 
+            // 📌 OperationTypes kontrolü ve eklenmesi
             if (!dbContext.OperationTypes.Any())
             {
                 dbContext.OperationTypes.AddRange(new[]
                 {
-                    new OperationType { Id = Guid.Parse("278A2E33-8BA7-465F-A478-08DD4054B2A4"), Name = "Sipariş Tamamlandı" },
-                    new OperationType { Id = Guid.Parse("4A34AE67-9B15-4CB7-A477-08DD4054B2A4"), Name = "Beklemede" },
-                    new OperationType { Id = Guid.Parse("278A2E33-8BA7-465F-A478-08DD4054B2A1"), Name = "Sipariş Reddedildi" },
-                    new OperationType { Id = Guid.Parse("89dbd569-4806-47a1-837b-88e741bc2338"), Name = "Talep Kapandı" },
-                    new OperationType { Id = Guid.Parse("443c06c8-b35a-4078-8380-b808256263ac"), Name = "Yeni Talep" },
-                    new OperationType { Id = Guid.Parse("8e263287-e71b-4dab-8c6d-d82cce820b28"), Name = "Talep Yanıtlandı" },
-                    new OperationType { Id = Guid.Parse("4b697d6f-56b5-4293-65eb-08dd4766adc6"), Name = "Aktif" },
-                    new OperationType { Id = Guid.Parse("02a85b97-44bf-468e-a851-cc25491f0b08"), Name = "Pasif" },
-                    new OperationType { Id = Guid.Parse("69d9d78a-c71e-4ee7-a8f5-44325a7b792a"), Name = "Stok Ürün Siparişi" }
-                });
+            new OperationType { Id = Guid.Parse("278A2E33-8BA7-465F-A478-08DD4054B2A4"), Name = "Sipariş Tamamlandı" },
+            new OperationType { Id = Guid.Parse("4A34AE67-9B15-4CB7-A477-08DD4054B2A4"), Name = "Beklemede" },
+            new OperationType { Id = Guid.Parse("278A2E33-8BA7-465F-A478-08DD4054B2A1"), Name = "Sipariş Reddedildi" },
+            new OperationType { Id = Guid.Parse("89dbd569-4806-47a1-837b-88e741bc2338"), Name = "Talep Kapandı" },
+            new OperationType { Id = Guid.Parse("443c06c8-b35a-4078-8380-b808256263ac"), Name = "Yeni Talep" },
+            new OperationType { Id = Guid.Parse("8e263287-e71b-4dab-8c6d-d82cce820b28"), Name = "Talep Yanıtlandı" },
+            new OperationType { Id = Guid.Parse("4b697d6f-56b5-4293-65eb-08dd4766adc6"), Name = "Aktif" },
+            new OperationType { Id = Guid.Parse("02a85b97-44bf-468e-a851-cc25491f0b08"), Name = "Pasif" },
+            new OperationType { Id = Guid.Parse("69d9d78a-c71e-4ee7-a8f5-44325a7b792a"), Name = "Stok Ürün Siparişi" }
+        });
+
+                await dbContext.SaveChangesAsync();
             }
 
-            // **Admin rolü kontrol et, eksikse ekle**
+            // 📌 Admin rolü eklenmesi
             if (!dbContext.Roles.Any(x => x.Name == "Admin"))
             {
                 dbContext.Roles.Add(new IdentityRole
@@ -61,9 +68,11 @@ namespace Shift_System_UI.Data
                     Name = "Admin",
                     NormalizedName = "ADMIN"
                 });
+
+                await dbContext.SaveChangesAsync();
             }
 
-            // **Eğer şehirler zaten eklenmişse işlemi sonlandır**
+            // 📌 Şehirler kontrolü (Eğer zaten ekliyse işlemi durdur)
             if (dbContext.Cities.Any()) return;
 
             // 📌 JSON Dosyasının yolu
@@ -72,8 +81,6 @@ namespace Shift_System_UI.Data
 
             // 📌 JSON dosyasını oku
             var jsonData = await File.ReadAllTextAsync(jsonPath);
-
-            // 📌 JSON Deserializasyonu
             var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
             var provinces = JsonSerializer.Deserialize<List<ProvinceDataModel>>(jsonData, options);
 
@@ -84,20 +91,13 @@ namespace Shift_System_UI.Data
             {
                 if (string.IsNullOrWhiteSpace(province.Name)) continue;
 
-                // Şehir zaten var mı kontrol et
+                // 📌 Şehir zaten var mı kontrol et
                 var existingCity = await dbContext.Cities.FirstOrDefaultAsync(c => c.Name == province.Name);
                 if (existingCity != null) continue;
 
-                var city = new City
-                {
-                    Id = Guid.NewGuid(),
-                    Name = province.Name,
-                    Lat = null,  // JSON içinde varsa kullanılabilir
-                    Long = null
-                };
-
+                var city = new City { Id = Guid.NewGuid(), Name = province.Name, Lat = null, Long = null };
                 await dbContext.Cities.AddAsync(city);
-                await dbContext.SaveChangesAsync();
+                await dbContext.SaveChangesAsync(); // 📌 Kaydet
 
                 if (province.Towns != null)
                 {
@@ -105,20 +105,13 @@ namespace Shift_System_UI.Data
                     {
                         if (string.IsNullOrWhiteSpace(town.Name)) continue;
 
-                        // İlçe zaten var mı kontrol et
                         var existingDistrict = await dbContext.Districts
                             .FirstOrDefaultAsync(d => d.Name == town.Name && d.CityId == city.Id);
                         if (existingDistrict != null) continue;
 
-                        var district = new District
-                        {
-                            Id = Guid.NewGuid(),
-                            Name = town.Name, // **İlçe burada ekleniyor**
-                            CityId = city.Id
-                        };
-
+                        var district = new District { Id = Guid.NewGuid(), Name = town.Name, CityId = city.Id };
                         await dbContext.Districts.AddAsync(district);
-                        await dbContext.SaveChangesAsync();
+                        await dbContext.SaveChangesAsync(); // 📌 Kaydet
 
                         if (town.Districts != null)
                         {
@@ -130,18 +123,11 @@ namespace Shift_System_UI.Data
                                     {
                                         if (string.IsNullOrWhiteSpace(quarter.Name)) continue;
 
-                                        // Mahalle zaten var mı kontrol et
                                         var existingNeighbourhood = await dbContext.Neighbourhoods
                                             .FirstOrDefaultAsync(n => n.Name == quarter.Name && n.DistrictId == district.Id);
                                         if (existingNeighbourhood != null) continue;
 
-                                        var neighbourhood = new Neighbourhood
-                                        {
-                                            Id = Guid.NewGuid(),
-                                            Name = quarter.Name, // **Mahalle burada ekleniyor**
-                                            DistrictId = district.Id
-                                        };
-
+                                        var neighbourhood = new Neighbourhood { Id = Guid.NewGuid(), Name = quarter.Name, DistrictId = district.Id };
                                         await dbContext.Neighbourhoods.AddAsync(neighbourhood);
                                     }
                                 }
@@ -151,16 +137,9 @@ namespace Shift_System_UI.Data
                 }
             }
 
-            // 📌 Değişiklikleri kaydet
+            // 📌 Tüm değişiklikleri kaydet
             await dbContext.SaveChangesAsync();
         }
+
     }
-
-
-
-
-
-
-
-
 }

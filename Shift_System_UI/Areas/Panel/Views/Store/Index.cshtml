@@ -24,11 +24,9 @@
 							<th>Mağaza Adı</th>
 							<th>Yetkili</th>
 							<th>Vergi Dairesi</th>
-							<th>Vergi Numarası</th>
-							<th>Posta Kodu</th>
 							<th>Telefon</th>
 							<th>Şehir</th>
-
+							<th>Modül</th>
 							<th>İşlemler</th>
 						</tr>
 					</thead>
@@ -39,10 +37,13 @@
 								<td>@store.Name</td>
 								<td>@store.AppUser.FullName</td>
 								<td>@store.TaxOffice</td>
-								<td>@store.TaxNumber</td>
-								<td>@store.PostalCode</td>
 								<td>@store.PhoneNumber</td>
 								<td>@store.City.Name</td>
+								<td>
+									<a href="/Panel/Store/AssignModules/@store.Id" class="btn btn-sm btn-secondary">
+										<i class="fas fa-project-diagram"></i> Modül Ata
+									</a>
+								</td>
 								<td>
 									<a href="/Panel/Store/EditById/@store.Id" class="btn btn-sm btn-info">
 										<i class="fas fa-edit"></i> Düzenle
@@ -58,7 +59,6 @@
 		{
 			<span style="font-size:medium" class="badge bg-warning">  @Messages.Data_Not_Found_TR  </span>
 		}
-
 	</div>
 </div>
 

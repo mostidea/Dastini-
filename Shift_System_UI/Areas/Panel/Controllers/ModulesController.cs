@@ -18,7 +18,8 @@ namespace Shift_System_UI.Areas.Panel.Controllers
         [HttpGet]
         public async Task<IActionResult> Index()
         {
-            return View(await _DbContext.ModulePackages.ToListAsync());
+            var _result = await _DbContext.ModulePackages.ToListAsync();
+            return View(_result);
         }
 
     }

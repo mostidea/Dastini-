@@ -4,8 +4,10 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Shift_System.Domain.Entities.Models;
+using Shift_System.Domain.Entities.Tables;
 using Shift_System.Persistence.Contexts;
 using Shift_System.Shared.Helpers;
+
 
 namespace Shift_System_UI.Areas.Panel.Controllers
 {
@@ -28,7 +30,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
         }
 
         [HttpGet]
-        [Authorize(Roles = "SuperAdmin,OrdersAdmin,Dealer")]
+        [Authorize(Roles = "SuperAdmin,OrdersAdmin")]
         //Mağazalar ve mağazalara ait modüllerin görünümü
         public async Task<IActionResult> EditById(Guid id)
         {
@@ -37,6 +39,69 @@ namespace Shift_System_UI.Areas.Panel.Controllers
             var _result = await _DbContext.Stores.Include(x => x.City).Include(x => x.AppUser).Where(x => x.Id == id).FirstOrDefaultAsync();
             return View(_result);
         }
+
+
+
+        [HttpGet]
+        [Authorize(Roles = "SuperAdmin,StoreAdmin")]
+        public async Task<IActionResult> AssignModules(Guid id)
+        {
+            var store = await _DbContext.Stores.Include(x => x.City).Include(x => x.District).FirstOrDefaultAsync(x => x.Id == id);
+            ViewBag.StoreId = store.Id;
+            ViewBag.StoreName = store.Name;
+            ViewBag.StoreCity = store.City.Name;
+            ViewBag.StoreDistrict = store.District.Name;
+            var modules = await _DbContext.ModuleOfStores.Include(x => x.OperationType).Include(x => x.ModulePackage).Where(x => x.StoreId == id).ToListAsync();
+            ViewBag.AvailableModules = await _DbContext.ModulePackages.Where(x => !modules.Select(m => m.ModulePackageId).Contains(x.Id)).ToListAsync();
+            return View(modules);
+        }
+
+        [HttpPost]
+        [Authorize(Roles = "SuperAdmin,StoreAdmin")]
+        public async Task<IActionResult> AssignModule(Guid storeId, Guid moduleId, string licenceKey, int duration)
+        {
+            var newModule = new ModuleOfStore
+            {
+                StoreId = storeId,
+                ModulePackageId = moduleId,
+                LicenceKey = Guid.NewGuid(),
+                StartDate = DateTime.Now,
+                OperationTypeId = Guid.Parse(StaticValueHelpers.ExtendModuleOperationTypeId),
+                EndDate = DateTime.Now.AddDays(duration)
+            };
+            await _DbContext.ModuleOfStores.AddAsync(newModule);
+            await _DbContext.SaveChangesAsync();
+            return Json(new { success = true, message = "Modül başarıyla atandı!" });
+        }
+
+        [HttpPost]
+        [Authorize(Roles = "SuperAdmin,StoreAdmin")]
+        public async Task<IActionResult> ExtendModule(Guid moduleId)
+        {
+            var module = await _DbContext.ModuleOfStores.FindAsync(moduleId);
+            if (module == null) return NotFound();
+            module.EndDate = module.EndDate.AddDays(30);
+            module.OperationTypeId = Guid.Parse(StaticValueHelpers.ExtendModuleOperationTypeId);
+            await _DbContext.SaveChangesAsync();
+            return Json(new { success = true, message = "Modül süresi uzatıldı." });
+        }
+
+        [HttpPost]
+        [Authorize(Roles = "SuperAdmin,StoreAdmin")]
+        public async Task<IActionResult> StopModule(Guid moduleId)
+        {
+            var module = await _DbContext.ModuleOfStores.FindAsync(moduleId);
+            if (module == null) return NotFound();
+
+            module.EndDate = DateTime.Now;
+            module.OperationTypeId = Guid.Parse(StaticValueHelpers.StopModuleOperationTypeId);
+            await _DbContext.SaveChangesAsync();
+            return Json(new { success = true, message = "Modül devre dışı bırakıldı." });
+        }
+
+
+
+
 
         [HttpPost]
         [Authorize(Roles = "SuperAdmin,OrdersAdmin,Dealer")]
@@ -70,19 +135,9 @@ namespace Shift_System_UI.Areas.Panel.Controllers
         public async Task<IActionResult> MyProductsOfStore()
         {
             var _Userid = User.FindFirstValue(ClaimTypes.NameIdentifier);
-
-            var _data = await _DbContext.ProductStockOfStores
-                .Where(x => x.Store.UserId == _Userid) // ✅ Doğrudan DB'de filtreleme yap
-                .Include(x => x.Store)
-                .Include(x => x.Product)
-                    .ThenInclude(x => x.ProductImages)
-                .Include(x => x.Product)
-                    .ThenInclude(x => x.SubCategory)
-                .Include(x => x.Product)
-                    .ThenInclude(x => x.ProductVariants)
-                .ToListAsync();
-
-            return View(_data);
+            var _data = await _DbContext.ProductStockOfStores.Where(x => x.Store.UserId == _Userid).Include(x => x.Store).Include(x => x.Product)
+        .ThenInclude(x => x.ProductImages).Include(x => x.Product).ThenInclude(x => x.SubCategory).Include(x => x.Product)
+        .ThenInclude(x => x.ProductVariants).ToListAsync(); return View(_data);
         }
 
         //mağazam abonelik bilgileri
@@ -118,5 +173,3 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     }
 }
 
-//Not: İçindekiler
-//Giriş yapan admine ait abonelikler ve mağaza bilgileri ve değişikiklik talepleri

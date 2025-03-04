@@ -577,6 +577,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<bool?>("IsDeleted")
                         .HasColumnType("bit");
 
+                    b.Property<Guid?>("LicenceKey")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<Guid?>("ModulePackageId")
                         .HasColumnType("uniqueidentifier");
 
