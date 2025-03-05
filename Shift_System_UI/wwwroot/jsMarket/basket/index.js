@@ -97,6 +97,7 @@ $(document).ready(function () {
         $.post('/Basket/RemoveFromBasket', { productId: productId }, function (response) {
             if (response.success) {
                 loadBasket();
+                updateBasketCount();
             } else {
                 Swal.fire("Hata", response.message, "error");
             }
@@ -250,3 +251,26 @@ $(document).ready(function () {
     });
 });
 
+
+
+function updateBasketCount() {
+    $.ajax({
+        url: "/Basket/GetBasketItemCount",
+        type: "GET",
+        success: function (response) {
+            if (response.success) {
+                let basketCount = response.count;
+                let basketBadge = $("#basketItemCount");
+
+                if (basketCount > 0) {
+                    basketBadge.text(basketCount).show();
+                } else {
+                    basketBadge.hide();
+                }
+            }
+        },
+        error: function () {
+            console.error("Sepet sayısını alırken hata oluştu.");
+        }
+    });
+}

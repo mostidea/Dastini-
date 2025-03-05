@@ -43,6 +43,8 @@ $(document).ready(function () {
     $(window).resize(function () {
         $("#searchResults").css("width", $("#searchInput").outerWidth());
     });
+
+    updateBasketCount();
 });
 
 
@@ -62,32 +64,26 @@ $("#logoutbtn").click(function () {
 });
 
 
+function updateBasketCount() {
+    $.ajax({
+        url: "/Basket/GetBasketItemCount",
+        type: "GET",
+        success: function (response) {
+            console.log("Sepet API Yanıtı:", response); // 🔥 Gelen yanıtı konsola yaz
+            if (response.success) {
+                let basketCount = parseInt(response.count, 10); // 🔥 Sayıya çevir
+                let basketBadge = $("#basketItemCount");
 
-$(document).ready(function () {
-    // 🔹 Sepet sayısını güncelleyen fonksiyon
-    function updateBasketCount() {
-        $.ajax({
-            url: "/Basket/GetBasketItemCount",
-            type: "GET",
-            success: function (response) {
-                if (response.success) {
-                    let basketCount = response.count;
-                    let basketBadge = $("#basketItemCount");
-
-                    if (basketCount > 0) {
-                        basketBadge.text(basketCount).show();
-                    } else {
-                        basketBadge.hide();
-                    }
+                if (basketCount > 0) {
+                    basketBadge.text(basketCount).show();
+                } else {
+                    basketBadge.text("").hide(); // 🔥 0 ise tamamen temizle ve gizle
                 }
-            },
-            error: function () {
-                console.error("Sepet sayısını alırken hata oluştu.");
             }
-        });
-    }
+        },
+        error: function (xhr, status, error) {
+            console.error("Sepet sayısını alırken hata oluştu:", error);
+        }
+    });
+}
 
-    // 🔹 Sayfa açıldığında sepet sayısını güncelle
-    updateBasketCount();
-
-});

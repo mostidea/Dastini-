@@ -164,7 +164,6 @@ namespace Shift_System_UI.Controllers
             return View(order);
         }
 
-
         [HttpGet]
         public IActionResult GetBasketItemCount()
         {
