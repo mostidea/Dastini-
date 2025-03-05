@@ -282,4 +282,64 @@
   <data name="forgotpassword" xml:space="preserve">
     <value>Forgot Password</value>
   </data>
+  <data name="stores" xml:space="preserve">
+    <value>Stores</value>
+  </data>
+  <data name="modules" xml:space="preserve">
+    <value>Modules</value>
+  </data>
+  <data name="createuser" xml:space="preserve">
+    <value>Create User</value>
+  </data>
+  <data name="users" xml:space="preserve">
+    <value>Users</value>
+  </data>
+  <data name="authority" xml:space="preserve">
+    <value>Authority</value>
+  </data>
+  <data name="display" xml:space="preserve">
+    <value>Display</value>
+  </data>
+  <data name="tickets" xml:space="preserve">
+    <value>Tickets</value>
+  </data>
+  <data name="privacy" xml:space="preserve">
+    <value>Privacy</value>
+  </data>
+  <data name="basket" xml:space="preserve">
+    <value>Basket</value>
+  </data>
+  <data name="mysubsinfo" xml:space="preserve">
+    <value>My Subscription Information</value>
+  </data>
+  <data name="myproductsinstock" xml:space="preserve">
+    <value>My Products in Stock</value>
+  </data>
+  <data name="productscentralwarehouse" xml:space="preserve">
+    <value>Products (Central Warehouse)</value>
+  </data>
+  <data name="headquartersorders" xml:space="preserve">
+    <value>Headquarters Orders</value>
+  </data>
+  <data name="customerorders" xml:space="preserve">
+    <value>Customer Orders</value>
+  </data>
+  <data name="notifications" xml:space="preserve">
+    <value>Notifications</value>
+  </data>
+  <data name="ecommercemarket" xml:space="preserve">
+    <value>E-Commerce Market</value>
+  </data>
+  <data name="adminhomepage" xml:space="preserve">
+    <value>Admin Homepage</value>
+  </data>
+  <data name="storehomepage" xml:space="preserve">
+    <value>Store Homepage</value>
+  </data>
+  <data name="storemenu" xml:space="preserve">
+    <value>Store Menu</value>
+  </data>
+  <data name="adminmenu" xml:space="preserve">
+    <value>Admin Menu</value>
+  </data>
 </root>

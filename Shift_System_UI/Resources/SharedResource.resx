@@ -282,4 +282,64 @@
   <data name="forgotpassword" xml:space="preserve">
     <value>Şifremi Unuttum</value>
   </data>
+  <data name="stores" xml:space="preserve">
+    <value>Mağazalar</value>
+  </data>
+  <data name="modules" xml:space="preserve">
+    <value>Modüller</value>
+  </data>
+  <data name="createuser" xml:space="preserve">
+    <value>Kullanıcı Oluştur</value>
+  </data>
+  <data name="users" xml:space="preserve">
+    <value>Kullanıcılar</value>
+  </data>
+  <data name="authority" xml:space="preserve">
+    <value>Yetkiler</value>
+  </data>
+  <data name="display" xml:space="preserve">
+    <value>Görünüm</value>
+  </data>
+  <data name="tickets" xml:space="preserve">
+    <value>Talepler</value>
+  </data>
+  <data name="privacy" xml:space="preserve">
+    <value>Gizlilik</value>
+  </data>
+  <data name="basket" xml:space="preserve">
+    <value>Sepet</value>
+  </data>
+  <data name="mysubsinfo" xml:space="preserve">
+    <value>Abonelik Bilgilerim</value>
+  </data>
+  <data name="myproductsinstock" xml:space="preserve">
+    <value>Stoktaki Ürünlerim</value>
+  </data>
+  <data name="productscentralwarehouse" xml:space="preserve">
+    <value>Ürünler (Merkez Depo)</value>
+  </data>
+  <data name="headquartersorders" xml:space="preserve">
+    <value>Ana Merkez Siparişleri</value>
+  </data>
+  <data name="customerorders" xml:space="preserve">
+    <value>Müşteri Siparişleri</value>
+  </data>
+  <data name="notifications" xml:space="preserve">
+    <value>Bildirimler</value>
+  </data>
+  <data name="ecommercemarket" xml:space="preserve">
+    <value>E-Ticaret Market</value>
+  </data>
+  <data name="adminhomepage" xml:space="preserve">
+    <value>Admin Anasayfa</value>
+  </data>
+  <data name="storehomepage" xml:space="preserve">
+    <value>Mağaza Anasayfa</value>
+  </data>
+  <data name="storemenu" xml:space="preserve">
+    <value>Mağaza Menü</value>
+  </data>
+  <data name="adminmenu" xml:space="preserve">
+    <value>Admin Menü</value>
+  </data>
 </root>

@@ -1,10 +1,15 @@
-﻿@using Shift_System.Domain.Entities.Tables
+﻿@using Microsoft.AspNetCore.Localization
+@using Shift_System.Domain.Entities.Tables
 @using Microsoft.AspNetCore.Identity
 @using Shift_System.Shared.Helpers
+@using System.Globalization
+@using Shift_System_UI.Resources
 @inject SignInManager<AppUser> SignInManager
 @inject UserManager<AppUser> UserManager
 
 @{
+	// Kullanıcının seçtiği dili al (RequestCulture'dan çekiyoruz)
+	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
 	// Giriş yapan kullanıcının kimlik doğrulamasını kontrol edin
 	var user = await UserManager.GetUserAsync(User); // Kullanıcıyı al
 	string fullname = "";
@@ -86,18 +91,34 @@
 						</form>
 					</li>
 
-					@* 	<li class="dropdown">
-                    <a class="nav-link dropdown-toggle arrow-none nav-icon" data-bs-toggle="dropdown" href="#" role="button"
-                    aria-haspopup="false" aria-expanded="false">
-                    <img src="~/rizztheme/assets/images/flags/us_flag.jpg" alt="" class="thumb-sm rounded-circle">
-                    </a>
-                    <div class="dropdown-menu">
-                    <a class="dropdown-item" href="#"><img src="~/rizztheme/assets/images/flags/us_flag.jpg" alt="" height="15" class="me-2">English</a>
-                    <a class="dropdown-item" href="#"><img src="~/rizztheme/assets/images/flags/spain_flag.jpg" alt="" height="15" class="me-2">Spanish</a>
-                    <a class="dropdown-item" href="#"><img src="~/rizztheme/assets/images/flags/germany_flag.jpg" alt="" height="15" class="me-2">German</a>
-                    <a class="dropdown-item" href="#"><img src="~/rizztheme/assets/images/flags/french_flag.jpg" alt="" height="15" class="me-2">French</a>
-                    </div>
-                    </li>  *@
+					<button type="button" class="btn btn-light dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false"> Dil Seçimi <i class="las la-angle-down ms-1"></i></button>
+					<div class="dropdown-menu">
+						<a class="dropdown-item language-change" data-culture="tr-TR" href="#">
+							<img src="~/rizztheme/assets/images/flags/2.png" alt="" height="35" class="me-2">
+							Türkçe
+						</a>
+						<a class="dropdown-item language-change" data-culture="en-US" href="#">
+							<img src="~/rizztheme/assets/images/flags/1.png" alt="" height="35" class="me-2">
+							İngilizce
+						</a>
+					</div>
+
+		@* 			<li class="dropdown">
+						<a class="nav-link dropdown-toggle arrow-none nav-icon" data-bs-toggle="dropdown" href="#" role="button"
+							 aria-haspopup="false" aria-expanded="false">
+							<img src="~/rizztheme/assets/images/flags/us_flag.jpg" alt="" class="thumb-sm rounded-circle">
+						</a>
+						<div class="dropdown-menu">
+							<a class="dropdown-item language-change" data-culture="tr-TR" href="#">
+								<img src="~/rizztheme/assets/images/flags/us_flag.jpg" alt="" height="15" class="me-2">
+								Türkçe
+							</a>
+							<a class="dropdown-item language-change" data-culture="en-US" href="#">
+								<img src="~/rizztheme/assets/images/flags/spain_flag.jpg" alt="" height="15" class="me-2">
+								İngilizce
+							</a>
+						</div>
+					</li> *@
 
 					<li class="topbar-item">
 						<a class="nav-link nav-icon" href="javascript:void(0);" id="light-dark-mode">
@@ -354,7 +375,7 @@
 									{
 										<center>
 											<span class="text-black">
-												Super Admin Menü
+												@SharedResource.GetString("adminmenu", currentCulture.Name)
 											</span>
 										</center>
 									}
@@ -362,7 +383,7 @@
 									{
 										<center>
 											<span class="text-black">
-												Bayi Menü
+												@SharedResource.GetString("storemenu", currentCulture.Name)
 											</span>
 										</center>
 									}
@@ -374,7 +395,7 @@
 									<li class="nav-item">
 										<a class="nav-link" href="/Panel/Store/Dashboard/" role="button">
 											<i class="las la-home menu-icon"></i>
-											<span> Mağaza Anasayfa </span>
+											<span> @SharedResource.GetString("storehomepage", currentCulture.Name) </span>
 										</a>
 									</li>
 								}
@@ -383,7 +404,7 @@
 									<li class="nav-item">
 										<a class="nav-link" href="/Panel/Home/" role="button">
 											<i class="las la-home menu-icon"></i>
-											<span> Admin Anasayfa </span>
+											<span>  @SharedResource.GetString("adminhomepage", currentCulture.Name) </span>
 										</a>
 									</li>
 								}
@@ -391,7 +412,7 @@
 								<li class="nav-item">
 									<a class="nav-link" href="/Home/" role="button">
 										<i class="las la-store-alt menu-icon"></i>
-										<span> E-Ticaret Market </span>
+										<span>  @SharedResource.GetString("ecommercemarket", currentCulture.Name) </span>
 									</a>
 								</li>
 
@@ -399,7 +420,7 @@
 									<a class="nav-link" href="/Panel/Home/Notifications/" role="button">
 										@* <i class="iconoir-home-simple menu-icon"></i> *@
 										<i class="las la-bell menu-icon"></i>
-										<span> Bildirimler  </span>
+										<span> @SharedResource.GetString("notifications", currentCulture.Name) </span>
 										<span id="notificationBadge" class="badge bg-danger" style="margin-left:5px;font-size:small;display: none;">
 											0
 										</span>
@@ -409,14 +430,14 @@
 								<li class="nav-item">
 									<a class="nav-link" href="/Panel/OrdersMarket/Index/" role="button">
 										<i class="las la-store-alt menu-icon"></i>
-										<span> Müşteri Siparişleri </span>
+										<span>  @SharedResource.GetString("customerorders", currentCulture.Name) </span>
 									</a>
 								</li>
 
 								<li class="nav-item">
 									<a class="nav-link" href="/Panel/Orders/Index/" role="button">
 										<i class="las la-file-invoice menu-icon"></i>
-										<span> Ana Merkez Siparişleri </span>
+										<span>  @SharedResource.GetString("headquartersorders", currentCulture.Name) </span>
 									</a>
 								</li>
 
@@ -425,28 +446,28 @@
 									<li class="nav-item">
 										<a class="nav-link" href="/Panel/Products/List/" role="button">
 											<i class="las la-boxes menu-icon"></i>
-											<span> Ürünler (Merkez Depo)</span>
+											<span> @SharedResource.GetString("productscentralwarehouse", currentCulture.Name)  </span>
 										</a>
 									</li>
 
 									<li class="nav-item">
 										<a class="nav-link" href="/Panel/Store/MyProductsOfStore/" role="button">
 											<i class="las la-warehouse menu-icon"></i>
-											<span> Stoktaki Ürünlerim  </span>
+											<span> @SharedResource.GetString("myproductsinstock", currentCulture.Name)  </span>
 										</a>
 									</li>
 
 									<li class="nav-item">
 										<a class="nav-link" href="/Panel/Store/Subscriptions/" role="button">
 											<i class="las la-pen-nib menu-icon"></i>
-											<span>Abonelik Bilgilerim</span>
+											<span> @SharedResource.GetString("mysubsinfo", currentCulture.Name)  </span>
 										</a>
 									</li>
 
 									<li class="nav-item">
 										<a class="nav-link" href="/Panel/Basket/Index" role="button">
 											<i class="las la-shopping-bag menu-icon"></i>
-											<span> Sepetim </span>
+											<span> @SharedResource.GetString("basket", currentCulture.Name)  </span>
 											<span id="basketItemCount" class="badge bg-danger" style="margin-left:5px; font-size:small; display:none;">0</span>
 										</a>
 									</li>
@@ -454,7 +475,7 @@
 									<li class="nav-item">
 										<a class="nav-link" href="/Panel/Home/Privacy/" role="button">
 											<i class="las la-lock menu-icon"></i>
-											<span>Gizlilik</span>
+											<span> @SharedResource.GetString("privacy", currentCulture.Name)  </span>
 										</a>
 									</li>
 								}
@@ -464,62 +485,62 @@
 									<li class="nav-item">
 										<a class="nav-link" href="/Panel/Products/Index/" role="button">
 											<i class="las la-box menu-icon"></i>
-											<span>@StaticValueHelpers.Products</span>
+											<span> @SharedResource.GetString("products", currentCulture.Name)  </span>
 										</a>
 									</li>
 									<li class="nav-item">
 										<a class="nav-link" href="/Panel/Store/Index/" role="button">
 											<i class="las la-store menu-icon"></i>
-											<span>@StaticValueHelpers.Stores</span>
+											<span> @SharedResource.GetString("stores", currentCulture.Name) </span>
 										</a>
 									</li>
 
 									<li class="nav-item">
 										<a class="nav-link" href="/Panel/Modules/Index/" role="button">
 											<i class="las la-project-diagram menu-icon"></i>
-											<span>@StaticValueHelpers.Modules</span>
+											<span> @SharedResource.GetString("modules", currentCulture.Name) </span>
 										</a>
 									</li>
 									<li class="nav-item">
 										<a class="nav-link" href="/Panel/BannerSlider/Index/" role="button">
 											<i class="las la-images menu-icon"></i>
-											<span>@StaticValueHelpers.Banners</span>
+											<span> @StaticValueHelpers.Banners </span>
 										</a>
 									</li>
 									<li class="nav-item">
 										<a class="nav-link" href="/Panel/Brands/Index/" role="button">
 											<i class="las la-globe menu-icon"></i>
-											<span>@StaticValueHelpers.Brands</span>
+											<span> @SharedResource.GetString("brands", currentCulture.Name) </span>
 										</a>
 									</li>
 									<li class="nav-item">
 										<a class="nav-link" href="/Panel/Category/Index/" role="button">
 											<i class="las la-th-list menu-icon"></i>
-											<span>@StaticValueHelpers.Categories</span>
+											<span> @SharedResource.GetString("categories", currentCulture.Name) </span>
 										</a>
 									</li>
 									<li class="nav-item">
 										<a class="nav-link" href="/Panel/Admin/CreateUser/" role="button">
 											<i class="las la-user-plus menu-icon"></i>
-											<span> Kullanıcı Oluştur </span>
+											<span> @SharedResource.GetString("createuser", currentCulture.Name) </span>
 										</a>
 									</li>
 									<li class="nav-item">
 										<a class="nav-link" href="/Panel/Admin/UsersOfAdmin/" role="button">
 											<i class="las la-users menu-icon"></i>
-											<span>@StaticValueHelpers.Users</span>
+											<span> @SharedResource.GetString("users", currentCulture.Name) </span>
 										</a>
 									</li>
 									<li class="nav-item">
 										<a class="nav-link" href="/Panel/Admin/Page/" role="button">
 											<i class="las la-shield-alt menu-icon"></i>
-											<span>@StaticValueHelpers.Authority</span>
+											<span> @SharedResource.GetString("authority", currentCulture.Name) </span>
 										</a>
 									</li>
 									<li class="nav-item">
 										<a class="nav-link" href="/Panel/Admin/WebSiteSettings/" role="button">
 											<i class="las la-tv menu-icon"></i>
-											<span>@StaticValueHelpers.Display</span>
+											<span> @SharedResource.GetString("display", currentCulture.Name) </span>
 										</a>
 									</li>
 									@*      <li class="nav-item">
@@ -533,7 +554,7 @@
 								<li class="nav-item">
 									<a class="nav-link" href="/Panel/Ticket/Index/" role="button">
 										<i class="las la-file-invoice menu-icon"></i>
-										<span> Talepler </span>
+										<span> @SharedResource.GetString("tickets", currentCulture.Name) </span>
 									</a>
 								</li>
 
