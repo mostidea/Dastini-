@@ -3,358 +3,374 @@
 @using Shift_System.Shared.Helpers
 @inject SignInManager<AppUser> SignInManager
 @inject UserManager<AppUser> UserManager
+@using Microsoft.AspNetCore.Localization
+@using System.Globalization
+@using Shift_System_UI.Resources
 
 @{
-    // Giriş yapan kullanıcının kimlik doğrulamasını kontrol edin
-    var user = await UserManager.GetUserAsync(User); // Kullanıcıyı al
-    string fullname = "";
-    string usermail = "";
-    string picturepath = "";
-    List<string> roles = new List<string>();
-    bool isSuperAdmin = false;
-    bool isDealer = false;
-    if (user != null) // Eğer kullanıcı null değilse
-    {
-        fullname = user.FullName;
-        usermail = user.Email;
-        picturepath = user.Picture;
-        roles = (await UserManager.GetRolesAsync(user)).ToList(); // Rolleri al
-        isDealer = roles.Contains("Dealer");
-        isSuperAdmin = roles.Contains("SuperAdmin");
-    }
+	// Kullanıcının seçtiği dili al (RequestCulture'dan çekiyoruz)
+	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
+
+	// Giriş yapan kullanıcının kimlik doğrulamasını kontrol edin
+	var user = await UserManager.GetUserAsync(User); // Kullanıcıyı al
+	string fullname = "";
+	string usermail = "";
+	string picturepath = "";
+	List<string> roles = new List<string>();
+	bool isSuperAdmin = false;
+	bool isDealer = false;
+	if (user != null) // Eğer kullanıcı null değilse
+	{
+		fullname = user.FullName;
+		usermail = user.Email;
+		picturepath = user.Picture;
+		roles = (await UserManager.GetRolesAsync(user)).ToList(); // Rolleri al
+		isDealer = roles.Contains("Dealer");
+		isSuperAdmin = roles.Contains("SuperAdmin");
+	}
 }
 
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <meta name="msapplication-TileColor" content="#0E0E0E">
-    <meta name="template-color" content="#0E0E0E">
-    <meta name="description" content="Index page">
-    <meta name="keywords" content="index, page">
-    <meta name="author" content="">
-    @* <link rel="shortcut icon" type="image/x-icon" href="~/kidifytheme/assets/imgs/template/favicon.svg"> *@
-    <link href="~/kidifytheme/assets/css/stylee209.css?v=1.0.0" rel="stylesheet">
-    <title>  @await Component.InvokeAsync("HeaderTitleMarket")   </title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
+	<meta name="msapplication-TileColor" content="#0E0E0E">
+	<meta name="template-color" content="#0E0E0E">
+	<meta name="description" content="Index page">
+	<meta name="keywords" content="index, page">
+	<meta name="author" content="">
+	@* <link rel="shortcut icon" type="image/x-icon" href="~/kidifytheme/assets/imgs/template/favicon.svg"> *@
+	<link href="~/kidifytheme/assets/css/stylee209.css?v=1.0.0" rel="stylesheet">
+	<title>  @await Component.InvokeAsync("HeaderTitleMarket")   </title>
 
-    <!-- Sweet Alert -->
-    <link href="~/rizztheme/assets/libs/sweetalert2/sweetalert2.min.css" rel="stylesheet" type="text/css">
-    <link href="~/rizztheme/assets/libs/animate.css/animate.min.css" rel="stylesheet" type="text/css">
+	<!-- Sweet Alert -->
+	<link href="~/rizztheme/assets/libs/sweetalert2/sweetalert2.min.css" rel="stylesheet" type="text/css">
+	<link href="~/rizztheme/assets/libs/animate.css/animate.min.css" rel="stylesheet" type="text/css">
 
-    <link href="~/css/layoutmarket.css" rel="stylesheet" />
+	<link href="~/css/layoutmarket.css" rel="stylesheet" />
+
 </head>
 <body>
-    <div id="preloader-active">
-        <div class="preloader d-flex align-items-center justify-content-center">
-            <div class="preloader-inner position-relative">
-                <div class="page-loading">
-                    @* <img class="d-inline-block" src="~/kidifytheme/assets/imgs/template/favicon.svg" alt="Kidify"> *@
-                    @await Component.InvokeAsync("SiteLogoMarket")
-                    <div class="page-loading-inner">
-                        <div></div>
-                        <div></div>
-                        <div></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div> 
-    <br />
-    <header class="header sticky-bar header-style-2 header-style-5">
-        <div class="box-middle-header">
-            <div class="container">
-                <div class="main-header">
-                    <div class="header-logo">
-                        <a href="/Home/">
-                            @await Component.InvokeAsync("SiteLogoMarket")
-                            @* <img alt="kidify" src="~/kidifytheme/assets/imgs/template/logo.svg"> *@
-                        </a>
-                    </div>
+	<div id="preloader-active">
+		<div class="preloader d-flex align-items-center justify-content-center">
+			<div class="preloader-inner position-relative">
+				<div class="page-loading">
+					@* <img class="d-inline-block" src="~/kidifytheme/assets/imgs/template/favicon.svg" alt="Kidify"> *@
+					@await Component.InvokeAsync("SiteLogoMarket")
+					<div class="page-loading-inner">
+						<div></div>
+						<div></div>
+						<div></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<br />
+	<header class="header sticky-bar header-style-2 header-style-5">
+		<div class="box-middle-header">
+			<div class="container">
+				<div class="main-header">
+					<div class="header-logo">
+						<a href="/Home/">
+							@await Component.InvokeAsync("SiteLogoMarket")
+							@* <img alt="kidify" src="~/kidifytheme/assets/imgs/template/logo.svg"> *@
+						</a>
+					</div>
 
-                    <div class="header-search">
-                        <div class="box-formsearch">
-                            <form action="@Url.Action("SearchProducts", "Products")" method="get">
-                                <input class="form-control" type="text" name="searchTerm" id="searchInput" placeholder="Ürün adı veya ürün kodu ile ara" autocomplete="off">
-                                <input class="btn-search" type="submit" value="">
-                            </form>
-                            <div id="searchResults" class="search-dropdown"></div> <!-- 🔥 Sonuçları burada göstereceğiz -->
-                        </div>
-                    </div>
+					<div class="header-search">
+						<div class="box-formsearch">
+							<form action="@Url.Action("SearchProducts", "Products")" method="get">
+								<input class="form-control" type="text" name="searchTerm" id="searchInput" placeholder="@SharedResource.GetString("productnameorvariantsearch", currentCulture.Name)" autocomplete="off">
+								<input class="btn-search" type="submit" value="">
+							</form>
+							<div id="searchResults" class="search-dropdown"></div> <!-- 🔥 Sonuçları burada göstereceğiz -->
+						</div>
+					</div>
 
-                    <div class="header-account">
+					@if (isDealer || isSuperAdmin)
+					{
+						<a class="btn btn-brand-1-xl" style="width:350px;font-size:smaller" href="/Panel/Home/"> @SharedResource.GetString("paneloperations", currentCulture.Name)  </a>
+					}
 
-                        <a href="/User/">
-                            <svg class="d-inline-flex align-items-center justify-content-center" width="28" height="28" viewbox="0 0 28 28" xmlns="http://www.w3.org/2000/svg">
-                                <g clip-path="url(#clip0_116_451)">
-                                    <path d="M6 24C6 21.8783 6.84285 19.8434 8.34315 18.3431C9.84344 16.8429 11.8783 16 14 16C16.1217 16 18.1566 16.8429 19.6569 18.3431C21.1571 19.8434 22 21.8783 22 24H20C20 22.4087 19.3679 20.8826 18.2426 19.7574C17.1174 18.6321 15.5913 18 14 18C12.4087 18 10.8826 18.6321 9.75736 19.7574C8.63214 20.8826 8 22.4087 8 24H6ZM14 15C10.685 15 8 12.315 8 9C8 5.685 10.685 3 14 3C17.315 3 20 5.685 20 9C20 12.315 17.315 15 14 15ZM14 13C16.21 13 18 11.21 18 9C18 6.79 16.21 5 14 5C11.79 5 10 6.79 10 9C10 11.21 11.79 13 14 13Z"></path>
-                                </g>
-                                <defs>
-                                    <clippath id="clip0_116_451">
-                                        <rect width="24" height="24" fill="white" transform="translate(2 2)"></rect>
-                                    </clippath>
-                                </defs>
-                            </svg>
-                        </a>
-                        &nbsp;&nbsp; &nbsp;
-                        <a href="/Products/Favourites/">
-                            @* <span class="number-tag"> 99  </span> *@
-                            <svg class="d-inline-flex align-items-center justify-content-center" width="28" height="28" viewbox="0 0 28 28" xmlns="http://www.w3.org/2000/svg">
-                                <g clip-path="url(#clip0_116_452)">
-                                    <path d="M14.001 6.52898C16.35 4.41998 19.98 4.48998 22.243 6.75698C24.505 9.02498 24.583 12.637 22.479 14.993L13.999 23.485L5.52101 14.993C3.41701 12.637 3.49601 9.01898 5.75701 6.75698C8.02201 4.49298 11.645 4.41698 14.001 6.52898ZM20.827 8.16998C19.327 6.66798 16.907 6.60698 15.337 8.01698L14.002 9.21498L12.666 8.01798C11.091 6.60598 8.67601 6.66798 7.17201 8.17198C5.68201 9.66198 5.60701 12.047 6.98001 13.623L14 20.654L21.02 13.624C22.394 12.047 22.319 9.66498 20.827 8.16998Z"></path>
-                                </g>
-                                <defs>
-                                    <clippath id="clip0_116_452">
-                                        <rect width="24" height="24" fill="white" transform="translate(2 2)"></rect>
-                                    </clippath>
-                                </defs>
-                            </svg>
-                        </a> 
-                        &nbsp; &nbsp; &nbsp;
-                        <a href="/Basket/Index/">
-                            <span id="basketItemCount" class="number-tag" style="display: none;">0</span>
-                            <svg width="28" height="28" viewbox="0 0 28 28" xmlns="http://www.w3.org/2000/svg">
-                                <g clip-path="url(#clip0_116_450)">
-                                    <path d="M9 10V8C9 6.67392 9.52678 5.40215 10.4645 4.46447C11.4021 3.52678 12.6739 3 14 3C15.3261 3 16.5979 3.52678 17.5355 4.46447C18.4732 5.40215 19 6.67392 19 8V10H22C22.2652 10 22.5196 10.1054 22.7071 10.2929C22.8946 10.4804 23 10.7348 23 11V23C23 23.2652 22.8946 23.5196 22.7071 23.7071C22.5196 23.8946 22.2652 24 22 24H6C5.73478 24 5.48043 23.8946 5.29289 23.7071C5.10536 23.5196 5 23.2652 5 23V11C5 10.7348 5.10536 10.4804 5.29289 10.2929C5.48043 10.1054 5.73478 10 6 10H9ZM9 12H7V22H21V12H19V14H17V12H11V14H9V12ZM11 10H17V8C17 7.20435 16.6839 6.44129 16.1213 5.87868C15.5587 5.31607 14.7956 5 14 5C13.2044 5 12.4413 5.31607 11.8787 5.87868C11.3161 6.44129 11 7.20435 11 8V10Z"></path>
-                                </g>
-                                <defs>
-                                    <clippath id="clip0_116_450">
-                                        <rect width="24" height="24" transform="translate(2 2)"></rect>
-                                    </clippath>
-                                </defs>
-                            </svg>
-                        </a>
+					<div class="header-account">
 
-                        <div class="burger-icon burger-icon-white"><span class="burger-icon-top"></span><span class="burger-icon-mid"></span><span class="burger-icon-bottom"></span></div>
-                    </div>
-                </div>
-            </div>
-        </div>
+						<a href="/User/">
+							<svg class="d-inline-flex align-items-center justify-content-center" width="28" height="28" viewbox="0 0 28 28" xmlns="http://www.w3.org/2000/svg">
+								<g clip-path="url(#clip0_116_451)">
+									<path d="M6 24C6 21.8783 6.84285 19.8434 8.34315 18.3431C9.84344 16.8429 11.8783 16 14 16C16.1217 16 18.1566 16.8429 19.6569 18.3431C21.1571 19.8434 22 21.8783 22 24H20C20 22.4087 19.3679 20.8826 18.2426 19.7574C17.1174 18.6321 15.5913 18 14 18C12.4087 18 10.8826 18.6321 9.75736 19.7574C8.63214 20.8826 8 22.4087 8 24H6ZM14 15C10.685 15 8 12.315 8 9C8 5.685 10.685 3 14 3C17.315 3 20 5.685 20 9C20 12.315 17.315 15 14 15ZM14 13C16.21 13 18 11.21 18 9C18 6.79 16.21 5 14 5C11.79 5 10 6.79 10 9C10 11.21 11.79 13 14 13Z"></path>
+								</g>
+								<defs>
+									<clippath id="clip0_116_451">
+										<rect width="24" height="24" fill="white" transform="translate(2 2)"></rect>
+									</clippath>
+								</defs>
+							</svg>
+						</a>
+						&nbsp;&nbsp; &nbsp;
+						<a href="/Products/Favourites/">
+							@* <span class="number-tag"> 99  </span> *@
+							<svg class="d-inline-flex align-items-center justify-content-center" width="28" height="28" viewbox="0 0 28 28" xmlns="http://www.w3.org/2000/svg">
+								<g clip-path="url(#clip0_116_452)">
+									<path d="M14.001 6.52898C16.35 4.41998 19.98 4.48998 22.243 6.75698C24.505 9.02498 24.583 12.637 22.479 14.993L13.999 23.485L5.52101 14.993C3.41701 12.637 3.49601 9.01898 5.75701 6.75698C8.02201 4.49298 11.645 4.41698 14.001 6.52898ZM20.827 8.16998C19.327 6.66798 16.907 6.60698 15.337 8.01698L14.002 9.21498L12.666 8.01798C11.091 6.60598 8.67601 6.66798 7.17201 8.17198C5.68201 9.66198 5.60701 12.047 6.98001 13.623L14 20.654L21.02 13.624C22.394 12.047 22.319 9.66498 20.827 8.16998Z"></path>
+								</g>
+								<defs>
+									<clippath id="clip0_116_452">
+										<rect width="24" height="24" fill="white" transform="translate(2 2)"></rect>
+									</clippath>
+								</defs>
+							</svg>
+						</a>
+						&nbsp; &nbsp; &nbsp;
+						<a href="/Basket/Index/">
+							<span id="basketItemCount" class="number-tag" style="display: none;">0</span>
+							<svg width="28" height="28" viewbox="0 0 28 28" xmlns="http://www.w3.org/2000/svg">
+								<g clip-path="url(#clip0_116_450)">
+									<path d="M9 10V8C9 6.67392 9.52678 5.40215 10.4645 4.46447C11.4021 3.52678 12.6739 3 14 3C15.3261 3 16.5979 3.52678 17.5355 4.46447C18.4732 5.40215 19 6.67392 19 8V10H22C22.2652 10 22.5196 10.1054 22.7071 10.2929C22.8946 10.4804 23 10.7348 23 11V23C23 23.2652 22.8946 23.5196 22.7071 23.7071C22.5196 23.8946 22.2652 24 22 24H6C5.73478 24 5.48043 23.8946 5.29289 23.7071C5.10536 23.5196 5 23.2652 5 23V11C5 10.7348 5.10536 10.4804 5.29289 10.2929C5.48043 10.1054 5.73478 10 6 10H9ZM9 12H7V22H21V12H19V14H17V12H11V14H9V12ZM11 10H17V8C17 7.20435 16.6839 6.44129 16.1213 5.87868C15.5587 5.31607 14.7956 5 14 5C13.2044 5 12.4413 5.31607 11.8787 5.87868C11.3161 6.44129 11 7.20435 11 8V10Z"></path>
+								</g>
+								<defs>
+									<clippath id="clip0_116_450">
+										<rect width="24" height="24" transform="translate(2 2)"></rect>
+									</clippath>
+								</defs>
+							</svg>
+						</a>
 
-        <div class="box-bottom-header">
-            <div class="container">
-                <div class="box-main-menu">
-                    <div class="header-menu">
-                        <div class="header-nav">
-                            <nav class="nav-main-menu d-none d-xl-block">
-                                <ul class="main-menu">
-                                    <li class="has-mega-menu">
-                                        <a style="font-family:Arial;" class="active" href="/Home/"> Anasayfa </a>
-                                    </li>
-                                    <li class="has-mega-menu">
-                                        <a style="font-family:Arial;" class="active"> MENÜLER </a>
-                                    </li>
-                                    <li class="has-mega-menu">
-                                        <a style="font-family:Arial;" class="active" href="/Products/"> ÜRÜNLER </a>
-                                    </li>
-                                </ul>
-                            </nav>
-                        </div>
-                    </div>
-                    <div class="head-support">
-                        @if (user != null)
-                        {
-                            <a id="logoutbtn" style="font-family:Arial;font-size:medium;" class="btn btn-brand-1-sm-sq">
-                                ÇIKIŞ YAP
-                            </a>
-                        }
-                        else
-                        {
-                            <a href="/Panel/Account/Login/" style="font-family:Arial;font-size:medium;" class="btn btn-brand-1-sm-sq">
-                                GİRİŞ YAP
-                            </a>
-                            <a href="/Panel/Auth/Register/" style="font-family:Arial;font-size:medium;" class="btn btn-brand-1-sm-sq">
-                                KAYIT OL
-                            </a>
-                        }
-                    </div>
-                </div>
-            </div>
-        </div>
+						<div class="burger-icon burger-icon-white"><span class="burger-icon-top"></span><span class="burger-icon-mid"></span><span class="burger-icon-bottom"></span></div>
+					</div>
+				</div>
+			</div>
+		</div>
 
-    </header>
+		<div class="box-bottom-header">
+			<div class="container">
+				<div class="box-main-menu">
+					<div class="header-menu">
+						<div class="header-nav">
+							<nav class="nav-main-menu d-none d-xl-block">
+								<ul class="main-menu">
+									<li class="has-mega-menu">
+										<a style="font-family:Arial;" class="active" href="/Home/"> 	@SharedResource.GetString("home", currentCulture.Name) </a>
+									</li>
+									<li class="has-mega-menu">
+										<a style="font-family:Arial;" class="active"> 	@SharedResource.GetString("menus", currentCulture.Name) </a>
+									</li>
+									<li class="has-mega-menu">
+										<a style="font-family:Arial;" class="active" href="/Products/"> 	@SharedResource.GetString("products", currentCulture.Name) </a>
+									</li>
+								</ul>
+							</nav>
+						</div>
+					</div>
+					<div class="head-support">
+						@if (user != null)
+						{
+							<a id="logoutbtn" style="font-family:Arial;font-size:medium;" class="btn btn-brand-1-sm-sq">
+								@SharedResource.GetString("logout", currentCulture.Name)
+							</a>
+						}
+						else
+						{
+							<a href="/Panel/Account/Login/" style="font-family:Arial;font-size:medium;" class="btn btn-brand-1-sm-sq">
+								@SharedResource.GetString("login", currentCulture.Name)
+							</a>
+							<a href="/Panel/Auth/Register/" style="font-family:Arial;font-size:medium;" class="btn btn-brand-1-sm-sq">
+								@SharedResource.GetString("register", currentCulture.Name)
+							</a>
+						}
+					</div>
+				</div>
+			</div>
+		</div>
 
-    @* 	<header class="header sticky-bar header-style-1">
-    <div class="box-top-header header-style-3 bg-3">
-    <div class="container">
-    <div class="top-header">
-    <div class="header-top-info">
-    <p class="neutrl-0 font-sm"> Seçili Ürünlerde Ücretsiz Kargo İmkanı  </p>
-    </div>
-    <div class="lang-currency">
-    <div class="dropdown mr-10">
-    <button class="btn btn-line-bottom dropdown-toggle" id="dropdownLangHead" type="button" data-bs-toggle="dropdown" aria-expanded="false">Dil </button>
-    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownLangHead">
-    <li><a class="dropdown-item" href="#"> Türkçe </a></li>
-    <li><a class="dropdown-item" href="#"> İngilizce </a></li>
-    </ul>
-    </div>
-    </div>
-    </div>
-    </div>
-    </div>
-    </header> *@
+	</header>
 
-    <div class="mobile-header-active mobile-header-wrapper-style perfect-scrollbar">
-        <div class="mobile-header-wrapper-inner">
-            <div class="mobile-header-content-area">
-                <div class="mobile-menu-head">
-                    <div class="box-head-1">
-                        <a class="logo-menu" href="index.html">
-                            @* <img alt="kidify" src="~/kidifytheme/assets/imgs/template/logo.svg"> *@
-                            @await Component.InvokeAsync("SiteLogoMarket")
-                        </a><a class="close-mobile" href="#">
-                            <img src="~/kidifytheme/assets/imgs/template/icons/close.svg">
-                        </a>
-                    </div>
-                    <div class="box-head-2">
-                        <a class="back-mobile" href="#">
-                            <img src="~/kidifytheme/assets/imgs/template/icons/back.svg">
-                        </a>
-                    </div>
-                </div>
-                <div class="perfect-scroll">
-                    <div class="mobile-menu-wrap mobile-header-border">
-                        <nav>
-                            <ul class="mobile-menu font-heading">
-                                @* 	<li class="has-children">
+
+	<header class="header sticky-bar header-style-1">
+		<div class="box-top-header header-style-3 bg-3">
+			<div class="container">
+				<div class="top-header">
+					<div class="header-top-info">
+						<p class="neutrl-0 font-sm">  </p>
+					</div>
+					<div class="lang-currency">
+						<div class="dropdown mr-10">
+							<button class="btn btn-line-bottom dropdown-toggle" id="dropdownLangHead" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+								@currentCulture.DisplayName
+							</button>
+							<ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownLangHead">
+								<li><a class="dropdown-item language-change" data-culture="tr-TR">Türkçe</a></li>
+								<li><a class="dropdown-item language-change" data-culture="en-US">English</a></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</header>
+
+
+	<div class="mobile-header-active mobile-header-wrapper-style perfect-scrollbar">
+		<div class="mobile-header-wrapper-inner">
+			<div class="mobile-header-content-area">
+				<div class="mobile-menu-head">
+					<div class="box-head-1">
+						<a class="logo-menu" href="index.html">
+							@* <img alt="kidify" src="~/kidifytheme/assets/imgs/template/logo.svg"> *@
+							@await Component.InvokeAsync("SiteLogoMarket")
+						</a><a class="close-mobile" href="#">
+							<img src="~/kidifytheme/assets/imgs/template/icons/close.svg">
+						</a>
+					</div>
+					<div class="box-head-2">
+						<a class="back-mobile" href="#">
+							<img src="~/kidifytheme/assets/imgs/template/icons/back.svg">
+						</a>
+					</div>
+				</div>
+				<div class="perfect-scroll">
+					<div class="mobile-menu-wrap mobile-header-border">
+						<nav>
+							<ul class="mobile-menu font-heading">
+								@* 	<li class="has-children">
                                 <a class="active">Home</a>
                                 <ul class="sub-menu">
                                 <li><a href="index.html">Homepage - 1</a></li>
                                 </ul>
                                 </li> *@
-                                <li>
-                                    <a class="active" href="/Home/">   Anasayfa   </a>
-                                </li>
-                                <li>
-                                    <a class="active" href="/Products/">Ürünler</a>
-                                </li>
-                                <li><a>Contact</a></li>
-                            </ul>
-                        </nav>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+								<li>
+									<a class="active" href="/Home/">   Anasayfa   </a>
+								</li>
+								<li>
+									<a class="active" href="/Products/">Ürünler</a>
+								</li>
+								<li><a>Contact</a></li>
+							</ul>
+						</nav>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
 
-    <main class="main">
+	<main class="main">
 
-        @RenderBody()
+		@RenderBody()
 
-    </main>
+	</main>
 
-    <br />
-    <hr />
-    <footer class="footer">
-        <div class="footer-1">
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-3 col-md-3 mb-30 wow animate__animated animate__fadeIn" data-wow-delay=".0s">
-                        <h5 class="neutral-900 text-uppercase mb-30"> İletişim </h5>
-                        <p class="neutral-900 font-lg desc-company"> Venezia Avm </p>
-                        <p class="neutral-900 font-lg phone-footer">+01 456 789</p>
-                        <p class="neutral-900 font-lg email-footer"> www.mostidea.com.tr  </p>
-                    </div>
-                    <div class="col-lg-9 mb-30">
-                        <div class="row">
-                            <div class="col-lg-3 col-md-6 mb-30 wow animate__animated animate__fadeIn" data-wow-delay=".1s">
-                                <h5 class="neutral-900 text-uppercase mb-30"> Şirketimiz </h5>
-                                <ul class="menu-footer">
-                                    <li><a href="about.html"> Hakkımızda </a></li>
+	<br />
+	<hr />
+	<footer class="footer">
+		<div class="footer-1">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-3 col-md-3 mb-30 wow animate__animated animate__fadeIn" data-wow-delay=".0s">
+						<h5 class="neutral-900 text-uppercase mb-30"> İletişim </h5>
+						<p class="neutral-900 font-lg desc-company"> Venezia Avm </p>
+						<p class="neutral-900 font-lg phone-footer">+01 456 789</p>
+						<p class="neutral-900 font-lg email-footer"> www.mostidea.com.tr  </p>
+					</div>
+					<div class="col-lg-9 mb-30">
+						<div class="row">
+							<div class="col-lg-3 col-md-6 mb-30 wow animate__animated animate__fadeIn" data-wow-delay=".1s">
+								<h5 class="neutral-900 text-uppercase mb-30"> Şirketimiz </h5>
+								<ul class="menu-footer">
+									<li><a href="about.html"> Hakkımızda </a></li>
 
-                                </ul>
-                            </div>
-                            <div class="col-lg-3 col-md-6 mb-30 wow animate__animated animate__fadeIn" data-wow-delay=".2s">
-                                <h5 class="neutral-900 text-uppercase mb-30">Customers</h5>
-                                <ul class="menu-footer">
-                                    <li><a href="contact.html">   </a></li>
+								</ul>
+							</div>
+							<div class="col-lg-3 col-md-6 mb-30 wow animate__animated animate__fadeIn" data-wow-delay=".2s">
+								<h5 class="neutral-900 text-uppercase mb-30">Customers</h5>
+								<ul class="menu-footer">
+									<li><a href="contact.html">   </a></li>
 
-                                </ul>
-                            </div>
-                            <div class="col-lg-3 col-md-6 mb-30 wow animate__animated animate__fadeIn" data-wow-delay=".3s">
-                                <h5 class="neutral-900 text-uppercase mb-30">SUPPORT</h5>
-                                <ul class="menu-footer">
-                                    <li><a href="#">Shipping Info</a></li>
+								</ul>
+							</div>
+							<div class="col-lg-3 col-md-6 mb-30 wow animate__animated animate__fadeIn" data-wow-delay=".3s">
+								<h5 class="neutral-900 text-uppercase mb-30">SUPPORT</h5>
+								<ul class="menu-footer">
+									<li><a href="#">Shipping Info</a></li>
 
-                                </ul>
-                            </div>
-                            <div class="col-lg-3 col-md-6 mb-30 wow animate__animated animate__fadeIn" data-wow-delay=".4s">
-                                <h5 class="neutral-900 text-uppercase mb-30">social</h5>
-                                <ul class="menu-footer">
-                                    <li><a class="facebook" href="#">Facebook</a></li>
-                                    <li><a class="twitter" href="#">Twitter</a></li>
-                                    <li><a class="instagram" href="#">Instagram</a></li>
+								</ul>
+							</div>
+							<div class="col-lg-3 col-md-6 mb-30 wow animate__animated animate__fadeIn" data-wow-delay=".4s">
+								<h5 class="neutral-900 text-uppercase mb-30">social</h5>
+								<ul class="menu-footer">
+									<li><a class="facebook" href="#">Facebook</a></li>
+									<li><a class="twitter" href="#">Twitter</a></li>
+									<li><a class="instagram" href="#">Instagram</a></li>
 
-                                    <li><a class="youtube" href="#">Youtube</a></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="footer-2">
-            <div class="container">
-                <div class="footer-bottom">
-                    <div class="row align-items-center">
-                        <div class="col-lg-3 col-md-12 text-center text-lg-start mb-20 wow animate__animated animate__fadeIn" data-wow-delay=".0s">
-                            <a href="/Home/">
-                                @* <img src="assets/imgs/template/logo-footer.svg" alt="kidify"> *@
-                                @await Component.InvokeAsync("SiteLogoMarket")
-                            </a>
-                        </div>
-                        <div class="col-lg-6 col-md-12 text-center mb-20 wow animate__animated animate__fadeIn" data-wow-delay=".0s"><span class="body-p1 neutral-900 mr-5">©2023</span><a href="#">Kidify</a>. All rights reserved</div>
-                        <div class="col-lg-3 col-md-12 text-center text-lg-end mb-20 wow animate__animated animate__fadeIn" data-wow-delay=".0s">
-                            <div class="d-flex justify-content-center justify-content-lg-end align-items-center box-all-payments">
-                                <div class="d-inline-block box-payments">
-                                    <img src="~/kidifytheme/assets/imgs/template/icons/mastercard.svg" alt="kidify">
-                                    <img src="~/kidifytheme/assets/imgs/template/icons/googlepay.svg" alt="kidify">
-                                    <img src="~/kidifytheme/assets/imgs/template/icons/payoneer.svg" alt="kidify">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </footer>
+									<li><a class="youtube" href="#">Youtube</a></li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="footer-2">
+			<div class="container">
+				<div class="footer-bottom">
+					<div class="row align-items-center">
+						<div class="col-lg-3 col-md-12 text-center text-lg-start mb-20 wow animate__animated animate__fadeIn" data-wow-delay=".0s">
+							<a href="/Home/">
+								@* <img src="assets/imgs/template/logo-footer.svg" alt="kidify"> *@
+								@await Component.InvokeAsync("SiteLogoMarket")
+							</a>
+						</div>
+						<div class="col-lg-6 col-md-12 text-center mb-20 wow animate__animated animate__fadeIn" data-wow-delay=".0s"><span class="body-p1 neutral-900 mr-5">©2023</span><a href="#">Kidify</a>. All rights reserved</div>
+						<div class="col-lg-3 col-md-12 text-center text-lg-end mb-20 wow animate__animated animate__fadeIn" data-wow-delay=".0s">
+							<div class="d-flex justify-content-center justify-content-lg-end align-items-center box-all-payments">
+								<div class="d-inline-block box-payments">
+									<img src="~/kidifytheme/assets/imgs/template/icons/mastercard.svg" alt="kidify">
+									<img src="~/kidifytheme/assets/imgs/template/icons/googlepay.svg" alt="kidify">
+									<img src="~/kidifytheme/assets/imgs/template/icons/payoneer.svg" alt="kidify">
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</footer>
 
-    <!-- Sweet-Alert  -->
-    <script src="~/rizztheme/assets/libs/sweetalert2/sweetalert2.min.js"></script>
-    <script src="~/rizztheme/assets/js/pages/sweet-alert.init.js"></script>
+	<!-- Sweet-Alert  -->
+	<script src="~/rizztheme/assets/libs/sweetalert2/sweetalert2.min.js"></script>
+	<script src="~/rizztheme/assets/js/pages/sweet-alert.init.js"></script>
 
-    <script src="~/kidifytheme/assets/js/vendors/modernizr-3.6.0.min.js"></script>
-    <script src="~/kidifytheme/assets/js/vendors/jquery-3.6.0.min.js"></script>
-    <script src="~/kidifytheme/assets/js/vendors/jquery-migrate-3.3.0.min.js"></script>
-    <script src="~/kidifytheme/assets/js/vendors/bootstrap.bundle.min.js"></script>
-    <script src="~/kidifytheme/assets/js/vendors/waypoints.js"></script>
-    <script src="~/kidifytheme/assets/js/vendors/wow.js"></script>
-    <script src="~/kidifytheme/assets/js/vendors/magnific-popup.js"></script>
-    <script src="~/kidifytheme/assets/js/vendors/perfect-scrollbar.min.js"></script>
-    <script src="~/kidifytheme/assets/js/vendors/select2.min.js"></script>
-    <script src="~/kidifytheme/assets/js/vendors/isotope.js"></script>
-    <script src="~/kidifytheme/assets/js/vendors/scrollup.js"></script>
-    <script src="~/kidifytheme/assets/js/vendors/swiper-bundle.min.js"></script>
-    <script src="~/kidifytheme/assets/js/vendors/noUISlider.js"></script>
-    <script src="~/kidifytheme/assets/js/vendors/slider.js"></script>
-    <!-- Count down-->
-    <script src="~/kidifytheme/assets/js/vendors/counterup.js"></script>
-    <script src="~/kidifytheme/assets/js/vendors/jquery.countdown.min.js"></script>
-    <!-- Count down-->
-    <script src="~/kidifytheme/assets/js/vendors/jquery.elevatezoom.js"></script>
-    <script src="~/kidifytheme/assets/js/vendors/slick.js"></script>
-    <script src="~/kidifytheme/assets/js/vendors/jquery-ui.js"></script>
-    <script src="~/kidifytheme/assets/js/vendors/jquery.timepicker.min.js"></script>
-    <script src="~/kidifytheme/assets/js/vendors/glightbox.min.js"></script>
-    <script src="~/kidifytheme/assets/js/maine209.js?v=1.0.0"></script>
+	<script src="~/kidifytheme/assets/js/vendors/modernizr-3.6.0.min.js"></script>
+	<script src="~/kidifytheme/assets/js/vendors/jquery-3.6.0.min.js"></script>
+	<script src="~/kidifytheme/assets/js/vendors/jquery-migrate-3.3.0.min.js"></script>
+	<script src="~/kidifytheme/assets/js/vendors/bootstrap.bundle.min.js"></script>
+	<script src="~/kidifytheme/assets/js/vendors/waypoints.js"></script>
+	<script src="~/kidifytheme/assets/js/vendors/wow.js"></script>
+	<script src="~/kidifytheme/assets/js/vendors/magnific-popup.js"></script>
+	<script src="~/kidifytheme/assets/js/vendors/perfect-scrollbar.min.js"></script>
+	<script src="~/kidifytheme/assets/js/vendors/select2.min.js"></script>
+	<script src="~/kidifytheme/assets/js/vendors/isotope.js"></script>
+	<script src="~/kidifytheme/assets/js/vendors/scrollup.js"></script>
+	<script src="~/kidifytheme/assets/js/vendors/swiper-bundle.min.js"></script>
+	<script src="~/kidifytheme/assets/js/vendors/noUISlider.js"></script>
+	<script src="~/kidifytheme/assets/js/vendors/slider.js"></script>
+	<!-- Count down-->
+	<script src="~/kidifytheme/assets/js/vendors/counterup.js"></script>
+	<script src="~/kidifytheme/assets/js/vendors/jquery.countdown.min.js"></script>
+	<!-- Count down-->
+	<script src="~/kidifytheme/assets/js/vendors/jquery.elevatezoom.js"></script>
+	<script src="~/kidifytheme/assets/js/vendors/slick.js"></script>
+	<script src="~/kidifytheme/assets/js/vendors/jquery-ui.js"></script>
+	<script src="~/kidifytheme/assets/js/vendors/jquery.timepicker.min.js"></script>
+	<script src="~/kidifytheme/assets/js/vendors/glightbox.min.js"></script>
+	<script src="~/kidifytheme/assets/js/maine209.js?v=1.0.0"></script>
 
-    @* <script src="~/js/layout.js"> </script> *@
-    <script src="~/jsmarket/layout.js"></script>
+	@* <script src="~/js/layout.js"> </script> *@
+	<script src="~/jsmarket/layout.js"></script>
 
-    @await RenderSectionAsync("Scripts", required: false)
+	@await RenderSectionAsync("Scripts", required: false)
 
 </body>
 </html>

@@ -87,3 +87,11 @@ function updateBasketCount() {
     });
 }
 
+
+document.querySelectorAll('.language-change').forEach(item => {
+    item.addEventListener('click', function () {
+        var culture = this.getAttribute('data-culture');
+        fetch('/Home/ChangeLanguage?culture=' + culture, { method: 'POST' })
+            .then(response => location.reload()); // Sayfayı yenileyerek değişikliği uygula
+    });
+});

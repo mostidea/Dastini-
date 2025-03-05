@@ -287,7 +287,7 @@
 
 					<li class="dropdown topbar-item">
 						<a class="nav-link dropdown-toggle arrow-none nav-icon" data-bs-toggle="dropdown" href="#" role="button"
-						   aria-haspopup="false" aria-expanded="false">
+							 aria-haspopup="false" aria-expanded="false">
 							<img src="@picturepath" alt="" class="thumb-lg rounded-circle">
 						</a>
 						<div class="dropdown-menu dropdown-menu-end py-0">
@@ -374,16 +374,31 @@
 									<li class="nav-item">
 										<a class="nav-link" href="/Panel/Store/Dashboard/" role="button">
 											<i class="las la-home menu-icon"></i>
-											<span>Anasayfa</span>
+											<span> Mağaza Anasayfa </span>
+										</a>
+									</li>
+								}
+								@if (isSuperAdmin)
+								{
+									<li class="nav-item">
+										<a class="nav-link" href="/Panel/Home/" role="button">
+											<i class="las la-home menu-icon"></i>
+											<span> Admin Anasayfa </span>
 										</a>
 									</li>
 								}
 
 								<li class="nav-item">
+									<a class="nav-link" href="/Home/" role="button">
+										<i class="las la-store-alt menu-icon"></i>
+										<span> E-Ticaret Market </span>
+									</a>
+								</li>
+
+								<li class="nav-item">
 									<a class="nav-link" href="/Panel/Home/Notifications/" role="button">
 										@* <i class="iconoir-home-simple menu-icon"></i> *@
 										<i class="las la-bell menu-icon"></i>
-										@* <span> Bildirimler  </span> *@
 										<span> Bildirimler  </span>
 										<span id="notificationBadge" class="badge bg-danger" style="margin-left:5px;font-size:small;display: none;">
 											0

@@ -1,8 +1,13 @@
-﻿@using Shift_System.Domain.Entities.Models
+﻿@using Microsoft.AspNetCore.Localization
+@using Shift_System.Domain.Entities.Models
+@using Shift_System_UI.Resources
+@using System.Globalization
 @model ProductDetailViewModel
 
 @{
 	Layout = "~/Views/Shared/_Layout.cshtml";
+	// Kullanıcının seçtiği dili al (RequestCulture'dan çekiyoruz)
+	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
 }
 
 <section class="section block-product-content">
@@ -49,9 +54,8 @@
 						<p class="font-md neutral-900">@Model.Description</p>
 					</div>
 
-
 					<div class="block-size">
-						<span>Renk ve Beden Seçenekleri :</span>
+						<span> @SharedResource.GetString("colorsandsizesvariants", currentCulture.Name)  </span>
 						<div class="box-list-sizes">
 							<div class="list-sizes">
 								@foreach (var variant in Model.Variants)
@@ -71,14 +75,13 @@
 						</div>
 					</div>
 
-
 					<div class="block-quantity">
 						<div class="font-sm neutral-500 mb-15">Stock: <strong>@Model.Variants.Sum(v => v.Stock)</strong></div>
 					</div>
 
 					<div class="box-form-cart">
-						<a class="btn btn-brand-1-border" id="btnFavouriteDetail"> Favorilere Ekle </a>
-						<a class="btn btn-brand-1-xl" id="btnCartAddDetail">Sepete Ekle </a>
+						<a class="btn btn-brand-1-border" id="btnFavouriteDetail"> @SharedResource.GetString("addtofavourites", currentCulture.Name) </a>
+						<a class="btn btn-brand-1-xl" id="btnCartAddDetail"> @SharedResource.GetString("addtocart", currentCulture.Name) </a>
 					</div>
 
 					<div class="box-product-tag d-flex justify-content-between align-items-end">
@@ -91,10 +94,7 @@
 
 			<div class="col-lg-2">
 				<div class="box-product-right-2">
-					<div class="d-flex align-content-center align-seft-center mb-15">
-						<img class="mr-5" src="~/KidifyTheme/assets/imgs/page/product/vendor-logo.png" alt="Kidify">
-						<div class="text-md text-bold"> Wooki fashion </div>
-					</div>
+					 
 					<div class="row mb-15">
 						<div class="col-lg-4">
 							<p class="text-bold text-sm">4.6 / 4</p>
@@ -109,7 +109,7 @@
 							<div class="text-xs neutral-500">Responsive</div>
 						</div>
 					</div>
-					<div class="d-flex mb-30 align-items-center"><a class="btn-vendor mr-15" href="#">Visit Store</a><a class="follow-vendor" href="#">+ Follow Store</a></div>
+				 
 					<div class="hr mb-20"></div>
 					<div class="row mb-20">
 						<div class="col-6 d-flex mb-15">
@@ -218,11 +218,8 @@
 @section Scripts {
 
 	<script type="text/javascript">
-
-			 
-
-
-				let selectedVariant = null;
+		 
+		 	let selectedVariant = null;
 
 		$(document).ready(function () {
 

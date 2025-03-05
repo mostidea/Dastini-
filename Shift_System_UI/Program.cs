@@ -1,5 +1,8 @@
+ï»¿using System.Globalization;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc.Authorization;
+using Microsoft.Extensions.Options;
 using Shift_System.Application;
 using Shift_System.Application.Extensions;
 using Shift_System.Infrastructure.Services;
@@ -9,6 +12,29 @@ using Shift_System_UI.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// ðŸ”¹ Localization iÃ§in servisleri ekle
+var supportedCultures = new[]
+{
+    new CultureInfo("en-US"),
+    new CultureInfo("tr-TR"),
+    new CultureInfo("de-DE")
+};
+
+builder.Services.Configure<RequestLocalizationOptions>(options =>
+{
+    options.DefaultRequestCulture = new RequestCulture("tr-TR");
+    options.SupportedCultures = supportedCultures;
+    options.SupportedUICultures = supportedCultures;
+    options.ApplyCurrentCultureToResponseHeaders = true;
+});
+
+// ðŸ”¹ View'ler iÃ§in Localization ayarla
+builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
+
+builder.Services.AddControllersWithViews()
+    .AddViewLocalization()
+    .AddDataAnnotationsLocalization();
+
 builder.Services.AddSignalR();
 
 // IHttpContextAccessor ekleyin
@@ -17,11 +43,11 @@ builder.Services.AddHttpContextAccessor();
 // HttpClient servisini ekleyin
 builder.Services.AddHttpClient("ApiClient", client =>
 {
-    client.BaseAddress = new Uri(builder.Configuration["TokenOptions:BaseApiUrl"]);  // API'nin temel adresini buraya yazýn
+    client.BaseAddress = new Uri(builder.Configuration["TokenOptions:BaseApiUrl"]);  // API'nin temel adresini buraya yazÄ±n
     client.DefaultRequestHeaders.Add("Accept", "application/json");
 
-    // Örneðin, burada Bearer token'ý da ekleyebilirsiniz, ancak token dinamik olarak deðiþeceði için
-    // her bir istek öncesinde token'ý eklemek daha doðru olur
+    // Ã–rneÄŸin, burada Bearer token'Ä± da ekleyebilirsiniz, ancak token dinamik olarak deÄŸiÅŸeceÄŸi iÃ§in
+    // her bir istek Ã¶ncesinde token'Ä± eklemek daha doÄŸru olur
 });
 
 builder.Services.AddScoped<ApiService>();
@@ -31,10 +57,10 @@ builder.Services.AddScoped<WebSiteSettingService>();
 builder.Services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
 builder.Services.AddSession(options =>
 {
-    options.IdleTimeout = TimeSpan.FromMinutes(99999); // Oturum süresi, 15 dakika
-    options.Cookie.HttpOnly = false; // Sadece HTTP istekleriyle eriþim
-    options.Cookie.IsEssential = true; // GDPR uyumluluðu için gerekli
-    options.Cookie.SecurePolicy = CookieSecurePolicy.None; // Sadece HTTPS üzerinden gönder
+    options.IdleTimeout = TimeSpan.FromMinutes(99999); // Oturum sÃ¼resi, 15 dakika
+    options.Cookie.HttpOnly = false; // Sadece HTTP istekleriyle eriÅŸim
+    options.Cookie.IsEssential = true; // GDPR uyumluluÄŸu iÃ§in gerekli
+    options.Cookie.SecurePolicy = CookieSecurePolicy.None; // Sadece HTTPS Ã¼zerinden gÃ¶nder
 });
 
 // Add services to the container with authentication and authorization settings.
@@ -55,14 +81,18 @@ builder.Services.ConfigureApplicationCookie(options =>
 {
     options.Cookie.SameSite = SameSiteMode.Strict;
     options.Cookie.HttpOnly = false;
-    options.Cookie.SecurePolicy = CookieSecurePolicy.None; // Geliþtirme için uygun. Yayýn aþamasýnda sadece https istekler için Always yap
+    options.Cookie.SecurePolicy = CookieSecurePolicy.None; // GeliÅŸtirme iÃ§in uygun. YayÄ±n aÅŸamasÄ±nda sadece https istekler iÃ§in Always yap
     options.ExpireTimeSpan = TimeSpan.FromMinutes(99999);
     options.LoginPath = "/Panel/Account/Login/";
     options.AccessDeniedPath = "/Panel/Auth/AccessDenied/";
-    options.SlidingExpiration = true; // Her istekle birlikte süresini uzat
+    options.SlidingExpiration = true; // Her istekle birlikte sÃ¼resini uzat
 });
 
 var app = builder.Build();
+
+// ðŸ”¹ Localization Middleware EKLE! (Dil deÄŸiÅŸiminin Ã§alÄ±ÅŸmasÄ± iÃ§in GEREKLÄ°!)
+var localizationOptions = app.Services.GetRequiredService<IOptions<RequestLocalizationOptions>>().Value;
+app.UseRequestLocalization(localizationOptions);
 
 app.MapHub<NotificationHub>("/notificationHub");
 
@@ -82,7 +112,7 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseStatusCodePagesWithReExecute("/Panel/Auth/Page404/", "?code={0}");
-app.UseSession(); // Session middleware'i kullanýma alýn
+app.UseSession(); // Session middleware'i kullanÄ±ma alÄ±n
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();

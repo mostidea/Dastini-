@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Shift_System.Domain.Entities.Tables;
@@ -33,6 +34,26 @@ namespace Shift_System_UI.Controllers
             public List<Banner> Banners { get; set; }
             public List<Brand> Brands { get; set; }
         }
+
+
+        
+        public IActionResult ChangeLanguage(string culture)
+        {
+            Response.Cookies.Append(
+                CookieRequestCultureProvider.DefaultCookieName,
+                CookieRequestCultureProvider.MakeCookieValue(new RequestCulture(culture)),
+                new CookieOptions
+                {
+                    Expires = DateTime.UtcNow.AddYears(1),
+                    Path = "/",
+                    HttpOnly = false, // Bunu test etmek için false yapabilirsin
+                    Secure = false // Eğer HTTPS kullanmıyorsan bunu false yap
+                }
+            );
+
+            return Redirect(Request.Headers["Referer"].ToString());
+        }
+
 
     }
 }

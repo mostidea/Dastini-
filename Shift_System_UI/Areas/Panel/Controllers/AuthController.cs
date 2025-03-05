@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
 using Shift_System.Domain.Entities.Models;
@@ -305,17 +306,15 @@ namespace Shift_System_UI.Areas.Panel.Controllers
         [Authorize]
         public IActionResult Logout()
         {
-            // Kullanıcıyı sistemden çıkart
             var result = _signInManager.SignOutAsync();
             if (result.IsCompleted)
             {
-                // Oturumu temizle
                 _httpContextAccessor.HttpContext.Session.Clear();
-                // Tüm çerezleri temizle
-                if (_httpContextAccessor.HttpContext.Request.Cookies.Count > 0)
+                var cultureCookieName = CookieRequestCultureProvider.DefaultCookieName;
+                var cookies = _httpContextAccessor.HttpContext.Request.Cookies.Keys;
+                foreach (var cookie in cookies)
                 {
-                    var cookies = _httpContextAccessor.HttpContext.Request.Cookies.Keys;
-                    foreach (var cookie in cookies)
+                    if (cookie != cultureCookieName)
                     {
                         _httpContextAccessor.HttpContext.Response.Cookies.Delete(cookie);
                     }
