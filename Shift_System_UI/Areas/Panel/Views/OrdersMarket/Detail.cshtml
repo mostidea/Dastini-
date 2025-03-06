@@ -1,9 +1,4 @@
-﻿@using Shift_System.Domain.Entities.Tables
-@using Shift_System.Shared.Helpers
-@model IEnumerable<OrderDetailMarket>
-@using Microsoft.AspNetCore.Identity
-@inject SignInManager<AppUser> SignInManager
-@inject UserManager<AppUser> UserManager
+﻿@model IEnumerable<OrderDetailMarket>
 
 @{
 	var user = await UserManager.GetUserAsync(User);

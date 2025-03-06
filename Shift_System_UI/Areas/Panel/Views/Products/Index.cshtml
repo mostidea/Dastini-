@@ -1,8 +1,4 @@
-﻿@using Shift_System.Application.Features.Products.Queries
-@using Shift_System.Domain.Entities.Tables
-@model IEnumerable<GetAllProductsDto>
-@using Shift_System.Shared.Helpers
-
+﻿@model IEnumerable<GetAllProductsDto>
 
 <div class="modal fade" id="qrBarCodeModal" tabindex="-1" aria-labelledby="qrCodeModalLabel" aria-hidden="true">
 	<div class="modal-dialog modal-sm modal-dialog-centered">
@@ -107,7 +103,7 @@
 											int totalStock = product.ProductVariants.Sum(x => x.Stock ?? 0);
 										}
 
-										<span style="font-size:smaller" class="badge @(totalStock < 15 ? "bg-danger" : totalStock >= 15 && 
+										<span style="font-size:smaller" class="badge @(totalStock < 15 ? "bg-danger" : totalStock >= 15 &&
 totalStock <= 50 ? "bg-warning" :   "bg-success")">
 											@(totalStock < 15 ? "Kritik" : totalStock >= 15 && totalStock <= 50 ? "Normal" : "İyi")
 										</span>
@@ -135,7 +131,6 @@ totalStock <= 50 ? "bg-warning" :   "bg-success")">
 		</div>
 	</div>
 </div>
-
 
 @section Scripts {
 	<script type="text/javascript">

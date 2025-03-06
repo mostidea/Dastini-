@@ -1,6 +1,4 @@
-﻿@using Shift_System.Application.Features.Products.Queries
-@using Shift_System.Shared.Helpers
-@model GetAllProductsDto
+﻿@model GetAllProductsDto
 
 <style>
 	.hover-zoom:hover {
@@ -49,16 +47,16 @@
 												<img src="@image.ImageUrl" width="60" height="60" />
 												<div style="display: flex; flex-direction: row; gap: 5px; margin-top: 5px;">
 													<button type="button" class="btn btn-sm btn-outline-danger"
-															data-url="@Url.Action("DeleteProductImage", "Products", new
+																	data-url="@Url.Action("DeleteProductImage", "Products", new
 														{
 															ProductImageId = image.Id
 														})"
-															onclick="deleteImage(this)">
+																	onclick="deleteImage(this)">
 														<i class="fas fa-trash"></i>
 													</button>
 													<button type="button" class="btn btn-sm btn-outline-info"
-															data-url="@Url.Action("SetShowCaseCommand", "Products", new { ProductImageId = image.Id })"
-															onclick="setShowCaseImage(this)">
+																	data-url="@Url.Action("SetShowCaseCommand", "Products", new { ProductImageId = image.Id })"
+																	onclick="setShowCaseImage(this)">
 														<i class="far fa-object-ungroup"></i>
 													</button>
 												</div>
@@ -208,9 +206,9 @@
 												@if (!string.IsNullOrEmpty(variant.QRCodeImage))
 												{
 													<button type="button" class="btn btn-link p-0 hover-zoom"
-															data-bs-toggle="modal"
-															data-bs-target="#qrBarCodeModal"
-															onclick="showQRandBarcode('@variant.QRCodeImage')">
+																	data-bs-toggle="modal"
+																	data-bs-target="#qrBarCodeModal"
+																	onclick="showQRandBarcode('@variant.QRCodeImage')">
 														<div style="width: 25px; height: 25px; background-size: cover; background-image: url('@variant.QRCodeImage');"></div>
 													</button>
 												}
@@ -219,9 +217,9 @@
 												@if (!string.IsNullOrEmpty(variant.BarcodeImage))
 												{
 													<button type="button" class="btn btn-link p-0 hover-zoom"
-															data-bs-toggle="modal"
-															data-bs-target="#qrBarCodeModal"
-															onclick="showQRandBarcode('@variant.BarcodeImage')">
+																	data-bs-toggle="modal"
+																	data-bs-target="#qrBarCodeModal"
+																	onclick="showQRandBarcode('@variant.BarcodeImage')">
 														<div style="width: 25px; height: 25px; background-size: cover; background-image: url('@variant.BarcodeImage');"></div>
 													</button>
 												}
@@ -239,7 +237,7 @@
 
 											<td>
 												<button class="btn btn-sm @(variant.Status == true ? "btn-danger" : "btn-info")"
-														onclick="deleteVariant('@variant.Id')">
+																onclick="deleteVariant('@variant.Id')">
 													<i class="fas @(variant.Status == true ? "fa-times" : "fa-check")"></i>
 													@(variant.Status == true ? "Pasif Yap" : "Aktif Yap")
 												</button>

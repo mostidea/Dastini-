@@ -1,7 +1,4 @@
-﻿@using Microsoft.AspNetCore.Localization
-@using Shift_System_UI.Resources
-@using System.Globalization
-
+﻿
 @{
 	// Kullanıcının seçtiği dili al (RequestCulture'dan çekiyoruz)
 	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
