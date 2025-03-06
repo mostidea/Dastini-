@@ -1,4 +1,8 @@
-﻿
+﻿@{
+	// Kullanıcının seçtiği dili al (RequestCulture'dan çekiyoruz)
+	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
+}
+
 <div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
 	<div class="modal-dialog modal-lg">
 		<div class="modal-content">
@@ -31,7 +35,7 @@
 <div class="card shadow-lg rounded-4">
 	<div class="card-header d-flex justify-content-between align-items-center">
 		<h5 class="card-title mb-0">
-			<i style="font-size:large" class="las la-shopping-bag"></i> @StaticValueHelpers.Basket
+			<i style="font-size:large" class="las la-shopping-bag"></i> @SharedResource.GetString("basket", currentCulture.Name)
 		</h5>
 	</div>
 
@@ -42,14 +46,14 @@
 					<table class="table" id="productsTable">
 						<thead class="table-light">
 							<tr>
-								<th> Görsel </th>
-								<th> Ürün Adı </th>
-								<th> Ürün Kodu </th>
-								<th> Beden </th>
-								<th> Renk </th>
-								<th> Birim Fiyat </th>
-								<th> Adet </th>
-								<th> Ara Toplam </th>
+								<th> @SharedResource.GetString("image", currentCulture.Name) </th>
+								<th> @SharedResource.GetString("productname", currentCulture.Name) </th>
+								<th> @SharedResource.GetString("productcode", currentCulture.Name) </th>
+								<th> @SharedResource.GetString("size", currentCulture.Name) </th>
+								<th> @SharedResource.GetString("color", currentCulture.Name) </th>
+								<th> @SharedResource.GetString("unitprice", currentCulture.Name) </th>
+								<th> @SharedResource.GetString("quantity", currentCulture.Name) </th>
+								<th> @SharedResource.GetString("subtotal", currentCulture.Name) </th>
 								<th></th>
 							</tr>
 						</thead>
@@ -66,7 +70,7 @@
 			<div class="col-md-7">
 				<div class="row mb-3">
 					<div class="col-md-3 d-flex align-items-center">
-						<strong>Açıklama:</strong>
+						<strong>@SharedResource.GetString("description", currentCulture.Name):</strong>
 					</div>
 					<div class="col-md-9">
 						<textarea class="form-control" id="description" rows="3" name="Name"></textarea>
@@ -81,24 +85,23 @@
 					</div>
 				</div>
 			</div>
-
-			<!-- Sipariş Özeti Sağ Tarafta -->
+ 
 			<div class="col-md-5">
 				<div class="card">
 					<div class="card-header text-center">
-						<h4 class="mb-0">Sipariş Özeti</h4>
+						<h4 class="mb-0">@SharedResource.GetString("ordersummary", currentCulture.Name)</h4>
 					</div>
 					<div class="card-body">
 						<div class="d-flex justify-content-between">
-							<p class="text-body fw-semibold">Toplam Tutar :</p>
+							<p class="text-body fw-semibold"> @SharedResource.GetString("price", currentCulture.Name) :</p>
 							<p class="text-body-emphasis fw-semibold" id="subtotal">₺0.00</p>
 						</div>
 						<div class="d-flex justify-content-between">
-							<p class="text-body fw-semibold">KDV (%18) :</p>
+							<p class="text-body fw-semibold"> @SharedResource.GetString("tax", currentCulture.Name) (%18) :</p>
 							<p class="text-danger fw-semibold" id="tax">₺0.00</p>
 						</div>
 						<div class="d-flex justify-content-between">
-							<p class="text-body fw-semibold mb-0">Genel Toplam :</p>
+							<p class="text-body fw-semibold mb-0">  @SharedResource.GetString("total", currentCulture.Name) :</p>
 							<p class="text-body-emphasis fw-semibold mb-0" id="total">₺0.00</p>
 						</div>
 					</div>
@@ -111,10 +114,10 @@
 		<div class="row mt-3" id="basket-actions">
 			<div class="col-lg-3">
 				<a href="/Panel/Products/List/" class="btn btn-sm btn-secondary mb-2">
-					<i class="fas fa-arrow-left"></i> Ürünlere Geri Dön
+					<i class="fas fa-arrow-left"></i> @SharedResource.GetString("goback", currentCulture.Name)
 				</a>
 				<button class="btn btn-sm btn-warning d-block" id="clear-basket">
-					<i class="fas fa-times"></i> Sepeti Temizle
+					<i class="fas fa-times"></i> @SharedResource.GetString("clear", currentCulture.Name)
 				</button>
 			</div>
 		</div>

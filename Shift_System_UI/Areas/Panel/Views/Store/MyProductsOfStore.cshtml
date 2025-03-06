@@ -1,29 +1,34 @@
 ﻿@model IEnumerable<ProductStockOfStore>
 
+@{
+	// Kullanıcının seçtiği dili al (RequestCulture'dan çekiyoruz)
+	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
+}
+
 <div class="card shadow-lg rounded-4">
 	<div class="card-header d-flex justify-content-between align-items-center">
 		<h5 class="card-title mb-0">
-			<i style="font-size:large" class="las la-warehouse"></i>  Stoğunuzdaki Ürünler
+			<i style="font-size:large" class="las la-warehouse"></i> @SharedResource.GetString("myproductsinstock", currentCulture.Name)
 		</h5>
 	</div>
 	<div class="card-body">
 
-		<p> -Kritik stok seviyesindeki ürünleriniz kırmızı ile belirtilmiştir </p>
+		<p> -@SharedResource.GetString("myproductsofstore1", currentCulture.Name) </p>
 		<br />
 
 		@if (Model != null && Model.Any())
 		{
 			<div class="table-responsive">
 				<table class="table dataTable" id="datatable_1">
-					<thead class="table-light">
+					<thead>
 						<tr>
-							<th>Görsel </th>
-							<th>Ürün Adı </th>
-							<th>Ürün Kodu </th>
-							<th>Kategori </th>
-							<th>Renk </th>
-							<th>Beden </th>
-							<th>Kalan Stok Miktarı</th>
+							<th> @SharedResource.GetString("image", currentCulture.Name) </th>
+							<th> @SharedResource.GetString("productname", currentCulture.Name) </th>
+							<th> @SharedResource.GetString("productcode", currentCulture.Name) </th>
+							<th> @SharedResource.GetString("subcategory", currentCulture.Name) </th>
+							<th> @SharedResource.GetString("color", currentCulture.Name) </th>
+							<th> @SharedResource.GetString("size", currentCulture.Name) </th>
+							<th> @SharedResource.GetString("stock", currentCulture.Name) </th>
 						</tr>
 					</thead>
 					<tbody>
@@ -47,7 +52,7 @@
 								<td style="font-size:medium">
 									@if (item.Quantity < 15)
 									{
-										<span  class="badge bg-danger">@item.Quantity</span>  <!-- 15'ten az -->
+										<span class="badge bg-danger">@item.Quantity</span>  <!-- 15'ten az -->
 									}
 									else if (item.Quantity > 50)
 									{
@@ -67,7 +72,7 @@
 		}
 		else
 		{
-			<span style="font-size:medium" class="badge bg-warning">@Messages.Data_Not_Found_TR</span>
+			<span style="font-size:medium" class="badge bg-warning">  @SharedResource.GetString("datanotfound", currentCulture.Name)  </span>
 		}
 
 	</div>

@@ -301,7 +301,7 @@
     <value>Görünüm</value>
   </data>
   <data name="tickets" xml:space="preserve">
-    <value>Talepler</value>
+    <value>Destek Talepleri</value>
   </data>
   <data name="privacy" xml:space="preserve">
     <value>Gizlilik</value>
@@ -455,5 +455,92 @@
   </data>
   <data name="myprofile" xml:space="preserve">
     <value>Profilim</value>
+  </data>
+  <data name="assignmodule" xml:space="preserve">
+    <value>Modül Ata</value>
+  </data>
+  <data name="taxnumber" xml:space="preserve">
+    <value>Vergi Numarası</value>
+  </data>
+  <data name="taxoffice" xml:space="preserve">
+    <value>Vergi Dairesi</value>
+  </data>
+  <data name="storename" xml:space="preserve">
+    <value>Mağaza Adı</value>
+  </data>
+  <data name="authorized" xml:space="preserve">
+    <value>Yetkili Kişi</value>
+  </data>
+  <data name="subcategory" xml:space="preserve">
+    <value>Alt Kategori</value>
+  </data>
+  <data name="myproductsofstore1" xml:space="preserve">
+    <value>Kritik stok seviyesindeki ürünleriniz kırmızı ile belirtilmiştir</value>
+  </data>
+  <data name="ordersummary" xml:space="preserve">
+    <value>Sipariş Özeti</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Gönder</value>
+  </data>
+  <data name="addfile" xml:space="preserve">
+    <value>Dosya Ekle</value>
+  </data>
+  <data name="subject" xml:space="preserve">
+    <value>Konu</value>
+  </data>
+  <data name="ticketcreate" xml:space="preserve">
+    <value>Destek Talebi Oluştur</value>
+  </data>
+  <data name="ticketno" xml:space="preserve">
+    <value>Talep Numarası</value>
+  </data>
+  <data name="open" xml:space="preserve">
+    <value>Açık</value>
+  </data>
+  <data name="close" xml:space="preserve">
+    <value>Kapalı</value>
+  </data>
+  <data name="ticketclosed" xml:space="preserve">
+    <value>Talep Kapandı</value>
+  </data>
+  <data name="order" xml:space="preserve">
+    <value>Sipariş</value>
+  </data>
+  <data name="payment" xml:space="preserve">
+    <value>Ödeme</value>
+  </data>
+  <data name="productissues" xml:space="preserve">
+    <value>Ürün Sorunları</value>
+  </data>
+  <data name="generalsupport" xml:space="preserve">
+    <value>Genel Destek</value>
+  </data>
+  <data name="pended" xml:space="preserve">
+    <value>Beklemede</value>
+  </data>
+  <data name="stockproductorder" xml:space="preserve">
+    <value>Stok Ürün Siparişi</value>
+  </data>
+  <data name="orderrejected" xml:space="preserve">
+    <value>Sipariş Reddedildi</value>
+  </data>
+  <data name="ordercompleted" xml:space="preserve">
+    <value>Sipariş Tamamlandı</value>
+  </data>
+  <data name="all" xml:space="preserve">
+    <value>Tümü</value>
+  </data>
+  <data name="daily" xml:space="preserve">
+    <value>Günlük</value>
+  </data>
+  <data name="weekly" xml:space="preserve">
+    <value>Haftalık</value>
+  </data>
+  <data name="monthly" xml:space="preserve">
+    <value>Aylık</value>
+  </data>
+  <data name="3months" xml:space="preserve">
+    <value>3 Aylık</value>
   </data>
 </root>

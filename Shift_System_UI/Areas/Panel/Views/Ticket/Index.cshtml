@@ -1,14 +1,14 @@
 ﻿@model IEnumerable<Ticket>
 
 @{
-	// Giriş yapan kullanıcının kimlik doğrulamasını kontrol edin
-	var user = await UserManager.GetUserAsync(User); // Kullanıcıyı al
+	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
+	var user = await UserManager.GetUserAsync(User);
 	List<string> roles = new List<string>();
 	bool isSuperAdmin = false;
 	bool isDealer = false;
-	if (user != null) // Eğer kullanıcı null değilse
+	if (user != null)
 	{
-		roles = (await UserManager.GetRolesAsync(user)).ToList(); // Rolleri al
+		roles = (await UserManager.GetRolesAsync(user)).ToList();
 		isDealer = roles.Contains("Dealer");
 		isSuperAdmin = roles.Contains("SuperAdmin");
 	}
@@ -17,7 +17,7 @@
 <div class="card shadow-lg rounded-4">
 	<div class="card-header d-flex justify-content-between align-items-center">
 		<h5 class="card-title mb-0">
-			<i style="font-size:large" class="las la-file-invoice"></i> Destek Talepleri
+			<i style="font-size:large" class="las la-file-invoice"></i> @SharedResource.GetString("tickets", currentCulture.Name)
 		</h5>
 	</div>
 	<div class="card-body">
@@ -26,7 +26,7 @@
 		{
 			<div class="col-md-6">
 				<button class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#addTicketModal">
-					<i class="fas fa-plus-circle"></i> Talep Oluştur
+					<i class="fas fa-plus-circle"></i> @SharedResource.GetString("ticketcreate", currentCulture.Name)
 				</button>
 			</div> <br />
 		}
@@ -37,11 +37,11 @@
 				<table class="table dataTable" id="datatable_2">
 					<thead>
 						<tr>
-							<th> Talep Numarası </th>
-							<th> Konu </th>
-							<th> Tarih </th>
-							<th> Durum </th>
-							<th> Detay </th>
+							<th> @SharedResource.GetString("ticketno", currentCulture.Name) </th>
+							<th> @SharedResource.GetString("subject", currentCulture.Name) </th>
+							<th> @SharedResource.GetString("date", currentCulture.Name) </th>
+							<th> @SharedResource.GetString("status", currentCulture.Name) </th>
+							<th> @SharedResource.GetString("detail", currentCulture.Name) </th>
 						</tr>
 					</thead>
 					<tbody id="ticketTableBody">
@@ -54,16 +54,16 @@
 								<td>
 									@if (ticket.UserApproved == true)
 									{
-										<span style="font-size:smaller" class="badge bg-success">Talep Kapandı</span>
+										<span style="font-size:smaller" class="badge bg-success">  @SharedResource.GetString("ticketclosed", currentCulture.Name) </span>
 									}
 									else
 									{
-										<span style="font-size:smaller" class="badge bg-warning">Açık</span>
+										<span style="font-size:smaller" class="badge bg-warning">@SharedResource.GetString("open", currentCulture.Name)</span>
 									}
 								</td>
 								<td>
 									<a href="/Panel/Ticket/Details?id=@ticket.Id" class="btn btn-sm btn-info">
-										<i class="fas fa-eye"></i> Detay
+										<i class="fas fa-eye"></i> @SharedResource.GetString("detail", currentCulture.Name)
 									</a>
 								</td>
 							</tr>
@@ -74,7 +74,7 @@
 		}
 		else
 		{
-			<span style="font-size:medium" class="badge bg-warning">@Messages.Data_Not_Found_TR</span>
+			<span style="font-size:medium" class="badge bg-warning"> @SharedResource.GetString("datanotfound", currentCulture.Name) </span>
 		}
 	</div>
 </div>
@@ -84,34 +84,34 @@
 	<div class="modal-dialog">
 		<div class="modal-content">
 			<div class="modal-header bg-info">
-				<h5 class="modal-title" id="addTicketModalLabel"> Destek Talebi Oluştur</h5>
+				<h5 class="modal-title" id="addTicketModalLabel"> @SharedResource.GetString("ticketcreate", currentCulture.Name) </h5>
 				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			</div>
 			<div class="modal-body">
 				<form id="addTicketForm">
 
 					<div class="mb-3">
-						<label for="operationTypeId" class="form-label"> Konu </label>
+						<label for="operationTypeId" class="form-label"> @SharedResource.GetString("subject", currentCulture.Name) </label>
 						<select class="form-control form-control-sm" id="subject" name="subject">
-							<option value="Sipariş">Sipariş</option>
-							<option value="Ödeme">Ödeme</option>
-							<option value="Ürün Sorunları">Ürün Sorunları</option>
-							<option value="Genel Destek">Genel Destek</option>
+							<option value="Sipariş"> @SharedResource.GetString("order", currentCulture.Name) </option>
+							<option value="Ödeme">  @SharedResource.GetString("payment", currentCulture.Name) </option>
+							<option value="Ürün Sorunları"> @SharedResource.GetString("productissues", currentCulture.Name)</option>
+							<option value="Genel Destek"> @SharedResource.GetString("generalsupport", currentCulture.Name)  </option>
 						</select>
 					</div>
 
 					<div class="mb-3">
-						<label for="subject" class="form-label"> Açıklama </label>
+						<label for="subject" class="form-label"> @SharedResource.GetString("description", currentCulture.Name) </label>
 						<textarea rows="5" class="form-control form-control-sm" name="description" required> </textarea>
 					</div>
 
 					<div class="mb-3">
-						<label for="file" class="form-label">Dosya Ekle</label>
+						<label for="file" class="form-label">  @SharedResource.GetString("addfile", currentCulture.Name)  </label>
 						<input type="file" class="form-control form-control-sm" id="file" name="File">
 					</div>
 
 					<div class="text-center">
-						<button type="submit" class="btn btn-sm btn-info">  <i class="fas fa-paper-plane"> </i>  Gönder </button>
+						<button type="submit" class="btn btn-sm btn-info">  <i class="fas fa-paper-plane"> </i>  @SharedResource.GetString("send", currentCulture.Name) </button>
 					</div>
 
 				</form>

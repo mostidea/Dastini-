@@ -36,8 +36,8 @@
 						@foreach (var option in new List<string> { "", "daily", "weekly", "monthly", "3months" })
 						{
 							<option value="@option" selected="@(ViewBag.DateFilter == option ? "selected" : null)">
-								@(option == "" ? "Tümü" : option == "daily" ? "Günlük" :
-														option == "weekly" ? "Haftalık" : option == "monthly" ? "Aylık" : "3 Ay")
+								@(option == "" ? SharedResource.GetString("all", currentCulture.Name)
+														: SharedResource.GetString(option, currentCulture.Name))
 							</option>
 						}
 					</select>
@@ -83,7 +83,7 @@
 						</th>
 						<th>
 							<a href="@Url.Action("Index", new { page = ViewBag.CurrentPage, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, pageSize = ViewBag.PageSize, sortColumn = "IsPaid", sortOrder = ViewBag.SortColumn == "IsPaid" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
-								Ödeme @(ViewBag.SortColumn == "IsPaid" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
+								@SharedResource.GetString("payment", currentCulture.Name) @(ViewBag.SortColumn == "IsPaid" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
 							</a>
 						</th>
 						<th>@SharedResource.GetString("operations", currentCulture.Name)</th>
@@ -97,13 +97,19 @@
 							<td>₺@item.TotalPrice.ToString("F2")</td>
 							<td>
 								<span style="font-size:smaller" class="badge @(item.OperationType?.Name switch {
-            "Sipariş Reddedildi" => "bg-danger",
-            "Sipariş Tamamlandı" => "bg-success",
-            "Beklemede" => "bg-warning",
-            "Aktif" => "bg-primary",
-            "Stok Ürün Siparişi" => "bg-info",
-            _ => "bg-secondary"    })">
-									@item.OperationType?.Name
+  "Sipariş Reddedildi" => "bg-danger",  "Sipariş Tamamlandı" => "bg-success",
+  "Beklemede" => "bg-warning",  "Aktif" => "bg-primary",
+  "Stok Ürün Siparişi" => "bg-info",  _ => "bg-secondary"
+})">
+									@SharedResource.GetString(item.OperationType?.Name switch
+										{
+											"Sipariş Reddedildi" => "orderrejected",
+											"Sipariş Tamamlandı" => "ordercompleted",
+											"Beklemede" => "pended",
+											"Aktif" => "active",
+											"Stok Ürün Siparişi" => "stockproductorder",
+											_ => "unknown"
+										}, currentCulture.Name)
 								</span>
 							</td>
 							<td>@item.CreatedDate?.ToString("dd.MM.yyyy")</td>

@@ -1,6 +1,7 @@
 ﻿@model IEnumerable<OrderDetailMarket>
 
 @{
+	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
 	var user = await UserManager.GetUserAsync(User);
 	List<string> roles = new List<string>();
 	bool isSuperAdmin = false;
@@ -34,14 +35,14 @@
 
 				@if (orderMarket?.AddressId != null && orderMarket?.Address != null)
 				{
-							<p> Ad Soyad : @orderMarket.Address?.AppUser.FullName  </p>
+					<p> Ad Soyad : @orderMarket.Address?.AppUser.FullName  </p>
 					<p> Adres :   @orderMarket.Address?.AddressLine1 orderMarket.Address?.Neighbourhood?.Name  </p>
 					<p>  İlçe :  @orderMarket.Address?.District?.Name </p>
 					<p>  İl :  @orderMarket.Address?.City?.Name </p>
 				}
 				else
 				{
-								<p> Ad Soyad : @orderMarket?.FullName  </p>
+					<p> Ad Soyad : @orderMarket?.FullName  </p>
 					<p> Adres :   @orderMarket?.AddressLine1 , @orderMarket?.Neighbourhood?.Name  </p>
 					<p> İlçe :  @orderMarket?.District?.Name  </p>
 					<p> İl :  @orderMarket?.City?.Name  </p>
@@ -87,14 +88,14 @@
 			<table class="table">
 				<thead class="table-light">
 					<tr>
-						<th>Görsel</th>
-						<th>Ürün Adı</th>
-						<th>Ürün Kodu</th>
-						<th>Renk</th>
-						<th>Beden</th>
-						<th> Adet </th>
-						<th> Birim Fiyat </th>
-						<th> Ara Toplam </th>
+						<th>@SharedResource.GetString("image", currentCulture.Name)</th>
+						<th>@SharedResource.GetString("productname", currentCulture.Name)</th>
+						<th>@SharedResource.GetString("productcode", currentCulture.Name)</th>
+						<th>@SharedResource.GetString("color", currentCulture.Name)</th>
+						<th>@SharedResource.GetString("size", currentCulture.Name)</th>
+						<th>@SharedResource.GetString("quantity", currentCulture.Name)</th>
+						<th>@SharedResource.GetString("unitprice", currentCulture.Name)</th>
+						<th>@SharedResource.GetString("subtotal", currentCulture.Name)</th>
 					</tr>
 				</thead>
 				<tbody>
@@ -129,10 +130,10 @@
 				<table class="table dataTable" id="datatable_2">
 					<thead>
 						<tr>
-							<th>Ürün Adı </th>
-							<th>Beden</th>
-							<th>Renk</th>
-							<th>Stok Miktarı</th>
+							<th>@SharedResource.GetString("productname", currentCulture.Name)</th>
+							<th>@SharedResource.GetString("size", currentCulture.Name)</th>
+							<th>@SharedResource.GetString("color", currentCulture.Name)</th>
+							<th>@SharedResource.GetString("stock", currentCulture.Name)</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -157,12 +158,12 @@
 				<table class="table dataTable" id="datatable_1">
 					<thead>
 						<tr>
-							<th>Ürün Adı</th>
-							<th>Beden</th>
-							<th>Renk</th>
+							<th>@SharedResource.GetString("productname", currentCulture.Name)</th>
+							<th>@SharedResource.GetString("size", currentCulture.Name)</th>
+							<th>@SharedResource.GetString("color", currentCulture.Name)</th>
 							<th>Sipariş Edilen</th>
-							<th>Mağaza Stoku</th>
-							<th>Durum</th>
+							<th>@SharedResource.GetString("stock", currentCulture.Name)</th>
+							<th>@SharedResource.GetString("status", currentCulture.Name)</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -170,7 +171,6 @@
 						{
 							var stock = storeStockList?.FirstOrDefault(s => s.ProductId == item.ProductId && s.ProductVariantId == item.ProductVariantId);
 							int stockQuantity = stock?.Quantity ?? 0;
-
 							<tr>
 								<td>@item.Product.Name</td>
 								<td>@item.ProductVariant.Size </td>
@@ -207,15 +207,14 @@
 			</div>
 			<div class="modal-body">
 				<input type="hidden" id="orderMarketId" value="@orderMarket.Id" />
-
 				<div class="table-responsive">
 					<table class="table dataTable" id="datatable_3">
 						<thead>
 							<tr>
-								<th>Mağaza Adı</th>
+								<th>@SharedResource.GetString("storename", currentCulture.Name)</th>
 								<th>Adres</th>
 								<th>Yetkili</th>
-								<th>İşlem</th>
+								<th>@SharedResource.GetString("operations", currentCulture.Name)</th>
 							</tr>
 						</thead>
 						<tbody>
@@ -227,7 +226,7 @@
 									<td>@store.AppUser.FullName</td>
 									<td>
 										<button class="btn btn-sm btn-info assignStoreBtn"
-												data-store-id="@store.Id">
+														data-store-id="@store.Id">
 											<i class="fas fa-check-circle"></i> Ata
 										</button>
 									</td>
@@ -236,7 +235,6 @@
 						</tbody>
 					</table>
 				</div>
-
 			</div>
 		</div>
 	</div>

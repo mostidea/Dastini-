@@ -1,6 +1,7 @@
 ﻿@model IEnumerable<OrderDetail>
 
 @{
+	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
 	// Giriş yapan kullanıcının kimlik doğrulamasını kontrol edin
 	var user = await UserManager.GetUserAsync(User); // Kullanıcıyı al
 	string fullname = "";
@@ -42,8 +43,8 @@
 				Adres : @(Model.Select(x => x.Order.Store.Address).FirstOrDefault())
 				@(Model.Select(x => x.Order.Store.District.Name).FirstOrDefault()) , @(Model.Select(x => x.Order.Store.City.Name).FirstOrDefault())   <br />
 				Mahalle : @(Model.Select(x => x.Order.Store.Neighbourhood.Name).FirstOrDefault())  <br />
-				Vergi Numarası : @(Model.Select(x => x.Order.Store.TaxNumber).FirstOrDefault())   <br />
-				Vergi Dairesi :  @(Model.Select(x => x.Order.Store.TaxOffice).FirstOrDefault()) <br />
+				@SharedResource.GetString("taxnumber", currentCulture.Name) : @(Model.Select(x => x.Order.Store.TaxNumber).FirstOrDefault())   <br />
+				@SharedResource.GetString("taxoffice", currentCulture.Name) :  @(Model.Select(x => x.Order.Store.TaxOffice).FirstOrDefault()) <br />
 			</div>
 			<div class="col-md-6">
 				<b> Sipariş Bilgileri </b> <br /> <hr />
@@ -76,7 +77,7 @@
 						</button>
 					}
 					@if (@Model.Select(x => x.Order.IsPaid != true && x.Order.OperationTypeId != Guid.Parse(StaticValueHelpers.OrderCompletedOperationTypeId)
-										&& x.Order.OperationTypeId != Guid.Parse(StaticValueHelpers.OrderRejectedOperationTypeId)).FirstOrDefault())
+							&& x.Order.OperationTypeId != Guid.Parse(StaticValueHelpers.OrderRejectedOperationTypeId)).FirstOrDefault())
 					{
 						<button class="btn btn-sm btn-success">
 							<i class="fas fa-dollar"></i> Ödeme Yap
@@ -114,14 +115,14 @@
 			<table class="table">
 				<thead class="table-light">
 					<tr>
-						<th>Görsel</th>
-						<th>Ürün Adı</th>
-						<th>Ürün Kodu</th>
-						<th>Renk</th>
-						<th>Beden</th>
-						<th> Adet </th>
-						<th> Birim Fiyat </th>
-						<th scope="col"> Ara Toplam </th>
+						<th>@SharedResource.GetString("image", currentCulture.Name)</th>
+						<th>@SharedResource.GetString("productname", currentCulture.Name)</th>
+						<th>@SharedResource.GetString("productcode", currentCulture.Name)</th>
+						<th>@SharedResource.GetString("color", currentCulture.Name)</th>
+						<th>@SharedResource.GetString("size", currentCulture.Name)</th>
+						<th>@SharedResource.GetString("quantity", currentCulture.Name)</th>
+						<th>@SharedResource.GetString("unitprice", currentCulture.Name)</th>
+						<th scope="col">  @SharedResource.GetString("subtotal", currentCulture.Name)   </th>
 					</tr>
 				</thead>
 				<tbody>

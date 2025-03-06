@@ -349,7 +349,7 @@
     <value>Date</value>
   </data>
   <data name="description" xml:space="preserve">
-    <value>Descriptions</value>
+    <value>Description</value>
   </data>
   <data name="notificationtype" xml:space="preserve">
     <value>Notification Type</value>
@@ -455,5 +455,92 @@
   </data>
   <data name="myprofile" xml:space="preserve">
     <value>My Profile</value>
+  </data>
+  <data name="assignmodule" xml:space="preserve">
+    <value>Assign Module</value>
+  </data>
+  <data name="taxnumber" xml:space="preserve">
+    <value>Tax Number</value>
+  </data>
+  <data name="taxoffice" xml:space="preserve">
+    <value>Tax Office</value>
+  </data>
+  <data name="storename" xml:space="preserve">
+    <value>Store Name</value>
+  </data>
+  <data name="authorized" xml:space="preserve">
+    <value>Authorized Person</value>
+  </data>
+  <data name="subcategory" xml:space="preserve">
+    <value>Sub Category</value>
+  </data>
+  <data name="myproductsofstore1" xml:space="preserve">
+    <value>Your products at critical stock levels are marked in red</value>
+  </data>
+  <data name="ordersummary" xml:space="preserve">
+    <value>Order Summary</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Send</value>
+  </data>
+  <data name="addfile" xml:space="preserve">
+    <value>Add File</value>
+  </data>
+  <data name="subject" xml:space="preserve">
+    <value>Subject</value>
+  </data>
+  <data name="ticketcreate" xml:space="preserve">
+    <value>Ticket Create</value>
+  </data>
+  <data name="ticketno" xml:space="preserve">
+    <value>Ticket Number</value>
+  </data>
+  <data name="open" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="ticketclosed" xml:space="preserve">
+    <value>Ticket Closed</value>
+  </data>
+  <data name="order" xml:space="preserve">
+    <value>Order</value>
+  </data>
+  <data name="payment" xml:space="preserve">
+    <value>Payment</value>
+  </data>
+  <data name="productissues" xml:space="preserve">
+    <value>Product Issues</value>
+  </data>
+  <data name="generalsupport" xml:space="preserve">
+    <value>General Support</value>
+  </data>
+  <data name="pended" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="stockproductorder" xml:space="preserve">
+    <value>Stock Product Order</value>
+  </data>
+  <data name="orderrejected" xml:space="preserve">
+    <value>Order Rejected</value>
+  </data>
+  <data name="ordercompleted" xml:space="preserve">
+    <value>Order Completed</value>
+  </data>
+  <data name="all" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="daily" xml:space="preserve">
+    <value>Daily</value>
+  </data>
+  <data name="weekly" xml:space="preserve">
+    <value>Weekly</value>
+  </data>
+  <data name="monthly" xml:space="preserve">
+    <value>Monthly</value>
+  </data>
+  <data name="3months" xml:space="preserve">
+    <value>3 Months</value>
   </data>
 </root>

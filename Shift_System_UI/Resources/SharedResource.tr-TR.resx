@@ -217,4 +217,7 @@
   <data name="unitprice" xml:space="preserve">
     <value>Birim Fiyat</value>
   </data>
+  <data name="ordernumber" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
 </root>

@@ -1,13 +1,14 @@
 ﻿@model IEnumerable<Store>
 
-@* @{
-    var moduleNames = ViewBag.ModuleNames as List<string>;
-} *@
+@{
+	// Kullanıcının seçtiği dili al (RequestCulture'dan çekiyoruz)
+	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
+}
 
 <div class="card shadow-lg rounded-4">
 	<div class="card-header   d-flex justify-content-between align-items-center">
 		<h5 class="card-title mb-0">
-			<i style="font-size:large" class="las la-store"></i> Mağazalar
+			<i style="font-size:large" class="las la-store"></i> @SharedResource.GetString("stores", currentCulture.Name)
 		</h5>
 	</div>
 	<div class="card-body">
@@ -18,16 +19,16 @@
 				<table class="table dataTable" id="datatable_2">
 					<thead>
 						<tr>
-							<th>Mağaza Adı</th>
-							<th>Yetkili</th>
-							<th>Vergi Dairesi</th>
-							<th>Telefon</th>
-							<th>Şehir</th>
-							<th>Modül</th>
-							<th>İşlemler</th>
+							<th>@SharedResource.GetString("storename", currentCulture.Name)</th>
+							<th>@SharedResource.GetString("authorized", currentCulture.Name)</th>
+							<th> @SharedResource.GetString("taxoffice", currentCulture.Name)  </th>
+							<th>@SharedResource.GetString("phone", currentCulture.Name)</th>
+							<th>@SharedResource.GetString("city", currentCulture.Name)</th>
+							<th>@SharedResource.GetString("assignmodule", currentCulture.Name)</th>
+							<th>@SharedResource.GetString("operations", currentCulture.Name)</th>
 						</tr>
 					</thead>
-					<tbody>
+					<tbody> 
 						@foreach (var store in Model)
 						{
 							<tr>
@@ -38,12 +39,12 @@
 								<td>@store.City.Name</td>
 								<td>
 									<a href="/Panel/Store/AssignModules/@store.Id" class="btn btn-sm btn-secondary">
-										<i class="fas fa-project-diagram"></i> Modül Ata
+										<i class="fas fa-project-diagram"></i> @SharedResource.GetString("assignmodule", currentCulture.Name)
 									</a>
 								</td>
 								<td>
 									<a href="/Panel/Store/EditById/@store.Id" class="btn btn-sm btn-info">
-										<i class="fas fa-edit"></i> Düzenle
+										<i class="fas fa-edit"></i> @SharedResource.GetString("edit", currentCulture.Name)
 									</a>
 								</td>
 							</tr>
@@ -54,13 +55,13 @@
 		}
 		else
 		{
-			<span style="font-size:medium" class="badge bg-warning">  @Messages.Data_Not_Found_TR  </span>
+			<span style="font-size:medium" class="badge bg-warning">  @SharedResource.GetString("datanotfound", currentCulture.Name)   </span>
 		}
 	</div>
 </div>
 
 @section Scripts {
 	<script type="text/javascript">
-		// Ekstra JavaScript kodları buraya eklenebilir
+		 
 	</script>
 }

@@ -22,9 +22,8 @@
 				<div class="col-md-7">
 					<form method="get">
 						<div class="input-group">
-							<label for="searchOrderInput" class="input-group-text fw-bold">Sipariş No:</label>
+							<label for="searchOrderInput" class="input-group-text fw-bold">  @SharedResource.GetString("ordernumber", currentCulture.Name) :</label>
 							<input type="text" name="searchOrderNumber" class="form-control form-control-sm"
-										 placeholder="Ara..."
 										 value="@ViewBag.SearchOrderNumber"
 										 id="searchOrderInput" />
 							<button type="submit" class="btn btn-sm btn-primary">Ara</button>
@@ -36,7 +35,7 @@
 				<div class="col-md-5 text-end">
 					<form method="get">
 						<div class="d-flex align-items-center justify-content-end">
-							<label for="pageSize" class="me-2 fw-bold">Listelenecek Kayıt Sayısı:</label>
+							<label for="pageSize" class="me-2 fw-bold">  @SharedResource.GetString("rowcount", currentCulture.Name)   :</label>
 							<select name="pageSize" class="form-select form-select-sm" id="pageSize" onchange="this.form.submit()" style="width: 150px;">
 								<option value="250" selected="@(ViewBag.PageSize == 250 ? "selected" : null)"> 250 </option>
 								<option value="500" selected="@(ViewBag.PageSize == 500 ? "selected" : null)">500</option>
@@ -88,12 +87,21 @@
 								<td>@item.TotalPrice.ToString("C")</td>
 								<td>
 									<span style="font-size:smaller" class="badge @(item.OperationType?.Name switch {
-            "Sipariş Reddedildi" => "bg-danger",  "Sipariş Tamamlandı" => "bg-success",
-            "Beklemede" => "bg-warning",    "Aktif" => "bg-primary",
-            "Stok Ürün Siparişi" => "bg-info",  _ => "bg-secondary"    })">
-										@item.OperationType?.Name
+        "Sipariş Reddedildi" => "bg-danger", "Sipariş Tamamlandı" => "bg-success",
+        "Beklemede" => "bg-warning", "Aktif" => "bg-primary",
+        "Stok Ürün Siparişi" => "bg-info", _ => "bg-secondary"    })">
+										@SharedResource.GetString(item.OperationType?.Name switch
+											{
+												"Sipariş Reddedildi" => "orderrejected",
+												"Sipariş Tamamlandı" => "ordercompleted",
+												"Beklemede" => "pended",
+												"Aktif" => "active",
+												"Stok Ürün Siparişi" => "stockproductorder",
+												_ => "unknown"
+											}, currentCulture.Name)
 									</span>
 								</td>
+
 								<td>
 									<a href="/Panel/OrdersMarket/Detail/@item.Id" class="btn btn-sm btn-info">
 										<i class="fas fa-edit"></i> @SharedResource.GetString("operations", currentCulture.Name)
