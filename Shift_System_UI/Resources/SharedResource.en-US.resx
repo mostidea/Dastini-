@@ -543,4 +543,22 @@
   <data name="3months" xml:space="preserve">
     <value>3 Months</value>
   </data>
+  <data name="brandname" xml:space="preserve">
+    <value>Brand Name</value>
+  </data>
+  <data name="logoimage" xml:space="preserve">
+    <value>Logo Image</value>
+  </data>
+  <data name="logochange" xml:space="preserve">
+    <value>Logo Change</value>
+  </data>
+  <data name="active" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="passive" xml:space="preserve">
+    <value>Passive</value>
+  </data>
+  <data name="searchproduct" xml:space="preserve">
+    <value>Search Product</value>
+  </data>
 </root>

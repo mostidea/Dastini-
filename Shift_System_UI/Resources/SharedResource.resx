@@ -543,4 +543,22 @@
   <data name="3months" xml:space="preserve">
     <value>3 Aylık</value>
   </data>
+  <data name="brandname" xml:space="preserve">
+    <value>Marka Adı</value>
+  </data>
+  <data name="logoimage" xml:space="preserve">
+    <value>Logo Görsel</value>
+  </data>
+  <data name="logochange" xml:space="preserve">
+    <value>Logo Değiştir</value>
+  </data>
+  <data name="active" xml:space="preserve">
+    <value>Aktif</value>
+  </data>
+  <data name="passive" xml:space="preserve">
+    <value>Pasif</value>
+  </data>
+  <data name="searchproduct" xml:space="preserve">
+    <value>Ürün Ara</value>
+  </data>
 </root>
