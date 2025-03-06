@@ -44,21 +44,20 @@
 					<input type="file" class="form-control form-control-sm" id="productImages" required name="ImageUrls" multiple accept="image/*">
 				</div>
 				<div class="col-md-12">
-					<div id="imagePreview" class="d-flex flex-wrap gap-2"></div>  
+					<div id="imagePreview" class="d-flex flex-wrap gap-2"></div>
 				</div>
 			</div>
 
 			<div class="row">
 				<div class="col-md-12 mb-3">
 					<label for="productDescription" class="form-label">  @SharedResource.GetString("description", currentCulture.Name) </label>
-					<textarea class="form-control form-control-sm" id="productDescription" required name="Description" rows="3" placeholder="Ürün açıklamasını buraya yazın..."></textarea>
+					<textarea class="form-control form-control-sm" id="productDescription" required name="Description" rows="3" ></textarea>
 				</div>
 			</div>
 
 			<div class="row">
 				<div class="mb-3">
-					<label for="productVariants" class="form-label"> Ürün Seçenekleri </label>
-
+					<label for="productVariants" class="form-label">   @SharedResource.GetString("productvariants", currentCulture.Name)   </label>
 					<div id="variantContainer">
 						<div class="variantRow row mb-2">
 							<div class="col-md-3">

@@ -561,4 +561,7 @@
   <data name="searchproduct" xml:space="preserve">
     <value>Ürün Ara</value>
   </data>
+  <data name="images" xml:space="preserve">
+    <value>Görseller</value>
+  </data>
 </root>
