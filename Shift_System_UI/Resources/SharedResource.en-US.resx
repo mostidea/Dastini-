@@ -342,4 +342,118 @@
   <data name="adminmenu" xml:space="preserve">
     <value>Admin Menu</value>
   </data>
+  <data name="detail" xml:space="preserve">
+    <value>Detail</value>
+  </data>
+  <data name="date" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="description" xml:space="preserve">
+    <value>Descriptions</value>
+  </data>
+  <data name="notificationtype" xml:space="preserve">
+    <value>Notification Type</value>
+  </data>
+  <data name="operations" xml:space="preserve">
+    <value>Operations</value>
+  </data>
+  <data name="datanotfound" xml:space="preserve">
+    <value>Data Not Found</value>
+  </data>
+  <data name="unreadinfo" xml:space="preserve">
+    <value>Read Information</value>
+  </data>
+  <data name="ordernumber" xml:space="preserve">
+    <value>Order Number</value>
+  </data>
+  <data name="orderdate" xml:space="preserve">
+    <value>Order Date</value>
+  </data>
+  <data name="status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="goback" xml:space="preserve">
+    <value>Go Back</value>
+  </data>
+  <data name="totalrow" xml:space="preserve">
+    <value>Total Row</value>
+  </data>
+  <data name="rowcount" xml:space="preserve">
+    <value>Row Count</value>
+  </data>
+  <data name="imagenotfound" xml:space="preserve">
+    <value>Image Not Found</value>
+  </data>
+  <data name="productname" xml:space="preserve">
+    <value>Product Name</value>
+  </data>
+  <data name="image" xml:space="preserve">
+    <value>Image</value>
+  </data>
+  <data name="brand" xml:space="preserve">
+    <value>Brand</value>
+  </data>
+  <data name="save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="stock" xml:space="preserve">
+    <value>Stok</value>
+  </data>
+  <data name="addvariant" xml:space="preserve">
+    <value>Add Variant</value>
+  </data>
+  <data name="productcode" xml:space="preserve">
+    <value>Product Code</value>
+  </data>
+  <data name="barcode" xml:space="preserve">
+    <value>Barcode</value>
+  </data>
+  <data name="qrcode" xml:space="preserve">
+    <value>QR Kod</value>
+  </data>
+  <data name="availableoptions" xml:space="preserve">
+    <value>Available Options</value>
+  </data>
+  <data name="downloadexcel" xml:space="preserve">
+    <value>Download Excel</value>
+  </data>
+  <data name="showcase" xml:space="preserve">
+    <value>Showcase</value>
+  </data>
+  <data name="edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="productimages" xml:space="preserve">
+    <value>Product Images</value>
+  </data>
+  <data name="selectexcelfile" xml:space="preserve">
+    <value>Select Excel File</value>
+  </data>
+  <data name="multiproductadd" xml:space="preserve">
+    <value>Multi Product Add</value>
+  </data>
+  <data name="downloadimages" xml:space="preserve">
+    <value>Download Images</value>
+  </data>
+  <data name="downloadanduploadhere" xml:space="preserve">
+    <value>You can select and upload the files you downloaded from below...</value>
+  </data>
+  <data name="price" xml:space="preserve">
+    <value>Price</value>
+  </data>
+  <data name="productvariants" xml:space="preserve">
+    <value>Product Variants</value>
+  </data>
+  <data name="centralstock" xml:space="preserve">
+    <value>Central Stock</value>
+  </data>
+  <data name="addproduct" xml:space="preserve">
+    <value>Add Product</value>
+  </data>
+  <data name="myprofile" xml:space="preserve">
+    <value>My Profile</value>
+  </data>
 </root>

@@ -342,4 +342,118 @@
   <data name="adminmenu" xml:space="preserve">
     <value>Admin Menü</value>
   </data>
+  <data name="detail" xml:space="preserve">
+    <value>Detay</value>
+  </data>
+  <data name="date" xml:space="preserve">
+    <value>Tarih</value>
+  </data>
+  <data name="description" xml:space="preserve">
+    <value>Açıklama</value>
+  </data>
+  <data name="notificationtype" xml:space="preserve">
+    <value>Bildirim Tipi</value>
+  </data>
+  <data name="operations" xml:space="preserve">
+    <value>İşlemler</value>
+  </data>
+  <data name="datanotfound" xml:space="preserve">
+    <value>Kayıt Bulunamadı</value>
+  </data>
+  <data name="unreadinfo" xml:space="preserve">
+    <value>Okundu Bilgisi</value>
+  </data>
+  <data name="ordernumber" xml:space="preserve">
+    <value>Sipariş Numarası</value>
+  </data>
+  <data name="orderdate" xml:space="preserve">
+    <value>Sipariş Tarihi</value>
+  </data>
+  <data name="status" xml:space="preserve">
+    <value>Durum</value>
+  </data>
+  <data name="goback" xml:space="preserve">
+    <value>Geri Dön</value>
+  </data>
+  <data name="totalrow" xml:space="preserve">
+    <value>Toplam Kayıt</value>
+  </data>
+  <data name="rowcount" xml:space="preserve">
+    <value>Kayıt Sayısı</value>
+  </data>
+  <data name="imagenotfound" xml:space="preserve">
+    <value>Görsel Bulunamadı</value>
+  </data>
+  <data name="productname" xml:space="preserve">
+    <value>Ürün Adı</value>
+  </data>
+  <data name="image" xml:space="preserve">
+    <value>Görsel</value>
+  </data>
+  <data name="brand" xml:space="preserve">
+    <value>Marka</value>
+  </data>
+  <data name="save" xml:space="preserve">
+    <value>Kaydet</value>
+  </data>
+  <data name="add" xml:space="preserve">
+    <value>Ekle</value>
+  </data>
+  <data name="stock" xml:space="preserve">
+    <value>Stok</value>
+  </data>
+  <data name="addvariant" xml:space="preserve">
+    <value>Varyant Ekle</value>
+  </data>
+  <data name="productcode" xml:space="preserve">
+    <value>Ürün Kodu</value>
+  </data>
+  <data name="barcode" xml:space="preserve">
+    <value>Barkod</value>
+  </data>
+  <data name="qrcode" xml:space="preserve">
+    <value>QR Kod</value>
+  </data>
+  <data name="availableoptions" xml:space="preserve">
+    <value>Mevcut Seçenekler</value>
+  </data>
+  <data name="downloadexcel" xml:space="preserve">
+    <value>Excel Şablonu İndir</value>
+  </data>
+  <data name="showcase" xml:space="preserve">
+    <value>Vitrin Görseli</value>
+  </data>
+  <data name="edit" xml:space="preserve">
+    <value>Düzenle</value>
+  </data>
+  <data name="productimages" xml:space="preserve">
+    <value>Ürün Görselleri</value>
+  </data>
+  <data name="selectexcelfile" xml:space="preserve">
+    <value> Excel Dosyası Seç</value>
+  </data>
+  <data name="multiproductadd" xml:space="preserve">
+    <value>Çoklu Ürün Yükle</value>
+  </data>
+  <data name="downloadimages" xml:space="preserve">
+    <value>Görseller Şablonu İndir</value>
+  </data>
+  <data name="downloadanduploadhere" xml:space="preserve">
+    <value>İndirdiğiniz dosyaları aşağıdan seçip yükleyebilirsiniz...</value>
+  </data>
+  <data name="price" xml:space="preserve">
+    <value>Fiyat</value>
+  </data>
+  <data name="productvariants" xml:space="preserve">
+    <value>Ürün Seçenekleri</value>
+  </data>
+  <data name="centralstock" xml:space="preserve">
+    <value>Merkez Stok</value>
+  </data>
+  <data name="addproduct" xml:space="preserve">
+    <value>Ürün Ekle</value>
+  </data>
+  <data name="myprofile" xml:space="preserve">
+    <value>Profilim</value>
+  </data>
 </root>

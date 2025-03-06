@@ -1,5 +1,10 @@
 ﻿@model GetAllProductsDto
 
+@{
+	// Kullanıcının seçtiği dili al (RequestCulture'dan çekiyoruz)
+	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
+}
+
 <style>
 	.hover-zoom:hover {
 		transform: scale(1.2);
@@ -10,7 +15,7 @@
 	<div class="modal-dialog modal-sm modal-dialog-centered">
 		<div class="modal-content">
 			<div class="modal-header">
-				<h5 class="modal-title" id="qrCodeModalLabel">QR / Barkod</h5>
+				<h5 class="modal-title" id="qrCodeModalLabel"> QR / Barkod </h5>
 				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
 			</div>
 			<div class="modal-body text-center">
@@ -22,8 +27,8 @@
 
 <div class="card shadow-lg rounded-4">
 	<div class="card-header  d-flex justify-content-between align-items-center">
-		<h5 class="card-title mb-0">
-			<i class="fas fa-cube"></i>  @Model.Name - Ürün Detayları
+		<h5 class="card-title mb-0"> 
+			<i style="font-size:large" class="las la-cube"></i>  @Model.Name - @SharedResource.GetString("detail", currentCulture.Name)
 		</h5>
 	</div>
 	<div class="card-body">
@@ -67,7 +72,7 @@
 							}
 							else
 							{
-								<p> <span class="badge bg-danger"> @Messages.Image_Not_Found_TR  </span>  </p>
+								<p> <span class="badge bg-danger">   @SharedResource.GetString("imagenotfound", currentCulture.Name)  </span>  </p>
 							}
 
 						</div>
@@ -76,14 +81,14 @@
 
 					<div class="col-md-6">
 						<div class="row mb-3">
-							<div class="col-md-3 d-flex align-items-center">Ürün Adı:</div>
+							<div class="col-md-3 d-flex align-items-center">  @SharedResource.GetString("productname", currentCulture.Name) </div>
 							<div class="col-md-9">
 								<input type="text" class="form-control form-control-sm" id="productName" name="Name" value="@Model.Name" required />
 							</div>
 						</div>
 
 						<div class="row mb-3">
-							<div class="col-md-3  d-flex align-items-center">Görsel:</div>
+							<div class="col-md-3  d-flex align-items-center">  @SharedResource.GetString("image", currentCulture.Name) </div>
 							<div class="col-md-9">
 								<input type="file" class="form-control form-control-sm" name="ImageUrls" multiple />
 							</div>
@@ -106,7 +111,7 @@
 								</select>
 							</div>
 
-							<div class="col-md-3 d-flex align-items-center">Marka:</div>
+							<div class="col-md-3 d-flex align-items-center">   @SharedResource.GetString("brand", currentCulture.Name) </div>
 							<div class="col-md-3">
 								<select class="form-select form-select-sm" id="productBrand" name="BrandId" required>
 									@foreach (var brand in ViewBag.BrandList)
@@ -121,7 +126,7 @@
 						</div>
 
 						<div class="row mb-3">
-							<div class="col-md-3 d-flex align-items-center">Açıklama:</div>
+							<div class="col-md-3 d-flex align-items-center"> @SharedResource.GetString("description", currentCulture.Name)</div>
 							<div class="col-md-9">
 								<textarea class="form-control" id="productDescription" name="Description" rows="3">@Model.Description</textarea>
 							</div>
@@ -132,7 +137,7 @@
 							<div class="col-md-9">
 								<div class="d-flex gap-2 justify-content-start">
 									<button type="submit" class="btn btn-info btn-sm w-100 col-md-9">
-										<i class="fas fa-check"></i> Kaydet
+										<i class="fas fa-check"></i>  @SharedResource.GetString("save", currentCulture.Name)
 									</button>
 								</div>
 							</div>
@@ -148,28 +153,28 @@
 			<!-- Sol Tarafta Varyant Ekleme Formu -->
 			<div class="col-md-12">
 				<div class="card shadow-lg rounded-4 p-3">
-					<h6 class="fw-bold">Seçenek Ekle</h6>
+					<h6 class="fw-bold">  @SharedResource.GetString("addvariant", currentCulture.Name)  </h6>
 
 					<div class="row">
 						<div class="col-md-3 mb-3">
-							<label for="variantSize" class="form-label">Beden</label>
+							<label for="variantSize" class="form-label"> @SharedResource.GetString("size", currentCulture.Name)</label>
 							<input type="text" class="form-control form-control-sm" id="variantSize" placeholder="Beden">
 						</div>
 						<div class="col-md-3 mb-3">
-							<label for="variantColor" class="form-label">Renk</label>
+							<label for="variantColor" class="form-label"> @SharedResource.GetString("color", currentCulture.Name)</label>
 							<input type="text" class="form-control form-control-sm" id="variantColor" placeholder="Renk">
 						</div>
 						<div class="col-md-2 mb-3">
-							<label for="variantStock" class="form-label">Stok</label>
+							<label for="variantStock" class="form-label"> @SharedResource.GetString("stock", currentCulture.Name)</label>
 							<input type="number" class="form-control form-control-sm" id="variantStock" placeholder="Stok">
 						</div>
 						<div class="col-md-2 mb-3">
-							<label for="variantPrice" class="form-label">Fiyat</label>
+							<label for="variantPrice" class="form-label"> @SharedResource.GetString("price", currentCulture.Name)</label>
 							<input type="number" class="form-control form-control-sm" id="variantPrice" placeholder="Fiyat" step="0.01">
 						</div>
 						<div class="col-md-2 mb-3 d-flex align-items-end">
 							<button class="btn btn-sm btn-info w-100" onclick="addVariant('@Model.Id')">
-								<i class="fas fa-plus"></i> Ekle
+								<i class="fas fa-plus"></i>  @SharedResource.GetString("add", currentCulture.Name)
 							</button>
 						</div>
 					</div>
@@ -180,20 +185,20 @@
 			<!-- Sağ Tarafta Varyant Listesi -->
 			<div class="col-md-12">
 				<div class="card shadow-lg rounded-4 p-3">
-					<h6 class="fw-bold">Mevcut Seçenekler</h6>
+					<h6 class="fw-bold">  @SharedResource.GetString("availableoptions", currentCulture.Name) </h6>
 					<div class="table-responsive">
 						<table class="table mb-0 table-hover dataTable" id="datatable_2">
 							<thead class="table-light">
 								<tr>
-									<th>QR Kod</th>
-									<th>Barkod</th>
-									<th>Ürün Kodu</th>
-									<th>Beden</th>
-									<th>Renk</th>
-									<th>Stok</th>
-									<th>Fiyat</th>
-									<th>Durum</th>
-									<th>İşlemler</th>
+									<th> @SharedResource.GetString("qrcode", currentCulture.Name)</th>
+									<th> @SharedResource.GetString("barcode", currentCulture.Name)</th>
+									<th> @SharedResource.GetString("productcode", currentCulture.Name)</th>
+									<th> @SharedResource.GetString("size", currentCulture.Name)</th>
+									<th> @SharedResource.GetString("color", currentCulture.Name)</th>
+									<th> @SharedResource.GetString("stock", currentCulture.Name)</th>
+									<th> @SharedResource.GetString("price", currentCulture.Name)</th>
+									<th> @SharedResource.GetString("status", currentCulture.Name)</th>
+									<th> @SharedResource.GetString("operations", currentCulture.Name)</th>
 								</tr>
 							</thead>
 							<tbody id="variantTableBody">
@@ -249,7 +254,7 @@
 								else
 								{
 									<tr>
-										<td colspan="7" class="text-center"> Ürün Seçeneği Bulunamadı </td>
+										<td colspan="7" class="text-center">  @SharedResource.GetString("datanotfound", currentCulture.Name) </td>
 									</tr>
 								}
 							</tbody>
@@ -261,7 +266,7 @@
 		}
 		else
 		{
-			<p> <span style="font-size:large;" class="badge bg-danger"> @Messages.Data_Not_Found_TR  </span>  </p>
+			<p> <span style="font-size:large;" class="badge bg-danger"> @SharedResource.GetString("datanotfound", currentCulture.Name) </span>  </p>
 		}
 
 	</div>

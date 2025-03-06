@@ -1,5 +1,4 @@
-﻿
-@{
+﻿@{
 	// Kullanıcının seçtiği dili al (RequestCulture'dan çekiyoruz)
 	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
 	// Giriş yapan kullanıcının kimlik doğrulamasını kontrol edin
@@ -54,6 +53,7 @@
 	<link href="~/rizztheme/assets/libs/simple-datatables/style.css" rel="stylesheet" type="text/css" />
 
 	<link href="~/css/site.css" rel="stylesheet" />
+
 </head>
 
 <body>
@@ -113,7 +113,7 @@
 								İngilizce
 							</a>
 						</div>
-					</li> *@
+					</li>   *@
 
 					<li class="topbar-item">
 						<a class="nav-link nav-icon" href="javascript:void(0);" id="light-dark-mode">
@@ -318,14 +318,14 @@
 							</div>
 							<div class="dropdown-divider mt-0"></div>
 							@* <small class="text-muted px-2 pb-1 d-block">Account</small> *@
-							<a class="dropdown-item" href="/Panel/Home/Profile"><i class="las la-user fs-18 me-1 align-text-bottom"></i> Profilim </a>
+							<a class="dropdown-item" href="/Panel/Home/Profile"><i class="las la-user fs-18 me-1 align-text-bottom"></i> @SharedResource.GetString("myprofile", currentCulture.Name) </a>
 							@* 	<a class="dropdown-item" href=""><i class="las la-wallet fs-18 me-1 align-text-bottom"></i> Earning</a> *@
 							@* <small class="text-muted px-2 py-1 d-block">Settings</small> *@
 							@* 	<a class="dropdown-item" href=""><i class="las la-cog fs-18 me-1 align-text-bottom"></i>Account Settings</a>
                             <a class="dropdown-item" href=""><i class="las la-lock fs-18 me-1 align-text-bottom"></i> Security</a>
                             <a class="dropdown-item" href=""><i class="las la-question-circle fs-18 me-1 align-text-bottom"></i> Help Center</a> *@
 							<div class="dropdown-divider mb-0"></div>
-							<button class="dropdown-item text-danger" id="logoutbtn"><i class="las la-power-off fs-18 me-1 align-text-bottom"></i> Çıkış Yap </button>
+							<button class="dropdown-item text-danger" id="logoutbtn"><i class="las la-power-off fs-18 me-1 align-text-bottom"></i> @SharedResource.GetString("logout", currentCulture.Name) </button>
 						</div>
 					</li>
 				</ul> <!--end topbar-nav-->
@@ -431,7 +431,7 @@
 
 								<li class="nav-item">
 									<a class="nav-link" href="/Panel/Orders/Index/" role="button">
-										<i class="las la-file-invoice menu-icon"></i>
+										<i class="las la-boxes menu-icon"></i>
 										<span>  @SharedResource.GetString("headquartersorders", currentCulture.Name) </span>
 									</a>
 								</li>

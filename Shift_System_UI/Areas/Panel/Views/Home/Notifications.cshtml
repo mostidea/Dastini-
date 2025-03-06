@@ -18,54 +18,54 @@
 
 		@if (Model != null && Model.Any())
 		{
-			<div class="table-responsive">
-				<table class="table dataTable" id="datatable_2">
-					<thead>
-						<tr>
-							<th>Bildirim Tipi </th>
-							<th>Açıklama</th>
-							<th>Tarih</th>
-							<th>Okundu Bilgisi</th>
-							<th>Detay</th>
-							<th>İşlemler</th>
-						</tr>
-					</thead>
-					<tbody>
+				<div class="table-responsive">
+					<table class="table dataTable" id="datatable_2">
+						<thead>
+							<tr>
+								<th> @SharedResource.GetString("notificationtype", currentCulture.Name)   </th>
+								<th>@SharedResource.GetString("description", currentCulture.Name) </th>
+								<th>@SharedResource.GetString("date", currentCulture.Name) </th> 
+										<th>@SharedResource.GetString("unreadinfo", currentCulture.Name)</th>
+								<th>@SharedResource.GetString("detail", currentCulture.Name) </th>
+								<th>@SharedResource.GetString("operations", currentCulture.Name) </th>
+							</tr>
+						</thead>
+						<tbody>
 						@foreach (var item in Model)
 						{
-							<tr>
-								<td>@item.OperationType.Name</td>
-								<td>@item.Description</td>
-								<td>@item.CreatedDate</td>
-								<td>
-									<i style="font-size:large" class="fas @(item.Status.HasValue && item.Status.Value ? "fa-check text-info" : "fa-times text-danger")"></i>
-								</td>
-								<td>
-									<a href="/Panel/Home/ViewDetail?operationTypeId=@item.OperationTypeId&dataId=@item.DataId&notifId=@item.Id" class="btn btn-sm btn-info">
-										<i class="fas fa-eye-dropper"></i> Görüntüle
-									</a>
-								</td>
-								<td>
-									<button onclick="deleteNotification('@item.Id')" class="btn btn-sm btn-danger">
-										<i class="fas fa-trash"></i> Sil
-									</button>
-								</td>
-							</tr>
+									<tr>
+										<td>@item.OperationType.Name</td>
+										<td>@item.Description</td>
+										<td>@item.CreatedDate</td>
+										<td>
+											<i style="font-size:large" class="fas @(item.Status.HasValue && item.Status.Value ? "fa-check text-info" : "fa-times text-danger")"></i>
+										</td>
+										<td>
+											<a href="/Panel/Home/ViewDetail?operationTypeId=@item.OperationTypeId&dataId=@item.DataId&notifId=@item.Id" class="btn btn-sm btn-info">
+												<i class="fas fa-eye-dropper"></i> @SharedResource.GetString("detail", currentCulture.Name)
+											</a>
+										</td>
+										<td>
+											<button onclick="deleteNotification('@item.Id')" class="btn btn-sm btn-danger">
+												<i class="fas fa-trash"></i> @SharedResource.GetString("delete", currentCulture.Name)
+											</button>
+										</td>
+									</tr>
 						}
-					</tbody>
-				</table>
-			</div>
+						</tbody>
+					</table>
+				</div>
 		}
 		else
 		{
-			<span style="font-size:medium" class="badge bg-warning">@Messages.Data_Not_Found_TR</span>
+				<span style="font-size:medium" class="badge bg-warning">  @SharedResource.GetString("datanotfound", currentCulture.Name)  </span>
 		}
 	</div>
 </div>
 
 @section Scripts {
-	<script src="~/js/home/notifications.js"></script>
-	<script type="text/javascript">
+		<script src="~/js/home/notifications.js"></script>
+		<script type="text/javascript">
 
-	</script>
+		</script>
 }
