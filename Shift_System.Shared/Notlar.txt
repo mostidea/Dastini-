@@ -49,18 +49,33 @@
 --delete from AspNetUsers where UserName != 'superadmin_User'
 --INSERT INTO Cities (Id, Name)
 --VALUES 
---    (NEWID(), 'Istanbul'),
---    (NEWID(), 'Ankara'),
---    (NEWID(), 'Izmir'),
---    (NEWID(), 'Bursa'),
+--    (NEWID(), 'Istanbul'),--    (NEWID(), 'Ankara'),
+--    (NEWID(), 'Izmir'),--    (NEWID(), 'Bursa'),
 --    (NEWID(), 'Antalya');
 
 --select * from Tickets where Id='1667dbe0-0764-4715-11d9-08dd476e4a25'
 --delete from ProductImages where ProductId='285427d3-db13-4f7e-03b0-08dd4a9912b9'
 
-select * from Products where Id='781f4875-0184-41a8-dfc7-08dd4f59e5cb'
-select * from SubCategories where Id='29678B08-E7FD-4C5E-AF00-2F6B8AF5B9B9'
-select * from Brands where Id='f4bdb674-bde9-4c11-fbd1-08dd4f513d90'
-select * from ProductVariants where ProductId='781F4875-0184-41A8-DFC7-08DD4F59E5CB'
+--select * from Products where Id='781f4875-0184-41a8-dfc7-08dd4f59e5cb'
+--select * from SubCategories where Id='29678B08-E7FD-4C5E-AF00-2F6B8AF5B9B9'
+--select * from Brands where Id='f4bdb674-bde9-4c11-fbd1-08dd4f513d90'
+--select * from ProductVariants where ProductId='683d12c5-b21c-4fe3-dfc3-08dd4f59e5cb'
 
+--select count(*) from Districts
+--select count(*) from Cities
+
+--delete from Districts
+--delete from Cities
+
+--Select StoreId FROM OrdersMarkets 
+--select CityId from Stores where Id='7935F2A5-746B-4286-4AB8-08DD54CE95A1'   
+--select CityId from Stores where UserId='0e477bf2-1487-4fe9-9001-b0df3aef5f49'   
+--select Name from Cities  where Id='0723229f-b7a5-4222-8be4-22136e95c422'
+
+--select * from Addresses
+--select * from Stores
+--select Latitude, Longitude, StoreId from OrdersMarkets
+--delete from OrdersMarkets
+
+--select * from OrderDetailMarkets
 
