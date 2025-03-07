@@ -1,0 +1,92 @@
+﻿@using static Shift_System_UI.Areas.Panel.Controllers.ProductsController
+@model ProductDetailsViewModel
+
+@{
+	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
+}
+
+<div class="card shadow-lg rounded-4">
+	<div class="card-header d-flex justify-content-between align-items-center">
+		<h5 class="card-title mb-0">@Model.Name</h5>
+	</div>
+
+	<div class="card-body">
+
+		<div class="card-sub">
+			Not : Daha büyük görseller için üzerine tıklayın!
+		</div>
+
+		<!-- 📌 Ürün Görselleri -->
+		<div id="productImagesContainer" class="d-flex flex-row gap-2 mb-3 overflow-auto">
+			@if (Model.Images.Any())
+			{
+				foreach (var image in Model.Images)
+				{
+					<img src="/uploads/productimages/@image" class="img-thumbnail product-image zoom-image" width="100" height="100">
+				}
+			}
+
+		</div>
+
+		<!-- 📌 Ürün Açıklaması -->
+		<p><strong>@SharedResource.GetString("description", currentCulture.Name):</strong> @Model.Description</p>
+
+		<!-- 📌 Varyantlar -->
+		<h5>@SharedResource.GetString("productvariants", currentCulture.Name)</h5>
+		<div class="table-responsive">
+			<table class="table">
+				<thead class="table-light">
+					<tr>
+						<th>@SharedResource.GetString("qrcode", currentCulture.Name)</th>
+						<th>@SharedResource.GetString("barcode", currentCulture.Name)</th>
+						<th>@SharedResource.GetString("productcode", currentCulture.Name)</th>
+						<th>@SharedResource.GetString("size", currentCulture.Name)</th>
+						<th>@SharedResource.GetString("color", currentCulture.Name)</th>
+						<th>@SharedResource.GetString("centralstock", currentCulture.Name)</th>
+						<th>@SharedResource.GetString("price", currentCulture.Name)</th>
+						<th>@SharedResource.GetString("operations", currentCulture.Name)</th>
+					</tr>
+				</thead>
+				<tbody>
+					@if (Model.Variants.Any())
+					{
+						foreach (var variant in Model.Variants)
+						{
+							<tr>
+								<td>
+									<img src="/uploads/qrcodes/@variant.QRCodeImage" width="30" height="30" alt="QR Code" class="zoom-image">
+								</td>
+								<td>
+									<img src="/uploads/barcodes/@variant.BarcodeImage" width="30" height="30" alt="Barcode" class="zoom-image">
+								</td>
+								<td>@variant.Code</td>
+								<td>@variant.Size</td>
+								<td>@variant.Color</td>
+								<td>@variant.Stock</td>
+								<td>@variant.Price.ToString("N2") ₺</td>
+								<td>
+									<input type="hidden" name="productVariantId" value="@variant.Id" />
+									<button type="button" class="btn btn-info btn-sm btn-add-variant"
+													data-variant-id="@variant.Id">
+										Sepete Ekle <i class="fas fa-shopping-bag"></i>
+									</button>
+
+								</td>
+							</tr>
+						}
+					}
+					else
+					{
+						<tr>
+							<td colspan="8" class="text-center">Bu ürüne ait varyant bulunmamaktadır.</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+	</div>
+</div>
+
+@section Scripts {
+	<script src="~/js/products/detailsdealer.js"></script>
+}

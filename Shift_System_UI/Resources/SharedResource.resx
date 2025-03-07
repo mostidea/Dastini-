@@ -564,4 +564,7 @@
   <data name="images" xml:space="preserve">
     <value>Görseller</value>
   </data>
+  <data name="headquartersproducts" xml:space="preserve">
+    <value>Ürünler (Merkez Depo)</value>
+  </data>
 </root>

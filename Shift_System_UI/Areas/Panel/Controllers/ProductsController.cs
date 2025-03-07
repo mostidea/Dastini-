@@ -1,4 +1,5 @@
 ﻿using System.Linq.Dynamic.Core;
+using System.Linq.Expressions;
 using Dapper;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
@@ -10,6 +11,7 @@ using Shift_System.Application.Interfaces;
 using Shift_System.Application.Repositories;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Persistence.Contexts;
+using Shift_System.Persistence.Repositories;
 using Shift_System.Shared.Helpers;
 
 namespace Shift_System_UI.Areas.Panel.Controllers
@@ -128,99 +130,107 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     }
 
 
-    //burası bayilerin ürünleri görebileceği arayabileceği ve sepete ekleyebileceği kısmım.
-    [Authorize(Roles = "Dealer")]
-    [HttpGet]
-    public IActionResult List()
-    {
-      return View();
-    }
+
+
+
+
+
 
     [Authorize(Roles = "Dealer")]
     [HttpGet]
-    public async Task<JsonResult> GetProducts(string searchQuery = "", int page = 1, int pageSize = 1, string sortColumn = "Name", string sortOrder = "asc")
+    public async Task<IActionResult> List(string searchQuery = "", int page = 1, int pageSize = 100, string sortColumn = "Name", string sortOrder = "asc")
     {
-      using (var _cnn = DapperContext.CreateConnection())
+      var query = _UnitOfWork.Repository<Product>().Entities.Include(p => p.ProductVariants)
+      .Include(p => p.ProductImages).AsQueryable();
+
+      if (!string.IsNullOrWhiteSpace(searchQuery))
       {
-        object parameters = new
+        query = query.Where(p => p.Name.Contains(searchQuery) || p.ProductVariants.Any(v => v.Code.Contains(searchQuery)));
+      }
+
+      var allowedColumns = new Dictionary<string, Expression<Func<Product, object>>>
         {
-          SearchQuery = $"%{searchQuery}%",
-          Offset = (page - 1) * pageSize,
-          PageSize = pageSize
+            { "Id", p => p.Id },
+            { "Name", p => p.Name },
+            { "Price", p => p.ProductVariants.FirstOrDefault().Price },
+            { "Stock", p => p.ProductVariants.FirstOrDefault().Stock }
         };
 
-        string[] allowedColumns = { "Name", "Price", "Stock" };
-        if (!allowedColumns.Contains(sortColumn))
-        {
-          sortColumn = "Name";
-        }
-        sortOrder = sortOrder.ToLower() == "asc" ? "ASC" : "DESC";
-
-        string query = $@"
-            WITH FilteredProducts AS (
-                SELECT DISTINCT p.Id, p.Name, 
-                    (SELECT TOP 1 ImageUrl FROM ProductImages pi WHERE pi.ProductId = p.Id AND pi.ShowCase = 1) AS ImageUrl
-                FROM Products p
-                LEFT JOIN ProductVariants pv ON pv.ProductId = p.Id
-                WHERE p.Name LIKE @SearchQuery OR pv.Code LIKE @SearchQuery
-            )
-            SELECT * FROM FilteredProducts 
-            ORDER BY {sortColumn} {sortOrder}
-            OFFSET @Offset ROWS FETCH NEXT @PageSize ROWS ONLY;
-
-            SELECT COUNT(*) FROM Products p
-            LEFT JOIN ProductVariants pv ON pv.ProductId = p.Id
-            WHERE p.Name LIKE @SearchQuery OR pv.Code LIKE @SearchQuery;
-        ";
-
-        var multi = await _cnn.QueryMultipleAsync(query, parameters);
-        var products = (await multi.ReadAsync()).ToList();
-        int totalCount = await multi.ReadFirstOrDefaultAsync<int>();
-
-        return Json(new { success = true, data = products, totalCount });
+      if (!allowedColumns.ContainsKey(sortColumn))
+      {
+        sortColumn = "Name";
       }
+
+      query = sortOrder.ToLower() == "asc"
+          ? query.OrderBy(allowedColumns[sortColumn])
+          : query.OrderByDescending(allowedColumns[sortColumn]);
+
+      // 📌 Sayfalama
+      int totalItems = await query.CountAsync();
+      var products = await query.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
+
+      ViewBag.CurrentPage = page;
+      ViewBag.TotalPages = (int)Math.Ceiling((double)totalItems / pageSize);
+      ViewBag.TotalItems = totalItems;
+      ViewBag.SearchQuery = searchQuery;
+      ViewBag.PageSize = pageSize;
+      ViewBag.SortColumn = sortColumn;
+      ViewBag.SortOrder = sortOrder;
+
+      return View(products);
     }
 
     [Authorize(Roles = "Dealer")]
     [HttpGet]
-    public async Task<JsonResult> GetProductDetails(Guid productId)
+    public async Task<IActionResult> DetailsDealer(Guid productId)
     {
-      try
+      var product = await _UnitOfWork.Repository<Product>().Entities
+          .Include(p => p.ProductImages).Include(p => p.ProductVariants)
+          .FirstOrDefaultAsync(p => p.Id == productId);
+
+      var model = new ProductDetailsViewModel
       {
-        using (var _cnn = DapperContext.CreateConnection())
-        {
-          string productQuery = @"
-                SELECT p.Id, p.Name, p.Description
-                FROM Products p
-                WHERE p.Id = @ProductId";
+        Id = product.Id,
+        Name = product.Name,
+        Description = product.Description,
+        Images = product.ProductImages.Select(i => i.ImageUrl).ToList(),
+        Variants = product.ProductVariants
+              .Where(v => v.Status == true)
+              .Select(v => new ProductVariantViewModel
+              {
+                Id = v.Id,
+                Code = v.Code,
+                Size = v.Size,
+                Color = v.Color,
+                Stock = v.Stock ?? 0,
+                Price = (decimal)v.Price,
+                QRCodeImage = v.QRCodeImage,
+                BarcodeImage = v.BarcodeImage
+              }).ToList()
+      };
 
-          var product = await _cnn.QueryFirstOrDefaultAsync(productQuery, new { ProductId = productId });
-          if (product == null)
-          {
-            return Json(new { success = false, message = "Ürün bulunamadı." });
-          }
-
-          // 📌 Tüm görselleri getir
-          string imagesQuery = @"
-                SELECT ImageUrl FROM ProductImages 
-                WHERE ProductId = @ProductId";
-          var images = await _cnn.QueryAsync<string>(imagesQuery, new { ProductId = productId });
-
-          // 📌 Ürün varyantlarını getir
-          string variantQuery = @"
-                SELECT Id, Name, QRCodeImage, BarcodeImage, Code , Stock, Price, Size, Color 
-                FROM ProductVariants 
-                WHERE Status = 1 and ProductId = @ProductId";
-          var variants = await _cnn.QueryAsync(variantQuery, new { ProductId = productId });
-
-          return Json(new { success = true, product, images, variants });
-        }
-      }
-      catch (Exception ex)
-      {
-        return Json(new { success = false, message = "Bir hata oluştu: " + ex.Message });
-      }
+      return View(model);
     }
 
+    public class ProductDetailsViewModel
+    {
+      public Guid Id { get; set; }
+      public string Name { get; set; }
+      public string Description { get; set; }
+      public List<string> Images { get; set; } = new();
+      public List<ProductVariantViewModel> Variants { get; set; } = new();
+    }
+
+    public class ProductVariantViewModel
+    {
+      public Guid Id { get; set; }
+      public string Code { get; set; }
+      public string Size { get; set; }
+      public string Color { get; set; }
+      public int Stock { get; set; }
+      public decimal Price { get; set; }
+      public string QRCodeImage { get; set; }
+      public string BarcodeImage { get; set; }
+    }
   }
 }

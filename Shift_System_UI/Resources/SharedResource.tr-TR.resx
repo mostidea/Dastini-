@@ -132,14 +132,8 @@
   <data name="clear" xml:space="preserve">
     <value>Temizle</value>
   </data>
-  <data name="color" xml:space="preserve">
-    <value>Color</value>
-  </data>
   <data name="colors" xml:space="preserve">
-    <value>Renkler</value>
-  </data>
-  <data name="colorsandsizesvariants" xml:space="preserve">
-    <value>Renk ve Beden Seçenekleri :</value>
+    <value />
   </data>
   <data name="confirmorderandmakepayment" xml:space="preserve">
     <value>Siparişi Onayla ve Ödeme Yap</value>
