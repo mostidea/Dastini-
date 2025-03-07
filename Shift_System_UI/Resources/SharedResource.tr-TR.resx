@@ -117,101 +117,35 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="addtocart" xml:space="preserve">
-    <value>Sepete Ekle</value>
-  </data>
-  <data name="addtofavourites" xml:space="preserve">
-    <value>Favorilere Ekle</value>
-  </data>
-  <data name="brands" xml:space="preserve">
-    <value>Markalar</value>
-  </data>
-  <data name="categories" xml:space="preserve">
-    <value>Kategoriler</value>
-  </data>
-  <data name="clear" xml:space="preserve">
-    <value>Temizle</value>
-  </data>
   <data name="colors" xml:space="preserve">
     <value />
-  </data>
-  <data name="confirmorderandmakepayment" xml:space="preserve">
-    <value>Siparişi Onayla ve Ödeme Yap</value>
-  </data>
-  <data name="delete" xml:space="preserve">
-    <value>Sil</value>
   </data>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <data name="email" type="System.Resources.ResXNullRef, System.Windows.Forms">
     <value />
   </data>
-  <data name="filter" xml:space="preserve">
-    <value>Filtrele</value>
-  </data>
-  <data name="gotoproduct" xml:space="preserve">
-    <value>Ürüne Git</value>
-  </data>
-  <data name="home" xml:space="preserve">
-    <value>Anasayfa</value>
-  </data>
-  <data name="login" xml:space="preserve">
-    <value>Giriş Yap</value>
-  </data>
-  <data name="loginneedforaddress" xml:space="preserve">
-    <value>Kayıtlı adreslerinizi görmek için giriş yapmalısınız</value>
-  </data>
-  <data name="logout" xml:space="preserve">
-    <value>Çıkış Yap</value>
-  </data>
-  <data name="menus" xml:space="preserve">
-    <value>Menüler</value>
-  </data>
   <data name="name" type="System.Resources.ResXNullRef, System.Windows.Forms">
     <value />
-  </data>
-  <data name="paneloperations" xml:space="preserve">
-    <value>Panel İşlemleri</value>
   </data>
   <data name="phone" type="System.Resources.ResXNullRef, System.Windows.Forms">
     <value />
   </data>
-  <data name="product" xml:space="preserve">
-    <value>Ürün</value>
+  <data name="forgotpassword" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
   </data>
-  <data name="productnameorvariantsearch" xml:space="preserve">
-    <value>Ürün adı veya ürün kodu ile ara</value>
+  <data name="stores" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
   </data>
-  <data name="products" xml:space="preserve">
-    <value>Ürünler</value>
-  </data>
-  <data name="productsresults" xml:space="preserve">
-    <value>ile ilgili ürün sonuçları</value>
-  </data>
-  <data name="quantity" xml:space="preserve">
-    <value>Adet</value>
-  </data>
-  <data name="register" xml:space="preserve">
-    <value>Kayıt Ol</value>
-  </data>
-  <data name="selectdeliveryaddress" xml:space="preserve">
-    <value>Teslimat Adresini Seçiniz</value>
-  </data>
-  <data name="showmoreproducts" xml:space="preserve">
-    <value>Daha Fazla Ürün Göster</value>
-  </data>
-  <data name="size" xml:space="preserve">
-    <value>Beden</value>
-  </data>
-  <data name="sizes" xml:space="preserve">
-    <value>Bedenler</value>
-  </data>
-  <data name="subtotal" xml:space="preserve">
-    <value>Ara Toplam</value>
-  </data>
-  <data name="unitprice" xml:space="preserve">
-    <value>Birim Fiyat</value>
+  <data name="unreadinfo" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
   </data>
   <data name="ordernumber" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="status" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="showcase" type="System.Resources.ResXNullRef, System.Windows.Forms">
     <value />
   </data>
 </root>

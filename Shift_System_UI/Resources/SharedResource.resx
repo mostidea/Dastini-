@@ -567,4 +567,10 @@
   <data name="headquartersproducts" xml:space="preserve">
     <value>Ürünler (Merkez Depo)</value>
   </data>
+  <data name="brandlogo" xml:space="preserve">
+    <value>Marka Logo</value>
+  </data>
+  <data name="searchbrand" xml:space="preserve">
+    <value>Marka Ara</value>
+  </data>
 </root>
