@@ -218,37 +218,69 @@ function updateBasketItemCount() {
 
 
 
-document.addEventListener("DOMContentLoaded", function () {
-  fetch('/Panel/Home/GetSupportedCultures')
-    .then(response => response.json())
-    .then(cultures => {
-      let dropdown = document.querySelector('.dropdown-menu'); // Dil menüsünü seç
-      dropdown.innerHTML = ""; // Önce temizle
+$(document).ready(function () {
+    console.log("🔹 Sayfa yüklendi, diller yükleniyor...");
 
-      cultures.forEach(culture => {
-        let langItem = document.createElement('a');
-        langItem.className = "dropdown-item language-change";
-        langItem.setAttribute("data-culture", culture.name);
-        langItem.href = "#";
-        langItem.innerHTML = `<img src="/rizztheme/assets/images/flags/${culture.name.toLowerCase()}.png" height="35" class="me-2"> ${culture.displayName}`;
+    // ✅ Mevcut dilleri API'den çek
+    $.ajax({
+        url: "/Panel/Home/GetAvailableLanguages",
+        type: "GET",
+        dataType: "json",
+        success: function (languages) {
+            let dropdown = $("#languageDropdown");
+            dropdown.empty(); // Önce eski verileri temizle
 
-        dropdown.appendChild(langItem);
-      });
+            if (!languages || languages.length === 0) {
+                dropdown.append('<span class="dropdown-item text-muted">Dil bulunamadı</span>');
+                return;
+            }
 
-      document.querySelectorAll('.language-change').forEach(item => {
-        item.addEventListener('click', function () {
-          let culture = this.getAttribute('data-culture');
-          fetch('/Panel/Home/SetLanguage', {
-            method: 'POST',
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ culture: culture })
-          })
-            .then(() => location.reload());
-        });
-      });
-    })
-    .catch(error => console.error('Dil verileri yüklenirken hata oluştu:', error));
+            languages.forEach(lang => {
+                let flagPath = `/rizztheme/assets/images/flags/${lang.code}.png`;
+
+                let langItem = `
+                    <a class="dropdown-item language-change" data-culture="${lang.code}" href="#">
+                        <img src="${flagPath}" alt="${lang.name}" height="20" class="me-2">
+                        ${lang.name}
+                    </a>
+                `;
+                dropdown.append(langItem);
+            });
+
+            console.log("✅ Diller başarıyla yüklendi:", languages);
+        },
+        error: function (xhr, status, error) {
+            console.error("❌ Diller yüklenirken hata oluştu:", error);
+            $("#languageDropdown").append('<span class="dropdown-item text-danger">Dil yüklenemedi</span>');
+        }
+    });
+
+    // ✅ Dil değiştir
+    $(document).on("click", ".language-change", function (e) {
+        e.preventDefault();
+        let selectedCulture = $(this).data("culture");
+
+        console.log("🔹 Seçilen Dil:", selectedCulture);
+
+        if (!selectedCulture) {
+            Swal.fire("Hata!", "Dil kodu bulunamadı.", "error");
+            return;
+        }
+
+        $.post("/Panel/Home/SetLanguage", { culture: selectedCulture })
+            .done(function () {
+                console.log("✅ Dil değiştirildi, sayfa yenileniyor...");
+                location.reload();
+            })
+            .fail(function () {
+                Swal.fire("Hata", "Dil değiştirilemedi!", "error");
+            });
+    });
 });
+
+
+
+
 
 
 

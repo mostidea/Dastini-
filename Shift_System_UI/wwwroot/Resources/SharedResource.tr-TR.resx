@@ -579,4 +579,10 @@
   <data name="cancel" xml:space="preserve">
     <value>İptal</value>
   </data>
+  <data name="keymanagement" xml:space="preserve">
+    <value>Anahtar Yönetimi</value>
+  </data>
+  <data name="key" xml:space="preserve">
+    <value>Anahtar</value>
+  </data>
 </root>

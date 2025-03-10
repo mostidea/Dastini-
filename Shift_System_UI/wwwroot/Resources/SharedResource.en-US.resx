@@ -579,4 +579,10 @@
   <data name="cancel" xml:space="preserve">
     <value>Cancel</value>
   </data>
+  <data name="keymanagement" xml:space="preserve">
+    <value>Key Management</value>
+  </data>
+  <data name="key" xml:space="preserve">
+    <value>Key</value>
+  </data>
 </root>
