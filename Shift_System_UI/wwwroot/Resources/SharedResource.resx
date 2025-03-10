@@ -117,460 +117,461 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="addtocart" xml:space="preserve">
-    <value>Add To Cart</value>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="addtocart" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
   </data>
-  <data name="addtofavourites" xml:space="preserve">
-    <value>Add To Favourites</value>
+  <data name="addtofavourites" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
   </data>
   <data name="brands" xml:space="preserve">
-    <value>Brands</value>
+    <value />
   </data>
   <data name="categories" xml:space="preserve">
-    <value>Categories</value>
+    <value />
   </data>
   <data name="clear" xml:space="preserve">
-    <value>Clear</value>
+    <value />
   </data>
   <data name="clearbasket" xml:space="preserve">
-    <value>Clear Basket</value>
+    <value />
   </data>
   <data name="color" xml:space="preserve">
-    <value>Color</value>
+    <value />
   </data>
   <data name="colors" xml:space="preserve">
-    <value>Colors</value>
+    <value />
   </data>
-  <data name="colorsandsizesvariants" xml:space="preserve">
-    <value>Color and Size Options:</value>
+  <data name="colorsandsizesvariants" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
   </data>
-  <data name="confirmorderandmakepayment" xml:space="preserve">
-    <value>Confirm Order and Make Payment</value>
+  <data name="confirmorderandmakepayment" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
   </data>
   <data name="continueshopping" xml:space="preserve">
-    <value>Continue Shopping</value>
+    <value />
   </data>
   <data name="delete" xml:space="preserve">
-    <value>Delete</value>
+    <value />
   </data>
   <data name="district" xml:space="preserve">
-    <value>District</value>
+    <value />
   </data>
   <data name="email" xml:space="preserve">
-    <value>E-Mail</value>
+    <value />
   </data>
   <data name="filter" xml:space="preserve">
-    <value>Filter</value>
+    <value />
   </data>
   <data name="gotoproduct" xml:space="preserve">
-    <value>Go To Product</value>
+    <value />
   </data>
   <data name="home" xml:space="preserve">
-    <value>Homepage</value>
+    <value />
   </data>
   <data name="login" xml:space="preserve">
-    <value>Login</value>
+    <value />
   </data>
   <data name="loginneedforaddress" xml:space="preserve">
-    <value>You must log in to see your saved addresses.</value>
+    <value />
   </data>
   <data name="logout" xml:space="preserve">
-    <value>Logout</value>
+    <value />
   </data>
   <data name="menus" xml:space="preserve">
-    <value>Menus</value>
+    <value />
   </data>
   <data name="name" xml:space="preserve">
-    <value>Name</value>
+    <value />
   </data>
   <data name="neighbourhood" xml:space="preserve">
-    <value>Neighbourhood</value>
+    <value />
   </data>
   <data name="paneloperations" xml:space="preserve">
-    <value>Panel Operations</value>
+    <value />
   </data>
   <data name="phone" xml:space="preserve">
-    <value>Phone</value>
+    <value />
   </data>
   <data name="product" xml:space="preserve">
-    <value>Product</value>
+    <value />
   </data>
   <data name="productnameorvariantsearch" xml:space="preserve">
-    <value>Search by product name or product code</value>
+    <value />
   </data>
   <data name="products" xml:space="preserve">
-    <value>Products</value>
+    <value />
   </data>
   <data name="productsresults" xml:space="preserve">
-    <value>Product results related to</value>
+    <value />
   </data>
   <data name="quantity" xml:space="preserve">
-    <value>Quantity</value>
+    <value />
   </data>
   <data name="register" xml:space="preserve">
-    <value>Register</value>
+    <value />
   </data>
   <data name="selectaddress" xml:space="preserve">
-    <value>Select Address</value>
+    <value />
   </data>
   <data name="selectcity" xml:space="preserve">
-    <value>Select City</value>
+    <value />
   </data>
   <data name="selectdeliveryaddress" xml:space="preserve">
-    <value>Select Delivery Address</value>
+    <value />
   </data>
   <data name="selectcityfirst" xml:space="preserve">
-    <value>Select City First</value>
+    <value />
   </data>
   <data name="showmoreproducts" xml:space="preserve">
-    <value>Show More Products</value>
+    <value />
   </data>
   <data name="size" xml:space="preserve">
-    <value>Size</value>
+    <value />
   </data>
   <data name="sizes" xml:space="preserve">
-    <value>Sizes</value>
+    <value />
   </data>
   <data name="subtotal" xml:space="preserve">
-    <value>SubTotal</value>
+    <value />
   </data>
   <data name="surname" xml:space="preserve">
-    <value>Surname</value>
+    <value />
   </data>
   <data name="unitprice" xml:space="preserve">
-    <value>Unit Price</value>
+    <value />
   </data>
   <data name="selectdistrictfirst" xml:space="preserve">
-    <value>Select District First</value>
+    <value />
   </data>
   <data name="postalcode" xml:space="preserve">
-    <value>Postal Code</value>
+    <value />
   </data>
-  <data name="addressdetail" xml:space="preserve">
-    <value>Address Detail</value>
+  <data name="addressdetail" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
   </data>
   <data name="city" xml:space="preserve">
-    <value>City</value>
+    <value />
   </data>
   <data name="streetandbuildingno" xml:space="preserve">
-    <value>Example: Street, Building No.</value>
+    <value />
   </data>
   <data name="basketempty" xml:space="preserve">
-    <value>Basket Empty</value>
+    <value />
   </data>
   <data name="tax" xml:space="preserve">
-    <value>Tax</value>
+    <value />
   </data>
   <data name="total" xml:space="preserve">
-    <value>Total</value>
+    <value />
   </data>
   <data name="discountcode" xml:space="preserve">
-    <value>Discount Code</value>
+    <value />
   </data>
-  <data name="apply" xml:space="preserve">
-    <value>Apply</value>
+  <data name="apply" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
   </data>
   <data name="user" xml:space="preserve">
-    <value>User</value>
+    <value />
   </data>
   <data name="password" xml:space="preserve">
-    <value>Password</value>
+    <value />
   </data>
   <data name="rememberme" xml:space="preserve">
-    <value>Remember Me</value>
+    <value />
   </data>
-  <data name="forgotpassword" xml:space="preserve">
-    <value>Forgot Password</value>
+  <data name="forgotpassword" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
   </data>
   <data name="stores" xml:space="preserve">
-    <value>Stores</value>
+    <value />
   </data>
   <data name="modules" xml:space="preserve">
-    <value>Modules</value>
+    <value />
   </data>
   <data name="createuser" xml:space="preserve">
-    <value>Create User</value>
+    <value />
   </data>
   <data name="users" xml:space="preserve">
-    <value>Users</value>
+    <value />
   </data>
-  <data name="authority" xml:space="preserve">
-    <value>Authority</value>
+  <data name="authority" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
   </data>
   <data name="display" xml:space="preserve">
-    <value>Display</value>
+    <value />
   </data>
   <data name="tickets" xml:space="preserve">
-    <value>Tickets</value>
+    <value />
   </data>
   <data name="privacy" xml:space="preserve">
-    <value>Privacy</value>
+    <value />
   </data>
   <data name="basket" xml:space="preserve">
-    <value>Basket</value>
+    <value />
   </data>
   <data name="mysubsinfo" xml:space="preserve">
-    <value>My Subscription Information</value>
+    <value />
   </data>
   <data name="myproductsinstock" xml:space="preserve">
-    <value>My Products in Stock</value>
+    <value />
   </data>
   <data name="productscentralwarehouse" xml:space="preserve">
-    <value>Products (Central Warehouse)</value>
+    <value />
   </data>
   <data name="headquartersorders" xml:space="preserve">
-    <value>Headquarters Orders</value>
+    <value />
   </data>
   <data name="customerorders" xml:space="preserve">
-    <value>Customer Orders</value>
+    <value />
   </data>
   <data name="notifications" xml:space="preserve">
-    <value>Notifications</value>
+    <value />
   </data>
   <data name="ecommercemarket" xml:space="preserve">
-    <value>E-Commerce Market</value>
+    <value />
   </data>
-  <data name="adminhomepage" xml:space="preserve">
-    <value>Admin Homepage</value>
+  <data name="adminhomepage" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
   </data>
   <data name="storehomepage" xml:space="preserve">
-    <value>Store Homepage</value>
+    <value />
   </data>
   <data name="storemenu" xml:space="preserve">
-    <value>Store Menu</value>
+    <value />
   </data>
-  <data name="adminmenu" xml:space="preserve">
-    <value>Admin Menu</value>
+  <data name="adminmenu" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
   </data>
   <data name="detail" xml:space="preserve">
-    <value>Detail</value>
+    <value />
   </data>
   <data name="date" xml:space="preserve">
-    <value>Date</value>
+    <value />
   </data>
   <data name="description" xml:space="preserve">
-    <value>Description</value>
+    <value />
   </data>
   <data name="notificationtype" xml:space="preserve">
-    <value>Notification Type</value>
+    <value />
   </data>
   <data name="operations" xml:space="preserve">
-    <value>Operations</value>
+    <value />
   </data>
   <data name="datanotfound" xml:space="preserve">
-    <value>Data Not Found</value>
+    <value />
   </data>
   <data name="unreadinfo" xml:space="preserve">
-    <value>Read Information</value>
+    <value />
   </data>
   <data name="ordernumber" xml:space="preserve">
-    <value>Order Number</value>
+    <value />
   </data>
   <data name="orderdate" xml:space="preserve">
-    <value>Order Date</value>
+    <value />
   </data>
   <data name="status" xml:space="preserve">
-    <value>Status</value>
+    <value />
   </data>
   <data name="goback" xml:space="preserve">
-    <value>Go Back</value>
+    <value />
   </data>
   <data name="totalrow" xml:space="preserve">
-    <value>Total Row</value>
+    <value />
   </data>
   <data name="rowcount" xml:space="preserve">
-    <value>Row Count</value>
+    <value />
   </data>
   <data name="imagenotfound" xml:space="preserve">
-    <value>Image Not Found</value>
+    <value />
   </data>
   <data name="productname" xml:space="preserve">
-    <value>Product Name</value>
+    <value />
   </data>
   <data name="image" xml:space="preserve">
-    <value>Image</value>
+    <value />
   </data>
   <data name="brand" xml:space="preserve">
-    <value>Brand</value>
+    <value />
   </data>
   <data name="save" xml:space="preserve">
-    <value>Save</value>
+    <value />
   </data>
-  <data name="add" xml:space="preserve">
-    <value>Add</value>
+  <data name="add" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
   </data>
   <data name="stock" xml:space="preserve">
-    <value>Stok</value>
+    <value />
   </data>
-  <data name="addvariant" xml:space="preserve">
-    <value>Add Variant</value>
+  <data name="addvariant" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
   </data>
   <data name="productcode" xml:space="preserve">
-    <value>Product Code</value>
+    <value />
   </data>
-  <data name="barcode" xml:space="preserve">
-    <value>Barcode</value>
+  <data name="barcode" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
   </data>
   <data name="qrcode" xml:space="preserve">
-    <value>QR Kod</value>
+    <value />
   </data>
-  <data name="availableoptions" xml:space="preserve">
-    <value>Available Options</value>
+  <data name="availableoptions" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
   </data>
   <data name="downloadexcel" xml:space="preserve">
-    <value>Download Excel</value>
+    <value />
   </data>
   <data name="showcase" xml:space="preserve">
-    <value>Showcase</value>
+    <value />
   </data>
   <data name="edit" xml:space="preserve">
-    <value>Edit</value>
+    <value />
   </data>
   <data name="productimages" xml:space="preserve">
-    <value>Product Images</value>
+    <value />
   </data>
   <data name="selectexcelfile" xml:space="preserve">
-    <value>Select Excel File</value>
+    <value />
   </data>
   <data name="multiproductadd" xml:space="preserve">
-    <value>Multi Product Add</value>
+    <value />
   </data>
   <data name="downloadimages" xml:space="preserve">
-    <value>Download Images</value>
+    <value />
   </data>
   <data name="downloadanduploadhere" xml:space="preserve">
-    <value>You can select and upload the files you downloaded from below...</value>
+    <value />
   </data>
   <data name="price" xml:space="preserve">
-    <value>Price</value>
+    <value />
   </data>
   <data name="productvariants" xml:space="preserve">
-    <value>Product Variants</value>
+    <value />
   </data>
   <data name="centralstock" xml:space="preserve">
-    <value>Central Stock</value>
+    <value />
   </data>
-  <data name="addproduct" xml:space="preserve">
-    <value>Add Product</value>
+  <data name="addproduct" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
   </data>
   <data name="myprofile" xml:space="preserve">
-    <value>My Profile</value>
+    <value />
   </data>
-  <data name="assignmodule" xml:space="preserve">
-    <value>Assign Module</value>
+  <data name="assignmodule" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
   </data>
   <data name="taxnumber" xml:space="preserve">
-    <value>Tax Number</value>
+    <value />
   </data>
   <data name="taxoffice" xml:space="preserve">
-    <value>Tax Office</value>
+    <value />
   </data>
   <data name="storename" xml:space="preserve">
-    <value>Store Name</value>
+    <value />
   </data>
-  <data name="authorized" xml:space="preserve">
-    <value>Authorized Person</value>
+  <data name="authorized" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
   </data>
   <data name="subcategory" xml:space="preserve">
-    <value>Sub Category</value>
+    <value />
   </data>
   <data name="myproductsofstore1" xml:space="preserve">
-    <value>Your products at critical stock levels are marked in red</value>
+    <value />
   </data>
   <data name="ordersummary" xml:space="preserve">
-    <value>Order Summary</value>
+    <value />
   </data>
   <data name="send" xml:space="preserve">
-    <value>Send</value>
+    <value />
   </data>
-  <data name="addfile" xml:space="preserve">
-    <value>Add File</value>
+  <data name="addfile" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
   </data>
   <data name="subject" xml:space="preserve">
-    <value>Subject</value>
+    <value />
   </data>
   <data name="ticketcreate" xml:space="preserve">
-    <value>Ticket Create</value>
+    <value />
   </data>
   <data name="ticketno" xml:space="preserve">
-    <value>Ticket Number</value>
+    <value />
   </data>
   <data name="open" xml:space="preserve">
-    <value>Open</value>
+    <value />
   </data>
   <data name="close" xml:space="preserve">
-    <value>Close</value>
+    <value />
   </data>
   <data name="ticketclosed" xml:space="preserve">
-    <value>Ticket Closed</value>
+    <value />
   </data>
   <data name="order" xml:space="preserve">
-    <value>Order</value>
+    <value />
   </data>
   <data name="payment" xml:space="preserve">
-    <value>Payment</value>
+    <value />
   </data>
   <data name="productissues" xml:space="preserve">
-    <value>Product Issues</value>
+    <value />
   </data>
   <data name="generalsupport" xml:space="preserve">
-    <value>General Support</value>
+    <value />
   </data>
   <data name="pended" xml:space="preserve">
-    <value>Pending</value>
+    <value />
   </data>
   <data name="stockproductorder" xml:space="preserve">
-    <value>Stock Product Order</value>
+    <value />
   </data>
   <data name="orderrejected" xml:space="preserve">
-    <value>Order Rejected</value>
+    <value />
   </data>
   <data name="ordercompleted" xml:space="preserve">
-    <value>Order Completed</value>
+    <value />
   </data>
-  <data name="all" xml:space="preserve">
-    <value>All</value>
+  <data name="all" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
   </data>
   <data name="daily" xml:space="preserve">
-    <value>Daily</value>
+    <value />
   </data>
   <data name="weekly" xml:space="preserve">
-    <value>Weekly</value>
+    <value />
   </data>
   <data name="monthly" xml:space="preserve">
-    <value>Monthly</value>
+    <value />
   </data>
   <data name="3months" xml:space="preserve">
-    <value>3 Months</value>
+    <value />
   </data>
   <data name="brandname" xml:space="preserve">
-    <value>Brand Name</value>
+    <value />
   </data>
   <data name="logoimage" xml:space="preserve">
-    <value>Logo Image</value>
+    <value />
   </data>
   <data name="logochange" xml:space="preserve">
-    <value>Logo Change</value>
+    <value />
   </data>
-  <data name="active" xml:space="preserve">
-    <value>Active</value>
+  <data name="active" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
   </data>
   <data name="passive" xml:space="preserve">
-    <value>Passive</value>
+    <value />
   </data>
   <data name="searchproduct" xml:space="preserve">
-    <value>Search Product</value>
+    <value />
   </data>
   <data name="images" xml:space="preserve">
-    <value>Images</value>
+    <value />
   </data>
   <data name="headquartersproducts" xml:space="preserve">
-    <value>Products (Central Warehouse)</value>
+    <value />
   </data>
-  <data name="brandlogo" xml:space="preserve">
-    <value>Brand Logo</value>
+  <data name="brandlogo" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
   </data>
   <data name="searchbrand" xml:space="preserve">
-    <value>Search Brand</value>
+    <value />
   </data>
 </root>

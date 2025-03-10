@@ -118,459 +118,465 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="addtocart" xml:space="preserve">
-    <value>Sepete Ekle</value>
+    <value>Add To Cart</value>
   </data>
   <data name="addtofavourites" xml:space="preserve">
-    <value>Favorilere Ekle</value>
+    <value>Add To Favourites</value>
   </data>
   <data name="brands" xml:space="preserve">
-    <value>Markalar</value>
+    <value>Brands</value>
   </data>
   <data name="categories" xml:space="preserve">
-    <value>Kategoriler</value>
+    <value>Categories</value>
   </data>
   <data name="clear" xml:space="preserve">
-    <value>Temizle</value>
+    <value>Clear</value>
   </data>
   <data name="clearbasket" xml:space="preserve">
-    <value>Sepeti Temizle</value>
+    <value>Clear Basket</value>
   </data>
   <data name="color" xml:space="preserve">
-    <value>Renk</value>
+    <value>Color</value>
   </data>
   <data name="colors" xml:space="preserve">
-    <value>Renkler</value>
+    <value>Colors</value>
   </data>
   <data name="colorsandsizesvariants" xml:space="preserve">
-    <value>Renk ve Beden Seçenekleri :</value>
+    <value>Color and Size Options:</value>
   </data>
   <data name="confirmorderandmakepayment" xml:space="preserve">
-    <value>Siparişi Onayla ve Ödeme Yap</value>
+    <value>Confirm Order and Make Payment</value>
   </data>
   <data name="continueshopping" xml:space="preserve">
-    <value>Alışverişe Devam Et</value>
+    <value>Continue Shopping</value>
   </data>
   <data name="delete" xml:space="preserve">
-    <value>Sil</value>
+    <value>Delete</value>
   </data>
   <data name="district" xml:space="preserve">
-    <value>İlçe</value>
+    <value>District</value>
   </data>
   <data name="email" xml:space="preserve">
-    <value>E-Posta</value>
+    <value>E-Mail</value>
   </data>
   <data name="filter" xml:space="preserve">
-    <value>Filtrele</value>
+    <value>Filter</value>
   </data>
   <data name="gotoproduct" xml:space="preserve">
-    <value>Ürüne Git</value>
+    <value>Go To Product</value>
   </data>
   <data name="home" xml:space="preserve">
-    <value>Anasayfa</value>
+    <value>Homepage</value>
   </data>
   <data name="login" xml:space="preserve">
-    <value>Giriş Yap</value>
+    <value>Login</value>
   </data>
   <data name="loginneedforaddress" xml:space="preserve">
-    <value>Kayıtlı adreslerinizi görmek için giriş yapmalısınız</value>
+    <value>You must log in to see your saved addresses.</value>
   </data>
   <data name="logout" xml:space="preserve">
-    <value>Çıkış Yap</value>
+    <value>Logout</value>
   </data>
   <data name="menus" xml:space="preserve">
-    <value>Menüler</value>
+    <value>Menus</value>
   </data>
   <data name="name" xml:space="preserve">
-    <value>Ad</value>
+    <value>Name</value>
   </data>
   <data name="neighbourhood" xml:space="preserve">
-    <value>Mahalle</value>
+    <value>Neighbourhood</value>
   </data>
   <data name="paneloperations" xml:space="preserve">
-    <value>Panel İşlemleri</value>
+    <value>Panel Operations</value>
   </data>
   <data name="phone" xml:space="preserve">
-    <value>Telefon</value>
+    <value>Phone</value>
   </data>
   <data name="product" xml:space="preserve">
-    <value>Ürün</value>
+    <value>Product</value>
   </data>
   <data name="productnameorvariantsearch" xml:space="preserve">
-    <value>Ürün adı veya ürün kodu ile ara</value>
+    <value>Search by product name or product code</value>
   </data>
   <data name="products" xml:space="preserve">
-    <value>Ürünler</value>
+    <value>Products</value>
   </data>
   <data name="productsresults" xml:space="preserve">
-    <value>ile ilgili ürün sonuçları</value>
+    <value>Product results related to</value>
   </data>
   <data name="quantity" xml:space="preserve">
     <value>Quantity</value>
   </data>
   <data name="register" xml:space="preserve">
-    <value>Kayıt Ol</value>
+    <value>Register</value>
   </data>
   <data name="selectaddress" xml:space="preserve">
-    <value>Adres Seçiniz</value>
+    <value>Select Address</value>
   </data>
   <data name="selectcity" xml:space="preserve">
-    <value>Şehir Seçiniz</value>
+    <value>Select City</value>
   </data>
   <data name="selectdeliveryaddress" xml:space="preserve">
-    <value>Teslimat Adresini Seçiniz</value>
+    <value>Select Delivery Address</value>
   </data>
   <data name="selectcityfirst" xml:space="preserve">
-    <value>Önce Şehir Seçiniz</value>
+    <value>Select City First</value>
   </data>
   <data name="showmoreproducts" xml:space="preserve">
-    <value>Daha Fazla Ürün Göster</value>
+    <value>Show More Products</value>
   </data>
   <data name="size" xml:space="preserve">
-    <value>Beden</value>
+    <value>Size</value>
   </data>
   <data name="sizes" xml:space="preserve">
-    <value>Bedenler</value>
+    <value>Sizes</value>
   </data>
   <data name="subtotal" xml:space="preserve">
-    <value>Ara Toplam</value>
+    <value>SubTotal</value>
   </data>
   <data name="surname" xml:space="preserve">
-    <value>Soyad</value>
+    <value>Surname</value>
   </data>
   <data name="unitprice" xml:space="preserve">
-    <value>Birim Fiyat</value>
+    <value>Unit Price</value>
   </data>
   <data name="selectdistrictfirst" xml:space="preserve">
-    <value>Önce İlçe Seçiniz</value>
+    <value>Select District First</value>
   </data>
   <data name="postalcode" xml:space="preserve">
-    <value>Posta Kodu</value>
+    <value>Postal Code</value>
   </data>
   <data name="addressdetail" xml:space="preserve">
-    <value>Adres Detay</value>
+    <value>Address Detail</value>
   </data>
   <data name="city" xml:space="preserve">
-    <value>Şehir</value>
+    <value>City</value>
   </data>
   <data name="streetandbuildingno" xml:space="preserve">
-    <value>Örnek: Sokak, Bina No</value>
+    <value>Example: Street, Building No.</value>
   </data>
   <data name="basketempty" xml:space="preserve">
-    <value>Sepet Boş</value>
+    <value>Basket Empty</value>
   </data>
   <data name="tax" xml:space="preserve">
-    <value>Vergi</value>
+    <value>Tax</value>
   </data>
   <data name="total" xml:space="preserve">
-    <value>Toplam</value>
+    <value>Total</value>
   </data>
   <data name="discountcode" xml:space="preserve">
-    <value>İndirim Kodu</value>
+    <value>Discount Code</value>
   </data>
   <data name="apply" xml:space="preserve">
-    <value>Uygula</value>
+    <value>Apply</value>
   </data>
   <data name="user" xml:space="preserve">
-    <value>Kullanıcı</value>
+    <value>User</value>
   </data>
   <data name="password" xml:space="preserve">
-    <value>Şifre</value>
+    <value>Password</value>
   </data>
   <data name="rememberme" xml:space="preserve">
-    <value>Beni Hatırla</value>
+    <value>Remember Me</value>
   </data>
   <data name="forgotpassword" xml:space="preserve">
-    <value>Şifremi Unuttum</value>
+    <value>Forgot Password</value>
   </data>
   <data name="stores" xml:space="preserve">
-    <value>Mağazalar</value>
+    <value>Stores</value>
   </data>
   <data name="modules" xml:space="preserve">
-    <value>Modüller</value>
+    <value>Modules</value>
   </data>
   <data name="createuser" xml:space="preserve">
-    <value>Kullanıcı Oluştur</value>
+    <value>Create User</value>
   </data>
   <data name="users" xml:space="preserve">
-    <value>Kullanıcılar</value>
+    <value>Users</value>
   </data>
   <data name="authority" xml:space="preserve">
-    <value>Yetkiler</value>
+    <value>Authority</value>
   </data>
   <data name="display" xml:space="preserve">
-    <value>Görünüm</value>
+    <value>Display</value>
   </data>
   <data name="tickets" xml:space="preserve">
-    <value>Destek Talepleri</value>
+    <value>Tickets</value>
   </data>
   <data name="privacy" xml:space="preserve">
-    <value>Gizlilik</value>
+    <value>Privacy</value>
   </data>
   <data name="basket" xml:space="preserve">
-    <value>Sepet</value>
+    <value>Basket</value>
   </data>
   <data name="mysubsinfo" xml:space="preserve">
-    <value>Abonelik Bilgilerim</value>
+    <value>My Subscription Information</value>
   </data>
   <data name="myproductsinstock" xml:space="preserve">
-    <value>Stoktaki Ürünlerim</value>
+    <value>My Products in Stock</value>
   </data>
   <data name="productscentralwarehouse" xml:space="preserve">
-    <value>Ürünler (Merkez Depo)</value>
+    <value>Products (Central Warehouse)</value>
   </data>
   <data name="headquartersorders" xml:space="preserve">
-    <value>Ana Merkez Siparişleri</value>
+    <value>Headquarters Orders</value>
   </data>
   <data name="customerorders" xml:space="preserve">
-    <value>Müşteri Siparişleri</value>
+    <value>Customer Orders</value>
   </data>
   <data name="notifications" xml:space="preserve">
-    <value>Bildirimler</value>
+    <value>Notifications</value>
   </data>
   <data name="ecommercemarket" xml:space="preserve">
-    <value>E-Ticaret Market</value>
+    <value>E-Commerce Market</value>
   </data>
   <data name="adminhomepage" xml:space="preserve">
-    <value>Admin Anasayfa</value>
+    <value>Admin Homepage</value>
   </data>
   <data name="storehomepage" xml:space="preserve">
-    <value>Mağaza Anasayfa</value>
+    <value>Store Homepage</value>
   </data>
   <data name="storemenu" xml:space="preserve">
-    <value>Mağaza Menü</value>
+    <value>Store Menu</value>
   </data>
   <data name="adminmenu" xml:space="preserve">
-    <value>Admin Menü</value>
+    <value>Admin Menu</value>
   </data>
   <data name="detail" xml:space="preserve">
-    <value>Detay</value>
+    <value>Detail</value>
   </data>
   <data name="date" xml:space="preserve">
-    <value>Tarih</value>
+    <value>Date</value>
   </data>
   <data name="description" xml:space="preserve">
-    <value>Açıklama</value>
+    <value>Description</value>
   </data>
   <data name="notificationtype" xml:space="preserve">
-    <value>Bildirim Tipi</value>
+    <value>Notification Type</value>
   </data>
   <data name="operations" xml:space="preserve">
-    <value>İşlemler</value>
+    <value>Operations</value>
   </data>
   <data name="datanotfound" xml:space="preserve">
-    <value>Kayıt Bulunamadı</value>
+    <value>Data Not Found</value>
   </data>
   <data name="unreadinfo" xml:space="preserve">
-    <value>Okundu Bilgisi</value>
+    <value>Read Information</value>
   </data>
   <data name="ordernumber" xml:space="preserve">
-    <value>Sipariş Numarası</value>
+    <value>Order Number</value>
   </data>
   <data name="orderdate" xml:space="preserve">
-    <value>Sipariş Tarihi</value>
+    <value>Order Date</value>
   </data>
   <data name="status" xml:space="preserve">
-    <value>Durum</value>
+    <value>Status</value>
   </data>
   <data name="goback" xml:space="preserve">
-    <value>Geri Dön</value>
+    <value>Go Back</value>
   </data>
   <data name="totalrow" xml:space="preserve">
-    <value>Toplam Kayıt</value>
+    <value>Total Row</value>
   </data>
   <data name="rowcount" xml:space="preserve">
-    <value>Kayıt Sayısı</value>
+    <value>Row Count</value>
   </data>
   <data name="imagenotfound" xml:space="preserve">
-    <value>Görsel Bulunamadı</value>
+    <value>Image Not Found</value>
   </data>
   <data name="productname" xml:space="preserve">
-    <value>Ürün Adı</value>
+    <value>Product Name</value>
   </data>
   <data name="image" xml:space="preserve">
-    <value>Görsel</value>
+    <value>Image</value>
   </data>
   <data name="brand" xml:space="preserve">
-    <value>Marka</value>
+    <value>Brand</value>
   </data>
   <data name="save" xml:space="preserve">
-    <value>Kaydet</value>
+    <value>Save</value>
   </data>
   <data name="add" xml:space="preserve">
-    <value>Ekle</value>
+    <value>Add</value>
   </data>
   <data name="stock" xml:space="preserve">
     <value>Stok</value>
   </data>
   <data name="addvariant" xml:space="preserve">
-    <value>Varyant Ekle</value>
+    <value>Add Variant</value>
   </data>
   <data name="productcode" xml:space="preserve">
-    <value>Ürün Kodu</value>
+    <value>Product Code</value>
   </data>
   <data name="barcode" xml:space="preserve">
-    <value>Barkod</value>
+    <value>Barcode</value>
   </data>
   <data name="qrcode" xml:space="preserve">
     <value>QR Kod</value>
   </data>
   <data name="availableoptions" xml:space="preserve">
-    <value>Mevcut Seçenekler</value>
+    <value>Available Options</value>
   </data>
   <data name="downloadexcel" xml:space="preserve">
-    <value>Excel Şablonu İndir</value>
+    <value>Download Excel</value>
   </data>
   <data name="showcase" xml:space="preserve">
-    <value>Vitrin Görseli</value>
+    <value>Showcase</value>
   </data>
   <data name="edit" xml:space="preserve">
-    <value>Düzenle</value>
+    <value>Edit</value>
   </data>
   <data name="productimages" xml:space="preserve">
-    <value>Ürün Görselleri</value>
+    <value>Product Images</value>
   </data>
   <data name="selectexcelfile" xml:space="preserve">
-    <value> Excel Dosyası Seç</value>
+    <value>Select Excel File</value>
   </data>
   <data name="multiproductadd" xml:space="preserve">
-    <value>Çoklu Ürün Yükle</value>
+    <value>Multi Product Add</value>
   </data>
   <data name="downloadimages" xml:space="preserve">
-    <value>Görseller Şablonu İndir</value>
+    <value>Download Images</value>
   </data>
   <data name="downloadanduploadhere" xml:space="preserve">
-    <value>İndirdiğiniz dosyaları aşağıdan seçip yükleyebilirsiniz...</value>
+    <value>You can select and upload the files you downloaded from below...</value>
   </data>
   <data name="price" xml:space="preserve">
-    <value>Fiyat</value>
+    <value>Price</value>
   </data>
   <data name="productvariants" xml:space="preserve">
-    <value>Ürün Seçenekleri</value>
+    <value>Product Variants</value>
   </data>
   <data name="centralstock" xml:space="preserve">
-    <value>Merkez Stok</value>
+    <value>Central Stock</value>
   </data>
   <data name="addproduct" xml:space="preserve">
-    <value>Ürün Ekle</value>
+    <value>Add Product</value>
   </data>
   <data name="myprofile" xml:space="preserve">
-    <value>Profilim</value>
+    <value>My Profile</value>
   </data>
   <data name="assignmodule" xml:space="preserve">
-    <value>Modül Ata</value>
+    <value>Assign Module</value>
   </data>
   <data name="taxnumber" xml:space="preserve">
-    <value>Vergi Numarası</value>
+    <value>Tax Number</value>
   </data>
   <data name="taxoffice" xml:space="preserve">
-    <value>Vergi Dairesi</value>
+    <value>Tax Office</value>
   </data>
   <data name="storename" xml:space="preserve">
-    <value>Mağaza Adı</value>
+    <value>Store Name</value>
   </data>
   <data name="authorized" xml:space="preserve">
-    <value>Yetkili Kişi</value>
+    <value>Authorized Person</value>
   </data>
   <data name="subcategory" xml:space="preserve">
-    <value>Alt Kategori</value>
+    <value>Sub Category</value>
   </data>
   <data name="myproductsofstore1" xml:space="preserve">
-    <value>Kritik stok seviyesindeki ürünleriniz kırmızı ile belirtilmiştir</value>
+    <value>Your products at critical stock levels are marked in red</value>
   </data>
   <data name="ordersummary" xml:space="preserve">
-    <value>Sipariş Özeti</value>
+    <value>Order Summary</value>
   </data>
   <data name="send" xml:space="preserve">
-    <value>Gönder</value>
+    <value>Send</value>
   </data>
   <data name="addfile" xml:space="preserve">
-    <value>Dosya Ekle</value>
+    <value>Add File</value>
   </data>
   <data name="subject" xml:space="preserve">
-    <value>Konu</value>
+    <value>Subject</value>
   </data>
   <data name="ticketcreate" xml:space="preserve">
-    <value>Destek Talebi Oluştur</value>
+    <value>Ticket Create</value>
   </data>
   <data name="ticketno" xml:space="preserve">
-    <value>Talep Numarası</value>
+    <value>Ticket Number</value>
   </data>
   <data name="open" xml:space="preserve">
-    <value>Açık</value>
+    <value>Open</value>
   </data>
   <data name="close" xml:space="preserve">
-    <value>Kapalı</value>
+    <value>Close</value>
   </data>
   <data name="ticketclosed" xml:space="preserve">
-    <value>Talep Kapandı</value>
+    <value>Ticket Closed</value>
   </data>
   <data name="order" xml:space="preserve">
-    <value>Sipariş</value>
+    <value>Order</value>
   </data>
   <data name="payment" xml:space="preserve">
-    <value>Ödeme</value>
+    <value>Payment</value>
   </data>
   <data name="productissues" xml:space="preserve">
-    <value>Ürün Sorunları</value>
+    <value>Product Issues</value>
   </data>
   <data name="generalsupport" xml:space="preserve">
-    <value>Genel Destek</value>
+    <value>General Support</value>
   </data>
   <data name="pended" xml:space="preserve">
-    <value>Beklemede</value>
+    <value>Pending</value>
   </data>
   <data name="stockproductorder" xml:space="preserve">
-    <value>Stok Ürün Siparişi</value>
+    <value>Stock Product Order</value>
   </data>
   <data name="orderrejected" xml:space="preserve">
-    <value>Sipariş Reddedildi</value>
+    <value>Order Rejected</value>
   </data>
   <data name="ordercompleted" xml:space="preserve">
-    <value>Sipariş Tamamlandı</value>
+    <value>Order Completed</value>
   </data>
   <data name="all" xml:space="preserve">
-    <value>Tümü</value>
+    <value>All</value>
   </data>
   <data name="daily" xml:space="preserve">
-    <value>Günlük</value>
+    <value>Daily</value>
   </data>
   <data name="weekly" xml:space="preserve">
-    <value>Haftalık</value>
+    <value>Weekly</value>
   </data>
   <data name="monthly" xml:space="preserve">
-    <value>Aylık</value>
+    <value>Monthly</value>
   </data>
   <data name="3months" xml:space="preserve">
-    <value>3 Aylık</value>
+    <value>3 Months</value>
   </data>
   <data name="brandname" xml:space="preserve">
-    <value>Marka Adı</value>
+    <value>Brand Name</value>
   </data>
   <data name="logoimage" xml:space="preserve">
-    <value>Logo Görsel</value>
+    <value>Logo Image</value>
   </data>
   <data name="logochange" xml:space="preserve">
-    <value>Logo Değiştir</value>
+    <value>Logo Change</value>
   </data>
   <data name="active" xml:space="preserve">
-    <value>Aktif</value>
+    <value>Active</value>
   </data>
   <data name="passive" xml:space="preserve">
-    <value>Pasif</value>
+    <value>Passive</value>
   </data>
   <data name="searchproduct" xml:space="preserve">
-    <value>Ürün Ara</value>
+    <value>Search Product</value>
   </data>
   <data name="images" xml:space="preserve">
-    <value>Görseller</value>
+    <value>Images</value>
   </data>
   <data name="headquartersproducts" xml:space="preserve">
-    <value>Ürünler (Merkez Depo)</value>
+    <value>Products (Central Warehouse)</value>
   </data>
   <data name="brandlogo" xml:space="preserve">
-    <value>Marka Logo</value>
+    <value>Brand Logo</value>
   </data>
   <data name="searchbrand" xml:space="preserve">
-    <value>Marka Ara</value>
+    <value>Search Brand</value>
+  </data>
+  <data name="FromBody" xml:space="preserve">
+    <value>FromBody11</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Cancel</value>
   </data>
 </root>

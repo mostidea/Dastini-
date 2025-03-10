@@ -217,13 +217,39 @@ function updateBasketItemCount() {
 
 
 
-document.querySelectorAll('.language-change').forEach(item => {
-  item.addEventListener('click', function () {
-    var culture = this.getAttribute('data-culture');
-    fetch('/Home/ChangeLanguage?culture=' + culture, { method: 'POST' })
-      .then(response => location.reload()); // Sayfayı yenileyerek değişikliği uygula
-  });
+
+document.addEventListener("DOMContentLoaded", function () {
+  fetch('/Panel/Home/GetSupportedCultures')
+    .then(response => response.json())
+    .then(cultures => {
+      let dropdown = document.querySelector('.dropdown-menu'); // Dil menüsünü seç
+      dropdown.innerHTML = ""; // Önce temizle
+
+      cultures.forEach(culture => {
+        let langItem = document.createElement('a');
+        langItem.className = "dropdown-item language-change";
+        langItem.setAttribute("data-culture", culture.name);
+        langItem.href = "#";
+        langItem.innerHTML = `<img src="/rizztheme/assets/images/flags/${culture.name.toLowerCase()}.png" height="35" class="me-2"> ${culture.displayName}`;
+
+        dropdown.appendChild(langItem);
+      });
+
+      document.querySelectorAll('.language-change').forEach(item => {
+        item.addEventListener('click', function () {
+          let culture = this.getAttribute('data-culture');
+          fetch('/Panel/Home/SetLanguage', {
+            method: 'POST',
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ culture: culture })
+          })
+            .then(() => location.reload());
+        });
+      });
+    })
+    .catch(error => console.error('Dil verileri yüklenirken hata oluştu:', error));
 });
+
 
 
 //$(document).ready(function () {
