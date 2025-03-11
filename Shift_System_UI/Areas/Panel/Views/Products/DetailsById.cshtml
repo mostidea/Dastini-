@@ -27,7 +27,7 @@
 
 <div class="card shadow-lg rounded-4">
 	<div class="card-header  d-flex justify-content-between align-items-center">
-		<h5 class="card-title mb-0"> 
+		<h5 class="card-title mb-0">
 			<i style="font-size:large" class="las la-box"></i>  @Model.Name - @SharedResource.GetString("detail", currentCulture.Name)
 		</h5>
 	</div>
@@ -166,11 +166,11 @@
 						</div>
 						<div class="col-md-2 mb-3">
 							<label for="variantStock" class="form-label"> @SharedResource.GetString("stock", currentCulture.Name)</label>
-							<input type="number" class="form-control form-control-sm" id="variantStock" placeholder="Stok">
+							<input type="number" min="0" class="form-control form-control-sm" id="variantStock" placeholder="Stok">
 						</div>
 						<div class="col-md-2 mb-3">
 							<label for="variantPrice" class="form-label"> @SharedResource.GetString("price", currentCulture.Name)</label>
-							<input type="number" class="form-control form-control-sm" id="variantPrice" placeholder="Fiyat" step="0.01">
+							<input type="number" min="0" class="form-control form-control-sm" id="variantPrice" placeholder="Fiyat" step="0.01">
 						</div>
 						<div class="col-md-2 mb-3 d-flex align-items-end">
 							<button class="btn btn-sm btn-info w-100" onclick="addVariant('@Model.Id')">
@@ -197,6 +197,7 @@
 									<th> @SharedResource.GetString("color", currentCulture.Name)</th>
 									<th> @SharedResource.GetString("stock", currentCulture.Name)</th>
 									<th> @SharedResource.GetString("price", currentCulture.Name)</th>
+									<th> @SharedResource.GetString("save", currentCulture.Name)</th>
 									<th> @SharedResource.GetString("status", currentCulture.Name)</th>
 									<th> @SharedResource.GetString("operations", currentCulture.Name)</th>
 								</tr>
@@ -206,7 +207,7 @@
 								{
 									@foreach (var variant in Model.ProductVariants)
 									{
-										<tr>
+										<tr id="variantRow_@variant.Id">
 											<td>
 												@if (!string.IsNullOrEmpty(variant.QRCodeImage))
 												{
@@ -232,14 +233,22 @@
 											<td>@variant.Code</td>
 											<td>@variant.Size</td>
 											<td>@variant.Color</td>
-											<td> <input type="text" value="@variant.Stock" class="form-control w-50 form-control-sm" />  </td>
-											<td> <input type="text" value="@variant.Price" class="form-control w-50 form-control-sm" />  </td>
+											<td>
+												<input type="number" min="0" value="@variant.Stock" class="form-control w-50 form-control-sm variant-stock" />
+											</td>
+											<td>
+												<input type="number" min="0" value="@variant.Price" class="form-control w-50 form-control-sm variant-price" />
+											</td>
+											<td>
+												<button class="btn btn-sm btn-success" onclick="updateVariant('@variant.Id')">
+													<i class="fas fa-save"></i> Kaydet
+												</button>
+											</td>
 											<td>
 												<button class="btn btn-sm @(variant.Status != true ? "btn-warning" : "btn-info")">
 													@(variant.Status != true ? "Pasif" : "Aktif")
 												</button>
 											</td>
-
 											<td>
 												<button class="btn btn-sm @(variant.Status == true ? "btn-danger" : "btn-info")"
 																onclick="deleteVariant('@variant.Id')">
@@ -247,7 +256,6 @@
 													@(variant.Status == true ? "Pasif Yap" : "Aktif Yap")
 												</button>
 											</td>
-
 										</tr>
 									}
 								}

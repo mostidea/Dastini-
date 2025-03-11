@@ -2,47 +2,47 @@
 
 
 $(document).ready(function () {
-    $("#productImages").change(function (event) {
-        let previewContainer = $("#imagePreview");
-        previewContainer.html(""); // Önceki içerikleri temizle
+  $("#productImages").change(function (event) {
+    let previewContainer = $("#imagePreview");
+    previewContainer.html(""); // Önceki içerikleri temizle
 
-        if (event.target.files.length === 0) {
-            previewContainer.html("<p class='text-muted'>Görselleri seçtiğinizde burada önizleme yapılacaktır.</p>");
-            return;
-        }
+    if (event.target.files.length === 0) {
+      previewContainer.html("<p class='text-muted'>Görselleri seçtiğinizde burada önizleme yapılacaktır.</p>");
+      return;
+    }
 
-        $.each(event.target.files, function (index, file) {
-            if (file.type.startsWith("image/")) { // Sadece görselleri işle
-                let reader = new FileReader();
-                reader.onload = function (e) {
-                    let imgElement = $("<img>")
-                        .attr("src", e.target.result)
-                        .addClass("img-thumbnail")
-                        .css({
-                            "width": "80px",
-                            "height": "80px",
-                            "object-fit": "cover",
-                            "border-radius": "8px",
-                            "cursor": "pointer"
-                        })
-                        .attr("title", file.name);
+    $.each(event.target.files, function (index, file) {
+      if (file.type.startsWith("image/")) { // Sadece görselleri işle
+        let reader = new FileReader();
+        reader.onload = function (e) {
+          let imgElement = $("<img>")
+            .attr("src", e.target.result)
+            .addClass("img-thumbnail")
+            .css({
+              "width": "80px",
+              "height": "80px",
+              "object-fit": "cover",
+              "border-radius": "8px",
+              "cursor": "pointer"
+            })
+            .attr("title", file.name);
 
-                    previewContainer.append(imgElement);
-                };
-                reader.readAsDataURL(file);
-            }
-        });
+          previewContainer.append(imgElement);
+        };
+        reader.readAsDataURL(file);
+      }
     });
+  });
 });
 
 
 
 $(document).ready(function () {
-    let variantIndex = 1;
+  let variantIndex = 1;
 
-    // Yeni Varyant Ekleme
-    $('#addVariantBtn').click(function () {
-        let newVariant = `
+  // Yeni Varyant Ekleme
+  $('#addVariantBtn').click(function () {
+    let newVariant = `
             <div class="variantRow row mb-2">
                 <div class="col-md-3">
                     <input type="text" class="form-control form-control-sm" required name="Variants[${variantIndex}].Size" placeholder="Beden">
@@ -62,116 +62,116 @@ $(document).ready(function () {
                     </button>
                 </div>
             </div>`;
-        $('#variantContainer').append(newVariant);
-        variantIndex++;
-    });
+    $('#variantContainer').append(newVariant);
+    variantIndex++;
+  });
 
-    // Varyant Silme
-    $(document).on('click', '.removeVariant', function () {
-        $(this).closest('.variantRow').remove();
-    });
+  // Varyant Silme
+  $(document).on('click', '.removeVariant', function () {
+    $(this).closest('.variantRow').remove();
+  });
 
-    // Ürün Ekleme Formu Gönderme
-    $('#addProductForm').submit(function (e) {
-        e.preventDefault();
-        var formData = new FormData(this);
+  // Ürün Ekleme Formu Gönderme
+  $('#addProductForm').submit(function (e) {
+    e.preventDefault();
+    var formData = new FormData(this);
 
-        $.ajax({
-            url: '/Panel/Products/AddProduct',
-            type: 'POST',
-            data: formData,
-            processData: false,
-            contentType: false,
-            success: function (response) {
-                if (response.succeeded) {
-                    $('#addProductModal').modal('hide');
-                    Swal.fire({
-                        title: "Başarılı!",
-                        text: response.message,
-                        icon: "success",
-                        button: "Tamam"
-                    }).then(() => {
-                        location.reload();
-                    });
-                } else {
-                    Swal.fire({
-                        icon: 'warning',
-                        title: 'Hata!',
-                        text: response.message,
-                        confirmButtonText: 'Tamam'
-                    });
-                }
-            },
-            error: function (response) {
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Hata!',
-                    text: "İşlem başarısız oldu.",
-                    confirmButtonText: 'Tamam'
-                });
-            }
+    $.ajax({
+      url: '/Panel/Products/AddProduct',
+      type: 'POST',
+      data: formData,
+      processData: false,
+      contentType: false,
+      success: function (response) {
+        if (response.succeeded) {
+          $('#addProductModal').modal('hide');
+          Swal.fire({
+            title: "Başarılı!",
+            text: response.message,
+            icon: "success",
+            button: "Tamam"
+          }).then(() => {
+            location.reload();
+          });
+        } else {
+          Swal.fire({
+            icon: 'warning',
+            title: 'Hata!',
+            text: response.message,
+            confirmButtonText: 'Tamam'
+          });
+        }
+      },
+      error: function (response) {
+        Swal.fire({
+          icon: 'error',
+          title: 'Hata!',
+          text: "İşlem başarısız oldu.",
+          confirmButtonText: 'Tamam'
         });
+      }
     });
+  });
 });
 
 
 function deleteImage(button) {
-    const url = button.getAttribute("data-url");
+  const url = button.getAttribute("data-url");
 
-    Swal.fire({
-        text: "Bu resmi silmek istediğinizden emin misiniz?",
-        icon: "question",
-        showCancelButton: true,
-        confirmButtonText: "Evet, Sil",
-        cancelButtonText: "İptal"
-    }).then((result) => {
-        if (result.isConfirmed) {
-            fetch(url, { method: 'GET' })
-                .then(response => response.json())
-                .then(data => {
-                    Swal.fire({
-                        text: data.succeeded ? data.message : "Resim silinirken bir hata oluştu: " + data.message,
-                        icon: data.succeeded ? "success" : "error",
-                        confirmButtonText: "Tamam"
-                    }).then(() => {
-                        if (data.succeeded) window.location.reload();
-                    });
-                })
-                .catch(() => {
-                    Swal.fire({
-                        text: "Beklenmeyen bir hata oluştu.",
-                        icon: "error",
-                        confirmButtonText: "Tamam"
-                    });
-                });
-        }
-    });
+  Swal.fire({
+    text: "Bu resmi silmek istediğinizden emin misiniz?",
+    icon: "question",
+    showCancelButton: true,
+    confirmButtonText: "Evet, Sil",
+    cancelButtonText: "İptal"
+  }).then((result) => {
+    if (result.isConfirmed) {
+      fetch(url, { method: 'GET' })
+        .then(response => response.json())
+        .then(data => {
+          Swal.fire({
+            text: data.succeeded ? data.message : "Resim silinirken bir hata oluştu: " + data.message,
+            icon: data.succeeded ? "success" : "error",
+            confirmButtonText: "Tamam"
+          }).then(() => {
+            if (data.succeeded) window.location.reload();
+          });
+        })
+        .catch(() => {
+          Swal.fire({
+            text: "Beklenmeyen bir hata oluştu.",
+            icon: "error",
+            confirmButtonText: "Tamam"
+          });
+        });
+    }
+  });
 }
 
 
 
 $(document).ready(function () {
-    $('#productUpdateForm').submit(function (e) {
-        e.preventDefault(); // Sayfa yenilemesini engelle
-        var formData = new FormData(this);
-        $.ajax({
-            url: '/Panel/Products/UpdateProduct', // Güncelleme işlemi için URL
-            type: 'POST',
-            data: formData,
-            processData: false,
-            contentType: false,
-            success: function (response) {
-                if (response.succeeded) {
-                    Swal.fire("Bilgi!", response.message, "success").then(() => location.reload());
-                } else {
-                    Swal.fire("Uyarı!", response.message, "warning");
-                }
-            },
-            error: function (response) {
-                Swal.fire("Hata!", "Lütfen tekrar deneyin", "error");
-            }
-        });
+  $('#productUpdateForm').submit(function (e) {
+    e.preventDefault(); // Sayfa yenilemesini engelle
+    var formData = new FormData(this);
+    $.ajax({
+      url: '/Panel/Products/UpdateProduct', // Güncelleme işlemi için URL
+      type: 'POST',
+      data: formData,
+      processData: false,
+      contentType: false,
+      success: function (response) {
+        if (response.succeeded) {
+          Swal.fire("Bilgi!", response.message, "success").then(() => location.reload());
+        } else {
+          Swal.fire("Uyarı!", response.message, "warning");
+        }
+      },
+      error: function (response) {
+        Swal.fire("Hata!", "Lütfen tekrar deneyin", "error");
+      }
     });
+  });
 });
 
 
@@ -179,35 +179,35 @@ $(document).ready(function () {
 
 
 function setShowCaseImage(button) {
-    const url = button.getAttribute("data-url");
-    Swal.fire({
-        text: "Bu resmi vitrin görseli yapmak istiyor musunuz?",
-        icon: "question",
-        showCancelButton: true,
-        confirmButtonText: "Evet",
-        cancelButtonText: "İptal"
-    }).then((result) => {
-        if (result.isConfirmed) {
-            fetch(url, { method: 'GET' })
-                .then(response => response.json())
-                .then(data => {
-                    Swal.fire({
-                        text: data.succeeded ? data.message : "İşlem sırasında bir hata oluştu: " + data.message,
-                        icon: data.succeeded ? "success" : "error",
-                        confirmButtonText: "Tamam"
-                    }).then(() => {
-                        if (data.succeeded) window.location.reload();
-                    });
-                })
-                .catch(() => {
-                    Swal.fire({
-                        text: "Beklenmeyen bir hata oluştu.",
-                        icon: "error",
-                        confirmButtonText: "Tamam"
-                    });
-                });
-        }
-    });
+  const url = button.getAttribute("data-url");
+  Swal.fire({
+    text: "Bu resmi vitrin görseli yapmak istiyor musunuz?",
+    icon: "question",
+    showCancelButton: true,
+    confirmButtonText: "Evet",
+    cancelButtonText: "İptal"
+  }).then((result) => {
+    if (result.isConfirmed) {
+      fetch(url, { method: 'GET' })
+        .then(response => response.json())
+        .then(data => {
+          Swal.fire({
+            text: data.succeeded ? data.message : "İşlem sırasında bir hata oluştu: " + data.message,
+            icon: data.succeeded ? "success" : "error",
+            confirmButtonText: "Tamam"
+          }).then(() => {
+            if (data.succeeded) window.location.reload();
+          });
+        })
+        .catch(() => {
+          Swal.fire({
+            text: "Beklenmeyen bir hata oluştu.",
+            icon: "error",
+            confirmButtonText: "Tamam"
+          });
+        });
+    }
+  });
 }
 
 
@@ -217,103 +217,131 @@ function setShowCaseImage(button) {
 
 
 function addVariant(productId) {
-    let size = $('#variantSize').val();
-    let color = $('#variantColor').val();
-    let stock = $('#variantStock').val();
-    let price = $('#variantPrice').val();
+  let size = $('#variantSize').val();
+  let color = $('#variantColor').val();
+  let stock = $('#variantStock').val();
+  let price = $('#variantPrice').val();
 
-    if (!size || !color || !stock || !price) {
-        Swal.fire('Uyarı', 'Lütfen tüm alanları doldurun!', 'warning');
-        return;
+  if (!size || !color || !stock || !price) {
+    Swal.fire('Uyarı', 'Lütfen tüm alanları doldurun!', 'warning');
+    return;
+  }
+
+  $.ajax({
+    url: '/Panel/Products/AddVariant',
+    type: 'POST',
+    contentType: 'application/json',
+    data: JSON.stringify({
+      Id: productId,
+      Size: size,
+      Color: color,
+      Stock: parseInt(stock),
+      Price: parseFloat(price)
+    }),
+    success: function (response) {
+      Swal.fire('Başarılı!', response.message, 'success').then(() => location.reload());
+    },
+    error: function () {
+      Swal.fire('Hata!', 'Varyant eklenirken bir hata oluştu.', 'error');
     }
-
-    $.ajax({
-        url: '/Panel/Products/AddVariant',
-        type: 'POST',
-        contentType: 'application/json',
-        data: JSON.stringify({
-            Id: productId,
-            Size: size,
-            Color: color,
-            Stock: parseInt(stock),
-            Price: parseFloat(price)
-        }),
-        success: function (response) {
-            Swal.fire('Başarılı!', response.message, 'success').then(() => location.reload());
-        },
-        error: function () {
-            Swal.fire('Hata!', 'Varyant eklenirken bir hata oluştu.', 'error');
-        }
-    });
+  });
 }
 
 function deleteVariant(variantId) {
-    Swal.fire({
-        title: "Onayla",
-        text: "Bu varyantın durumunu değiştirmek istediğinizden emin misiniz?",
-        icon: "question",
-        showCancelButton: true,
-        confirmButtonText: "Evet, Güncelle",
-        cancelButtonText: "İptal"
-    }).then((result) => {
-        if (result.isConfirmed) {
-            $.ajax({
-                url: `/Panel/Products/DeleteVariant/${variantId}`,
-                type: 'GET',
-                success: function (response) {
-                    Swal.fire('Başarılı!', response.message, 'success').then(() => location.reload());
-                }
-            });
+  Swal.fire({
+    title: "Onayla",
+    text: "Bu varyantın durumunu değiştirmek istediğinizden emin misiniz?",
+    icon: "question",
+    showCancelButton: true,
+    confirmButtonText: "Evet, Güncelle",
+    cancelButtonText: "İptal"
+  }).then((result) => {
+    if (result.isConfirmed) {
+      $.ajax({
+        url: `/Panel/Products/DeleteVariant/${variantId}`,
+        type: 'GET',
+        success: function (response) {
+          Swal.fire('Başarılı!', response.message, 'success').then(() => location.reload());
         }
-    });
+      });
+    }
+  });
 }
 
+ 
+function updateVariant(variantId) {
+  var row = document.getElementById("variantRow_" + variantId);
+  var newStock = parseInt(row.querySelector(".variant-stock").value);  // Sayıya çevir
+  var newPrice = parseFloat(row.querySelector(".variant-price").value); // Sayıya çevir
+
+  $.ajax({
+    url: "/Panel/Products/UpdateVariant",
+    type: "POST",
+    contentType: "application/json",
+    data: JSON.stringify({
+      VariantId: variantId,
+      Stock: newStock,
+      Price: newPrice
+    }),
+    success: function (response) {
+      Swal.fire({
+        icon: response.success ? "success" : "error",
+        title: response.success ? "Başarılı" : "Hata",
+        text: response.message
+      });
+    },
+    error: function (xhr) {
+      console.error("Hata: ", xhr.responseText); // Hata mesajını göster
+      Swal.fire("Hata", "Bir hata oluştu, lütfen tekrar deneyiniz.", "error");
+    }
+  });
+}
 
 
 
 
 $(document).ready(function () {
-    $("#uploadButton").click(function () {
-        let excelFile = $("#excelFile")[0].files[0];
-        let zipFile = $("#imageZipFile")[0].files[0];
+  $("#uploadButton").click(function () {
+    let excelFile = $("#excelFile")[0].files[0];
+    let zipFile = $("#imageZipFile")[0].files[0];
 
-        if (!excelFile || !zipFile) {
-            Swal.fire("Uyarı", "Lütfen Excel ve ZIP dosyalarını seçin!", "warning");
-            return;
-        }
+    if (!excelFile || !zipFile) {
+      Swal.fire("Uyarı", "Lütfen Excel ve ZIP dosyalarını seçin!", "warning");
+      return;
+    }
 
-        let formData = new FormData();
-        formData.append("ExcelFile", excelFile);
-        formData.append("ImageZipFile", zipFile); // ✅ ZIP dosyasını da ekliyoruz
+    let formData = new FormData();
+    formData.append("ExcelFile", excelFile);
+    formData.append("ImageZipFile", zipFile); // ✅ ZIP dosyasını da ekliyoruz
 
-        $.ajax({
-            url: "/Panel/Products/ImportProducts",
-            type: "POST",
-            data: formData,
-            contentType: false,
-            processData: false,
-            beforeSend: function () {
-                $("#uploadButton").prop("disabled", true).html('<i class="fas fa-spinner fa-spin"></i> Yükleniyor...');
-            },
-            success: function (response) {
-                Swal.fire({
-                    title: "Başarılı!",
-                    text: "Ürünler başarıyla yüklendi.",
-                    icon: "success",
-                    confirmButtonText: "Tamam"
-                }).then(() => {
-                    location.reload();
-                });
-            },
-            error: function (xhr) {
-                let errorMsg = xhr.responseJSON?.message || "Yükleme sırasında hata oluştu.";
-                // showMessage(errorMsg, "danger");
-                Swal.fire("HATA", errorMsg, "danger");
-            },
-            complete: function () {
-                $("#uploadButton").prop("disabled", false).html('<i class="fas fa-cloud-upload-alt"></i> Yükle');
-            }
+    $.ajax({
+      url: "/Panel/Products/ImportProducts",
+      type: "POST",
+      data: formData,
+      contentType: false,
+      processData: false,
+      beforeSend: function () {
+        $("#uploadButton").prop("disabled", true).html('<i class="fas fa-spinner fa-spin"></i> Yükleniyor...');
+      },
+      success: function (response) {
+        Swal.fire({
+          title: "Başarılı!",
+          text: "Ürünler başarıyla yüklendi.",
+          icon: "success",
+          confirmButtonText: "Tamam"
+        }).then(() => {
+          location.reload();
         });
+      },
+      error: function (xhr) {
+        let errorMsg = xhr.responseJSON?.message || "Yükleme sırasında hata oluştu.";
+        // showMessage(errorMsg, "danger");
+        Swal.fire("HATA", errorMsg, "danger");
+      },
+      complete: function () {
+        $("#uploadButton").prop("disabled", false).html('<i class="fas fa-cloud-upload-alt"></i> Yükle');
+      }
     });
+  });
 
 });

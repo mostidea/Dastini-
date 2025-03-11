@@ -1,6 +1,5 @@
 ﻿using System.Linq.Dynamic.Core;
 using System.Linq.Expressions;
-using Dapper;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -10,7 +9,6 @@ using Shift_System.Application.Features.Products.Queries;
 using Shift_System.Application.Interfaces;
 using Shift_System.Application.Repositories;
 using Shift_System.Domain.Entities.Tables;
-using Shift_System.Persistence.Contexts;
 using Shift_System.Persistence.Repositories;
 using Shift_System.Shared.Helpers;
 
@@ -85,6 +83,36 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       await _UnitOfWork.Repository<ProductVariant>().UpdateAsync(variant);
       await _UnitOfWork.Save(new CancellationToken());
       return Ok(new { succeeded = true, message = Messages.Updated_Success_TR });
+    }
+
+    [HttpPost]
+    [Authorize(Roles = "SuperAdmin")]
+    public async Task<JsonResult> UpdateVariant([FromBody] UpdateVariantDto model)
+    {
+      try
+      {
+        if (model == null || model.VariantId == Guid.Empty)
+        {
+          return Json(new { success = false, message = "Geçersiz istek!" });
+        }
+        var variant = await _UnitOfWork.Repository<ProductVariant>().Entities.FirstOrDefaultAsync(x => x.Id == model.VariantId);
+        variant.Stock = model.Stock;
+        variant.Price = model.Price;
+        await _UnitOfWork.Repository<ProductVariant>().UpdateAsync(variant);
+        await _UnitOfWork.Save(new CancellationToken());
+        return Json(new { success = true, message = "Varyant başarıyla güncellendi!" });
+      }
+      catch (Exception ex)
+      {
+        return Json(new { success = false, message = "Hata oluştu: " + ex.Message });
+      }
+    }
+
+    public class UpdateVariantDto
+    {
+      public Guid VariantId { get; set; }
+      public int Stock { get; set; }
+      public float Price { get; set; }
     }
 
 

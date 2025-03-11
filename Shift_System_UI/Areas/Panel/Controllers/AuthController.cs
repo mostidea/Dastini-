@@ -366,10 +366,24 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       var mailMessage = new MailMessage
       {
         From = new MailAddress(smtpSettings.SenderEmail, smtpSettings.SenderName),
-        Subject = "Şifre Sıfırlama Talebi",
-        Body = $"Şifrenizi sıfırlamak için aşağıdaki bağlantıya tıklayın:<br/><a href='{callbackUrl}'>Şifre Sıfırla</a><br/><br/>⚠️ Bu bağlantı <b>15 dakika</b> boyunca geçerlidir.",
+        Subject = "📢 Şifre Sıfırlama Talebi",
+        Body = $@"
+        <div style='display:block; font-family: Arial, sans-serif;'>
+            <h2 style='color:#333;'>Şifre Sıfırlama Talebi</h2>
+            <p style='font-size:16px; color:#800080;'>
+                Şifrenizi sıfırlamak için aşağıdaki bağlantıya tıklayın:
+            </p>
+            <p style='font-size:18px; font-weight:bold;'>
+                <a href='{callbackUrl}' style='text-decoration:none; color:#007bff;'>🔗 Şifre Sıfırla</a>
+            </p>
+            <br/>
+            <p style='font-size:14px; color:red;'>
+                ⚠️ <b>Bu bağlantı 15 dakika</b> boyunca geçerlidir.
+            </p>
+        </div>",
         IsBodyHtml = true
       };
+
       mailMessage.To.Add(email);
 
       using var client = new SmtpClient(smtpSettings.Server, smtpSettings.Port)
