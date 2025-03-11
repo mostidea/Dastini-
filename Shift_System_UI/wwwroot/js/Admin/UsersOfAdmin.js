@@ -112,7 +112,7 @@ function unlockUser(userId) {
         cancelButtonText: "İptal"
     }).then((result) => {
         if (result.isConfirmed) {
-            fetch(`/Admin/UnlockUser?userId=${userId}`, { method: 'POST' })
+            fetch(`/Panel/Admin/UnlockUser?userId=${userId}`, { method: 'POST' })
                 .then(response => response.json())
                 .then(data => {
                     Swal.fire({
