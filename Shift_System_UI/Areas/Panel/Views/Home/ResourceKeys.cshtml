@@ -6,7 +6,6 @@
 	var supportedCultures = ViewBag.SupportedCultures as List<string> ?? new List<string>();
 }
 
-<!-- Yeni Key Ekleme Modalı -->
 <div class="modal fade" id="resourceModal" tabindex="-1">
 	<div class="modal-dialog">
 		<div class="modal-content">
@@ -25,8 +24,7 @@
 						<textarea type="text" class="form-control new-resource-value" data-culture="@culture"></textarea>
 					</div>
 				}
-
-				<div class="text-center">
+								<div class="text-center">
 					<button class="btn btn-sm btn-info" id="btnAddResource"> <i class="las la-check"></i>  @SharedResource.GetString("save", currentCulture.Name)</button>
 				</div>
 			</div>

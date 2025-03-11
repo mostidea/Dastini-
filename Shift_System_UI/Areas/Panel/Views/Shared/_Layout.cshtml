@@ -18,12 +18,12 @@
         isDealer = roles.Contains("Dealer");
         isSuperAdmin = roles.Contains("SuperAdmin");
     }
-    else
-    {
-        <script type="text/javascript">
-            window.location.href = '/Auth/Login/';
-        </script>
-    }
+    // else
+    // {
+    //     <script type="text/javascript">
+    //         window.location.href = '/Auth/Login/';
+    //     </script>
+    // }
 }
 
 <!DOCTYPE html>
@@ -31,7 +31,7 @@
 
 <head>
     <meta charset="utf-8" />
-    <title> @await Component.InvokeAsync("HeaderTitle")   </title>
+    <title> @await Component.InvokeAsync("HeaderTitle")  </title>
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta content="Premium Multipurpose Admin & Dashboard Template" name="description" />
     <meta content="" name="author" />
@@ -84,10 +84,6 @@
                     </li>
 
 
-
-
-
-
           <button type="button" class="btn btn-light dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
             Dil : @currentCulture.DisplayName
             <i class="las la-angle-down ms-1"></i>
@@ -102,10 +98,6 @@
               İngilizce
             </a>
           </div>
-
-
-
-
 
 
                     @* 			<li class="dropdown">

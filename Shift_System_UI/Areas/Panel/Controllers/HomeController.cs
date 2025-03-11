@@ -165,8 +165,15 @@ namespace Shift_System_UI.Areas.Panel.Controllers
 
 
 
-
-
+    //DİL İŞLEMLERİ
+    [HttpGet]
+    public IActionResult ResourceKeys()
+    {
+      var supportedCultures = GetAvailableLanguagesFromResx();
+      ViewBag.SupportedCultures = supportedCultures;
+      var resources = GetAllResources(supportedCultures);
+      return View(resources);
+    }
 
     [HttpPost]
     public IActionResult SetLanguage(string culture)
@@ -181,25 +188,12 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       return Redirect(Request.Headers["Referer"].ToString());
     }
 
-    [HttpGet]
-    public IActionResult ResourceKeys()
-    {
-      var supportedCultures = GetAvailableLanguagesFromResx();
-      ViewBag.SupportedCultures = supportedCultures;
-      var resources = GetAllResources(supportedCultures);
-      return View(resources);
-    }
-
     private List<string> GetAvailableLanguagesFromResx()
     {
       if (!Directory.Exists(_resourceFolder))
         return new List<string>();
-
       var resxFiles = Directory.GetFiles(_resourceFolder, "SharedResource.*.resx");
-
-      return resxFiles
-          .Select(file => Path.GetFileNameWithoutExtension(file).Split('.')[1])
-          .ToList();
+      return resxFiles.Select(file => Path.GetFileNameWithoutExtension(file).Split('.')[1]).ToList();
     }
 
     private Dictionary<string, Dictionary<string, string>> GetAllResources(List<string> cultures)
@@ -274,6 +268,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
         doc.Save(resxPath);
       }
     }
+
     [HttpPost]
     public IActionResult AddResource([FromBody] UpdateResourceDto model)
     {
@@ -348,44 +343,12 @@ namespace Shift_System_UI.Areas.Panel.Controllers
 
       return Ok(new { success = true, message = "Key başarıyla silindi!" });
     }
-
-    [HttpGet]
-    public IActionResult GetAvailableLanguages()
-    {
-      var supportedCultures = GetAvailableLanguagesFromResx(); // Resx dosyalarından dilleri çek
-
-      var languages = supportedCultures.Select(culture => new
-      {
-        code = culture,
-        name = new CultureInfo(culture).NativeName // Kullanıcının kendi dilinde görüntülenecek
-      }).ToList();
-
-      return Json(languages);
-    }
+    //DİL İŞLEMLERİ
 
 
-    // DTO'lar
-    public class DeleteResourceDto
-    {
-      public string Key { get; set; }
-    }
 
-    public class DeleteLanguageDto
-    {
-      public string Code { get; set; }
-    }
 
-    public class LanguageDto
-    {
-      public string Code { get; set; }
-      public string Name { get; set; }
-    }
 
-    public class UpdateResourceDto
-    {
-      public string Key { get; set; }
-      public Dictionary<string, string> Values { get; set; }
-    }
 
 
 
