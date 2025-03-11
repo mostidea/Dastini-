@@ -1,34 +1,90 @@
 ﻿
 
 $("#loginBtn").on("click", function (event) {
-    document.getElementById("loginBtn").disabled = true;
-    document.getElementById("spinnerlogin").style.display = "block";
+  document.getElementById("loginBtn").disabled = true;
+  document.getElementById("spinnerlogin").style.display = "block";
 
-    let _data = {
-        username: $("#username").val(),
-        password: $("#password").val()
-    };
+  let _data = {
+    username: $("#username").val(),
+    password: $("#password").val()
+  };
 
-    $.ajax({
-        type: "POST",
-        url: "/Panel/Auth/Login/",
-        data: _data,
-        success: function (response) {
-            if (response.success) {
-                window.location.href = response.redirectUrl; // ✅ Doğru yönlendirme yapılıyor
-            } else {
-                Swal.fire(response.message, "", "warning");
-                document.getElementById("spinnerlogin").style.display = "none";
-                document.getElementById("loginBtn").disabled = false;
-            }
-        },
-        error: function (xhr, textStatus, errorThrown) {
-            Swal.fire("Hata", "Giriş sırasında bir hata oluştu!", "error");
-            document.getElementById("spinnerlogin").style.display = "none";
-            document.getElementById("loginBtn").disabled = false;
-        }
-    });
+  $.ajax({
+    type: "POST",
+    url: "/Panel/Auth/Login/",
+    data: _data,
+    success: function (response) {
+      if (response.success) {
+        window.location.href = response.redirectUrl; // ✅ Doğru yönlendirme yapılıyor
+      } else {
+        Swal.fire(response.message, "", "warning");
+        document.getElementById("spinnerlogin").style.display = "none";
+        document.getElementById("loginBtn").disabled = false;
+      }
+    },
+    error: function (xhr, textStatus, errorThrown) {
+      Swal.fire("Hata", "Giriş sırasında bir hata oluştu!", "error");
+      document.getElementById("spinnerlogin").style.display = "none";
+      document.getElementById("loginBtn").disabled = false;
+    }
+  });
 });
+
+
+
+
+
+$('.font-13').on('click', function () {
+	const url = "/Panel/Auth/ForgotPassword";
+
+	Swal.fire({
+		title: "Şifre Sıfırlama",
+		text: "Lütfen şifre sıfırlama için e-posta adresinizi giriniz:",
+		input: "email",
+		inputAttributes: {
+			autocapitalize: "off",
+			placeholder: "E-posta adresiniz"
+		},
+		icon: "info",
+		showCancelButton: true,
+		confirmButtonText: "Gönder",
+		cancelButtonText: "İptal",
+		showLoaderOnConfirm: true,
+		preConfirm: (email) => {
+			if (!email || !email.includes('@')) {
+				Swal.showValidationMessage("Geçerli bir e-posta adresi giriniz.");
+				return false;
+			}
+
+			return $.ajax({
+				url: url,
+				type: "POST",
+				data: { email: email },
+				dataType: "json"
+			}).then(response => {
+				if (!response.success) {
+					throw new Error(response.message);
+				}
+				return response;
+			}).catch(error => {
+				Swal.showValidationMessage(error.message || "Beklenmeyen bir hata oluştu.");
+			});
+		}
+	}).then((result) => {
+		if (result.isConfirmed && result.value) {
+			Swal.fire({
+				title: result.value.success ? "Başarılı!" : "Hata!",
+				text: result.value.message,
+				icon: result.value.success ? "success" : "error",
+				confirmButtonText: "Tamam"
+			});
+		}
+	});
+});
+
+ 
+
+
 
 
 
