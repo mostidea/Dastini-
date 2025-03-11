@@ -218,66 +218,15 @@ function updateBasketItemCount() {
 
 
 
-$(document).ready(function () {
-    console.log("🔹 Sayfa yüklendi, diller yükleniyor...");
 
-    // ✅ Mevcut dilleri API'den çek
-    $.ajax({
-        url: "/Panel/Home/GetAvailableLanguages",
-        type: "GET",
-        dataType: "json",
-        success: function (languages) {
-            let dropdown = $("#languageDropdown");
-            dropdown.empty(); // Önce eski verileri temizle
 
-            if (!languages || languages.length === 0) {
-                dropdown.append('<span class="dropdown-item text-muted">Dil bulunamadı</span>');
-                return;
-            }
-
-            languages.forEach(lang => {
-                let flagPath = `/rizztheme/assets/images/flags/${lang.code}.png`;
-
-                let langItem = `
-                    <a class="dropdown-item language-change" data-culture="${lang.code}" href="#">
-                        <img src="${flagPath}" alt="${lang.name}" height="20" class="me-2">
-                        ${lang.name}
-                    </a>
-                `;
-                dropdown.append(langItem);
-            });
-
-            console.log("✅ Diller başarıyla yüklendi:", languages);
-        },
-        error: function (xhr, status, error) {
-            console.error("❌ Diller yüklenirken hata oluştu:", error);
-            $("#languageDropdown").append('<span class="dropdown-item text-danger">Dil yüklenemedi</span>');
-        }
-    });
-
-    // ✅ Dil değiştir
-    $(document).on("click", ".language-change", function (e) {
-        e.preventDefault();
-        let selectedCulture = $(this).data("culture");
-
-        console.log("🔹 Seçilen Dil:", selectedCulture);
-
-        if (!selectedCulture) {
-            Swal.fire("Hata!", "Dil kodu bulunamadı.", "error");
-            return;
-        }
-
-        $.post("/Panel/Home/SetLanguage", { culture: selectedCulture })
-            .done(function () {
-                console.log("✅ Dil değiştirildi, sayfa yenileniyor...");
-                location.reload();
-            })
-            .fail(function () {
-                Swal.fire("Hata", "Dil değiştirilemedi!", "error");
-            });
-    });
+document.querySelectorAll('.language-change').forEach(item => {
+  item.addEventListener('click', function () {
+    var culture = this.getAttribute('data-culture');
+    fetch('/Home/ChangeLanguage?culture=' + culture, { method: 'POST' })
+      .then(response => location.reload()); // Sayfayı yenileyerek değişikliği uygula
+  });
 });
-
 
 
 

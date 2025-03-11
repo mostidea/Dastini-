@@ -1,135 +1,95 @@
 ﻿@model Dictionary<string, Dictionary<string, string>>
 
 @{
-    ViewData["Title"] = "Resource Yönetimi";
-    var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
-    var supportedCultures = ViewBag.SupportedCultures as List<string> ?? new List<string>();
+	ViewData["Title"] = "Resource Yönetimi";
+	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
+	var supportedCultures = ViewBag.SupportedCultures as List<string> ?? new List<string>();
 }
-
-<!-- Yeni Dil Ekleme Modalı -->
-<div class="modal fade" id="addLanguageModal" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header bg-primary text-white">
-                <h5 class="modal-title">Yeni Dil Ekle</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-            </div>
-            <div class="modal-body">
-                <form id="addLanguageForm">
-                    <div class="mb-3">
-                        <label for="newLanguageCode" class="form-label">Dil Kodu (ISO)</label>
-                        <input type="text" id="newLanguageCode" class="form-control" placeholder="Örn: fr-FR">
-                    </div>
-                    <div class="mb-3">
-                        <label for="newLanguageName" class="form-label">Dil Adı</label>
-                        <input type="text" id="newLanguageName" class="form-control" placeholder="Örn: Français">
-                    </div>
-                    <button type="submit" class="btn btn-sm btn-primary">Ekle</button>
-                </form>
-            </div>
-        </div>
-    </div>
-</div>
 
 <!-- Yeni Key Ekleme Modalı -->
 <div class="modal fade" id="resourceModal" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header bg-success text-white">
-                <h5 class="modal-title">Yeni Key Ekle</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-            </div>
-            <div class="modal-body">
-                <label for="newKey" class="form-label">Key</label>
-                <input type="text" id="newKey" class="form-control" placeholder="Key">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header bg-info text-white">
+				<h5 class="modal-title"> <i class="las la-plus"></i> @SharedResource.GetString("addkey", currentCulture.Name)   </h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+			</div>
+			<div class="modal-body">
+				<label for="newKey" class="form-label">Key</label>
+				<input type="text" id="newKey" class="form-control" />
+				<br />
+				@foreach (var culture in supportedCultures)
+				{
+					<div class="mb-3">
+						<label for="newValue-@culture" class="form-label">@culture</label>
+						<textarea type="text" class="form-control new-resource-value" data-culture="@culture"></textarea>
+					</div>
+				}
 
-                @foreach (var culture in supportedCultures)
-                {
-                    <div class="mb-3">
-                        <label for="newValue-@culture" class="form-label">@culture Değeri</label>
-                        <input type="text" class="form-control new-resource-value" data-culture="@culture">
-                    </div>
-                }
-                <button class="btn btn-sm btn-success" id="btnAddResource">Kaydet</button>
-            </div>
-        </div>
-    </div>
+				<div class="text-center">
+					<button class="btn btn-sm btn-info" id="btnAddResource"> <i class="las la-check"></i>  @SharedResource.GetString("save", currentCulture.Name)</button>
+				</div>
+			</div>
+		</div>
+	</div>
 </div>
 
 <div class="card shadow-lg rounded-4">
-    <div class="card-header d-flex justify-content-between align-items-center">
-        <h5 class="card-title mb-0">
-            <i style="font-size:large" class="las la-book-open"></i>
-            @SharedResource.GetString("keymanagement", currentCulture.Name)
-        </h5>
-    </div>
-    <div class="card-body">
+	<div class="card-header d-flex justify-content-between align-items-center">
+		<h5 class="card-title mb-0">
+			<i style="font-size:large" class="las la-book-open"></i>
+			@SharedResource.GetString("keymanagement", currentCulture.Name)
+		</h5>
+	</div>
+	<div class="card-body">
 
-        <div class="d-flex align-items-center">
-            <label for="languageDropdown" class="me-2">Dil Seç:</label>
-            <select id="languageDropdown" class="form-select form-select-sm me-2">
-                <option value="" disabled selected>Bir dil seçin</option> <!-- Varsayılan boş seçenek -->
-            </select>
+		<!-- Yeni Key Ekleme Butonu -->
+		<button class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#resourceModal">
+			+ @SharedResource.GetString("addkey", currentCulture.Name)
+		</button>
 
-            <button id="btnDeleteLanguage" class="btn btn-sm btn-danger">
-                <i class="las la-trash-alt"></i> Sil
-            </button>
-        </div>
+		<hr />
 
+		<p> NOT : Arama işlemi 'Key' yani Anahtar değerine göre yapılmalıdır! Sayfalarda key değeri 'Not Found!' ifadesini gördüğünüzde yukarıdaki buton yardımıyla ekleme işlemi yapabilirsiniz... </p>
 
-        <!-- Yeni Dil Ekleme Butonu -->
-        <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#addLanguageModal">
-            + Yeni Dil Ekle
-        </button>
+		<div class="table-responsive">
+			<table class="table dataTable" id="datatable_2">
+				<thead>
+					<tr>
+						<th> @SharedResource.GetString("key", currentCulture.Name)  </th>
+						@foreach (var culture in supportedCultures)
+						{
+							<th>@culture</th>
+						}
+						<th> @SharedResource.GetString("operations", currentCulture.Name) </th>
+					</tr>
+				</thead>
+				<tbody>
+					@foreach (var item in Model)
+					{
+						<tr>
+							<td>@item.Key</td>
+							@foreach (var culture in supportedCultures)
+							{
+								<td>
+									<input type="text" class="form-control resource-value" data-key="@item.Key" data-culture="@culture"
+												 value="@item.Value.GetValueOrDefault(culture, "")" />
+								</td>
+							}
+							<td>
+								<button class="btn btn-sm btn-info btn-save" data-key="@item.Key">  <i class="las la-check"></i> @SharedResource.GetString("save", currentCulture.Name)</button>
+								<button class="btn btn-sm btn-danger btn-delete" data-key="@item.Key"> <i class="las la-trash"></i> @SharedResource.GetString("delete", currentCulture.Name)</button>
+							</td>
+						</tr>
+					}
+				</tbody>
 
-        <!-- Yeni Key Ekleme Butonu -->
-        <button class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#resourceModal">
-            + Yeni Key Ekle
-        </button>
+			</table>
+		</div>
 
-        <hr />
-
-        <p> NOT : Arama işlemi 'Key' yani Anahtar değerine göre yapılmalıdır! Sayfalarda key değeri 'Not Found!' ifadesini gördüğünüzde yukarıdaki buton yardımıyla ekleme işlemi yapabilirsiniz... </p>
-
-        <div class="table-responsive">
-            <table class="table dataTable" id="datatable_2">
-                <thead>
-                    <tr>
-                        <th> @SharedResource.GetString("key", currentCulture.Name)  </th>
-                        @foreach (var culture in supportedCultures)
-                        {
-                            <th>@culture</th>
-                        }
-                        <th> @SharedResource.GetString("operations", currentCulture.Name) </th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var item in Model)
-                    {
-                        <tr>
-                            <td>@item.Key</td>
-                            @foreach (var culture in supportedCultures)
-                            {
-                                <td>
-                                    <input type="text" class="form-control resource-value" data-key="@item.Key" data-culture="@culture"
-                                           value="@item.Value.GetValueOrDefault(culture, "")" />
-                                </td>
-                            }
-                            <td>
-                                <button class="btn btn-sm btn-info btn-save" data-key="@item.Key">Kaydet</button>
-                                <button class="btn btn-sm btn-danger btn-delete" data-key="@item.Key">Sil</button>
-                            </td>
-                        </tr>
-                    }
-                </tbody>
-
-            </table>
-        </div>
-
-    </div>
+	</div>
 </div>
 
 @section Scripts {
-    <script src="~/js/home/resources.js"></script>
+	<script src="~/js/home/resources.js"></script>
 }
-
