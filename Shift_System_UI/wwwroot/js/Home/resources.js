@@ -32,16 +32,18 @@ $(document).ready(function () {
     });
   });
 
-  // ✅ Dinamik Key Ekleme
+  // ✅ Dinamik Key Ekleme (Güvenli)
   $("#btnAddResource").on("click", function () {
     let key = $("#newKey").val().trim();
     let values = {};
 
     $(".new-resource-value").each(function () {
-      let culture = $(this).data("culture");
+      let culture = $(this).attr("data-culture"); // özellikle attr kullanımı daha güvenli olur
       let value = $(this).val().trim();
       values[culture] = value;
     });
+
+    console.log({ key, values }); // Önce bunu test et!
 
     if (key === "" || Object.values(values).some(val => val === "")) {
       Swal.fire("Uyarı!", "Lütfen tüm alanları doldurun.", "warning");
@@ -62,6 +64,7 @@ $(document).ready(function () {
     });
   });
 
+
   // ✅ Key Silme
   $(".btn-delete").on("click", function () {
     let key = $(this).data("key");
@@ -76,10 +79,10 @@ $(document).ready(function () {
     }).then((result) => {
       if (result.isConfirmed) {
         $.ajax({
-          url: "/Panel/Home/DeleteResource",
+          url: "/Panel/Home/DeleteResource?key=" + key,
           type: "POST",
           contentType: "application/json",
-          data: JSON.stringify({ Key: key }),
+          //data: JSON.stringify({ Key: key }),
           success: function (response) {
             Swal.fire("Başarılı!", response.message, "success").then(() => location.reload());
           },
@@ -94,3 +97,13 @@ $(document).ready(function () {
 });
 
 
+
+
+$(document).ready(function () {
+  $('#searchInput').on('keyup', function () {
+    var value = $(this).val().toLowerCase();
+    $('#resourceTableBody tr').filter(function () {
+      $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
+    });
+  });
+});

@@ -588,4 +588,10 @@
   <data name="addkey" xml:space="preserve">
     <value>Anahtar Ekle</value>
   </data>
+  <data name="346676" xml:space="preserve">
+    <value>TRTRTR</value>
+  </data>
+  <data name="search" xml:space="preserve">
+    <value>Ara</value>
+  </data>
 </root>

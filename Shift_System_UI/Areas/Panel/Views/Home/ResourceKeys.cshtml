@@ -6,31 +6,45 @@
 	var supportedCultures = ViewBag.SupportedCultures as List<string> ?? new List<string>();
 }
 
+
 <div class="modal fade" id="resourceModal" tabindex="-1">
 	<div class="modal-dialog">
 		<div class="modal-content">
 			<div class="modal-header bg-info text-white">
-				<h5 class="modal-title"> <i class="las la-plus"></i> @SharedResource.GetString("addkey", currentCulture.Name)   </h5>
+				<h5 class="modal-title">
+					<i class="las la-plus"></i> @SharedResource.GetString("addkey", currentCulture.Name)
+				</h5>
 				<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
 			</div>
 			<div class="modal-body">
-				<label for="newKey" class="form-label">Key</label>
-				<input type="text" id="newKey" class="form-control" />
-				<br />
+				<div class="mb-3 row">
+					<label for="newKey" class="col-sm-3 col-form-label text-start">Key</label>
+					<div class="col-sm-9">
+						<input type="text" id="newKey" class="form-control form-control-sm" />
+					</div>
+				</div>
+
 				@foreach (var culture in supportedCultures)
 				{
-					<div class="mb-3">
-						<label for="newValue-@culture" class="form-label">@culture</label>
-						<textarea type="text" class="form-control new-resource-value" data-culture="@culture"></textarea>
+					<div class="mb-3 row">
+						<label class="col-sm-3 col-form-label text-start">@culture</label>
+						<div class="col-sm-9">
+							<textarea class="form-control form-control-sm new-resource-value" data-culture="@culture"></textarea>
+						</div>
 					</div>
 				}
-								<div class="text-center">
-					<button class="btn btn-sm btn-info" id="btnAddResource"> <i class="las la-check"></i>  @SharedResource.GetString("save", currentCulture.Name)</button>
+
+				<div class="text-center mt-3">
+					<button class="btn btn-sm btn-info" id="btnAddResource">
+						<i class="las la-check"></i> @SharedResource.GetString("save", currentCulture.Name)
+					</button>
 				</div>
 			</div>
 		</div>
 	</div>
 </div>
+
+
 
 <div class="card shadow-lg rounded-4">
 	<div class="card-header d-flex justify-content-between align-items-center">
@@ -51,18 +65,18 @@
 		<p> NOT : Arama işlemi 'Key' yani Anahtar değerine göre yapılmalıdır! Sayfalarda key değeri 'Not Found!' ifadesini gördüğünüzde yukarıdaki buton yardımıyla ekleme işlemi yapabilirsiniz... </p>
 
 		<div class="table-responsive">
-			<table class="table dataTable" id="datatable_2">
+			<table class="table table-bordered dataTable" id="datatable_2">
 				<thead>
 					<tr>
-						<th> @SharedResource.GetString("key", currentCulture.Name)  </th>
+						<th>@SharedResource.GetString("key", currentCulture.Name)</th>
 						@foreach (var culture in supportedCultures)
 						{
 							<th>@culture</th>
 						}
-						<th> @SharedResource.GetString("operations", currentCulture.Name) </th>
+						<th>@SharedResource.GetString("operations", currentCulture.Name)</th>
 					</tr>
 				</thead>
-				<tbody>
+				<tbody id="resourceTableBody">
 					@foreach (var item in Model)
 					{
 						<tr>
@@ -70,18 +84,21 @@
 							@foreach (var culture in supportedCultures)
 							{
 								<td>
-									<input type="text" class="form-control resource-value" data-key="@item.Key" data-culture="@culture"
+									<input type="text" class="form-control form-control-sm resource-value" data-key="@item.Key" data-culture="@culture"
 												 value="@item.Value.GetValueOrDefault(culture, "")" />
 								</td>
 							}
 							<td>
-								<button class="btn btn-sm btn-info btn-save" data-key="@item.Key">  <i class="las la-check"></i> @SharedResource.GetString("save", currentCulture.Name)</button>
-								<button class="btn btn-sm btn-danger btn-delete" data-key="@item.Key"> <i class="las la-trash"></i> @SharedResource.GetString("delete", currentCulture.Name)</button>
+								<button class="btn btn-sm btn-info btn-save" data-key="@item.Key">
+									<i class="las la-check"></i> @SharedResource.GetString("save", currentCulture.Name)
+								</button>
+								<button class="btn btn-sm btn-danger btn-delete" data-key="@item.Key">
+									<i class="las la-trash"></i> @SharedResource.GetString("delete", currentCulture.Name)
+								</button>
 							</td>
 						</tr>
 					}
 				</tbody>
-
 			</table>
 		</div>
 

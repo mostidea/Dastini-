@@ -1,5 +1,4 @@
 ﻿using System.Diagnostics;
-using System.Globalization;
 using System.Security.Claims;
 using System.Xml.Linq;
 using Dapper;
@@ -165,7 +164,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
 
 
 
-    //DİL İŞLEMLERİ
+    //DİL İŞLEMLERİ İLERDE TEMİZE ÇEKİLEBİLİR
     [HttpGet]
     public IActionResult ResourceKeys()
     {
@@ -174,7 +173,6 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       var resources = GetAllResources(supportedCultures);
       return View(resources);
     }
-
     [HttpPost]
     public IActionResult SetLanguage(string culture)
     {
@@ -187,7 +185,6 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       }
       return Redirect(Request.Headers["Referer"].ToString());
     }
-
     private List<string> GetAvailableLanguagesFromResx()
     {
       if (!Directory.Exists(_resourceFolder))
@@ -195,7 +192,6 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       var resxFiles = Directory.GetFiles(_resourceFolder, "SharedResource.*.resx");
       return resxFiles.Select(file => Path.GetFileNameWithoutExtension(file).Split('.')[1]).ToList();
     }
-
     private Dictionary<string, Dictionary<string, string>> GetAllResources(List<string> cultures)
     {
       var resourceDict = new Dictionary<string, Dictionary<string, string>>();
@@ -226,7 +222,6 @@ namespace Shift_System_UI.Areas.Panel.Controllers
 
       return resourceDict;
     }
-
     [HttpPost]
     public IActionResult UpdateResource([FromBody] UpdateResourceDto model)
     {
@@ -236,7 +231,6 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       UpdateOrAddResource(model.Key, model.Values);
       return Ok(new { success = true, message = "Başarıyla Güncellendi!" });
     }
-
     private void UpdateOrAddResource(string key, Dictionary<string, string> values)
     {
       foreach (var entry in values)
@@ -268,11 +262,10 @@ namespace Shift_System_UI.Areas.Panel.Controllers
         doc.Save(resxPath);
       }
     }
-
     [HttpPost]
     public IActionResult AddResource([FromBody] UpdateResourceDto model)
     {
-      if (string.IsNullOrEmpty(model.Key) || model.Values == null || model.Values.Count == 0)
+      if (model == null || string.IsNullOrWhiteSpace(model.Key) || model.Values == null || !model.Values.Any())
       {
         return BadRequest(new { success = false, message = "Key ve değerler boş olamaz!" });
       }
@@ -281,42 +274,42 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       {
         string culture = entry.Key;
         string value = entry.Value;
+
+        if (string.IsNullOrWhiteSpace(culture) || string.IsNullOrWhiteSpace(value))
+          continue; // Boş değerleri atla, hata üretme
+
         string resxPath = Path.Combine(_resourceFolder, $"SharedResource.{culture}.resx");
 
         XDocument doc;
         if (System.IO.File.Exists(resxPath))
-        {
           doc = XDocument.Load(resxPath);
-        }
         else
-        {
           doc = new XDocument(new XElement("root"));
-        }
 
         var existingNode = doc.Root.Elements("data").FirstOrDefault(e => e.Attribute("name")?.Value == model.Key);
         if (existingNode != null)
-        {
           existingNode.Element("value").Value = value;
-        }
         else
-        {
           doc.Root.Add(new XElement("data",
-              new XAttribute("name", model.Key),
-              new XAttribute(XNamespace.Xml + "space", "preserve"),
-              new XElement("value", value)
+            new XAttribute("name", model.Key),
+            new XAttribute(XNamespace.Xml + "space", "preserve"),
+            new XElement("value", value)
           ));
-        }
 
         doc.Save(resxPath);
       }
 
       return Ok(new { success = true, message = "Key başarıyla eklendi!" });
     }
-
-    [HttpPost]
-    public IActionResult DeleteResource([FromBody] DeleteResourceDto model)
+    public class UpdateResourceDto
     {
-      if (model == null || string.IsNullOrEmpty(model.Key))
+      public string Key { get; set; }
+      public Dictionary<string, string> Values { get; set; }
+    }
+    [HttpPost]
+    public IActionResult DeleteResource(string key)
+    {
+      if (key == null || string.IsNullOrEmpty(key))
         return BadRequest(new { success = false, message = "Key boş olamaz!" });
 
       bool deleted = false;
@@ -329,7 +322,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
           continue;
 
         XDocument doc = XDocument.Load(resxPath);
-        var node = doc.Root.Elements("data").FirstOrDefault(e => e.Attribute("name")?.Value == model.Key);
+        var node = doc.Root.Elements("data").FirstOrDefault(e => e.Attribute("name")?.Value == key);
         if (node != null)
         {
           node.Remove();
