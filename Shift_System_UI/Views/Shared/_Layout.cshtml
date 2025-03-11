@@ -166,6 +166,19 @@
 						</div>
 					</div>
 					<div class="head-support">
+
+						<div class="lang-currency">
+							<div class="dropdown mr-10">
+								<button class="btn btn-line-bottom dropdown-toggle" id="dropdownLangHead" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+									@currentCulture.DisplayName
+								</button>
+								<ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownLangHead">
+									<li><a class="dropdown-item language-change" data-culture="tr-TR">Türkçe</a></li>
+									<li><a class="dropdown-item language-change" data-culture="en-US">English</a></li>
+								</ul>
+							</div>
+						</div>
+					 
 						@if (user != null)
 						{
 							<a id="logoutbtn" style="font-family:Arial;font-size:medium;" class="btn btn-brand-1-sm-sq">
@@ -189,7 +202,7 @@
 	</header>
 
 
-	<header class="header sticky-bar header-style-1">
+	@* 	<header class="header sticky-bar header-style-1">
 		<div class="box-top-header header-style-3 bg-3">
 			<div class="container">
 				<div class="top-header">
@@ -210,7 +223,7 @@
 				</div>
 			</div>
 		</div>
-	</header>
+	</header> *@
 
 
 	<div class="mobile-header-active mobile-header-wrapper-style perfect-scrollbar">
