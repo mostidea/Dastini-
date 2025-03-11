@@ -73,7 +73,7 @@ $('.font-13').on('click', function () {
 	}).then((result) => {
 		if (result.isConfirmed && result.value) {
 			Swal.fire({
-				title: result.value.success ? "Başarılı!" : "Hata!",
+				//title: result.value.success ? "Başarılı!" : "Hata!",
 				text: result.value.message,
 				icon: result.value.success ? "success" : "error",
 				confirmButtonText: "Tamam"
