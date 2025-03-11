@@ -195,11 +195,11 @@
 									<th> @SharedResource.GetString("productcode", currentCulture.Name)</th>
 									<th> @SharedResource.GetString("size", currentCulture.Name)</th>
 									<th> @SharedResource.GetString("color", currentCulture.Name)</th>
+									<th> @SharedResource.GetString("status", currentCulture.Name)</th>
+									<th> @SharedResource.GetString("operations", currentCulture.Name)</th>
 									<th> @SharedResource.GetString("stock", currentCulture.Name)</th>
 									<th> @SharedResource.GetString("price", currentCulture.Name)</th>
 									<th> @SharedResource.GetString("save", currentCulture.Name)</th>
-									<th> @SharedResource.GetString("status", currentCulture.Name)</th>
-									<th> @SharedResource.GetString("operations", currentCulture.Name)</th>
 								</tr>
 							</thead>
 							<tbody id="variantTableBody">
@@ -212,8 +212,7 @@
 												@if (!string.IsNullOrEmpty(variant.QRCodeImage))
 												{
 													<button type="button" class="btn btn-link p-0 hover-zoom"
-																	data-bs-toggle="modal"
-																	data-bs-target="#qrBarCodeModal"
+																	data-bs-toggle="modal" data-bs-target="#qrBarCodeModal"
 																	onclick="showQRandBarcode('@variant.QRCodeImage')">
 														<div style="width: 25px; height: 25px; background-size: cover; background-image: url('@variant.QRCodeImage');"></div>
 													</button>
@@ -223,8 +222,7 @@
 												@if (!string.IsNullOrEmpty(variant.BarcodeImage))
 												{
 													<button type="button" class="btn btn-link p-0 hover-zoom"
-																	data-bs-toggle="modal"
-																	data-bs-target="#qrBarCodeModal"
+																	data-bs-toggle="modal" data-bs-target="#qrBarCodeModal"
 																	onclick="showQRandBarcode('@variant.BarcodeImage')">
 														<div style="width: 25px; height: 25px; background-size: cover; background-image: url('@variant.BarcodeImage');"></div>
 													</button>
@@ -234,26 +232,26 @@
 											<td>@variant.Size</td>
 											<td>@variant.Color</td>
 											<td>
-												<input type="number" min="0" value="@variant.Stock" class="form-control w-50 form-control-sm variant-stock" />
-											</td>
-											<td>
-												<input type="number" min="0" value="@variant.Price" class="form-control w-50 form-control-sm variant-price" />
-											</td>
-											<td>
-												<button class="btn btn-sm btn-success" onclick="updateVariant('@variant.Id')">
-													<i class="fas fa-save"></i> Kaydet
-												</button>
-											</td>
-											<td>
-												<button class="btn btn-sm @(variant.Status != true ? "btn-warning" : "btn-info")">
-													@(variant.Status != true ? "Pasif" : "Aktif")
-												</button>
+												<span style="font-size:smaller" class="badge @(variant.Status != true ? "bg-warning" : "bg-info")">
+													@(variant.Status != true ? @SharedResource.GetString("passive", currentCulture.Name) : @SharedResource.GetString("active", currentCulture.Name))
+												</span>
 											</td>
 											<td>
 												<button class="btn btn-sm @(variant.Status == true ? "btn-danger" : "btn-info")"
 																onclick="deleteVariant('@variant.Id')">
 													<i class="fas @(variant.Status == true ? "fa-times" : "fa-check")"></i>
-													@(variant.Status == true ? "Pasif Yap" : "Aktif Yap")
+													@(variant.Status == true ? "Pasif" : "Aktif")
+												</button>
+											</td>
+											<td>
+												<input type="number" min="0" value="@variant.Stock" class="form-control form-control-sm variant-stock" />
+											</td>
+											<td>
+												<input type="number" min="0" value="@variant.Price" class="form-control form-control-sm variant-price" />
+											</td>
+											<td>
+												<button class="btn btn-sm btn-success" onclick="updateVariant('@variant.Id')">
+													<i class="fas fa-save"></i> @SharedResource.GetString("save", currentCulture.Name)
 												</button>
 											</td>
 										</tr>

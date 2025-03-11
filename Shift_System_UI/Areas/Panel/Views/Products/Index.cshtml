@@ -72,8 +72,8 @@
 			</div>
 
 			<div class="table-responsive">
-				<table class="table table-bordered dataTable" id="datatable_2">
-					<thead>
+				<table class="table table-bordered">
+					<thead class="table-light">
 						<tr>
 							<th>  @SharedResource.GetString("showcase", currentCulture.Name) </th>
 							<th>  @SharedResource.GetString("productname", currentCulture.Name) </th>
@@ -92,7 +92,7 @@
 										{
 											@foreach (var imageUrl in product.ProductImages.Where(x => x.ShowCase == true))
 											{
-												<img src="@imageUrl.ImageUrl" class="hover-zoom" width="25" height="25" />
+												<img src="@imageUrl.ImageUrl" class="hover-zoom" width="45" height="45" />
 											}
 										}
 										else
