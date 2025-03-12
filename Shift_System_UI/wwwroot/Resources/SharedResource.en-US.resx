@@ -594,4 +594,7 @@
   <data name="search" xml:space="preserve">
     <value>Search</value>
   </data>
+  <data name="increasevariant" xml:space="preserve">
+    <value>Increase Variant</value>
+  </data>
 </root>

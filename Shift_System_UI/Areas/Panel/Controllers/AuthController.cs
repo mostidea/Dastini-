@@ -1,16 +1,17 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using System.ComponentModel.DataAnnotations;
+using System.Net;
+using System.Net.Mail;
+using System.Text;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
 using Shift_System.Application.DTOs.Email;
+using Shift_System.Application.Interfaces;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Shared.Helpers;
-using System.Net.Mail;
-using System.Net;
-using System.Text;
-using System.ComponentModel.DataAnnotations;
 
 namespace Shift_System_UI.Areas.Panel.Controllers
 {
@@ -22,14 +23,16 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     private readonly HttpClient _httpClient;
     private readonly IHttpContextAccessor _httpContextAccessor;
     private readonly IConfiguration _Configuration;
+    private readonly AuthenticationService _AuthenticationService;
 
-    public AuthController(SignInManager<AppUser> signInManager, IHttpClientFactory httpClientFactory, IHttpContextAccessor httpContextAccessor, UserManager<AppUser> userManager, IConfiguration configuration)
+    public AuthController(SignInManager<AppUser> signInManager, IHttpClientFactory httpClientFactory, IHttpContextAccessor httpContextAccessor, UserManager<AppUser> userManager, IConfiguration configuration, AuthenticationService authenticationService)
     {
       _signInManager = signInManager;
       _httpClient = httpClientFactory.CreateClient("ApiClient");
       _httpContextAccessor = httpContextAccessor;
       _userManager = userManager;
       _Configuration = configuration;
+      _AuthenticationService = authenticationService;
     }
 
     [HttpPost]
@@ -175,74 +178,25 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       //ViewData["ReturnUrl"] = returnUrl;
       return View();
     }
-
-
     [HttpPost]
     [AllowAnonymous]
     public async Task<IActionResult> Login(string username, string password)
     {
-      var user = await _userManager.FindByNameAsync(username);
-      if (user == null)
-      {
-        return Json(new { success = false, message = Messages.User_Not_Found_TR });
-      }
-
-
-
-      if (!user.EmailConfirmed)
-      {
-        return Json(new { success = false, message = Messages.Account_Not_Activated_TR });
-      }
-
-      if (user.LockoutEnd.HasValue && user.LockoutEnd.Value > DateTimeOffset.UtcNow)
-      {
-        return Json(new
-        {
-          success = false,
-          message = "Hesabınız kilitlenmiştir. Lütfen 15 dakika sonra tekrar deneyin."
-        });
-      }
-
-      var result = await _signInManager.PasswordSignInAsync(username, password, true, true);
-
-      if (!result.Succeeded)
-      {
-        int failedAttempts = await _userManager.GetAccessFailedCountAsync(user); // Başarısız giriş sayısını al
-        int maxAttempts = 5; // Maksimum başarısız giriş hakkı (uygulama ayarlarından da alabilirsin)
-        int remainingAttempts = maxAttempts - failedAttempts; // Kalan giriş hakkı
-
-        bool isLockedOut = await _userManager.IsLockedOutAsync(user); // Hesap kitlendi mi kontrol et
-
-        if (isLockedOut)
-        {
-          return Json(new
-          {
-            success = false,
-            message = "Hesabınız çok fazla yanlış giriş nedeniyle kilitlenmiştir!"
-          });
-        }
-
-        return Json(new
-        {
-          success = false,
-          message = $"{Messages.Password_Failed_TR} Kalan deneme hakkı: {remainingAttempts}"
-        });
-      }
-
-      try
-      {
-        var roles = await _userManager.GetRolesAsync(user);
-        bool isPanel = roles.Any(role => role == "SuperAdmin" || role == "Dealer" || role == "Admin");
-        return Json(new { success = true, redirectUrl = isPanel ? "/Panel/Home/" : "/Home/Index/" });
-      }
-      catch (Exception ex)
-      {
-        return Json(new { success = false, message = Messages.Operation_Failed_TR + " " + ex.Message });
-      }
+      return await _AuthenticationService.Login(username, password);
     }
 
-
-
+    [HttpGet]
+    [AllowAnonymous]
+    public IActionResult Register()
+    {
+      return View();
+    }
+    [HttpPost]
+    [AllowAnonymous]
+    public async Task<IActionResult> Register(RegistrationModel model)
+    {
+      return await _AuthenticationService.Register(model);
+    }
 
     // 📌 GET: Kilit açma sayfasını görüntüleme
     [HttpGet]
@@ -293,7 +247,6 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       return View(model);
     }
 
-
     // Kullanıcının bilgilerini doğrulaması için ViewModel
     public class UnlockAccountViewModel
     {
@@ -310,58 +263,6 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       [Required]
       [Phone]
       public string PhoneNumber { get; set; }
-    }
-
-
-
-    [HttpGet]
-    [AllowAnonymous]
-    public IActionResult Register()
-    {
-      return View();
-    }
-
-    [HttpPost]
-    [AllowAnonymous]
-    public async Task<JsonResult> Register(RegistrationModel model)
-    {
-      // Kullanıcı adı kontrolü
-      var existingUserByUsername = await _userManager.FindByNameAsync(model.Username);
-      if (existingUserByUsername != null)
-      {
-        return Json(new { success = false, message = Messages.User_Already_Exists_TR });
-      }
-      // E-posta kontrolü
-      var existingUserByEmail = await _userManager.FindByEmailAsync(model.Email);
-      if (existingUserByEmail != null)
-      {
-        return Json(new { success = false, message = Messages.Email_Already_Exists_TR });
-      }
-      // Telefon numarası kontrolü (custom query)
-      var existingUserByPhoneNumber = _userManager.Users.FirstOrDefault(u => u.PhoneNumber == model.PhoneNumber);
-      if (existingUserByPhoneNumber != null)
-      {
-        return Json(new { success = false, message = Messages.Phone_Already_Exists_TR });
-      }
-      var user = new AppUser
-      {
-        UserName = model.Username,
-        FullName = model.Name + " " + model.Surname,
-        Email = model.Email,
-        PhoneNumber = model.PhoneNumber,
-        Picture = ""
-      };
-      var result = await _userManager.CreateAsync(user, model.Password);
-      if (result.Succeeded)
-      {
-        var token = await _userManager.GenerateEmailConfirmationTokenAsync(user);
-        var callbackUrl = Url.Action("ConfirmEmail", "Auth", new { userId = user.Id, token }, protocol: HttpContext.Request.Scheme);
-
-        await SendConfirmationEmail(user.Email, callbackUrl);
-        return Json(new { success = true, message = Messages.User_Created_Successfully_TR + " Lütfen e-postanıza gönderilen bağlantı ile hesabınızı doğrulayın! Spam (Gereksiz) klasörünü kontrol ediniz!" });
-      }
-      var errors = string.Join(", ", result.Errors.Select(e => e.Description));
-      return Json(new { success = false, message = $"Kayıt işlemi başarısız: {errors}" });
     }
 
     private async Task SendConfirmationEmail(string email, string callbackUrl)
@@ -500,63 +401,17 @@ namespace Shift_System_UI.Areas.Panel.Controllers
 
 
 
-
-
-
     [HttpPost]
     [AllowAnonymous]
-    public async Task<JsonResult> ForgotPassword(string email)
+    public async Task<IActionResult> ForgotPassword(string email)
     {
-      var user = await _userManager.FindByEmailAsync(email);
-      if (user == null)
-      {
-        return Json(new { success = false, message = "Bu e-posta adresine kayıtlı bir kullanıcı bulunamadı." });
-      }
-
-      var token = await _userManager.GeneratePasswordResetTokenAsync(user);
-      var callbackUrl = Url.Action("ResetPassword", "Auth", new { userId = user.Id, token }, protocol: HttpContext.Request.Scheme);
-
-      var smtpSettings = _Configuration.GetSection("SmtpSettings").Get<SmtpSettings>();
-
-      var mailMessage = new MailMessage
-      {
-        From = new MailAddress(smtpSettings.SenderEmail, smtpSettings.SenderName),
-        Subject = "📢 Şifre Sıfırlama Talebi",
-        Body = $@"
-        <div style='display:block; font-family: Arial, sans-serif;'>
-            <h2 style='color:#333;'>Şifre Sıfırlama Talebi</h2>
-            <p style='font-size:16px; color:#800080;'>
-                Şifrenizi sıfırlamak için aşağıdaki bağlantıya tıklayın:
-            </p>
-            <p style='font-size:18px; font-weight:bold;'>
-                <a href='{callbackUrl}' style='text-decoration:none; color:#007bff;'>🔗 Şifre Sıfırla</a>
-            </p>
-            <br/>
-            <p style='font-size:14px; color:red;'>
-                ⚠️ <b>Bu bağlantı 15 dakika</b> boyunca geçerlidir.
-            </p>
-        </div>",
-        IsBodyHtml = true
-      };
-
-      mailMessage.To.Add(email);
-
-      using var client = new SmtpClient(smtpSettings.Server, smtpSettings.Port)
-      {
-        Credentials = new NetworkCredential(smtpSettings.Username, smtpSettings.Password),
-        EnableSsl = smtpSettings.EnableSsl
-      };
-
-      try
-      {
-        await client.SendMailAsync(mailMessage);
-        return Json(new { success = true, message = "Şifre sıfırlama bağlantısı e-posta adresinize gönderildi. Bağlantı 15 dakika boyunca geçerlidir!" });
-      }
-      catch (Exception ex)
-      {
-        return Json(new { success = false, message = $"E-posta gönderilemedi: {ex.Message}" });
-      }
+      var result = await _AuthenticationService.ForgotPassword(email);
+      return Ok(result.Value);
     }
+
+
+
+
     [HttpGet]
     [AllowAnonymous]
     public IActionResult ResetPassword(string userId, string token)
@@ -564,6 +419,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       var model = new ResetPasswordModel { UserId = userId, Token = token };
       return View(model);
     }
+
     [HttpPost]
     [AllowAnonymous]
     public async Task<JsonResult> ResetPassword([FromBody] ResetPasswordModel model)
@@ -575,13 +431,11 @@ namespace Shift_System_UI.Areas.Panel.Controllers
         {
           return Json(new { success = false, message = "Kullanıcı bulunamadı veya geçersiz istek!" });
         }
-
         var result = await _userManager.ResetPasswordAsync(user, model.Token, model.NewPassword);
         if (result.Succeeded)
         {
           return Json(new { success = true, message = "Şifreniz başarıyla sıfırlandı. Giriş yapabilirsiniz!" });
         }
-
         var errors = string.Join(", ", result.Errors.Select(e => e.Description));
         return Json(new { success = false, message = $"Şifre sıfırlama başarısız: {errors}" });
       }
@@ -589,12 +443,6 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       {
         return Json(new { success = false, message = "İşlem sırasında bir hata oluştu: " + ex.Message });
       }
-    }
-    public class ResetPasswordModel
-    {
-      public string UserId { get; set; }
-      public string Token { get; set; }
-      public string NewPassword { get; set; }
     }
 
   }

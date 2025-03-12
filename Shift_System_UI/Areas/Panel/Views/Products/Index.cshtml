@@ -43,15 +43,15 @@
 		<hr />
 
 		<div class="row g-3 align-items-center">
-			<div class="col-md-4">
+			<div class="col-md-5">
 				<label class="fw-bold"> @SharedResource.GetString("selectexcelfile", currentCulture.Name) </label>
 				<input type="file" id="excelFile" name="file" class="form-control form-control-sm">
 			</div>
-			<div class="col-md-4">
+			<div class="col-md-5">
 				<label class="fw-bold"> @SharedResource.GetString("productimages", currentCulture.Name) (ZIP) </label>
 				<input type="file" id="imageZipFile" name="imageZip" class="form-control form-control-sm" accept=".zip">
 			</div>
-			<div class="col-md-4 text-end">
+			<div class="col-md-2 text-end">
 				<label class="d-block">&nbsp;</label> <!-- Boşluk ayarı için -->
 				<button class="btn btn-sm btn-primary w-100" id="uploadButton">
 					<i class="fas fa-cloud-upload-alt"></i> @SharedResource.GetString("multiproductadd", currentCulture.Name)

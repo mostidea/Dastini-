@@ -1,0 +1,187 @@
+﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using Shift_System.Application.DTOs.Email;
+using Shift_System.Domain.Entities.Models;
+using Shift_System.Domain.Entities.Tables;
+using Shift_System.Shared.Helpers;
+
+namespace Shift_System.Application.Interfaces
+{
+  public class AuthenticationService
+  {
+    private readonly UserManager<AppUser> _UserManager;
+    private readonly SignInManager<AppUser> _SignInManager;
+    private readonly IEmailService _EmailService;
+    private readonly IHttpContextAccessor _HttpContextAccessor;
+
+    public AuthenticationService(UserManager<AppUser> userManager, SignInManager<AppUser> signInManager, IEmailService emailService, IHttpContextAccessor httpContextAccessor)
+    {
+      _UserManager = userManager;
+      _SignInManager = signInManager;
+      _EmailService = emailService;
+      _HttpContextAccessor = httpContextAccessor;
+    }
+
+    public async Task<JsonResult> Login(string username, string password)
+    {
+      var user = await _UserManager.FindByNameAsync(username);
+      if (user == null)
+      {
+        return new JsonResult(new { success = false, message = Messages.User_Not_Found_TR });
+      }
+
+      if (!user.EmailConfirmed)
+      {
+        return new JsonResult(new { success = false, message = Messages.Account_Not_Activated_TR });
+      }
+
+      if (user.LockoutEnd.HasValue && user.LockoutEnd.Value > DateTimeOffset.UtcNow)
+      {
+        return new JsonResult(new
+        {
+          success = false,
+          message = "Hesabınız kilitlenmiştir. Lütfen 15 dakika sonra tekrar deneyin."
+        });
+      }
+
+      var result = await _SignInManager.PasswordSignInAsync(username, password, true, true);
+
+      if (!result.Succeeded)
+      {
+        int failedAttempts = await _UserManager.GetAccessFailedCountAsync(user);
+        int maxAttempts = 5;
+        int remainingAttempts = maxAttempts - failedAttempts;
+        bool isLockedOut = await _UserManager.IsLockedOutAsync(user);
+
+        if (isLockedOut)
+        {
+          return new JsonResult(new
+          {
+            success = false,
+            message = "Hesabınız çok fazla yanlış giriş nedeniyle kilitlenmiştir!"
+          });
+        }
+
+        return new JsonResult(new
+        {
+          success = false,
+          message = $"{Messages.Password_Failed_TR} Kalan deneme hakkı: {remainingAttempts}"
+        });
+      }
+
+      try
+      {
+        var roles = await _UserManager.GetRolesAsync(user);
+        bool isPanel = roles.Any(role => role == "SuperAdmin" || role == "Dealer" || role == "Admin");
+        return new JsonResult(new { success = true, redirectUrl = isPanel ? "/Panel/Home/" : "/Home/Index/" });
+      }
+      catch (Exception ex)
+      {
+        return new JsonResult(new { success = false, message = Messages.Operation_Failed_TR + " " + ex.Message });
+      }
+    }
+
+    public async Task<JsonResult> Register(RegistrationModel model)
+    {
+      var existingUserByUsername = await _UserManager.FindByNameAsync(model.Username);
+      if (existingUserByUsername != null)
+      {
+        return new JsonResult(new { success = false, message = Messages.User_Already_Exists_TR });
+      }
+
+      var existingUserByEmail = await _UserManager.FindByEmailAsync(model.Email);
+      if (existingUserByEmail != null)
+      {
+        return new JsonResult(new { success = false, message = Messages.Email_Already_Exists_TR });
+      }
+
+      var existingUserByPhoneNumber = _UserManager.Users.FirstOrDefault(u => u.PhoneNumber == model.PhoneNumber);
+      if (existingUserByPhoneNumber != null)
+      {
+        return new JsonResult(new { success = false, message = Messages.Phone_Already_Exists_TR });
+      }
+
+      var user = new AppUser
+      {
+        UserName = model.Username,
+        FullName = model.Name + " " + model.Surname,
+        Email = model.Email,
+        PhoneNumber = model.PhoneNumber,
+        Picture = ""
+      };
+
+      var result = await _UserManager.CreateAsync(user, model.Password);
+      if (result.Succeeded)
+      {
+        var token = await _UserManager.GenerateEmailConfirmationTokenAsync(user);
+
+        // **Dinamik URL Oluşturma**
+        var request = _HttpContextAccessor.HttpContext.Request;
+        var baseUrl = $"{request.Scheme}://{request.Host}";
+        var callbackUrl = $"{baseUrl}/Panel/Auth/ConfirmEmail?userId={user.Id}&token={Uri.EscapeDataString(token)}";
+
+        // **E-posta Gönderme**
+        var emailRequest = new EmailRequestDto
+        {
+          To = user.Email,
+          Subject = "Hesap Doğrulama",
+          Body = $"Merhaba {user.FullName},<br><br>Hesabınızı doğrulamak için <a href='{callbackUrl}'>buraya tıklayın</a>.<br><br>Teşekkürler!"
+        };
+
+        await _EmailService.SendAsync(emailRequest);
+
+        return new JsonResult(new { success = true, message = Messages.User_Created_Successfully_TR + " Lütfen e-postanıza gönderilen bağlantı ile hesabınızı doğrulayın!" });
+      }
+
+      var errors = string.Join(", ", result.Errors.Select(e => e.Description));
+      return new JsonResult(new { success = false, message = $"Kayıt işlemi başarısız: {errors}" });
+    }
+
+    public async Task<JsonResult> ForgotPassword(string email)
+    {
+      var user = await _UserManager.FindByEmailAsync(email);
+      if (user == null)
+      {
+        return new JsonResult(new { success = false, message = "Bu e-posta adresine kayıtlı bir kullanıcı bulunamadı." });
+      }
+      var token = await _UserManager.GeneratePasswordResetTokenAsync(user);
+
+      var request = _HttpContextAccessor.HttpContext.Request;
+      var baseUrl = $"{request.Scheme}://{request.Host}";
+      var callbackUrl = $"{baseUrl}/Panel/Auth/ResetPassword?userId={user.Id}&token={Uri.EscapeDataString(token)}";
+
+      // **E-posta Gönderme**
+      var emailRequest = new EmailRequestDto
+      {
+        To = user.Email,
+        Subject = "📢 Şifre Sıfırlama Talebi",
+        Body = $@"
+                <div style='display:block; font-family: Arial, sans-serif;'>
+                    <h2 style='color:#333;'>Şifre Sıfırlama Talebi</h2>
+                    <p style='font-size:16px; color:#800080;'>
+                        Şifrenizi sıfırlamak için aşağıdaki bağlantıya tıklayın:
+                    </p>
+                    <p style='font-size:18px; font-weight:bold;'>
+                        <a href='{callbackUrl}' style='text-decoration:none; color:#007bff;'>🔗 Şifre Sıfırla</a>
+                    </p>
+                    <br/>
+                    <p style='font-size:14px; color:red;'>
+                        ⚠️ <b>Bu bağlantı 15 dakika</b> boyunca geçerlidir.
+                    </p>
+                </div>"
+      };
+
+      try
+      {
+        await _EmailService.SendAsync(emailRequest);
+        return new JsonResult(new { success = true, message = "Şifre sıfırlama bağlantısı e-posta adresinize gönderildi. Bağlantı 15 dakika boyunca geçerlidir!" });
+      }
+      catch (Exception ex)
+      {
+        return new JsonResult(new { success = false, message = $"E-posta gönderilemedi: {ex.Message}" });
+      }
+    }
+
+  }
+}

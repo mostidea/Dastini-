@@ -574,4 +574,28 @@
   <data name="searchbrand" xml:space="preserve">
     <value />
   </data>
+  <data name="FromBody" xml:space="preserve">
+    <value />
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value />
+  </data>
+  <data name="key" xml:space="preserve">
+    <value />
+  </data>
+  <data name="keymanagement" xml:space="preserve">
+    <value />
+  </data>
+  <data name="addkey" xml:space="preserve">
+    <value />
+  </data>
+  <data name="346676" xml:space="preserve">
+    <value />
+  </data>
+  <data name="search" xml:space="preserve">
+    <value />
+  </data>
+  <data name="increasevariant" xml:space="preserve">
+    <value>Varyant Arttır</value>
+  </data>
 </root>
