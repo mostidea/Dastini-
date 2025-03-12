@@ -1,0 +1,61 @@
+﻿@using static Shift_System_UI.Areas.Panel.Controllers.AuthController
+@model UnlockAccountViewModel
+
+@{
+	Layout = "~/Views/Shared/_Layout.cshtml";
+	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
+}
+ 
+<br />
+<div class="container mt-5 col-md-4">
+	<div class="card">
+		<div class="card-header text-white text-center">
+			<h5> @SharedResource.GetString("openaccount", currentCulture.Name)  </h5>
+		</div>
+		<div class="card-body">
+			<p> Lütfen kimliğinizi doğrulamak için aşağıdaki bilgileri eksiksiz giriniz. </p>
+			<br />
+			@if (ViewBag.Message != null)
+			{
+				<div class="alert @(ViewBag.Success != null ? "alert-success" : "alert-danger")">
+					@ViewBag.Message
+				</div>
+			}
+
+			<form method="post">
+				<div class="mb-3">
+					<label for="fullname" class="form-label">Ad ve Soyad:</label>
+					<input asp-for="FullName" type="text" id="fullname" class="form-control" required>
+					<span asp-validation-for="FullName" class="text-danger"></span>
+				</div>
+
+				<div class="mb-3">
+					<label for="username" class="form-label">  @SharedResource.GetString("user", currentCulture.Name) </label>
+					<input asp-for="UserName" type="text" id="username" class="form-control" required>
+					<span asp-validation-for="UserName" class="text-danger"></span>
+				</div>
+
+				<div class="mb-3">
+					<label for="email" class="form-label"> @SharedResource.GetString("email", currentCulture.Name) </label>
+					<input asp-for="Email" type="email" id="email" class="form-control" required>
+					<span asp-validation-for="Email" class="text-danger"></span>
+				</div>
+
+				<div class="mb-3">
+					<label for="phone" class="form-label"> @SharedResource.GetString("phone", currentCulture.Name)  </label>
+					<input asp-for="PhoneNumber" type="tel" id="phone" class="form-control" required>
+					<span asp-validation-for="PhoneNumber" class="text-danger"></span>
+				</div>
+				 
+				<button type="submit" class="btn btn-brand-1-sm-sq w-100">  @SharedResource.GetString("send", currentCulture.Name)  </button>
+			</form>
+
+			@if (ViewBag.Success != null)
+			{
+				<div class="mt-3 text-center">
+					<a href="/Panel/Account/Login" class="btn btn-success w-100"> @SharedResource.GetString("login", currentCulture.Name)  </a>
+				</div>
+			}
+		</div>
+	</div>
+</div>

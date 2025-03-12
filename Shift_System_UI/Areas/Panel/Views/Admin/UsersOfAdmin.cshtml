@@ -82,7 +82,7 @@
                         <i class="fas fa-user-shield"></i>
                         </button>
                         </td> *@
-							@if (user.LockoutEnd != null)
+							@if (user.LockoutEnd.HasValue && user.LockoutEnd.Value > DateTime.UtcNow)
 							{
 								<td>
 									<button type="button" class="btn btn-sm btn-danger" onclick="unlockUser('@user.Id')">
@@ -92,8 +92,9 @@
 							}
 							else
 							{
-								<td> <span class="badge bg-info"> <i class="fas fa-check"></i> </span> </td>
+								<td> <span class="badge bg-info"><i class="fas fa-check"></i></span> </td>
 							}
+
 						</tr>
 					}
 				</tbody>

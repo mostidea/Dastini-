@@ -10,6 +10,7 @@ using Shift_System.Shared.Helpers;
 using System.Net.Mail;
 using System.Net;
 using System.Text;
+using System.ComponentModel.DataAnnotations;
 
 namespace Shift_System_UI.Areas.Panel.Controllers
 {
@@ -175,6 +176,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       return View();
     }
 
+
     [HttpPost]
     [AllowAnonymous]
     public async Task<IActionResult> Login(string username, string password)
@@ -185,20 +187,48 @@ namespace Shift_System_UI.Areas.Panel.Controllers
         return Json(new { success = false, message = Messages.User_Not_Found_TR });
       }
 
-      if (!user.EmailConfirmed)
-      {
-        return Json(new { success = false, message = "E-posta adresiniz doğrulanmamış. Lütfen doğrulama işlemini tamamlayın." });
-      }
+
 
       if (!user.EmailConfirmed)
       {
         return Json(new { success = false, message = Messages.Account_Not_Activated_TR });
       }
+
+      if (user.LockoutEnd.HasValue && user.LockoutEnd.Value > DateTimeOffset.UtcNow)
+      {
+        return Json(new
+        {
+          success = false,
+          message = "Hesabınız kilitlenmiştir. Lütfen 15 dakika sonra tekrar deneyin."
+        });
+      }
+
       var result = await _signInManager.PasswordSignInAsync(username, password, true, true);
+
       if (!result.Succeeded)
       {
-        return Json(new { success = false, message = Messages.Password_Failed_TR });
+        int failedAttempts = await _userManager.GetAccessFailedCountAsync(user); // Başarısız giriş sayısını al
+        int maxAttempts = 5; // Maksimum başarısız giriş hakkı (uygulama ayarlarından da alabilirsin)
+        int remainingAttempts = maxAttempts - failedAttempts; // Kalan giriş hakkı
+
+        bool isLockedOut = await _userManager.IsLockedOutAsync(user); // Hesap kitlendi mi kontrol et
+
+        if (isLockedOut)
+        {
+          return Json(new
+          {
+            success = false,
+            message = "Hesabınız çok fazla yanlış giriş nedeniyle kilitlenmiştir!"
+          });
+        }
+
+        return Json(new
+        {
+          success = false,
+          message = $"{Messages.Password_Failed_TR} Kalan deneme hakkı: {remainingAttempts}"
+        });
       }
+
       try
       {
         var roles = await _userManager.GetRolesAsync(user);
@@ -210,6 +240,79 @@ namespace Shift_System_UI.Areas.Panel.Controllers
         return Json(new { success = false, message = Messages.Operation_Failed_TR + " " + ex.Message });
       }
     }
+
+
+
+
+    // 📌 GET: Kilit açma sayfasını görüntüleme
+    [HttpGet]
+    [AllowAnonymous]
+    public IActionResult UnlockAccount()
+    {
+      return View();
+    }
+
+    // 📌 POST: Kullanıcı bilgilerini doğrulayarak kilidi açma işlemi
+    [HttpPost]
+    [AllowAnonymous]
+    public async Task<IActionResult> UnlockAccount(UnlockAccountViewModel model)
+    {
+      if (!ModelState.IsValid)
+      {
+        return View(model);
+      }
+
+      var user = await _userManager.FindByEmailAsync(model.Email);
+      if (user == null)
+      {
+        ViewBag.Message = "Kullanıcı bulunamadı.";
+        return View(model);
+      }
+
+      // Kullanıcının girdiği bilgileri doğruluyoruz
+      if (user.PhoneNumber != model.PhoneNumber ||
+          user.UserName != model.UserName ||
+          user.Email != model.Email ||
+          user.FullName != model.FullName)
+      {
+        ViewBag.Message = "Girilen bilgiler hatalı. Lütfen tekrar deneyin.";
+        return View(model);
+      }
+
+      // Eğer hesap kilitliyse, kilidi aç ve başarısız giriş sayısını sıfırla
+      if (await _userManager.IsLockedOutAsync(user))
+      {
+        await _userManager.SetLockoutEndDateAsync(user, DateTimeOffset.UtcNow);
+        await _userManager.ResetAccessFailedCountAsync(user);
+        ViewBag.Message = "Hesap kilidiniz kaldırıldı. Şimdi giriş yapabilirsiniz.";
+        ViewBag.Success = true;
+        return View();
+      }
+
+      ViewBag.Message = "Hesabınız zaten açık.";
+      return View(model);
+    }
+
+
+    // Kullanıcının bilgilerini doğrulaması için ViewModel
+    public class UnlockAccountViewModel
+    {
+      [Required]
+      [EmailAddress]
+      public string Email { get; set; }
+
+      [Required]
+      public string UserName { get; set; }
+
+      [Required]
+      public string FullName { get; set; } // Ad ve Soyad
+
+      [Required]
+      [Phone]
+      public string PhoneNumber { get; set; }
+    }
+
+
 
     [HttpGet]
     [AllowAnonymous]
