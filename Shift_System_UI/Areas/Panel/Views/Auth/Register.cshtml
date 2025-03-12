@@ -4,55 +4,55 @@
 }
 
 <section class="section block-product-content">
-	<div class="container col-md-6">
+	<div class="container col-md-4">
 		<center>
 			<form class="my-3" id="registerForm">
 				<div class="form-group row mb-3">
-					<label class="col-sm-3 col-form-label text-end">Kullanıcı Adı</label>
+					<label class="col-sm-3 col-form-label text-end"> @SharedResource.GetString("user", currentCulture.Name)  </label>
 					<div class="col-sm-9">
-						<input type="text" class="form-control form-control-sm" id="username" placeholder="Kullanıcı Adınızı Giriniz">
+						<input type="text" class="form-control form-control-sm" id="username">
 					</div>
 				</div>
 
 				<div class="form-group row mb-3">
-					<label class="col-sm-3 col-form-label text-end">Adınız</label>
+					<label class="col-sm-3 col-form-label text-end"> @SharedResource.GetString("name", currentCulture.Name) </label>
 					<div class="col-sm-9">
-						<input type="text" class="form-control form-control-sm" id="name" placeholder="Adınızı Giriniz">
+						<input type="text" class="form-control form-control-sm" id="name">
 					</div>
 				</div>
 
 				<div class="form-group row mb-3">
-					<label class="col-sm-3 col-form-label text-end">Soyadınız</label>
+					<label class="col-sm-3 col-form-label text-end">@SharedResource.GetString("surname", currentCulture.Name)</label>
 					<div class="col-sm-9">
-						<input type="text" class="form-control form-control-sm" id="surname" placeholder="Soyadınızı Giriniz">
+						<input type="text" class="form-control form-control-sm" id="surname" >
 					</div>
 				</div>
 
 				<div class="form-group row mb-3">
 					<label class="col-sm-3 col-form-label text-end">E-Posta</label>
 					<div class="col-sm-9">
-						<input type="email" class="form-control form-control-sm" id="email" placeholder="E-Posta Adresinizi Giriniz">
+						<input type="email" class="form-control form-control-sm" id="email">
 					</div>
 				</div>
 
 				<div class="form-group row mb-3">
-					<label class="col-sm-3 col-form-label text-end">Telefon Numarası</label>
+					<label class="col-sm-3 col-form-label text-end">@SharedResource.GetString("phone", currentCulture.Name)  </label>
 					<div class="col-sm-9">
-						<input type="text" class="form-control form-control-sm" id="phoneNumber" placeholder="Telefon Numaranızı Giriniz">
+						<input type="text" class="form-control form-control-sm" id="phoneNumber">
 					</div>
 				</div>
 
 				<div class="form-group row mb-3">
-					<label class="col-sm-3 col-form-label text-end">Şifre</label>
+					<label class="col-sm-3 col-form-label text-end">@SharedResource.GetString("password", currentCulture.Name)</label>
 					<div class="col-sm-9">
-						<input type="password" class="form-control form-control-sm" id="password" placeholder="Şifrenizi Giriniz">
+						<input type="password" class="form-control form-control-sm" id="password">
 					</div>
 				</div>
 
 				<div class="form-group row mb-0 justify-content-center">
 					<div class="col-5">
 						<div class="d-grid mt-3">
-							<button type="button" class="btn btn-brand-1-sm-sq w-100" id="registerBtn">Kayıt Ol</button>
+							<button type="button" class="btn btn-brand-1-sm-sq w-100" id="registerBtn"> @SharedResource.GetString("register", currentCulture.Name) </button>
 						</div>
 					</div>
 				</div>
@@ -69,7 +69,6 @@
 	</div>
 </section>
 
-
 @section Scripts {
-			<script src="~/js/auth/register.js"></script>
+	<script src="~/js/auth/register.js"></script>
 }
