@@ -54,8 +54,7 @@ namespace Shift_System.Application.Interfaces
             }
             AppUser user = new()
             {
-                Status = false,
-                Email = model.Email,
+                                Email = model.Email,
                 SecurityStamp = Guid.NewGuid().ToString(),
                 UserName = model.Username,
                 FullName = model.Name,
@@ -81,7 +80,7 @@ namespace Shift_System.Application.Interfaces
             {
                 return (0, Messages.User_Not_Found_TR);
             }
-            if (!user.Status)
+            if (!user.EmailConfirmed)
             {
                 return (1, Messages.Account_Not_Activated_TR);
             }

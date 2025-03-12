@@ -11,7 +11,7 @@ namespace Shift_System.Domain.Entities.Tables
         public Guid? UpdatedBy { get; set; }
         public DateTime? UpdatedDate { get; set; } 
         public bool? IsDeleted { get; set; } 
-        public bool Status { get; set; }
+        //public bool Status { get; set; }
         public string? Picture { get; set; }
         public bool? FirstLogin { get; set; }
         public ICollection<Store> Stores { get; set; } = new List<Store>();

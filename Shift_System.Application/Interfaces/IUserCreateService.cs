@@ -7,143 +7,141 @@ using Shift_System.Shared.Helpers;
 
 namespace Shift_System.Application.Interfaces
 {
-    public interface IUserCreateService
+  public interface IUserCreateService
+  {
+    Task<(bool Success, string Message)> CreateUserAsync(CreateUserViewModel model, string currentUsername, string currentUserId);
+  }
+  public class UserCreateService : IUserCreateService
+  {
+    private readonly IUnitOfWork _UnitOfWork;
+    private readonly UserManager<AppUser> _UserManager;
+    private readonly RoleManager<IdentityRole> _RoleManager;
+    private readonly GeoLocationService _GeoLocationService;
+    public UserCreateService(UserManager<AppUser> userManager, RoleManager<IdentityRole> roleManager,
+                            IUnitOfWork unitOfWork, GeoLocationService geoLocationService)
     {
-        Task<(bool Success, string Message)> CreateUserAsync(CreateUserViewModel model, string currentUsername, string currentUserId);
+      _UserManager = userManager;
+      _RoleManager = roleManager;
+      _UnitOfWork = unitOfWork;
+      _GeoLocationService = geoLocationService;
     }
-    public class UserCreateService : IUserCreateService
+
+    public async Task<(bool Success, string Message)> CreateUserAsync(CreateUserViewModel model, string currentUsername, string currentUserId)
     {
-        private readonly IUnitOfWork _UnitOfWork;
-        private readonly UserManager<AppUser> _UserManager;
-        private readonly RoleManager<IdentityRole> _RoleManager;
-        private readonly GeoLocationService _GeoLocationService;
-        public UserCreateService(UserManager<AppUser> userManager,
-                                RoleManager<IdentityRole> roleManager,
-                                IUnitOfWork unitOfWork,
-                                GeoLocationService geoLocationService)
+      var superAdmin = await _UserManager.FindByNameAsync(currentUsername);
+      var existingUserByUsername = await _UserManager.FindByNameAsync(model.Username);
+      if (existingUserByUsername != null)
+      {
+        return (false, Messages.User_Already_Exists_TR);
+      }
+
+      var existingUserByEmail = await _UserManager.FindByEmailAsync(model.Email);
+      if (existingUserByEmail != null)
+      {
+        return (false, Messages.Email_Already_Exists_TR);
+      }
+
+      var existingUserByPhoneNumber = await _UserManager.Users.FirstOrDefaultAsync(u => u.PhoneNumber == model.PhoneNumber);
+      if (existingUserByPhoneNumber != null)
+      {
+        return (false, Messages.Phone_Already_Exists_TR);
+      }
+
+      var user = new AppUser
+      {
+        EmailConfirmed = true,
+        UserName = model.Username,
+        Email = model.Email,
+        PhoneNumber = model.PhoneNumber,
+        FullName = model.FullName,
+        FirstLogin = true
+      };
+
+      var result = await _UserManager.CreateAsync(user, model.Password);
+      if (result.Succeeded)
+      {
+        if (!string.IsNullOrEmpty(model.RoleName))
         {
-            _UserManager = userManager;
-            _RoleManager = roleManager;
-            _UnitOfWork = unitOfWork;
-            _GeoLocationService = geoLocationService;
+          var roleExists = await _RoleManager.RoleExistsAsync(model.RoleName);
+          if (roleExists)
+          {
+            await _UserManager.AddToRoleAsync(user, model.RoleName);
+          }
         }
 
-        public async Task<(bool Success, string Message)> CreateUserAsync(CreateUserViewModel model, string currentUsername, string currentUserId)
+        if (model.IsStore == true)
         {
-            var superAdmin = await _UserManager.FindByNameAsync(currentUsername);
-            var existingUserByUsername = await _UserManager.FindByNameAsync(model.Username);
-            if (existingUserByUsername != null)
-            {
-                return (false, Messages.User_Already_Exists_TR);
-            }
+          // Şehir, ilçe, mahalle isimlerini veritabanından al
+          var cityName = await _UnitOfWork.Repository<City>().Entities
+              .Where(c => c.Id == model.CityId)
+              .Select(c => c.Name)
+              .FirstOrDefaultAsync();
 
-            var existingUserByEmail = await _UserManager.FindByEmailAsync(model.Email);
-            if (existingUserByEmail != null)
-            {
-                return (false, Messages.Email_Already_Exists_TR);
-            }
+          var districtName = await _UnitOfWork.Repository<District>().Entities
+              .Where(d => d.Id == model.DistrictId)
+              .Select(d => d.Name)
+              .FirstOrDefaultAsync();
 
-            var existingUserByPhoneNumber = await _UserManager.Users.FirstOrDefaultAsync(u => u.PhoneNumber == model.PhoneNumber);
-            if (existingUserByPhoneNumber != null)
-            {
-                return (false, Messages.Phone_Already_Exists_TR);
-            }
+          var neighbourhoodName = await _UnitOfWork.Repository<Neighbourhood>().Entities
+              .Where(n => n.Id == model.NeighbourhoodId)
+              .Select(n => n.Name)
+              .FirstOrDefaultAsync();
 
-            var user = new AppUser
-            {
-                Status = true,
-                UserName = model.Username,
-                Email = model.Email,
-                PhoneNumber = model.PhoneNumber,
-                FullName = model.FullName,
-                FirstLogin = true
-            };
+          if (string.IsNullOrEmpty(cityName) || string.IsNullOrEmpty(districtName) || string.IsNullOrEmpty(neighbourhoodName))
+          {
+            return (false, "Adres bilgileri eksik veya hatalı!");
+          }
 
-            var result = await _UserManager.CreateAsync(user, model.Password);
-            if (result.Succeeded)
-            {
-                if (!string.IsNullOrEmpty(model.RoleName))
-                {
-                    var roleExists = await _RoleManager.RoleExistsAsync(model.RoleName);
-                    if (roleExists)
-                    {
-                        await _UserManager.AddToRoleAsync(user, model.RoleName);
-                    }
-                }
+          // Tam adres oluştur
+          var fullAddress = $"{model.Address}, {neighbourhoodName}, {districtName}, {cityName}, Türkiye";
+          var coordinates = await _GeoLocationService.GetCoordinatesAsync(fullAddress);
 
-                if (model.IsStore == true)
-                {
-                    // Şehir, ilçe, mahalle isimlerini veritabanından al
-                    var cityName = await _UnitOfWork.Repository<City>().Entities
-                        .Where(c => c.Id == model.CityId)
-                        .Select(c => c.Name)
-                        .FirstOrDefaultAsync();
+          if (coordinates == null)
+          {
+            return (false, "Adres koordinatları bulunamadı. Lütfen geçerli bir adres giriniz.");
+          }
 
-                    var districtName = await _UnitOfWork.Repository<District>().Entities
-                        .Where(d => d.Id == model.DistrictId)
-                        .Select(d => d.Name)
-                        .FirstOrDefaultAsync();
+          // Mağazayı kaydet
+          var store = new Store
+          {
+            CityId = model.CityId,
+            DistrictId = model.DistrictId,
+            NeighbourhoodId = model.NeighbourhoodId,
+            UserId = user.Id,
+            TaxNumber = model.TaxNumber,
+            Name = model.StoreName,
+            PhoneNumber = model.PhoneNumber,
+            Address = model.Address,
+            TaxOffice = model.TaxOffice,
+            PostalCode = model.PostalCode,
+            Latitude = coordinates?.Latitude,
+            Longitude = coordinates?.Longitude
+          };
 
-                    var neighbourhoodName = await _UnitOfWork.Repository<Neighbourhood>().Entities
-                        .Where(n => n.Id == model.NeighbourhoodId)
-                        .Select(n => n.Name)
-                        .FirstOrDefaultAsync();
+          try
+          {
+            await _UnitOfWork.Repository<Store>().AddAsync(store);
+            await _UnitOfWork.Save(new CancellationToken());
 
-                    if (string.IsNullOrEmpty(cityName) || string.IsNullOrEmpty(districtName) || string.IsNullOrEmpty(neighbourhoodName))
-                    {
-                        return (false, "Adres bilgileri eksik veya hatalı!");
-                    }
+            return (true, Messages.User_Created_Successfully_TR);
+          }
+          catch (Exception ex)
+          {
+            return (false, "Mağaza kaydedilemedi! Hata: " + ex.Message);
+          }
 
-                    // Tam adres oluştur
-                    var fullAddress = $"{model.Address}, {neighbourhoodName}, {districtName}, {cityName}, Türkiye";
-                    var coordinates = await _GeoLocationService.GetCoordinatesAsync(fullAddress);
-
-                    if (coordinates == null)
-                    {
-                        return (false, "Adres koordinatları bulunamadı. Lütfen geçerli bir adres giriniz.");
-                    }
-
-                    // Mağazayı kaydet
-                    var store = new Store
-                    {
-                        CityId = model.CityId,
-                        DistrictId = model.DistrictId,
-                        NeighbourhoodId = model.NeighbourhoodId,
-                        UserId = user.Id,
-                        TaxNumber = model.TaxNumber,
-                        Name = model.StoreName,
-                        PhoneNumber = model.PhoneNumber,
-                        Address = model.Address,
-                        TaxOffice = model.TaxOffice,
-                        PostalCode = model.PostalCode,
-                        Latitude = coordinates?.Latitude,
-                        Longitude = coordinates?.Longitude
-                    };
-
-                    try
-                    {
-                        await _UnitOfWork.Repository<Store>().AddAsync(store);
-                        await _UnitOfWork.Save(new CancellationToken());
-
-                        return (true, Messages.User_Created_Successfully_TR);
-                    }
-                    catch (Exception ex)
-                    {
-                        return (false, "Mağaza kaydedilemedi! Hata: " + ex.Message);
-                    }
-
-                }
-
-                return (true, Messages.User_Created_Successfully_TR);
-            }
-            else
-            {
-                var errorMessages = string.Join(" ", result.Errors.Select(e => e.Description));
-                return (false, "Kullanıcı kaydedilemedi: " + errorMessages);
-            }
         }
 
-
-
+        return (true, Messages.User_Created_Successfully_TR);
+      }
+      else
+      {
+        var errorMessages = string.Join(" ", result.Errors.Select(e => e.Description));
+        return (false, "Kullanıcı kaydedilemedi: " + errorMessages);
+      }
     }
+
+
+
+  }
 }

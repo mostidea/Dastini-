@@ -58,7 +58,7 @@
 							}
 						</select>
 					</div>
-					<button type="submit" class="btn btn-info w-100">
+					<button type="submit" class="btn btn-sm btn-info w-100">
 						<i class="fas fa-user-shield"></i>  Rol Ata
 					</button>
 				</form>
@@ -73,7 +73,7 @@
 						<input type="text" min="3" name="roleName" id="roleName"
 							   class="form-control" placeholder="Rol İsmi" required />
 					</div>
-					<button type="submit" class="btn btn-info w-100">
+					<button type="submit" class="btn btn-sm btn-info w-100">
 						<i class="fas fa-plus-circle"></i>  Rol Oluştur
 					</button>
 				</form>
@@ -93,7 +93,7 @@
 							}
 						</select>
 					</div>
-					<button type="submit" class="btn btn-secondary w-100">
+					<button type="submit" class="btn btn-sm btn-secondary w-100">
 						<i class="fas fa-trash-alt"></i> Rol Sil
 					</button>
 				</form>
@@ -127,7 +127,7 @@
 							<td>@userRole.Email</td>
 							<td>@userRole.PhoneNumber</td>
 							<td>@string.Join(", ", userRole.Roles)</td>
-							@if (user.Status)
+							@if (user.EmailConfirmed)
 							{
 								<td>
 									<div class="form-check form-switch">
@@ -143,7 +143,7 @@
 									</div>
 								</td>
 							}
-							@if (@user.Status)
+							@if (@user.EmailConfirmed)
 							{
 								<td><span class="badge bg-success">Aktif</span></td>
 							}

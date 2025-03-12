@@ -336,7 +336,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
             {
                 return Json(new { success = false, message = Messages.User_Not_Found_TR });
             }
-            user.Status = status;
+            user.EmailConfirmed = status;
             var result = await _userManager.UpdateAsync(user);
             if (result.Succeeded)
             {

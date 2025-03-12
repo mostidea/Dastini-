@@ -190,7 +190,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
         return Json(new { success = false, message = "E-posta adresiniz doğrulanmamış. Lütfen doğrulama işlemini tamamlayın." });
       }
 
-      if (!user.Status)
+      if (!user.EmailConfirmed)
       {
         return Json(new { success = false, message = Messages.Account_Not_Activated_TR });
       }
@@ -242,7 +242,6 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       }
       var user = new AppUser
       {
-        Status = false,
         UserName = model.Username,
         FullName = model.Name + " " + model.Surname,
         Email = model.Email,
@@ -299,12 +298,9 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       var result = await _userManager.ConfirmEmailAsync(user, token);
       if (result.Succeeded)
       {
-        user.Status = true;  // E-posta doğrulandıktan sonra kullanıcıyı aktif hale getir
         await _userManager.UpdateAsync(user);
-
         return View("ConfirmEmailSuccess"); // Onaylandı sayfasına yönlendir
       }
-
       var errors = string.Join(", ", result.Errors.Select(e => e.Description));
       return BadRequest($"E-posta doğrulama başarısız oldu: {errors}");
     }

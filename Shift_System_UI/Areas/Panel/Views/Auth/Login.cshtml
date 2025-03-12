@@ -4,78 +4,58 @@
 }
 
 <section class="section block-product-content">
+  <div class="container col-md-6 col-lg-4 py-4">
 
-	<div class="container col-md-4">
+    <center>
+      <h5>   @SharedResource.GetString("login", currentCulture.Name) </h5>
+    </center>
+    <hr />
 
-		<center>
+    <form id="loginForm" class="p-4 shadow rounded bg-white">
+      
+      <div class="mb-3">
+        <label for="username" class="form-label">@SharedResource.GetString("user", currentCulture.Name)</label>
+        <input type="text" class="form-control form-control-sm" id="username" value="superadmin_User">
+      </div>
 
-			<form class="my-3" action="https://mannatthemes.com/rizz/default/index.html">
-				<!-- Kullanıcı Adı -->
-				<div class="form-group row mb-3">
-					<label class="col-sm-3 col-form-label text-end" for="username">
-						@SharedResource.GetString("user", currentCulture.Name)
-					</label>
-					<div class="col-sm-9">
-						<input type="text" value="superadmin_User" class="form-control form-control-sm" id="username" placeholder="@SharedResource.GetString("enterusername", currentCulture.Name)">
-					</div>
-				</div>
+      <div class="mb-3">
+        <label for="password" class="form-label">@SharedResource.GetString("password", currentCulture.Name)</label>
+        <input type="password" class="form-control form-control-sm" id="password" value="De*1wrlCRo04Y@Ph==R?T">
+      </div>
 
-				<!-- Şifre -->
-				<div class="form-group row mb-3">
-					<label class="col-sm-3 col-form-label text-end" for="password">
-						@SharedResource.GetString("password", currentCulture.Name)
-					</label>
-					<div class="col-sm-9">
-						<input type="password" value="De*1wrlCRo04Y@Ph==R?T" class="form-control form-control-sm" id="password" placeholder="@SharedResource.GetString("enterpassword", currentCulture.Name)">
-					</div>
-				</div>
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="form-check form-switch form-switch-info">
+          <input class="form-check-input" disabled type="checkbox" id="customSwitchSuccess">
+          <label class="form-check-label" for="customSwitchSuccess">
+            @SharedResource.GetString("rememberme", currentCulture.Name)
+          </label>
+        </div>
 
-				<!-- Beni Hatırla & Şifremi Unuttum -->
-				<div class="form-group row mt-3">
-					<div class="col-sm-6">
-						<div class="form-check form-switch form-switch-info">
-							<input class="form-check-input" disabled type="checkbox" id="customSwitchSuccess">
-							<label class="form-check-label" for="customSwitchSuccess">
-								@SharedResource.GetString("rememberme", currentCulture.Name)
-							</label>
-						</div>
-					</div>
-					<div class="col-sm-6 text-end">
-						<a href="#" class="text-muted font-13">
-							<i class="dripicons-lock"></i> @SharedResource.GetString("forgotpassword", currentCulture.Name)
-						</a>
-					</div>
-				</div>
+        <a href="#" class="text-muted font-13">
+          <i class="dripicons-lock"></i> @SharedResource.GetString("forgotpassword", currentCulture.Name)
+        </a>
+      </div>
 
-				<!-- Giriş Yap Butonu -->
-				<div class="form-group row mb-0 justify-content-center">
-					<div class="col-5">
-						<div class="d-grid mt-3">
-							<a class="btn btn-brand-1-sm-sq mr-15 w-100" id="loginBtn">
-								@SharedResource.GetString("login", currentCulture.Name)
-							</a>
-						</div>
-					</div>
-				</div>
+      <div class="d-grid">
+        <button type="button" class="btn btn-brand-1-sm-sq" id="loginBtn">
+          @SharedResource.GetString("login", currentCulture.Name)
+        </button>
+      </div>
 
-				<!-- Yükleniyor Spinner -->
-				<div class="text-center mt-3">
-					<div class="demo-spinner" style="display:none;" id="spinnerlogin">
-						<div class="spinner-grow text-primary" role="status"></div>
-						<div class="spinner-grow text-secondary" role="status"></div>
-						<div class="spinner-grow text-success" role="status"></div>
-						<div class="spinner-grow text-danger" role="status"></div>
-						<div class="spinner-grow text-warning" role="status"></div>
-						<div class="spinner-grow text-info" role="status"></div>
-						<div class="spinner-grow text-muted" role="status"></div>
-						<div class="spinner-grow text-dark" role="status"></div>
-					</div>
-				</div>
-			</form>
-
-		</center>
-	</div>
-
+      <div class="text-center mt-3">
+        <div class="demo-spinner" style="display:none;" id="spinnerlogin">
+          <div class="spinner-grow text-primary" role="status"></div>
+          <div class="spinner-grow text-secondary" role="status"></div>
+          <div class="spinner-grow text-success" role="status"></div>
+          <div class="spinner-grow text-danger" role="status"></div>
+          <div class="spinner-grow text-warning" role="status"></div>
+          <div class="spinner-grow text-info" role="status"></div>
+          <div class="spinner-grow text-muted" role="status"></div>
+          <div class="spinner-grow text-dark" role="status"></div>
+        </div>
+      </div>
+    </form>
+  </div>
 </section>
 
 <script src="~/rizztheme/assets/js/jquery-3.7.1.min.js"></script>

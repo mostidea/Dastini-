@@ -38,7 +38,7 @@
 							<td>@userRole.FullName</td>
 							<td>@userRole.Email</td>
 							<td>@userRole.PhoneNumber</td>
-							@if (user.Status)
+							@if (user.EmailConfirmed)
 							{
 								<td>
 									<div class="form-check form-switch">
@@ -54,7 +54,7 @@
 									</div>
 								</td>
 							}
-							@if (@user.Status)
+							@if (@user.EmailConfirmed)
 							{
 								<td><span class="badge bg-success">Aktif</span></td>
 							}
