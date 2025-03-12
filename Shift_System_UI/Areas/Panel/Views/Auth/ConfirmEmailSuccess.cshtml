@@ -1,0 +1,16 @@
+﻿@{
+	Layout = "~/Views/Shared/_Layout.cshtml";
+	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
+}
+
+
+<br />
+<br />
+<div class="container text-center col-md-4">
+	<h5>E-posta adresiniz başarıyla doğrulandı!</h5>
+	<p>Artık giriş yapabilirsiniz.</p>
+	<br />
+	<br /><br />
+
+	<a href="/Panel/Account/Login/" class="btn btn-brand-1-sm-sq mr-15 w-100">	@SharedResource.GetString("login", currentCulture.Name)	</a>
+</div>

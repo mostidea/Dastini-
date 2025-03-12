@@ -1,2 +1,75 @@
-﻿
+﻿@{
+	Layout = "~/Views/Shared/_Layout.cshtml";
+	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
+}
 
+<section class="section block-product-content">
+	<div class="container col-md-6">
+		<center>
+			<form class="my-3" id="registerForm">
+				<div class="form-group row mb-3">
+					<label class="col-sm-3 col-form-label text-end">Kullanıcı Adı</label>
+					<div class="col-sm-9">
+						<input type="text" class="form-control form-control-sm" id="username" placeholder="Kullanıcı Adınızı Giriniz">
+					</div>
+				</div>
+
+				<div class="form-group row mb-3">
+					<label class="col-sm-3 col-form-label text-end">Adınız</label>
+					<div class="col-sm-9">
+						<input type="text" class="form-control form-control-sm" id="name" placeholder="Adınızı Giriniz">
+					</div>
+				</div>
+
+				<div class="form-group row mb-3">
+					<label class="col-sm-3 col-form-label text-end">Soyadınız</label>
+					<div class="col-sm-9">
+						<input type="text" class="form-control form-control-sm" id="surname" placeholder="Soyadınızı Giriniz">
+					</div>
+				</div>
+
+				<div class="form-group row mb-3">
+					<label class="col-sm-3 col-form-label text-end">E-Posta</label>
+					<div class="col-sm-9">
+						<input type="email" class="form-control form-control-sm" id="email" placeholder="E-Posta Adresinizi Giriniz">
+					</div>
+				</div>
+
+				<div class="form-group row mb-3">
+					<label class="col-sm-3 col-form-label text-end">Telefon Numarası</label>
+					<div class="col-sm-9">
+						<input type="text" class="form-control form-control-sm" id="phoneNumber" placeholder="Telefon Numaranızı Giriniz">
+					</div>
+				</div>
+
+				<div class="form-group row mb-3">
+					<label class="col-sm-3 col-form-label text-end">Şifre</label>
+					<div class="col-sm-9">
+						<input type="password" class="form-control form-control-sm" id="password" placeholder="Şifrenizi Giriniz">
+					</div>
+				</div>
+
+				<div class="form-group row mb-0 justify-content-center">
+					<div class="col-5">
+						<div class="d-grid mt-3">
+							<button type="button" class="btn btn-brand-1-sm-sq w-100" id="registerBtn">Kayıt Ol</button>
+						</div>
+					</div>
+				</div>
+
+				<div class="text-center mt-3">
+					<div class="demo-spinner" style="display:none;" id="spinnerregister">
+						<div class="spinner-grow text-primary" role="status"></div>
+						<div class="spinner-grow text-secondary" role="status"></div>
+						<div class="spinner-grow text-success" role="status"></div>
+					</div>
+				</div>
+			</form>
+		</center>
+	</div>
+</section>
+
+
+@section Scripts {
+			<script src="~/js/auth/register.js"></script>
+}

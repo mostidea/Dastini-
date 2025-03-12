@@ -184,6 +184,12 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       {
         return Json(new { success = false, message = Messages.User_Not_Found_TR });
       }
+
+      if (!user.EmailConfirmed)
+      {
+        return Json(new { success = false, message = "E-posta adresiniz doğrulanmamış. Lütfen doğrulama işlemini tamamlayın." });
+      }
+
       if (!user.Status)
       {
         return Json(new { success = false, message = Messages.Account_Not_Activated_TR });
@@ -206,6 +212,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     }
 
     [HttpGet]
+    [AllowAnonymous]
     public IActionResult Register()
     {
       return View();
@@ -245,12 +252,61 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       var result = await _userManager.CreateAsync(user, model.Password);
       if (result.Succeeded)
       {
-        // Başarılı kayıt sonrası giriş yapma
-        //await _signInManager.SignInAsync(user, isPersistent: false);
-        return Json(new { success = true, message = Messages.User_Created_Successfully_TR });
+        var token = await _userManager.GenerateEmailConfirmationTokenAsync(user);
+        var callbackUrl = Url.Action("ConfirmEmail", "Auth", new { userId = user.Id, token }, protocol: HttpContext.Request.Scheme);
+
+        await SendConfirmationEmail(user.Email, callbackUrl);
+        return Json(new { success = true, message = Messages.User_Created_Successfully_TR + " Lütfen e-postanıza gönderilen bağlantı ile hesabınızı doğrulayın! Spam (Gereksiz) klasörünü kontrol ediniz!" });
       }
       var errors = string.Join(", ", result.Errors.Select(e => e.Description));
       return Json(new { success = false, message = $"Kayıt işlemi başarısız: {errors}" });
+    }
+
+    private async Task SendConfirmationEmail(string email, string callbackUrl)
+    {
+      var smtpSettings = _Configuration.GetSection("SmtpSettings").Get<SmtpSettings>();
+
+      var mailMessage = new MailMessage
+      {
+        From = new MailAddress(smtpSettings.SenderEmail, smtpSettings.SenderName),
+        Subject = "E-posta Doğrulama",
+        Body = $"<p>Lütfen e-posta adresinizi doğrulamak için aşağıdaki bağlantıya tıklayın:</p> <a href='{callbackUrl}'>E-posta Doğrula</a>",
+        IsBodyHtml = true
+      };
+
+      mailMessage.To.Add(email);
+
+      using var client = new SmtpClient(smtpSettings.Server, smtpSettings.Port)
+      {
+        Credentials = new NetworkCredential(smtpSettings.Username, smtpSettings.Password),
+        EnableSsl = smtpSettings.EnableSsl
+      };
+
+      await client.SendMailAsync(mailMessage);
+    }
+
+    [HttpGet]
+    [AllowAnonymous]
+    public async Task<IActionResult> ConfirmEmail(string userId, string token)
+    {
+      if (string.IsNullOrEmpty(userId) || string.IsNullOrEmpty(token))
+        return BadRequest("Geçersiz istek.");
+
+      var user = await _userManager.FindByIdAsync(userId);
+      if (user == null)
+        return BadRequest("Kullanıcı bulunamadı.");
+
+      var result = await _userManager.ConfirmEmailAsync(user, token);
+      if (result.Succeeded)
+      {
+        user.Status = true;  // E-posta doğrulandıktan sonra kullanıcıyı aktif hale getir
+        await _userManager.UpdateAsync(user);
+
+        return View("ConfirmEmailSuccess"); // Onaylandı sayfasına yönlendir
+      }
+
+      var errors = string.Join(", ", result.Errors.Select(e => e.Description));
+      return BadRequest($"E-posta doğrulama başarısız oldu: {errors}");
     }
 
     [HttpPost]
