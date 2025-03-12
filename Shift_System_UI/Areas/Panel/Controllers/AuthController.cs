@@ -82,25 +82,21 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       return Json(new { success = true, data = userInfo });
     }
 
+
+
+
+
     [HttpPost]
     public async Task<JsonResult> UpdateUserInfo(string firstName, string lastName, string email, string phoneNumber)
     {
       var user = await _userManager.GetUserAsync(User);
-      if (user == null)
-      {
-        return Json(new { success = false, message = Messages.User_Not_Found_TR });
-      }
-      user.FullName = $"{firstName} {lastName}";
-      user.Email = email;
-      user.PhoneNumber = phoneNumber;
-      var result = await _userManager.UpdateAsync(user);
-      if (result.Succeeded)
-      {
-        return Json(new { success = true, message = Messages.User_Update_Success_TR });
-      }
-      var errors = string.Join(", ", result.Errors.Select(e => e.Description));
-      return Json(new { success = false, message = $"Güncelleme işlemi başarısız: {errors}" });
+      return await _AuthenticationService.UpdateUserInfo(user.Id, firstName, lastName, email, phoneNumber);
     }
+
+
+
+
+
 
     [HttpPost]
     public async Task<JsonResult> UploadUserPicture(IFormFile file)

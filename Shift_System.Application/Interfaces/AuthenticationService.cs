@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Shift_System.Application.DTOs.Email;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
@@ -181,6 +182,73 @@ namespace Shift_System.Application.Interfaces
       {
         return new JsonResult(new { success = false, message = $"E-posta gönderilemedi: {ex.Message}" });
       }
+    }
+
+    public async Task<JsonResult> UpdateUserInfo(string userId, string firstName, string lastName, string email, string phoneNumber)
+    {
+      var user = await _UserManager.FindByIdAsync(userId);
+      if (user == null)
+      {
+        return new JsonResult(new { success = false, message = Messages.User_Not_Found_TR });
+      }
+      bool isEmailChanged = !string.Equals(user.Email, email, StringComparison.OrdinalIgnoreCase);
+      if (isEmailChanged)
+      {
+        var emailExists = await _UserManager.Users.AnyAsync(u => u.Email == email && u.Id != userId);
+        if (emailExists)
+        {
+          return new JsonResult(new { success = false, message = Messages.Email_Already_Exists_TR });
+        }
+      }
+      bool isPhoneChanged = !string.Equals(user.PhoneNumber, phoneNumber, StringComparison.OrdinalIgnoreCase);
+      if (isPhoneChanged)
+      {
+        var phoneExists = await _UserManager.Users.AnyAsync(u => u.PhoneNumber == phoneNumber && u.Id != userId);
+        if (phoneExists)
+        {
+          return new JsonResult(new { success = false, message = Messages.Phone_Already_Exists_TR });
+        }
+      }
+      user.FullName = $"{firstName} {lastName}";
+      user.PhoneNumber = phoneNumber;
+      if (isEmailChanged)
+      {
+        user.Email = email;
+        user.EmailConfirmed = false;
+        var token = await _UserManager.GenerateEmailConfirmationTokenAsync(user);
+        var request = _HttpContextAccessor.HttpContext.Request;
+        var baseUrl = $"{request.Scheme}://{request.Host}";
+        var callbackUrl = $"{baseUrl}/Panel/Auth/ConfirmEmail?userId={user.Id}&token={Uri.EscapeDataString(token)}";
+        var emailRequest = new EmailRequestDto
+        {
+          To = user.Email,
+          Subject = "📧 Yeni E-Posta Adresi Doğrulama",
+          Body = $@"
+            <div style='font-family: Arial, sans-serif;'>
+                <h2>E-Posta Güncelleme İşlemi</h2>
+                <p>Merhaba {user.FullName},</p>
+                <p>Yeni e-posta adresinizi doğrulamak için aşağıdaki bağlantıya tıklayın:</p>
+                <p style='font-size:18px; font-weight:bold;'>
+                    <a href='{callbackUrl}' style='text-decoration:none; color:#007bff;'>🔗 E-Postayı Doğrula</a>
+                </p>
+                <br/>
+                <p style='color:red;'>⚠️ Bu bağlantı 15 dakika boyunca geçerlidir.</p>
+            </div>"
+        };
+        await _EmailService.SendAsync(emailRequest);
+      }
+      var result = await _UserManager.UpdateAsync(user);
+      if (result.Succeeded)
+      {
+        string successMessage = Messages.User_Update_Success_TR;
+        if (isEmailChanged)
+        {
+          successMessage += " Yeni e-posta adresinizi doğrulamanız gerekiyor!";
+        }
+        return new JsonResult(new { success = true, message = successMessage });
+      }
+      var errors = string.Join(", ", result.Errors.Select(e => e.Description));
+      return new JsonResult(new { success = false, message = $"Güncelleme işlemi başarısız: {errors}" });
     }
 
   }

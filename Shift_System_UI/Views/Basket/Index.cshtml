@@ -9,9 +9,9 @@
 }
 
 <!-- Sepet alanı, data-* ile çeviri verilerini tutuyor -->
-<div id="basket-container"
-		 data-basket-empty="@SharedResource.GetString("basketempty", currentCulture.Name)"
-		 data-delete="@SharedResource.GetString("delete", currentCulture.Name)"
+<div id="basket-container">
+	data-basket-empty="@SharedResource.GetString("basketempty", currentCulture.Name)"
+	data-delete="@SharedResource.GetString("delete", currentCulture.Name)"
 </div>
 
 <br />
@@ -76,96 +76,96 @@
 
 							@if (User.Identity.IsAuthenticated)
 							{
-									<select class="form-control" id="selectedAddress">
-										<option value=""> @SharedResource.GetString("selectaddress", currentCulture.Name) </option>
+								<select class="form-control" id="selectedAddress">
+									<option value=""> @SharedResource.GetString("selectaddress", currentCulture.Name) </option>
 									@foreach (var address in ViewBag.UserAddresses as List<Address>)
 									{
-												<option value="@address.Id">
+										<option value="@address.Id">
 											@address.AddressLine1, @address.District.Name / @address.City.Name
-												</option>
+										</option>
 									}
-									</select>
+								</select>
 							}
 							else
 							{
-									<small class="d-block text-center mb-2">  @SharedResource.GetString("loginneedforaddress", currentCulture.Name)  </small>
+								<small class="d-block text-center mb-2">  @SharedResource.GetString("loginneedforaddress", currentCulture.Name)  </small>
 
-									<div class="row">
-										<div class="col-md-6">
-											<div class="form-group mb-2">
-												<label for="firstName">  @SharedResource.GetString("name", currentCulture.Name) </label>
-												<input type="text" class="form-control" id="firstName">
-											</div>
-										</div>
-										<div class="col-md-6">
-											<div class="form-group mb-2">
-												<label for="lastName">  @SharedResource.GetString("surname", currentCulture.Name) </label>
-												<input type="text" class="form-control" id="lastName">
-											</div>
+								<div class="row">
+									<div class="col-md-6">
+										<div class="form-group mb-2">
+											<label for="firstName">  @SharedResource.GetString("name", currentCulture.Name) </label>
+											<input type="text" class="form-control" id="firstName">
 										</div>
 									</div>
-
-									<div class="row">
-										<div class="col-md-6">
-											<div class="form-group mb-2">
-												<label for="email">  @SharedResource.GetString("email", currentCulture.Name) </label>
-												<input type="email" class="form-control" id="email">
-											</div>
-										</div>
-										<div class="col-md-6">
-											<div class="form-group mb-2">
-												<label for="phone"> @SharedResource.GetString("phone", currentCulture.Name)</label>
-												<input type="tel" class="form-control" id="phone">
-											</div>
+									<div class="col-md-6">
+										<div class="form-group mb-2">
+											<label for="lastName">  @SharedResource.GetString("surname", currentCulture.Name) </label>
+											<input type="text" class="form-control" id="lastName">
 										</div>
 									</div>
+								</div>
 
-									<!-- İl, İlçe, Mahalle - 3 Sütun Halinde -->
-									<div class="row">
-										<div class="col-md-4">
-											<div class="form-group mb-2">
-												<label for="city"> @SharedResource.GetString("city", currentCulture.Name)</label>
-												<select class="form-control" id="city">
-													<option value="">  @SharedResource.GetString("selectcity", currentCulture.Name) </option>
+								<div class="row">
+									<div class="col-md-6">
+										<div class="form-group mb-2">
+											<label for="email">  @SharedResource.GetString("email", currentCulture.Name) </label>
+											<input type="email" class="form-control" id="email">
+										</div>
+									</div>
+									<div class="col-md-6">
+										<div class="form-group mb-2">
+											<label for="phone"> @SharedResource.GetString("phone", currentCulture.Name)</label>
+											<input type="tel" class="form-control" id="phone">
+										</div>
+									</div>
+								</div>
+
+								<!-- İl, İlçe, Mahalle - 3 Sütun Halinde -->
+								<div class="row">
+									<div class="col-md-4">
+										<div class="form-group mb-2">
+											<label for="city"> @SharedResource.GetString("city", currentCulture.Name)</label>
+											<select class="form-control" id="city">
+												<option value="">  @SharedResource.GetString("selectcity", currentCulture.Name) </option>
 												@foreach (var city in ViewBag.CityList as List<City>)
 												{
-															<option value="@city.Id">@city.Name</option>
+													<option value="@city.Id">@city.Name</option>
 												}
-												</select>
-											</div>
-										</div>
-										<div class="col-md-4">
-											<div class="form-group mb-2">
-												<label for="district">  @SharedResource.GetString("district", currentCulture.Name)  </label>
-												<select class="form-control" id="district">
-													<option value="">  @SharedResource.GetString("selectcityfirst", currentCulture.Name)  </option>
-												</select>
-											</div>
-										</div>
-										<div class="col-md-4">
-											<div class="form-group mb-2">
-												<label for="neighbourhood"> @SharedResource.GetString("neighbourhood", currentCulture.Name)  </label>
-												<select class="form-control" id="neighbourhood">
-													<option value=""> @SharedResource.GetString("selectdistrictfirst", currentCulture.Name)  </option>
-												</select>
-											</div>
+											</select>
 										</div>
 									</div>
+									<div class="col-md-4">
+										<div class="form-group mb-2">
+											<label for="district">  @SharedResource.GetString("district", currentCulture.Name)  </label>
+											<select class="form-control" id="district">
+												<option value="">  @SharedResource.GetString("selectcityfirst", currentCulture.Name)  </option>
+											</select>
+										</div>
+									</div>
+									<div class="col-md-4">
+										<div class="form-group mb-2">
+											<label for="neighbourhood"> @SharedResource.GetString("neighbourhood", currentCulture.Name)  </label>
+											<select class="form-control" id="neighbourhood">
+												<option value=""> @SharedResource.GetString("selectdistrictfirst", currentCulture.Name)  </option>
+											</select>
+										</div>
+									</div>
+								</div>
 
-									<div class="row">
-										<div class="col-md-6">
-											<div class="form-group mb-2">
-												<label for="postalCode"> @SharedResource.GetString("postalcode", currentCulture.Name)  </label>
-												<input type="text" class="form-control" id="postalCode">
-											</div>
-										</div>
-										<div class="col-md-6">
-											<div class="form-group mb-2">
-												<label for="addressLine1"> @SharedResource.GetString("addressdetail", currentCulture.Name)   </label>
-													<input type="text" class="form-control" id="addressLine1" placeholder="@SharedResource.GetString("streetandbuildingno", currentCulture.Name) ">
-											</div>
+								<div class="row">
+									<div class="col-md-6">
+										<div class="form-group mb-2">
+											<label for="postalCode"> @SharedResource.GetString("postalcode", currentCulture.Name)  </label>
+											<input type="number" class="form-control" id="postalCode" required />
 										</div>
 									</div>
+									<div class="col-md-6">
+										<div class="form-group mb-2">
+											<label for="addressLine1"> @SharedResource.GetString("addressdetail", currentCulture.Name)   </label>
+											<input type="text" class="form-control" id="addressLine1" placeholder="@SharedResource.GetString("streetandbuildingno", currentCulture.Name) ">
+										</div>
+									</div>
+								</div>
 							}
 						</div>
 
@@ -190,5 +190,5 @@
 </section>
 
 @section Scripts {
-		<script src="~/jsMarket/basket/index.js"></script>
+	<script src="~/jsMarket/basket/index.js"></script>
 }
