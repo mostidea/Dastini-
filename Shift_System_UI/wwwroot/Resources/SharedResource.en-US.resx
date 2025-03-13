@@ -651,4 +651,13 @@
   <data name="bannerandsliders" xml:space="preserve">
     <value>Banner and Sliders</value>
   </data>
+  <data name="newpassword" xml:space="preserve">
+    <value>New Password</value>
+  </data>
+  <data name="confirmpassword" xml:space="preserve">
+    <value>Confirm Password</value>
+  </data>
+  <data name="oldpassword" xml:space="preserve">
+    <value>Old Password</value>
+  </data>
 </root>

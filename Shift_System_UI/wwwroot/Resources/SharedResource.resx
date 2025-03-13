@@ -652,4 +652,13 @@
   <data name="bannerandsliders" xml:space="preserve">
     <value>Banner ve Sliderlar</value>
   </data>
+  <data name="newpassword" xml:space="preserve">
+    <value>Yeni Şifre</value>
+  </data>
+  <data name="confirmpassword" xml:space="preserve">
+    <value>Şifre Onay</value>
+  </data>
+  <data name="oldpassword" xml:space="preserve">
+    <value>Eski Şifre</value>
+  </data>
 </root>
