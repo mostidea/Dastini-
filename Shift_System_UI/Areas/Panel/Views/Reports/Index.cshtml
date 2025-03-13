@@ -1,22 +1,28 @@
-﻿
+﻿@{
+	// Kullanıcının seçtiği dili al (RequestCulture'dan çekiyoruz)
+	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
+}
+
+
 <div class="card shadow-lg rounded-4">
 	<div class="card-header d-flex justify-content-between align-items-center">
-		<h4 class="card-title mb-0">
-			<i class="fas fa-store"></i> Mağaza Anasayfa
-		</h4>
+		<h5 class="card-title mb-0">
+			<i style="font-size:large" class="las la-boxes"></i>  @SharedResource.GetString("reports", currentCulture.Name)
+		</h5>
 	</div>
+
 	<div class="card-body">
 		<div class="row">
 
 			<div class="col-lg-6 mb-4">
 				<a href="/Panel/Reports/Orders/" class="btn w-100 btn-info btn-lg py-4" style="font-size: 1.1rem;">
-					<i class="fas fa-box-open fa-2x"></i> Ana Merkez Stok Sipariş Raporları
+					<i class="fas fa-box-open fa-2x"></i>   @SharedResource.GetString("headquartersorders", currentCulture.Name)
 				</a>
 			</div>
 
 			<div class="col-lg-6 mb-4">
 				<a href="/Panel/Reports/CustomerOrders/" class="btn w-100 btn-secondary btn-lg py-4" style="font-size: 1.1rem;">
-					<i class="fas fa-user fa-2x"></i> Müşteri Sipariş Raporları
+					<i class="fas fa-user fa-2x"></i> @SharedResource.GetString("customerorders", currentCulture.Name)
 				</a>
 			</div>
 
