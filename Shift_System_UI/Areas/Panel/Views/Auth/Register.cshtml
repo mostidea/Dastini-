@@ -4,61 +4,86 @@
 }
 
 <section class="section block-product-content">
-  <div class="container col-md-6 col-lg-4 py-4">
+	<div class="container col-md-6 col-lg-4 py-4">
 
-    <center>
-      <h5>   @SharedResource.GetString("register", currentCulture.Name) </h5>
-    </center>
-    <hr />
+		<center>
+			<h5>   @SharedResource.GetString("register", currentCulture.Name) </h5>
+		</center>
+		<hr />
 
-    <form id="registerForm" class="p-4 shadow rounded bg-white">
-      <div class="mb-3">
-        <label class="form-label">@SharedResource.GetString("user", currentCulture.Name)</label>
-        <input type="text" class="form-control form-control-sm" id="username">
-      </div>
+		<form id="registerForm" class="p-4 shadow rounded bg-white">
+			<div class="mb-3">
+				<label class="form-label">@SharedResource.GetString("user", currentCulture.Name)</label>
+				<input type="text" class="form-control form-control-sm" id="username">
+			</div>
 
-      <div class="mb-3">
-        <label class="form-label">@SharedResource.GetString("name", currentCulture.Name)</label>
-        <input type="text" class="form-control form-control-sm" id="name">
-      </div>
+			<div class="mb-3">
+				<label class="form-label">@SharedResource.GetString("name", currentCulture.Name)</label>
+				<input type="text" class="form-control form-control-sm" id="name">
+			</div>
 
-      <div class="mb-3">
-        <label class="form-label">@SharedResource.GetString("surname", currentCulture.Name)</label>
-        <input type="text" class="form-control form-control-sm" id="surname">
-      </div>
+			<div class="mb-3">
+				<label class="form-label">@SharedResource.GetString("surname", currentCulture.Name)</label>
+				<input type="text" class="form-control form-control-sm" id="surname">
+			</div>
 
-      <div class="mb-3">
-        <label class="form-label">@SharedResource.GetString("email", currentCulture.Name)</label>
-        <input type="email" class="form-control form-control-sm" id="email">
-      </div>
+			<div class="mb-3">
+				<label class="form-label">@SharedResource.GetString("email", currentCulture.Name)</label>
+				<input type="email" class="form-control form-control-sm" id="email">
+			</div>
 
-      <div class="mb-3">
-        <label class="form-label">@SharedResource.GetString("phone", currentCulture.Name)</label>
-        <input type="text" class="form-control form-control-sm" id="phoneNumber">
-      </div>
+			<div class="mb-3">
+				<label class="form-label">@SharedResource.GetString("phone", currentCulture.Name)</label>
+				<input type="text" class="form-control form-control-sm" id="phoneNumber">
+			</div>
 
-      <div class="mb-3">
-        <label class="form-label">@SharedResource.GetString("password", currentCulture.Name)</label>
-        <input type="password" class="form-control form-control-sm" id="password">
-      </div>
+			<div class="mb-3">
+				<label class="form-label">@SharedResource.GetString("password", currentCulture.Name)</label>
+				<input type="password" class="form-control form-control-sm" id="password">
+			</div>
 
-      <div class="d-grid">
-        <button type="button" class="btn btn-brand-1-sm-sq mt-3" id="registerBtn">
-          @SharedResource.GetString("register", currentCulture.Name)
-        </button>
-      </div>
+			<!-- Gizlilik Sözleşmesi Onay Kutusu -->
+			<div class="mb-3 form-check">
+				<input type="checkbox" class="form-check-input" id="privacyCheck">
+				<label class="form-check-label" style="font-size:medium" for="privacyCheck">
+					Gizlilik ve Kullanım Şartlarını kabul ediyorum.
+					<a href="#" style="color:blue" class="link" data-bs-toggle="modal" data-bs-target="#privacyModal">Oku</a>
+				</label>
+			</div>
 
-      <div class="text-center mt-3">
-        <div class="demo-spinner" style="display:none;" id="spinnerregister">
-          <div class="spinner-grow text-primary" role="status"></div>
-          <div class="spinner-grow text-secondary" role="status"></div>
-          <div class="spinner-grow text-success" role="status"></div>
-        </div>
-      </div>
-    </form>
-  </div>
+			<div class="d-grid">
+				<button type="button" class="btn btn-brand-1-sm-sq mt-3" id="registerBtn">
+					@SharedResource.GetString("register", currentCulture.Name)
+				</button>
+			</div>
+
+			<div class="text-center mt-3">
+				<div class="demo-spinner" style="display:none;" id="spinnerregister">
+					<div class="spinner-grow text-primary" role="status"></div>
+					<div class="spinner-grow text-secondary" role="status"></div>
+					<div class="spinner-grow text-success" role="status"></div>
+				</div>
+			</div>
+		</form>
+	</div>
 </section>
 
+<div class="modal fade" id="privacyModal" tabindex="-1" aria-labelledby="privacyModalLabel" aria-hidden="true">
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="privacyModalLabel">Gizlilik ve Kullanım Şartları</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+			</div>
+			<div class="modal-body">
+				@Html.Raw(ViewBag.PrivacyText)
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-brand-1-sm-sq mt-3" data-bs-dismiss="modal">Kapat</button>
+			</div>
+		</div>
+	</div>
+</div>
 
 @section Scripts {
 	<script src="~/js/auth/register.js"></script>

@@ -196,7 +196,9 @@ IConfiguration configuration, IWebHostEnvironment env, ISmsService smsService, I
       var defaultSettings = new List<WebSiteSetting>
     {
         new WebSiteSetting { Name = "Logo" },
-        new WebSiteSetting { Name = "Başlık", }
+        new WebSiteSetting { Name = "Başlık"}, 
+        new WebSiteSetting { Name = "MağazaSözleşme", },
+        new WebSiteSetting { Name = "MarketSözleşme", }
     };
       foreach (var setting in defaultSettings)
       {

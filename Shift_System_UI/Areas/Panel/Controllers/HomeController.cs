@@ -124,11 +124,10 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     [HttpGet]
     public async Task<IActionResult> GetCities()
     {
-      using (var connection = DapperContext.CreateConnection()) // Dapper kullanımı
+      using (var connection = DapperContext.CreateConnection())
       {
         string sql = "SELECT Id, Name FROM Cities";
         var citiesList = await connection.QueryAsync<City>(sql);
-
         return Json(citiesList);
       }
     }
@@ -136,6 +135,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     [HttpGet]
     public IActionResult Privacy()
     {
+      ViewBag.PrivacyText = _UnitOfWork.Repository<WebSiteSetting>().Entities.FirstAsync(x => x.Name == "MağazaSözleşme").Result.Value;
       return View();
     }
 

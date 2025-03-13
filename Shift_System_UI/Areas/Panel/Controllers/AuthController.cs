@@ -6,9 +6,11 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
 using Shift_System.Application.DTOs.Email;
 using Shift_System.Application.Interfaces;
+using Shift_System.Application.Repositories;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Shared.Helpers;
@@ -24,8 +26,9 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     private readonly IHttpContextAccessor _httpContextAccessor;
     private readonly IConfiguration _Configuration;
     private readonly AuthenticationService _AuthenticationService;
+    private readonly IUnitOfWork _UnitOfWork;
 
-    public AuthController(SignInManager<AppUser> signInManager, IHttpClientFactory httpClientFactory, IHttpContextAccessor httpContextAccessor, UserManager<AppUser> userManager, IConfiguration configuration, AuthenticationService authenticationService)
+    public AuthController(SignInManager<AppUser> signInManager, IHttpClientFactory httpClientFactory, IHttpContextAccessor httpContextAccessor, UserManager<AppUser> userManager, IConfiguration configuration, AuthenticationService authenticationService, IUnitOfWork unitOfWork)
     {
       _signInManager = signInManager;
       _httpClient = httpClientFactory.CreateClient("ApiClient");
@@ -33,6 +36,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       _userManager = userManager;
       _Configuration = configuration;
       _AuthenticationService = authenticationService;
+      _UnitOfWork = unitOfWork;
     }
 
     [HttpPost]
@@ -168,7 +172,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     [Route("/Panel/Account/Login/")]
     public IActionResult Login()
     {
-      //string returnUrl = null
+           //string returnUrl = null
       //if (!string.IsNullOrEmpty(returnUrl) && returnUrl.Length > 2000)
       //{ return RedirectToAction("Index", "Home"); //}
       //ViewData["ReturnUrl"] = returnUrl;
@@ -185,6 +189,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     [AllowAnonymous]
     public IActionResult Register()
     {
+      ViewBag.PrivacyText = _UnitOfWork.Repository<WebSiteSetting>().Entities.FirstAsync(x => x.Name == "MarketSözleşme").Result.Value;
       return View();
     }
     [HttpPost]
