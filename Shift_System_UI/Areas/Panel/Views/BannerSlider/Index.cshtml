@@ -46,7 +46,7 @@
 		<div class="row g-3 align-items-center mb-4">
 			<div class="col-md-5 d-flex align-items-center">
 				<button class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#addBannerModal">
-					<i class="fas fa-plus-circle"></i> @SharedResource.GetString("addbanner", currentCulture.Name)
+					<i class="fas fa-plus"></i> @SharedResource.GetString("addbanner", currentCulture.Name)
 				</button>
 			</div>
 		</div>
@@ -55,7 +55,7 @@
 		<div class="row">
 			@foreach (var item in Model)
 			{
-					<div class="col-md-4">
+					<div class="col-md-3">
 						<div class="card card-post card-round">
 							<img width="55" height="310" class="card-img-top" src="~/Uploads/BannersSliders/@item.ImageUrl"
 									 alt="Card image cap" />

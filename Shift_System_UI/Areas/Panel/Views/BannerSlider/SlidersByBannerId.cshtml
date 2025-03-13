@@ -11,13 +11,13 @@
 	<div class="card-body">
 
 		<div class="card-sub">
-			<img width="200" height="200" src="~/Uploads/BannersSliders/@ViewBag.FindBanner.ImageUrl" />
+			<img width="350" height="350" src="~/Uploads/BannersSliders/@ViewBag.FindBanner.ImageUrl" />
 		</div>
 		<br />
 		<div class="row g-3 align-items-center mb-4">
 			<div class="col-md-5 d-flex align-items-center">
 				<button class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#addSliderModal">
-					<i class="fas fa-plus-circle"></i> @SharedResource.GetString("addslider", currentCulture.Name)
+					<i class="fas fa-plus"></i> @SharedResource.GetString("addslider", currentCulture.Name)
 				</button>
 			</div>
 		</div>
@@ -103,7 +103,7 @@
 					<input type="hidden" name="BannerId" value="@ViewBag.BannerId">
 					<div class="text-center">
 						<button type="submit" class="btn btn-sm btn-info">
-							<i class="fas fa-plus-circle"></i> @SharedResource.GetString("add", currentCulture.Name)
+							<i class="fas fa-plus"></i> @SharedResource.GetString("add", currentCulture.Name)
 						</button>
 					</div>
 				</form>
