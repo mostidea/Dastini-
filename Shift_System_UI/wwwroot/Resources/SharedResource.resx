@@ -634,4 +634,19 @@
   <data name="change" xml:space="preserve">
     <value>Değiştir</value>
   </data>
+  <data name="changepassword" xml:space="preserve">
+    <value>Şifre Değiştir</value>
+  </data>
+  <data name="storecity" xml:space="preserve">
+    <value>Mağaza Şehir</value>
+  </data>
+  <data name="mystore" xml:space="preserve">
+    <value>Mağazam</value>
+  </data>
+  <data name="storephone" xml:space="preserve">
+    <value>Mağaza Telefon</value>
+  </data>
+  <data name="mustsendmail" xml:space="preserve">
+    <value>Bilgilerinizde değişiklik yapmak için admine mail atmanız gerekmektedir</value>
+  </data>
 </root>

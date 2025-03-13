@@ -15,7 +15,7 @@
 	<div class="modal-dialog modal-sm modal-dialog-centered">
 		<div class="modal-content">
 			<div class="modal-header">
-				<h5 class="modal-title" id="qrCodeModalLabel"> QR / Barkod </h5>
+				<h5 class="modal-title" id="qrCodeModalLabel"> QR / @SharedResource.GetString("barcode", currentCulture.Name) </h5>
 				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
 			</div>
 			<div class="modal-body text-center">
@@ -57,7 +57,7 @@
 															ProductImageId = image.Id
 														})"
 																	onclick="deleteImage(this)">
-														<i class="fas fa-trash"></i>
+														<i class="fas fa-times"></i>
 													</button>
 													<button type="button" class="btn btn-sm btn-outline-info"
 																	data-url="@Url.Action("SetShowCaseCommand", "Products", new { ProductImageId = image.Id })"
@@ -99,7 +99,7 @@
 					<div class="col-md-6">
 
 						<div class="row mb-3">
-							<div class="col-md-3 d-flex align-items-center">Alt Kategori:</div>
+							<div class="col-md-3 d-flex align-items-center"> @SharedResource.GetString("subcategory", currentCulture.Name) </div>
 							<div class="col-md-3">
 								<select class="form-select form-select-sm" id="productSubCategory" name="SubCategoryId" required>
 									@foreach (var subCategory in ViewBag.SubCategoryList)

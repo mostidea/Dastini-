@@ -1,8 +1,13 @@
 ﻿@model Store
 
+@{
+	// Kullanıcının seçtiği dili al (RequestCulture'dan çekiyoruz)
+	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
+}
+
 <div class="card shadow-lg rounded-4">
 	<div class="card-header   d-flex justify-content-between align-items-center">
-		<h5 class="card-title mb-0"> <i style="font-size:large" class="las la-user"></i> Profilim </h5>
+		<h5 class="card-title mb-0"> <i style="font-size:large" class="las la-user"></i> @SharedResource.GetString("myprofile", currentCulture.Name) </h5>
 	</div>
 
 	<div class="card-body">
@@ -15,20 +20,20 @@
 					<input type="file" name="file" required class="form-control form-control-sm" id="fileInput" accept="image/png, image/jpeg, image/jpg, image/gif, image/webp" />
 					<div class="mt-2">
 						<button type="submit" class="btn btn-sm btn-info">
-							<i class="fas fa-image"></i> Değiştir
+							<i class="fas fa-image"></i> @SharedResource.GetString("change", currentCulture.Name)
 						</button>
 						<button type="button" id="deletePicture" class="btn btn-sm btn-danger" disabled>
-							<i class="fas fa-trash"></i> Kaldır
+							<i class="fas fa-times"></i> @SharedResource.GetString("delete", currentCulture.Name)
 						</button>
 					</div>
 				</form>
 				<hr class="my-4">
 				<div class="form-check form-switch d-flex flex-column mb-3">
 					<a href="/Panel/Home/ChangePassword/" class="btn btn-sm btn-info">
-						<i class="fas fa-key"></i> Şifre Değiştir
+						<i class="fas fa-key"></i> @SharedResource.GetString("changepassword", currentCulture.Name)
 					</a> <br />
 					<button type="button" class="btn btn-link btn-sm w-100">
-						<i class="fas fa-link"></i> Şifremi Unuttum
+						<i class="fas fa-link"></i> @SharedResource.GetString("forgotpassword", currentCulture.Name)
 					</button>
 				</div>
 			</div>
@@ -37,27 +42,27 @@
 				<form id="userInfoForm">
 					<div class="row g-3">
 						<div class="col-md-6">
-							<label for="firstName" class="form-label">Ad</label>
+							<label for="firstName" class="form-label">@SharedResource.GetString("name", currentCulture.Name)</label>
 							<input required type="text" class="form-control form-control-sm" id="firstName" minlength="3" />
 						</div>
 
 						<div class="col-md-6">
-							<label for="lastName" class="form-label">Soyad</label>
+							<label for="lastName" class="form-label">@SharedResource.GetString("surname", currentCulture.Name)</label>
 							<input required type="text" class="form-control form-control-sm" id="lastName" minlength="3" />
 						</div>
 
 						<div class="col-md-6">
-							<label for="email" class="form-label">E-posta</label>
+							<label for="email" class="form-label">@SharedResource.GetString("email", currentCulture.Name)</label>
 							<input required type="email" class="form-control form-control-sm" id="email" minlength="3" />
 						</div>
 
 						<div class="col-md-6">
-							<label for="phone" class="form-label">Telefon</label>
+							<label for="phone" class="form-label">@SharedResource.GetString("phone", currentCulture.Name)</label>
 							<input required type="tel" class="form-control form-control-sm" id="phone" minlength="3" />
 						</div>
 						<div class="col-md-12 text-end">
 							<button type="submit" class="btn btn-sm btn-info">
-								<i class="fas fa-check"></i>  Değişiklikleri Kaydet
+								<i class="fas fa-check"></i>  @SharedResource.GetString("save", currentCulture.Name)
 							</button>
 						</div>
 					</div>
@@ -73,50 +78,50 @@
 	<div class="card shadow-lg rounded-4">
 		<div class="card-header   d-flex justify-content-between align-items-center">
 			<h5 class="card-title mb-0">
-				<i style="font-size:large" class="las la-store"></i> Mağazam
+				<i style="font-size:large" class="las la-store"></i> @SharedResource.GetString("mystore", currentCulture.Name)
 			</h5>
 		</div>
 		<div class="card-body">
 			<div class="row">
 				<div class="col-md-4">
 					<div class="form-group">
-						<label for="Name"><strong>  Bayi Telefon Numarası </strong></label>
+						<label for="Name"><strong>  @SharedResource.GetString("storephone", currentCulture.Name) </strong></label>
 						<input readonly type="text" id="Name" name="Name" class="form-control" value="@Model.PhoneNumber" />
 					</div>
 				</div>
 				<div class="col-md-4">
 					<div class="form-group">
-						<label for="TaxNumber"><strong> Mağaza Adı  </strong></label>
+						<label for="TaxNumber"><strong> @SharedResource.GetString("storename", currentCulture.Name)  </strong></label>
 						<input disabled type="text" id="TaxNumber" name="TaxNumber" class="form-control" value="@Model.Name" />
 					</div>
 				</div>
 				<div class="col-md-4">
 					<div class="form-group">
-						<label for="TaxOffice"><strong> Mağaza İl </strong></label>
+						<label for="TaxOffice"><strong> @SharedResource.GetString("storecity", currentCulture.Name)  </strong></label>
 						<input disabled type="text" id="TaxOffice" name="TaxOffice" class="form-control" value="@Model.City.Name" />
 					</div>
 				</div>
 				<div class="col-md-4">
 					<div class="form-group">
-						<label for="PhoneNumber"><strong>  Adres </strong></label>
+						<label for="PhoneNumber"><strong>  @SharedResource.GetString("address", currentCulture.Name) </strong></label>
 						<input disabled type="text" id="PhoneNumber" name="PhoneNumber" class="form-control" value="@Model.Address" />
 					</div>
 				</div>
 				<div class="col-md-4">
 					<div class="form-group">
-						<label for="PhoneNumber"><strong> Posta Kodu </strong></label>
+						<label for="PhoneNumber"><strong> @SharedResource.GetString("postalcode", currentCulture.Name) </strong></label>
 						<input type="text" id="postalcode" name="postalcode" class="form-control" value="@Model.PostalCode" onblur="updatePostalCode()" />
 					</div>
 				</div>
 				<div class="col-md-4">
 					<div class="form-group">
-						<label for="PhoneNumber"><strong> Vergi Dairesi </strong></label>
+						<label for="PhoneNumber"><strong> @SharedResource.GetString("taxoffice", currentCulture.Name) </strong></label>
 						<input disabled type="text" id="PhoneNumber" name="PhoneNumber" class="form-control" value="@Model.TaxOffice" />
 					</div>
 				</div>
 				<div class="col-md-4">
 					<div class="form-group">
-						<label for="PhoneNumber"><strong> Vergi Numarası </strong></label>
+						<label for="PhoneNumber"><strong> @SharedResource.GetString("taxnumber", currentCulture.Name) </strong></label>
 						<input disabled type="text" id="PhoneNumber" name="PhoneNumber" class="form-control" value="@Model.TaxNumber" />
 					</div>
 				</div>
@@ -124,7 +129,7 @@
 			<br />
 			<center>
 				<span style="font-size:medium" class="text-center badge bg-warning">
-					Bilgilerinizde değişiklik yapmak için admine mail atmanız gerekmektedir
+					@SharedResource.GetString("mustsendmail", currentCulture.Name)
 				</span>
 			</center>
 		</div>

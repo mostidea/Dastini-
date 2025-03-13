@@ -633,4 +633,19 @@
   <data name="change" xml:space="preserve">
     <value>Change</value>
   </data>
+  <data name="changepassword" xml:space="preserve">
+    <value>Change Password</value>
+  </data>
+  <data name="storecity" xml:space="preserve">
+    <value>Store City</value>
+  </data>
+  <data name="mystore" xml:space="preserve">
+    <value>My Store</value>
+  </data>
+  <data name="storephone" xml:space="preserve">
+    <value>Store Phone</value>
+  </data>
+  <data name="mustsendmail" xml:space="preserve">
+    <value>To make changes to your information, you must send an email to the admin.</value>
+  </data>
 </root>

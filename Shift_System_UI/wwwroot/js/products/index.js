@@ -58,7 +58,7 @@ $(document).ready(function () {
                 </div>
                 <div class="col-md-2">
                     <button type="button" class="btn btn-danger w-100 btn-sm removeVariant">
-                        <i class="fas fa-trash"></i> Sil
+                        <i class="fas fa-times"></i> Sil
                     </button>
                 </div>
             </div>`;

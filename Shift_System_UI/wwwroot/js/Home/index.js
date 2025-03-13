@@ -113,7 +113,7 @@ function renderTable(data) {
                         &nbsp; 
                         &nbsp; 
                         <button class="btn btn-danger btn-icon" onclick="deleteShift('${row.id}')">
-                            <i class="fas fa-trash"></i>
+                            <i class="fas fa-times"></i>
                         </button>
                                                
                     </div>
