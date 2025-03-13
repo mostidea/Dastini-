@@ -305,7 +305,7 @@
     <value />
   </data>
   <data name="privacy" xml:space="preserve">
-    <value />
+    <value>Gizlilik</value>
   </data>
   <data name="basket" xml:space="preserve">
     <value />
@@ -618,5 +618,8 @@
   </data>
   <data name="allrightreserved" xml:space="preserve">
     <value>Tüm Hakları Saklıdır</value>
+  </data>
+  <data name="reports" xml:space="preserve">
+    <value>Raporlar</value>
   </data>
 </root>

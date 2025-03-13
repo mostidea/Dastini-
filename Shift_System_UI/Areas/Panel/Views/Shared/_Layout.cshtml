@@ -83,7 +83,6 @@
 						</form>
 					</li>
 
-
 					<button type="button" class="btn btn-light dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
 						Dil : @currentCulture.DisplayName
 						<i class="las la-angle-down ms-1"></i>
@@ -387,15 +386,8 @@
 											<hr />
 										</li>
 
-								@if (isDealer)
-								{
-												<li class="nav-item">
-													<a class="nav-link" href="/Panel/Store/Dashboard/" role="button">
-														<i class="las la-home menu-icon"></i>
-														<span> @SharedResource.GetString("storehomepage", currentCulture.Name) </span>
-													</a>
-												</li>
-								}
+
+
 								@if (isSuperAdmin)
 								{
 												<li class="nav-item">
@@ -416,6 +408,13 @@
 												</span>
 											</a>
 										</li>
+
+												<li class="nav-item">
+															<a class="nav-link" href="/Panel/Reports/" role="button">
+														<i class="las la-chart-pie menu-icon"></i>
+														<span> @SharedResource.GetString("reports", currentCulture.Name) </span>
+													</a>
+												</li>
 
 										<li class="nav-item">
 											<a class="nav-link" href="/Panel/OrdersMarket/" role="button">
@@ -676,7 +675,7 @@
 
 	</script>
 
-		<script src="~/js/layout.js"> </script>
+	<script src="~/js/layout.js"> </script>
 
 	@await RenderSectionAsync("Scripts", required: false)
 
