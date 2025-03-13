@@ -1,8 +1,7 @@
 ﻿@model GetAllProductsDto
 
 @{
-	// Kullanıcının seçtiği dili al (RequestCulture'dan çekiyoruz)
-	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
+		var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
 }
 
 <style>
@@ -14,7 +13,7 @@
 <div class="modal fade" id="qrBarCodeModal" tabindex="-1" aria-labelledby="qrCodeModalLabel" aria-hidden="true">
 	<div class="modal-dialog modal-sm modal-dialog-centered">
 		<div class="modal-content">
-			<div class="modal-header">
+			<div class="modal-header bg-info">
 				<h5 class="modal-title" id="qrCodeModalLabel"> QR / @SharedResource.GetString("barcode", currentCulture.Name) </h5>
 				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
 			</div>
@@ -237,10 +236,9 @@
 												</span>
 											</td>
 											<td>
-												<button class="btn btn-sm @(variant.Status == true ? "btn-danger" : "btn-info")"
-																onclick="deleteVariant('@variant.Id')">
+												<button class="btn btn-sm @(variant.Status == true ? "btn-danger" : "btn-info")" onclick="deleteVariant('@variant.Id')">
 													<i class="fas @(variant.Status == true ? "fa-times" : "fa-check")"></i>
-													@(variant.Status == true ? "Pasif" : "Aktif")
+													@(variant.Status == true ? "Pasif Yap" : "Aktif Yap")
 												</button>
 											</td>
 											<td>
@@ -251,7 +249,7 @@
 											</td>
 											<td>
 												<button class="btn btn-sm btn-success" onclick="updateVariant('@variant.Id')">
-													<i class="fas fa-save"></i> @SharedResource.GetString("save", currentCulture.Name)
+													<i class="fas fa-save"></i>
 												</button>
 											</td>
 										</tr>
@@ -279,12 +277,10 @@
 </div>
 
 @section Scripts {
-
 	<script type="text/javascript">
 		function showQRandBarcode(imageUrl) {
 			document.getElementById("modalQRBarCodeImage").src = imageUrl;
 		}
 	</script>
-
 	<script src="~/js/products/index.js"> </script>
 }
