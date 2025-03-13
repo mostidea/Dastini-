@@ -6,12 +6,12 @@
 
 <div class="card shadow-lg rounded-4">
 	<div class="card-header   d-flex justify-content-between align-items-center">
-		<h5 class="card-title mb-0"> <i style="font-size:large" class="las la-image"></i> Banner ve İlgili Sliderlar </h5>
+		<h5 class="card-title mb-0"> <i style="font-size:large" class="las la-image"></i> @SharedResource.GetString("bannerandsliders", currentCulture.Name) </h5>
 	</div>
 	<div class="card-body">
 
 		<div class="card-sub">
-			<img width="140" height="100" src="~/Uploads/BannersSliders/@ViewBag.FindBanner.ImageUrl" />
+			<img width="200" height="200" src="~/Uploads/BannersSliders/@ViewBag.FindBanner.ImageUrl" />
 		</div>
 		<br />
 		<div class="row g-3 align-items-center mb-4">
@@ -26,7 +26,7 @@
 			<table id="productsTable" class="table table-bordered dataTable">
 				<thead class="table-light">
 					<tr>
-						<th>@SharedResource.GetString("image", currentCulture.Name)</th>
+						<th> @SharedResource.GetString("image", currentCulture.Name) </th>
 						<th>@SharedResource.GetString("name", currentCulture.Name)</th>
 						<th>@SharedResource.GetString("description", currentCulture.Name)</th>
 						<th>@SharedResource.GetString("status", currentCulture.Name)</th>
@@ -39,38 +39,38 @@
 					{
 						@foreach (var item in Model)
 						{
-									<tr>
-										<td>
-											<img width="140" height="100" src="~/Uploads/BannersSliders/@item.ImageUrl" />
-										</td>
-										<td>@item.Name</td>
-										<td>@item.Description</td>
+							<tr>
+								<td>
+									<img width="140" height="100" src="~/Uploads/BannersSliders/@item.ImageUrl" />
+								</td>
+								<td>@item.Name</td>
+								<td>@item.Description</td>
 								@if (item.Status == true)
 								{
-												<td><span style="font-size:medium" class="badge bg-success">@SharedResource.GetString("active", currentCulture.Name)</span></td>
+									<td><span style="font-size:smaller" class="badge bg-success">@SharedResource.GetString("active", currentCulture.Name)</span></td>
 								}
 								else
 								{
-												<td><span style="font-size:medium" class="badge bg-danger">@SharedResource.GetString("passive", currentCulture.Name)</span></td>
+									<td><span style="font-size:medium" class="badge bg-danger">@SharedResource.GetString("passive", currentCulture.Name)</span></td>
 								}
-										<td>
-											<div class="form-check form-switch">
-												<input class="form-check-input" type="checkbox" id="statusToggle_@item.Id" onchange="toggleStatus('@item.Id', this.checked)" />
-											</div>
-										</td>
-										<td>
-											<button type="button" class="btn btn-danger" id="btnDeleteSlider" data-id="@item.Id">
-														<i class="fas fa-times"></i>
-											</button>
-										</td>
-									</tr>
+								<td>
+									<div class="form-check form-switch">
+										<input class="form-check-input" type="checkbox" id="statusToggle_@item.Id" onchange="toggleStatus('@item.Id', this.checked)" />
+									</div>
+								</td>
+								<td>
+									<button type="button" class="btn btn-danger" id="btnDeleteSlider" data-id="@item.Id">
+										<i class="fas fa-times"></i>
+									</button>
+								</td>
+							</tr>
 						}
 					}
 					else
 					{
-							<tr>
-								<td colspan="6" class="text-center">  @Messages.Data_Not_Found_TR </td>
-							</tr>
+						<tr>
+							<td colspan="6" class="text-center">  @SharedResource.GetString("datanotfound", currentCulture.Name)  </td>
+						</tr>
 					}
 				</tbody>
 			</table>
@@ -83,7 +83,7 @@
 	<div class="modal-dialog">
 		<div class="modal-content">
 			<div class="modal-header bg-info">
-				<h5 class="modal-title" id="addSliderModalLabel"> Slider Ekle</h5>
+				<h5 class="modal-title" id="addSliderModalLabel">   @SharedResource.GetString("addslider", currentCulture.Name)  </h5>
 				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			</div>
 			<div class="modal-body">
@@ -103,7 +103,7 @@
 					<input type="hidden" name="BannerId" value="@ViewBag.BannerId">
 					<div class="text-center">
 						<button type="submit" class="btn btn-sm btn-info">
-							<i class="las la-plus-circle"></i> @SharedResource.GetString("add", currentCulture.Name)
+							<i class="fas fa-plus-circle"></i> @SharedResource.GetString("add", currentCulture.Name)
 						</button>
 					</div>
 				</form>
@@ -113,5 +113,5 @@
 </div>
 
 @section Scripts {
-		<script src="~/js/sliders/sliders.js"></script>
+	<script src="~/js/sliders/sliders.js"></script>
 }

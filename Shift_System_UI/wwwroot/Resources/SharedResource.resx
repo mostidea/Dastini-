@@ -649,4 +649,7 @@
   <data name="mustsendmail" xml:space="preserve">
     <value>Bilgilerinizde değişiklik yapmak için admine mail atmanız gerekmektedir</value>
   </data>
+  <data name="bannerandsliders" xml:space="preserve">
+    <value>Banner ve Sliderlar</value>
+  </data>
 </root>

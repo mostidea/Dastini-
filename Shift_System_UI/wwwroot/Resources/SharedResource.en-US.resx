@@ -648,4 +648,7 @@
   <data name="mustsendmail" xml:space="preserve">
     <value>To make changes to your information, you must send an email to the admin.</value>
   </data>
+  <data name="bannerandsliders" xml:space="preserve">
+    <value>Banner and Sliders</value>
+  </data>
 </root>
