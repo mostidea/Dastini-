@@ -1707,7 +1707,7 @@ namespace Shift_System.Persistence.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("UserLog");
+                    b.ToTable("UserLogs");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.WebSiteSetting", b =>

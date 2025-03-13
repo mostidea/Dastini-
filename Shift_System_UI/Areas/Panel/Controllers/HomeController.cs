@@ -51,6 +51,16 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       return View();
     }
 
+
+
+    [HttpGet]
+    public async Task<IActionResult> MyAccountInfo()
+    {
+      var _Userid = User.FindFirstValue(ClaimTypes.NameIdentifier);
+      var _result = await _DbContext.Users.Include(x => x.UserLogs).ThenInclude(x => x.OperationType).Where(x => x.Id == _Userid).ToListAsync();
+      return View(_result);
+    }
+
     [HttpGet]
     public async Task<JsonResult> CheckFirstLogin()
     {
@@ -337,6 +347,8 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       return Ok(new { success = true, message = "Key başarıyla silindi!" });
     }
     //DİL İŞLEMLERİ
+
+
 
 
 

@@ -1,0 +1,73 @@
+﻿@model IEnumerable<AppUser>
+
+@{
+	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
+	var user = Model?.FirstOrDefault();
+}
+
+<div class="card shadow-lg rounded-4">
+	<div class="card-header d-flex justify-content-between align-items-center">
+		<h5 class="card-title mb-0">
+			<i style="font-size:large" class="las la-info-circle"></i> @SharedResource.GetString("myaccountinfo", currentCulture.Name)
+		</h5>
+	</div>
+
+	<div class="card-body">
+		<p>
+			Hesap Durumu:
+			<span style="font-size:smaller" class="badge @(user?.EmailConfirmed == true ? "bg-success" : "bg-warning")">
+				@(user?.EmailConfirmed == true ? "Aktif" : "Pasif")
+			</span>
+		</p>
+
+		<p> Kayıt Tarihi: @(user?.CreatedDate?.ToString("dd.MM.yyyy HH:mm") ?? "Bilinmiyor")</p>
+
+		<p>
+			Çift Faktörlü Doğrulama:
+			<span style="font-size:smaller" class="badge @(user?.TwoFactorEnabled == true ? "bg-success" : "bg-danger")">
+				@(user?.TwoFactorEnabled == true ? "Açık" : "Kapalı")
+			</span>
+		</p>
+
+		<hr />
+
+		<h5> İşlem Geçmişi </h5>
+		<div class="table-responsive">
+			<table class="table table-bordered">
+				<thead class="table-light">
+					<tr>
+						<th>@SharedResource.GetString("notificationtype", currentCulture.Name)</th>
+						<th>@SharedResource.GetString("description", currentCulture.Name)</th>
+						<th>@SharedResource.GetString("date", currentCulture.Name)</th>
+						<th>@SharedResource.GetString("operations", currentCulture.Name)</th>
+					</tr>
+				</thead>
+				<tbody>
+					@if (user?.UserLogs?.Any() == true)
+					{
+						@foreach (var log in user.UserLogs)
+						{
+							<tr>
+								<td>@log.OperationType?.Name</td>
+								<td>@log.Description</td>
+								<td>@log.CreatedDate</td>
+								<td>
+									<button onclick="deleteNotification('@log.Id')" class="btn btn-sm btn-danger">
+										<i class="fas fa-trash"></i> @SharedResource.GetString("delete", currentCulture.Name)
+									</button>
+								</td>
+							</tr>
+						}
+					}
+					else
+					{
+						<tr>
+							<td colspan="5" class="text-center"> Kayıtlı işlem bulunamadı </td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+
+	</div>
+</div>
