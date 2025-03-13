@@ -139,36 +139,5 @@
 }
 
 @section Scripts {
- 
-	<script>
-		$("#btnResetpassword").click(function () {
-				var email = $("#email").val().trim();
-
-				if (!email) {
-						Swal.fire("Hata!", "Lütfen e-posta adresinizi girin!", "error");
-						return;
-				}
-
-				Swal.fire({
-						title: "Şifre sıfırlama isteği",
-						text: "Şifre sıfırlama bağlantısı almak istiyor musunuz?",
-						icon: "warning",
-						showCancelButton: true,
-						confirmButtonText: "Evet, gönder!",
-						cancelButtonText: "İptal"
-				}).then((result) => {
-						if (result.isConfirmed) {
-								$.post("/Panel/Auth/ForgotPassword", { email: email }, function (data) {
-										Swal.fire(data.success ? "Başarılı!" : "Hata!", data.message, data.success ? "success" : "error");
-								}).fail(() => {
-										Swal.fire("Hata!", "Bir hata oluştu, lütfen tekrar deneyin.", "error");
-								});
-						}
-				});
-		});
-	</script>
-
-
-
 	<script src="~/js/auth/authprofile.js"></script>
 }
