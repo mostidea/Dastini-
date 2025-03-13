@@ -9,7 +9,6 @@ using Shift_System.Application.Features.Products.Queries;
 using Shift_System.Application.Interfaces;
 using Shift_System.Application.Repositories;
 using Shift_System.Domain.Entities.Tables;
-using Shift_System.Persistence.Repositories;
 using Shift_System.Shared.Helpers;
 
 namespace Shift_System_UI.Areas.Panel.Controllers

@@ -8,7 +8,6 @@ using Shift_System.Domain.Entities.Tables;
 using Shift_System.Persistence.Contexts;
 using Shift_System.Shared.Helpers;
 
-
 namespace Shift_System_UI.Areas.Panel.Controllers
 {
   [Area("Panel")] // Bu satır çok önemli!
