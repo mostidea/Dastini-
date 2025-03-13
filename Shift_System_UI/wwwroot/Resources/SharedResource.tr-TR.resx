@@ -597,4 +597,25 @@
   <data name="increasevariant" xml:space="preserve">
     <value>Varyant Arttır</value>
   </data>
+  <data name="contact" xml:space="preserve">
+    <value>İletişim</value>
+  </data>
+  <data name="aboutus" xml:space="preserve">
+    <value>Hakkımızda</value>
+  </data>
+  <data name="ourcompany" xml:space="preserve">
+    <value>Şirketimiz</value>
+  </data>
+  <data name="support" xml:space="preserve">
+    <value>Destek</value>
+  </data>
+  <data name="openaccount" xml:space="preserve">
+    <value>Hesap Kilidi Aç</value>
+  </data>
+  <data name="social" xml:space="preserve">
+    <value>Sosyal Medya</value>
+  </data>
+  <data name="allrightreserved" xml:space="preserve">
+    <value>Tüm Hakları Saklıdır</value>
+  </data>
 </root>

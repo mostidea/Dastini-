@@ -161,6 +161,9 @@
 									<li class="has-mega-menu">
 										<a style="font-family:Arial;" class="active" href="/Products/"> 	@SharedResource.GetString("products", currentCulture.Name) </a>
 									</li>
+									<li class="has-mega-menu">
+										<a style="font-family:Arial;" class="active" href="/Home/Privacy/"> 	@SharedResource.GetString("privacy", currentCulture.Name) </a>
+									</li>
 								</ul>
 							</nav>
 						</div>
@@ -178,7 +181,7 @@
 								</ul>
 							</div>
 						</div>
-					 
+
 						@if (user != null)
 						{
 							<a id="logoutbtn" style="font-family:Arial;font-size:medium;" class="btn btn-brand-1-sm-sq">
@@ -282,41 +285,38 @@
 			<div class="container">
 				<div class="row">
 					<div class="col-lg-3 col-md-3 mb-30 wow animate__animated animate__fadeIn" data-wow-delay=".0s">
-						<h5 class="neutral-900 text-uppercase mb-30"> İletişim </h5>
+						<h5 class="neutral-900 text-uppercase mb-30"> @SharedResource.GetString("contact", currentCulture.Name) </h5>
 						<p class="neutral-900 font-lg desc-company"> Venezia Avm </p>
-						<p class="neutral-900 font-lg phone-footer">+01 456 789</p>
-						<p class="neutral-900 font-lg email-footer"> www.mostidea.com.tr  </p>
+						<p class="neutral-900 font-lg phone-footer">
+							<a href="tel:+01456789" style="text-decoration: none; color: inherit;">+01 456 789</a>
+						</p>
+						<p class="neutral-900 font-lg email-footer">
+							<a href="mailto:info@mostidea.com.tr" style="text-decoration: none; color: inherit;">info@mostidea.com.tr</a>
+						</p>
 					</div>
 					<div class="col-lg-9 mb-30">
 						<div class="row">
 							<div class="col-lg-3 col-md-6 mb-30 wow animate__animated animate__fadeIn" data-wow-delay=".1s">
-								<h5 class="neutral-900 text-uppercase mb-30"> Şirketimiz </h5>
+								<h5 class="neutral-900 text-uppercase mb-30"> @SharedResource.GetString("ourcompany", currentCulture.Name) </h5>
 								<ul class="menu-footer">
-									<li><a href="about.html"> Hakkımızda </a></li>
+									<li><a href="about.html"> @SharedResource.GetString("aboutus", currentCulture.Name) </a></li>
 
 								</ul>
 							</div>
-							<div class="col-lg-3 col-md-6 mb-30 wow animate__animated animate__fadeIn" data-wow-delay=".2s">
-								<h5 class="neutral-900 text-uppercase mb-30">Customers</h5>
-								<ul class="menu-footer">
-									<li><a href="contact.html">   </a></li>
 
-								</ul>
-							</div>
 							<div class="col-lg-3 col-md-6 mb-30 wow animate__animated animate__fadeIn" data-wow-delay=".3s">
-								<h5 class="neutral-900 text-uppercase mb-30">SUPPORT</h5>
+								<h5 class="neutral-900 text-uppercase mb-30">@SharedResource.GetString("support", currentCulture.Name)</h5>
 								<ul class="menu-footer">
 									<li><a href="#">Shipping Info</a></li>
 
 								</ul>
 							</div>
 							<div class="col-lg-3 col-md-6 mb-30 wow animate__animated animate__fadeIn" data-wow-delay=".4s">
-								<h5 class="neutral-900 text-uppercase mb-30">social</h5>
+								<h5 class="neutral-900 text-uppercase mb-30">@SharedResource.GetString("social", currentCulture.Name) </h5>
 								<ul class="menu-footer">
 									<li><a class="facebook" href="#">Facebook</a></li>
 									<li><a class="twitter" href="#">Twitter</a></li>
 									<li><a class="instagram" href="#">Instagram</a></li>
-
 									<li><a class="youtube" href="#">Youtube</a></li>
 								</ul>
 							</div>
@@ -335,7 +335,10 @@
 								@await Component.InvokeAsync("SiteLogoMarket")
 							</a>
 						</div>
-						<div class="col-lg-6 col-md-12 text-center mb-20 wow animate__animated animate__fadeIn" data-wow-delay=".0s"><span class="body-p1 neutral-900 mr-5">©2023</span><a href="#">Kidify</a>. All rights reserved</div>
+						<div class="col-lg-6 col-md-12 text-center mb-20 wow animate__animated animate__fadeIn" data-wow-delay=".0s">
+							<span class="body-p1 neutral-900 mr-5">©2025</span><a href="#">Dastini Bebe Market</a>.
+							@SharedResource.GetString("allrightreserved", currentCulture.Name)
+						</div>
 						<div class="col-lg-3 col-md-12 text-center text-lg-end mb-20 wow animate__animated animate__fadeIn" data-wow-delay=".0s">
 							<div class="d-flex justify-content-center justify-content-lg-end align-items-center box-all-payments">
 								<div class="d-inline-block box-payments">

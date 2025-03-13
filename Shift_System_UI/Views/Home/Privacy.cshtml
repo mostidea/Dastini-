@@ -1,0 +1,82 @@
+﻿@using Microsoft.AspNetCore.Localization
+@using System.Globalization
+@using Shift_System_UI.Resources
+
+@{
+	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<br />
+
+<div style="font-size:large" class="container col-md-10">
+
+	<p class="font-xl brand-2 wow animate__animated animate__fadeIn text-center">
+		<span class="rounded-text">  	@SharedResource.GetString("privacy", currentCulture.Name) </span>
+	</p>
+
+	<br />
+	<br />
+
+	<p>
+		<b> Gizlilik Politikası: </b>
+		<br />
+		a. Kullanıcıların verilerinin nasıl toplandığı, saklandığı ve korunduğuna dair bilgiler içerir.
+		<br />
+		b. Örnek Başlıklar:
+		<br />
+		i. Toplanan Veriler: Ad, e-posta, telefon numarası gibi bilgilerin neden toplandığı açıklanır.
+		<br />
+		ii. Çerez Kullanımı: Çerezlerin kullanıcı deneyimini iyileştirmek için nasıl kullanıldığı.
+		<br />
+		iii. Veri Paylaşımı: Verilerin üçüncü taraflarla paylaşım politikası.
+		<br />
+		iv. Kullanıcı Hakları: Kullanıcıların verilerinin silinmesi veya değiştirilmesi hakkı.
+	</p>
+
+	<br />
+	<br />
+
+	<p>
+		<b> 		Kullanım Şartları:    </b>
+		<br />
+		a. Sitenin nasıl kullanılacağına dair genel kurallar ve yükümlülükler belirtilir.
+		<br />
+		b. Örnek Başlıklar:
+		<br />
+		i. Ürün ve Hizmet Sorumluluğu.
+		<br />
+		ii. Kullanıcı Yükümlülükleri.
+		<br />
+		iii. İade ve Değişim Şartları.
+		<br />
+		iv. Fikri Mülkiyet Hakları.
+	</p>
+
+	<br />
+	<br />
+
+	<p>
+		<b> 	Ekstra Özellikler: </b>
+		<br />
+		• Yasal metinler sade ve anlaşılır bir dille yazılmalı.
+		<br />
+		• Kullanıcıların kolayca okuyabilmesi için madde madde açıklamalar.
+	</p>
+
+	<br />
+	<br />
+
+	<p>
+		<b> Parametreler: </b>  	<br />
+
+		• Toplanan veri türleri.	<br />
+
+		• Veri işleme yöntemleri.	<br />
+
+		• Kullanım şartları maddeleri.	<br />
+
+		• İade ve değişim şartları.
+	</p>
+
+</div>
