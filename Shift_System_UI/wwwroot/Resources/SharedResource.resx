@@ -664,4 +664,7 @@
   <data name="needchangepassword" xml:space="preserve">
     <value />
   </data>
+  <data name="notassigned" xml:space="preserve">
+    <value>Atanmadı</value>
+  </data>
 </root>

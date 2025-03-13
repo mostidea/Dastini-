@@ -663,4 +663,7 @@
   <data name="needchangepassword" xml:space="preserve">
     <value>Password Change Required!</value>
   </data>
+  <data name="notassigned" xml:space="preserve">
+    <value>Not Assigned</value>
+  </data>
 </root>

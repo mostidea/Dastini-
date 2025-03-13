@@ -663,4 +663,7 @@
   <data name="needchangepassword" xml:space="preserve">
     <value>Şifre Değişikliği Gerekmektedir!</value>
   </data>
+  <data name="notassigned" xml:space="preserve">
+    <value>Atanmadı</value>
+  </data>
 </root>
