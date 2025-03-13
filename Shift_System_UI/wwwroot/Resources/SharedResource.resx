@@ -661,4 +661,7 @@
   <data name="oldpassword" xml:space="preserve">
     <value>Eski Şifre</value>
   </data>
+  <data name="needchangepassword" xml:space="preserve">
+    <value />
+  </data>
 </root>

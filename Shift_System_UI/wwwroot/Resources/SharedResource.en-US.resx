@@ -660,4 +660,7 @@
   <data name="oldpassword" xml:space="preserve">
     <value>Old Password</value>
   </data>
+  <data name="needchangepassword" xml:space="preserve">
+    <value>Password Change Required!</value>
+  </data>
 </root>

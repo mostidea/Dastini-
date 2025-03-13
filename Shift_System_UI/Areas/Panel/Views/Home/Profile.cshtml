@@ -32,7 +32,7 @@
 					<a href="/Panel/Home/ChangePassword/" class="btn btn-sm btn-info">
 						<i class="fas fa-key"></i> @SharedResource.GetString("changepassword", currentCulture.Name)
 					</a> <br />
-					<button type="button" class="btn btn-link btn-sm w-100">
+					<button id="btnResetpassword" type="button" class="btn btn-link btn-sm w-100">
 						<i class="fas fa-link"></i> @SharedResource.GetString("forgotpassword", currentCulture.Name)
 					</button>
 				</div>
@@ -100,7 +100,8 @@
 						<label for="TaxOffice"><strong> @SharedResource.GetString("storecity", currentCulture.Name)  </strong></label>
 						<input disabled type="text" id="TaxOffice" name="TaxOffice" class="form-control" value="@Model.City.Name" />
 					</div>
-				</div>
+				</div> <br /><br /><br />
+				<br />
 				<div class="col-md-4">
 					<div class="form-group">
 						<label for="PhoneNumber"><strong>  @SharedResource.GetString("address", currentCulture.Name) </strong></label>
@@ -119,6 +120,7 @@
 						<input disabled type="text" id="PhoneNumber" name="PhoneNumber" class="form-control" value="@Model.TaxOffice" />
 					</div>
 				</div>
+				<br /><br /><br /><br />
 				<div class="col-md-4">
 					<div class="form-group">
 						<label for="PhoneNumber"><strong> @SharedResource.GetString("taxnumber", currentCulture.Name) </strong></label>
@@ -137,5 +139,36 @@
 }
 
 @section Scripts {
+ 
+	<script>
+		$("#btnResetpassword").click(function () {
+				var email = $("#email").val().trim();
+
+				if (!email) {
+						Swal.fire("Hata!", "Lütfen e-posta adresinizi girin!", "error");
+						return;
+				}
+
+				Swal.fire({
+						title: "Şifre sıfırlama isteği",
+						text: "Şifre sıfırlama bağlantısı almak istiyor musunuz?",
+						icon: "warning",
+						showCancelButton: true,
+						confirmButtonText: "Evet, gönder!",
+						cancelButtonText: "İptal"
+				}).then((result) => {
+						if (result.isConfirmed) {
+								$.post("/Panel/Auth/ForgotPassword", { email: email }, function (data) {
+										Swal.fire(data.success ? "Başarılı!" : "Hata!", data.message, data.success ? "success" : "error");
+								}).fail(() => {
+										Swal.fire("Hata!", "Bir hata oluştu, lütfen tekrar deneyin.", "error");
+								});
+						}
+				});
+		});
+	</script>
+
+
+
 	<script src="~/js/auth/authprofile.js"></script>
 }
