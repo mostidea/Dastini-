@@ -1,5 +1,9 @@
 ﻿@model IEnumerable<WebSiteSetting>
 
+@{ 
+	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
+}
+
 <div class="card shadow-lg rounded-4">
 	<div class="card-header   d-flex justify-content-between align-items-center">
 		<h5 class="card-title mb-0"> <i style="font-size:large" class="las la-tv"></i> Web Site Ayarları </h5>
@@ -10,9 +14,9 @@
 			<table class="table table-bordered dataTable" id="datatable_2">
 				<thead>
 					<tr>
-						<th>Ad</th>
+						<th> 		@SharedResource.GetString("name", currentCulture.Name) </th>
 						<th>Değer</th>
-						<th>İşlem</th>
+						<th>		@SharedResource.GetString("operations", currentCulture.Name)</th>
 					</tr>
 				</thead>
 				<tbody>
@@ -28,7 +32,7 @@
 									{
 										<input type="file" id="fileInput-@item.Id" class="form-control form-control-sm" />
 									}
-									else if (item.Name == "MağazaSözleşme")
+									else if (item.Name == "MağazaSözleşme" || item.Name == "MarketSözleşme")
 									{
 										<textarea id="textareaInput-@item.Id" class="form-control form-control-sm">@item.Value</textarea>
 									}
@@ -39,12 +43,12 @@
 								</td>
 								<td>
 									<button class="btn btn-sm btn-info" onclick="saveSetting('@item.Id', '@(item.Name == "Logo" ? "file" : (item.Name == "Sözleşme" ? "textarea" : "text"))')">
-										<i class="fas fa-check"></i> Kaydet
+										<i class="fas fa-check"></i> 		@SharedResource.GetString("save", currentCulture.Name)
 									</button>
 									@if (item.Name == "Logo")
 									{
 										<button class="btn btn-sm btn-secondary" onclick="showImagePreview('@item.Value')">
-											<i class="fas fa-eye"></i> Göster
+											<i class="fas fa-eye"></i> 		@SharedResource.GetString("detail", currentCulture.Name)
 										</button>
 									}
 								</td>
@@ -80,8 +84,6 @@
 		</div>
 	</div>
 </div>
-
-
 
 
 @section Scripts {

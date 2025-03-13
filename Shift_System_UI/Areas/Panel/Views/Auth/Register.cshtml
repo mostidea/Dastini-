@@ -7,7 +7,7 @@
 	<div class="container col-md-6 col-lg-4 py-4">
 
 		<center>
-			<h5>   @SharedResource.GetString("register", currentCulture.Name) </h5>
+			<h5>@SharedResource.GetString("register", currentCulture.Name)</h5>
 		</center>
 		<hr />
 
@@ -19,30 +19,34 @@
 
 			<div class="mb-3">
 				<label class="form-label">@SharedResource.GetString("name", currentCulture.Name)</label>
-				<input type="text" class="form-control form-control-sm" id="name">
+				<input type="text" class="form-control form-control-sm" id="name" required />
 			</div>
 
 			<div class="mb-3">
 				<label class="form-label">@SharedResource.GetString("surname", currentCulture.Name)</label>
-				<input type="text" class="form-control form-control-sm" id="surname">
+				<input type="text" class="form-control form-control-sm" id="surname" required />
 			</div>
 
 			<div class="mb-3">
 				<label class="form-label">@SharedResource.GetString("email", currentCulture.Name)</label>
-				<input type="email" class="form-control form-control-sm" id="email">
+				<input type="email" class="form-control form-control-sm" id="email" required />
 			</div>
 
 			<div class="mb-3">
 				<label class="form-label">@SharedResource.GetString("phone", currentCulture.Name)</label>
-				<input type="text" class="form-control form-control-sm" id="phoneNumber">
+				<input type="text" class="form-control form-control-sm" id="phoneNumber" required />
 			</div>
 
 			<div class="mb-3">
 				<label class="form-label">@SharedResource.GetString("password", currentCulture.Name)</label>
-				<input type="password" class="form-control form-control-sm" id="password">
+				<input type="password" class="form-control form-control-sm" id="password" required />
 			</div>
 
-			<!-- Gizlilik Sözleşmesi Onay Kutusu -->
+			<div class="mb-3">
+				<label class="form-label">Şifre Tekrar</label>
+				<input type="password" class="form-control form-control-sm" id="confirmPassword" required />
+			</div>
+
 			<div class="mb-3 form-check">
 				<input type="checkbox" class="form-check-input" id="privacyCheck">
 				<label class="form-check-label" style="font-size:medium" for="privacyCheck">
@@ -86,5 +90,5 @@
 </div>
 
 @section Scripts {
-	<script src="~/js/auth/register.js"></script>
+		<script src="~/js/auth/register.js"></script>
 }
