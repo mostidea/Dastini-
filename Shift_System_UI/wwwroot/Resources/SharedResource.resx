@@ -551,7 +551,7 @@
     <value />
   </data>
   <data name="logochange" xml:space="preserve">
-    <value />
+    <value>Logo Değiştir</value>
   </data>
   <data name="active" type="System.Resources.ResXNullRef, System.Windows.Forms">
     <value />
@@ -621,5 +621,17 @@
   </data>
   <data name="reports" xml:space="preserve">
     <value>Raporlar</value>
+  </data>
+  <data name="banners" xml:space="preserve">
+    <value>Bannerlar</value>
+  </data>
+  <data name="addbanner" xml:space="preserve">
+    <value>Banner Ekle</value>
+  </data>
+  <data name="addslider" xml:space="preserve">
+    <value>Slider Ekle</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Değiştir</value>
   </data>
 </root>

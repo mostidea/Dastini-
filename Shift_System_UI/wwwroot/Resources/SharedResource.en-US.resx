@@ -621,4 +621,16 @@
   <data name="reports" xml:space="preserve">
     <value>Reports</value>
   </data>
+  <data name="banners" xml:space="preserve">
+    <value>Banners</value>
+  </data>
+  <data name="addbanner" xml:space="preserve">
+    <value>Add Banner</value>
+  </data>
+  <data name="addslider" xml:space="preserve">
+    <value>Add Slider</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Change</value>
+  </data>
 </root>
