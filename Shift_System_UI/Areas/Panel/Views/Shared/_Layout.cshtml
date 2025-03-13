@@ -1,106 +1,106 @@
 ﻿@{
-    // Kullanıcının seçtiği dili al (RequestCulture'dan çekiyoruz)
-    var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
-    // Giriş yapan kullanıcının kimlik doğrulamasını kontrol edin
-    var user = await UserManager.GetUserAsync(User); // Kullanıcıyı al
-    string fullname = "";
-    string usermail = "";
-    string picturepath = "";
-    List<string> roles = new List<string>();
-    bool isSuperAdmin = false;
-    bool isDealer = false;
-    if (user != null) // Eğer kullanıcı null değilse
-    {
-        fullname = user.FullName;
-        usermail = user.Email;
-        picturepath = user.Picture;
-        roles = (await UserManager.GetRolesAsync(user)).ToList(); // Rolleri al
-        isDealer = roles.Contains("Dealer");
-        isSuperAdmin = roles.Contains("SuperAdmin");
-    }
-    // else
-    // {
-    //     <script type="text/javascript">
-    //         window.location.href = '/Auth/Login/';
-    //     </script>
-    // }
+	// Kullanıcının seçtiği dili al (RequestCulture'dan çekiyoruz)
+	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
+	// Giriş yapan kullanıcının kimlik doğrulamasını kontrol edin
+	var user = await UserManager.GetUserAsync(User); // Kullanıcıyı al
+	string fullname = "";
+	string usermail = "";
+	string picturepath = "";
+	List<string> roles = new List<string>();
+	bool isSuperAdmin = false;
+	bool isDealer = false;
+	if (user != null) // Eğer kullanıcı null değilse
+	{
+		fullname = user.FullName;
+		usermail = user.Email;
+		picturepath = user.Picture;
+		roles = (await UserManager.GetRolesAsync(user)).ToList(); // Rolleri al
+		isDealer = roles.Contains("Dealer");
+		isSuperAdmin = roles.Contains("SuperAdmin");
+	}
+	// else
+	// {
+	//     <script type="text/javascript">
+	//         window.location.href = '/Auth/Login/';
+	//     </script>
+	// }
 }
 
 <!DOCTYPE html>
 <html lang="en" dir="ltr" data-startbar="light" data-bs-theme="light">
 
 <head>
-    <meta charset="utf-8" />
-    <title> @await Component.InvokeAsync("HeaderTitle")  </title>
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta content="Premium Multipurpose Admin & Dashboard Template" name="description" />
-    <meta content="" name="author" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	<meta charset="utf-8" />
+	<title> @await Component.InvokeAsync("HeaderTitle")  </title>
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<meta content="Premium Multipurpose Admin & Dashboard Template" name="description" />
+	<meta content="" name="author" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
 
-    <!-- App favicon -->
-    <link rel="shortcut icon" href="#">
+	<!-- App favicon -->
+	<link rel="shortcut icon" href="#">
 
-    <link href="~/rizztheme/assets/libs/simple-datatables/style.css" rel="stylesheet" type="text/css" />
-    <!-- App css -->
-    <link href="~/rizztheme/assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
-    <link href="~/rizztheme/assets/css/icons.min.css" rel="stylesheet" type="text/css" />
-    <link href="~/rizztheme/assets/css/app.min.css" rel="stylesheet" type="text/css" />
+	<link href="~/rizztheme/assets/libs/simple-datatables/style.css" rel="stylesheet" type="text/css" />
+	<!-- App css -->
+	<link href="~/rizztheme/assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+	<link href="~/rizztheme/assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+	<link href="~/rizztheme/assets/css/app.min.css" rel="stylesheet" type="text/css" />
 
-    <!-- Sweet Alert -->
-    <link href="~/rizztheme/assets/libs/sweetalert2/sweetalert2.min.css" rel="stylesheet" type="text/css">
-    <link href="~/rizztheme/assets/libs/animate.css/animate.min.css" rel="stylesheet" type="text/css">
+	<!-- Sweet Alert -->
+	<link href="~/rizztheme/assets/libs/sweetalert2/sweetalert2.min.css" rel="stylesheet" type="text/css">
+	<link href="~/rizztheme/assets/libs/animate.css/animate.min.css" rel="stylesheet" type="text/css">
 
-    <link href="~/rizztheme/assets/libs/simple-datatables/style.css" rel="stylesheet" type="text/css" />
+	<link href="~/rizztheme/assets/libs/simple-datatables/style.css" rel="stylesheet" type="text/css" />
 
-    <link href="~/css/site.css" rel="stylesheet" />
+	<link href="~/css/site.css" rel="stylesheet" />
 
 </head>
 
 <body>
-    <!-- Top Bar Start -->
-    <div class="topbar d-print-none">
-        <div class="container-xxl">
-            <nav class="topbar-custom d-flex justify-content-between" id="topbar-custom">
+	<!-- Top Bar Start -->
+	<div class="topbar d-print-none">
+		<div class="container-xxl">
+			<nav class="topbar-custom d-flex justify-content-between" id="topbar-custom">
 
-                <ul class="topbar-item list-unstyled d-inline-flex align-items-center mb-0">
-                    <li>
-                        <button class="nav-link mobile-menu-btn nav-icon" id="togglemenu">
-                            <i class="iconoir-menu-scale"></i>
-                        </button>
-                    </li>
-                    <li class="mx-3 welcome-text">
-                        @* <h3 class="mb-0 fw-bold text-truncate">DASTİNİ BEBE MARKET PANEL </h3> *@
-                        <h3 class="mb-0 fw-bold text-truncate"> @await Component.InvokeAsync("HeaderTitle")   </h3>
-                        <!-- <h6 class="mb-0 fw-normal text-muted text-truncate fs-14">Here's your overview this week.</h6> -->
-                    </li>
-                </ul>
-                <ul class="topbar-item list-unstyled d-inline-flex align-items-center mb-0">
+				<ul class="topbar-item list-unstyled d-inline-flex align-items-center mb-0">
+					<li>
+						<button class="nav-link mobile-menu-btn nav-icon" id="togglemenu">
+							<i class="iconoir-menu-scale"></i>
+						</button>
+					</li>
+					<li class="mx-3 welcome-text">
+						@* <h3 class="mb-0 fw-bold text-truncate">DASTİNİ BEBE MARKET PANEL </h3> *@
+						<h3 class="mb-0 fw-bold text-truncate"> @await Component.InvokeAsync("HeaderTitle")   </h3>
+						<!-- <h6 class="mb-0 fw-normal text-muted text-truncate fs-14">Here's your overview this week.</h6> -->
+					</li>
+				</ul>
+				<ul class="topbar-item list-unstyled d-inline-flex align-items-center mb-0">
 
-                    <li class="hide-phone app-search">
-                        <form role="search" action="#" method="get">
-                            <input type="search" name="search" class="form-control top-search mb-0" placeholder="Search here...">
-                            <button type="submit"><i class="iconoir-search"></i></button>
-                        </form>
-                    </li>
-
-
-          <button type="button" class="btn btn-light dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-            Dil : @currentCulture.DisplayName
-            <i class="las la-angle-down ms-1"></i>
-          </button>
-          <div class="dropdown-menu">
-            <a class="dropdown-item language-change" data-culture="tr-TR" href="#">
-              <img src="~/rizztheme/assets/images/flags/2.png" alt="" height="35" class="me-2">
-              Türkçe
-            </a>
-            <a class="dropdown-item language-change" data-culture="en-US" href="#">
-              <img src="~/rizztheme/assets/images/flags/1.png" alt="" height="35" class="me-2">
-              İngilizce
-            </a>
-          </div>
+					<li class="hide-phone app-search">
+						<form role="search" action="#" method="get">
+							<input type="search" name="search" class="form-control top-search mb-0" placeholder="Search here...">
+							<button type="submit"><i class="iconoir-search"></i></button>
+						</form>
+					</li>
 
 
-                    @* 			<li class="dropdown">
+					<button type="button" class="btn btn-light dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+						Dil : @currentCulture.DisplayName
+						<i class="las la-angle-down ms-1"></i>
+					</button>
+					<div class="dropdown-menu">
+						<a class="dropdown-item language-change" data-culture="tr-TR" href="#">
+							<img src="~/rizztheme/assets/images/flags/2.png" alt="" height="35" class="me-2">
+							Türkçe
+						</a>
+						<a class="dropdown-item language-change" data-culture="en-US" href="#">
+							<img src="~/rizztheme/assets/images/flags/1.png" alt="" height="35" class="me-2">
+							İngilizce
+						</a>
+					</div>
+
+
+					@* 			<li class="dropdown">
                     <a class="nav-link dropdown-toggle arrow-none nav-icon" data-bs-toggle="dropdown" href="#" role="button"
                     aria-haspopup="false" aria-expanded="false">
                     <img src="~/rizztheme/assets/images/flags/us_flag.jpg" alt="" class="thumb-sm rounded-circle">
@@ -117,14 +117,14 @@
                     </div>
                     </li>   *@
 
-                    <li class="topbar-item">
-                        <a class="nav-link nav-icon" href="javascript:void(0);" id="light-dark-mode">
-                            <i class="icofont-moon dark-mode"></i>
-                            <i class="icofont-sun light-mode"></i>
-                        </a>
-                    </li>
+					<li class="topbar-item">
+						<a class="nav-link nav-icon" href="javascript:void(0);" id="light-dark-mode">
+							<i class="icofont-moon dark-mode"></i>
+							<i class="icofont-sun light-mode"></i>
+						</a>
+					</li>
 
-                    @* <li class="dropdown topbar-item">
+					@* <li class="dropdown topbar-item">
                     <a class="nav-link dropdown-toggle arrow-none nav-icon" data-bs-toggle="dropdown" href="#" role="button"
                     aria-haspopup="false" aria-expanded="false">
                     <i class="icofont-bell-alt"></i>
@@ -303,271 +303,264 @@
                     </li>
                     *@
 
-                    <li class="dropdown topbar-item">
-                        <a class="nav-link dropdown-toggle arrow-none nav-icon" data-bs-toggle="dropdown" href="#" role="button"
-                           aria-haspopup="false" aria-expanded="false">
-                            <img src="@picturepath" alt="" class="thumb-lg rounded-circle">
-                        </a>
-                        <div class="dropdown-menu dropdown-menu-end py-0">
-                            <div class="d-flex align-items-center dropdown-item py-2 bg-secondary-subtle">
-                                <div class="flex-shrink-0">
-                                    <img src="@picturepath" alt="" class="thumb-md rounded-circle">
-                                </div>
-                                <div class="flex-grow-1 ms-2 text-truncate align-self-center">
-                                    <h6 class="my-0 fw-medium text-dark fs-13"> @fullname </h6>
-                                    <small class="text-muted mb-0"> @usermail </small>
-                                </div>
-                            </div>
-                            <div class="dropdown-divider mt-0"></div>
-                            @* <small class="text-muted px-2 pb-1 d-block">Account</small> *@
-                            <a class="dropdown-item" href="/Panel/Home/Profile"><i class="las la-user fs-18 me-1 align-text-bottom"></i> @SharedResource.GetString("myprofile", currentCulture.Name) </a>
-                            @* 	<a class="dropdown-item" href=""><i class="las la-wallet fs-18 me-1 align-text-bottom"></i> Earning</a> *@
-                            @* <small class="text-muted px-2 py-1 d-block">Settings</small> *@
-                            @* 	<a class="dropdown-item" href=""><i class="las la-cog fs-18 me-1 align-text-bottom"></i>Account Settings</a>
+					<li class="dropdown topbar-item">
+						<a class="nav-link dropdown-toggle arrow-none nav-icon" data-bs-toggle="dropdown" href="#" role="button"
+							 aria-haspopup="false" aria-expanded="false">
+							<img src="@picturepath" alt="" class="thumb-lg rounded-circle">
+						</a>
+						<div class="dropdown-menu dropdown-menu-end py-0">
+							<div class="d-flex align-items-center dropdown-item py-2 bg-secondary-subtle">
+								<div class="flex-shrink-0">
+									<img src="@picturepath" alt="" class="thumb-md rounded-circle">
+								</div>
+								<div class="flex-grow-1 ms-2 text-truncate align-self-center">
+									<h6 class="my-0 fw-medium text-dark fs-13"> @fullname </h6>
+									<small class="text-muted mb-0"> @usermail </small>
+								</div>
+							</div>
+							<div class="dropdown-divider mt-0"></div>
+							@* <small class="text-muted px-2 pb-1 d-block">Account</small> *@
+							<a class="dropdown-item" href="/Panel/Home/Profile"><i class="las la-user fs-18 me-1 align-text-bottom"></i> @SharedResource.GetString("myprofile", currentCulture.Name) </a>
+							@* 	<a class="dropdown-item" href=""><i class="las la-wallet fs-18 me-1 align-text-bottom"></i> Earning</a> *@
+							@* <small class="text-muted px-2 py-1 d-block">Settings</small> *@
+							@* 	<a class="dropdown-item" href=""><i class="las la-cog fs-18 me-1 align-text-bottom"></i>Account Settings</a>
                             <a class="dropdown-item" href=""><i class="las la-lock fs-18 me-1 align-text-bottom"></i> Security</a>
                             <a class="dropdown-item" href=""><i class="las la-question-circle fs-18 me-1 align-text-bottom"></i> Help Center</a> *@
-                            <div class="dropdown-divider mb-0"></div>
-                            <button class="dropdown-item text-danger" id="logoutbtn"><i class="las la-power-off fs-18 me-1 align-text-bottom"></i> @SharedResource.GetString("logout", currentCulture.Name) </button>
-                        </div>
-                    </li>
-                </ul> <!--end topbar-nav-->
-            </nav>
-            <!-- end navbar-->
-        </div>
-    </div>
+							<div class="dropdown-divider mb-0"></div>
+							<button class="dropdown-item text-danger" id="logoutbtn"><i class="las la-power-off fs-18 me-1 align-text-bottom"></i> @SharedResource.GetString("logout", currentCulture.Name) </button>
+						</div>
+					</li>
+				</ul> <!--end topbar-nav-->
+			</nav>
+			<!-- end navbar-->
+		</div>
+	</div>
 
-    <div class="startbar d-print-none">
-        <!--start brand-->
-        <div class="brand">
-            <a href="" class="logo">
-                <span>
-                    @* @await Component.InvokeAsync("SiteLogo") *@
-                    @* <img src="~/rizztheme/assets/images/logo-sm.png" alt="logo-small" class="logo-sm"> *@
-                </span>
-                <span>
-                    @await Component.InvokeAsync("SiteLogo")
-                    @* <img src="~/rizztheme/assets/images/logo-light.png" alt="logo-large" class="logo-lg logo-light"> *@
-                    @* <img src="~/rizztheme/assets/images/logo-dark.png" alt="logo-large" class="logo-lg logo-dark"> *@
-                </span>
-            </a>
-        </div>
-        <!--end brand-->
-        <!--start startbar-menu-->
-        <div class="startbar-menu">
-            <div class="startbar-collapse" id="startbarCollapse" data-simplebar>
-                <div class="d-flex align-items-start flex-column w-100">
+	<div class="startbar d-print-none">
+		<!--start brand-->
+		<div class="brand">
+			<a href="" class="logo">
+				<span>
+					@* @await Component.InvokeAsync("SiteLogo") *@
+					@* <img src="~/rizztheme/assets/images/logo-sm.png" alt="logo-small" class="logo-sm"> *@
+				</span>
+				<span>
+					@await Component.InvokeAsync("SiteLogo")
+					@* <img src="~/rizztheme/assets/images/logo-light.png" alt="logo-large" class="logo-lg logo-light"> *@
+					@* <img src="~/rizztheme/assets/images/logo-dark.png" alt="logo-large" class="logo-lg logo-dark"> *@
+				</span>
+			</a>
+		</div>
+		<!--end brand-->
+		<!--start startbar-menu-->
+		<div class="startbar-menu">
+			<div class="startbar-collapse" id="startbarCollapse" data-simplebar>
+				<div class="d-flex align-items-start flex-column w-100">
 
-                    @if (user != null) // Eğer kullanıcı null değilse
-                    {
-                        <!-- Navigation -->
-                        @if (user.FirstLogin != true)
-                        {
-                            <ul class="navbar-nav mb-auto w-100">
-                                <li class="menu-label pt-0 mt-0">
-                                    <!-- <small class="label-border">
-                                    <div class="border_left hidden-xs"></div>
-                                    <div class="border_right"></div>
-                                    </small> -->
-                                    @if (isSuperAdmin)
-                                    {
-                                        <center>
-                                            <span class="text-black">
-                                                @SharedResource.GetString("adminmenu", currentCulture.Name)
-                                            </span>
-                                        </center>
-                                    }
-                                    else
-                                    {
-                                        <center>
-                                            <span class="text-black">
-                                                @SharedResource.GetString("storemenu", currentCulture.Name)
-                                            </span>
-                                        </center>
-                                    }
-                                    <hr />
-                                </li>
+					@if (user != null) // Eğer kullanıcı null değilse
+					{
+							<!-- Navigation -->
+						@if (user.FirstLogin != true)
+						{
+									<ul class="navbar-nav mb-auto w-100">
+										<li class="menu-label pt-0 mt-0">
+											<!-- <small class="label-border">
+											<div class="border_left hidden-xs"></div>
+											<div class="border_right"></div>
+											</small> -->
+									@if (isSuperAdmin)
+									{
+													<center>
+														<span class="text-black">
+												@SharedResource.GetString("adminmenu", currentCulture.Name)
+														</span>
+													</center>
+									}
+									else
+									{
+													<center>
+														<span class="text-black">
+												@SharedResource.GetString("storemenu", currentCulture.Name)
+														</span>
+													</center>
+									}
+											<hr />
+										</li>
 
-                                @if (isDealer)
-                                {
-                                    <li class="nav-item">
-                                        <a class="nav-link" href="/Panel/Store/Dashboard/" role="button">
-                                            <i class="las la-home menu-icon"></i>
-                                            <span> @SharedResource.GetString("storehomepage", currentCulture.Name) </span>
-                                        </a>
-                                    </li>
-                                }
-                                @if (isSuperAdmin)
-                                {
-                                    <li class="nav-item">
-                                        <a class="nav-link" href="/Panel/Home/" role="button">
-                                            <i class="las la-home menu-icon"></i>
-                                            <span>  @SharedResource.GetString("adminhomepage", currentCulture.Name) </span>
-                                        </a>
-                                    </li>
-                                }
+								@if (isDealer)
+								{
+												<li class="nav-item">
+													<a class="nav-link" href="/Panel/Store/Dashboard/" role="button">
+														<i class="las la-home menu-icon"></i>
+														<span> @SharedResource.GetString("storehomepage", currentCulture.Name) </span>
+													</a>
+												</li>
+								}
+								@if (isSuperAdmin)
+								{
+												<li class="nav-item">
+													<a class="nav-link" href="/Panel/Home/" role="button">
+														<i class="las la-home menu-icon"></i>
+														<span>  @SharedResource.GetString("adminhomepage", currentCulture.Name) </span>
+													</a>
+												</li>
+								}
 
-                                <li class="nav-item">
-                                    <a class="nav-link" href="/Home/" role="button">
-                                        <i class="las la-store-alt menu-icon"></i>
-                                        <span>  @SharedResource.GetString("ecommercemarket", currentCulture.Name) </span>
-                                    </a>
-                                </li>
+										<li class="nav-item">
+											<a class="nav-link" href="/Panel/Home/Notifications/" role="button">
+										@* <i class="iconoir-home-simple menu-icon"></i> *@
+												<i class="las la-bell menu-icon"></i>
+												<span> @SharedResource.GetString("notifications", currentCulture.Name) </span>
+												<span id="notificationBadge" class="badge bg-danger" style="margin-left:5px;font-size:small;display: none;">
+													0
+												</span>
+											</a>
+										</li>
 
-                                <li class="nav-item">
-                                    <a class="nav-link" href="/Panel/Home/Notifications/" role="button">
-                                        @* <i class="iconoir-home-simple menu-icon"></i> *@
-                                        <i class="las la-bell menu-icon"></i>
-                                        <span> @SharedResource.GetString("notifications", currentCulture.Name) </span>
-                                        <span id="notificationBadge" class="badge bg-danger" style="margin-left:5px;font-size:small;display: none;">
-                                            0
-                                        </span>
-                                    </a>
-                                </li>
+										<li class="nav-item">
+											<a class="nav-link" href="/Panel/OrdersMarket/" role="button">
+												<i class="las la-store-alt menu-icon"></i>
+												<span>  @SharedResource.GetString("customerorders", currentCulture.Name) </span>
+											</a>
+										</li>
 
-                                <li class="nav-item">
-                                    <a class="nav-link" href="/Panel/OrdersMarket/" role="button">
-                                        <i class="las la-store-alt menu-icon"></i>
-                                        <span>  @SharedResource.GetString("customerorders", currentCulture.Name) </span>
-                                    </a>
-                                </li>
+										<li class="nav-item">
+											<a class="nav-link" href="/Panel/Orders/" role="button">
+												<i class="las la-boxes menu-icon"></i>
+												<span>  @SharedResource.GetString("headquartersorders", currentCulture.Name) </span>
+											</a>
+										</li>
 
-                                <li class="nav-item">
-                                    <a class="nav-link" href="/Panel/Orders/" role="button">
-                                        <i class="las la-boxes menu-icon"></i>
-                                        <span>  @SharedResource.GetString("headquartersorders", currentCulture.Name) </span>
-                                    </a>
-                                </li>
+								@if (isDealer)
+								{
+												<li class="nav-item">
+													<a class="nav-link" href="/Panel/Products/List/" role="button">
+														<i class="las la-box menu-icon"></i>
+														<span> @SharedResource.GetString("productscentralwarehouse", currentCulture.Name)  </span>
+													</a>
+												</li>
 
-                                @if (isDealer)
-                                {
-                                    <li class="nav-item">
-                                        <a class="nav-link" href="/Panel/Products/List/" role="button">
-                                            <i class="las la-box menu-icon"></i>
-                                            <span> @SharedResource.GetString("productscentralwarehouse", currentCulture.Name)  </span>
-                                        </a>
-                                    </li>
+												<li class="nav-item">
+													<a class="nav-link" href="/Panel/Store/MyProductsOfStore/" role="button">
+														<i class="las la-warehouse menu-icon"></i>
+														<span> @SharedResource.GetString("myproductsinstock", currentCulture.Name)  </span>
+													</a>
+												</li>
 
-                                    <li class="nav-item">
-                                        <a class="nav-link" href="/Panel/Store/MyProductsOfStore/" role="button">
-                                            <i class="las la-warehouse menu-icon"></i>
-                                            <span> @SharedResource.GetString("myproductsinstock", currentCulture.Name)  </span>
-                                        </a>
-                                    </li>
+												<li class="nav-item">
+													<a class="nav-link" href="/Panel/Store/Subscriptions/" role="button">
+														<i class="las la-pen-nib menu-icon"></i>
+														<span> @SharedResource.GetString("mysubsinfo", currentCulture.Name)  </span>
+													</a>
+												</li>
 
-                                    <li class="nav-item">
-                                        <a class="nav-link" href="/Panel/Store/Subscriptions/" role="button">
-                                            <i class="las la-pen-nib menu-icon"></i>
-                                            <span> @SharedResource.GetString("mysubsinfo", currentCulture.Name)  </span>
-                                        </a>
-                                    </li>
+												<li class="nav-item">
+													<a class="nav-link" href="/Panel/Basket/" role="button">
+														<i class="las la-shopping-bag menu-icon"></i>
+														<span> @SharedResource.GetString("basket", currentCulture.Name)  </span>
+														<span id="basketItemCount" class="badge bg-danger" style="margin-left:5px; font-size:small; display:none;">0</span>
+													</a>
+												</li>
 
-                                    <li class="nav-item">
-                                        <a class="nav-link" href="/Panel/Basket/" role="button">
-                                            <i class="las la-shopping-bag menu-icon"></i>
-                                            <span> @SharedResource.GetString("basket", currentCulture.Name)  </span>
-                                            <span id="basketItemCount" class="badge bg-danger" style="margin-left:5px; font-size:small; display:none;">0</span>
-                                        </a>
-                                    </li>
+												<li class="nav-item">
+													<a class="nav-link" href="/Panel/Home/Privacy/" role="button">
+														<i class="las la-lock menu-icon"></i>
+														<span> @SharedResource.GetString("privacy", currentCulture.Name)  </span>
+													</a>
+												</li>
+								}
 
-                                    <li class="nav-item">
-                                        <a class="nav-link" href="/Panel/Home/Privacy/" role="button">
-                                            <i class="las la-lock menu-icon"></i>
-                                            <span> @SharedResource.GetString("privacy", currentCulture.Name)  </span>
-                                        </a>
-                                    </li>
-                                }
+								@if (isSuperAdmin)
+								{
+												<li class="nav-item">
+													<a class="nav-link" href="/Panel/Products/" role="button">
+														<i class="las la-box menu-icon"></i>
+														<span> @SharedResource.GetString("products", currentCulture.Name)  </span>
+													</a>
+												</li>
+												<li class="nav-item">
+													<a class="nav-link" href="/Panel/Store/" role="button">
+														<i class="las la-store menu-icon"></i>
+														<span> @SharedResource.GetString("stores", currentCulture.Name) </span>
+													</a>
+												</li>
 
-                                @if (isSuperAdmin)
-                                {
-                                    <li class="nav-item">
-                                        <a class="nav-link" href="/Panel/Products/" role="button">
-                                            <i class="las la-box menu-icon"></i>
-                                            <span> @SharedResource.GetString("products", currentCulture.Name)  </span>
-                                        </a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="nav-link" href="/Panel/Store/" role="button">
-                                            <i class="las la-store menu-icon"></i>
-                                            <span> @SharedResource.GetString("stores", currentCulture.Name) </span>
-                                        </a>
-                                    </li>
+												<li class="nav-item">
+													<a class="nav-link" href="/Panel/Modules/" role="button">
+														<i class="las la-project-diagram menu-icon"></i>
+														<span> @SharedResource.GetString("modules", currentCulture.Name) </span>
+													</a>
+												</li>
+												<li class="nav-item">
+													<a class="nav-link" href="/Panel/BannerSlider/" role="button">
+														<i class="las la-images menu-icon"></i>
+														<span> @StaticValueHelpers.Banners </span>
+													</a>
+												</li>
+												<li class="nav-item">
+													<a class="nav-link" href="/Panel/Brands/" role="button">
+														<i class="las la-globe menu-icon"></i>
+														<span> @SharedResource.GetString("brands", currentCulture.Name) </span>
+													</a>
+												</li>
+												<li class="nav-item">
+													<a class="nav-link" href="/Panel/Category/" role="button">
+														<i class="las la-th-list menu-icon"></i>
+														<span> @SharedResource.GetString("categories", currentCulture.Name) </span>
+													</a>
+												</li>
+												<li class="nav-item">
+													<a class="nav-link" href="/Panel/Admin/CreateUser/" role="button">
+														<i class="las la-user-plus menu-icon"></i>
+														<span> @SharedResource.GetString("createuser", currentCulture.Name) </span>
+													</a>
+												</li>
+												<li class="nav-item">
+													<a class="nav-link" href="/Panel/Admin/UsersOfAdmin/" role="button">
+														<i class="las la-users menu-icon"></i>
+														<span> @SharedResource.GetString("users", currentCulture.Name) </span>
+													</a>
+												</li>
+												<li class="nav-item">
+													<a class="nav-link" href="/Panel/Admin/Page/" role="button">
+														<i class="las la-shield-alt menu-icon"></i>
+														<span> @SharedResource.GetString("authority", currentCulture.Name) </span>
+													</a>
+												</li>
+												<li class="nav-item">
+													<a class="nav-link" href="/Panel/Admin/WebSiteSettings/" role="button">
+														<i class="las la-tv menu-icon"></i>
+														<span> @SharedResource.GetString("display", currentCulture.Name) </span>
+													</a>
+												</li>
+												<li class="nav-item">
+													<a class="nav-link" href="/Panel/Home/ResourceKeys/" role="button">
+														<i class="las la-book-open menu-icon"></i>
+														<span> @SharedResource.GetString("keymanagement", currentCulture.Name)   </span>
+													</a>
+												</li>
 
-                                    <li class="nav-item">
-                                        <a class="nav-link" href="/Panel/Modules/" role="button">
-                                            <i class="las la-project-diagram menu-icon"></i>
-                                            <span> @SharedResource.GetString("modules", currentCulture.Name) </span>
-                                        </a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="nav-link" href="/Panel/BannerSlider/" role="button">
-                                            <i class="las la-images menu-icon"></i>
-                                            <span> @StaticValueHelpers.Banners </span>
-                                        </a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="nav-link" href="/Panel/Brands/" role="button">
-                                            <i class="las la-globe menu-icon"></i>
-                                            <span> @SharedResource.GetString("brands", currentCulture.Name) </span>
-                                        </a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="nav-link" href="/Panel/Category/" role="button">
-                                            <i class="las la-th-list menu-icon"></i>
-                                            <span> @SharedResource.GetString("categories", currentCulture.Name) </span>
-                                        </a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="nav-link" href="/Panel/Admin/CreateUser/" role="button">
-                                            <i class="las la-user-plus menu-icon"></i>
-                                            <span> @SharedResource.GetString("createuser", currentCulture.Name) </span>
-                                        </a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="nav-link" href="/Panel/Admin/UsersOfAdmin/" role="button">
-                                            <i class="las la-users menu-icon"></i>
-                                            <span> @SharedResource.GetString("users", currentCulture.Name) </span>
-                                        </a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="nav-link" href="/Panel/Admin/Page/" role="button">
-                                            <i class="las la-shield-alt menu-icon"></i>
-                                            <span> @SharedResource.GetString("authority", currentCulture.Name) </span>
-                                        </a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="nav-link" href="/Panel/Admin/WebSiteSettings/" role="button">
-                                            <i class="las la-tv menu-icon"></i>
-                                            <span> @SharedResource.GetString("display", currentCulture.Name) </span>
-                                        </a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="nav-link" href="/Panel/Home/ResourceKeys/" role="button">
-                                            <i class="las la-book-open menu-icon"></i>
-                                            <span> @SharedResource.GetString("keymanagement", currentCulture.Name)   </span>
-                                        </a>
-                                    </li>
-
-                                    @*      <li class="nav-item">
+									@*      <li class="nav-item">
                         <a class="nav-link" href="/Admin/Settings/" role="button">
                         <i class="las la-cog menu-icon"></i>
                         <span>@StaticValueHelpers.Settings</span>
                         </a>
                         </li> *@
-                                }
+								}
 
-                                <li class="nav-item">
-                                    <a class="nav-link" href="/Panel/Ticket/" role="button">
-                                        <i class="las la-file-invoice menu-icon"></i>
-                                        <span> @SharedResource.GetString("tickets", currentCulture.Name) </span>
-                                    </a>
-                                </li>
+										<li class="nav-item">
+											<a class="nav-link" href="/Panel/Ticket/" role="button">
+												<i class="las la-file-invoice menu-icon"></i>
+												<span> @SharedResource.GetString("tickets", currentCulture.Name) </span>
+											</a>
+										</li>
 
-                            </ul>
-                        }
-                    }
+									</ul>
+						}
+					}
 
-                    <!--end navbar-nav--->
-                    @* 	<div class="update-msg text-center">
+					<!--end navbar-nav--->
+					@* 	<div class="update-msg text-center">
                     <div class="d-flex justify-content-center align-items-center thumb-lg update-icon-box  rounded-circle mx-auto">
                     <i class="iconoir-peace-hand h3 align-self-center mb-0 text-primary"></i>
                     </div>
@@ -575,119 +568,117 @@
                     <p class="mb-3 text-muted">Rizz is a high quality web applications.</p>
                     <a href="javascript: void(0);" class="btn text-primary shadow-sm rounded-pill">Upgrade your plan</a>
                     </div> *@
-                </div>
-            </div><!--end startbar-collapse-->
-        </div><!--end startbar-menu-->
-    </div><!--end startbar-->
-    <div class="startbar-overlay d-print-none"></div>
-    <!-- end leftbar-tab-menu-->
+				</div>
+			</div><!--end startbar-collapse-->
+		</div><!--end startbar-menu-->
+	</div><!--end startbar-->
+	<div class="startbar-overlay d-print-none"></div>
+	<!-- end leftbar-tab-menu-->
 
-    <div class="page-wrapper" style="margin-top:-45px;">
+	<div class="page-wrapper" style="margin-top:-45px;">
 
-        <!-- Page Content-->
-        <div class="page-content">
-            <div class="container-xxl">
-                <div class="notification">
-                </div>
-                @RenderBody()
+		<!-- Page Content-->
+		<div class="page-content">
+			<div class="container-xxl">
+				<div class="notification">
+				</div>
+				@RenderBody()
 
-            </div>
+			</div>
 
-            <div class="offcanvas offcanvas-end" tabindex="-1" id="Appearance" aria-labelledby="AppearanceLabel">
-                <div class="offcanvas-header border-bottom justify-content-between">
-                    <h5 class="m-0 font-14" id="AppearanceLabel">Appearance</h5>
-                    <button type="button" class="btn-close text-reset p-0 m-0 align-self-center" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-                </div>
-                <div class="offcanvas-body">
-                    <h6>Account Settings</h6>
-                    <div class="p-2 text-start mt-3">
-                        <div class="form-check form-switch mb-2">
-                            <input class="form-check-input" type="checkbox" id="settings-switch1">
-                            <label class="form-check-label" for="settings-switch1">Auto updates</label>
-                        </div><!--end form-switch-->
-                        <div class="form-check form-switch mb-2">
-                            <input class="form-check-input" type="checkbox" id="settings-switch2" checked>
-                            <label class="form-check-label" for="settings-switch2">Location Permission</label>
-                        </div><!--end form-switch-->
-                        <div class="form-check form-switch">
-                            <input class="form-check-input" type="checkbox" id="settings-switch3">
-                            <label class="form-check-label" for="settings-switch3">Show offline Contacts</label>
-                        </div><!--end form-switch-->
-                    </div><!--end /div-->
-                    <h6>General Settings</h6>
-                    <div class="p-2 text-start mt-3">
-                        <div class="form-check form-switch mb-2">
-                            <input class="form-check-input" type="checkbox" id="settings-switch4">
-                            <label class="form-check-label" for="settings-switch4">Show me Online</label>
-                        </div><!--end form-switch-->
-                        <div class="form-check form-switch mb-2">
-                            <input class="form-check-input" type="checkbox" id="settings-switch5" checked>
-                            <label class="form-check-label" for="settings-switch5">Status visible to all</label>
-                        </div><!--end form-switch-->
-                        <div class="form-check form-switch">
-                            <input class="form-check-input" type="checkbox" id="settings-switch6">
-                            <label class="form-check-label" for="settings-switch6">Notifications Popup</label>
-                        </div><!--end form-switch-->
-                    </div><!--end /div-->
-                </div><!--end offcanvas-body-->
-            </div>
+			<div class="offcanvas offcanvas-end" tabindex="-1" id="Appearance" aria-labelledby="AppearanceLabel">
+				<div class="offcanvas-header border-bottom justify-content-between">
+					<h5 class="m-0 font-14" id="AppearanceLabel">Appearance</h5>
+					<button type="button" class="btn-close text-reset p-0 m-0 align-self-center" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+				</div>
+				<div class="offcanvas-body">
+					<h6>Account Settings</h6>
+					<div class="p-2 text-start mt-3">
+						<div class="form-check form-switch mb-2">
+							<input class="form-check-input" type="checkbox" id="settings-switch1">
+							<label class="form-check-label" for="settings-switch1">Auto updates</label>
+						</div><!--end form-switch-->
+						<div class="form-check form-switch mb-2">
+							<input class="form-check-input" type="checkbox" id="settings-switch2" checked>
+							<label class="form-check-label" for="settings-switch2">Location Permission</label>
+						</div><!--end form-switch-->
+						<div class="form-check form-switch">
+							<input class="form-check-input" type="checkbox" id="settings-switch3">
+							<label class="form-check-label" for="settings-switch3">Show offline Contacts</label>
+						</div><!--end form-switch-->
+					</div><!--end /div-->
+					<h6>General Settings</h6>
+					<div class="p-2 text-start mt-3">
+						<div class="form-check form-switch mb-2">
+							<input class="form-check-input" type="checkbox" id="settings-switch4">
+							<label class="form-check-label" for="settings-switch4">Show me Online</label>
+						</div><!--end form-switch-->
+						<div class="form-check form-switch mb-2">
+							<input class="form-check-input" type="checkbox" id="settings-switch5" checked>
+							<label class="form-check-label" for="settings-switch5">Status visible to all</label>
+						</div><!--end form-switch-->
+						<div class="form-check form-switch">
+							<input class="form-check-input" type="checkbox" id="settings-switch6">
+							<label class="form-check-label" for="settings-switch6">Notifications Popup</label>
+						</div><!--end form-switch-->
+					</div><!--end /div-->
+				</div><!--end offcanvas-body-->
+			</div>
 
-            <footer class="footer text-center text-sm-start d-print-none">
-                <div class="container-xxl">
-                    <div class="row">
-                        <div class="col-12">
-                            <div class="card mb-0 rounded-bottom-0">
-                                <div class="card-body">
-                                    <p class="text-muted mb-0">
-                                        ©
-                                        <script>document.write(new Date().getFullYear())</script>
-                                        DASTİNİ BEBE MARKET
-                                        <span class="text-muted d-none d-sm-inline-block float-end">
-                                            Crafted with
-                                            <i class="iconoir-heart text-danger"></i>
-                                            by Most Idea
-                                        </span>
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </footer>
+			<footer class="footer text-center text-sm-start d-print-none">
+				<div class="container-xxl">
+					<div class="row">
+						<div class="col-12">
+							<div class="card mb-0 rounded-bottom-0">
+								<div class="card-body">
+									<p class="text-muted mb-0">
+										©
+										<script>document.write(new Date().getFullYear())</script>
+										DASTİNİ BEBE MARKET
+										<span class="text-muted d-none d-sm-inline-block float-end">
+											Crafted with
+											<i class="iconoir-heart text-danger"></i>
+											by Most Idea
+										</span>
+									</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</footer>
 
-        </div>
+		</div>
 
-    </div>
+	</div>
 
-    <script src="~/rizztheme/assets/js/jquery-3.7.1.min.js"></script>
+	<script src="~/rizztheme/assets/js/jquery-3.7.1.min.js"></script>
 
-    <script src="~/rizztheme/assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
-    <script src="~/rizztheme/assets/libs/simplebar/simplebar.min.js"></script>
+	<script src="~/rizztheme/assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+	<script src="~/rizztheme/assets/libs/simplebar/simplebar.min.js"></script>
 
-    <script src="~/rizztheme/assets/libs/simple-datatables/umd/simple-datatables.js"></script>
+	<script src="~/rizztheme/assets/libs/simple-datatables/umd/simple-datatables.js"></script>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.0/signalr.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.0/signalr.min.js"></script>
 
-    <!-- Sweet-Alert  -->
-    <script src="~/rizztheme/assets/libs/sweetalert2/sweetalert2.min.js"></script>
-    <script src="~/rizztheme/assets/js/pages/sweet-alert.init.js"></script>
+	<!-- Sweet-Alert  -->
+	<script src="~/rizztheme/assets/libs/sweetalert2/sweetalert2.min.js"></script>
+	<script src="~/rizztheme/assets/js/pages/sweet-alert.init.js"></script>
 
-    <script src="~/rizztheme/assets/js/pages/animation.init.js"></script>
-    <script src="~/rizztheme/assets/js/pages/datatable.init.js"></script>
-    <script src="~/rizztheme/assets/libs/simple-datatables/umd/simple-datatables.js"></script>
-    <script src="~/rizztheme/assets/js/pages/datatable.init.js"></script>
+	<script src="~/rizztheme/assets/js/pages/animation.init.js"></script>
+	<script src="~/rizztheme/assets/js/pages/datatable.init.js"></script>
+	<script src="~/rizztheme/assets/libs/simple-datatables/umd/simple-datatables.js"></script>
+	<script src="~/rizztheme/assets/js/pages/datatable.init.js"></script>
 
-    <script src="~/rizztheme/assets/js/app.js"></script>
+	<script src="~/rizztheme/assets/js/app.js"></script>
 
+	<script type="text/javascript">
 
-    <script type="text/javascript">
+	</script>
 
-    </script>
+		<script src="~/js/layout.js"> </script>
 
-    <!-- Aktif edilecek -->
-    <script src="~/js/layout.js"> </script>
-
-    @await RenderSectionAsync("Scripts", required: false)
+	@await RenderSectionAsync("Scripts", required: false)
 
 </body>
 </html>

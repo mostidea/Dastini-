@@ -64,10 +64,10 @@
     cursor: pointer;
 }
 
-.datatable-pagination a:hover,
-.datatable-pagination button:hover {
-	background-color: #d9d9d9;
-}
+	.datatable-pagination a:hover,
+	.datatable-pagination button:hover {
+		background-color: #41CBD8;
+	}
 
 .datatable-pagination .datatable-active a,
 .datatable-pagination .datatable-active a:focus,
@@ -75,7 +75,7 @@
 .datatable-pagination .datatable-active button,
 .datatable-pagination .datatable-active button:focus,
 .datatable-pagination .datatable-active button:hover {
-	background-color: #d9d9d9;
+	background-color: #41CBD8;
 	cursor: default;
 }
 
