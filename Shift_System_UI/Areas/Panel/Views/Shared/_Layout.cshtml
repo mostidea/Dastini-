@@ -387,17 +387,12 @@
 									<hr />
 								</li>
 
-
-
-								@if (isSuperAdmin)
-								{
-									<li class="nav-item">
-										<a class="nav-link" href="/Panel/Home/" role="button">
-											<i class="las la-home menu-icon"></i>
-											<span>  @SharedResource.GetString("adminhomepage", currentCulture.Name) </span>
-										</a>
-									</li>
-								}
+								<li class="nav-item">
+									<a class="nav-link" href="/Panel/Home/" role="button">
+										<i class="las la-home menu-icon"></i>
+										<span>  @SharedResource.GetString("home", currentCulture.Name) </span>
+									</a>
+								</li>
 
 								<li class="nav-item">
 									<a class="nav-link" href="/Panel/Home/Notifications/" role="button">
