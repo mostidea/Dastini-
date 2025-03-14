@@ -15,13 +15,14 @@ namespace Shift_System.Application.Interfaces
     private readonly SignInManager<AppUser> _SignInManager;
     private readonly IEmailService _EmailService;
     private readonly IHttpContextAccessor _HttpContextAccessor;
-
-    public AuthenticationService(UserManager<AppUser> userManager, SignInManager<AppUser> signInManager, IEmailService emailService, IHttpContextAccessor httpContextAccessor)
+    private readonly IUserLogSaveService _UserLogSaveService;
+    public AuthenticationService(UserManager<AppUser> userManager, SignInManager<AppUser> signInManager, IEmailService emailService, IHttpContextAccessor httpContextAccessor, IUserLogSaveService userLogSaveService)
     {
       _UserManager = userManager;
       _SignInManager = signInManager;
       _EmailService = emailService;
       _HttpContextAccessor = httpContextAccessor;
+      _UserLogSaveService = userLogSaveService;
     }
 
     public async Task<JsonResult> Login(string username, string password)
@@ -172,10 +173,10 @@ namespace Shift_System.Application.Interfaces
                     </p>
                 </div>"
       };
-
       try
       {
         await _EmailService.SendAsync(emailRequest);
+        await _UserLogSaveService.SaveLog(user.Id, Guid.Parse(StaticValueHelpers.ForgotPasswordOperationTypeId));
         return new JsonResult(new { success = true, message = "Şifre sıfırlama bağlantısı e-posta adresinize gönderildi. Bağlantı 15 dakika boyunca geçerlidir!" });
       }
       catch (Exception ex)

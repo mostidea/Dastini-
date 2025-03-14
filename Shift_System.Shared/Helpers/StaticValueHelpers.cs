@@ -146,6 +146,7 @@
 
 
 
+    public const string ForgotPasswordOperationTypeId = "c68be210-d2a0-4c0c-9b59-243ceab471a1";
 
   }
 }

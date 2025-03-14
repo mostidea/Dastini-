@@ -666,4 +666,13 @@
   <data name="notassigned" xml:space="preserve">
     <value>Not Assigned</value>
   </data>
+  <data name="operationtype" xml:space="preserve">
+    <value>Operation Type</value>
+  </data>
+  <data name="operationhistory" xml:space="preserve">
+    <value>Operation History</value>
+  </data>
+  <data name="myaccountinfo" xml:space="preserve">
+    <value>My Account Info</value>
+  </data>
 </root>

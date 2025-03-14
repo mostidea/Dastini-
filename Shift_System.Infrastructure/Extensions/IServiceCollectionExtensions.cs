@@ -34,6 +34,7 @@ public static class IServiceCollectionExtensions
         .AddScoped<ITicketService, TicketService>()
         .AddScoped<IBrandService, BrandService>()
         .AddScoped<IOrderServiceMarket, OrderServiceMarket>()
+        .AddScoped<IUserLogSaveService, UserLogSaveService>()
         .AddSingleton<EncryptionHelper>()
         .AddScoped<AuthenticationService>() //FOR UI
                                             // 🔹 **GeoLocationService'i ekledik**

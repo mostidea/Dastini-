@@ -666,4 +666,13 @@
   <data name="notassigned" xml:space="preserve">
     <value>Atanmadı</value>
   </data>
+  <data name="operationtype" xml:space="preserve">
+    <value>İşlem Tipi</value>
+  </data>
+  <data name="operationhistory" xml:space="preserve">
+    <value>İşlem Geçmişi</value>
+  </data>
+  <data name="myaccountinfo" xml:space="preserve">
+    <value>Hesap Bilgilerim</value>
+  </data>
 </root>

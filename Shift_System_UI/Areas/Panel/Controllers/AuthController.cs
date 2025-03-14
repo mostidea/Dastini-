@@ -27,8 +27,9 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     private readonly IConfiguration _Configuration;
     private readonly AuthenticationService _AuthenticationService;
     private readonly IUnitOfWork _UnitOfWork;
+    private readonly IUserLogSaveService _UserLogSaveService;
 
-    public AuthController(SignInManager<AppUser> signInManager, IHttpClientFactory httpClientFactory, IHttpContextAccessor httpContextAccessor, UserManager<AppUser> userManager, IConfiguration configuration, AuthenticationService authenticationService, IUnitOfWork unitOfWork)
+    public AuthController(SignInManager<AppUser> signInManager, IHttpClientFactory httpClientFactory, IHttpContextAccessor httpContextAccessor, UserManager<AppUser> userManager, IConfiguration configuration, AuthenticationService authenticationService, IUnitOfWork unitOfWork, IUserLogSaveService userLogSaveService)
     {
       _signInManager = signInManager;
       _httpClient = httpClientFactory.CreateClient("ApiClient");
@@ -37,6 +38,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       _Configuration = configuration;
       _AuthenticationService = authenticationService;
       _UnitOfWork = unitOfWork;
+      _UserLogSaveService = userLogSaveService;
     }
 
     [HttpPost]
@@ -61,6 +63,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
           }
         }
         await _signInManager.RefreshSignInAsync(user); // Kullanıcının oturumunu güncelle
+        await _UserLogSaveService.SaveLog(user.Id, Guid.Parse(StaticValueHelpers.ChanePasswordOperationTypeId));
         return Json(new { success = true, message = Messages.Password_Change_Success_TR });
       }
       var errors = string.Join(", ", result.Errors.Select(e => e.Description));
@@ -172,7 +175,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     [Route("/Panel/Account/Login/")]
     public IActionResult Login()
     {
-           //string returnUrl = null
+      //string returnUrl = null
       //if (!string.IsNullOrEmpty(returnUrl) && returnUrl.Length > 2000)
       //{ return RedirectToAction("Index", "Home"); //}
       //ViewData["ReturnUrl"] = returnUrl;
@@ -304,7 +307,8 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       if (result.Succeeded)
       {
         await _userManager.UpdateAsync(user);
-        return View("ConfirmEmailSuccess"); // Onaylandı sayfasına yönlendir
+        await _UserLogSaveService.SaveLog(user.Id, Guid.Parse(StaticValueHelpers.EMailConfirmOperationTypeId));
+        return View("ConfirmEmailSuccess");
       }
       var errors = string.Join(", ", result.Errors.Select(e => e.Description));
       return BadRequest($"E-posta doğrulama başarısız oldu: {errors}");

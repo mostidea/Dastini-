@@ -51,13 +51,31 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       return View();
     }
 
+
+
     [HttpGet]
     public async Task<IActionResult> MyAccountInfo()
     {
-      var _Userid = User.FindFirstValue(ClaimTypes.NameIdentifier);
-      var _result = await _DbContext.Users.Include(x => x.UserLogs).ThenInclude(x => x.OperationType).Where(x => x.Id == _Userid).ToListAsync();
-      return View(_result);
+      var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+      var result = await _DbContext.Users.Where(x => x.Id == userId)
+    .Include(x => x.UserLogs.OrderByDescending(log => log.CreatedDate))
+    .ThenInclude(x => x.OperationType).ToListAsync();
+      return View(result);
     }
+
+
+
+    [HttpGet]
+    public async Task<IActionResult> DeleteUserLogInfo(Guid id)
+    {
+      var _Userid = User.FindFirstValue(ClaimTypes.NameIdentifier);
+      var _result = await _DbContext.UserLogs.FirstOrDefaultAsync(x => x.UserId == _Userid && x.Id == id);
+      _DbContext.Remove(_result);
+      _DbContext.SaveChangesAsync();
+      return RedirectToAction("MyAccountInfo");
+    }
+
+
 
     [HttpGet]
     public async Task<JsonResult> CheckFirstLogin()

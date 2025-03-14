@@ -15,7 +15,7 @@
 		success: function (response) {
 			if (response.success) {
 				Swal.fire("Bilgi", response.message, "success").then(() => {
-					window.location.href = '/Store/Dashboard'; // Başarılıysa ana sayfaya yönlendir
+					window.location.href = '/Panel/Home/'; // Başarılıysa ana sayfaya yönlendir
 				});
 			} else {
 				Swal.fire("Uyarı", response.message, "warning");

@@ -14,7 +14,7 @@
 
 	<div class="card-body">
 		<p>
-			Hesap Durumu:
+			Hesap Durumu :
 			<span style="font-size:smaller" class="badge @(user?.EmailConfirmed == true ? "bg-success" : "bg-warning")">
 				@(user?.EmailConfirmed == true ? "Aktif" : "Pasif")
 			</span>
@@ -23,7 +23,7 @@
 		<p> Kayıt Tarihi: @(user?.CreatedDate?.ToString("dd.MM.yyyy HH:mm") ?? "Bilinmiyor")</p>
 
 		<p>
-			Çift Faktörlü Doğrulama:
+			Çift Faktörlü Doğrulama :
 			<span style="font-size:smaller" class="badge @(user?.TwoFactorEnabled == true ? "bg-success" : "bg-danger")">
 				@(user?.TwoFactorEnabled == true ? "Açık" : "Kapalı")
 			</span>
@@ -31,13 +31,12 @@
 
 		<hr />
 
-		<h5> İşlem Geçmişi </h5>
+		<h6> @SharedResource.GetString("operationhistory", currentCulture.Name) </h6>
 		<div class="table-responsive">
-			<table class="table table-bordered">
+			<table class="table table-bordered table-sm">
 				<thead class="table-light">
 					<tr>
-						<th>@SharedResource.GetString("notificationtype", currentCulture.Name)</th>
-						<th>@SharedResource.GetString("description", currentCulture.Name)</th>
+						<th>@SharedResource.GetString("operationtype", currentCulture.Name)</th>
 						<th>@SharedResource.GetString("date", currentCulture.Name)</th>
 						<th>@SharedResource.GetString("operations", currentCulture.Name)</th>
 					</tr>
@@ -49,12 +48,11 @@
 						{
 							<tr>
 								<td>@log.OperationType?.Name</td>
-								<td>@log.Description</td>
 								<td>@log.CreatedDate</td>
 								<td>
-									<button onclick="deleteNotification('@log.Id')" class="btn btn-sm btn-danger">
-										<i class="fas fa-trash"></i> @SharedResource.GetString("delete", currentCulture.Name)
-									</button>
+									<a href="/Panel/Home/DeleteUserLogInfo?id=@log.Id" class="btn btn-sm btn-danger">
+										<i class="fas fa-times"></i> @SharedResource.GetString("delete", currentCulture.Name)
+									</a>
 								</td>
 							</tr>
 						}
@@ -62,7 +60,7 @@
 					else
 					{
 						<tr>
-							<td colspan="5" class="text-center"> Kayıtlı işlem bulunamadı </td>
+							<td colspan="3" class="text-center"> @SharedResource.GetString("datanotfound", currentCulture.Name) </td>
 						</tr>
 					}
 				</tbody>

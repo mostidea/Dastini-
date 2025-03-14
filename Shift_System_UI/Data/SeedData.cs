@@ -57,7 +57,8 @@ namespace Shift_System_UI.Data
             new OperationType { Id = Guid.Parse("e2013deb-9d3e-4524-a303-2f126084a096"), Name = "E-Posta Doğrulama" },
             new OperationType { Id = Guid.Parse("6951d4fe-fa4c-45de-aa26-66eceb9a531f"), Name = "E-Posta Değişikliği" },
             new OperationType { Id = Guid.Parse("df349b7f-b381-4232-a3d8-5f849b2f1137"), Name = "Şifre Değişikliği" },
-            new OperationType { Id = Guid.Parse("d9ef41ff-0496-4558-835d-1c4c939316ad"), Name = "Rapor Oluşturma" }
+            new OperationType { Id = Guid.Parse("d9ef41ff-0496-4558-835d-1c4c939316ad"), Name = "Rapor Oluşturma" },
+            new OperationType { Id = Guid.Parse("c68be210-d2a0-4c0c-9b59-243ceab471a1"), Name = "Şifremi Unuttum Talebi" }
         });
 
         await dbContext.SaveChangesAsync();
