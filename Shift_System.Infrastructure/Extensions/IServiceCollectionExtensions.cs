@@ -25,8 +25,7 @@ public static class IServiceCollectionExtensions
         .AddScoped<IUserManagementService, UserManagementService>()
         .AddScoped<IUserRoleService, UserRoleService>()
         .AddScoped<IUserCreateService, UserCreateService>()
-        .AddScoped<IUserLogSaveService, UserLogSaveService>()
-        .AddScoped<IBannerService, BannerService>()
+                .AddScoped<IBannerService, BannerService>()
         .AddScoped<ISliderService, SliderService>()
         .AddScoped<IPaymentCardService, PaymentCardService>()
         .AddScoped<IOrderService, OrderService>()
@@ -37,7 +36,7 @@ public static class IServiceCollectionExtensions
         .AddScoped<IOrderServiceMarket, OrderServiceMarket>()
         .AddSingleton<EncryptionHelper>()
         .AddScoped<AuthenticationService>() //FOR UI
-        // 🔹 **GeoLocationService'i ekledik**
+                                            // 🔹 **GeoLocationService'i ekledik**
         .AddHttpClient<GeoLocationService>();
   }
 }

@@ -51,8 +51,6 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       return View();
     }
 
-
-
     [HttpGet]
     public async Task<IActionResult> MyAccountInfo()
     {
