@@ -16,7 +16,7 @@
     success: function (res) {
       Swal.fire({
         icon: res.success ? "success" : "error",
-        //title: res.success ? "Başarılı" : "Hata",
+        title: "Onay",
         text: res.message,
         confirmButtonText: "Tamam"
       }).then((result) => {

@@ -119,6 +119,7 @@ function deleteImage(button) {
   const url = button.getAttribute("data-url");
 
   Swal.fire({
+    title: "Onay",
     text: "Bu resmi silmek istediğinizden emin misiniz?",
     icon: "question",
     showCancelButton: true,
@@ -176,11 +177,10 @@ $(document).ready(function () {
 
 
 
-
-
 function setShowCaseImage(button) {
   const url = button.getAttribute("data-url");
   Swal.fire({
+    title: "Onay",
     text: "Bu resmi vitrin görseli yapmak istiyor musunuz?",
     icon: "question",
     showCancelButton: true,
@@ -209,10 +209,6 @@ function setShowCaseImage(button) {
     }
   });
 }
-
-
-
-
 
 
 
@@ -249,7 +245,7 @@ function addVariant(productId) {
 
 function deleteVariant(variantId) {
   Swal.fire({
-    title: "Onayla",
+    title: "Onay",
     text: "Bu varyantın durumunu değiştirmek istediğinizden emin misiniz?",
     icon: "question",
     showCancelButton: true,
@@ -268,7 +264,7 @@ function deleteVariant(variantId) {
   });
 }
 
- 
+
 function updateVariant(variantId) {
   var row = document.getElementById("variantRow_" + variantId);
   var newStock = parseInt(row.querySelector(".variant-stock").value);  // Sayıya çevir

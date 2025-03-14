@@ -1,8 +1,10 @@
-﻿@model IEnumerable<AppUser>
+﻿@using static Shift_System_UI.Areas.Panel.Controllers.HomeController
+@model UserViewModel
 
 @{
 	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
-	var user = Model?.FirstOrDefault();
+	var user = Model?.User;
+	var roles = Model?.Roles ?? new List<string>(); // Kullanıcının rollerini al
 }
 
 <div class="card shadow-lg rounded-4">
@@ -29,11 +31,18 @@
 			</span>
 		</p>
 
+		<p>
+			Sahip Olduğunuz Roller :	@foreach (var role in roles)
+			{
+					<span style="font-size:smaller" class="badge bg-info">@role</span>
+			}
+		</p>
+
 		<hr />
 
 		<h6> @SharedResource.GetString("operationhistory", currentCulture.Name) </h6>
 		<div class="table-responsive">
-			<table class="table table-bordered table-sm">
+			<table class="table table-bordered table-sm table-sm">
 				<thead class="table-light">
 					<tr>
 						<th>@SharedResource.GetString("operationtype", currentCulture.Name)</th>

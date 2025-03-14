@@ -70,7 +70,7 @@ $(document).ready(function () {
     let key = $(this).data("key");
 
     Swal.fire({
-      title: "Emin misiniz?",
+      title: "Onay",
       text: "Bu işlemi geri alamazsınız!",
       icon: "warning",
       showCancelButton: true,

@@ -16,7 +16,6 @@
 
 		@if (Model != null && Model.Any())
 		{
-
 			<div class="row mb-3 align-items-center">
 				<!-- Filtreleme Alanı (Sol Taraf) -->
 				<div class="col-md-7">
@@ -25,7 +24,7 @@
 							<label for="searchOrderInput" class="input-group-text fw-bold">  @SharedResource.GetString("ordernumber", currentCulture.Name) :</label>
 							<input type="text" name="searchOrderNumber" class="form-control form-control-sm"
 										 value="@ViewBag.SearchOrderNumber" id="searchOrderInput" />
-							<button type="submit" class="btn btn-sm btn-info">Ara</button>
+							<button type="submit" class="btn btn-sm btn-info">  @SharedResource.GetString("search", currentCulture.Name) </button>
 						</div>
 					</form>
 				</div>
@@ -47,7 +46,7 @@
 			</div>
 
 			<div class="table-responsive">
-				<table class="table table-bordered table-bordered">
+				<table class="table table-bordered table-sm">
 					<thead class="table-light">
 						<tr>
 							<th>

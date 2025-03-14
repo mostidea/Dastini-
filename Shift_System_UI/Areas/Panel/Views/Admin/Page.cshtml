@@ -39,7 +39,7 @@
 				<form action="/Panel/Admin/AssignRole" method="post">
 					<div class="mb-3">
 						<label for="Username" class="form-label">Kullanıcı Seçin:</label>
-						<select name="Username" id="Username" class="form-control" required>
+						<select name="Username" id="Username" class="form-control form-control-sm" required>
 							<option value="">Kullanıcı Seçin</option>
 							@foreach (var user in Model.Users)
 							{
@@ -50,7 +50,7 @@
 
 					<div class="mb-3">
 						<label for="RoleName" class="form-label">Rol Seçin:</label>
-						<select name="RoleName" id="RoleName" class="form-control" required>
+						<select name="RoleName" id="RoleName" class="form-control form-control-sm" required>
 							<option value="">Rol Seçin</option>
 							@foreach (var role in Model.Roles)
 							{
@@ -71,7 +71,7 @@
 					<div class="mb-3">
 						<label for="roleName" class="form-label">Rol İsmi:</label>
 						<input type="text" min="3" name="roleName" id="roleName"
-							   class="form-control" placeholder="Rol İsmi" required />
+									 class="form-control form-control-sm" placeholder="Rol İsmi" required />
 					</div>
 					<button type="submit" class="btn btn-sm btn-info w-100">
 						<i class="fas fa-plus"></i>  Rol Oluştur
@@ -85,7 +85,7 @@
 				<form action="/Panel/Admin/DeleteRole" method="post">
 					<div class="mb-3">
 						<label for="roleToDelete" class="form-label">Silinecek Rolü Seçin:</label>
-						<select name="roleToDelete" id="roleToDelete" class="form-control" required>
+						<select name="roleToDelete" id="roleToDelete" class="form-control form-control-sm" required>
 							<option value="">Rol Seçin</option>
 							@foreach (var role in Model.Roles)
 							{
@@ -102,10 +102,10 @@
 
 		<hr />
 		<div class="table-responsive">
-			<table class="table table-bordered dataTable" id="datatable_2">
+			<table class="table table-bordered table-sm dataTable" id="datatable_2">
 				<thead>
 					<tr>
-						<th>Görsel</th>
+						@* <th>Görsel</th> *@
 						<th>Kullanıcı Adı</th>
 						<th>Adı Soyadı</th>
 						<th>Email</th>
@@ -121,7 +121,7 @@
 					{
 						var user = Model.Users.FirstOrDefault(u => u.UserName == userRole.Username);
 						<tr>
-							<td>  <img src="@user.Picture" width="35" height="35" />  </td>
+							@* <td>  <img src="@user.Picture" width="85" height="85" />  </td> *@
 							<td>@userRole.Username</td>
 							<td>@userRole.FullName</td>
 							<td>@userRole.Email</td>
@@ -145,11 +145,11 @@
 							}
 							@if (@user.EmailConfirmed)
 							{
-								<td><span class="badge bg-success">Aktif</span></td>
+								<td><span class="badge bg-info">Aktif</span></td>
 							}
 							else
 							{
-								<td><span class="badge bg-danger">Pasif</span></td>
+								<td><span class="badge bg-warning">Pasif</span></td>
 							}
 							<td>
 								<div class="btn-group" role="group">

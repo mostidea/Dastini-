@@ -73,7 +73,7 @@
     // Modül Durdurma
     window.stopModule = function (moduleId) {
         Swal.fire({
-            title: "Modülü Devre Dışı Bırak",
+          title: "Onay",
             text: "Bu modülü devre dışı bırakmak istediğinize emin misiniz?",
             icon: "warning",
             showCancelButton: true,

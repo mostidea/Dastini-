@@ -7,7 +7,7 @@
 <div class="card shadow-lg rounded-4">
 	<div class="card-header">
 		<h5 class="card-title">
-			<i style="font-size:large" class="las la-ticket-alt"></i> Destek Talebi Detayları
+			<i style="font-size:large" class="las la-ticket-alt"></i> @SharedResource.GetString("ticketdetail", currentCulture.Name)
 		</h5>
 	</div>
 	<div class="card-body">
@@ -15,30 +15,37 @@
 		<!-- SOL TARAF: Talep Bilgileri -->
 		<div class="row col-md-12">
 			<div class="table-responsive">
-				<table class="table table-bordered table-bordered">
+				<table class="table table-bordered table-sm">
 					<tr>
-						<th style="width: 20%;">  @SharedResource.GetString("subject", currentCulture.Name)  </th>
+						<th class="table-light" style="width: 15%;">  @SharedResource.GetString("subject", currentCulture.Name)  </th>
 						<td style="width: 30%;">@Model.Subject</td>
-						<th style="width: 20%;">  @SharedResource.GetString("ticketno", currentCulture.Name) </th>
+						<th class="table-light" style="width: 15%;">  @SharedResource.GetString("ticketno", currentCulture.Name) </th>
 						<td style="width: 30%;">@Model.TicketNumber</td>
 					</tr>
 					<tr>
-						<th>Talebi Oluşturan</th>
+						<th class="table-light" style="width: 15%;">  Ad Soyad </th>
 						<td>@Model.AppUser.FullName</td>
-						<th>  @SharedResource.GetString("date", currentCulture.Name)  </th>
+						<th class="table-light" style="width: 15%;">  @SharedResource.GetString("date", currentCulture.Name)  </th>
 						<td>@Model.CreatedDate</td>
 					</tr>
 					<tr>
-						<th> @SharedResource.GetString("status", currentCulture.Name)</th>
-						<td colspan="3">
-							<span style="font-size:smaller" class="badge @(Model.UserApproved ? "bg-success" : "bg-warning")">
+						<th class="table-light" style="width: 15%;">  @SharedResource.GetString("status", currentCulture.Name) </th>
+						<td>
+							<span style="font-size:smaller" class="badge @(Model.UserApproved ? "bg-info" : "bg-warning")">
 								@(Model.UserApproved ? "Kapandı" : "Açık")
 							</span>
 						</td>
+						@if (Model.UserApproved)
+						{
+							<th class="table-light" style="width: 15%;"> Yanıtlanabilir </th>
+							<td colspan="3">
+								<span style="font-size:smaller" class="badge bg-danger"> Hayır </span>
+							</td>
+						}
 					</tr>
 					<tr>
-						<th>Mesaj</th>
-						<td colspan="3">@Model.Description</td>
+						<th class="table-light" style="width: 15%;">   Mesaj  </th>
+						<td colspan="3"> @Model.Description </td>
 					</tr>
 				</table>
 
@@ -65,10 +72,30 @@
 			</p>
 		</div>
 
+		<!-- YANIT EKLEME FORMU -->
+		@if (!Model.UserApproved)
+		{
+			@if (User.IsInRole("Dealer") || User.IsInRole("SuperAdmin"))
+			{
+				<h5>@SharedResource.GetString("addanswer", currentCulture.Name)</h5>
+				<form id="addAnswerForm">
+					<input type="hidden" id="ticketId" value="@Model.Id">
+					<div class="mb-3">
+						<textarea class="form-control" id="answerMessage" required></textarea>
+					</div>
+					<button type="submit" class="btn btn-sm btn-primary">
+						<i class="fas fa-paper-plane"></i>
+						@SharedResource.GetString("send", currentCulture.Name)
+					</button>
+				</form>
+			}
+		}
+
+		<hr>
 		<!-- TALAP YANITLARI -->
 		<div class="row">
 			<div class="col-md-12">
-				<h5>Yanıtlar</h5>
+				<h5>@SharedResource.GetString("answers", currentCulture.Name)</h5>
 				<div class="list-group">
 					@if (Model.TicketAnswers.Any())
 					{
@@ -87,30 +114,6 @@
 				</div>
 			</div>
 		</div>
-
-		<hr>
-
-		<!-- YANIT EKLEME FORMU -->
-		@if (!Model.UserApproved)
-
-		{
-			@if (User.IsInRole("Dealer") || User.IsInRole("SuperAdmin"))
-			{
-				<h5>Yanıt Ekle</h5>
-				<form id="addAnswerForm">
-					<input type="hidden" id="ticketId" value="@Model.Id">
-					<div class="mb-3">
-						<textarea class="form-control" id="answerMessage" placeholder="Yanıtınızı yazın..." required></textarea>
-					</div>
-					<button type="submit" class="btn btn-sm btn-primary"> <i class="fas fa-paper-plane"></i> 
-						@SharedResource.GetString("send", currentCulture.Name) </button>
-				</form>
-			}
-		}
-		else
-		{
-			@* <p class="text-danger"><strong>❌ Bu talep kapatılmıştır, yeni yanıt ekleyemezsiniz.</strong></p> *@
-		}
 
 	</div>
 </div>

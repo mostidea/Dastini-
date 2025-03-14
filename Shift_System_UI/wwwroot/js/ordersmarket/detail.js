@@ -4,7 +4,7 @@
         var storeId = $(this).data("store-id");
 
         Swal.fire({
-            title: "Emin misiniz?",
+          title: "Onay",
             text: "Bu siparişi seçilen mağazaya atamak istiyor musunuz?",
             icon: "question",
             showCancelButton: true,

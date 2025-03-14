@@ -140,7 +140,7 @@ $("#btnResetpassword").click(function () {
   }
 
   Swal.fire({
-    title: "Şifre Sıfırlama",
+    title: "Onay",
     text: "Kayıtlı e-posta adresinize şifre sıfırlama bağlantısı göndermek istiyor musunuz?",
     icon: "warning",
     showCancelButton: true,

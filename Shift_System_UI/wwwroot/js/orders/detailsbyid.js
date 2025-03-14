@@ -1,6 +1,7 @@
 ﻿function confirmPay(button) {
 	const url = button.getAttribute("data-url");
 	Swal.fire({
+		title: "Onay",
 		text: "Bu siparişin ödeme kaydını tamamlamak istiyor musunuz?",
 		icon: "question",
 		showCancelButton: true,
@@ -33,6 +34,7 @@
 function confirmOrder(button) {
 	const url = button.getAttribute("data-url");
 	Swal.fire({
+		title: "Onay",
 		text: "Bu siparişi onaylamak istediğinizden emin misiniz?",
 		icon: "question",
 		showCancelButton: true,

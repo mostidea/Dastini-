@@ -1,7 +1,6 @@
 ﻿@model IEnumerable<Store>
 
 @{
-	// Kullanıcının seçtiği dili al (RequestCulture'dan çekiyoruz)
 	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
 }
 
@@ -13,11 +12,13 @@
 	</div>
 	<div class="card-body">
 
+		<input type="text" id="searchInput" class="form-control form-control-sm mb-3" placeholder="@SharedResource.GetString("search", currentCulture.Name)">
+
 		@if (Model != null && Model.Any())
 		{
 			<div class="table-responsive">
-				<table class="table table-bordered dataTable" id="datatable_2">
-					<thead>
+				<table class="table table-bordered table-sm" id="storeTable">
+					<thead class="table-light">
 						<tr>
 							<th>@SharedResource.GetString("storename", currentCulture.Name)</th>
 							<th>@SharedResource.GetString("authorized", currentCulture.Name)</th>
@@ -28,7 +29,7 @@
 							<th>@SharedResource.GetString("operations", currentCulture.Name)</th>
 						</tr>
 					</thead>
-					<tbody> 
+					<tbody>
 						@foreach (var store in Model)
 						{
 							<tr>
@@ -39,7 +40,7 @@
 								<td>@store.City.Name</td>
 								<td>
 									<a href="/Panel/Store/AssignModules/@store.Id" class="btn btn-sm btn-secondary">
-										<i class="fas fa-project-diagram"></i> @SharedResource.GetString("assignmodule", currentCulture.Name)
+										<i class="fas fa-plus"></i> @SharedResource.GetString("assignmodule", currentCulture.Name)
 									</a>
 								</td>
 								<td>
@@ -62,6 +63,13 @@
 
 @section Scripts {
 	<script type="text/javascript">
-		 
+			$(document).ready(function () {
+			$("#searchInput").on("keyup", function () {
+				var value = $(this).val().toLowerCase();
+				$("#storeTable tbody tr").filter(function () {
+					$(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
+				});
+			});
+		});
 	</script>
 }

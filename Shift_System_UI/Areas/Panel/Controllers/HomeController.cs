@@ -3,6 +3,7 @@ using System.Security.Claims;
 using System.Xml.Linq;
 using Dapper;
 using MediatR;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -23,13 +24,15 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     private readonly IMediator _Mediator;
     private readonly IUnitOfWork _UnitOfWork;
     private readonly ApplicationDbContext _DbContext;
+    private readonly UserManager<AppUser> _UserManager;
 
-    public HomeController(IMediator mediator, IUnitOfWork unitOfWork, ApplicationDbContext dbContext, IWebHostEnvironment env)
+    public HomeController(IMediator mediator, IUnitOfWork unitOfWork, ApplicationDbContext dbContext, IWebHostEnvironment env, UserManager<AppUser> userManager)
     {
       _resourceFolder = Path.Combine(env.WebRootPath, "Resources");
       _Mediator = mediator;
       _UnitOfWork = unitOfWork;
       _DbContext = dbContext;
+      _UserManager = userManager;
     }
 
     [HttpGet]
@@ -52,16 +55,29 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     }
 
 
+    public class UserViewModel
+    {
+      public AppUser User { get; set; }
+      public List<string> Roles { get; set; }
+    }
 
     [HttpGet]
     public async Task<IActionResult> MyAccountInfo()
     {
       var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-      var result = await _DbContext.Users.Where(x => x.Id == userId)
-    .Include(x => x.UserLogs.OrderByDescending(log => log.CreatedDate))
-    .ThenInclude(x => x.OperationType).ToListAsync();
-      return View(result);
+      var user = await _DbContext.Users
+          .Include(x => x.UserLogs.OrderByDescending(log => log.CreatedDate))
+          .ThenInclude(x => x.OperationType)
+          .FirstOrDefaultAsync(x => x.Id == userId);
+      var roles = await _UserManager.GetRolesAsync(user);
+      var model = new UserViewModel
+      {
+        User = user,
+        Roles = roles.ToList()
+      };
+      return View(model);
     }
+
 
 
 

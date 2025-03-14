@@ -1,5 +1,9 @@
 ﻿@model Store
 
+@{
+	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
+}
+
 <div class="card shadow-lg rounded-4">
 	<div class="card-header   d-flex justify-content-between align-items-center">
 		<h5 class="card-title mb-0">  <i style="font-size:large" class="las la-store"></i> Mağaza Detay  </h5>
@@ -29,34 +33,34 @@
 									<form id="storeInfoForm">
 										<div class="row g-2">
 											<div class="col-md-6">
-												<label class="form-label"> <i class="fas fa-store"></i> Mağaza Adı</label>
+												<label class="form-label"> <i class="fas fa-store"></i> @SharedResource.GetString("storename", currentCulture.Name)  </label>
 												<input type="text" class="form-control form-control-sm" id="storeName" value="@Model.Name">
 											</div>
 											<div class="col-md-6">
-												<label class="form-label"><i class="fas fa-map-marker-alt"></i> Posta Kodu</label>
+												<label class="form-label"><i class="fas fa-map-marker-alt"></i> @SharedResource.GetString("postalcode", currentCulture.Name) </label>
 												<input type="text" class="form-control form-control-sm" id="postalCode" value="@Model.PostalCode">
 											</div>
 											<div class="col-md-6">
-												<label class="form-label"><i class="fas fa-id-card"></i> Vergi No</label>
+												<label class="form-label"><i class="fas fa-id-card"></i> @SharedResource.GetString("taxnumber", currentCulture.Name)  </label>
 												<input type="text" class="form-control form-control-sm" id="taxNumber" value="@Model.TaxNumber">
 											</div>
 											<div class="col-md-6">
-												<label class="form-label"><i class="fas fa-building"></i> Vergi Dairesi</label>
+												<label class="form-label"><i class="fas fa-building"></i> @SharedResource.GetString("taxoffice", currentCulture.Name)  </label>
 												<input type="text" class="form-control form-control-sm" id="taxOffice" value="@Model.TaxOffice">
 											</div>
 											<div class="col-md-6">
-												<label class="form-label"><i class="fas fa-phone"></i> Telefon</label>
+												<label class="form-label"><i class="fas fa-phone"></i> @SharedResource.GetString("phone", currentCulture.Name) </label>
 												<input type="text" class="form-control " id="phoneNumber" value="@Model.PhoneNumber">
 											</div>
 											<div class="col-md-6">
-												<label class="form-label"><i class="fas fa-user"></i> Hesap Açılış Tarihi</label>
+												<label class="form-label"><i class="fas fa-user"></i> @SharedResource.GetString("createddate", currentCulture.Name)  </label>
 												<input type="text" class="form-control form-control-sm " id="createdDate" value="@Model.CreatedDate.Value.ToShortDateString()" disabled>
 											</div>
 										</div>
 
 										<div class="text-end mt-3">
 											<button type="button" class="btn btn-sm btn-info px-3" id="updateStoreInfo">
-												<i class="fas fa-edit"></i> Güncelle
+												<i class="fas fa-edit"></i> @SharedResource.GetString("update", currentCulture.Name)
 											</button>
 										</div>
 									</form>
@@ -67,7 +71,7 @@
 				</div>
 			</div>
 
-						<div class="col-12">
+			<div class="col-12">
 				<div class="card shadow-lg">
 					<div class="card-body">
 						<div class="row g-3 text-center">
@@ -99,5 +103,5 @@
 </div>
 
 @section Scripts {
-			 <script src="~/js/stores/editbyid.js"></script>
+	<script src="~/js/stores/editbyid.js"></script>
 }

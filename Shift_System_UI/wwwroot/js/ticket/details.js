@@ -4,7 +4,7 @@
 		var ticketId = $(this).data("ticket-id");
 
 		Swal.fire({
-			title: "Emin misiniz?",
+			title: "Onay",
 			text: "Bu talebi kapattığınızda artık yanıt eklenemeyecek!",
 			icon: "warning",
 			showCancelButton: true,

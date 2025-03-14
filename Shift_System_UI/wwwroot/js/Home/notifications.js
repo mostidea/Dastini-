@@ -3,7 +3,7 @@
 };
 function deleteNotification(notificationId) {
 	Swal.fire({
-		title: "Emin misiniz?",
+		title: "Onay",
 		text: "Bu bildirimi silmek istediğinize emin misiniz?",
 		icon: "question",
 		showCancelButton: true,

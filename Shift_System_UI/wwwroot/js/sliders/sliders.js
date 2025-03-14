@@ -119,7 +119,7 @@ $(document).ready(function () {
     var url = '/Panel/BannerSlider/DeleteSlider?id=' + sliderId;
 
     Swal.fire({
-      title: "Uyarı",
+      title: "Onay",
       text: "Bu sliderı silmek istediğinizden emin misiniz?",
       icon: "warning",
       showCancelButton: true,
@@ -155,7 +155,7 @@ $(document).ready(function () {
     var url = '/Panel/BannerSlider/DeleteBanner?id=' + bannerId;
 
     Swal.fire({
-      title:"Uyarı",
+      title: "Onay",
       text: "Bu bannerı ve bağlı sliderları silmek istediğinizden emin misiniz?",
       icon: "warning",
       showCancelButton: true,

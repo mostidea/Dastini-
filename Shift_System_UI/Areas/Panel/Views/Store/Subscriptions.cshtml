@@ -1,5 +1,10 @@
 ﻿@model IEnumerable<ModuleOfStore>
 
+@{
+	// Kullanıcının seçtiği dili al (RequestCulture'dan çekiyoruz)
+	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
+}
+
 <div class="card shadow-lg rounded-4">
 	<div class="card-header d-flex justify-content-between align-items-center">
 		<h5 class="card-title mb-0">
@@ -10,20 +15,20 @@
 		@if (Model != null && Model.Any())
 		{
 			<div class="card-sub">
-				Aşağıda mevcut abonelik işlemlerini yapabilirsiniz  :
+				Aşağıda mevcut abonelik işlemlerini yapabilirsiniz :
 			</div>
 
 			<div class="table-responsive">
-				<table id="datatable_2" class="table table-bordered datatable">
+				<table id="datatable_2" class="table table-bordered table-sm datatable">
 					<thead>
 						<tr>
-							<th>Abonelik Adı</th>
-							<th>Başlangıç Tarihi</th>
-							<th>Bitiş Tarihi</th>
-							<th>Kalan Süre </th>
-							<th>Periyot</th>
-							<th>Durum</th>
-							<th>Kayıt Tarihi</th>
+							<th> Abonelik Adı </th>
+							<th> Başlangıç Tarihi </th>
+							<th> Bitiş Tarihi </th>
+							<th> Kalan Süre </th>
+							<th> Periyot </th>
+							<th> Durum </th>
+							<th> Kayıt Tarihi </th>
 						</tr>
 					</thead>
 					<tbody>
@@ -51,52 +56,11 @@
 		}
 		else
 		{
-			<span style="font-size:medium" class="badge bg-danger"> Abonelik Bilgisi Bulunamadı </span>
-		}
-	</div>
-
-	<hr />
-
-	<div class="card-header d-flex justify-content-between align-items-center">
-		<h5 class="card-title mb-0">
-			<i class="fas fa-dollar"></i> Abonelik Ödeme Geçmişi
-		</h5>
-	</div>
-	<div class="card-body">
-		@if (Model != null && Model.Any())
-		{
-			<div class="table-responsive">
-				<table id="datatable_1" class="table table-bordered datatable">
-					<thead>
-						<tr>
-							<th>Abonelik Adı</th>
-							<th>Tutar</th>
-							<th>Ödeme Tarihi</th>
-						</tr>
-					</thead>
-					<tbody>
-						@foreach (var item in Model)
-						{
-							<tr>
-								<td>@item.ModulePackage.Name  </td>
-								<td>@item.ModulePackage.Price  </td>
-								<td>@item.CreatedDate  </td>
-							</tr>
-						}
-					</tbody>
-				</table>
-			</div>
-		}
-		else
-		{
-			<span style="font-size:medium" class="badge bg-danger"> Abonelik Bilgisi Bulunamadı </span>
+			<span style="font-size:smaller" class="badge bg-warning">  @SharedResource.GetString("datanotfound", currentCulture.Name) </span>
 		}
 	</div>
 
 </div>
 
 @section Scripts {
-	<script type="text/javascript">
-
-	</script>
 }
