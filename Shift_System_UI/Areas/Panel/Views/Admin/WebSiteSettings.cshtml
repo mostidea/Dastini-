@@ -11,8 +11,8 @@
 	<div class="card-body">
 
 		<div class="table-responsive">
-			<table class="table table-bordered table-sm dataTable" id="datatable_2">
-				<thead>
+			<table class="table table-bordered table-sm">
+				<thead class="table-light">
 					<tr>
 						<th> 		@SharedResource.GetString("name", currentCulture.Name) </th>
 						<th>Değer</th>
@@ -34,11 +34,11 @@
 									}
 									else if (item.Name == "MağazaSözleşme" || item.Name == "MarketSözleşme")
 									{
-										<textarea id="textareaInput-@item.Id" class="form-control form-control-sm">@item.Value</textarea>
+										<textarea id="textareaInput-@item.Id" rows="8" class="form-control form-control-sm">@item.Value</textarea>
 									}
 									else
 									{
-										<input type="text" id="textInput-@item.Id" class="form-control form-control-sm" value="@item.Value" />
+										<input type="text" id="textInput-@item.Id" rows="8" class="form-control form-control-sm" value="@item.Value" />
 									}
 								</td>
 								<td>

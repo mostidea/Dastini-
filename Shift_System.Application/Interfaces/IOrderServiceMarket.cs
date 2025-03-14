@@ -219,19 +219,25 @@ namespace Shift_System.Application.Interfaces
       }
 
       // 🔹 Desteklenen sıralama sütunlarını listeleyelim:
-      List<string> validColumns = new() { "OrderNumber", "CreatedDate", "StoreName" };
+      List<string> validColumns = new() { "OrderNumber", "CreatedDate", "StoreName", "Status" };
 
       if (!validColumns.Contains(sortColumn))
       {
         sortColumn = "CreatedDate";
       }
 
-      // 🔹 StoreName sıralaması için özel durum ekleyelim
+      // 🔹 Özel sıralama işlemleri
       if (sortColumn == "StoreName")
       {
         ordersQuery = sortOrder == "asc"
-            ? ordersQuery.OrderBy(x => x.Store.Name) // Store ismine göre ASC sıralama
-            : ordersQuery.OrderByDescending(x => x.Store.Name); // Store ismine göre DESC sıralama
+            ? ordersQuery.OrderBy(x => x.Store.Name)
+            : ordersQuery.OrderByDescending(x => x.Store.Name);
+      }
+      else if (sortColumn == "Status")
+      {
+        ordersQuery = sortOrder == "asc"
+            ? ordersQuery.OrderBy(x => x.OperationType.Name)
+            : ordersQuery.OrderByDescending(x => x.OperationType.Name);
       }
       else
       {

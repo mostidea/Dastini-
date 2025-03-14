@@ -67,7 +67,11 @@
 							<th>@SharedResource.GetString("city", currentCulture.Name)</th>
 							<th> @SharedResource.GetString("district", currentCulture.Name) </th>
 							<th>@SharedResource.GetString("total", currentCulture.Name)</th>
-							<th>@SharedResource.GetString("status", currentCulture.Name)</th>
+							<th>
+								<a href="@Url.Action("Index", new { page = ViewBag.CurrentPage, searchOrderNumber = ViewBag.SearchOrderNumber, pageSize = ViewBag.PageSize, sortColumn = "Status", sortOrder = ViewBag.SortColumn == "Status" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
+									@SharedResource.GetString("status", currentCulture.Name) @(ViewBag.SortColumn == "Status" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
+								</a>
+							</th>
 							<th>@SharedResource.GetString("operations", currentCulture.Name)</th>
 						</tr>
 					</thead>
