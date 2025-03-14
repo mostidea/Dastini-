@@ -667,4 +667,34 @@
   <data name="notassigned" xml:space="preserve">
     <value>Atanmadı</value>
   </data>
+  <data name="operationtype" xml:space="preserve">
+    <value />
+  </data>
+  <data name="operationhistory" xml:space="preserve">
+    <value />
+  </data>
+  <data name="myaccountinfo" xml:space="preserve">
+    <value />
+  </data>
+  <data name="period" xml:space="preserve">
+    <value>Periyot</value>
+  </data>
+  <data name="createddate" xml:space="preserve">
+    <value>Kayıt Tarihi</value>
+  </data>
+  <data name="updateddate" xml:space="preserve">
+    <value>Güncelleme Tarihi</value>
+  </data>
+  <data name="startdate" xml:space="preserve">
+    <value>Başlangıç Tarihi</value>
+  </data>
+  <data name="enddate" xml:space="preserve">
+    <value>Bitiş Tarihi</value>
+  </data>
+  <data name="remainingtime" xml:space="preserve">
+    <value />
+  </data>
+  <data name="subscriptionname" xml:space="preserve">
+    <value>Abonelik Adı</value>
+  </data>
 </root>

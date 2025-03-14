@@ -675,4 +675,25 @@
   <data name="myaccountinfo" xml:space="preserve">
     <value>My Account Info</value>
   </data>
+  <data name="period" xml:space="preserve">
+    <value>Period</value>
+  </data>
+  <data name="createddate" xml:space="preserve">
+    <value>Created Date</value>
+  </data>
+  <data name="updateddate" xml:space="preserve">
+    <value>Updated Date</value>
+  </data>
+  <data name="startdate" xml:space="preserve">
+    <value>Start Date</value>
+  </data>
+  <data name="enddate" xml:space="preserve">
+    <value>End Date</value>
+  </data>
+  <data name="remainingtime" xml:space="preserve">
+    <value>Remaining Time</value>
+  </data>
+  <data name="subscriptionname" xml:space="preserve">
+    <value>Subscription Name</value>
+  </data>
 </root>

@@ -81,6 +81,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       if (module == null) return NotFound();
       module.EndDate = module.EndDate.AddDays(duration); // 🔹 Kullanıcının girdiği süre kadar uzat
       module.OperationTypeId = Guid.Parse(StaticValueHelpers.ExtendModuleOperationTypeId);
+      module.UpdatedDate = DateTime.Now;
       await _DbContext.SaveChangesAsync();
       return Json(new { success = true, message = $"Modül süresi {duration} gün uzatıldı." });
     }
@@ -94,6 +95,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
 
       module.EndDate = DateTime.Now;
       module.OperationTypeId = Guid.Parse(StaticValueHelpers.StopModuleOperationTypeId);
+      module.UpdatedDate = DateTime.Now;
       await _DbContext.SaveChangesAsync();
       return Json(new { success = true, message = "Modül devre dışı bırakıldı." });
     }
