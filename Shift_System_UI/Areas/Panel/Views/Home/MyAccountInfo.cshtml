@@ -15,28 +15,40 @@
 	</div>
 
 	<div class="card-body">
-		<p>
-			Hesap Durumu :
-			<span style="font-size:smaller" class="badge @(user?.EmailConfirmed == true ? "bg-success" : "bg-warning")">
-				@(user?.EmailConfirmed == true ? "Aktif" : "Pasif")
-			</span>
-		</p>
 
-		<p> Kayıt Tarihi: @(user?.CreatedDate?.ToString("dd.MM.yyyy HH:mm") ?? "Bilinmiyor")</p>
-
-		<p>
-			Çift Faktörlü Doğrulama :
-			<span style="font-size:smaller" class="badge @(user?.TwoFactorEnabled == true ? "bg-success" : "bg-danger")">
-				@(user?.TwoFactorEnabled == true ? "Açık" : "Kapalı")
-			</span>
-		</p>
-
-		<p>
-			Sahip Olduğunuz Roller :	@foreach (var role in roles)
-			{
-					<span style="font-size:smaller" class="badge bg-info">@role</span>
-			}
-		</p>
+		<div class="table-responsive">
+			<table class="table table-bordered table-sm text-center">
+				<thead class="table-light">
+					<tr>
+						<th> Hesap Durumu </th>
+						<th> Çift Faktörlü Doğrulama </th>
+						<th> Kayıt Tarihi </th>
+						<th> Sahip Olduğunuz Roller </th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							<span style="font-size:smaller" class="badge @(user?.EmailConfirmed == true ? "bg-info" : "bg-warning")">
+								@(user?.EmailConfirmed == true ? "Aktif" : "Pasif")
+							</span>
+						</td>
+						<td>
+							<span style="font-size:smaller" class="badge @(user?.TwoFactorEnabled == true ? "bg-info" : "bg-danger")">
+								@(user?.TwoFactorEnabled == true ? "Açık" : "Kapalı")
+							</span>
+						</td>
+						<td>@(user?.CreatedDate?.ToString("dd.MM.yyyy HH:mm") ?? "Bilinmiyor")</td>
+						<td>
+							@foreach (var role in roles)
+							{
+								<span style="font-size:smaller" class="badge bg-secondary">@role</span>
+							}
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
 
 		<hr />
 

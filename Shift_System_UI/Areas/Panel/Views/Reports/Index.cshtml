@@ -1,8 +1,6 @@
 ﻿@{
-	// Kullanıcının seçtiği dili al (RequestCulture'dan çekiyoruz)
 	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
 }
-
 
 <div class="card shadow-lg rounded-4">
 	<div class="card-header d-flex justify-content-between align-items-center">
@@ -14,21 +12,21 @@
 	<div class="card-body">
 		<div class="row">
 
-			<div class="col-lg-6 mb-4">
-				<a href="/Panel/Reports/Orders/" class="btn w-100 btn-info btn-lg py-4" style="font-size: 1.1rem;">
-					<i class="fas fa-box-open fa-2x"></i>   @SharedResource.GetString("headquartersorders", currentCulture.Name)
+			<div class="col-lg-4 mb-4">
+				<a href="/Panel/Reports/Orders/" class="btn w-100 btn-info btn-lg" style="font-size: 1.5rem;">
+					<i class="fas fa-box-open"></i> @SharedResource.GetString("headquartersorders", currentCulture.Name)
 				</a>
 			</div>
 
-			<div class="col-lg-6 mb-4">
-				<a href="/Panel/Reports/CustomerOrders/" class="btn w-100 btn-secondary btn-lg py-4" style="font-size: 1.1rem;">
-					<i class="fas fa-user fa-2x"></i> @SharedResource.GetString("customerorders", currentCulture.Name)
+			<div class="col-lg-4 mb-4">
+				<a href="/Panel/Reports/CustomerOrders/" class="btn w-100 btn-secondary btn-lg" style="font-size: 1.5rem;">
+					<i class="fas fa-user"></i> @SharedResource.GetString("customerorders", currentCulture.Name)
 				</a>
 			</div>
 
-			<div class="col-lg-6 mb-4">
-				<a class="btn w-100 btn-info btn-lg py-4" style="font-size: 1.1rem;">
-					<i class="fas fa-money-bill-wave-alt fa-2x"></i> Kar / Zarar Raporları
+			<div class="col-lg-4 mb-4">
+				<a class="btn w-100 btn-info btn-lg" style="font-size: 1.5rem;">
+					<i class="fas fa-money-bill-wave-alt"></i> Kar / Zarar Raporları
 				</a>
 			</div>
 
