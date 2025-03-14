@@ -39,17 +39,20 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       return View(_result);
     }
 
-
-
     [HttpGet]
     [Authorize(Roles = "SuperAdmin,StoreAdmin")]
     public async Task<IActionResult> AssignModules(Guid id)
     {
-      var store = await _DbContext.Stores.Include(x => x.City).Include(x => x.District).FirstOrDefaultAsync(x => x.Id == id);
+      var store = await _DbContext.Stores.Include(x => x.City).Include(x => x.District).Include(x => x.AppUser).FirstOrDefaultAsync(x => x.Id == id);
       ViewBag.StoreId = store.Id;
       ViewBag.StoreName = store.Name;
       ViewBag.StoreCity = store.City.Name;
       ViewBag.StoreDistrict = store.District.Name;
+      ViewBag.StoreTaxOffice = store.TaxOffice;
+      ViewBag.StoreTaxNumber = store.TaxNumber;
+      ViewBag.StorePhone = store.PhoneNumber;
+      ViewBag.AuthorizedPerson = store.AppUser.FullName;
+      ViewBag.AuthorizedPersonPhone = store.AppUser.PhoneNumber;
       var modules = await _DbContext.ModuleOfStores.Include(x => x.OperationType).Include(x => x.ModulePackage).Where(x => x.StoreId == id).ToListAsync();
       ViewBag.AvailableModules = await _DbContext.ModulePackages.Where(x => !modules.Select(m => m.ModulePackageId).Contains(x.Id)).ToListAsync();
       return View(modules);
@@ -99,10 +102,6 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       await _DbContext.SaveChangesAsync();
       return Json(new { success = true, message = "Modül devre dışı bırakıldı." });
     }
-
-
-
-
 
     [HttpPost]
     [Authorize(Roles = "SuperAdmin,OrdersAdmin,Dealer")]

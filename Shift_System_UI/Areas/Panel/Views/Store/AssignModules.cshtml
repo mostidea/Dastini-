@@ -61,9 +61,14 @@
 			<table class="table table-bordered table-sm table-bordered">
 				<thead class="table-light">
 					<tr>
-						<th>Mağaza Adı</th>
-						<th>Şehir</th>
-						<th>İlçe</th>
+						<th> Mağaza Adı </th>
+						<th> Şehir </th>
+						<th> İlçe </th>
+						<th> Vergi Dairesi </th>
+						<th> Vergi Numarası </th>
+						<th> Mağaza Telefon </th>
+						<th> Yetkili Kişi </th>
+						<th> Yetkili Telefon </th>
 					</tr>
 				</thead>
 				<tbody>
@@ -71,10 +76,17 @@
 						<td>@ViewBag.StoreName</td>
 						<td>@ViewBag.StoreCity</td>
 						<td>@ViewBag.StoreDistrict</td>
+						<td>@ViewBag.StoreTaxOffice</td>
+						<td>@ViewBag.StoreTaxNumber</td>
+						<td>@ViewBag.StorePhone </td>
+						<td>@ViewBag.AuthorizedPerson </td>
+						<td>@ViewBag.AuthorizedPersonPhone </td>
 					</tr>
 				</tbody>
 			</table>
 		</div>
+
+		<hr />
 
 		<div class="table-responsive">
 			<table class="table table-bordered table-sm">
