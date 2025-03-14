@@ -1,62 +1,68 @@
 ﻿@model IEnumerable<ModuleOfStore>
 
 @{
-	// Kullanıcının seçtiği dili al (RequestCulture'dan çekiyoruz)
 	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
 }
 
 <div class="card shadow-lg rounded-4">
 	<div class="card-header d-flex justify-content-between align-items-center">
 		<h5 class="card-title mb-0">
-			<i style="font-size:large" class="las la-store"></i> @StaticValueHelpers.Subscriptions
+			<i style="font-size:large" class="las la-pen-nib"></i> @SharedResource.GetString("mysubsinfo", currentCulture.Name)
 		</h5>
 	</div>
 	<div class="card-body">
 		@if (Model != null && Model.Any())
-		{
-			<div class="card-sub">
-				Aşağıda mevcut abonelik işlemlerini yapabilirsiniz :
-			</div>
+		{ 
+						<div class="card-sub">
+							AEFSDSVNREGNRJKNFJKVNJNREJTHRERTH :
+						</div>
+						<br />
 
-			<div class="table-responsive">
-				<table id="datatable_2" class="table table-bordered table-sm datatable">
-					<thead>
-						<tr>
-							<th> Abonelik Adı </th>
-							<th> Başlangıç Tarihi </th>
-							<th> Bitiş Tarihi </th>
-							<th> Kalan Süre </th>
-							<th> Periyot </th>
-							<th> Durum </th>
-							<th> Kayıt Tarihi </th>
-						</tr>
-					</thead>
-					<tbody>
+						<div class="table-responsive">
+							<table class="table table-bordered table-sm ">
+								<thead class="table-light">
+									<tr>
+										<th> Abonelik Adı </th>
+										<th> Başlangıç Tarihi </th>
+										<th> Bitiş Tarihi </th>
+										<th> Kalan Süre </th>
+										<th> Periyot </th>
+										<th> Durum </th>
+										<th> Kayıt Tarihi </th>
+										<th> Güncelleme Tarihi </th>
+									</tr>
+								</thead>
+								<tbody>
 						@foreach (var item in Model)
 						{
-							<tr>
-								<td>@item.ModulePackage.Name</td>
-								<td>@item.StartDate.ToShortDateString() - @item.StartDate.ToShortTimeString()</td>
-								<td>@item.EndDate.ToShortDateString() - @item.EndDate.ToShortTimeString()</td>
-								<td>
+													<tr>
+														<td>@item.ModulePackage.Name</td>
+														<td>@item.StartDate.ToShortDateString() - @item.StartDate.ToShortTimeString()</td>
+														<td>@item.EndDate.ToShortDateString() - @item.EndDate.ToShortTimeString()</td>
+														<td>
 									@{
 										var duration = item.EndDate - item.StartDate;
 										var formattedDuration = $"{duration.Days} gün, {duration.Hours} saat, {duration.Minutes} dakika";
 									}
 									@formattedDuration
-								</td>
-								<td>@item.ModulePackage.Period  </td>
-								<td>  <span style="font-size:smaller" class="badge bg-info"> @item.OperationType.Name  </span>  </td>
-								<td>  <span style="font-size:smaller" class="badge bg-info"> @item.CreatedDate </span>  </td>
-							</tr>
+														</td>
+														<td> @item.ModulePackage.Period  </td>
+										<td>
+											<span style="font-size:smaller" class="badge @(item.OperationType?.Name == "Pasif" ? "bg-danger" : "bg-info")">
+										@item.OperationType.Name
+											</span>
+										</td>
+														<td>  <span style="font-size:smaller" class="badge bg-info"> @item.CreatedDate </span>  </td>
+														<td>  <span style="font-size:smaller" class="badge bg-info"> @item.UpdatedDate </span>  </td>
+													</tr>
 						}
-					</tbody>
-				</table>
-			</div>
+								</tbody>
+							</table>
+						</div>
 		}
 		else
 		{
-			<span style="font-size:smaller" class="badge bg-warning">  @SharedResource.GetString("datanotfound", currentCulture.Name) </span>
+						<span style="font-size:smaller" class="badge bg-warning">  @SharedResource.GetString("datanotfound", currentCulture.Name) </span>
 		}
 	</div>
 

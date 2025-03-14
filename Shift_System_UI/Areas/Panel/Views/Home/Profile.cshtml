@@ -1,12 +1,11 @@
 ﻿@model Store
 
 @{
-	// Kullanıcının seçtiği dili al (RequestCulture'dan çekiyoruz)
 	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
 }
 
 <div class="card shadow-lg rounded-4">
-	<div class="card-header   d-flex justify-content-between align-items-center">
+	<div class="card-header d-flex justify-content-between align-items-center">
 		<h5 class="card-title mb-0"> <i style="font-size:large" class="las la-user"></i> @SharedResource.GetString("myprofile", currentCulture.Name) </h5>
 	</div>
 
@@ -130,7 +129,7 @@
 			</div>
 			<br />
 			<center>
-				<span style="font-size:medium" class="text-center badge bg-warning">
+				<span style="font-size:smaller" class="text-center badge bg-warning">
 					@SharedResource.GetString("mustsendmail", currentCulture.Name)
 				</span>
 			</center>
