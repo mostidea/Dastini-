@@ -1,7 +1,6 @@
 ﻿@model IEnumerable<ProductStockOfStore>
 
 @{
-	// Kullanıcının seçtiği dili al (RequestCulture'dan çekiyoruz)
 	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
 }
 
@@ -19,7 +18,7 @@
 		@if (Model != null && Model.Any())
 		{
 			<div class="table-responsive">
-				<table class="table table-bordered table-sm dataTable" id="datatable_1">
+				<table class="table table-bordered table-sm" >
 					<thead>
 						<tr>
 							<th> @SharedResource.GetString("image", currentCulture.Name) </th>
@@ -35,8 +34,7 @@
 						@foreach (var item in Model)
 						{
 							var firstImage = item.Product.ProductImages.FirstOrDefault(x => x.Showcase == true);
-							var variant = item.Product.ProductVariants.FirstOrDefault(v => v.Id == item.ProductVariantId); // ✅ Doğru varyantı al
-
+							var variant = item.Product.ProductVariants.FirstOrDefault(v => v.Id == item.ProductVariantId);
 							<tr>
 								<td>
 									@if (firstImage != null)
@@ -45,23 +43,14 @@
 									}
 								</td>
 								<td>@item.Product.Name</td>
-								<td>@(variant?.Code ?? "Bilinmiyor")</td>  <!-- ✅ Doğru varyant kodu -->
+								<td>@(variant?.Code ?? "Bilinmiyor")</td>
 								<td>@item.Product.SubCategory.Name</td>
-								<td>@(variant?.Color ?? "Bilinmiyor")</td>   <!-- ✅ Doğru varyant rengi -->
-								<td>@(variant?.Size ?? "Bilinmiyor")</td>  <!-- ✅ Doğru varyant bedeni -->
+								<td>@(variant?.Color ?? "Bilinmiyor")</td>
+								<td>@(variant?.Size ?? "Bilinmiyor")</td>
 								<td style="font-size:medium">
-									@if (item.Quantity < 15)
-									{
-										<span class="badge bg-danger">@item.Quantity</span>  <!-- 15'ten az -->
-									}
-									else if (item.Quantity > 50)
-									{
-										<span class="badge bg-info"> @item.Quantity </span>  <!-- 50'den fazla -->
-									}
-									else
-									{
-										<span class="badge bg-warning">@item.Quantity</span>  <!-- 15 ile 50 arasında -->
-									}
+									<span class="badge @(item.Quantity < 15 ? "bg-danger" : item.Quantity > 50 ? "bg-info" : "bg-warning")">
+										@item.Quantity
+									</span>
 								</td>
 							</tr>
 						}
@@ -72,7 +61,7 @@
 		}
 		else
 		{
-			<span style="font-size:medium" class="badge bg-warning">  @SharedResource.GetString("datanotfound", currentCulture.Name)  </span>
+			<span style="font-size:smaller" class="badge bg-warning">  @SharedResource.GetString("datanotfound", currentCulture.Name)  </span>
 		}
 
 	</div>
