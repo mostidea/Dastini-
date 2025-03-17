@@ -19,10 +19,11 @@
 				<form method="get">
 					<div class="input-group">
 						<label for="searchProductInput" class="input-group-text fw-bold">
-							@SharedResource.GetString("productname", currentCulture.Name):
+							@SharedResource.GetString("product", currentCulture.Name)
 						</label>
-						<input type="text" name="searchProductName" class="form-control form-control-sm"
-							   value="@ViewBag.SearchProductName" id="searchProductInput" />
+						<input type="text" name="searchProductName" placeholder="@SharedResource.GetString("productnameorvariantsearch", currentCulture.Name)"
+									 class="form-control form-control-sm"
+									 value="@ViewBag.SearchProductName" id="searchProductInput" />
 						<button type="submit" class="btn btn-sm btn-info">
 							@SharedResource.GetString("search", currentCulture.Name)
 						</button>
@@ -146,7 +147,7 @@
 						{
 							<li class="page-item @(i == ViewBag.CurrentPage ? "bg-info text-white" : "")">
 								<a class="page-link @(i == ViewBag.CurrentPage ? "bg-info text-white" : "")"
-								   href="@Url.Action("MyProductsOfStore", new { page = i, searchProductName = ViewBag.SearchProductName, pageSize = ViewBag.PageSize, sortColumn = ViewBag.SortColumn, sortOrder = ViewBag.SortOrder })">
+									 href="@Url.Action("MyProductsOfStore", new { page = i, searchProductName = ViewBag.SearchProductName, pageSize = ViewBag.PageSize, sortColumn = ViewBag.SortColumn, sortOrder = ViewBag.SortOrder })">
 									@i
 								</a>
 							</li>
