@@ -3,6 +3,7 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Shift_System.Application.Interfaces;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Persistence.Contexts;
@@ -14,9 +15,12 @@ namespace Shift_System_UI.Areas.Panel.Controllers
   public class StoreController : Controller
   {
     private readonly ApplicationDbContext _DbContext;
-    public StoreController(ApplicationDbContext dbContext)
+    private readonly IProductStockService _ProductStockService;
+
+    public StoreController(ApplicationDbContext dbContext, IProductStockService productStockService)
     {
       _DbContext = dbContext;
+      _ProductStockService = productStockService;
     }
 
     [HttpGet]
@@ -132,92 +136,25 @@ namespace Shift_System_UI.Areas.Panel.Controllers
 
 
 
+
     [HttpGet]
     [Authorize(Roles = "Dealer,SuperAdmin")]
     public async Task<IActionResult> MyProductsOfStore(Guid? id, int page = 1, string searchProductName = "", int pageSize = 250, string sortColumn = "ProductName", string sortOrder = "desc")
     {
-      var _Userid = User.FindFirstValue(ClaimTypes.NameIdentifier);
-      if (!id.HasValue)
-      {
-        var store = await _DbContext.Stores.Where(s => s.UserId == _Userid).Select(s => s.Id).FirstOrDefaultAsync();
-        id = store;
-      }
-      var query = _DbContext.ProductStockOfStores.Where(x => x.StoreId == id.Value).Include(x => x.Store)
-   .Include(x => x.Product).ThenInclude(x => x.ProductImages).Include(x => x.Product).ThenInclude(x => x.SubCategory)
-   .Include(x => x.Product).ThenInclude(x => x.ProductVariants).AsQueryable();
-
-      // Arama: Ürün adı veya variant code üzerinden filtreleme
-      if (!string.IsNullOrWhiteSpace(searchProductName))
-      {
-        query = query.Where(x =>
-            x.Product.Name.Contains(searchProductName) ||
-            x.Product.ProductVariants.Any(v => v.Code.Contains(searchProductName))
-        );
-      }
-
-      // Sıralama: İstenen sütuna göre dinamik sıralama
-      switch (sortColumn)
-      {
-        case "ProductName":
-          query = sortOrder == "asc"
-              ? query.OrderBy(x => x.Product.Name)
-              : query.OrderByDescending(x => x.Product.Name);
-          break;
-
-        case "ProductCode":
-          // İlgili ProductVariant'in Code değerine göre sıralama
-          query = sortOrder == "asc"
-              ? query.OrderBy(x => x.Product.ProductVariants.FirstOrDefault(v => v.Id == x.ProductVariantId).Code)
-              : query.OrderByDescending(x => x.Product.ProductVariants.FirstOrDefault(v => v.Id == x.ProductVariantId).Code);
-          break;
-
-        case "SubCategory":
-          query = sortOrder == "asc"
-              ? query.OrderBy(x => x.Product.SubCategory.Name)
-              : query.OrderByDescending(x => x.Product.SubCategory.Name);
-          break;
-
-        case "Color":
-          query = sortOrder == "asc"
-              ? query.OrderBy(x => x.Product.ProductVariants.FirstOrDefault(v => v.Id == x.ProductVariantId).Color)
-              : query.OrderByDescending(x => x.Product.ProductVariants.FirstOrDefault(v => v.Id == x.ProductVariantId).Color);
-          break;
-
-        case "Size":
-          query = sortOrder == "asc"
-              ? query.OrderBy(x => x.Product.ProductVariants.FirstOrDefault(v => v.Id == x.ProductVariantId).Size)
-              : query.OrderByDescending(x => x.Product.ProductVariants.FirstOrDefault(v => v.Id == x.ProductVariantId).Size);
-          break;
-
-        case "Stock":
-          query = sortOrder == "asc"
-              ? query.OrderBy(x => x.Quantity)
-              : query.OrderByDescending(x => x.Quantity);
-          break;
-
-        default:
-          // Varsayılan olarak ProductName'e göre sıralıyoruz
-          query = sortOrder == "asc" ? query.OrderBy(x => x.Product.Name) : query.OrderByDescending(x => x.Product.Name);
-          break;
-      }
-
-      // Toplam kayıt sayısı ve sayfa sayısı
-      var totalItems = await query.CountAsync();
-      var totalPages = (int)Math.Ceiling(totalItems / (double)pageSize);
-
-      // İstenen sayfa verisini alıyoruz
-      var data = await query.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
-
-      // ViewBag üzerinden sayfalama, arama ve sıralama bilgilerini view'a gönderiyoruz
-      ViewBag.CurrentPage = page;
-      ViewBag.TotalPages = totalPages;
+      var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+      var result = await _ProductStockService.ProductsOfStoreAsync(id, userId, page, searchProductName, pageSize, sortColumn, sortOrder);
+      ViewBag.CurrentPage = result.CurrentPage;
+      ViewBag.TotalPages = result.TotalPages;
       ViewBag.SearchProductName = searchProductName;
       ViewBag.PageSize = pageSize;
       ViewBag.SortColumn = sortColumn;
       ViewBag.SortOrder = sortOrder;
-
-      return View(data);
+      return View(result.Data);
     }
+ 
+
+
+
 
 
 

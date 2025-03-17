@@ -697,4 +697,7 @@
   <data name="subscriptionname" xml:space="preserve">
     <value>Abonelik Adı</value>
   </data>
+  <data name="stockdetail" xml:space="preserve">
+    <value>Stok Detay</value>
+  </data>
 </root>

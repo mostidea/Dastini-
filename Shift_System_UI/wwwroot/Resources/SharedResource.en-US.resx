@@ -313,7 +313,7 @@
     <value>My Subscription Information</value>
   </data>
   <data name="myproductsinstock" xml:space="preserve">
-    <value>My Products in Stock</value>
+    <value>Products in Stock</value>
   </data>
   <data name="productscentralwarehouse" xml:space="preserve">
     <value>Products (Central Warehouse)</value>
@@ -695,5 +695,8 @@
   </data>
   <data name="subscriptionname" xml:space="preserve">
     <value>Subscription Name</value>
+  </data>
+  <data name="stockdetail" xml:space="preserve">
+    <value>Stock Detail</value>
   </data>
 </root>
