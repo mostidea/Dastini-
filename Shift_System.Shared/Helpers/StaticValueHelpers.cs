@@ -145,8 +145,14 @@
     public const string EMailConfirmOperationTypeId = "e2013deb-9d3e-4524-a303-2f126084a096";
 
 
-
     public const string ForgotPasswordOperationTypeId = "c68be210-d2a0-4c0c-9b59-243ceab471a1";
+
+
+    public const string OrderShippedOperationTypeId = "9d4e4ae8-dfc6-4337-8f50-e337f697a642";
+    public const string OrderDeliveredOperationTypeId = "7fb4376e-f855-428c-821e-792df14b0f8c";
+    public const string OrderReturnOperationTypeId = "12b387ed-5a9d-41cf-a544-76e724b0f869";
+
+
 
   }
 }

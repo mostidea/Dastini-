@@ -1,0 +1,183 @@
+﻿@model IEnumerable<Coupon>
+
+@{
+	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
+}
+
+
+<!-- Kupon Atama Modalı -->
+<div class="modal fade" id="assignModuleModal" tabindex="-1" aria-labelledby="assignModuleModalLabel" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header bg-info">
+				<h5 class="modal-title" id="assignModuleModalLabel">Kupon Ata</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+			<div class="modal-body">
+				<form id="assignModuleForm">
+					<div class="mb-3">
+						<label class="form-label">Kupon Adı</label>
+						<input type="text" id="couponName" class="form-control form-control-sm" name="name" required>
+					</div>
+
+					<div class="mb-3">
+						<label class="form-label">Kupon Tutarı</label>
+						<input type="number" id="couponPrice" class="form-control form-control-sm" name="price" min="1" required>
+					</div>
+
+					<div class="mb-3">
+						<label class="form-label">Süre (Gün)</label>
+						<input type="number" id="couponDuration" class="form-control form-control-sm" name="day" min="1" required>
+					</div>
+
+					<div class="text-center">
+						<button type="submit" class="btn btn-sm btn-info" id="assignCouponBtn">
+							<i class="fas fa-plus"></i> Kupon Ata
+						</button>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+
+<div class="card shadow-lg rounded-4">
+	<div class="card-header   d-flex justify-content-between align-items-center">
+		<h5 class="card-title mb-0">
+			<i style="font-size:large" class="las la-project-diagram"></i> @SharedResource.GetString("coupons", currentCulture.Name)
+		</h5>
+	</div>
+
+	<div class="card-body">
+
+		<div class="row g-3 align-items-center mb-4">
+			<div class="col-md-12">
+				<!-- Tüm Kullanıcılara Kupon Tanımla Butonu -->
+				<button class="btn btn-sm btn-info" id="openCouponModal" data-bs-toggle="modal" data-bs-target="#assignModuleModal">
+					<i class="fas fa-plus"></i> Tüm Kullanıcılara Kupon Tanımla
+				</button>
+
+			</div>
+		</div>
+		<br />
+
+		<div class="table-responsive">
+			<table class="table table-bordered table-sm">
+				<thead class="table-light">
+					<tr>
+						<th class="border-top-0"> @SharedResource.GetString("username", currentCulture.Name)  </th>
+						<th class="border-top-0"> @SharedResource.GetString("fullname", currentCulture.Name)  </th>
+						<th class="border-top-0"> Kupon Tutarı  </th>
+						<th class="border-top-0">  Son Kullanma T  </th>
+						<th class="border-top-0">  Durum  </th>
+						<th class="border-top-0">  Aktif / Pasif  </th>
+						<th class="border-top-0">  @SharedResource.GetString("operations", currentCulture.Name)  </th>
+					</tr>
+				</thead>
+				<tbody>
+					@if (Model != null && Model.Any())
+					{
+						@foreach (var item in Model)
+						{
+							<tr>
+								<td> @item.AppUser.UserName </td>
+								<td> @item.AppUser.FullName </td>
+								<td> @item.Price ₺ </td>
+								<td> @item.ExpirationDate?.ToString("dd MMM yyyy HH:mm") </td>
+								<td>
+									@if (item.Status != true)
+									{
+										<span style="font-size:smaller" class="badge bg-warning">  Kullanılmadı </span>
+									}
+									else
+									{
+										<span style="font-size:smaller" class="badge bg-secondary"> Kullanıldı </span>
+									}
+								</td>
+								<td>
+									@if (item.IsDeleted != true)
+									{
+										<span style="font-size:smaller" class="badge bg-info">  Aktif </span>
+									}
+									else
+									{
+										<span style="font-size:smaller" class="badge bg-danger"> Pasif </span>
+									}
+								</td>
+								<td>
+									<button class="btn btn-danger btn-sm"> <i class="fas fa-times"></i> @SharedResource.GetString("delete", currentCulture.Name)  </button>
+								</td>
+							</tr>
+						}
+					}
+					else
+					{
+						<tr>
+							<td colspan="4" class="text-center"> @SharedResource.GetString("datanotfound", currentCulture.Name) </td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+	</div>
+</div>
+
+@section Scripts {
+	<script type="text/javascript">
+
+		$(document).ready(function () {
+					 $("#assignModuleForm").submit(function (e) {
+							 e.preventDefault(); // Sayfanın yenilenmesini engelle
+
+							 Swal.fire({
+									 title: "Onay",
+									 text: "Tüm kullanıcılara kupon eklemek istediğinizden emin misiniz?",
+									 icon: "question",
+									 showCancelButton: true,
+									 confirmButtonText: "Evet, Kuponları Ata",
+									 cancelButtonText: "İptal"
+							 }).then((result) => {
+									 if (result.isConfirmed) {
+											 let btn = $("#assignCouponBtn");
+											 btn.html('<i class="fas fa-spinner fa-spin"></i> Kuponlar Tanımlanıyor...');
+											 btn.prop("disabled", true);
+
+											 $.ajax({
+													 url: '/Panel/Coupons/AddCouponMulti', // Controller yolu
+													 type: 'POST',
+													 data: {
+															 name: $("#couponName").val(),
+															 day: $("#couponDuration").val(),
+															 price: $("#couponPrice").val()
+													 },
+													 success: function (response) {
+															 Swal.fire({
+																	 text: response.message,
+																	 icon: response.success ? "success" : "error",
+																	 confirmButtonText: "Tamam"
+															 }).then(() => {
+																	 if (response.success) window.location.reload();
+															 });
+													 },
+													 error: function () {
+															 Swal.fire({
+																	 text: "Beklenmeyen bir hata oluştu.",
+																	 icon: "error",
+																	 confirmButtonText: "Tamam"
+															 });
+													 },
+													 complete: function () {
+															 btn.html('<i class="fas fa-plus"></i> Kupon Ata');
+															 btn.prop("disabled", false);
+															 $("#assignModuleModal").modal("hide"); // Modalı kapat
+													 }
+											 });
+									 }
+							 });
+					 });
+			 });
+
+	</script>
+} 

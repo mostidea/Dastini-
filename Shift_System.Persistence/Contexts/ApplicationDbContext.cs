@@ -18,6 +18,7 @@ namespace Shift_System.Persistence.Contexts
       _dispatcher = dispatcher;
     }
 
+    public DbSet<Coupon> Coupons => Set<Coupon>();
     public DbSet<UserLog> UserLogs => Set<UserLog>();
     public DbSet<Neighbourhood> Neighbourhoods => Set<Neighbourhood>();
     public DbSet<OrderDetailMarket> OrderDetailMarkets => Set<OrderDetailMarket>();
@@ -59,6 +60,13 @@ namespace Shift_System.Persistence.Contexts
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
       modelBuilder.HasAnnotation("Relational:Collation", "Turkish_CI_AS");
+      ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+      // User - Coupon One-to-Many Relationship
+      modelBuilder.Entity<Coupon>()
+          .HasOne(c => c.AppUser) // Coupon'un bir AppUser'ı olacak
+          .WithMany(u => u.Coupons) // AppUser'ın birden fazla Coupon'u olabilir
+          .HasForeignKey(c => c.AppUserId) // Foreign Key olarak AppUserId kullanıyoruz
+          .OnDelete(DeleteBehavior.Cascade);
       ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
       // Store - District ilişkisi
       modelBuilder.Entity<Store>()
