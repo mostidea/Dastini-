@@ -58,128 +58,129 @@
 
 		@if (Model != null && Model.Any())
 		{
-			<div class="table-responsive">
-				<table class="table table-bordered table-sm">
-					<thead class="table-light">
-						<tr>
-							<th>@SharedResource.GetString("image", currentCulture.Name)</th>
-							<th>
-								<a href="@Url.Action("MyProductsOfStore", new { page = ViewBag.CurrentPage, searchProductName = ViewBag.SearchProductName, pageSize = ViewBag.PageSize, sortColumn = "ProductName", sortOrder = ViewBag.SortColumn == "ProductName" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
+					<div class="table-responsive">
+						<table class="table table-bordered table-sm">
+							<thead class="table-light">
+								<tr>
+									<th>@SharedResource.GetString("image", currentCulture.Name)</th>
+									<th>
+										<a href="@Url.Action("MyProductsOfStore", new { page = ViewBag.CurrentPage, searchProductName = ViewBag.SearchProductName, pageSize = ViewBag.PageSize, sortColumn = "ProductName", sortOrder = ViewBag.SortColumn == "ProductName" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
 									@SharedResource.GetString("productname", currentCulture.Name)
 									@(ViewBag.SortColumn == "ProductName" ? (ViewBag.SortOrder == "asc" ? " ▲" : " ▼") : "")
-								</a>
-							</th>
-							<th>
-								<a href="@Url.Action("MyProductsOfStore", new { page = ViewBag.CurrentPage, searchProductName = ViewBag.SearchProductName, pageSize = ViewBag.PageSize, sortColumn = "ProductCode", sortOrder = ViewBag.SortColumn == "ProductCode" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
+										</a>
+									</th>
+									<th>
+										<a href="@Url.Action("MyProductsOfStore", new { page = ViewBag.CurrentPage, searchProductName = ViewBag.SearchProductName, pageSize = ViewBag.PageSize, sortColumn = "ProductCode", sortOrder = ViewBag.SortColumn == "ProductCode" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
 									@SharedResource.GetString("productcode", currentCulture.Name)
 									@(ViewBag.SortColumn == "ProductCode" ? (ViewBag.SortOrder == "asc" ? " ▲" : " ▼") : "")
-								</a>
-							</th>
-							<th>
-								<a href="@Url.Action("MyProductsOfStore", new { page = ViewBag.CurrentPage, searchProductName = ViewBag.SearchProductName, pageSize = ViewBag.PageSize, sortColumn = "SubCategory", sortOrder = ViewBag.SortColumn == "SubCategory" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
+										</a>
+									</th>
+									<th>
+										<a href="@Url.Action("MyProductsOfStore", new { page = ViewBag.CurrentPage, searchProductName = ViewBag.SearchProductName, pageSize = ViewBag.PageSize, sortColumn = "SubCategory", sortOrder = ViewBag.SortColumn == "SubCategory" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
 									@SharedResource.GetString("subcategory", currentCulture.Name)
 									@(ViewBag.SortColumn == "SubCategory" ? (ViewBag.SortOrder == "asc" ? " ▲" : " ▼") : "")
-								</a>
-							</th>
-							<th>
-								<a href="@Url.Action("MyProductsOfStore", new { page = ViewBag.CurrentPage, searchProductName = ViewBag.SearchProductName, pageSize = ViewBag.PageSize, sortColumn = "Color", sortOrder = ViewBag.SortColumn == "Color" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
+										</a>
+									</th>
+									<th>
+										<a href="@Url.Action("MyProductsOfStore", new { page = ViewBag.CurrentPage, searchProductName = ViewBag.SearchProductName, pageSize = ViewBag.PageSize, sortColumn = "Color", sortOrder = ViewBag.SortColumn == "Color" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
 									@SharedResource.GetString("color", currentCulture.Name)
 									@(ViewBag.SortColumn == "Color" ? (ViewBag.SortOrder == "asc" ? " ▲" : " ▼") : "")
-								</a>
-							</th>
-							<th>
-								<a href="@Url.Action("MyProductsOfStore", new { page = ViewBag.CurrentPage, searchProductName = ViewBag.SearchProductName, pageSize = ViewBag.PageSize, sortColumn = "Size", sortOrder = ViewBag.SortColumn == "Size" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
+										</a>
+									</th>
+									<th>
+										<a href="@Url.Action("MyProductsOfStore", new { page = ViewBag.CurrentPage, searchProductName = ViewBag.SearchProductName, pageSize = ViewBag.PageSize, sortColumn = "Size", sortOrder = ViewBag.SortColumn == "Size" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
 									@SharedResource.GetString("size", currentCulture.Name)
 									@(ViewBag.SortColumn == "Size" ? (ViewBag.SortOrder == "asc" ? " ▲" : " ▼") : "")
-								</a>
-							</th>
-							<th>
-								<a href="@Url.Action("MyProductsOfStore", new { page = ViewBag.CurrentPage, searchProductName = ViewBag.SearchProductName, pageSize = ViewBag.PageSize, sortColumn = "Stock", sortOrder = ViewBag.SortColumn == "Stock" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
+										</a>
+									</th>
+									<th>
+										<a href="@Url.Action("MyProductsOfStore", new { page = ViewBag.CurrentPage, searchProductName = ViewBag.SearchProductName, pageSize = ViewBag.PageSize, sortColumn = "Stock", sortOrder = ViewBag.SortColumn == "Stock" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
 									@SharedResource.GetString("stock", currentCulture.Name)
 									@(ViewBag.SortColumn == "Stock" ? (ViewBag.SortOrder == "asc" ? " ▲" : " ▼") : "")
-								</a>
-							</th>
-						</tr>
-					</thead>
-					<tbody>
+										</a>
+									</th>
+								</tr>
+							</thead>
+							<tbody>
 						@foreach (var item in Model)
 						{
 							var firstImage = item.Product.ProductImages.FirstOrDefault(x => x.Showcase == true);
 							var variant = item.Product.ProductVariants.FirstOrDefault(v => v.Id == item.ProductVariantId);
 
-							<tr>
-								<td>
+											<tr>
+												<td>
 									@if (firstImage != null)
 									{
-										<img src="~/uploads/productimages/@firstImage.ImageUrl" width="40" height="40" />
+																<img src="~/uploads/productimages/@firstImage.ImageUrl" width="40" height="40" />
 									}
-								</td>
-								<td>@item.Product.Name</td>
-								<td>@(variant?.Code ?? "Bilinmiyor")</td>
-								<td>@item.Product.SubCategory.Name</td>
-								<td>@(variant?.Color ?? "Bilinmiyor")</td>
-								<td>@(variant?.Size ?? "Bilinmiyor")</td>
-								<td style="font-size:medium">
-									<span class="badge @(item.Quantity < 15 ? "bg-danger" : item.Quantity > 50 ? "bg-info" : "bg-warning")">
+												</td>
+												<td>@item.Product.Name</td>
+												<td>@(variant?.Code ?? "Bilinmiyor")</td>
+												<td>@item.Product.SubCategory.Name</td>
+												<td>@(variant?.Color ?? "Bilinmiyor")</td>
+												<td>@(variant?.Size ?? "Bilinmiyor")</td>
+												<td style="font-size:medium">
+													<span class="badge @(item.Quantity < 15 ? "bg-danger" : item.Quantity > 50 ? "bg-info" : "bg-warning")">
 										@item.Quantity
-									</span>
-								</td>
-							</tr>
+													</span>
+												</td>
+											</tr>
 						}
-					</tbody>
-				</table>
-			</div>
+							</tbody>
+						</table>
+					</div>
 
-			<!-- Sayfalama Alanı -->
+				 <!-- Sayfalama Alanı -->
 			<div id="pagination" class="text-center mt-3">
-				<nav>
-					<ul class="pagination justify-content-center flex-wrap">
+					<nav>
+							<ul class="pagination justify-content-center flex-wrap">
 						@if (ViewBag.CurrentPage > 1)
 						{
-							<li class="page-item">
-								<a class="page-link" href="@Url.Action("MyProductsOfStore", new { page = ViewBag.CurrentPage - 1, searchProductName = ViewBag.SearchProductName, pageSize = ViewBag.PageSize, sortColumn = ViewBag.SortColumn, sortOrder = ViewBag.SortOrder })">
-									«
-								</a>
-							</li>
+														<li class="page-item">
+																<a class="page-link" href="@Url.Action("MyProductsOfStore", new { page = ViewBag.CurrentPage - 1, searchProductName = ViewBag.SearchProductName, pageSize = ViewBag.PageSize, sortColumn = ViewBag.SortColumn, sortOrder = ViewBag.SortOrder })">
+																		«
+																</a>
+														</li>
 						}
 
 						@for (int i = 1; i <= ViewBag.TotalPages; i++)
 						{
-							<li class="page-item @(i == ViewBag.CurrentPage ? "bg-info text-white" : "")">
-								<a class="page-link @(i == ViewBag.CurrentPage ? "bg-info text-white" : "")"
-									 href="@Url.Action("MyProductsOfStore", new { page = i, searchProductName = ViewBag.SearchProductName, pageSize = ViewBag.PageSize, sortColumn = ViewBag.SortColumn, sortOrder = ViewBag.SortOrder })">
+														<li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+																<a class="page-link rounded @(i == ViewBag.CurrentPage ? "bg-info text-white" : "")"
+																	 href="@Url.Action("MyProductsOfStore", new { page = i, searchProductName = ViewBag.SearchProductName, pageSize = ViewBag.PageSize, sortColumn = ViewBag.SortColumn, sortOrder = ViewBag.SortOrder })">
 									@i
-								</a>
-							</li>
+																</a>
+														</li>
 						}
 
 						@if (ViewBag.CurrentPage < ViewBag.TotalPages)
 						{
-							<li class="page-item">
-								<a class="page-link" href="@Url.Action("MyProductsOfStore", new { page = ViewBag.CurrentPage + 1, searchProductName = ViewBag.SearchProductName, pageSize = ViewBag.PageSize, sortColumn = ViewBag.SortColumn, sortOrder = ViewBag.SortOrder })">
-									»
-								</a>
-							</li>
+														<li class="page-item">
+																<a class="page-link" href="@Url.Action("MyProductsOfStore", new { page = ViewBag.CurrentPage + 1, searchProductName = ViewBag.SearchProductName, pageSize = ViewBag.PageSize, sortColumn = ViewBag.SortColumn, sortOrder = ViewBag.SortOrder })">
+																		»
+																</a>
+														</li>
 						}
-					</ul>
-				</nav>
+							</ul>
+					</nav>
 			</div>
+
 		}
 		else
 		{
-			<span style="font-size:smaller" class="badge bg-warning">
+					<span style="font-size:smaller" class="badge bg-warning">
 				@SharedResource.GetString("datanotfound", currentCulture.Name)
-			</span>
+					</span>
 		}
 	</div>
 </div>
 
 @section Scripts {
-	<script type="text/javascript">
-		document.getElementById("searchProductInput").addEventListener("input", function () {
-			if (this.value.trim() === "") {
-				window.location.href = "@Url.Action("MyProductsOfStore")";
-			}
-		});
-	</script>
+			<script type="text/javascript">
+				document.getElementById("searchProductInput").addEventListener("input", function () {
+					if (this.value.trim() === "") {
+						window.location.href = "@Url.Action("MyProductsOfStore")";
+					}
+				});
+			</script>
 }

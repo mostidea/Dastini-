@@ -129,33 +129,35 @@
 				</table>
 			</div>
 
+			<!-- Pagination -->
 			<div id="pagination" class="text-center mt-3">
 				<nav>
 					<ul class="pagination justify-content-center flex-wrap">
 						@if (ViewBag.CurrentPage > 1)
 						{
 							<li class="page-item">
-								<a class="page-link" href="@Url.Action("Index", new { page = ViewBag.CurrentPage - 1, searchOrderNumber = ViewBag.SearchOrderNumber, pageSize = ViewBag.PageSize, sortColumn = ViewBag.SortColumn, sortOrder = ViewBag.SortOrder })">«</a>
+								<a class="page-link" href="@Url.Action("Index", new { page = ViewBag.CurrentPage - 1, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, pageSize = ViewBag.PageSize, sortColumn = ViewBag.SortColumn, sortOrder = ViewBag.SortOrder })">«</a>
 							</li>
 						}
 
 						@for (int i = 1; i <= ViewBag.TotalPages; i++)
 						{
-							<li class="page-item @(i == ViewBag.CurrentPage ? "bg-info text-white" : "")">
-								<a class="page-link @(i == ViewBag.CurrentPage ? "bg-info text-white" : "")"
-									 href="@Url.Action("Index", new { page = i, searchOrderNumber = ViewBag.SearchOrderNumber, pageSize = ViewBag.PageSize, sortColumn = ViewBag.SortColumn, sortOrder = ViewBag.SortOrder })">@i</a>
+							<li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+								<a class="page-link rounded @(i == ViewBag.CurrentPage ? "bg-info text-white" : "")"
+									 href="@Url.Action("Index", new { page = i, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, pageSize = ViewBag.PageSize, sortColumn = ViewBag.SortColumn, sortOrder = ViewBag.SortOrder })">@i</a>
 							</li>
 						}
 
 						@if (ViewBag.CurrentPage < ViewBag.TotalPages)
 						{
 							<li class="page-item">
-								<a class="page-link" href="@Url.Action("Index", new { page = ViewBag.CurrentPage + 1, searchOrderNumber = ViewBag.SearchOrderNumber, pageSize = ViewBag.PageSize, sortColumn = ViewBag.SortColumn, sortOrder = ViewBag.SortOrder })">»</a>
+								<a class="page-link" href="@Url.Action("Index", new { page = ViewBag.CurrentPage + 1, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, pageSize = ViewBag.PageSize, sortColumn = ViewBag.SortColumn, sortOrder = ViewBag.SortOrder })">»</a>
 							</li>
 						}
 					</ul>
 				</nav>
 			</div>
+
 		}
 		else
 		{
