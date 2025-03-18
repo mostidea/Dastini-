@@ -101,25 +101,18 @@ document.querySelectorAll('.language-change').forEach(item => {
 
 document.addEventListener("DOMContentLoaded", function () {
   loadCategories();
-
   function loadCategories() {
     fetch("/Home/GetCategoriesHtml")
       .then(response => response.text())
       .then(html => {
-        let menusMenu = document.querySelector("#categoryMenu .has-mega-menu:nth-child(2)"); // "Menus" menüsünü hedefle
-
+        let menusMenu = document.querySelector("#categoryMenu .has-mega-menu:nth-child(2)");
         if (menusMenu) {
           let existingSubMenu = menusMenu.querySelector(".sub-menu");
-
           if (!existingSubMenu) {
-            // Eğer daha önce bir alt menü yoksa, oluştur
             menusMenu.insertAdjacentHTML("beforeend", html);
           } else {
-            // Eğer zaten alt menü var ise, içeriği güncelle
             existingSubMenu.innerHTML = html;
           }
-        } else {
-          console.error("'Menus' menüsü bulunamadı!");
         }
       })
       .catch(error => console.error("Kategorileri alırken hata oluştu:", error));

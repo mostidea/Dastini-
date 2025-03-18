@@ -84,10 +84,11 @@
 					<div class="header-search">
 						<div class="box-formsearch">
 							<form action="@Url.Action("SearchProducts", "Products")" method="get">
-								<input class="form-control" type="text" name="searchTerm" id="searchInput" placeholder="@SharedResource.GetString("productnameorvariantsearch", currentCulture.Name)" autocomplete="off">
+								<input class="form-control" type="text" name="searchTerm" id="searchInput"
+											 placeholder="@SharedResource.GetString("productnameorvariantsearch", currentCulture.Name)" autocomplete="off">
 								<input class="btn-search" type="submit" value="">
 							</form>
-							<div id="searchResults" class="search-dropdown"></div> <!-- 🔥 Sonuçları burada göstereceğiz -->
+							<div id="searchResults" class="search-dropdown"></div>
 						</div>
 					</div>
 
@@ -145,27 +146,38 @@
 			</div>
 		</div>
 
+
+
 		<div class="box-bottom-header">
 			<div class="container">
 				<div class="box-main-menu">
 					<div class="header-menu">
 						<div class="header-nav">
 							<nav class="nav-main-menu d-none d-xl-block">
+
 								<ul id="categoryMenu" class="main-menu">
 									<li class="has-mega-menu">
-										<a style="font-family:Arial;" class="active" href="/Home/"> @SharedResource.GetString("home", currentCulture.Name) </a>
+										<a style="font-size:25px;text-transform:none;" class="active" href="/Home/">
+											@SharedResource.GetString("home", currentCulture.Name)
+										</a>
 									</li>
 									<li class="has-mega-menu">
-										<a style="font-family:Arial;" href="#" class="active"> @SharedResource.GetString("menus", currentCulture.Name) </a>
-									</li>
-
-									<li class="has-mega-menu">
-										<a style="font-family:Arial;" class="active" href="/Products/"> @SharedResource.GetString("products", currentCulture.Name) </a>
+										<a style="font-size:25px;text-transform:none;" href="#" class="active">
+											@SharedResource.GetString("menus", currentCulture.Name)
+										</a>
 									</li>
 									<li class="has-mega-menu">
-										<a style="font-family:Arial;" class="active" href="/Home/Privacy/"> @SharedResource.GetString("privacy", currentCulture.Name) </a>
+										<a style="font-size:25px;text-transform:none;" class="active" href="/Products/">
+											@SharedResource.GetString("products", currentCulture.Name)
+										</a>
+									</li>
+									<li class="has-mega-menu">
+										<a style="font-size:25px;text-transform:none;" class="active" href="/Home/Privacy/">
+											@SharedResource.GetString("privacy", currentCulture.Name)
+										</a>
 									</li>
 								</ul>
+
 							</nav>
 						</div>
 					</div>
@@ -182,29 +194,57 @@
 								</ul>
 							</div>
 						</div>
+						&nbsp;&nbsp; &nbsp;
+						&nbsp;&nbsp; &nbsp;
 
-						@if (user != null)
+						<ul class="main-menu">
+
+							@if (user != null)
+							{
+								<li class="has-mega-menu">
+									<a id="logoutbtn" href="#" style="font-size:18px;text-transform:none;" class="active">
+										@SharedResource.GetString("logout", currentCulture.Name)
+									</a>
+								</li>
+							}
+							else
+							{
+								<li class="has-mega-menu">
+									<a href="/Panel/Account/Login/" style="font-size:18px;text-transform:none;" class="active">
+										@SharedResource.GetString("login", currentCulture.Name)
+									</a>
+								</li>
+								<li class="has-mega-menu">
+									<a href="/Panel/Auth/Register/" style="font-size:18px;text-transform:none;" class="active">
+										@SharedResource.GetString("register", currentCulture.Name)
+									</a>
+								</li>
+							}
+
+						</ul>
+
+						@* 		@if (user != null)
 						{
-							<a id="logoutbtn" style="font-family:Arial;font-size:medium;" class="btn btn-brand-1-sm-sq">
+							<a id="logoutbtn" style="font-size:18px;text-transform:none;" class="btn btn-brand-1-sm-sq">
 								@SharedResource.GetString("logout", currentCulture.Name)
 							</a>
 						}
 						else
 						{
-							<a href="/Panel/Account/Login/" style="font-family:Arial;font-size:medium;" class="btn btn-brand-1-sm-sq">
+							<a href="/Panel/Account/Login/" style="font-size:18px;text-transform:none;" class="btn btn-brand-1-sm-sq">
 								@SharedResource.GetString("login", currentCulture.Name)
 							</a>
-							<a href="/Panel/Auth/Register/" style="font-family:Arial;font-size:medium;" class="btn btn-brand-1-sm-sq">
+							<a href="/Panel/Auth/Register/" style="font-size:18px;text-transform:none;" class="btn btn-brand-1-sm-sq">
 								@SharedResource.GetString("register", currentCulture.Name)
 							</a>
-						}
+						} *@
+
 					</div>
 				</div>
 			</div>
 		</div>
 
 	</header>
-
 
 	@* 	<header class="header sticky-bar header-style-1">
 		<div class="box-top-header header-style-3 bg-3">
@@ -228,7 +268,6 @@
 			</div>
 		</div>
 	</header> *@
-
 
 	<div class="mobile-header-active mobile-header-wrapper-style perfect-scrollbar">
 		<div class="mobile-header-wrapper-inner">
@@ -286,7 +325,7 @@
 			<div class="container">
 				<div class="row">
 					<div class="col-lg-3 col-md-3 mb-30 wow animate__animated animate__fadeIn" data-wow-delay=".0s">
-						<h5 class="neutral-900 text-uppercase mb-30"> @SharedResource.GetString("contact", currentCulture.Name) </h5>
+						<h5 class="neutral-900 mb-30"> @SharedResource.GetString("contact", currentCulture.Name) </h5>
 						<p class="neutral-900 font-lg desc-company"> Venezia Avm </p>
 						<p class="neutral-900 font-lg phone-footer">
 							<a href="tel:+01456789" style="text-decoration: none; color: inherit;">+01 456 789</a>
@@ -298,7 +337,7 @@
 					<div class="col-lg-9 mb-30">
 						<div class="row">
 							<div class="col-lg-3 col-md-6 mb-30 wow animate__animated animate__fadeIn" data-wow-delay=".1s">
-								<h5 class="neutral-900 text-uppercase mb-30"> @SharedResource.GetString("ourcompany", currentCulture.Name) </h5>
+								<h5 class="neutral-900 mb-30"> @SharedResource.GetString("ourcompany", currentCulture.Name) </h5>
 								<ul class="menu-footer">
 									<li><a href="/Home/About/"> @SharedResource.GetString("aboutus", currentCulture.Name) </a></li>
 
@@ -306,14 +345,14 @@
 							</div>
 
 							<div class="col-lg-3 col-md-6 mb-30 wow animate__animated animate__fadeIn" data-wow-delay=".3s">
-								<h5 class="neutral-900 text-uppercase mb-30">@SharedResource.GetString("support", currentCulture.Name)</h5>
+								<h5 class="neutral-900 mb-30">@SharedResource.GetString("support", currentCulture.Name)</h5>
 								<ul class="menu-footer">
 									<li><a href="#">Shipping Info</a></li>
 
 								</ul>
 							</div>
 							<div class="col-lg-3 col-md-6 mb-30 wow animate__animated animate__fadeIn" data-wow-delay=".4s">
-								<h5 class="neutral-900 text-uppercase mb-30">@SharedResource.GetString("social", currentCulture.Name) </h5>
+								<h5 class="neutral-900 mb-30">@SharedResource.GetString("social", currentCulture.Name) </h5>
 								<ul class="menu-footer">
 									<li><a class="facebook" href="#">Facebook</a></li>
 									<li><a class="twitter" href="#">Twitter</a></li>

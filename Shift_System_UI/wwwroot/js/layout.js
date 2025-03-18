@@ -7,7 +7,7 @@ $("#logoutbtn").click(function () {
     url: "/Panel/Auth/Logout", // Logout action
     success: function (data) {
       if (data === true) {
-        window.location.href = "/Panel/Account/Login/";
+        window.location.href = "/Home/";
       }
     },
     error: function (err) {
