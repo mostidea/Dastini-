@@ -61,7 +61,15 @@ namespace Shift_System.Persistence.Contexts
     {
       modelBuilder.HasAnnotation("Relational:Collation", "Turkish_CI_AS");
       ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-      // User - Coupon One-to-Many Relationship
+      // OrderMarket ve Coupon arasındaki bire-çok ilişki
+      modelBuilder.Entity<OrderMarket>()
+    .HasOne(om => om.Coupon)
+    .WithMany(c => c.OrderMarkets)
+    .HasForeignKey(om => om.CouponId)
+    .OnDelete(DeleteBehavior.Restrict); // Çakışmayı engeller
+                                        // Kupon silinirse, siparişten null olarak kalsın
+                                        ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+                                        // User - Coupon One-to-Many Relationship
       modelBuilder.Entity<Coupon>()
           .HasOne(c => c.AppUser) // Coupon'un bir AppUser'ı olacak
           .WithMany(u => u.Coupons) // AppUser'ın birden fazla Coupon'u olabilir

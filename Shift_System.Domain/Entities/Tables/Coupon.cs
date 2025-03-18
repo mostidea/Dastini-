@@ -10,11 +10,17 @@ namespace Shift_System.Domain.Entities.Tables
     public AppUser? AppUser { get; set; } // Navigation Property
 
 
-
     public float Price { get; set; }
+    public string Code { get; set; }
+
 
 
     public DateTime? ExpirationDate { get; set; }
+
+
+
+    // Bir kupon birden fazla siparişte kullanılabilir
+    public ICollection<OrderMarket> OrderMarkets { get; set; } = new List<OrderMarket>();
 
   }
 }

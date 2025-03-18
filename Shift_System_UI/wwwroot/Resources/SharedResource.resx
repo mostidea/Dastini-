@@ -700,4 +700,13 @@
   <data name="stockdetail" xml:space="preserve">
     <value>Stok Detay</value>
   </data>
+  <data name="coupons" xml:space="preserve">
+    <value />
+  </data>
+  <data name="fullname" xml:space="preserve">
+    <value>Ad Soyad</value>
+  </data>
+  <data name="amount" xml:space="preserve">
+    <value>Tutar</value>
+  </data>
 </root>

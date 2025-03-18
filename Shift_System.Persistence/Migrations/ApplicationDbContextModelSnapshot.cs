@@ -476,6 +476,10 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<string>("AppUserId")
                         .HasColumnType("nvarchar(450)");
 
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<Guid?>("CreatedBy")
                         .HasColumnType("uniqueidentifier");
 
@@ -1012,6 +1016,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<Guid?>("CityId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid?>("CouponId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<Guid?>("CreatedBy")
                         .HasColumnType("uniqueidentifier");
 
@@ -1088,6 +1095,8 @@ namespace Shift_System.Persistence.Migrations
                     b.HasIndex("AppUserId");
 
                     b.HasIndex("CityId");
+
+                    b.HasIndex("CouponId");
 
                     b.HasIndex("DistrictId");
 
@@ -2047,6 +2056,11 @@ namespace Shift_System.Persistence.Migrations
                         .HasForeignKey("CityId")
                         .OnDelete(DeleteBehavior.Restrict);
 
+                    b.HasOne("Shift_System.Domain.Entities.Tables.Coupon", "Coupon")
+                        .WithMany("OrderMarkets")
+                        .HasForeignKey("CouponId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("Shift_System.Domain.Entities.Tables.District", "District")
                         .WithMany("OrderMarkets")
                         .HasForeignKey("DistrictId")
@@ -2072,6 +2086,8 @@ namespace Shift_System.Persistence.Migrations
                     b.Navigation("AppUser");
 
                     b.Navigation("City");
+
+                    b.Navigation("Coupon");
 
                     b.Navigation("District");
 
@@ -2305,6 +2321,11 @@ namespace Shift_System.Persistence.Migrations
                     b.Navigation("OrdersMarkets");
 
                     b.Navigation("Stores");
+                });
+
+            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Coupon", b =>
+                {
+                    b.Navigation("OrderMarkets");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.District", b =>

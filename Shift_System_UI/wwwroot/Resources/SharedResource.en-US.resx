@@ -699,4 +699,13 @@
   <data name="stockdetail" xml:space="preserve">
     <value>Stock Detail</value>
   </data>
+  <data name="coupons" xml:space="preserve">
+    <value>Coupons</value>
+  </data>
+  <data name="fullname" xml:space="preserve">
+    <value>Name Surname</value>
+  </data>
+  <data name="amount" xml:space="preserve">
+    <value>Amount</value>
+  </data>
 </root>

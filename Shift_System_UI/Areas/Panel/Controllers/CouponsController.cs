@@ -28,42 +28,27 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     }
 
 
-
     [HttpPost]
     public async Task<IActionResult> AddCouponMulti(int day, float price, string name)
     {
-      try
+      var allUsers = await _UserManager.Users.ToListAsync();
+      var random = new Random();
+      const string chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+      var coupons = allUsers.Select(user => new Coupon
       {
-        var allUsers = await _UserManager.Users.ToListAsync();
-        if (!allUsers.Any())
-        {
-          return Json(new { success = false, message = "Hiçbir kullanıcı bulunamadı!" });
-        }
-        foreach (var user in allUsers)
-        {
-          var coupon = new Coupon
-          {
-            AppUserId = user.Id,
-            Name = name, // Kupon adı eklendi
-            ExpirationDate = DateTime.UtcNow.AddDays(day),
-            Price = price,
-            CreatedDate = DateTime.UtcNow
-          };
-          await _UnitOfWork.Repository<Coupon>().AddAsync(coupon);
-        }
-        await _UnitOfWork.Save(new CancellationToken());
-        return Json(new { success = true, message = $"{allUsers.Count} kupon başarıyla eklendi!" });
-      }
-      catch (Exception ex)
+        AppUserId = user.Id,
+        Name = name,
+        ExpirationDate = DateTime.UtcNow.AddDays(day),
+        Price = price,
+        Code = new string(Enumerable.Repeat(chars, 5).Select(s => s[random.Next(s.Length)]).ToArray())
+      }).ToList();
+      foreach (var coupon in coupons)
       {
-        return Json(new { success = false, message = $"Hata oluştu: {ex.Message}" });
+        await _UnitOfWork.Repository<Coupon>().AddAsync(coupon);
       }
+      await _UnitOfWork.Save(new CancellationToken());
+      return Json(new { success = true, message = $"{coupons.Count} kupon başarıyla eklendi!" });
     }
-
-
-
-
-
 
 
   }
