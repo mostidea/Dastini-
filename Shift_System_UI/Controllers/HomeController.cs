@@ -56,6 +56,32 @@ namespace Shift_System_UI.Controllers
 
 
 
+    [HttpGet]
+    public async Task<IActionResult> GetCategoriesHtml()
+    {
+      var categories = await _DbContext.Categories.Where(x => x.Status == true)
+          .Include(c => c.SubCategories.Where(x => x.Status == true)).ToListAsync();
+      string html = @"<div class='sub-menu'><div class='menu-inner'>";
+      foreach (var category in categories)
+      {
+        html += $@"
+            <div class='col-menu'> <h6 class='font-lg-bold mb-10'>
+                    <a href='/products?category={category.Name}' style='color: black; font-weight: bold;'>{category.Name}</a>
+                </h6>";
+        foreach (var subCategory in category.SubCategories)
+        {
+          html += $"<a href='/products?subcategory={subCategory.Name}'>{subCategory.Name}</a>";
+        }
+        html += "</div>";
+      }
+      html += @"<div class='col-menu-2'><img src='/KidifyTheme/assets/imgs/template/megamenu.png'></div>";
+      html += "</div></div>";
+      return Content(html, "text/html");
+    }
+
+
+
+
 
 
 
@@ -63,6 +89,12 @@ namespace Shift_System_UI.Controllers
     public IActionResult Privacy()
     {
       ViewBag.PrivacyText = _DbContext.WebSiteSettings.FirstAsync(x => x.Name == "MarketSözleşme").Result.Value;
+      return View();
+    }
+
+    [HttpGet]
+    public IActionResult About()
+    {
       return View();
     }
 

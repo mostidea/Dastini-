@@ -1,0 +1,72 @@
+﻿@using Microsoft.AspNetCore.Localization
+@using System.Globalization
+@using Shift_System_UI.Resources
+
+@{
+	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<br />
+
+<div style="font-size:large" class="container col-md-10">
+
+	<p class="font-xl brand-2 wow animate__animated animate__fadeIn text-center">
+		<span class="rounded-text">  	@SharedResource.GetString("aboutus", currentCulture.Name) </span>
+	</p>
+
+	<br /> 
+	Hakkımızda ekranı, şirketin kimliğini, geçmişini, misyonunu ve vizyonunu müşterilere anlatan bir bölümdür. Kullanıcılar, bu sayfa aracılığıyla şirketin değerlerini ve hizmet anlayışını öğrenir.
+
+	Sayfa Özellikleri:
+	<br />
+	1. Şirketin Tanıtımı:
+
+	a. Şirketin kısa bir tanıtımı ve kuruluş hikayesi anlatılır.
+
+	b. Örneğin: "2000 yılında kurulduk ve ebeveynlerin ihtiyaçlarını en iyi şekilde karşılamak için çalışıyoruz."
+
+	2. Misyon ve Vizyon:
+
+	a. Şirketin amacı ve gelecekteki hedefleri kullanıcılarla paylaşılır.
+
+	b. Örnek Misyon: "Bebeklerin sağlıklı ve mutlu büyümesine katkı sağlamak."
+
+	c. Örnek Vizyon: "Dünyanın en güvenilir bebek ürünleri markası olmak."
+
+	3. Değerler:
+
+	a. Şirketin iş yaparken önemsediği temel değerler listelenir (örneğin: güven, kalite, sürdürülebilirlik).
+
+	4. Markanın Hikayesi:
+
+	a. Kullanıcıların markayı daha iyi anlamasını sağlayacak bir hikaye veya yolculuk anlatılır.
+
+	5. Görseller ve Videolar:
+
+	a. Şirketle ilgili görseller veya kısa tanıtım videoları eklenebilir.
+
+
+	<br /> <br />
+	Ekstra Özellikler:
+
+	• Modern ve sade bir tasarımla sunulmalı.
+
+	• Öne çıkan başlıklar net bir şekilde ayrılmalı.
+
+	<br /> <br />
+
+	Parametreler:
+
+	• Şirket adı.
+
+	• Kuruluş yılı.
+
+	• Misyon.
+
+	• Vizyon.
+
+	• Değerler.
+
+	• Görseller veya videolar.
+</div> 

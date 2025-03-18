@@ -151,18 +151,19 @@
 					<div class="header-menu">
 						<div class="header-nav">
 							<nav class="nav-main-menu d-none d-xl-block">
-								<ul class="main-menu">
+								<ul id="categoryMenu" class="main-menu">
 									<li class="has-mega-menu">
-										<a style="font-family:Arial;" class="active" href="/Home/"> 	@SharedResource.GetString("home", currentCulture.Name) </a>
+										<a style="font-family:Arial;" class="active" href="/Home/"> @SharedResource.GetString("home", currentCulture.Name) </a>
 									</li>
 									<li class="has-mega-menu">
-										<a style="font-family:Arial;" class="active"> 	@SharedResource.GetString("menus", currentCulture.Name) </a>
+										<a style="font-family:Arial;" href="#" class="active"> @SharedResource.GetString("menus", currentCulture.Name) </a>
+									</li>
+
+									<li class="has-mega-menu">
+										<a style="font-family:Arial;" class="active" href="/Products/"> @SharedResource.GetString("products", currentCulture.Name) </a>
 									</li>
 									<li class="has-mega-menu">
-										<a style="font-family:Arial;" class="active" href="/Products/"> 	@SharedResource.GetString("products", currentCulture.Name) </a>
-									</li>
-									<li class="has-mega-menu">
-										<a style="font-family:Arial;" class="active" href="/Home/Privacy/"> 	@SharedResource.GetString("privacy", currentCulture.Name) </a>
+										<a style="font-family:Arial;" class="active" href="/Home/Privacy/"> @SharedResource.GetString("privacy", currentCulture.Name) </a>
 									</li>
 								</ul>
 							</nav>
@@ -299,7 +300,7 @@
 							<div class="col-lg-3 col-md-6 mb-30 wow animate__animated animate__fadeIn" data-wow-delay=".1s">
 								<h5 class="neutral-900 text-uppercase mb-30"> @SharedResource.GetString("ourcompany", currentCulture.Name) </h5>
 								<ul class="menu-footer">
-									<li><a href="about.html"> @SharedResource.GetString("aboutus", currentCulture.Name) </a></li>
+									<li><a href="/Home/About/"> @SharedResource.GetString("aboutus", currentCulture.Name) </a></li>
 
 								</ul>
 							</div>
