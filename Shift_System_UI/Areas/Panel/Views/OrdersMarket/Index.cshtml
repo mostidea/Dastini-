@@ -33,7 +33,7 @@
 				<div class="col-md-5 text-end">
 					<form method="get">
 						<div class="d-flex align-items-center justify-content-end">
-							<label for="pageSize" class="me-2 fw-bold">  @SharedResource.GetString("rowcount", currentCulture.Name)   :</label>
+							<label for="pageSize" class="me-2 fw-bold text-dark">  @SharedResource.GetString("rowcount", currentCulture.Name)   :</label>
 							<select name="pageSize" class="form-select form-select-sm" id="pageSize" onchange="this.form.submit()" style="width: 150px;">
 								<option value="250" selected="@(ViewBag.PageSize == 250 ? "selected" : null)"> 250 </option>
 								<option value="500" selected="@(ViewBag.PageSize == 500 ? "selected" : null)">500</option>
