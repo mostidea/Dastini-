@@ -1,7 +1,6 @@
 ﻿@model IEnumerable<Order>
 
 @{
-	// Kullanıcının seçtiği dili al (RequestCulture'dan çekiyoruz)
 	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
 }
 
@@ -157,5 +156,6 @@
 				</ul>
 			</nav>
 		</div>
+
 	</div>
 </div>
