@@ -1,4 +1,5 @@
 ﻿@model AppUser
+
 @{
 	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
 }
@@ -6,7 +7,7 @@
 <div class="card shadow-lg rounded-4">
 	<div class="card-header d-flex justify-content-between align-items-center">
 		<h5 class="card-title mb-0">
-			<i class="las la-users"></i> Kullanıcı Bilgileri Yönetimi
+			<i style="font-size:large" class="las la-users"></i> Kullanıcı Yönetimi
 		</h5>
 	</div>
 
@@ -17,34 +18,42 @@
 			<div class="row g-3">
 				<!-- Profil Bilgileri -->
 				<div class="col-md-4 text-center">
-					<img src="@Model.Picture" width="55%" height="55%" alt="Profil Resmi" class="img-fluid shadow">
-					<p class="mt-2"><strong> @Model.FullName </strong></p>
-					<p><i class="las la-envelope"></i> <a class="text-black" href="mailto:@Model.Email"> @Model.Email </a></p>
-					<p><i class="las la-phone"></i> @Model.PhoneNumber </p>
+					<img src="@Model.Picture" width="50%" height="50%" class="img-fluid shadow">
+					<h6 class="mt-2">@Model.FullName</h6>
+					<p class="mb-1"><i class="las la-envelope"></i> <a class="text-black" href="mailto:@Model.Email">@Model.Email</a></p>
+					<p class="mb-1"><i class="las la-phone"></i> @Model.PhoneNumber</p>
 					<p>
 						<span class="badge bg-@(Model.EmailConfirmed ? "success" : "danger")" style="font-size: smaller;">
 							@(Model.EmailConfirmed ? "Aktif" : "Pasif")
 						</span>
 					</p>
+					@if (ViewBag.UserStore != null)
+					{
+						<br />
+						<b>Bu Kullanıcı Bir Mağaza Sahibi</b> <br />
+						<a href="/Panel/Store/EditById/@ViewBag.UserStore.Id" class="btn btn-sm btn-primary">
+							<i class="las la-store"></i> Mağaza Detay
+						</a>
+					}
 				</div>
 
 				<!-- Kullanıcı Bilgi Güncelleme -->
 				<div class="col-md-8">
 					<div class="row g-2">
 						<div class="col-md-6">
-							<label class="form-label">Ad Soyad</label>
+							<label class="form-label"><i class="las la-user"></i> Ad Soyad</label>
 							<input type="text" class="form-control form-control-sm" name="FullName" value="@Model.FullName">
 						</div>
 						<div class="col-md-6">
-							<label class="form-label">E-Posta eğer değiştirilirse doğrulama bağlantısı gönderilecektir. </label>
+							<label class="form-label"><i class="las la-envelope"></i> E-Posta</label>
 							<input type="email" class="form-control form-control-sm" name="Email" value="@Model.Email">
 						</div>
 						<div class="col-md-6">
-							<label class="form-label">Telefon</label>
+							<label class="form-label"><i class="las la-phone"></i> Telefon</label>
 							<input type="text" class="form-control form-control-sm" name="PhoneNumber" value="@Model.PhoneNumber">
 						</div>
 						<div class="col-md-6">
-							<label class="form-label">Hesap Durumu</label>
+							<label class="form-label"><i class="las la-user-check"></i> Hesap Durumu</label>
 							<select class="form-control form-control-sm" name="EmailConfirmed">
 								<option value="true" selected="@(Model.EmailConfirmed ? "selected" : null)">Aktif</option>
 								<option value="false" selected="@(Model.EmailConfirmed ? null : "selected")">Pasif</option>
@@ -52,67 +61,43 @@
 						</div>
 					</div>
 
+					<!-- Güncelle Butonu (Bilgiler Güncelleme İçin) -->
 					<div class="text-end mt-3">
 						<button type="submit" class="btn btn-sm btn-info"><i class="las la-save"></i> Güncelle</button>
 					</div>
 				</div>
-			</div>
-		</form>
 
-		<hr>
+				<!-- Kullanıcı Rolleri -->
+				<div class="col-12 mt-3">
+					<h5><i style="font-size:large" class="las la-user-tag"></i> Kullanıcı Rolleri</h5>
+					<div class="d-flex flex-wrap gap-2">
+						@foreach (var role in ViewBag.AllRoles as List<string>)
+						{
+							<div class="form-check form-check-inline">
+								<input class="form-check-input role-checkbox" type="checkbox" name="Roles" value="@role"
+								@(ViewBag.UserRoles.Contains(role) ? "checked" : "")>
+								<label class="form-check-label" style="font-size: smaller;">
+									@role
+								</label>
+							</div>
+						}
+					</div>
 
-		<!-- Kullanıcı Rolleri -->
-		<div class="mt-4">
-			<h5><i class="las la-user-tag"></i> Kullanıcı Rolleri</h5>
-			<form id="userEditRolesForm" action="/Panel/Admin/UpdateUserRoles" method="post">
-				<input type="hidden" name="UserId" value="@Model.Id" />
-				<div class="row g-2">
-					<div class="col-md-12">
-						<label class="form-label">Roller</label>
-						<div class="d-flex flex-wrap gap-2">
-							@foreach (var role in ViewBag.AllRoles as List<string>)
-							{
-									<div class="form-check">
-										<input class="form-check-input" type="checkbox" name="Roles" value="@role"
-									@(ViewBag.UserRoles.Contains(role) ? "checked" : "")>
-										<label class="form-check-label" style="font-size: smaller;">
-										@role
-										</label>
-									</div>
-							}
-						</div>
+					<!-- Rolleri Güncelle Butonu -->
+					<div class="text-end mt-3">
+						<button id="updateRolesBtn" class="btn btn-sm btn-warning"><i class="las la-user-edit"></i> Rolleri Güncelle</button>
 					</div>
 				</div>
+
+				<!-- Şifre Sıfırla Butonu -->
 				<div class="text-end mt-3">
-					<button type="submit" class="btn btn-sm btn-warning"><i class="las la-user-edit"></i> Rolleri Güncelle</button>
+					<button class="btn btn-sm btn-danger"><i class="las la-key"></i> Şifre Sıfırla</button>
 				</div>
-			</form>
-		</div>
+			</div>
+		</form>
 	</div>
 </div>
 
 @section Scripts {
-		<script type="text/javascript">
-			$("#userEditForm").submit(function (e) {
-					e.preventDefault();
-					$.post(this.action, $(this).serialize(), function (response) {
-							Swal.fire({
-									title: response.success ? "Başarılı!" : "Uyarı!",
-									text: response.message,
-									icon: response.success ? "success" : "warning"
-							}).then(() => response.success && location.reload());
-					}).fail(() => Swal.fire("Hata!", "Lütfen tekrar deneyin.", "error"));
-			});
-
-			$("#userEditRolesForm").submit(function (e) {
-					e.preventDefault();
-					$.post(this.action, $(this).serialize(), function (response) {
-							Swal.fire({
-									title: response.success ? "Bilgi" : "Uyarı",
-									text: response.message,
-									icon: response.success ? "success" : "warning"
-							}).then(() => response.success && location.reload());
-					}).fail(() => Swal.fire("Hata!", "Lütfen tekrar deneyin.", "error"));
-			});
-		</script>
-}
+	<script src="~/js/admin/getuserinfobyuserid.js"></script>
+}  

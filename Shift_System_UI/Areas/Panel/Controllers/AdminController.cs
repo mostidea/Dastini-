@@ -411,17 +411,12 @@ IConfiguration configuration, IWebHostEnvironment env, ISmsService smsService, I
     public async Task<IActionResult> GetUserInfoByUserId(Guid id)
     {
       var _findUser = await _userManager.FindByIdAsync(id.ToString());
-      if (_findUser == null)
-      {
-        return NotFound();
-      }
-
+      var _findStore = await _UnitOfWork.Repository<Store>().Entities.FirstOrDefaultAsync(x => x.UserId == id.ToString());
+      ViewBag.UserStore = _findStore;
       var _findRoles = await _userManager.GetRolesAsync(_findUser);
       var _allRoles = await _roleManager.Roles.Select(r => r.Name).ToListAsync();
-
       ViewBag.UserRoles = _findRoles;
       ViewBag.AllRoles = _allRoles;
-
       return View(_findUser);
     }
     [HttpPost]
