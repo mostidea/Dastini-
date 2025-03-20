@@ -40,7 +40,7 @@ $(document).ready(function () {
                     <td>₺${item.price.toFixed(2)}</td>
                     <td><input type="number" value="${item.quantity}" min="1" class="form-control update-quantity" data-product-id="${item.productVariantId}" style="width: 80px;"></td>
                     <td>₺${subTotal.toFixed(2)}</td>
-                    <td><button class="btn btn-danger btn-sm remove-item" data-product-id="${item.productVariantId}"><i class="fas fa-times"></i></button></td>
+                    <td><button class="btn btn-danger btn-sm remove-item" data-product-id="${item.productVariantId}"><i class="las la-times"></i></button></td>
                 </tr>
             `;
         });

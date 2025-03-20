@@ -29,7 +29,7 @@
 
 					<div class="text-center">
 						<button type="submit" class="btn btn-sm btn-info">
-							<i class="fas fa-plus"></i> Modül Ata
+							<i class="las la-plus"></i> Modül Ata
 						</button>
 					</div>
 				</form>
@@ -50,7 +50,7 @@
 		<div class="row">
 			<div class="col-auto">
 				<button class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#assignModuleModal">
-					<i class="fas fa-plus"></i> Modül Ata
+					<i class="las la-plus"></i> Modül Ata
 				</button>
 			</div>
 		</div>
@@ -139,12 +139,12 @@
 							</td>
 							<td>
 								<button class="btn btn-sm btn-primary" onclick="extendModule('@item.Id')">
-									<i class="fas fa-clock"></i> Süre Uzat
+									<i class="las la-clock"></i> Süre Uzat
 								</button>
 								@if (item.EndDate > DateTime.Now)
 								{
 									<button class="btn btn-sm btn-danger" onclick="stopModule('@item.Id')">
-										<i class="fas fa-ban"></i> Durdur
+										<i class="las la-ban"></i> Durdur
 									</button>
 								}
 							</td>

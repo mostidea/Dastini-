@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Shift_System.Application.DTOs.Email;
 using Shift_System.Application.Interfaces;
+using Shift_System.Application.Repositories;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Infrastructure.Services;
@@ -13,6 +14,7 @@ using Shift_System.Shared.Helpers;
 namespace Shift_System_UI.Areas.Panel.Controllers
 {
   [Area("Panel")] // Bu satır çok önemli!
+  [Authorize(Roles = "SuperAdmin,UserAdmin")]
   public class AdminController : Controller
   {
     private readonly UserManager<AppUser> _userManager;
@@ -28,9 +30,10 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     private readonly IUserManagementService _UserManagementService;
     private readonly IUserRoleService _UserRoleService;
     private readonly WebSiteSettingService _WebSiteSettingService;
+    private readonly IUnitOfWork _UnitOfWork;
 
     public AdminController(UserManager<AppUser> userManager, RoleManager<IdentityRole> roleManager, ApplicationDbContext dbContext, IEmailService emailService,
-IConfiguration configuration, IWebHostEnvironment env, ISmsService smsService, IRoleAssignmentService roleAssignmentService, IUserCreateService userCreateService, IUserEditRoleService userEditRoleService, IUserManagementService userManagementService, IUserRoleService userRoleService, WebSiteSettingService webSiteSettingService)
+IConfiguration configuration, IWebHostEnvironment env, ISmsService smsService, IRoleAssignmentService roleAssignmentService, IUserCreateService userCreateService, IUserEditRoleService userEditRoleService, IUserManagementService userManagementService, IUserRoleService userRoleService, WebSiteSettingService webSiteSettingService, IUnitOfWork unitOfWork)
     {
       _userManager = userManager;
       _roleManager = roleManager;
@@ -45,6 +48,7 @@ IConfiguration configuration, IWebHostEnvironment env, ISmsService smsService, I
       _UserManagementService = userManagementService;
       _UserRoleService = userRoleService;
       _WebSiteSettingService = webSiteSettingService;
+      _UnitOfWork = unitOfWork;
     }
 
     [HttpGet]
@@ -196,7 +200,7 @@ IConfiguration configuration, IWebHostEnvironment env, ISmsService smsService, I
       var defaultSettings = new List<WebSiteSetting>
     {
         new WebSiteSetting { Name = "Logo" },
-        new WebSiteSetting { Name = "Başlık"}, 
+        new WebSiteSetting { Name = "Başlık"},
         new WebSiteSetting { Name = "MağazaSözleşme", },
         new WebSiteSetting { Name = "MarketSözleşme", }
     };
@@ -265,7 +269,6 @@ IConfiguration configuration, IWebHostEnvironment env, ISmsService smsService, I
     }
 
     [HttpGet]
-    [Authorize(Roles = "SuperAdmin,UserAdmin")]
     public async Task<IActionResult> CreateUser()
     {
       var currentUser = await _userManager.GetUserAsync(User);
@@ -299,7 +302,6 @@ IConfiguration configuration, IWebHostEnvironment env, ISmsService smsService, I
     }
 
     [HttpPost]
-    [Authorize(Roles = "SuperAdmin,UserAdmin")]
     public async Task<IActionResult> CreateUser(CreateUserViewModel model)
     {
       var currentUsername = User.Identity.Name;
@@ -358,7 +360,6 @@ IConfiguration configuration, IWebHostEnvironment env, ISmsService smsService, I
       }
     }
 
-
     [HttpGet]
     public async Task<IActionResult> UserEditRoles(Guid id)
     {
@@ -396,6 +397,124 @@ IConfiguration configuration, IWebHostEnvironment env, ISmsService smsService, I
       await _DbContext.SaveChangesAsync();
       return Json(new { succeeded = true, message = Messages.UserBanRemove });
     }
+
+
+
+
+
+
+
+
+
+
+    [HttpGet]
+    public async Task<IActionResult> GetUserInfoByUserId(Guid id)
+    {
+      var _findUser = await _userManager.FindByIdAsync(id.ToString());
+      if (_findUser == null)
+      {
+        return NotFound();
+      }
+
+      var _findRoles = await _userManager.GetRolesAsync(_findUser);
+      var _allRoles = await _roleManager.Roles.Select(r => r.Name).ToListAsync();
+
+      ViewBag.UserRoles = _findRoles;
+      ViewBag.AllRoles = _allRoles;
+
+      return View(_findUser);
+    }
+    [HttpPost]
+    public async Task<IActionResult> UpdateUserInfo(AppUser model)
+    {
+      var _findUser = await _userManager.FindByIdAsync(model.Id.ToString());
+      if (_findUser == null)
+      {
+        return Json(new { success = false, message = "Kullanıcı bulunamadı." });
+      }
+
+      _findUser.FullName = model.FullName;
+      _findUser.Email = model.Email;
+      _findUser.PhoneNumber = model.PhoneNumber;
+      _findUser.EmailConfirmed = model.EmailConfirmed;
+
+      var result = await _userManager.UpdateAsync(_findUser);
+      if (result.Succeeded)
+      {
+        return Json(new { success = true, message = "Kullanıcı bilgileri güncellendi." });
+      }
+      return Json(new { success = false, message = "Güncelleme başarısız." });
+    }
+    [HttpPost]
+    public async Task<IActionResult> UpdateUserRoles(Guid userId, List<string> roles)
+    {
+      var _findUser = await _userManager.FindByIdAsync(userId.ToString());
+      if (_findUser == null)
+      {
+        return Json(new { success = false, message = "Kullanıcı bulunamadı." });
+      }
+
+      var userRoles = await _userManager.GetRolesAsync(_findUser);
+      var resultRemove = await _userManager.RemoveFromRolesAsync(_findUser, userRoles);
+      if (!resultRemove.Succeeded)
+      {
+        return Json(new { success = false, message = "Mevcut roller kaldırılamadı." });
+      }
+
+      var resultAdd = await _userManager.AddToRolesAsync(_findUser, roles);
+      if (resultAdd.Succeeded)
+      {
+        return Json(new { success = true, message = "Kullanıcı rolleri güncellendi." });
+      }
+      return Json(new { success = false, message = "Roller güncellenirken hata oluştu." });
+    }
+
+
+
+    [HttpGet]
+    public async Task<IActionResult> GetStoreByUserId(Guid id)
+    {
+      var _findStore = await _UnitOfWork.Repository<Store>().Entities.FirstOrDefaultAsync(x => x.UserId == id.ToString());
+      return View(_findStore);
+    }
+    [HttpGet]
+    public async Task<IActionResult> GetOrdersByUserId(Guid id)
+    {
+      var _findStore = await _UnitOfWork.Repository<Store>().Entities.FirstOrDefaultAsync(x => x.UserId == id.ToString());
+      var _findOrders = _findStore != null ? await _UnitOfWork.Repository<Order>().Entities.Where(x => x.StoreId == _findStore.Id).ToListAsync() : new List<Order>();
+      return View(_findOrders);
+    }
+    [HttpGet]
+    public async Task<IActionResult> GetOrdersMarketByUserId(Guid id)
+    {
+      var _findOrdersMarkets = await _UnitOfWork.Repository<OrderMarket>().Entities.Where(x => x.AppUserId == id.ToString()).ToListAsync();
+      return View(_findOrdersMarkets);
+    }
+    [HttpGet]
+    public async Task<IActionResult> GetUserLogsByUserId(Guid id)
+    {
+      var _findUserLogs = await _UnitOfWork.Repository<UserLog>().Entities.Where(x => x.UserId == id.ToString()).ToListAsync();
+      return View(_findUserLogs);
+    }
+    [HttpGet]
+    public async Task<IActionResult> GetTicketsByUserId(Guid id)
+    {
+      var _findTickets = await _UnitOfWork.Repository<Ticket>().Entities.Where(x => x.UserId == id.ToString()).ToListAsync();
+      return View(_findTickets);
+    }
+    [HttpGet]
+    public async Task<IActionResult> GetNotificationsByUserId(Guid id)
+    {
+      var _findNotifis = await _UnitOfWork.Repository<Notification>().Entities.Include(x => x.OperationType).Where(x => x.AppUserId == id.ToString()).ToListAsync();
+      return View(_findNotifis);
+    }
+    [HttpGet]
+    public async Task<IActionResult> GetAddressesByUserId(Guid id)
+    {
+      var _findAddress = await _UnitOfWork.Repository<Address>().Entities.Where(x => x.AppUserId == id.ToString()).ToListAsync();
+      return View(_findAddress);
+    }
+
 
   }
 }

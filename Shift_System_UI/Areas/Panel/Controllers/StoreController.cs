@@ -39,7 +39,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     {
       var _cities = await _DbContext.Cities.ToListAsync();
       ViewBag.CityList = _cities;
-      var _result = await _DbContext.Stores.Include(x => x.City).Include(x => x.AppUser).Where(x => x.Id == id).FirstOrDefaultAsync();
+      var _result = await _DbContext.Stores.Include(x => x.City).Include(x=>x.District).Include(x=>x.Neighbourhood).Include(x => x.AppUser).Where(x => x.Id == id).FirstOrDefaultAsync();
       return View(_result);
     }
 
@@ -127,6 +127,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     }
 
 
+
     [HttpPost]
     public IActionResult AddProductToStock()
     {
@@ -152,9 +153,6 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       return View(result.Data);
     }
  
-
-
-
 
 
 

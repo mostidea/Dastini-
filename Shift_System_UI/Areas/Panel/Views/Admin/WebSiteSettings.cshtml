@@ -43,12 +43,12 @@
 								</td>
 								<td>
 									<button class="btn btn-sm btn-info" onclick="saveSetting('@item.Id', '@(item.Name == "Logo" ? "file" : (item.Name == "Sözleşme" ? "textarea" : "text"))')">
-										<i class="fas fa-check"></i> 		@SharedResource.GetString("save", currentCulture.Name)
+										<i class="las la-check"></i> 		@SharedResource.GetString("save", currentCulture.Name)
 									</button>
 									@if (item.Name == "Logo")
 									{
 										<button class="btn btn-sm btn-secondary" onclick="showImagePreview('@item.Value')">
-											<i class="fas fa-eye"></i> 		@SharedResource.GetString("detail", currentCulture.Name)
+											<i class="las la-eye"></i> 		@SharedResource.GetString("detail", currentCulture.Name)
 										</button>
 									}
 								</td>

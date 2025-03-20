@@ -6,7 +6,6 @@
 	var supportedCultures = ViewBag.SupportedCultures as List<string> ?? new List<string>();
 }
 
-
 <div class="modal fade" id="resourceModal" tabindex="-1">
 	<div class="modal-dialog">
 		<div class="modal-content">
@@ -55,9 +54,8 @@
 	</div>
 	<div class="card-body">
 
-		<!-- Yeni Key Ekleme Butonu -->
 		<button class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#resourceModal">
-			+ @SharedResource.GetString("addkey", currentCulture.Name)
+			<i class="las la-plus"></i> @SharedResource.GetString("addkey", currentCulture.Name)
 		</button>
 
 		<hr />
@@ -93,7 +91,7 @@
 									<i class="las la-check"></i> @SharedResource.GetString("save", currentCulture.Name)
 								</button>
 								<button class="btn btn-sm btn-danger btn-delete" data-key="@item.Key">
-									<i class="las la-trash"></i> @SharedResource.GetString("delete", currentCulture.Name)
+									<i class="las la-times"></i> @SharedResource.GetString("delete", currentCulture.Name)
 								</button>
 							</td>
 						</tr>

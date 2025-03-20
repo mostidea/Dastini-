@@ -56,7 +56,7 @@ $(document).ready(function () {
                         </div>
                     </td>
                     <td>₺${subTotal.toFixed(2)}</td>
-                    <td><button class="btn btn-brand-1-xl-bold remove-item" data-product-id="${item.productVariantId}"><i class="fas fa-times"></i>  ${basketDelete}   </button></td>
+                    <td><button class="btn btn-brand-1-xl-bold remove-item" data-product-id="${item.productVariantId}"><i class="las la-times"></i>  ${basketDelete}   </button></td>
                 </tr>
             `;
     });

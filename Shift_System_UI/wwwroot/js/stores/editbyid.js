@@ -16,7 +16,7 @@ $(document).ready(function () {
             contentType: "application/json",
             data: JSON.stringify(storeData),
             beforeSend: function () {
-                $("#updateStoreInfo").prop("disabled", true).html('<i class="fas fa-spinner fa-spin"></i> Kaydediliyor...');
+                $("#updateStoreInfo").prop("disabled", true).html('<i class="las la-spinner fa-spin"></i> Kaydediliyor...');
             },
             success: function (response) {
                 Swal.fire({
@@ -33,7 +33,7 @@ $(document).ready(function () {
                 Swal.fire("Hata!", errorMsg, "error");
             },
             complete: function () {
-                $("#updateStoreInfo").prop("disabled", false).html('<i class="fas fa-edit"></i> Değiştir');
+                $("#updateStoreInfo").prop("disabled", false).html('<i class="las la-edit"></i> Değiştir');
             }
         });
     });

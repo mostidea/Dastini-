@@ -75,18 +75,18 @@
 				<!-- PDF Çıktısı Butonu -->
 				<a href="@Url.Action("ExportToPdf", "Reports", new { searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter })"
 					 class="btn btn-info btn-sm report-btn">
-					<i class="fas fa-file-pdf"></i> <span>PDF Rapor Çıktısı</span>
+					<i class="las la-file-pdf"></i> <span>PDF Rapor Çıktısı</span>
 				</a>
 
 				<!-- Excel Çıktısı Butonu -->
 				<a href="@Url.Action("ExportToExcel", "Reports", new { searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter })"
 					 class="btn btn-success btn-sm report-btn">
-					<i class="fas fa-file-excel"></i> <span>Excel Rapor Çıktısı</span>
+					<i class="las la-file-excel"></i> <span>Excel Rapor Çıktısı</span>
 				</a>
 
 				<!-- Temizle Butonu (Sağda Sabit) -->
 				<a href="@Url.Action("Orders", "Reports")" class="btn btn-secondary btn-sm ms-auto">
-					<i class="fas fa-sync"></i> @SharedResource.GetString("clear", currentCulture.Name)
+					<i class="las la-sync"></i> @SharedResource.GetString("clear", currentCulture.Name)
 				</a>
 			</div>
 
@@ -143,7 +143,7 @@
 							<td>@(item.IsPaid == true ? "Tamamlandı" : "Beklemede")</td>
 							<td>
 								<a class="btn btn-sm btn-info" href="/Panel/Orders/DetailsById/@item.Id">
-									<i class="fas fa-edit"></i>
+									<i class="las la-edit"></i>
 									@SharedResource.GetString("detail", currentCulture.Name)
 								</a>
 							</td>

@@ -13,7 +13,7 @@
 
 	<div class="card-body">
 		<div class="mb-2">
-			<span class="fw-bold text-dark"> @SharedResource.GetString("totalrow", currentCulture.Name)  : <span class="text-success fw-bold">@ViewBag.TotalItems</span></span>
+			<span class="fw-bold text-dark"> @SharedResource.GetString("totalrow", currentCulture.Name)  : @ViewBag.TotalItems  </span>
 		</div>
 		<hr />
 
@@ -119,7 +119,7 @@
 							</td>
 							<td>
 								<a href="/Panel/Orders/DetailsById/@item.Id" class="btn btn-sm btn-info">
-									<i class="fas fa-edit"></i> @SharedResource.GetString("detail", currentCulture.Name)
+									<i class="las la-edit"></i> @SharedResource.GetString("detail", currentCulture.Name)
 								</a>
 							</td>
 						</tr>

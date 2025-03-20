@@ -58,7 +58,7 @@ $(document).ready(function () {
                 </div>
                 <div class="col-md-2">
                     <button type="button" class="btn btn-danger w-100 btn-sm removeVariant">
-                        <i class="fas fa-times"></i> Sil
+                        <i class="las la-times"></i> Sil
                     </button>
                 </div>
             </div>`;
@@ -317,7 +317,7 @@ $(document).ready(function () {
       contentType: false,
       processData: false,
       beforeSend: function () {
-        $("#uploadButton").prop("disabled", true).html('<i class="fas fa-spinner fa-spin"></i> Yükleniyor...');
+        $("#uploadButton").prop("disabled", true).html('<i class="las la-spinner fa-spin"></i> Yükleniyor...');
       },
       success: function (response) {
         Swal.fire({
@@ -335,7 +335,7 @@ $(document).ready(function () {
         Swal.fire("HATA", errorMsg, "danger");
       },
       complete: function () {
-        $("#uploadButton").prop("disabled", false).html('<i class="fas fa-cloud-upload-alt"></i> Yükle');
+        $("#uploadButton").prop("disabled", false).html('<i class="las la-cloud-upload-alt"></i> Yükle');
       }
     });
   });

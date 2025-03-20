@@ -1,28 +1,34 @@
 ﻿@model RoleAssignmentViewModel
 
+@{
+	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
+}
+
 <div class="card shadow-lg rounded-4">
-	<div class="card-header   d-flex justify-content-between align-items-center">
+	<div class="card-header d-flex justify-content-between align-items-center">
 		<h5 class="card-title mb-0">
-			<i style="font-size:large" class="las la-users"></i>  @StaticValueHelpers.Users
+			<i style="font-size:large" class="las la-users"></i>  @SharedResource.GetString("users", currentCulture.Name)
 		</h5>
 	</div>
 
 	<div class="card-body">
 		<div class="table-responsive">
 			<table class="table table-bordered table-sm dataTable" id="datatable_2">
-				<thead>
+				<thead  >
 					<tr>
 						@* <th>Görsel</th> *@
-						<th>Kullanıcı Adı</th>
-						<th>Adı Soyadı</th>
-						<th>Email</th>
-						<th>Telefon</th>
-						<th>Değiştir</th>
-						<th>Durum</th>
+						<th> @SharedResource.GetString("user", currentCulture.Name)   </th>
+						<th> @SharedResource.GetString("fullname", currentCulture.Name)   </th>
+						<th>@SharedResource.GetString("email", currentCulture.Name) </th>
+						<th> @SharedResource.GetString("phone", currentCulture.Name)  </th>
+						<th>Roller</th>
+						<th>@SharedResource.GetString("change", currentCulture.Name) </th>
+						<th>@SharedResource.GetString("status", currentCulture.Name) </th>
 						@* 			<th>Siparİşler</th>
-						<th>Ödemeler</th>
+						<th>Ödemeler</th> 
 						<th>Hareketler</th> *@
 						<th>Yasak</th>
+						<th>   </th>
 					</tr>
 				</thead>
 				<tbody>
@@ -38,6 +44,7 @@
 							<td>@userRole.FullName</td>
 							<td>@userRole.Email</td>
 							<td>@userRole.PhoneNumber</td>
+							<td>  <span style="font-size:smaller" class="badge bg-info"> @string.Join(", ", userRole.Roles) </span>  </td>
 							@if (user.EmailConfirmed)
 							{
 								<td>
@@ -54,53 +61,71 @@
 									</div>
 								</td>
 							}
-							@if (@user.EmailConfirmed)
-							{
-								<td><span class="badge bg-success">Aktif</span></td>
-							}
-							else
-							{
-								<td><span class="badge bg-danger">Pasif</span></td>
-							}
+							<td>
+								<span style="font-size:smaller" class="badge bg-@(user.EmailConfirmed ? "info" : "danger")">
+									@(user.EmailConfirmed ? "Aktif" : "Pasif")
+								</span>
+							</td>
+
 							@* 	<td>
 								<a class="btn btn-info btn-sm">
-									<i class="fas fa-box-open"></i>
+									<i class="las la-box-open"></i>
 								</a>
 							</td>
 							<td>
 								<a class="btn btn-info btn-sm">
-									<i class="fas fa-money-bill-wave"></i>
+									<i class="las la-money-bill-wave"></i>
 								</a>
 							</td>
 							<td>
 								<a href="#" type="button" class="btn btn-sm btn-info">
-									<i class="fas fa-walking"></i>
+									<i class="las la-walking"></i>
 								</a>
 							</td> *@
 							@*   <td>
-                        <button type="button" class="btn     btn-info" data-bs-toggle="modal" data-bs-target="#userEditRolesModal" onclick="loadUserEditRolesModal('@user?.Id')">
-                        <i class="fas fa-user-shield"></i>
+                        <button type="button" class="btn btn-info" data-bs-toggle="modal" data-bs-target="#userEditRolesModal" onclick="loadUserEditRolesModal('@user?.Id')">
+                        <i class="las la-user-shield"></i>
                         </button>
                         </td> *@
+
 							@if (user.LockoutEnd.HasValue && user.LockoutEnd.Value > DateTime.UtcNow)
 							{
 								<td>
 									<button type="button" class="btn btn-sm btn-danger" onclick="unlockUser('@user.Id')">
-										<i class="fas fa-unlock"></i> Kaldır
+										<i class="las la-unlock"></i> Kaldır
 									</button>
 								</td>
 							}
 							else
 							{
-								<td> <span class="badge bg-info"><i class="fas fa-check"></i></span> </td>
+								<td> <span class="badge bg-info"><i class="las la-check"></i></span> </td>
 							}
+							<td class="text-center">
+								<div class="dropdown d-inline-block">
+									<a class="dropdown-toggle arrow-none" id="userActionsDropdown" data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
+										<i class="las la-ellipsis-v fs-20 text-muted"></i>
+									</a>
+									<div class="dropdown-menu dropdown-menu-end" aria-labelledby="userActionsDropdown">
+										<a class="dropdown-item" href="/Panel/Admin/GetUserInfoByUserId/@user.Id"> <i class="las la-edit"></i> @SharedResource.GetString("edit", currentCulture.Name) </a>
+										<a class="dropdown-item" href="/Panel/Admin/Orders/@user.Id"> <i class="las la-store-alt"></i> Siparişler </a>
+										<a class="dropdown-item" href="/Panel/Admin/StockOrders/@user.Id"> <i class="las la-boxes"></i> Stok Siparişleri </a>
+										<a class="dropdown-item" href="/Panel/Admin/RegisterStore/@user.Id"> <i class="las la-boxes"></i> Mağaza Kaydı Yap </a>
+										<a class="dropdown-item" href="/Panel/Admin/UserLogs/@user.Id"> <i class="las la-info-circle"></i> İşlem Kayıtları </a>
+										<a class="dropdown-item" href="/Panel/Admin/UserInfo/@user.Id"> <i class="las la-user"></i> Hesap Bilgileri </a>
+										<a class="dropdown-item" href="/Panel/Admin/Addresses/@user.Id"> <i class="las la-map"></i> Adresler </a>
+										<a class="dropdown-item" href="/Panel/Admin/Tickets/@user.Id"> <i class="las la-file-invoice"></i> Talepler </a>
+										<a class="dropdown-item" href="/Panel/Admin/Coupons/@user.Id"> <i class="las la-newspaper"></i> Kuponlar </a>
+										<a class="dropdown-item" href="/Panel/Admin/Wallets/@user.Id"> <i class="las la-wallet"></i> Cüzdanlar </a>
+									</div>
+								</div>
+							</td>
 
 						</tr>
 					}
 				</tbody>
 			</table>
 		</div>
-
+			 
 	</div>
 
 </div>

@@ -58,7 +58,7 @@
 			{
 				<p>
 					<button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#fileModal">
-						<i class="fas fa-file-alt"></i> Dosyayı Görüntüle
+						<i class="las la-file-alt"></i> Dosyayı Görüntüle
 					</button>
 				</p>
 			}
@@ -66,7 +66,7 @@
 				@if (!Model.UserApproved)
 				{
 					<button class="btn btn-warning btn-sm" id="closeTicketBtn" data-ticket-id="@Model.Id">
-						<i class="fas fa-times"></i> Talebi Kapat
+						<i class="las la-times"></i> Talebi Kapat
 					</button>
 				}
 			</p>
@@ -84,7 +84,7 @@
 						<textarea class="form-control" id="answerMessage" required></textarea>
 					</div>
 					<button type="submit" class="btn btn-sm btn-primary">
-						<i class="fas fa-paper-plane"></i>
+						<i class="las la-paper-plane"></i>
 						@SharedResource.GetString("send", currentCulture.Name)
 					</button>
 				</form>

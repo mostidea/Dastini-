@@ -21,7 +21,7 @@
                             <td>${product.Name}</td>
                                                                                   <td>
                                 <button type="button" class="btn btn-info btn-sm view-details" data-product-id="${product.Id}">
-                                    <i class="fas fa-eye"></i> Görüntüle
+                                    <i class="las la-eye"></i> Görüntüle
                                 </button>
                             </td>
                           
@@ -156,7 +156,7 @@
                                     data-product-name="${response.product.Name}"
                                     data-product-code="${variant.Code}"
                                     data-product-price="${variant.Price}">
-                                    Sepete Ekle  <i class="fas fa-shopping-bag"></i>
+                                    Sepete Ekle  <i class="las la-shopping-bag"></i>
                                 </button>
                             </td>
                         </tr>`);

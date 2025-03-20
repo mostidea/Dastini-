@@ -56,7 +56,7 @@
 															ProductImageId = image.Id
 														})"
 																				onclick="deleteImage(this)">
-																	<i class="fas fa-times"></i>
+																	<i class="las la-times"></i>
 																</button>
 																<button type="button" class="btn btn-sm btn-outline-info"
 																				data-url="@Url.Action("SetShowCaseCommand", "Products", new { ProductImageId = image.Id })"
@@ -136,7 +136,7 @@
 								<div class="col-md-9">
 									<div class="d-flex gap-2 justify-content-start">
 										<button type="submit" class="btn btn-info btn-sm w-100 col-md-9">
-											<i class="fas fa-check"></i>  @SharedResource.GetString("save", currentCulture.Name)
+											<i class="las la-check"></i>  @SharedResource.GetString("save", currentCulture.Name)
 										</button>
 									</div>
 								</div>
@@ -173,7 +173,7 @@
 							</div>
 							<div class="col-md-2 mb-3 d-flex align-items-end">
 								<button class="btn btn-sm btn-info w-100" onclick="addVariant('@Model.Id')">
-									<i class="fas fa-plus"></i>  @SharedResource.GetString("add", currentCulture.Name)
+									<i class="las la-plus"></i>  @SharedResource.GetString("add", currentCulture.Name)
 								</button>
 							</div>
 						</div>
@@ -249,7 +249,7 @@
 														</td>
 														<td>
 															<button class="btn btn-sm btn-success" onclick="updateVariant('@variant.Id')">
-																<i class="fas fa-save"></i>		@SharedResource.GetString("save", currentCulture.Name)
+																<i class="las la-save"></i>		@SharedResource.GetString("save", currentCulture.Name)
 															</button>
 														</td>
 													</tr>

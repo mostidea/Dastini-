@@ -31,7 +31,7 @@
 
 		<div class="d-flex justify-content-end">
 			<button class="btn btn-sm btn-secondary" onclick="printOrder()">
-				<i class="fas fa-print"></i> Siparişi Yazdır
+				<i class="las la-print"></i> Siparişi Yazdır
 			</button>
 		</div>
 		<div class="row col-md-12">
@@ -66,21 +66,21 @@
 					@if (@Model.Select(x => x.Order.OperationTypeId == Guid.Parse(StaticValueHelpers.OrderCompletedOperationTypeId)).FirstOrDefault())
 					{
 						<button type="button" class="btn btn-sm btn-warning">
-							<i class="fas fa-redo"></i> Tekrarla
+							<i class="las la-redo"></i> Tekrarla
 						</button>
 					}
 					@if (@Model.Select(x => x.Order.IsPaid != true && x.Order.OperationTypeId == Guid.Parse(StaticValueHelpers.OrderWaitingOperationTypeId)).FirstOrDefault())
 					{
 						<br />
 						<button type="button" class="btn btn-sm btn-danger">
-							<i class="fas fa-times"></i> İptal Et
+							<i class="las la-times"></i> İptal Et
 						</button>
 					}
 					@if (@Model.Select(x => x.Order.IsPaid != true && x.Order.OperationTypeId != Guid.Parse(StaticValueHelpers.OrderCompletedOperationTypeId)
 							&& x.Order.OperationTypeId != Guid.Parse(StaticValueHelpers.OrderRejectedOperationTypeId)).FirstOrDefault())
 					{
 						<button class="btn btn-sm btn-success">
-							<i class="fas fa-dollar"></i> Ödeme Yap
+							<i class="las la-dollar"></i> Ödeme Yap
 						</button>
 					}
 				}
@@ -90,10 +90,10 @@
 					{
 						<br />
 						<button onclick="confirmOrder(this)" data-url="/Panel/Orders/ConfirmOrder/@Model.Select(x => x.OrderId).FirstOrDefault()" class="btn btn-sm btn-success">
-							<i class="fas fa-check"></i> Siparişi Tamamla
+							<i class="las la-check"></i> Siparişi Tamamla
 						</button>
 						<button onclick="rejectOrder(this)" data-url="/Panel/Orders/RejectOrder/@Model.Select(x => x.OrderId).FirstOrDefault()" class="btn btn-sm btn-danger">
-							<i class="fas fa-times"></i> Reddet
+							<i class="las la-times"></i> Reddet
 						</button>
 					}
 					@if (@Model.Select(x => x.Order.IsPaid != true).FirstOrDefault())
@@ -101,7 +101,7 @@
 						<br />
 						<br />
 						<button onclick="confirmPay(this)" data-url="/Panel/Orders/ConfirmOrderPaid/@Model.Select(x => x.OrderId).FirstOrDefault()" class="btn btn-sm btn-success">
-							<i class="fas fa-dollar"></i> Ödeme Kaydı Tamamla
+							<i class="las la-dollar"></i> Ödeme Kaydı Tamamla
 						</button>
 					}
 				}

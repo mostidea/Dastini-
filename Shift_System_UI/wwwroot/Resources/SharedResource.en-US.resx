@@ -708,4 +708,7 @@
   <data name="amount" xml:space="preserve">
     <value>Amount</value>
   </data>
+  <data name="update" xml:space="preserve">
+    <value>Update</value>
+  </data>
 </root>

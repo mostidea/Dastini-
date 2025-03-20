@@ -17,52 +17,75 @@
 					<div class="card-body">
 						<div class="row align-items-center g-4">
 							<!-- Kullanıcı Bilgileri -->
-							<div class="col-md-5 d-flex align-items-center justify-content-center">
+							<div class="col-md-3 d-flex align-items-center justify-content-center">
 								<div class="text-center">
-									<img src="@Model.AppUser.Picture" width="120" height="120" alt="Profil Resmi" class="rounded-circle img-fluid shadow">
-									<h5 class="mt-2 mb-1">@Model.AppUser.FullName</h5>
-									<p class="text-muted mb-1">@Model.AppUser.UserName</p>
-									<p class="text-muted mb-1"><i class="fas fa-envelope"></i> <a href="mailto:@Model.AppUser.Email" class="text-primary">@Model.AppUser.Email</a></p>
-									<p class="text-muted mb-0"><i class="fas fa-phone"></i> @Model.AppUser.PhoneNumber</p>
+									<img src="@Model.AppUser.Picture" width="70%" height="70%" alt="Profil Resmi" class="img-fluid shadow">
+									<hr />
+									<h6 class="mt-2 mb-1"> Ad Soyad : @Model.AppUser.FullName</h6>
+									<p class="mb-1"> Kullanıcı Adı : @Model.AppUser.UserName</p>
+									<p class="mb-1">
+										<i class="las la-envelope"></i>
+										<a href="mailto:@Model.AppUser.Email" style="color:blue"> Mail : @Model.AppUser.Email </a>
+									</p>
+									<p class="mb-0"><i class="las la-phone"></i> Tel : @Model.AppUser.PhoneNumber</p>
 								</div>
 							</div>
 							<input type="hidden" id="storeId" value="@Model.Id" />
 							<!-- Mağaza Bilgileri -->
-							<div class="col-md-7">
+							<div class="col-md-9">
 								<div class="border-start ps-3">
 									<form id="storeInfoForm">
 										<div class="row g-2">
-											<div class="col-md-6">
-												<label class="form-label"> <i class="fas fa-store"></i> @SharedResource.GetString("storename", currentCulture.Name)  </label>
+											<div class="col-md-3">
+												<label class="form-label"> <i class="las la-store"></i> @SharedResource.GetString("storename", currentCulture.Name)  </label>
 												<input type="text" class="form-control form-control-sm" id="storeName" value="@Model.Name">
 											</div>
-											<div class="col-md-6">
-												<label class="form-label"><i class="fas fa-map-marker-alt"></i> @SharedResource.GetString("postalcode", currentCulture.Name) </label>
+											<div class="col-md-3">
+												<label class="form-label"><i class="las la-map-marker-alt"></i> @SharedResource.GetString("postalcode", currentCulture.Name) </label>
 												<input type="text" class="form-control form-control-sm" id="postalCode" value="@Model.PostalCode">
 											</div>
-											<div class="col-md-6">
-												<label class="form-label"><i class="fas fa-id-card"></i> @SharedResource.GetString("taxnumber", currentCulture.Name)  </label>
+											<div class="col-md-3">
+												<label class="form-label"><i class="las la-id-card"></i> @SharedResource.GetString("taxnumber", currentCulture.Name)  </label>
 												<input type="text" class="form-control form-control-sm" id="taxNumber" value="@Model.TaxNumber">
 											</div>
-											<div class="col-md-6">
-												<label class="form-label"><i class="fas fa-building"></i> @SharedResource.GetString("taxoffice", currentCulture.Name)  </label>
+											<div class="col-md-3">
+												<label class="form-label"><i class="las la-building"></i> @SharedResource.GetString("taxoffice", currentCulture.Name)  </label>
 												<input type="text" class="form-control form-control-sm" id="taxOffice" value="@Model.TaxOffice">
 											</div>
-											<div class="col-md-6">
-												<label class="form-label"><i class="fas fa-phone"></i> @SharedResource.GetString("phone", currentCulture.Name) </label>
+											<div class="col-md-3">
+												<label class="form-label"><i class="las la-phone"></i> @SharedResource.GetString("phone", currentCulture.Name) </label>
 												<input type="text" class="form-control " id="phoneNumber" value="@Model.PhoneNumber">
 											</div>
+											<div class="col-md-3">
+												<label class="form-label"><i class="las la-user"></i> @SharedResource.GetString("createddate", currentCulture.Name)  </label>
+												<input type="text" class="form-control form-control-sm" style="background-color:lightgray" value="@Model.CreatedDate.Value.ToShortDateString()" disabled>
+											</div>
+											<div class="col-md-3">
+												<label class="form-label"><i class="las la-building"></i> @SharedResource.GetString("city", currentCulture.Name)  </label>
+												<input type="text" class="form-control form-control-sm" style="background-color:lightgray" value="@Model.City?.Name" disabled>
+											</div>
+											<div class="col-md-3">
+												<label class="form-label"><i class="las la-building"></i> @SharedResource.GetString("district", currentCulture.Name)  </label>
+												<input type="text" class="form-control form-control-sm" style="background-color:lightgray" value="@Model.District?.Name" disabled>
+											</div>
+											<div class="col-md-3">
+												<label class="form-label"><i class="las la-building"></i> @SharedResource.GetString("neighbourhood", currentCulture.Name)  </label>
+												<input type="text" class="form-control form-control-sm" style="background-color:lightgray" value="@Model.Neighbourhood?.Name" disabled>
+											</div>
 											<div class="col-md-6">
-												<label class="form-label"><i class="fas fa-user"></i> @SharedResource.GetString("createddate", currentCulture.Name)  </label>
-												<input type="text" class="form-control form-control-sm " id="createdDate" value="@Model.CreatedDate.Value.ToShortDateString()" disabled>
+												<label class="form-label"><i class="las la-building"></i> @SharedResource.GetString("address", currentCulture.Name)  </label>
+												<input type="text" class="form-control form-control-sm" style="background-color:lightgray" value="@Model.Address" disabled>
 											</div>
 										</div>
 
 										<div class="text-end mt-3">
+											<a class="btn btn-sm btn-danger"><i class="las la-times"></i> Hesabı Dondur </a>
+											<a class="btn btn-sm btn-warning"><i class="las la-envelope"></i> Mail Gönder	</a>
 											<button type="button" class="btn btn-sm btn-info px-3" id="updateStoreInfo">
-												<i class="fas fa-edit"></i> @SharedResource.GetString("update", currentCulture.Name)
+												<i class="las la-edit"></i> @SharedResource.GetString("save", currentCulture.Name)
 											</button>
 										</div>
+
 									</form>
 								</div>
 							</div>
@@ -75,7 +98,7 @@
 				<div class="card shadow-lg">
 					<div class="card-body">
 						<div class="row g-3 text-center">
-							<div class="col-md-6">
+							<div class="col-md-3">
 								<div class="card shadow-none border">
 									<div class="card-body">
 										<i class="iconoir-dollar-circle fs-24 align-self-center text-info"></i>
@@ -84,7 +107,7 @@
 									</div>
 								</div>
 							</div>
-							<div class="col-md-6">
+							<div class="col-md-3">
 								<div class="card shadow-none border">
 									<div class="card-body">
 										<i class="iconoir-cart fs-24 align-self-center text-blue"></i>
@@ -93,11 +116,29 @@
 									</div>
 								</div>
 							</div>
+							<div class="col-md-3">
+								<div class="card shadow-none border">
+									<div class="card-body">
+										<i class="iconoir-cart fs-24 align-self-center text-blue"></i>
+										<p class="text-dark mb-1 fw-semibold fs-14">Toplam Iade</p>
+										<h3 class="mt-1 mb-0 fs-20 fw-bold">190 <span class="fs-11 text-muted fw-normal">Son 365 Gün</span></h3>
+									</div>
+								</div>
+							</div>
+							<div class="col-md-3">
+								<div class="card shadow-none border">
+									<div class="card-body">
+										<i class="iconoir-cart fs-24 align-self-center text-blue"></i>
+										<p class="text-dark mb-1 fw-semibold fs-14">Kullanıcı Yorumları ve Puanlar</p>
+										<h3 class="mt-1 mb-0 fs-20 fw-bold">190 <span class="fs-11 text-muted fw-normal">Son 365 Gün</span></h3>
+									</div>
+								</div>
+							</div>
 						</div><!-- end row -->
 					</div><!-- end card-body -->
 				</div><!-- end card -->
 			</div>
-		</div><!-- end row -->
+		</div> 
 
 	</div>
 </div>

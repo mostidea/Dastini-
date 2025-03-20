@@ -1,0 +1,118 @@
+﻿@model AppUser
+@{
+	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
+}
+
+<div class="card shadow-lg rounded-4">
+	<div class="card-header d-flex justify-content-between align-items-center">
+		<h5 class="card-title mb-0">
+			<i class="las la-users"></i> Kullanıcı Bilgileri Yönetimi
+		</h5>
+	</div>
+
+	<div class="card-body">
+		<form id="userEditForm" action="/Panel/Admin/UpdateUserInfo" method="post">
+			<input type="hidden" name="Id" value="@Model.Id" />
+
+			<div class="row g-3">
+				<!-- Profil Bilgileri -->
+				<div class="col-md-4 text-center">
+					<img src="@Model.Picture" width="55%" height="55%" alt="Profil Resmi" class="img-fluid shadow">
+					<p class="mt-2"><strong> @Model.FullName </strong></p>
+					<p><i class="las la-envelope"></i> <a class="text-black" href="mailto:@Model.Email"> @Model.Email </a></p>
+					<p><i class="las la-phone"></i> @Model.PhoneNumber </p>
+					<p>
+						<span class="badge bg-@(Model.EmailConfirmed ? "success" : "danger")" style="font-size: smaller;">
+							@(Model.EmailConfirmed ? "Aktif" : "Pasif")
+						</span>
+					</p>
+				</div>
+
+				<!-- Kullanıcı Bilgi Güncelleme -->
+				<div class="col-md-8">
+					<div class="row g-2">
+						<div class="col-md-6">
+							<label class="form-label">Ad Soyad</label>
+							<input type="text" class="form-control form-control-sm" name="FullName" value="@Model.FullName">
+						</div>
+						<div class="col-md-6">
+							<label class="form-label">E-Posta eğer değiştirilirse doğrulama bağlantısı gönderilecektir. </label>
+							<input type="email" class="form-control form-control-sm" name="Email" value="@Model.Email">
+						</div>
+						<div class="col-md-6">
+							<label class="form-label">Telefon</label>
+							<input type="text" class="form-control form-control-sm" name="PhoneNumber" value="@Model.PhoneNumber">
+						</div>
+						<div class="col-md-6">
+							<label class="form-label">Hesap Durumu</label>
+							<select class="form-control form-control-sm" name="EmailConfirmed">
+								<option value="true" selected="@(Model.EmailConfirmed ? "selected" : null)">Aktif</option>
+								<option value="false" selected="@(Model.EmailConfirmed ? null : "selected")">Pasif</option>
+							</select>
+						</div>
+					</div>
+
+					<div class="text-end mt-3">
+						<button type="submit" class="btn btn-sm btn-info"><i class="las la-save"></i> Güncelle</button>
+					</div>
+				</div>
+			</div>
+		</form>
+
+		<hr>
+
+		<!-- Kullanıcı Rolleri -->
+		<div class="mt-4">
+			<h5><i class="las la-user-tag"></i> Kullanıcı Rolleri</h5>
+			<form id="userEditRolesForm" action="/Panel/Admin/UpdateUserRoles" method="post">
+				<input type="hidden" name="UserId" value="@Model.Id" />
+				<div class="row g-2">
+					<div class="col-md-12">
+						<label class="form-label">Roller</label>
+						<div class="d-flex flex-wrap gap-2">
+							@foreach (var role in ViewBag.AllRoles as List<string>)
+							{
+									<div class="form-check">
+										<input class="form-check-input" type="checkbox" name="Roles" value="@role"
+									@(ViewBag.UserRoles.Contains(role) ? "checked" : "")>
+										<label class="form-check-label" style="font-size: smaller;">
+										@role
+										</label>
+									</div>
+							}
+						</div>
+					</div>
+				</div>
+				<div class="text-end mt-3">
+					<button type="submit" class="btn btn-sm btn-warning"><i class="las la-user-edit"></i> Rolleri Güncelle</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+
+@section Scripts {
+		<script type="text/javascript">
+			$("#userEditForm").submit(function (e) {
+					e.preventDefault();
+					$.post(this.action, $(this).serialize(), function (response) {
+							Swal.fire({
+									title: response.success ? "Başarılı!" : "Uyarı!",
+									text: response.message,
+									icon: response.success ? "success" : "warning"
+							}).then(() => response.success && location.reload());
+					}).fail(() => Swal.fire("Hata!", "Lütfen tekrar deneyin.", "error"));
+			});
+
+			$("#userEditRolesForm").submit(function (e) {
+					e.preventDefault();
+					$.post(this.action, $(this).serialize(), function (response) {
+							Swal.fire({
+									title: response.success ? "Bilgi" : "Uyarı",
+									text: response.message,
+									icon: response.success ? "success" : "warning"
+							}).then(() => response.success && location.reload());
+					}).fail(() => Swal.fire("Hata!", "Lütfen tekrar deneyin.", "error"));
+			});
+		</script>
+}

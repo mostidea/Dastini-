@@ -28,12 +28,12 @@
 		<div class="row g-2">
 			<div class="col-auto">
 				<a href="/uploads/ProductImportTemplate.xlsx" class="btn btn-sm btn-info">
-					<i class="fas fa-file-download"></i> @SharedResource.GetString("downloadexcel", currentCulture.Name)
+					<i class="las la-file-download"></i> @SharedResource.GetString("downloadexcel", currentCulture.Name)
 				</a>
 			</div>
 			<div class="col-auto">
 				<a href="/uploads/resimler.zip" class="btn btn-sm btn-secondary">
-					<i class="fas fa-file-download"></i> @SharedResource.GetString("downloadimages", currentCulture.Name)
+					<i class="las la-file-download"></i> @SharedResource.GetString("downloadimages", currentCulture.Name)
 				</a>
 			</div>
 		</div>
@@ -54,7 +54,7 @@
 			<div class="col-md-2 text-end">
 				<label class="d-block">&nbsp;</label> <!-- Boşluk ayarı için -->
 				<button class="btn btn-sm btn-primary w-100" id="uploadButton">
-					<i class="fas fa-cloud-upload-alt"></i> @SharedResource.GetString("multiproductadd", currentCulture.Name)
+					<i class="las la-cloud-upload-alt"></i> @SharedResource.GetString("multiproductadd", currentCulture.Name)
 				</button>
 			</div>
 		</div>
@@ -65,7 +65,7 @@
 		<div class="row g-3 mb-4">
 			<div class="col-md-6">
 				<a href="/Panel/Products/New/" class="btn btn-sm btn-info">
-					<i class="fas fa-plus"></i> @SharedResource.GetString("addproduct", currentCulture.Name)
+					<i class="las la-plus"></i> @SharedResource.GetString("addproduct", currentCulture.Name)
 				</a>
 			</div>
 
@@ -113,7 +113,7 @@ totalStock <= 50 ? "bg-warning" :   "bg-success")">
 
 									<td>
 										<a type="button" class="btn btn-info btn-sm" href="/Panel/Products/DetailsById/@product.Id">
-											<i class="fas fa-edit"></i> @SharedResource.GetString("edit", currentCulture.Name)
+											<i class="las la-edit"></i> @SharedResource.GetString("edit", currentCulture.Name)
 										</a>
 									</td>
 								</tr>

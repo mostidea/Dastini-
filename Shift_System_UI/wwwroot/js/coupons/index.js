@@ -13,7 +13,7 @@ $(document).ready(function () {
 		}).then((result) => {
 			if (result.isConfirmed) {
 				let btn = $("#assignCouponBtn");
-				btn.html('<i class="fas fa-spinner fa-spin"></i> Kuponlar Tanımlanıyor...');
+				btn.html('<i class="las la-spinner fa-spin"></i> Kuponlar Tanımlanıyor...');
 				btn.prop("disabled", true);
 
 				$.ajax({
@@ -41,7 +41,7 @@ $(document).ready(function () {
 						});
 					},
 					complete: function () {
-						btn.html('<i class="fas fa-plus"></i> Kupon Ata');
+						btn.html('<i class="las la-plus"></i> Kupon Ata');
 						btn.prop("disabled", false);
 						$("#assignModuleModal").modal("hide"); // Modalı kapat
 					}
