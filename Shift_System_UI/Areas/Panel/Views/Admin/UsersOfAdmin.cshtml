@@ -14,7 +14,7 @@
 	<div class="card-body">
 		<div class="table-responsive">
 			<table class="table table-bordered table-sm dataTable" id="datatable_2">
-				<thead  >
+				<thead>
 					<tr>
 						@* <th>Görsel</th> *@
 						<th> @SharedResource.GetString("user", currentCulture.Name)   </th>
@@ -77,15 +77,11 @@
 									<i class="las la-money-bill-wave"></i>
 								</a>
 							</td>
-							<td>
-								<a href="#" type="button" class="btn btn-sm btn-info">
+							<td>  <a href="#" type="button" class="btn btn-sm btn-info">
 									<i class="las la-walking"></i>
-								</a>
-							</td> *@
-							@*   <td>
-                        <button type="button" class="btn btn-info" data-bs-toggle="modal" data-bs-target="#userEditRolesModal" onclick="loadUserEditRolesModal('@user?.Id')">
-                        <i class="las la-user-shield"></i>
-                        </button>
+								</a>  </td> *@
+							@*   <td>  <button type="button" class="btn btn-info" data-bs-toggle="modal" data-bs-target="#userEditRolesModal" onclick="loadUserEditRolesModal('@user?.Id')">
+                        <i class="las la-user-shield"></i>  </button>
                         </td> *@
 
 							@if (user.LockoutEnd.HasValue && user.LockoutEnd.Value > DateTime.UtcNow)
@@ -106,16 +102,36 @@
 										<i class="las la-ellipsis-v fs-20 text-muted"></i>
 									</a>
 									<div class="dropdown-menu dropdown-menu-end" aria-labelledby="userActionsDropdown">
-										<a class="dropdown-item" href="/Panel/Admin/GetUserInfoByUserId/@user.Id"> <i class="las la-edit"></i> @SharedResource.GetString("edit", currentCulture.Name) </a>
-										<a class="dropdown-item" href="/Panel/Admin/Orders/@user.Id"> <i class="las la-store-alt"></i> Siparişler </a>
-										<a class="dropdown-item" href="/Panel/Admin/StockOrders/@user.Id"> <i class="las la-boxes"></i> Stok Siparişleri </a>
-										<a class="dropdown-item" href="/Panel/Admin/RegisterStore/@user.Id"> <i class="las la-boxes"></i> Mağaza Kaydı Yap </a>
-										<a class="dropdown-item" href="/Panel/Admin/UserLogs/@user.Id"> <i class="las la-info-circle"></i> İşlem Kayıtları </a>
-										<a class="dropdown-item" href="/Panel/Admin/UserInfo/@user.Id"> <i class="las la-user"></i> Hesap Bilgileri </a>
-										<a class="dropdown-item" href="/Panel/Admin/Addresses/@user.Id"> <i class="las la-map"></i> Adresler </a>
-										<a class="dropdown-item" href="/Panel/Admin/Tickets/@user.Id"> <i class="las la-file-invoice"></i> Talepler </a>
-										<a class="dropdown-item" href="/Panel/Admin/Coupons/@user.Id"> <i class="las la-newspaper"></i> Kuponlar </a>
-										<a class="dropdown-item" href="/Panel/Admin/Wallets/@user.Id"> <i class="las la-wallet"></i> Cüzdanlar </a>
+										<a class="dropdown-item" href="/Panel/Admin/GetUserInfoByUserId/@user.Id" target="_blank">
+											<i class="las la-user"></i> Hesap Bilgileri
+										</a>
+										<a class="dropdown-item" href="/Panel/Admin/Orders/@user.Id" target="_blank">
+											<i class="las la-store-alt"></i> Siparişler
+										</a>
+										<a class="dropdown-item" href="/Panel/Admin/StockOrders/@user.Id" target="_blank">
+											<i class="las la-boxes"></i> Stok Siparişleri
+										</a>
+										<a class="dropdown-item" href="/Panel/Admin/RegisterStore/@user.Id" target="_blank">
+											<i class="las la-user-plus"></i> Mağaza Kaydı Yap
+										</a>
+										<a class="dropdown-item" href="/Panel/Admin/UserLogs/@user.Id" target="_blank">
+											<i class="las la-info-circle"></i> İşlem Kayıtları
+										</a>
+										<a class="dropdown-item" href="/Panel/Admin/UserInfo/@user.Id" target="_blank">
+											<i class="las la-box"></i> Favori Ürünleri
+										</a>
+										<a class="dropdown-item" href="/Panel/Admin/Addresses/@user.Id" target="_blank">
+											<i class="las la-map"></i> Adresler
+										</a>
+										<a class="dropdown-item" href="/Panel/Admin/Tickets/@user.Id" target="_blank">
+											<i class="las la-file-invoice"></i> Talepler
+										</a>
+										<a class="dropdown-item" href="/Panel/Admin/Coupons/@user.Id" target="_blank">
+											<i class="las la-newspaper"></i> Kuponlar
+										</a>
+										<a class="dropdown-item" href="/Panel/Admin/Wallets/@user.Id" target="_blank">
+											<i class="las la-wallet"></i> Cüzdanlar
+										</a>
 									</div>
 								</div>
 							</td>
@@ -125,7 +141,7 @@
 				</tbody>
 			</table>
 		</div>
-			 
+
 	</div>
 
 </div>

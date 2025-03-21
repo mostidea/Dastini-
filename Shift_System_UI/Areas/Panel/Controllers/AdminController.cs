@@ -407,12 +407,11 @@ IConfiguration configuration, IWebHostEnvironment env, ISmsService smsService, I
 
 
 
+
     [HttpGet]
     public async Task<IActionResult> GetUserInfoByUserId(Guid id)
     {
       var _findUser = await _userManager.FindByIdAsync(id.ToString());
-      var _findStore = await _UnitOfWork.Repository<Store>().Entities.FirstOrDefaultAsync(x => x.UserId == id.ToString());
-      ViewBag.UserStore = _findStore;
       var _findRoles = await _userManager.GetRolesAsync(_findUser);
       var _allRoles = await _roleManager.Roles.Select(r => r.Name).ToListAsync();
       ViewBag.UserRoles = _findRoles;
@@ -427,16 +426,53 @@ IConfiguration configuration, IWebHostEnvironment env, ISmsService smsService, I
       {
         return Json(new { success = false, message = "Kullanıcı bulunamadı." });
       }
-
+      bool emailChanged = !_findUser.Email.Equals(model.Email, StringComparison.OrdinalIgnoreCase);
+      if (emailChanged)
+      {
+        bool emailExists = await _userManager.Users.AnyAsync(u => u.Email == model.Email && u.Id != model.Id);
+        if (emailExists)
+        {
+          return Json(new { success = false, message = "Bu e-posta adresi zaten kullanımda." });
+        }
+      }
       _findUser.FullName = model.FullName;
-      _findUser.Email = model.Email;
       _findUser.PhoneNumber = model.PhoneNumber;
       _findUser.EmailConfirmed = model.EmailConfirmed;
+      if (emailChanged)
+      {
+        _findUser.Email = model.Email;
+        _findUser.EmailConfirmed = false;
 
+        var token = await _userManager.GenerateEmailConfirmationTokenAsync(_findUser);
+        var request = HttpContext.Request;
+        var baseUrl = $"{request.Scheme}://{request.Host}";
+        var callbackUrl = $"{baseUrl}/Panel/Auth/ConfirmEmail?userId={_findUser.Id}&token={Uri.EscapeDataString(token)}";
+
+        var emailRequest = new EmailRequestDto
+        {
+          To = _findUser.Email,
+          Subject = "📧 Yeni E-Posta Adresi Doğrulama",
+          Body = $@"
+				<div style='font-family: Arial, sans-serif;'>
+					<h2>E-Posta Güncelleme İşlemi</h2>
+					<p>Merhaba {_findUser.FullName},</p>
+					<p>Yeni e-posta adresinizi doğrulamak için aşağıdaki bağlantıya tıklayın:</p>
+					<p style='font-size:18px; font-weight:bold;'>
+						<a href='{callbackUrl}' style='text-decoration:none; color:#007bff;'>🔗 E-Postayı Doğrula</a>
+					</p>
+					<br/>
+					<p style='color:red;'>⚠️ Bu bağlantı 15 dakika boyunca geçerlidir.</p>
+				</div>"
+        };
+
+        await _emailService.SendAsync(emailRequest);
+      }
       var result = await _userManager.UpdateAsync(_findUser);
       if (result.Succeeded)
       {
-        return Json(new { success = true, message = "Kullanıcı bilgileri güncellendi." });
+        var successMessage = emailChanged ? "E-posta değiştirildi. Onaylama işlemi gerekmektedir."
+          : "Kullanıcı bilgileri güncellendi.";
+        return Json(new { success = true, message = successMessage });
       }
       return Json(new { success = false, message = "Güncelleme başarısız." });
     }
@@ -466,12 +502,7 @@ IConfiguration configuration, IWebHostEnvironment env, ISmsService smsService, I
 
 
 
-    [HttpGet]
-    public async Task<IActionResult> GetStoreByUserId(Guid id)
-    {
-      var _findStore = await _UnitOfWork.Repository<Store>().Entities.FirstOrDefaultAsync(x => x.UserId == id.ToString());
-      return View(_findStore);
-    }
+
     [HttpGet]
     public async Task<IActionResult> GetOrdersByUserId(Guid id)
     {

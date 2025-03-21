@@ -118,7 +118,8 @@ function unlockUser(userId) {
         .then(data => {
           Swal.fire({
             text: data.succeeded ? data.message : "İşlem sırasında bir hata oluştu: " + data.message,
-            icon: data.succeeded ? "success" : "error",
+            icon: data.succeeded ? "success" : "warning",
+            title: data.succeeded ? "Bilgi" : "Uyarı",
             confirmButtonText: "Tamam"
           }).then(() => {
             if (data.succeeded) window.location.reload();
