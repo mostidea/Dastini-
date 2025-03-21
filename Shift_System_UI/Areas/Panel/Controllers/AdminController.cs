@@ -408,6 +408,7 @@ IConfiguration configuration, IWebHostEnvironment env, ISmsService smsService, I
 
 
 
+
     [HttpGet]
     public async Task<IActionResult> GetUserInfoByUserId(Guid id)
     {
@@ -501,50 +502,6 @@ IConfiguration configuration, IWebHostEnvironment env, ISmsService smsService, I
     }
 
 
-
-    //burası stok siparişleri
-    [HttpGet]
-    public async Task<IActionResult> GetOrdersByUserId(Guid id)
-    {
-      var _findStore = await _UnitOfWork.Repository<Store>().Entities.FirstOrDefaultAsync(x => x.UserId == id.ToString());
-      var _findOrders = _findStore != null ? await _UnitOfWork.Repository<Order>().Entities.Where(x => x.StoreId == _findStore.Id).ToListAsync() : new List<Order>();
-      return View(_findOrders);
-    }
-    //burası mağaza siparişleri.    
-    [HttpGet]
-    public async Task<IActionResult> GetOrdersMarketByUserId(Guid id)
-    {
-      var _findOrdersMarkets = await _UnitOfWork.Repository<OrderMarket>().Entities.Where(x => x.AppUserId == id.ToString()).ToListAsync();
-      return View(_findOrdersMarkets);
-    }
-
-    [HttpGet]
-    public async Task<IActionResult> GetUserLogsByUserId(Guid id)
-    {
-      var _findUserLogs = await _UnitOfWork.Repository<UserLog>().Entities.Where(x => x.UserId == id.ToString()).ToListAsync();
-      return View(_findUserLogs);
-    }
-
-    [HttpGet]
-    public async Task<IActionResult> GetTicketsByUserId(Guid id)
-    {
-      var _findTickets = await _UnitOfWork.Repository<Ticket>().Entities.Where(x => x.UserId == id.ToString()).ToListAsync();
-      return View(_findTickets);
-    }
-
-    [HttpGet]
-    public async Task<IActionResult> GetNotificationsByUserId(Guid id)
-    {
-      var _findNotifis = await _UnitOfWork.Repository<Notification>().Entities.Include(x => x.OperationType).Where(x => x.AppUserId == id.ToString()).ToListAsync();
-      return View(_findNotifis);
-    }
-
-    [HttpGet]
-    public async Task<IActionResult> GetAddressesByUserId(Guid id)
-    {
-      var _findAddress = await _UnitOfWork.Repository<Address>().Entities.Where(x => x.AppUserId == id.ToString()).ToListAsync();
-      return View(_findAddress);
-    }
 
 
   }
