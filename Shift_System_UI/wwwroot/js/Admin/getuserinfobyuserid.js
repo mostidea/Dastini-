@@ -41,6 +41,13 @@ function updateUserRoles() {
     selectedRoles.push($(this).val());
   });
 
+  const $btn = $("#updateRolesBtn");
+  const originalHtml = $btn.html();
+
+  // Butonu loading'e çevir
+  $btn.prop("disabled", true)
+    .html('<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span> Lütfen bekleyiniz...');
+
   $.post("/Panel/Admin/UpdateUserRoles", {
     UserId: $("input[name='Id']").val(),
     Roles: selectedRoles
@@ -49,8 +56,17 @@ function updateUserRoles() {
       title: response.success ? "Bilgi" : "Uyarı",
       text: response.message,
       icon: response.success ? "success" : "warning"
-    }).then(() => response.success && location.reload());
-  }).fail(() => Swal.fire("Hata!", "Lütfen tekrar deneyin.", "error"));
+    }).then(() => {
+      if (response.success) {
+        location.reload();
+      } else {
+        $btn.prop("disabled", false).html(originalHtml);
+      }
+    });
+  }).fail(() => {
+    Swal.fire("Hata!", "Lütfen tekrar deneyin.", "error");
+    $btn.prop("disabled", false).html(originalHtml);
+  });
 }
 
 function unlockUser(userId) {

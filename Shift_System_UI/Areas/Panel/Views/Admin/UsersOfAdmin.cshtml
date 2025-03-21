@@ -67,22 +67,14 @@
 								</span>
 							</td>
 
-							@* 	<td>
-								<a class="btn btn-info btn-sm">
+							@* 	<td> <a class="btn btn-info btn-sm">
 									<i class="las la-box-open"></i>
-								</a>
-							</td>
-							<td>
-								<a class="btn btn-info btn-sm">
+								</a> </td> <td> <a class="btn btn-info btn-sm">
 									<i class="las la-money-bill-wave"></i>
-								</a>
-							</td>
-							<td>  <a href="#" type="button" class="btn btn-sm btn-info">
-									<i class="las la-walking"></i>
-								</a>  </td> *@
+								</a> </td> <td>  <a href="#" type="button" class="btn btn-sm btn-info">
+									<i class="las la-walking"></i> </a>  </td> *@
 							@*   <td>  <button type="button" class="btn btn-info" data-bs-toggle="modal" data-bs-target="#userEditRolesModal" onclick="loadUserEditRolesModal('@user?.Id')">
-                        <i class="las la-user-shield"></i>  </button>
-                        </td> *@
+                        <i class="las la-user-shield"></i>  </button> </td> *@
 
 							@if (user.LockoutEnd.HasValue && user.LockoutEnd.Value > DateTime.UtcNow)
 							{
@@ -105,12 +97,13 @@
 										<a class="dropdown-item" href="/Panel/Admin/GetUserInfoByUserId/@user.Id" target="_blank">
 											<i class="las la-user"></i> Hesap Bilgileri
 										</a>
-										<a class="dropdown-item" href="/Panel/Admin/Orders/@user.Id" target="_blank">
-											<i class="las la-store-alt"></i> Siparişler
+										<a class="dropdown-item" href="/Panel/Admin/GetOrdersMarketByUserId/@user.Id" target="_blank">
+											<i class="las la-store-alt"></i> Mağaza Siparişleri
 										</a>
-										<a class="dropdown-item" href="/Panel/Admin/StockOrders/@user.Id" target="_blank">
+										<a class="dropdown-item" href="/Panel/Admin/GetOrdersByUserId/@user.Id" target="_blank">
 											<i class="las la-boxes"></i> Stok Siparişleri
 										</a>
+
 										<a class="dropdown-item" href="/Panel/Admin/RegisterStore/@user.Id" target="_blank">
 											<i class="las la-user-plus"></i> Mağaza Kaydı Yap
 										</a>

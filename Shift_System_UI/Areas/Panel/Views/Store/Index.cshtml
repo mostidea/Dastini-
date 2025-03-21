@@ -36,13 +36,19 @@
 								<td>@store.AppUser.FullName</td>
 								<td>@store.TaxOffice</td>
 								<td>@store.PhoneNumber</td>
-								<td>@store.City.Name</td>
+								<td>@store.City?.Name</td>
 								<td>
 									<a href="/Panel/Store/AssignModules/@store.Id" class="btn btn-sm btn-secondary">
 										<i class="las la-project-diagram"></i> @SharedResource.GetString("modules", currentCulture.Name)
 									</a>
 									<a href="/Panel/Store/MyProductsOfStore/@store.Id" class="btn btn-sm btn-success">
 										<i class="las la-boxes"></i>  @SharedResource.GetString("stockdetail", currentCulture.Name)
+									</a>
+									<a class="btn btn-sm btn-primary">
+										<i class="las la-boxes"></i>  Mağaza Siparişleri
+									</a>
+									<a class="btn btn-sm btn-warning">
+										<i class="las la-boxes"></i>  Stok Siparişleri
 									</a>
 									<a href="/Panel/Store/EditById/@store.Id" class="btn btn-sm btn-info">
 										<i class="las la-edit"></i> @SharedResource.GetString("edit", currentCulture.Name)

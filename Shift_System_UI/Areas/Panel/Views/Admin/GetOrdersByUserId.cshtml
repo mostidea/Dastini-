@@ -1,0 +1,17 @@
+﻿@{
+	// Kullanıcının seçtiği dili al (RequestCulture'dan çekiyoruz)
+	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
+}
+
+<div class="card shadow-lg rounded-4">
+	<div class="card-header   d-flex justify-content-between align-items-center">
+		<h5 class="card-title mb-0"> Dastini Bebe Market / Panel  @* <i class="las la-users"></i> *@  </h5>
+	</div>
+	<div class="card-body">
+
+		 
+		Kullanıcnın stok ürün siparişleri
+
+
+	</div>
+</div>

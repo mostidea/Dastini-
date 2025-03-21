@@ -16,41 +16,19 @@
 			<input type="hidden" name="Id" value="@Model.Id" />
 
 			<div class="row g-4">
-				<!-- Sol: Profil -->
-				<div class="col-md-4 text-center border-end">
-					<div class="text-center">
-						<img src="@Model.Picture" class="img-fluid shadow rounded mb-3" style="width: 40%; height: 40%;" />
-					</div>
-					<div>
-						<p><strong><i class="las la-user"></i> Ad Soyad:</strong> @Model.FullName</p>
-						<p><strong><i class="las la-id-card"></i> Kullanıcı Adı:</strong> @Model.UserName</p>
-						<p><strong><i class="las la-envelope"></i> Mail:</strong> <a class="text-black" href="mailto:@Model.Email">@Model.Email</a></p>
-						<p><strong><i class="las la-phone"></i> Telefon:</strong> @Model.PhoneNumber</p>
-						<hr />
-						<p>
-							Hesap Durumu : <span style="font-size:smaller" class="badge bg-@(Model.EmailConfirmed ? "success" : "danger")">
-								@(Model.EmailConfirmed ? "Aktif" : "Pasif")
-							</span>
-						</p>
-						<p>
-							Çift Faktörlü Doğrulama :	<span style="font-size:smaller" class="badge bg-@(Model.TwoFactorEnabled ? "success" : "danger")">
-								@(Model.TwoFactorEnabled ? "Açık" : "Kapalı")
-							</span>
-						</p>
-						<p> Hatalı Giriş Sayısı :	<span class="badge bg-danger" style="font-size:smaller"> @Model.AccessFailedCount </span> </p>
-						<p> Kayıt Tarihi : @Model.CreatedDate	  </p>
-						@if (Model.LockoutEnd.HasValue && Model.LockoutEnd.Value > DateTime.UtcNow)
-						{
-							@* <p> <b> Hesap Kilitli </b> </p> *@
-							<button type="button" class="btn btn-sm btn-danger" onclick="unlockUser('@Model.Id')">
-								<i class="las la-unlock"></i> Hesap Kilidini Kaldır
-							</button>
-						}
-					</div>
+				<!-- 1. Sütun: Profil -->
+				<div class="col-md-3 text-center border-end">
+					<img src="@Model.Picture" class="img-fluid shadow rounded mb-3" style="width: 60%; height: 40%;" />
+					<p><strong><i class="las la-user"></i> Ad Soyad : </strong> @Model.FullName</p>
+					<p><strong><i class="las la-id-card"></i> Kullanıcı : </strong> @Model.UserName</p>
+					<p><strong><i class="las la-envelope"></i> E-Mail : </strong> <a class="text-black" href="mailto:@Model.Email">@Model.Email</a></p>
+					<p><strong><i class="las la-phone"></i> Telefon : </strong> @Model.PhoneNumber</p>
+					<p><strong><i class="las la-phone"></i> T.C. No : </strong> 123123123123 </p>
 				</div>
 
-				<!-- Orta: Bilgi Güncelleme -->
-				<div class="col-md-4 border-end">
+				<!-- 2. Sütun: Bilgi Güncelleme -->
+				<div class="col-md-3 border-end">
+						<h5><i class="las la-user"></i> Kullanıcı Bilgileri </h5> 	<hr />
 					<div class="row g-3">
 						<div class="col-12">
 							<label class="form-label text-black"><i class="las la-user"></i> Ad Soyad</label>
@@ -75,35 +53,39 @@
 
 					<div class="text-center mt-3">
 						<button type="submit" class="btn btn-sm btn-info px-4">
-							<i class="las la-save"></i> Bilgileri Güncelle
+							<i class="las la-save"></i> @SharedResource.GetString("save", currentCulture.Name)
 						</button>
 					</div>
 				</div>
 
-				<!-- Sağ: Roller + Alt Aksiyonlar -->
-				<div class="col-md-4">
-					<h5><i class="las la-user-tag"></i> Kullanıcı Rolleri</h5>
-					<div class="d-flex flex-wrap gap-2 mt-4">
-						@foreach (var role in ViewBag.AllRoles as List<string>)
-						{
-							<div class="form-check form-check-inline">
-								<input class="form-check-input role-checkbox" type="checkbox" name="Roles" value="@role"
-								@(ViewBag.UserRoles.Contains(role) ? "checked" : "") />
-								<label class="form-check-label text-black" style="font-size: smaller;">
-									@role
-								</label>
-							</div>
-						}
-					</div>
+				<!-- 3. Sütun: Hesap Durumu + Aksiyon Butonlar -->
+				<div class="col-md-3 border-end">
+						<h5><i class="las la-user-tag"></i> Hesap Bilgileri </h5> 	<hr />
+										<p> Hesap Durumu :
+						<span class="badge bg-@(Model.EmailConfirmed ? "success" : "danger")" style="font-size:smaller;">
+							@(Model.EmailConfirmed ? "Aktif" : "Pasif")
+						</span>
+					</p>
+					<p>
+						<strong>Çift Faktörlü Doğrulama:</strong>
+						<span class="badge bg-@(Model.TwoFactorEnabled ? "success" : "danger")" style="font-size:smaller;">
+							@(Model.TwoFactorEnabled ? "Açık" : "Kapalı")
+						</span>
+					</p>
+					<p> 
+						<strong>Hatalı Giriş:</strong>
+						<span class="badge bg-danger" style="font-size:smaller">@Model.AccessFailedCount</span>
+					</p>
+					<p><strong>Kayıt Tarihi:</strong> @Model.CreatedDate</p>
 
-					<div class="text-center mt-3">
-						<button id="updateRolesBtn" class="btn btn-sm btn-warning px-4">
-							<i class="las la-user-edit"></i> Rolleri Güncelle
-						</button>
-					</div>
+					@if (Model.LockoutEnd.HasValue && Model.LockoutEnd.Value > DateTime.UtcNow)
+					{
+							<button type="button" class="btn btn-sm btn-danger mb-3" onclick="unlockUser('@Model.Id')">
+								<i class="las la-unlock"></i> Hesap Kilidini Kaldır
+							</button>
+					}
 
-					<!-- Alt Butonlar -->
-					<hr class="my-4" />
+					<hr />
 					<div class="d-flex flex-wrap gap-2">
 						<button type="button" class="btn btn-sm btn-info">
 							<i class="las la-envelope"></i> Mail Gönder
@@ -118,8 +100,29 @@
 							<i class="las la-key"></i> Şifre Sıfırla
 						</button>
 					</div>
+				</div>
 
-
+				<!-- 4. Sütun: Roller -->
+				<div class="col-md-3">
+					<h5><i class="las la-user-shield"></i> Kullanıcı Rolleri</h5> 
+					<hr />
+					<div class="d-flex flex-wrap gap-2 mt-3">
+						@foreach (var role in ViewBag.AllRoles as List<string>)
+						{
+								<div class="form-check form-check-inline">
+									<input class="form-check-input role-checkbox" type="checkbox" name="Roles" value="@role"
+								@(ViewBag.UserRoles.Contains(role) ? "checked" : "") />
+									<label class="form-check-label text-black" style="font-size: smaller;">
+									@role
+									</label>
+								</div>
+						}
+					</div>
+					<div class="text-center mt-3">
+						<button id="updateRolesBtn" class="btn btn-sm btn-info px-4">
+							<i class="las la-user-edit"></i> @SharedResource.GetString("update", currentCulture.Name)
+						</button>
+					</div>
 				</div>
 
 			</div>
@@ -128,5 +131,5 @@
 </div>
 
 @section Scripts {
-	<script src="~/js/admin/getuserinfobyuserid.js"></script>
+		<script src="~/js/admin/getuserinfobyuserid.js"></script>
 }
