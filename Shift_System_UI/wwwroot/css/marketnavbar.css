@@ -1,0 +1,77 @@
+﻿/* Navbar arka planı beyaz ve kenarları oval */
+.box-bottom-header {
+    background-color: #ffffff; /* Beyaz arka plan */
+    border-radius: 0 0 25px 25px; /* Daha az oval */
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    padding: 5px 0; /* Yüksekliği küçülttüm */
+    width: 90%; /* Sağ ve soldan boşluk bırak */
+    margin: 0 auto; /* Ortalamak için */
+}
+
+/* Menüleri hizalayan container */
+.nav-main-menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px; /* Menü öğeleri arasında boşluk */
+}
+
+/* Menü stilleri */
+.main-menu > li {
+    margin: 0 6px; /* Menülerin arasına ekstra boşluk */
+}
+
+    .main-menu > li > a {
+        background-color: #c779a8; /* Kullanıcının belirttiği pembe */
+        color: #fff !important;
+        font-size: 14px; /* Daha küçük font */
+        font-weight: 600;
+        padding: 5px 14px; /* Buton boyutunu küçülttüm */
+        border-radius: 8px;
+        display: inline-block;
+        transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+        /* Menü hover efekti */
+        .main-menu > li > a:hover {
+            background-color: #a05f87; /* Bir ton koyusu */
+            transform: scale(1.05);
+        }
+
+/* Dropdown stil */
+.dropdown-menu a {
+    color: #333 !important;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+    .dropdown-menu a:hover {
+        background: linear-gradient(45deg, #ff8a80, #d500f9);
+        color: #fff !important;
+    }
+
+/* Butonlar: Pembe ton ve hover efekti */
+.btn.btn-line-bottom,
+.main-menu > li > a.active {
+    background-color: #c779a8;
+    color: #fff !important;
+    border: none;
+    border-radius: 8px;
+    padding: 5px 14px; /* Daha küçük buton */
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+    .btn.btn-line-bottom:hover,
+    .main-menu > li > a.active:hover {
+        background-color: #a05f87;
+        transform: scale(1.05);
+    }
+
+/* Responsive için sağ-sol boşluk ayarı */
+@media (max-width: 1199px) {
+    .box-bottom-header {
+        width: 100%;
+        border-radius: 0;
+    }
+}

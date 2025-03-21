@@ -61,11 +61,11 @@ namespace Shift_System_UI.Controllers
     {
       var categories = await _DbContext.Categories.Where(x => x.Status == true).Include(c => c.SubCategories.Where(x => x.Status == true))
           .ToListAsync();
-      string html = @"<div style='background-color:antiquewhite' class='sub-menu'><div class='menu-inner'>";
+      string html = @"<div style='background-color:whitesmoke' class='sub-menu'><div class='menu-inner'>";
       foreach (var category in categories)
       {
-        html += $@" <div class='col-menu'>  <h6 class='font-lg-bold mb-10'>
-                 <a href='/Products/Index?categoryId={category.Id}' style='color: black; font-weight: bold;'>{category.Name}</a>
+        html += $@" <div class='col-menu'>  <h6 class=' mb-10'>
+                 <a href='/Products/Index?categoryId={category.Id}' style='color: black;'>{category.Name}</a>
                 </h6>  <hr /> ";
         foreach (var subCategory in category.SubCategories)
         {
