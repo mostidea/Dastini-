@@ -147,7 +147,7 @@
 							<td>@item.CreatedDate?.ToString("dd.MM.yyyy")</td>
 							@* <td> @(item.IsPaid == true ? "Tamamlandı" : "Beklemede") </td> *@
 							<td>
-								<a class="btn btn-sm btn-info" href="/Panel/Orders/DetailsById/@item.Id">
+								<a class="btn btn-sm btn-info" href="/Panel/OrdersMarket/Detail/@item.Id">
 									<i class="las la-edit"></i>
 									@SharedResource.GetString("detail", currentCulture.Name)
 								</a>
