@@ -21,8 +21,6 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       _UnitOfWork = unitOfWork;
     }
 
-
-
     [HttpGet]
     public IActionResult Index()
     {
@@ -32,11 +30,12 @@ namespace Shift_System_UI.Areas.Panel.Controllers
 
 
 
+
+
     //ana merkez stok siparişleri görülecek. Eğer admin ise tüm kayıtları, mağaza ise sadece kendi sipariş raporlarını görebilecek
-    [HttpGet]
-    public async Task<IActionResult> Orders(
-    string searchQuery, string dateFilter, string statusFilter, string paymentFilter,
-    int pageSize = 250, int page = 1, string sortColumn = "CreatedDate", string sortOrder = "desc")
+    [HttpGet("Panel/Reports/Orders/{storeId?}")]
+    public async Task<IActionResult> Orders(string searchQuery, string dateFilter, string statusFilter, string paymentFilter,
+        int pageSize = 250, int page = 1, string sortColumn = "CreatedDate", string sortOrder = "desc", Guid? storeId = null)
     {
       var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
       var userRoles = User.FindAll(ClaimTypes.Role).Select(r => r.Value).ToList();
@@ -44,7 +43,21 @@ namespace Shift_System_UI.Areas.Panel.Controllers
 
       if (!userRoles.Contains("SuperAdmin"))
       {
-        query = query.Where(o => o.Store != null && o.Store.UserId == userId);
+        if (storeId.HasValue)
+        {
+          var hasAccess = await _UnitOfWork.Repository<Store>().Entities.AnyAsync(s => s.Id == storeId.Value && s.UserId == userId);
+          if (!hasAccess)
+            return Forbid();
+          query = query.Where(o => o.StoreId == storeId.Value);
+        }
+        else
+        {
+          query = query.Where(o => o.Store != null && o.Store.UserId == userId);
+        }
+      }
+      else if (storeId.HasValue)
+      {
+        query = query.Where(o => o.StoreId == storeId.Value);
       }
 
       if (!string.IsNullOrEmpty(searchQuery))
@@ -115,17 +128,36 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       return View(orders);
     }
 
-    [HttpGet]
-    public async Task<IActionResult> ExportToPdf(string searchQuery, string dateFilter, string statusFilter, string paymentFilter)
+    [HttpGet("Panel/Reports/ExportToPdf/{storeId?}")]
+    public async Task<IActionResult> ExportToPdf(string searchQuery, string dateFilter, string statusFilter, string paymentFilter, Guid? storeId = null)
     {
       var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
       var userRoles = User.FindAll(ClaimTypes.Role).Select(r => r.Value).ToList();
-      var query = _UnitOfWork.Repository<Order>().Entities.Include(o => o.OperationType)
-          .Include(o => o.Store).AsQueryable();
+      var query = _UnitOfWork.Repository<Order>().Entities
+          .Include(o => o.OperationType)
+          .Include(o => o.Store)
+          .AsQueryable();
 
       if (!userRoles.Contains("SuperAdmin"))
       {
-        query = query.Where(o => o.Store != null && o.Store.UserId == userId);
+        if (storeId.HasValue)
+        {
+          var hasAccess = await _UnitOfWork.Repository<Store>().Entities
+              .AnyAsync(s => s.Id == storeId.Value && s.UserId == userId);
+
+          if (!hasAccess)
+            return Forbid();
+
+          query = query.Where(o => o.StoreId == storeId.Value);
+        }
+        else
+        {
+          query = query.Where(o => o.Store != null && o.Store.UserId == userId);
+        }
+      }
+      else if (storeId.HasValue)
+      {
+        query = query.Where(o => o.StoreId == storeId.Value);
       }
 
       if (!string.IsNullOrEmpty(searchQuery))
@@ -173,12 +205,15 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       }
 
       var orders = await query.ToListAsync();
+
       using var stream = new MemoryStream();
       var document = new Document(PageSize.A4);
       var writer = PdfWriter.GetInstance(document, stream);
       document.Open();
+
       var font = FontFactory.GetFont(FontFactory.HELVETICA, 12);
       var table = new PdfPTable(5) { WidthPercentage = 100 };
+
       table.AddCell(new PdfPCell(new Phrase("Sipariş No", font)));
       table.AddCell(new PdfPCell(new Phrase("Toplam Fiyat", font)));
       table.AddCell(new PdfPCell(new Phrase("Durum", font)));
@@ -196,20 +231,40 @@ namespace Shift_System_UI.Areas.Panel.Controllers
 
       document.Add(table);
       document.Close();
+
       return File(stream.ToArray(), "application/pdf", "SiparisRaporu.pdf");
     }
-
-    [HttpGet]
-    public async Task<IActionResult> ExportToExcel(string searchQuery, string dateFilter, string statusFilter, string paymentFilter)
+    [HttpGet("Panel/Reports/ExportToExcel/{storeId?}")]
+    public async Task<IActionResult> ExportToExcel(string searchQuery, string dateFilter, string statusFilter, string paymentFilter, Guid? storeId = null)
     {
       var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
       var userRoles = User.FindAll(ClaimTypes.Role).Select(r => r.Value).ToList();
-      var query = _UnitOfWork.Repository<Order>().Entities.Include(o => o.OperationType)
-          .Include(o => o.Store).AsQueryable();
+      var query = _UnitOfWork.Repository<Order>().Entities
+          .Include(o => o.OperationType)
+          .Include(o => o.Store)
+          .AsQueryable();
+
 
       if (!userRoles.Contains("SuperAdmin"))
       {
-        query = query.Where(o => o.Store != null && o.Store.UserId == userId);
+        if (storeId.HasValue)
+        {
+          var hasAccess = await _UnitOfWork.Repository<Store>().Entities
+              .AnyAsync(s => s.Id == storeId.Value && s.UserId == userId);
+
+          if (!hasAccess)
+            return Forbid();
+
+          query = query.Where(o => o.StoreId == storeId.Value);
+        }
+        else
+        {
+          query = query.Where(o => o.Store != null && o.Store.UserId == userId);
+        }
+      }
+      else if (storeId.HasValue)
+      {
+        query = query.Where(o => o.StoreId == storeId.Value);
       }
 
       if (!string.IsNullOrEmpty(searchQuery))
@@ -260,6 +315,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
 
       using var workbook = new XLWorkbook();
       var worksheet = workbook.Worksheets.Add("Siparişler");
+
       worksheet.Cell(1, 1).Value = "Sipariş No";
       worksheet.Cell(1, 2).Value = "Toplam Fiyat";
       worksheet.Cell(1, 3).Value = "Durum";
@@ -279,28 +335,44 @@ namespace Shift_System_UI.Areas.Panel.Controllers
 
       using var stream = new MemoryStream();
       workbook.SaveAs(stream);
-      return File(stream.ToArray(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "SiparisRaporu.xlsx");
+
+      return File(stream.ToArray(),
+          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "SiparisRaporu.xlsx");
     }
-
-
-
-
-
-
+    /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// ///
     //mağaza e-ticaret siparişlerini görülecek. Eğer admin ise tüm kayıtları, mağaza ise sadece kendi sipariş raporlarını görebilecek.
-    [HttpGet]
-    public async Task<IActionResult> OrdersMarket(
-string searchQuery, string dateFilter, string statusFilter, string paymentFilter,
-int pageSize = 250, int page = 1, string sortColumn = "CreatedDate", string sortOrder = "desc")
+    [HttpGet("Panel/Reports/OrdersMarket/{storeId?}")]
+    public async Task<IActionResult> OrdersMarket(string searchQuery, string dateFilter, string statusFilter,
+       int pageSize = 250, int page = 1, string sortColumn = "CreatedDate", string sortOrder = "desc", Guid? storeId = null)
     {
       var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
       var userRoles = User.FindAll(ClaimTypes.Role).Select(r => r.Value).ToList();
-      var query = _UnitOfWork.Repository<OrderMarket>().Entities.Include(o => o.OperationType)
-          .Include(o => o.Store).AsQueryable();
+      var query = _UnitOfWork.Repository<OrderMarket>().Entities
+          .Include(o => o.OperationType)
+          .Include(o => o.Store)
+          .AsQueryable();
 
       if (!userRoles.Contains("SuperAdmin"))
       {
-        query = query.Where(o => o.Store != null && o.Store.UserId == userId);
+        if (storeId.HasValue)
+        {
+          var hasAccess = await _UnitOfWork.Repository<Store>().Entities
+              .AnyAsync(s => s.Id == storeId.Value && s.UserId == userId);
+
+          if (!hasAccess)
+            return Forbid();
+
+          query = query.Where(o => o.StoreId == storeId.Value);
+        }
+        else
+        {
+          query = query.Where(o => o.Store != null && o.Store.UserId == userId);
+        }
+      }
+      else if (storeId.HasValue)
+      {
+        query = query.Where(o => o.StoreId == storeId.Value);
       }
 
       if (!string.IsNullOrEmpty(searchQuery))
@@ -328,6 +400,7 @@ int pageSize = 250, int page = 1, string sortColumn = "CreatedDate", string sort
           startDate = DateTime.Today.AddMonths(-3);
           break;
       }
+
       query = query.Where(o => o.CreatedDate >= startDate && o.CreatedDate < endDate);
 
       if (!string.IsNullOrEmpty(statusFilter))
@@ -349,7 +422,6 @@ int pageSize = 250, int page = 1, string sortColumn = "CreatedDate", string sort
       ViewBag.SearchQuery = searchQuery;
       ViewBag.DateFilter = dateFilter;
       ViewBag.StatusFilter = statusFilter;
-      ViewBag.PaymentFilter = paymentFilter;
       ViewBag.PageSize = pageSize;
       ViewBag.CurrentPage = page;
       ViewBag.TotalPages = (int)Math.Ceiling((double)totalItems / pageSize);
@@ -359,17 +431,32 @@ int pageSize = 250, int page = 1, string sortColumn = "CreatedDate", string sort
       return View(orders);
     }
 
-    [HttpGet]
-    public async Task<IActionResult> ExportToPdfMarket(string searchQuery, string dateFilter, string statusFilter, string paymentFilter)
+    [HttpGet("Panel/Reports/ExportToPdfMarket/{storeId?}")]
+    public async Task<IActionResult> ExportToPdfMarket(string searchQuery, string dateFilter, string statusFilter, Guid? storeId = null)
     {
       var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
       var userRoles = User.FindAll(ClaimTypes.Role).Select(r => r.Value).ToList();
-      var query = _UnitOfWork.Repository<Order>().Entities.Include(o => o.OperationType)
-          .Include(o => o.Store).AsQueryable();
+      var query = _UnitOfWork.Repository<OrderMarket>().Entities.Include(o => o.OperationType).Include(o => o.Store).AsQueryable();
 
       if (!userRoles.Contains("SuperAdmin"))
       {
-        query = query.Where(o => o.Store != null && o.Store.UserId == userId);
+        if (storeId.HasValue)
+        {
+          var hasAccess = await _UnitOfWork.Repository<Store>().Entities.AnyAsync(s => s.Id == storeId.Value && s.UserId == userId);
+
+          if (!hasAccess)
+            return Forbid();
+
+          query = query.Where(o => o.StoreId == storeId.Value);
+        }
+        else
+        {
+          query = query.Where(o => o.Store != null && o.Store.UserId == userId);
+        }
+      }
+      else if (storeId.HasValue)
+      {
+        query = query.Where(o => o.StoreId == storeId.Value);
       }
 
       if (!string.IsNullOrEmpty(searchQuery))
@@ -397,6 +484,7 @@ int pageSize = 250, int page = 1, string sortColumn = "CreatedDate", string sort
           startDate = DateTime.Today.AddMonths(-3);
           break;
       }
+
       query = query.Where(o => o.CreatedDate >= startDate && o.CreatedDate < endDate);
 
       if (!string.IsNullOrEmpty(statusFilter))
@@ -404,25 +492,16 @@ int pageSize = 250, int page = 1, string sortColumn = "CreatedDate", string sort
         query = query.Where(o => o.OperationType.Name == statusFilter);
       }
 
-      if (!string.IsNullOrEmpty(paymentFilter))
-      {
-        if (paymentFilter == "true")
-        {
-          query = query.Where(o => o.IsPaid == true);
-        }
-        else if (paymentFilter == "false")
-        {
-          query = query.Where(o => o.IsPaid == false || o.IsPaid == null);
-        }
-      }
-
       var orders = await query.ToListAsync();
+
       using var stream = new MemoryStream();
       var document = new Document(PageSize.A4);
       var writer = PdfWriter.GetInstance(document, stream);
       document.Open();
+
       var font = FontFactory.GetFont(FontFactory.HELVETICA, 12);
       var table = new PdfPTable(5) { WidthPercentage = 100 };
+
       table.AddCell(new PdfPCell(new Phrase("Sipariş No", font)));
       table.AddCell(new PdfPCell(new Phrase("Toplam Fiyat", font)));
       table.AddCell(new PdfPCell(new Phrase("Durum", font)));
@@ -435,25 +514,44 @@ int pageSize = 250, int page = 1, string sortColumn = "CreatedDate", string sort
         table.AddCell("₺" + order.TotalPrice.ToString("F2"));
         table.AddCell(order.OperationType?.Name ?? "Bilinmiyor");
         table.AddCell(order.CreatedDate?.ToString("dd.MM.yyyy") ?? "-");
-        table.AddCell(order.IsPaid == true ? "Tamamlandı" : "Beklemede");
       }
 
       document.Add(table);
       document.Close();
-      return File(stream.ToArray(), "application/pdf", "SiparisRaporu.pdf");
+
+      return File(stream.ToArray(), "application/pdf", "SiparisRaporu_Market.pdf");
     }
 
-    [HttpGet]
-    public async Task<IActionResult> ExportToExcelMarket(string searchQuery, string dateFilter, string statusFilter, string paymentFilter)
+    [HttpGet("Panel/Reports/ExportToExcelMarket/{storeId?}")]
+    public async Task<IActionResult> ExportToExcelMarket(string searchQuery, string dateFilter, string statusFilter, Guid? storeId = null)
     {
       var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
       var userRoles = User.FindAll(ClaimTypes.Role).Select(r => r.Value).ToList();
-      var query = _UnitOfWork.Repository<Order>().Entities.Include(o => o.OperationType)
-          .Include(o => o.Store).AsQueryable();
+      var query = _UnitOfWork.Repository<OrderMarket>().Entities
+          .Include(o => o.OperationType)
+          .Include(o => o.Store)
+          .AsQueryable();
 
       if (!userRoles.Contains("SuperAdmin"))
       {
-        query = query.Where(o => o.Store != null && o.Store.UserId == userId);
+        if (storeId.HasValue)
+        {
+          var hasAccess = await _UnitOfWork.Repository<Store>().Entities
+              .AnyAsync(s => s.Id == storeId.Value && s.UserId == userId);
+
+          if (!hasAccess)
+            return Forbid();
+
+          query = query.Where(o => o.StoreId == storeId.Value);
+        }
+        else
+        {
+          query = query.Where(o => o.Store != null && o.Store.UserId == userId);
+        }
+      }
+      else if (storeId.HasValue)
+      {
+        query = query.Where(o => o.StoreId == storeId.Value);
       }
 
       if (!string.IsNullOrEmpty(searchQuery))
@@ -481,6 +579,7 @@ int pageSize = 250, int page = 1, string sortColumn = "CreatedDate", string sort
           startDate = DateTime.Today.AddMonths(-3);
           break;
       }
+
       query = query.Where(o => o.CreatedDate >= startDate && o.CreatedDate < endDate);
 
       if (!string.IsNullOrEmpty(statusFilter))
@@ -488,22 +587,11 @@ int pageSize = 250, int page = 1, string sortColumn = "CreatedDate", string sort
         query = query.Where(o => o.OperationType.Name == statusFilter);
       }
 
-      if (!string.IsNullOrEmpty(paymentFilter))
-      {
-        if (paymentFilter == "true")
-        {
-          query = query.Where(o => o.IsPaid == true);
-        }
-        else if (paymentFilter == "false")
-        {
-          query = query.Where(o => o.IsPaid == false || o.IsPaid == null);
-        }
-      }
-
       var orders = await query.ToListAsync();
 
       using var workbook = new XLWorkbook();
       var worksheet = workbook.Worksheets.Add("Siparişler");
+
       worksheet.Cell(1, 1).Value = "Sipariş No";
       worksheet.Cell(1, 2).Value = "Toplam Fiyat";
       worksheet.Cell(1, 3).Value = "Durum";
@@ -517,13 +605,15 @@ int pageSize = 250, int page = 1, string sortColumn = "CreatedDate", string sort
         worksheet.Cell(row, 2).Value = $"₺{order.TotalPrice:F2}";
         worksheet.Cell(row, 3).Value = order.OperationType?.Name ?? "Bilinmiyor";
         worksheet.Cell(row, 4).Value = order.CreatedDate?.ToString("dd.MM.yyyy") ?? "-";
-        worksheet.Cell(row, 5).Value = order.IsPaid == true ? "Tamamlandı" : "Beklemede";
         row++;
       }
 
       using var stream = new MemoryStream();
       workbook.SaveAs(stream);
-      return File(stream.ToArray(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "SiparisRaporu.xlsx");
+
+      return File(stream.ToArray(),
+          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "SiparisRaporu_Market.xlsx");
     }
 
 

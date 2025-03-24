@@ -19,20 +19,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       _UnitOfWork = unitOfWork;
       _OrderServiceMarket = orderServiceMarket;
     }
-
-    [HttpGet]
-    public async Task<IActionResult> Index(int page = 1, string searchOrderNumber = "", int pageSize = 250, string sortColumn = "CreatedDate", string sortOrder = "desc")
-    {
-      var result = await _OrderServiceMarket.GetOrdersAsync(page, searchOrderNumber, pageSize, sortColumn, sortOrder);
-      ViewBag.CurrentPage = result.CurrentPage;
-      ViewBag.TotalPages = result.TotalPages;
-      ViewBag.SearchOrderNumber = searchOrderNumber;
-      ViewBag.PageSize = pageSize;
-      ViewBag.SortColumn = sortColumn;
-      ViewBag.SortOrder = sortOrder;
-      return View(result.Orders);
-    }
-
+     
     [HttpGet]
     public async Task<IActionResult> Detail(Guid id)
     {

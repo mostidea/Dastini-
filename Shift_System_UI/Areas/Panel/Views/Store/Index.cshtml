@@ -42,11 +42,11 @@
 									<a href="/Panel/Store/MyProductsOfStore/@store.Id" class="btn btn-sm btn-success">
 										<i class="las la-boxes"></i>  @SharedResource.GetString("stockdetail", currentCulture.Name)
 									</a>
-									<a href="/Panel/Reports/OrdersMarket/" class="btn btn-sm btn-primary">
-										<i class="las la-store-alt"></i>  Mağaza Siparişleri
+									<a href="/Panel/Reports/OrdersMarket/@store.Id" class="btn btn-sm btn-primary">
+										<i class="las la-store-alt"></i> Mağaza Siparişleri
 									</a>
-									<a href="/Panel/Reports/Orders/" class="btn btn-sm btn-warning">
-										<i class="las la-boxes"></i>  Stok Siparişleri
+									<a href="/Panel/Reports/Orders/@store.Id" class="btn btn-sm btn-warning">
+										<i class="las la-boxes"></i> Stok Siparişleri
 									</a>
 									<a href="/Panel/Store/EditById/@store.Id" class="btn btn-sm btn-info">
 										<i class="las la-edit"></i> @SharedResource.GetString("edit", currentCulture.Name)

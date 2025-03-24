@@ -14,30 +14,12 @@ namespace Shift_System_UI.Areas.Panel.Controllers
   public class OrdersController : Controller
   {
     private readonly IOrderService _OrderService;
-    private readonly IHubContext<NotificationHub> _HubContext;
     private readonly IUnitOfWork _UnitOfWork;
 
     public OrdersController(IOrderService orderService, IHubContext<NotificationHub> hubContext, IUnitOfWork unitOfWork)
     {
       _OrderService = orderService;
-      _HubContext = hubContext;
       _UnitOfWork = unitOfWork;
-    }
-
-    [Authorize(Roles = "SuperAdmin,OrdersAdmin,Dealer")]
-    [HttpGet]
-    public async Task<IActionResult> Index(string dateFilter = "", int page = 1, string searchQuery = "", int pageSize = 250, string sortColumn = "CreatedDate", string sortOrder = "desc")
-    {
-      var result = await _OrderService.GetOrdersAsync(dateFilter, page, searchQuery, pageSize, sortColumn, sortOrder);
-      ViewBag.CurrentPage = result.CurrentPage;
-      ViewBag.TotalPages = result.TotalPages;
-      ViewBag.TotalItems = result.TotalItems;
-      ViewBag.SearchQuery = searchQuery;
-      ViewBag.PageSize = pageSize;
-      ViewBag.SortColumn = sortColumn;
-      ViewBag.SortOrder = sortOrder;
-      ViewBag.DateFilter = dateFilter;
-      return View(result.Orders);
     }
 
     [HttpGet]
