@@ -35,8 +35,6 @@ namespace Shift_System_UI.Controllers
       public List<Brand> Brands { get; set; }
     }
 
-
-
     public IActionResult ChangeLanguage(string culture)
     {
       Response.Cookies.Append(
@@ -53,8 +51,6 @@ namespace Shift_System_UI.Controllers
 
       return Redirect(Request.Headers["Referer"].ToString());
     }
-
-
 
     [HttpGet]
     public async Task<IActionResult> GetCategoriesHtml()
@@ -78,8 +74,6 @@ namespace Shift_System_UI.Controllers
       return Content(html, "text/html");
     }
 
-
-
     [HttpGet]
     public IActionResult Privacy()
     {
@@ -92,8 +86,6 @@ namespace Shift_System_UI.Controllers
     {
       return View();
     }
-
-
 
   }
 }

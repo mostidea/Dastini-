@@ -711,4 +711,7 @@
   <data name="update" xml:space="preserve">
     <value>Update</value>
   </data>
+  <data name="searchstore" xml:space="preserve">
+    <value>Search Store</value>
+  </data>
 </root>

@@ -711,4 +711,7 @@
   <data name="update" xml:space="preserve">
     <value>Güncelle</value>
   </data>
+  <data name="searchstore" xml:space="preserve">
+    <value>Mağaza Ara</value>
+  </data>
 </root>

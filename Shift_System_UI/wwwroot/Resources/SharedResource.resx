@@ -709,4 +709,10 @@
   <data name="amount" xml:space="preserve">
     <value>Tutar</value>
   </data>
+  <data name="update" xml:space="preserve">
+    <value />
+  </data>
+  <data name="searchstore" xml:space="preserve">
+    <value>Mağaza Ara</value>
+  </data>
 </root>

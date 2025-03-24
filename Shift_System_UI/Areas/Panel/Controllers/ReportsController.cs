@@ -19,7 +19,6 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     private readonly IUnitOfWork _UnitOfWork;
     private readonly IUserLogSaveService _UserLogSaveService;
 
-
     public ReportsController(IUnitOfWork unitOfWork, IUserLogSaveService userLogSaveService)
     {
       _UnitOfWork = unitOfWork;
@@ -133,10 +132,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     {
       var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
       var userRoles = User.FindAll(ClaimTypes.Role).Select(r => r.Value).ToList();
-      var query = _UnitOfWork.Repository<Order>().Entities
-          .Include(o => o.OperationType)
-          .Include(o => o.Store)
-          .AsQueryable();
+      var query = _UnitOfWork.Repository<Order>().Entities.Include(o => o.OperationType).Include(o => o.Store).AsQueryable();
 
       if (!userRoles.Contains("SuperAdmin"))
       {
@@ -241,11 +237,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     {
       var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
       var userRoles = User.FindAll(ClaimTypes.Role).Select(r => r.Value).ToList();
-      var query = _UnitOfWork.Repository<Order>().Entities
-          .Include(o => o.OperationType)
-          .Include(o => o.Store)
-          .AsQueryable();
-
+      var query = _UnitOfWork.Repository<Order>().Entities.Include(o => o.OperationType).Include(o => o.Store).AsQueryable();
 
       if (!userRoles.Contains("SuperAdmin"))
       {
@@ -338,10 +330,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       using var stream = new MemoryStream();
       workbook.SaveAs(stream);
       await _UserLogSaveService.SaveLog(userId, Guid.Parse(StaticValueHelpers.CreateReportOperationTypeId));
-
-      return File(stream.ToArray(),
-          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-          "SiparisRaporu.xlsx");
+      return File(stream.ToArray(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "SiparisRaporu.xlsx");
     }
     /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// ///
     //mağaza e-ticaret siparişlerini görülecek. Eğer admin ise tüm kayıtları, mağaza ise sadece kendi sipariş raporlarını görebilecek.
@@ -351,10 +340,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     {
       var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
       var userRoles = User.FindAll(ClaimTypes.Role).Select(r => r.Value).ToList();
-      var query = _UnitOfWork.Repository<OrderMarket>().Entities
-          .Include(o => o.OperationType)
-          .Include(o => o.Store)
-          .AsQueryable();
+      var query = _UnitOfWork.Repository<OrderMarket>().Entities.Include(o => o.OperationType).Include(o => o.Store).AsQueryable();
 
       if (!userRoles.Contains("SuperAdmin"))
       {
@@ -518,11 +504,9 @@ namespace Shift_System_UI.Areas.Panel.Controllers
         table.AddCell(order.OperationType?.Name ?? "Bilinmiyor");
         table.AddCell(order.CreatedDate?.ToString("dd.MM.yyyy") ?? "-");
       }
-
       document.Add(table);
       document.Close();
       await _UserLogSaveService.SaveLog(userId, Guid.Parse(StaticValueHelpers.CreateReportOperationTypeId));
-
       return File(stream.ToArray(), "application/pdf", "SiparisRaporu_Market.pdf");
     }
 
@@ -531,10 +515,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     {
       var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
       var userRoles = User.FindAll(ClaimTypes.Role).Select(r => r.Value).ToList();
-      var query = _UnitOfWork.Repository<OrderMarket>().Entities
-          .Include(o => o.OperationType)
-          .Include(o => o.Store)
-          .AsQueryable();
+      var query = _UnitOfWork.Repository<OrderMarket>().Entities.Include(o => o.OperationType).Include(o => o.Store).AsQueryable();
 
       if (!userRoles.Contains("SuperAdmin"))
       {
@@ -615,10 +596,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       using var stream = new MemoryStream();
       workbook.SaveAs(stream);
       await _UserLogSaveService.SaveLog(userId, Guid.Parse(StaticValueHelpers.CreateReportOperationTypeId));
-
-      return File(stream.ToArray(),
-          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-          "SiparisRaporu_Market.xlsx");
+      return File(stream.ToArray(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "SiparisRaporu_Market.xlsx");
     }
 
   }
