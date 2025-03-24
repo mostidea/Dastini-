@@ -5,8 +5,10 @@ using iTextSharp.text.pdf;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Shift_System.Application.Interfaces;
 using Shift_System.Application.Repositories;
 using Shift_System.Domain.Entities.Tables;
+using Shift_System.Shared.Helpers;
 
 namespace Shift_System_UI.Areas.Panel.Controllers
 {
@@ -15,10 +17,13 @@ namespace Shift_System_UI.Areas.Panel.Controllers
   public class ReportsController : Controller
   {
     private readonly IUnitOfWork _UnitOfWork;
+    private readonly IUserLogSaveService _UserLogSaveService;
 
-    public ReportsController(IUnitOfWork unitOfWork)
+
+    public ReportsController(IUnitOfWork unitOfWork, IUserLogSaveService userLogSaveService)
     {
       _UnitOfWork = unitOfWork;
+      _UserLogSaveService = userLogSaveService;
     }
 
     [HttpGet]
@@ -26,11 +31,6 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     {
       return View();
     }
-
-
-
-
-
 
     //ana merkez stok siparişleri görülecek. Eğer admin ise tüm kayıtları, mağaza ise sadece kendi sipariş raporlarını görebilecek
     [HttpGet("Panel/Reports/Orders/{storeId?}")]
@@ -232,6 +232,8 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       document.Add(table);
       document.Close();
 
+      await _UserLogSaveService.SaveLog(userId, Guid.Parse(StaticValueHelpers.CreateReportOperationTypeId));
+
       return File(stream.ToArray(), "application/pdf", "SiparisRaporu.pdf");
     }
     [HttpGet("Panel/Reports/ExportToExcel/{storeId?}")]
@@ -335,6 +337,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
 
       using var stream = new MemoryStream();
       workbook.SaveAs(stream);
+      await _UserLogSaveService.SaveLog(userId, Guid.Parse(StaticValueHelpers.CreateReportOperationTypeId));
 
       return File(stream.ToArray(),
           "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -518,6 +521,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
 
       document.Add(table);
       document.Close();
+      await _UserLogSaveService.SaveLog(userId, Guid.Parse(StaticValueHelpers.CreateReportOperationTypeId));
 
       return File(stream.ToArray(), "application/pdf", "SiparisRaporu_Market.pdf");
     }
@@ -610,12 +614,12 @@ namespace Shift_System_UI.Areas.Panel.Controllers
 
       using var stream = new MemoryStream();
       workbook.SaveAs(stream);
+      await _UserLogSaveService.SaveLog(userId, Guid.Parse(StaticValueHelpers.CreateReportOperationTypeId));
 
       return File(stream.ToArray(),
           "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
           "SiparisRaporu_Market.xlsx");
     }
-
 
   }
 }
