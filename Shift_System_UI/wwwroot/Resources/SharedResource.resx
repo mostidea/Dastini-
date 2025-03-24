@@ -715,4 +715,10 @@
   <data name="searchstore" xml:space="preserve">
     <value>Mağaza Ara</value>
   </data>
+  <data name="closeall" xml:space="preserve">
+    <value>Tümünü Kapat</value>
+  </data>
+  <data name="openall" xml:space="preserve">
+    <value>Tümünü Aç</value>
+  </data>
 </root>

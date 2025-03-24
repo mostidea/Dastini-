@@ -714,4 +714,10 @@
   <data name="searchstore" xml:space="preserve">
     <value>Search Store</value>
   </data>
+  <data name="closeall" xml:space="preserve">
+    <value>Close All</value>
+  </data>
+  <data name="openall" xml:space="preserve">
+    <value>Open All</value>
+  </data>
 </root>

@@ -1,5 +1,11 @@
 ﻿@model CategorySubCategoryViewModel
 
+@{
+	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
+	var openText = SharedResource.GetString("openall", currentCulture.Name);
+	var closeText = SharedResource.GetString("closeall", currentCulture.Name);
+}
+
 <div class="card shadow-lg rounded-4">
 	<div class="card-header d-flex justify-content-between align-items-center">
 		<h5 class="card-title mb-0">  <i style="font-size:large" class="las la-th-list"></i> @StaticValueHelpers.CategoryAndSubCategory  </h5>
@@ -9,64 +15,85 @@
 
 		<div class="row">
 			<div class="col-5">
-				<h6> @StaticValueHelpers.CategoryAdd </h6>
-				<form id="categoryForm">
-					<div class="input-group">
-						<input type="text" id="categoryName" class="form-control form-control-sm" placeholder="Kategori Adı" required>
-						<button type="submit" class="btn btn-info"> <i class="las la-plus"></i> @StaticValueHelpers.Add </button>
-					</div>
-				</form>
+				<div class="card shadow-lg rounded-4 p-3">
+					<h6> @StaticValueHelpers.CategoryAdd </h6>
+					<form id="categoryForm">
+						<div class="input-group">
+							<input type="text" id="categoryName" class="form-control form-control-sm" placeholder="Kategori Adı" required>
+							<button type="submit" class="btn btn-info"> <i class="las la-plus"></i> @SharedResource.GetString("add", currentCulture.Name) </button>
+						</div>
+					</form>
+				</div>
 			</div>
 
 			<div class="col-7">
-				<h6> @StaticValueHelpers.SubCategoryAdd </h6>
-				<form id="subCategoryForm">
-					<div class="input-group">
-						<select id="categoryId" class="form-select form-select-sm me-2" required>
-							<option value="">Kategori Seçin</option>
-							@foreach (var category in Model.Categories)
-							{
-								<option value="@category.Id">@category.Name</option>
-							}
-						</select>
-						<input type="text" id="subCategoryName" class="form-control form-control-sm me-2" placeholder="Alt Kategori Adı" required>
-						<button type="submit" class="btn btn-info">  <i class="las la-plus"></i> @StaticValueHelpers.Add   </button>
-					</div>
-				</form>
+				<div class="card shadow-lg rounded-4 p-3">
+					<h6> @StaticValueHelpers.SubCategoryAdd </h6>
+					<form id="subCategoryForm">
+						<div class="input-group">
+							<select id="categoryId" class="form-select form-select-sm me-2" required>
+								<option value="">Kategori Seçin</option>
+								@foreach (var category in Model.Categories)
+								{
+									<option value="@category.Id">@category.Name</option>
+								}
+							</select>
+							<input type="text" id="subCategoryName" class="form-control form-control-sm me-2" placeholder="Alt Kategori Adı" required>
+							<button type="submit" class="btn btn-info">  <i class="las la-plus"></i> @SharedResource.GetString("add", currentCulture.Name)   </button>
+						</div>
+					</form>
+				</div>
 			</div>
 		</div>
-
-		<hr />
-
-		<div class="row">
-			@foreach (var category in Model.Categories)
-			{
-				<div class="col-md-4">
-					<div class="card shadow-sm border-0">
-						<div class="card-header bg-info d-flex justify-content-between align-items-center p-2">
-							<span  style="font-size: 0.9rem;">@category.Name</span>
-							<div class="form-check form-switch">
-								<input class="form-check-input category-status-toggle" type="checkbox"
-									   id="categoryToggle-@category.Id"
-									   data-category-id="@category.Id" @(category.Status ?? false ? "checked" : "")>
-							</div>
-						</div>
-						<ul class="list-group list-group-flush" id="subcategoryList-@category.Id">
-							@foreach (var subCategory in Model.SubCategories.Where(sc => sc.CategoryId == category.Id))
-							{
-								<li class="list-group-item d-flex justify-content-between align-items-center p-2" style="font-size:0.85rem;">
-									<span class="text-muted"> @subCategory.Name </span>
-									<div class="form-check form-switch">
-										<input class="form-check-input subcategory-status-toggle" type="checkbox"
-											   id="subCategoryToggle-@subCategory.Id"
-											   data-subcategory-id="@subCategory.Id" @(subCategory.Status ?? false ? "checked" : "")>
-									</div>
-								</li>
-							}
-						</ul>
-					</div>
+ 
+		<div class="card shadow-lg rounded-4 p-3">
+			<div class="row mb-3">
+				<div class="col-md-10">
+					<input type="text" id="categorySearchInput" class="form-control form-control-sm"
+								 placeholder="@SharedResource.GetString("search", currentCulture.Name)" />
 				</div>
-			}
+				<div class="col-md-2 text-end">
+					<button class="btn btn-sm btn-secondary w-100" id="toggleAllBtn" type="button"
+									data-open="@openText" data-close="@closeText">
+						<i class="las la-compress"></i> @closeText
+					</button>
+				</div>
+			</div>
+
+			<div class="row">
+
+				@foreach (var category in Model.Categories)
+				{
+					<div class="col-md-4 mb-3">
+						<div class="card shadow-sm border-0">
+							<div class="card-header bg-info d-flex justify-content-between align-items-center p-2 category-toggle" data-bs-toggle="collapse" data-bs-target="#subcategoryList-@category.Id" style="cursor: pointer;">
+								<span>
+									<b> ▼ @category.Name - (@Model.SubCategories.Count(sc => sc.CategoryId == category.Id))  </b>
+								</span>
+								<div class="form-check form-switch">
+									<input class="form-check-input category-status-toggle" type="checkbox"
+												 id="categoryToggle-@category.Id" data-category-id="@category.Id" @(category.Status ?? false ? "checked" : "")>
+								</div>
+							</div>
+
+							<ul class="list-group list-group-flush collapse show" id="subcategoryList-@category.Id">
+								@foreach (var subCategory in Model.SubCategories.Where(sc => sc.CategoryId == category.Id))
+								{
+									<li class="list-group-item d-flex justify-content-between align-items-center p-2">
+										<span>@subCategory.Name</span>
+										<div class="form-check form-switch">
+											<input class="form-check-input subcategory-status-toggle" type="checkbox"
+														 id="subCategoryToggle-@subCategory.Id"
+														 data-subcategory-id="@subCategory.Id" @(subCategory.Status ?? false ? "checked" : "")>
+										</div>
+									</li>
+								}
+							</ul>
+						</div>
+					</div>
+				}
+
+			</div>
 		</div>
 
 	</div>
