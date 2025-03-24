@@ -93,7 +93,7 @@
 			<!-- JavaScript Kodları -->
 			@section Scripts {
 				<script type="text/javascript">
-								 
+
 				</script>
 			}
 
@@ -105,27 +105,27 @@
 				<thead class="table-light">
 					<tr>
 						<th>
-							<a href="@Url.Action("Orders", new { searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize, page = ViewBag.CurrentPage, sortColumn = "OrderNumber", sortOrder = ViewBag.SortColumn == "OrderNumber" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
+							<a style="color:blue" href="@Url.Action("Orders", new { searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize, page = ViewBag.CurrentPage, sortColumn = "OrderNumber", sortOrder = ViewBag.SortColumn == "OrderNumber" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
 								Sipariş No @(ViewBag.SortColumn == "OrderNumber" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
 							</a>
 						</th>
 						<th>
-							<a href="@Url.Action("Orders", new { searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize, page = ViewBag.CurrentPage, sortColumn = "TotalPrice", sortOrder = ViewBag.SortColumn == "TotalPrice" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
+							<a style="color:blue" href="@Url.Action("Orders", new { searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize, page = ViewBag.CurrentPage, sortColumn = "TotalPrice", sortOrder = ViewBag.SortColumn == "TotalPrice" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
 								Toplam @(ViewBag.SortColumn == "TotalPrice" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
 							</a>
 						</th>
 						<th>
-							<a href="@Url.Action("Orders", new { searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize, page = ViewBag.CurrentPage, sortColumn = "OperationType.Name", sortOrder = ViewBag.SortColumn == "OperationType.Name" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
+							<a style="color:blue" href="@Url.Action("Orders", new { searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize, page = ViewBag.CurrentPage, sortColumn = "OperationType.Name", sortOrder = ViewBag.SortColumn == "OperationType.Name" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
 								Durum @(ViewBag.SortColumn == "OperationType.Name" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
 							</a>
 						</th>
 						<th>
-							<a href="@Url.Action("Orders", new { searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize, page = ViewBag.CurrentPage, sortColumn = "CreatedDate", sortOrder = ViewBag.SortColumn == "CreatedDate" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
+							<a style="color:blue" href="@Url.Action("Orders", new { searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize, page = ViewBag.CurrentPage, sortColumn = "CreatedDate", sortOrder = ViewBag.SortColumn == "CreatedDate" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
 								Tarih @(ViewBag.SortColumn == "CreatedDate" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
 							</a>
 						</th>
 						<th>
-							<a href="@Url.Action("Orders", new { searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize, page = ViewBag.CurrentPage, sortColumn = "IsPaid", sortOrder = ViewBag.SortColumn == "IsPaid" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
+							<a style="color:blue" href="@Url.Action("Orders", new { searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize, page = ViewBag.CurrentPage, sortColumn = "IsPaid", sortOrder = ViewBag.SortColumn == "IsPaid" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
 								Ödeme @(ViewBag.SortColumn == "IsPaid" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
 							</a>
 						</th>
@@ -138,9 +138,29 @@
 						<tr>
 							<td>@item.OrderNumber</td>
 							<td>₺@item.TotalPrice.ToString("F2")</td>
-							<td>@item.OperationType?.Name</td>
+							@* <td>@item.OperationType?.Name</td> *@
+							<td>
+								<span style="font-size:smaller" class="badge @(item.OperationType?.Name switch {
+        "Sipariş Reddedildi" => "bg-danger", "Sipariş Tamamlandı" => "bg-success",
+        "Beklemede" => "bg-warning", "Aktif" => "bg-primary",
+        "Stok Ürün Siparişi" => "bg-info", _ => "bg-secondary"    })">
+									@SharedResource.GetString(item.OperationType?.Name switch
+										{
+											"Sipariş Reddedildi" => "orderrejected",
+											"Sipariş Tamamlandı" => "ordercompleted",
+											"Beklemede" => "pended",
+											"Aktif" => "active",
+											"Stok Ürün Siparişi" => "stockproductorder",
+											_ => "unknown"
+										}, currentCulture.Name)
+								</span>
+							</td>
 							<td>@item.CreatedDate?.ToString("dd.MM.yyyy")</td>
-							<td>@(item.IsPaid == true ? "Tamamlandı" : "Beklemede")</td>
+							<td>
+								<span style="font-size:smaller" class="badge @(item.IsPaid == true ? "bg-success" : "bg-warning")">
+									@(item.IsPaid == true ? "Tamamlandı" : "Beklemede")
+								</span>
+							</td>
 							<td>
 								<a class="btn btn-sm btn-info" href="/Panel/Orders/DetailsById/@item.Id">
 									<i class="las la-edit"></i>
@@ -186,4 +206,5 @@
 		</div>
 
 	</div>
+
 </div>

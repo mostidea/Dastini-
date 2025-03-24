@@ -49,7 +49,7 @@
 									onchange="this.form.submit()">
 						@foreach (var size in new List<int> { 5, 10, 25, 50, 100 })
 						{
-									<option value="@size" selected="@(ViewBag.PageSize == size ? "selected" : null)">@size</option>
+							<option value="@size" selected="@(ViewBag.PageSize == size ? "selected" : null)">@size</option>
 						}
 					</select>
 				</div>
@@ -65,12 +65,12 @@
 					<tr>
 						<th>@SharedResource.GetString("brandlogo", currentCulture.Name)</th>
 						<th>
-							<a href="@Url.Action("Index", new { page = ViewBag.CurrentPage, searchQuery = ViewBag.SearchQuery, pageSize = ViewBag.PageSize, sortColumn = "Name", sortOrder = ViewBag.SortColumn == "Name" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
+							<a style="color:blue" href="@Url.Action("Index", new { page = ViewBag.CurrentPage, searchQuery = ViewBag.SearchQuery, pageSize = ViewBag.PageSize, sortColumn = "Name", sortOrder = ViewBag.SortColumn == "Name" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
 								@SharedResource.GetString("brandname", currentCulture.Name) @(ViewBag.SortColumn == "Name" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
 							</a>
 						</th>
 						<th>
-							<a href="@Url.Action("Index", new { page = ViewBag.CurrentPage, searchQuery = ViewBag.SearchQuery, pageSize = ViewBag.PageSize, sortColumn = "Status", sortOrder = ViewBag.SortColumn == "Status" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
+							<a style="color:blue" href="@Url.Action("Index", new { page = ViewBag.CurrentPage, searchQuery = ViewBag.SearchQuery, pageSize = ViewBag.PageSize, sortColumn = "Status", sortOrder = ViewBag.SortColumn == "Status" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
 								@SharedResource.GetString("status", currentCulture.Name) @(ViewBag.SortColumn == "Status" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
 							</a>
 						</th>
@@ -82,33 +82,33 @@
 					{
 						@foreach (var item in Model)
 						{
-											<tr>
-												<td>
-													<img src="/Uploads/Brands/@item.LogoUrl" alt="@item.Name" width="80">
-												</td>
-												<td>@item.Name</td>
-												<td>
-													<span class="badge @(item.Status == true ? "bg-info" : "bg-warning")">
+							<tr>
+								<td>
+									<img src="/Uploads/Brands/@item.LogoUrl" alt="@item.Name" width="80">
+								</td>
+								<td>@item.Name</td>
+								<td>
+									<span class="badge @(item.Status == true ? "bg-info" : "bg-warning")">
 										@SharedResource.GetString(item.Status == true ? "active" : "passive", currentCulture.Name)
-													</span>
-												</td>
-												<td>
-													<a class="btn btn-secondary btn-sm">
-														<i class="las la-edit"></i> @SharedResource.GetString("logochange", currentCulture.Name)
-													</a>
-													<a class="btn btn-info btn-sm">
-														<i class="las la-edit"></i> @SharedResource.GetString("edit", currentCulture.Name)
-													</a>
-																<a class="btn btn-warning btn-sm"> <i class="las la-edit"></i> Pasif Yap </a>
-												</td>
-											</tr>
+									</span>
+								</td>
+								<td>
+									<a class="btn btn-secondary btn-sm">
+										<i class="las la-edit"></i> @SharedResource.GetString("logochange", currentCulture.Name)
+									</a>
+									<a class="btn btn-info btn-sm">
+										<i class="las la-edit"></i> @SharedResource.GetString("edit", currentCulture.Name)
+									</a>
+									<a class="btn btn-warning btn-sm"> <i class="las la-edit"></i> Pasif Yap </a>
+								</td>
+							</tr>
 						}
 					}
 					else
 					{
-								<tr>
-									<td colspan="4" class="text-center"> @SharedResource.GetString("datanotfound", currentCulture.Name) </td>
-								</tr>
+						<tr>
+							<td colspan="4" class="text-center"> @SharedResource.GetString("datanotfound", currentCulture.Name) </td>
+						</tr>
 					}
 				</tbody>
 			</table>
@@ -120,24 +120,24 @@
 				<ul class="pagination justify-content-center flex-wrap">
 					@if (ViewBag.CurrentPage > 1)
 					{
-								<li class="page-item">
-									<a class="page-link" href="@Url.Action("Index", new { page = ViewBag.CurrentPage - 1, searchQuery = ViewBag.SearchQuery, pageSize = ViewBag.PageSize, sortColumn = ViewBag.SortColumn, sortOrder = ViewBag.SortOrder })">«</a>
-								</li>
+						<li class="page-item">
+							<a class="page-link" href="@Url.Action("Index", new { page = ViewBag.CurrentPage - 1, searchQuery = ViewBag.SearchQuery, pageSize = ViewBag.PageSize, sortColumn = ViewBag.SortColumn, sortOrder = ViewBag.SortOrder })">«</a>
+						</li>
 					}
 
 					@for (int i = 1; i <= ViewBag.TotalPages; i++)
 					{
-								<li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
-									<a class="page-link @(i == ViewBag.CurrentPage ? "bg-info text-white" : "")"
-										 href="@Url.Action("Index", new { page = i, searchQuery = ViewBag.SearchQuery, pageSize = ViewBag.PageSize, sortColumn = ViewBag.SortColumn, sortOrder = ViewBag.SortOrder })">@i</a>
-								</li>
+						<li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+							<a class="page-link @(i == ViewBag.CurrentPage ? "bg-info text-white" : "")"
+								 href="@Url.Action("Index", new { page = i, searchQuery = ViewBag.SearchQuery, pageSize = ViewBag.PageSize, sortColumn = ViewBag.SortColumn, sortOrder = ViewBag.SortOrder })">@i</a>
+						</li>
 					}
 
 					@if (ViewBag.CurrentPage < ViewBag.TotalPages)
 					{
-								<li class="page-item">
-									<a class="page-link" href="@Url.Action("Index", new { page = ViewBag.CurrentPage + 1, searchQuery = ViewBag.SearchQuery, pageSize = ViewBag.PageSize, sortColumn = ViewBag.SortColumn, sortOrder = ViewBag.SortOrder })">»</a>
-								</li>
+						<li class="page-item">
+							<a class="page-link" href="@Url.Action("Index", new { page = ViewBag.CurrentPage + 1, searchQuery = ViewBag.SearchQuery, pageSize = ViewBag.PageSize, sortColumn = ViewBag.SortColumn, sortOrder = ViewBag.SortOrder })">»</a>
+						</li>
 					}
 				</ul>
 			</nav>
@@ -147,5 +147,5 @@
 </div>
 
 @section Scripts {
-			<script src="~/js/brands/index.js"></script>
+	<script src="~/js/brands/index.js"></script>
 }

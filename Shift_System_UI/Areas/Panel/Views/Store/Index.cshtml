@@ -24,7 +24,6 @@
 							<th>@SharedResource.GetString("authorized", currentCulture.Name)</th>
 							<th> @SharedResource.GetString("taxoffice", currentCulture.Name)  </th>
 							<th>@SharedResource.GetString("phone", currentCulture.Name)</th>
-							<th>@SharedResource.GetString("city", currentCulture.Name)</th>
 							<th>@SharedResource.GetString("operations", currentCulture.Name)</th>
 						</tr>
 					</thead>
@@ -36,7 +35,6 @@
 								<td>@store.AppUser.FullName</td>
 								<td>@store.TaxOffice</td>
 								<td>@store.PhoneNumber</td>
-								<td>@store.City?.Name</td>
 								<td>
 									<a href="/Panel/Store/AssignModules/@store.Id" class="btn btn-sm btn-secondary">
 										<i class="las la-project-diagram"></i> @SharedResource.GetString("modules", currentCulture.Name)
@@ -44,10 +42,10 @@
 									<a href="/Panel/Store/MyProductsOfStore/@store.Id" class="btn btn-sm btn-success">
 										<i class="las la-boxes"></i>  @SharedResource.GetString("stockdetail", currentCulture.Name)
 									</a>
-									<a class="btn btn-sm btn-primary">
+									<a href="/Panel/Reports/OrdersMarket/" class="btn btn-sm btn-primary">
 										<i class="las la-store-alt"></i>  Mağaza Siparişleri
 									</a>
-									<a class="btn btn-sm btn-warning">
+									<a href="/Panel/Reports/Orders/" class="btn btn-sm btn-warning">
 										<i class="las la-boxes"></i>  Stok Siparişleri
 									</a>
 									<a href="/Panel/Store/EditById/@store.Id" class="btn btn-sm btn-info">
@@ -62,7 +60,7 @@
 		}
 		else
 		{
-			<span style="font-size:medium" class="badge bg-warning">  @SharedResource.GetString("datanotfound", currentCulture.Name)   </span>
+			<span style="font-size:medium" class="badge bg-warning">  @SharedResource.GetString("datanotfound", currentCulture.Name)  </span>
 		}
 	</div>
 </div>

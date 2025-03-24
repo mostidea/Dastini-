@@ -23,15 +23,13 @@
 				<div class="col-md-4 d-flex align-items-center">
 					<label for="searchQuery" class="me-2 fw-bold text-dark">  @SharedResource.GetString("ordernumber", currentCulture.Name) :</label>
 					<input type="text" id="searchQuery" name="searchQuery" class="form-control form-control-sm"
-								 value="@ViewBag.SearchQuery" style="flex: 1;"
-								 onchange="this.form.submit()">
+								 value="@ViewBag.SearchQuery" style="flex: 1;" onchange="this.form.submit()">
 				</div>
 
 				<!-- Tarih Filtresi -->
 				<div class="col-md-4 d-flex align-items-center">
 					<label for="dateFilter" class="me-2 fw-bold text-dark">  @SharedResource.GetString("orderdate", currentCulture.Name) :</label>
-					<select id="dateFilter" name="dateFilter" class="form-select form-select-sm" style="flex: 1;"
-									onchange="this.form.submit()">
+					<select id="dateFilter" name="dateFilter" class="form-select form-select-sm" style="flex: 1;" onchange="this.form.submit()">
 						@foreach (var option in new List<string> { "", "daily", "weekly", "monthly", "3months" })
 						{
 							<option value="@option" selected="@(ViewBag.DateFilter == option ? "selected" : null)">
@@ -61,27 +59,27 @@
 				<thead class="table-light">
 					<tr>
 						<th>
-							<a href="@Url.Action("Index", new { page = ViewBag.CurrentPage, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, pageSize = ViewBag.PageSize, sortColumn = "OrderNumber", sortOrder = ViewBag.SortColumn == "OrderNumber" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
+							<a style="color:blue" href="@Url.Action("Index", new { page = ViewBag.CurrentPage, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, pageSize = ViewBag.PageSize, sortColumn = "OrderNumber", sortOrder = ViewBag.SortColumn == "OrderNumber" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
 								@SharedResource.GetString("ordernumber", currentCulture.Name)   @(ViewBag.SortColumn == "OrderNumber" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
 							</a>
 						</th>
 						<th>
-							<a href="@Url.Action("Index", new { page = ViewBag.CurrentPage, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, pageSize = ViewBag.PageSize, sortColumn = "TotalPrice", sortOrder = ViewBag.SortColumn == "TotalPrice" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
+							<a style="color:blue" href="@Url.Action("Index", new { page = ViewBag.CurrentPage, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, pageSize = ViewBag.PageSize, sortColumn = "TotalPrice", sortOrder = ViewBag.SortColumn == "TotalPrice" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
 								@SharedResource.GetString("total", currentCulture.Name) @(ViewBag.SortColumn == "TotalPrice" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
 							</a>
 						</th>
 						<th>
-							<a href="@Url.Action("Index", new { page = ViewBag.CurrentPage, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, pageSize = ViewBag.PageSize, sortColumn = "OperationTypeName", sortOrder = ViewBag.SortColumn == "OperationTypeName" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
+							<a style="color:blue" href="@Url.Action("Index", new { page = ViewBag.CurrentPage, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, pageSize = ViewBag.PageSize, sortColumn = "OperationTypeName", sortOrder = ViewBag.SortColumn == "OperationTypeName" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
 								@SharedResource.GetString("status", currentCulture.Name) @(ViewBag.SortColumn == "OperationTypeName" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
 							</a>
 						</th>
 						<th>
-							<a href="@Url.Action("Index", new { page = ViewBag.CurrentPage, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, pageSize = ViewBag.PageSize, sortColumn = "CreatedDate", sortOrder = ViewBag.SortColumn == "CreatedDate" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
+							<a style="color:blue" href="@Url.Action("Index", new { page = ViewBag.CurrentPage, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, pageSize = ViewBag.PageSize, sortColumn = "CreatedDate", sortOrder = ViewBag.SortColumn == "CreatedDate" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
 								@SharedResource.GetString("date", currentCulture.Name) @(ViewBag.SortColumn == "CreatedDate" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
 							</a>
 						</th>
 						<th>
-							<a href="@Url.Action("Index", new { page = ViewBag.CurrentPage, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, pageSize = ViewBag.PageSize, sortColumn = "IsPaid", sortOrder = ViewBag.SortColumn == "IsPaid" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
+							<a style="color:blue" href="@Url.Action("Index", new { page = ViewBag.CurrentPage, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, pageSize = ViewBag.PageSize, sortColumn = "IsPaid", sortOrder = ViewBag.SortColumn == "IsPaid" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
 								@SharedResource.GetString("payment", currentCulture.Name) @(ViewBag.SortColumn == "IsPaid" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
 							</a>
 						</th>
