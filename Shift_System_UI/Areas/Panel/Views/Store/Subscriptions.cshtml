@@ -11,6 +11,8 @@
 		</h5>
 	</div>
 	<div class="card-body">
+
+		<div class="card shadow-lg rounded-4 p-3">
 		@if (Model != null && Model.Any())
 		{
 			<div class="card-sub">
@@ -18,7 +20,7 @@
 			</div>
 			<br />
 
-			<div class="table-responsive">
+			<div class="table-responsive mt-2">
 				<table class="table table-bordered table-sm ">
 					<thead class="table-light">
 						<tr>
@@ -64,6 +66,8 @@
 		{
 			<span style="font-size:smaller" class="badge bg-warning">  @SharedResource.GetString("datanotfound", currentCulture.Name) </span>
 		}
+		
+	</div>
 	</div>
 
 </div>

@@ -10,7 +10,7 @@ $(document).ready(function () {
             success: function (response) {
                 if (response.success) {
                     if (response.data.length === 0) {
-                        $('#basket-content').html('<tr><td class="text-center" colspan="7">Sepetiniz boş</td></tr>');
+                        //$('#basket-content').html('<tr><td class="text-center" colspan="9">Sepetiniz boş</td></tr>');
                         updateSummary(0); // Eğer sepet boşsa toplamı sıfırla
                     } else {
                         renderBasketTable(response.data);

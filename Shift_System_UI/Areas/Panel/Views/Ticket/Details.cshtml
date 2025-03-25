@@ -12,9 +12,10 @@
 	</div>
 	<div class="card-body">
 
+		<div class="card shadow-lg rounded-4 p-3">
 		<!-- SOL TARAF: Talep Bilgileri -->
 		<div class="row col-md-12">
-			<div class="table-responsive">
+			<div class="table-responsive mt-2">
 				<table class="table table-bordered table-sm">
 					<tr>
 						<th class="table-light" style="width: 15%;">  @SharedResource.GetString("subject", currentCulture.Name)  </th>
@@ -71,46 +72,48 @@
 				}
 			</p>
 		</div>
+		</div>
 
-		<!-- YANIT EKLEME FORMU -->
-		@if (!Model.UserApproved)
-		{
-			@if (User.IsInRole("Dealer") || User.IsInRole("SuperAdmin"))
+		<div class="card shadow-lg rounded-4 p-3">
+			<!-- YANIT EKLEME FORMU -->
+			@if (!Model.UserApproved)
 			{
-				<h5>@SharedResource.GetString("addanswer", currentCulture.Name)</h5>
-				<form id="addAnswerForm">
-					<input type="hidden" id="ticketId" value="@Model.Id">
-					<div class="mb-3">
-						<textarea class="form-control" id="answerMessage" required></textarea>
-					</div>
-					<button type="submit" class="btn btn-sm btn-primary">
-						<i class="las la-paper-plane"></i>
-						@SharedResource.GetString("send", currentCulture.Name)
-					</button>
-				</form>
+				@if (User.IsInRole("Dealer") || User.IsInRole("SuperAdmin"))
+				{
+					<h5>@SharedResource.GetString("addanswer", currentCulture.Name)</h5>
+					<form id="addAnswerForm">
+						<input type="hidden" id="ticketId" value="@Model.Id">
+						<div class="mb-3">
+							<textarea class="form-control" id="answerMessage" required></textarea>
+						</div>
+						<button type="submit" class="btn btn-sm btn-primary">
+							<i class="las la-paper-plane"></i>
+							@SharedResource.GetString("send", currentCulture.Name)
+						</button>
+					</form>
+				}
 			}
-		}
-
-		<hr>
-		<!-- TALAP YANITLARI -->
-		<div class="row">
-			<div class="col-md-12">
-				<h5>@SharedResource.GetString("answers", currentCulture.Name)</h5>
-				<div class="list-group">
-					@if (Model.TicketAnswers.Any())
-					{
-						@foreach (var answer in Model.TicketAnswers)
+			<br />
+			<!-- TALAP YANITLARI -->
+			<div class="row">
+				<div class="col-md-12">
+					<h5>@SharedResource.GetString("answers", currentCulture.Name)</h5>
+					<div class="list-group">
+						@if (Model.TicketAnswers.Any())
 						{
-							<div class="list-group-item">
-								<p><strong>@answer.User.FullName</strong> @answer.CreatedDate </p>
-								<p>@answer.Message</p>
-							</div>
+							@foreach (var answer in Model.TicketAnswers)
+							{
+								<div class="list-group-item">
+									<p><strong>@answer.User.FullName</strong> @answer.CreatedDate </p>
+									<p>@answer.Message</p>
+								</div>
+							}
 						}
-					}
-					else
-					{
-						<p class="text-muted">  @SharedResource.GetString("datanotfound", currentCulture.Name) </p>
-					}
+						else
+						{
+							<p class="text-muted">  @SharedResource.GetString("datanotfound", currentCulture.Name) </p>
+						}
+					</div>
 				</div>
 			</div>
 		</div>

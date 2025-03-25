@@ -25,12 +25,6 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       _UserLogSaveService = userLogSaveService;
     }
 
-    [HttpGet]
-    public IActionResult Index()
-    {
-      return View();
-    }
-
     //ana merkez stok siparişleri görülecek. Eğer admin ise tüm kayıtları, mağaza ise sadece kendi sipariş raporlarını görebilecek
     [HttpGet("Panel/Reports/Orders/{storeId?}")]
     public async Task<IActionResult> Orders(string searchQuery, string dateFilter, string statusFilter, string paymentFilter,

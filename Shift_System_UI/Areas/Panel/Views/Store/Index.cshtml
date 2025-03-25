@@ -12,11 +12,14 @@
 	</div>
 	<div class="card-body">
 
-		<input type="text" id="searchInput" class="form-control form-control-sm mb-3" placeholder="@SharedResource.GetString("searchstore", currentCulture.Name)">
+		<div class="card shadow-lg rounded-4 p-3">  
+		<input type="text" id="searchInput" class="form-control form-control-sm" placeholder="@SharedResource.GetString("searchstore", currentCulture.Name)">
+		</div>
 
-		@if (Model != null && Model.Any())
+		<div class="card shadow-lg rounded-4 p-3">
+			@if (Model != null && Model.Any())
 		{
-			<div class="table-responsive">
+			<div class="table-responsive mt-2">
 				<table class="table table-bordered table-sm" id="storeTable">
 					<thead class="table-light">
 						<tr>
@@ -62,6 +65,8 @@
 		{
 			<span style="font-size:medium" class="badge bg-warning">  @SharedResource.GetString("datanotfound", currentCulture.Name)  </span>
 		}
+		</div>
+
 	</div>
 </div>
 

@@ -49,76 +49,79 @@
 
 	<div class="card-body">
 
-		<div class="row g-3 align-items-center mb-4">
-			<div class="col-md-12">
-				<!-- Tüm Kullanıcılara Kupon Tanımla Butonu -->
-				<button class="btn btn-sm btn-info" id="openCouponModal" data-bs-toggle="modal" data-bs-target="#assignModuleModal">
-					<i class="las la-plus"></i> Tüm Kullanıcılara Kupon Tanımla
-				</button>
-				<button class="btn btn-sm btn-info">
-					<i class="las la-plus"></i> Üye Olmayan Ama Alışveriş Yapmış Kullanıcılara Kupon Tanımla ve Mail Gönder
-				</button>
+		<div class="card shadow-lg rounded-4 p-3">
+			<div class="row g-3 align-items-center mb-4">
+				<div class="col-md-12">
+					<!-- Tüm Kullanıcılara Kupon Tanımla Butonu -->
+					<button class="btn btn-sm btn-info" id="openCouponModal" data-bs-toggle="modal" data-bs-target="#assignModuleModal">
+						<i class="las la-plus"></i> Tüm Kullanıcılara Kupon Tanımla
+					</button>
+					<button class="btn btn-sm btn-info">
+						<i class="las la-plus"></i> Üye Olmayan Ama Alışveriş Yapmış Kullanıcılara Kupon Tanımla ve Mail Gönder
+					</button>
+				</div>
 			</div>
 		</div>
-		<br />
 
-		<div class="table-responsive">
-			<table class="table table-bordered table-sm">
-				<thead class="table-light">
-					<tr>
-						<th class="border-top-0"> @SharedResource.GetString("user", currentCulture.Name)  </th>
-						<th class="border-top-0"> @SharedResource.GetString("fullname", currentCulture.Name)  </th>
-						<th class="border-top-0"> @SharedResource.GetString("amount", currentCulture.Name)  </th>
-						<th class="border-top-0"> @SharedResource.GetString("enddate", currentCulture.Name)  </th>
-						<th class="border-top-0">  @SharedResource.GetString("status", currentCulture.Name)  </th>
-						<th class="border-top-0">  Aktif / Pasif  </th>
-						<th class="border-top-0">  @SharedResource.GetString("operations", currentCulture.Name)  </th>
-					</tr>
-				</thead>
-				<tbody>
-					@if (Model != null && Model.Any())
-					{
-						@foreach (var item in Model)
+		<div class="card shadow-lg rounded-4 p-3">
+			<div class="table-responsive mt-2">
+				<table class="table table-bordered table-sm">
+					<thead class="table-light">
+						<tr>
+							<th class="border-top-0"> @SharedResource.GetString("user", currentCulture.Name)  </th>
+							<th class="border-top-0"> @SharedResource.GetString("fullname", currentCulture.Name)  </th>
+							<th class="border-top-0"> @SharedResource.GetString("amount", currentCulture.Name)  </th>
+							<th class="border-top-0"> @SharedResource.GetString("enddate", currentCulture.Name)  </th>
+							<th class="border-top-0">  @SharedResource.GetString("status", currentCulture.Name)  </th>
+							<th class="border-top-0">  Aktif / Pasif  </th>
+							<th class="border-top-0">  @SharedResource.GetString("operations", currentCulture.Name)  </th>
+						</tr>
+					</thead>
+					<tbody>
+						@if (Model != null && Model.Any())
+						{
+							@foreach (var item in Model)
+							{
+								<tr>
+									<td> @item.AppUser?.UserName </td>
+									<td> @item.AppUser?.FullName </td>
+									<td> @item.Price ₺ </td>
+									<td> @item.ExpirationDate?.ToString("dd MMM yyyy HH:mm") </td>
+									<td>
+										@if (item.Status != true)
+										{
+											<span style="font-size:smaller" class="badge bg-warning">  Kullanılmadı </span>
+										}
+										else
+										{
+											<span style="font-size:smaller" class="badge bg-secondary"> Kullanıldı </span>
+										}
+									</td>
+									<td>
+										@if (item.IsDeleted != true)
+										{
+											<span style="font-size:smaller" class="badge bg-info">  Aktif </span>
+										}
+										else
+										{
+											<span style="font-size:smaller" class="badge bg-danger"> Pasif </span>
+										}
+									</td>
+									<td>
+										<button class="btn btn-danger btn-sm"> <i class="las la-times"></i> @SharedResource.GetString("delete", currentCulture.Name)  </button>
+									</td>
+								</tr>
+							}
+						}
+						else
 						{
 							<tr>
-								<td> @item.AppUser?.UserName </td>
-								<td> @item.AppUser?.FullName </td>
-								<td> @item.Price ₺ </td>
-								<td> @item.ExpirationDate?.ToString("dd MMM yyyy HH:mm") </td>
-								<td>
-									@if (item.Status != true)
-									{
-										<span style="font-size:smaller" class="badge bg-warning">  Kullanılmadı </span>
-									}
-									else
-									{
-										<span style="font-size:smaller" class="badge bg-secondary"> Kullanıldı </span>
-									}
-								</td>
-								<td>
-									@if (item.IsDeleted != true)
-									{
-										<span style="font-size:smaller" class="badge bg-info">  Aktif </span>
-									}
-									else
-									{
-										<span style="font-size:smaller" class="badge bg-danger"> Pasif </span>
-									}
-								</td>
-								<td>
-									<button class="btn btn-danger btn-sm"> <i class="las la-times"></i> @SharedResource.GetString("delete", currentCulture.Name)  </button>
-								</td>
+								<td colspan="4" class="text-center"> @SharedResource.GetString("datanotfound", currentCulture.Name) </td>
 							</tr>
 						}
-					}
-					else
-					{
-						<tr>
-							<td colspan="4" class="text-center"> @SharedResource.GetString("datanotfound", currentCulture.Name) </td>
-						</tr>
-					}
-				</tbody>
-			</table>
+					</tbody>
+				</table>
+			</div>
 		</div>
 	</div>
 </div>

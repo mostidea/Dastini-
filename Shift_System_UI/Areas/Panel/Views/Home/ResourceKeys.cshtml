@@ -43,8 +43,6 @@
 	</div>
 </div>
 
-
-
 <div class="card shadow-lg rounded-4">
 	<div class="card-header d-flex justify-content-between align-items-center">
 		<h5 class="card-title mb-0">
@@ -54,52 +52,54 @@
 	</div>
 	<div class="card-body">
 
-		<button class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#resourceModal">
-			<i class="las la-plus"></i> @SharedResource.GetString("addkey", currentCulture.Name)
-		</button>
+		<div class="card shadow-lg rounded-4 p-3">
+			<button class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#resourceModal">
+				<i class="las la-plus"></i> @SharedResource.GetString("addkey", currentCulture.Name)
+			</button>
 
-		<hr />
+			<hr />
 
-		<p> <b> NOT </b> : Arama işlemi 'Key' yani Anahtar değerine göre yapılmalıdır! Sayfalarda key değeri 'Not Found!' ifadesini gördüğünüzde yukarıdaki buton yardımıyla ekleme işlemi yapabilirsiniz... </p>
+			<p> <b> NOT </b> : Arama işlemi 'Key' yani Anahtar değerine göre yapılmalıdır! Sayfalarda key değeri 'Not Found!' ifadesini gördüğünüzde yukarıdaki buton yardımıyla ekleme işlemi yapabilirsiniz... </p>
 
-		<div class="table-responsive">
-			<table class="table table-bordered table-sm dataTable" id="datatable_1">
-				<thead>
-					<tr>
-						<th>@SharedResource.GetString("key", currentCulture.Name)</th>
-						@foreach (var culture in supportedCultures)
-						{
-							<th>@culture</th>
-						}
-						<th>@SharedResource.GetString("operations", currentCulture.Name)</th>
-					</tr>
-				</thead>
-				<tbody id="resourceTableBody">
-					@foreach (var item in Model)
-					{
+			<div class="table-responsive">
+				<table class="table table-bordered table-sm dataTable" id="datatable_1">
+					<thead>
 						<tr>
-							<td>@item.Key</td>
+							<th>@SharedResource.GetString("key", currentCulture.Name)</th>
 							@foreach (var culture in supportedCultures)
 							{
-								<td>
-									<input type="text" class="form-control form-control-sm resource-value" data-key="@item.Key" data-culture="@culture"
-												 value="@item.Value.GetValueOrDefault(culture, "")" />
-								</td>
+								<th>@culture</th>
 							}
-							<td>
-								<button class="btn btn-sm btn-info btn-save" data-key="@item.Key">
-									<i class="las la-check"></i> @SharedResource.GetString("save", currentCulture.Name)
-								</button>
-								<button class="btn btn-sm btn-danger btn-delete" data-key="@item.Key">
-									<i class="las la-times"></i> @SharedResource.GetString("delete", currentCulture.Name)
-								</button>
-							</td>
+							<th>@SharedResource.GetString("operations", currentCulture.Name)</th>
 						</tr>
-					}
-				</tbody>
-			</table>
-		</div>
+					</thead>
+					<tbody id="resourceTableBody">
+						@foreach (var item in Model)
+						{
+							<tr>
+								<td>@item.Key</td>
+								@foreach (var culture in supportedCultures)
+								{
+									<td>
+										<input type="text" class="form-control form-control-sm resource-value" data-key="@item.Key" data-culture="@culture"
+													 value="@item.Value.GetValueOrDefault(culture, "")" />
+									</td>
+								}
+								<td>
+									<button class="btn btn-sm btn-info btn-save" data-key="@item.Key">
+										<i class="las la-check"></i> @SharedResource.GetString("save", currentCulture.Name)
+									</button>
+									<button class="btn btn-sm btn-danger btn-delete" data-key="@item.Key">
+										<i class="las la-times"></i> @SharedResource.GetString("delete", currentCulture.Name)
+									</button>
+								</td>
+							</tr>
+						}
+					</tbody>
+				</table>
+			</div>
 
+		</div>
 	</div>
 </div>
 

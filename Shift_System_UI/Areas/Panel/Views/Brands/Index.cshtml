@@ -12,135 +12,138 @@
 	</div>
 	<div class="card-body">
 
-		<!-- 📌 Marka Ekleme -->
-		<div class="row align-items-center mb-3">
-			<div class="col-md-6 d-flex align-items-center">
-				<label for="brandName" class="me-2 text-nowrap fw-bold text-dark">  @SharedResource.GetString("brandname", currentCulture.Name) </label>
-				<input type="text" id="brandName" name="Name" class="form-control form-control-sm">
-			</div>
+		<div class="card shadow-lg rounded-4 p-3">
+			<!-- 📌 Marka Ekleme -->
+			<div class="row align-items-center mb-3">
+				<div class="col-md-6 d-flex align-items-center">
+					<label for="brandName" class="me-2 text-nowrap fw-bold text-dark">  @SharedResource.GetString("brandname", currentCulture.Name) </label>
+					<input type="text" id="brandName" name="Name" class="form-control form-control-sm">
+				</div>
 
-			<div class="col-md-4 d-flex align-items-center">
-				<label for="brandLogo" class="me-2 text-nowrap fw-bold text-dark">@SharedResource.GetString("brandlogo", currentCulture.Name)</label>
-				<input type="file" id="brandLogo" name="LogoFile" class="form-control form-control-sm">
-			</div>
+				<div class="col-md-4 d-flex align-items-center">
+					<label for="brandLogo" class="me-2 text-nowrap fw-bold text-dark">@SharedResource.GetString("brandlogo", currentCulture.Name)</label>
+					<input type="file" id="brandLogo" name="LogoFile" class="form-control form-control-sm">
+				</div>
 
-			<div class="col-md-2 d-flex align-items-center">
-				<button type="button" id="uploadButton" class="btn btn-info btn-sm w-100">
-					<i class="las la-plus"></i> @SharedResource.GetString("add", currentCulture.Name)
-				</button>
+				<div class="col-md-2 d-flex align-items-center">
+					<button type="button" id="uploadButton" class="btn btn-info btn-sm w-100">
+						<i class="las la-plus"></i> @SharedResource.GetString("add", currentCulture.Name)
+					</button>
+				</div>
 			</div>
 		</div>
 
-		<hr />
+		<div class="card shadow-lg rounded-4 p-3">
+			<!-- 🔎 Arama ve Filtreleme -->
+			<form method="get">
+				<div class="row align-items-center">
+					<div class="col-md-10 d-flex align-items-center">
+						<label for="searchQuery" class="me-2 text-nowrap fw-bold text-dark">@SharedResource.GetString("searchbrand", currentCulture.Name) </label>
+						<input type="text" id="searchQuery" name="searchQuery" class="form-control form-control-sm"
+									 value="@ViewBag.SearchQuery" onchange="this.form.submit()">
+					</div>
 
-		<!-- 🔎 Arama ve Filtreleme -->
-		<form method="get">
-			<div class="row align-items-center">
-				<div class="col-md-5 d-flex align-items-center">
-					<label for="searchQuery" class="me-2 text-nowrap fw-bold text-dark">@SharedResource.GetString("searchbrand", currentCulture.Name) </label>
-					<input type="text" id="searchQuery" name="searchQuery" class="form-control form-control-sm"
-								 value="@ViewBag.SearchQuery" onchange="this.form.submit()">
+					<!-- Sayfa Başına Kayıt Sayısı -->
+					<div class="col-md-2 d-flex align-items-center">
+						<label for="pageSize" class="me-2 text-nowrap fw-bold text-dark">@SharedResource.GetString("rowcount", currentCulture.Name):</label>
+						<select id="pageSize" name="pageSize" class="form-select form-select-sm"
+										onchange="this.form.submit()">
+							@foreach (var size in new List<int> { 5, 10, 25, 50, 100 })
+							{
+								<option value="@size" selected="@(ViewBag.PageSize == size ? "selected" : null)">@size</option>
+							}
+						</select>
+					</div>
 				</div>
+			</form>
+		</div>
 
-				<!-- Sayfa Başına Kayıt Sayısı -->
-				<div class="col-md-2 d-flex align-items-center">
-					<label for="pageSize" class="me-2 text-nowrap fw-bold text-dark">@SharedResource.GetString("rowcount", currentCulture.Name):</label>
-					<select id="pageSize" name="pageSize" class="form-select form-select-sm"
-									onchange="this.form.submit()">
-						@foreach (var size in new List<int> { 5, 10, 25, 50, 100 })
+		<div class="card shadow-lg rounded-4 p-3">
+			<!-- 📌 Marka Listesi -->
+			<div class="table-responsive mt-2">
+				<table class="table table-bordered table-sm">
+					<thead class="table-light">
+						<tr>
+							<th>@SharedResource.GetString("brandlogo", currentCulture.Name)</th>
+							<th>
+								<a style="color:blue" href="@Url.Action("Index", new { page = ViewBag.CurrentPage, searchQuery = ViewBag.SearchQuery, pageSize = ViewBag.PageSize, sortColumn = "Name", sortOrder = ViewBag.SortColumn == "Name" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
+									@SharedResource.GetString("brandname", currentCulture.Name) @(ViewBag.SortColumn == "Name" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
+								</a>
+							</th>
+							<th>
+								<a style="color:blue" href="@Url.Action("Index", new { page = ViewBag.CurrentPage, searchQuery = ViewBag.SearchQuery, pageSize = ViewBag.PageSize, sortColumn = "Status", sortOrder = ViewBag.SortColumn == "Status" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
+									@SharedResource.GetString("status", currentCulture.Name) @(ViewBag.SortColumn == "Status" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
+								</a>
+							</th>
+							<th>@SharedResource.GetString("operations", currentCulture.Name)</th>
+						</tr>
+					</thead>
+					<tbody>
+						@if (Model.Any())
 						{
-							<option value="@size" selected="@(ViewBag.PageSize == size ? "selected" : null)">@size</option>
+							@foreach (var item in Model)
+							{
+								<tr>
+									<td>
+										<img src="/Uploads/Brands/@item.LogoUrl" alt="@item.Name" width="80">
+									</td>
+									<td>@item.Name</td>
+									<td>
+										<span class="badge @(item.Status == true ? "bg-info" : "bg-warning")">
+											@SharedResource.GetString(item.Status == true ? "active" : "passive", currentCulture.Name)
+										</span>
+									</td>
+									<td>
+										<a class="btn btn-secondary btn-sm">
+											<i class="las la-edit"></i> @SharedResource.GetString("logochange", currentCulture.Name)
+										</a>
+										<a class="btn btn-info btn-sm">
+											<i class="las la-edit"></i> @SharedResource.GetString("edit", currentCulture.Name)
+										</a>
+										<a class="btn btn-warning btn-sm"> <i class="las la-edit"></i> Pasif Yap </a>
+									</td>
+								</tr>
+							}
 						}
-					</select>
-				</div>
-			</div>
-		</form>
-
-		<br />
-
-		<!-- 📌 Marka Listesi -->
-		<div class="table-responsive">
-			<table class="table table-bordered table-sm">
-				<thead class="table-light">
-					<tr>
-						<th>@SharedResource.GetString("brandlogo", currentCulture.Name)</th>
-						<th>
-							<a style="color:blue" href="@Url.Action("Index", new { page = ViewBag.CurrentPage, searchQuery = ViewBag.SearchQuery, pageSize = ViewBag.PageSize, sortColumn = "Name", sortOrder = ViewBag.SortColumn == "Name" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
-								@SharedResource.GetString("brandname", currentCulture.Name) @(ViewBag.SortColumn == "Name" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
-							</a>
-						</th>
-						<th>
-							<a style="color:blue" href="@Url.Action("Index", new { page = ViewBag.CurrentPage, searchQuery = ViewBag.SearchQuery, pageSize = ViewBag.PageSize, sortColumn = "Status", sortOrder = ViewBag.SortColumn == "Status" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
-								@SharedResource.GetString("status", currentCulture.Name) @(ViewBag.SortColumn == "Status" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
-							</a>
-						</th>
-						<th>@SharedResource.GetString("operations", currentCulture.Name)</th>
-					</tr>
-				</thead>
-				<tbody>
-					@if (Model.Any())
-					{
-						@foreach (var item in Model)
+						else
 						{
 							<tr>
-								<td>
-									<img src="/Uploads/Brands/@item.LogoUrl" alt="@item.Name" width="80">
-								</td>
-								<td>@item.Name</td>
-								<td>
-									<span class="badge @(item.Status == true ? "bg-info" : "bg-warning")">
-										@SharedResource.GetString(item.Status == true ? "active" : "passive", currentCulture.Name)
-									</span>
-								</td>
-								<td>
-									<a class="btn btn-secondary btn-sm">
-										<i class="las la-edit"></i> @SharedResource.GetString("logochange", currentCulture.Name)
-									</a>
-									<a class="btn btn-info btn-sm">
-										<i class="las la-edit"></i> @SharedResource.GetString("edit", currentCulture.Name)
-									</a>
-									<a class="btn btn-warning btn-sm"> <i class="las la-edit"></i> Pasif Yap </a>
-								</td>
+								<td colspan="4" class="text-center"> @SharedResource.GetString("datanotfound", currentCulture.Name) </td>
 							</tr>
 						}
-					}
-					else
-					{
-						<tr>
-							<td colspan="4" class="text-center"> @SharedResource.GetString("datanotfound", currentCulture.Name) </td>
-						</tr>
-					}
-				</tbody>
-			</table>
-		</div>
+					</tbody>
+				</table>
+			</div>
 
-		<!-- 📌 Sayfalama -->
-		<div class="text-center mt-3">
-			<nav>
-				<ul class="pagination justify-content-center flex-wrap">
-					@if (ViewBag.CurrentPage > 1)
-					{
-						<li class="page-item">
-							<a class="page-link" href="@Url.Action("Index", new { page = ViewBag.CurrentPage - 1, searchQuery = ViewBag.SearchQuery, pageSize = ViewBag.PageSize, sortColumn = ViewBag.SortColumn, sortOrder = ViewBag.SortOrder })">«</a>
-						</li>
-					}
+			<!-- 📌 Sayfalama -->
+			<div class="text-center mt-3">
+				<nav>
+					<ul class="pagination justify-content-center flex-wrap">
+						@if (ViewBag.CurrentPage > 1)
+						{
+							<li class="page-item">
+								<a class="page-link" href="@Url.Action("Index", new { page = ViewBag.CurrentPage - 1, searchQuery = ViewBag.SearchQuery, pageSize = ViewBag.PageSize, sortColumn = ViewBag.SortColumn, sortOrder = ViewBag.SortOrder })">«</a>
+							</li>
+						}
 
-					@for (int i = 1; i <= ViewBag.TotalPages; i++)
-					{
-						<li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
-							<a class="page-link @(i == ViewBag.CurrentPage ? "bg-info text-white" : "")"
-								 href="@Url.Action("Index", new { page = i, searchQuery = ViewBag.SearchQuery, pageSize = ViewBag.PageSize, sortColumn = ViewBag.SortColumn, sortOrder = ViewBag.SortOrder })">@i</a>
-						</li>
-					}
+						@for (int i = 1; i <= ViewBag.TotalPages; i++)
+						{
+							<li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+								<a class="page-link @(i == ViewBag.CurrentPage ? "bg-info text-white" : "")"
+									 href="@Url.Action("Index", new { page = i, searchQuery = ViewBag.SearchQuery, pageSize = ViewBag.PageSize, sortColumn = ViewBag.SortColumn, sortOrder = ViewBag.SortOrder })">@i</a>
+							</li>
+						}
 
-					@if (ViewBag.CurrentPage < ViewBag.TotalPages)
-					{
-						<li class="page-item">
-							<a class="page-link" href="@Url.Action("Index", new { page = ViewBag.CurrentPage + 1, searchQuery = ViewBag.SearchQuery, pageSize = ViewBag.PageSize, sortColumn = ViewBag.SortColumn, sortOrder = ViewBag.SortOrder })">»</a>
-						</li>
-					}
-				</ul>
-			</nav>
+						@if (ViewBag.CurrentPage < ViewBag.TotalPages)
+						{
+							<li class="page-item">
+								<a class="page-link" href="@Url.Action("Index", new { page = ViewBag.CurrentPage + 1, searchQuery = ViewBag.SearchQuery, pageSize = ViewBag.PageSize, sortColumn = ViewBag.SortColumn, sortOrder = ViewBag.SortOrder })">»</a>
+							</li>
+						}
+					</ul>
+				</nav>
+			</div>
+
 		</div>
 
 	</div>

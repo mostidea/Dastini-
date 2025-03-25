@@ -16,7 +16,8 @@
 
 	<div class="card-body">
 
-		<div class="table-responsive">
+				<div class="card shadow-lg rounded-4 p-3">
+		<div class="table-responsive mt-2">
 			<table class="table table-bordered table-sm text-center">
 				<thead class="table-light">
 					<tr>
@@ -30,62 +31,63 @@
 					<tr>
 						<td>
 							<span style="font-size:smaller" class="badge @(user?.EmailConfirmed == true ? "bg-info" : "bg-warning")">
-								@(user?.EmailConfirmed == true ? "Aktif" : "Pasif")
+									@(user?.EmailConfirmed == true ? "Aktif" : "Pasif")
 							</span>
 						</td>
 						<td>
 							<span style="font-size:smaller" class="badge @(user?.TwoFactorEnabled == true ? "bg-info" : "bg-danger")">
-								@(user?.TwoFactorEnabled == true ? "Açık" : "Kapalı")
+									@(user?.TwoFactorEnabled == true ? "Açık" : "Kapalı")
 							</span>
 						</td>
 						<td>@(user?.CreatedDate?.ToString("dd.MM.yyyy HH:mm") ?? "Bilinmiyor")</td>
 						<td>
-							@foreach (var role in roles)
-							{
-								<span style="font-size:smaller" class="badge bg-secondary">@role</span>
-							}
+								@foreach (var role in roles)
+								{
+										<span style="font-size:smaller" class="badge bg-secondary">@role</span>
+								}
 						</td>
 					</tr>
 				</tbody>
 			</table>
 		</div>
+			</div>
 
-		<hr />
-
-		<h6> @SharedResource.GetString("operationhistory", currentCulture.Name) </h6>
-		<div class="table-responsive">
-			<table class="table table-bordered table-sm table-sm">
-				<thead class="table-light">
-					<tr>
-						<th>@SharedResource.GetString("operationtype", currentCulture.Name)</th>
-						<th>@SharedResource.GetString("date", currentCulture.Name)</th>
-						<th>@SharedResource.GetString("operations", currentCulture.Name)</th>
-					</tr>
-				</thead>
-				<tbody>
-					@if (user?.UserLogs?.Any() == true)
-					{
-						@foreach (var log in user.UserLogs)
-						{
-							<tr>
-								<td>@log.OperationType?.Name</td>
-								<td>@log.CreatedDate</td>
-								<td>
-									<a href="/Panel/Home/DeleteUserLogInfo?id=@log.Id" class="btn btn-sm btn-danger">
-										<i class="las la-times"></i> @SharedResource.GetString("delete", currentCulture.Name)
-									</a>
-								</td>
-							</tr>
-						}
-					}
-					else
-					{
+		<div class="card shadow-lg rounded-4 p-3">
+			<h6> @SharedResource.GetString("operationhistory", currentCulture.Name) </h6>
+			<div class="table-responsive mt-2">
+				<table class="table table-bordered table-sm table-sm">
+					<thead class="table-light">
 						<tr>
-							<td colspan="3" class="text-center"> @SharedResource.GetString("datanotfound", currentCulture.Name) </td>
+							<th>@SharedResource.GetString("operationtype", currentCulture.Name)</th>
+							<th>@SharedResource.GetString("date", currentCulture.Name)</th>
+							<th>@SharedResource.GetString("operations", currentCulture.Name)</th>
 						</tr>
-					}
-				</tbody>
-			</table>
+					</thead>
+					<tbody>
+						@if (user?.UserLogs?.Any() == true)
+						{
+							@foreach (var log in user.UserLogs)
+							{
+												<tr>
+													<td>@log.OperationType?.Name</td>
+													<td>@log.CreatedDate</td>
+													<td>
+														<a href="/Panel/Home/DeleteUserLogInfo?id=@log.Id" class="btn btn-sm btn-danger">
+															<i class="las la-times"></i> @SharedResource.GetString("delete", currentCulture.Name)
+														</a>
+													</td>
+												</tr>
+							}
+						}
+						else
+						{
+									<tr>
+										<td colspan="3" class="text-center"> @SharedResource.GetString("datanotfound", currentCulture.Name) </td>
+									</tr>
+						}
+					</tbody>
+				</table>
+			</div>
 		</div>
 
 	</div>
