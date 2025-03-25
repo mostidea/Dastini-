@@ -1,5 +1,9 @@
 ﻿@model CreateUserViewModel
 
+@{
+	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
+}
+
 <div class="card shadow-lg rounded-4">
 	<div class="card-header d-flex justify-content-between align-items-center">
 		<h5 class="card-title mb-0">  <i style="font-size:large" class="las la-user-plus"></i> Kullanıcı Oluşturma Formu  </h5>
@@ -7,141 +11,141 @@
 
 	<div class="card-body">
 		<div class="card shadow-lg rounded-4 p-3">
-		<form id="createUserForm">
-			<div class="row">
-				<!-- Kullanıcı Adı -->
-				<div class="col-md-4 mb-3">
-					<label for="Username" class="form-label"> Kullanıcı Adı </label>
-					<input type="text" name="Username" id="Username" class="form-control form-control-sm" placeholder="Kullanıcı Adı" required />
-				</div>
-
-				<!-- Ad Soyad -->
-				<div class="col-md-4 mb-3">
-					<label for="FullName" class="form-label"> Ad Soyad </label>
-					<input type="text" name="FullName" id="FullName" class="form-control form-control-sm" placeholder="Ad Soyad" required />
-				</div>
-
-				<!-- E-posta -->
-				<div class="col-md-4 mb-3">
-					<label for="Email" class="form-label"> E-posta </label>
-					<input type="email" name="Email" id="Email" class="form-control form-control-sm" placeholder="E-posta" required />
-				</div>
-			</div>
-
-			<div class="row">
-				<!-- Şifre -->
-				<div class="col-md-4 mb-3">
-					<label for="Password" class="form-label"> Şifre </label>
-					<input type="password" name="Password" id="Password" class="form-control form-control-sm" placeholder="Şifre" required />
-				</div>
-
-				<!-- Cep Telefonu -->
-				<div class="col-md-4 mb-3">
-					<label for="PhoneNumber" class="form-label">Cep Telefonu</label>
-					<input type="text" name="PhoneNumber" id="PhoneNumber" class="form-control form-control-sm" placeholder="Cep Telefonu" required />
-				</div>
-
-				<!-- Rol Seçimi -->
-				<div class="col-md-4 mb-3">
-					<label for="RoleName" class="form-label">Rol Seçin</label>
-					@if (Model.Roles != null && Model.Roles.Any())
-					{
-						<select name="RoleName" id="RoleName" class="form-control form-control-sm">
-							<option value="">Rol Seçin</option>
-							@foreach (var role in Model.Roles)
-							{
-								<option value="@role.Name">@role.Name</option>
-							}
-						</select>
-					}
-					else
-					{
-						<p class="text-danger"> @Messages.Role_Not_Found_TR</p>
-					}
-				</div>
-			</div>
-
-			<hr />
-			<div class="row">
-				<div class="col-md-3 mb-3">
-					<label for="StorePhone" class="form-label">   Bu kullanıcı bir mağaza mı?  </label>
-					<select required class="form-control form-control-sm" id="IsStore" name="IsStore">
-						<option>Seçim Yapınız</option>
-						<option value="true">Evet</option>
-						<option value="false">Hayır</option>
-					</select>
-				</div>
-			</div>
-
-			<div id="storeDetails" style="display: none;">
+			<form id="createUserForm">
 				<div class="row">
+					<!-- Kullanıcı Adı -->
 					<div class="col-md-4 mb-3">
-						<label for="StorePhone" class="form-label">Mağaza Telefon No</label>
-						<input type="text" name="StorePhone" id="StorePhone" class="form-control form-control-sm" />
-					</div>
-					<div class="col-md-4 mb-3">
-						<label for="StoreName" class="form-label">Mağaza Adı</label>
-						<input type="text" name="StoreName" class="form-control form-control-sm" />
+						<label for="Username" class="form-label text-black"> @SharedResource.GetString("user", currentCulture.Name)   </label>
+						<input type="text" name="Username" id="Username" class="form-control form-control-sm" required />
 					</div>
 
+					<!-- Ad Soyad -->
 					<div class="col-md-4 mb-3">
-						<label for="City" class="form-label">İl</label>
-						<select name="CityId" id="City" class="form-control">
-							<option value="">İl Seçin</option>
-							@foreach (var city in ViewBag.CityList)
-							{
-								<option value="@city.Id">@city.Name</option>
-							}
-						</select>
+						<label for="FullName" class="form-label text-black"> Ad Soyad </label>
+						<input type="text" name="FullName" id="FullName" class="form-control form-control-sm" required />
 					</div>
 
-					<!-- İlçe Seçimi -->
+					<!-- E-posta -->
 					<div class="col-md-4 mb-3">
-						<label for="District" class="form-label">İlçe</label>
-						<select name="DistrictId" id="District" class="form-control">
-							<option value="">Önce İl Seçin</option>
-						</select>
-					</div>
-
-					<!-- Mahalle Seçimi -->
-					<div class="col-md-4 mb-3">
-						<label for="Neighbourhood" class="form-label">Mahalle</label>
-						<select name="NeighbourhoodId" id="Neighbourhood" class="form-control">
-							<option value="">Önce İlçe Seçin</option>
-						</select>
-					</div>
-
-					<div class="col-md-4 mb-3">
-						<label for="Address" class="form-label">Adres</label>
-						<input type="text" name="Address" class="form-control form-control-sm" />
-					</div>
-					<div class="col-md-4 mb-3">
-						<label for="PostalCode" class="form-label">Posta Kodu</label>
-						<input type="text" name="PostalCode" class="form-control form-control-sm" />
-					</div>
-					<div class="col-md-4 mb-3">
-						<label for="TaxOffice" class="form-label">Vergi Dairesi</label>
-						<input type="text" name="TaxOffice" class="form-control form-control-sm" />
-					</div>
-					<div class="col-md-4 mb-3">
-						<label for="TaxNumber" class="form-label">Vergi Numarası</label>
-						<input type="text" name="TaxNumber" class="form-control form-control-sm" />
+						<label for="Email" class="form-label text-black">  @SharedResource.GetString("email", currentCulture.Name) </label>
+						<input type="email" name="Email" id="Email" class="form-control form-control-sm" required />
 					</div>
 				</div>
-			</div>
 
-			<div class="row">
-				<div class="d-flex justify-content-end">
-					<button type="button" id="submitButton" class="btn btn-sm btn-info">
-						<span class="btn-label">
-							<i class="las la-user-plus"></i>
-						</span>  Kullanıcı Oluştur
-					</button>
+				<div class="row">
+					<!-- Şifre -->
+					<div class="col-md-4 mb-3">
+						<label for="Password" class="form-label text-black"> @SharedResource.GetString("password", currentCulture.Name) </label>
+						<input type="password" name="Password" id="Password" class="form-control form-control-sm" required />
+					</div>
+
+					<!-- Cep Telefonu -->
+					<div class="col-md-4 mb-3">
+						<label for="PhoneNumber" class="form-label text-black"> @SharedResource.GetString("phone", currentCulture.Name)  </label>
+						<input type="text" name="PhoneNumber" id="PhoneNumber" class="form-control form-control-sm" required />
+					</div>
+
+					<!-- Rol Seçimi -->
+					<div class="col-md-4 mb-3">
+						<label for="RoleName" class="form-label text-black">Rol Seçin</label>
+						@if (Model.Roles != null && Model.Roles.Any())
+						{
+							<select name="RoleName" id="RoleName" class="form-control form-control-sm">
+								<option value="">Rol Seçin</option>
+								@foreach (var role in Model.Roles)
+								{
+									<option value="@role.Name">@role.Name</option>
+								}
+							</select>
+						}
+						else
+						{
+							<p class="text-danger"> @Messages.Role_Not_Found_TR</p>
+						}
+					</div>
 				</div>
-			</div>
 
-		</form>
-	</div>
+				<hr />
+				<div class="row">
+					<div class="col-md-3 mb-3">
+						<label for="StorePhone" class="form-label text-black">   Bu kullanıcı bir mağaza mı?  </label>
+						<select required class="form-control form-control-sm" id="IsStore" name="IsStore">
+							<option>   </option>
+							<option value="true">  @SharedResource.GetString("yes", currentCulture.Name)  </option>
+							<option value="false">@SharedResource.GetString("no", currentCulture.Name)</option>
+						</select>
+					</div>
+				</div>
+
+				<div id="storeDetails" style="display: none;">
+					<div class="row">
+						<div class="col-md-4 mb-3">
+							<label for="StorePhone" class="form-label text-black">  @SharedResource.GetString("storephone", currentCulture.Name) </label>
+							<input type="text" name="StorePhone" id="StorePhone" class="form-control form-control-sm" />
+						</div>
+						<div class="col-md-4 mb-3">
+							<label for="StoreName" class="form-label text-black">  @SharedResource.GetString("storename", currentCulture.Name) </label>
+							<input type="text" name="StoreName" class="form-control form-control-sm" />
+						</div>
+
+						<div class="col-md-4 mb-3">
+							<label for="City" class="form-label text-black"> @SharedResource.GetString("city", currentCulture.Name) </label>
+							<select name="CityId" id="City" class="form-control">
+								<option value="">  </option>
+								@foreach (var city in ViewBag.CityList)
+								{
+									<option value="@city.Id">@city.Name</option>
+								}
+							</select>
+						</div>
+
+						<!-- İlçe Seçimi -->
+						<div class="col-md-4 mb-3">
+							<label for="District" class="form-label text-black">@SharedResource.GetString("district", currentCulture.Name)</label>
+							<select name="DistrictId" id="District" class="form-control">
+								<option value="">     </option>
+							</select>
+						</div>
+
+						<!-- Mahalle Seçimi -->
+						<div class="col-md-4 mb-3">
+							<label for="Neighbourhood" class="form-label text-black">@SharedResource.GetString("neighbrodd", currentCulture.Name)</label>
+							<select name="NeighbourhoodId" id="Neighbourhood" class="form-control">
+								<option value="">     </option>
+							</select>
+						</div>
+
+						<div class="col-md-4 mb-3">
+							<label for="Address" class="form-label text-black">Adres</label>
+							<input type="text" name="Address" class="form-control form-control-sm" />
+						</div>
+						<div class="col-md-4 mb-3">
+							<label for="PostalCode" class="form-label text-black">  @SharedResource.GetString("postalcode", currentCulture.Name) </label>
+							<input type="text" name="PostalCode" class="form-control form-control-sm" />
+						</div>
+						<div class="col-md-4 mb-3">
+							<label for="TaxOffice" class="form-label text-black">  @SharedResource.GetString("taxoffice", currentCulture.Name)</label>
+							<input type="text" name="TaxOffice" class="form-control form-control-sm" />
+						</div>
+						<div class="col-md-4 mb-3">
+							<label for="TaxNumber" class="form-label text-black"> @SharedResource.GetString("taxnumber", currentCulture.Name)  </label>
+							<input type="text" name="TaxNumber" class="form-control form-control-sm" />
+						</div>
+					</div>
+				</div>
+
+				<div class="row">
+					<div class="d-flex justify-content-end">
+						<button type="button" id="submitButton" class="btn btn-sm btn-info">
+							<span class="btn-label">
+								<i class="las la-user-plus"></i>
+							</span>  @SharedResource.GetString("add", currentCulture.Name)
+						</button>
+					</div>
+				</div>
+
+			</form>
+		</div>
 	</div>
 </div>
 

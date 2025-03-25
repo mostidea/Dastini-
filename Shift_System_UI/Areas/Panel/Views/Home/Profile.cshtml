@@ -43,22 +43,22 @@
 					<form id="userInfoForm">
 						<div class="row g-3">
 							<div class="col-md-6">
-								<label for="firstName" class="form-label">@SharedResource.GetString("name", currentCulture.Name)</label>
+								<label for="firstName" class="form-label text-dark">@SharedResource.GetString("name", currentCulture.Name)</label>
 								<input required type="text" class="form-control form-control-sm" id="firstName" minlength="3" />
 							</div>
 
 							<div class="col-md-6">
-								<label for="lastName" class="form-label">@SharedResource.GetString("surname", currentCulture.Name)</label>
+								<label for="lastName" class="form-label text-dark">@SharedResource.GetString("surname", currentCulture.Name)</label>
 								<input required type="text" class="form-control form-control-sm" id="lastName" minlength="3" />
 							</div>
 
 							<div class="col-md-6">
-								<label for="email" class="form-label">@SharedResource.GetString("email", currentCulture.Name)</label>
+								<label for="email" class="form-label text-dark">@SharedResource.GetString("email", currentCulture.Name)</label>
 								<input required type="email" class="form-control form-control-sm" id="email" minlength="3" />
 							</div>
 
 							<div class="col-md-6">
-								<label for="phone" class="form-label">@SharedResource.GetString("phone", currentCulture.Name)</label>
+								<label for="phone" class="form-label text-dark" >@SharedResource.GetString("phone", currentCulture.Name)</label>
 								<input required type="tel" class="form-control form-control-sm" id="phone" minlength="3" />
 							</div>
 							<div class="col-md-12 text-end">
@@ -92,45 +92,45 @@
 				<div class="row">
 					<div class="col-md-4">
 						<div class="form-group">
-							<label for="Name"><strong>  @SharedResource.GetString("storephone", currentCulture.Name) </strong></label>
+							<label class="form-label text-dark" for="Name"><strong>  @SharedResource.GetString("storephone", currentCulture.Name) </strong></label>
 							<input disabled type="text" id="Name" name="Name" class="form-control" value="@Model.PhoneNumber" />
 						</div>
 					</div>
 					<div class="col-md-4">
 						<div class="form-group">
-							<label for="TaxNumber"><strong> @SharedResource.GetString("storename", currentCulture.Name)  </strong></label>
+							<label class="form-label text-dark" for="TaxNumber"><strong> @SharedResource.GetString("storename", currentCulture.Name)  </strong></label>
 							<input disabled type="text" id="TaxNumber" name="TaxNumber" class="form-control" value="@Model.Name" />
 						</div>
 					</div>
 					<div class="col-md-4">
 						<div class="form-group">
-							<label for="TaxOffice"><strong> @SharedResource.GetString("storecity", currentCulture.Name)  </strong></label>
+							<label class="form-label text-dark" for="TaxOffice"><strong> @SharedResource.GetString("storecity", currentCulture.Name)  </strong></label>
 							<input disabled type="text" id="TaxOffice" name="TaxOffice" class="form-control" value="@Model.City.Name" />
 						</div>
 					</div> <br /><br /><br />
 					<br />
 					<div class="col-md-4">
 						<div class="form-group">
-							<label for="PhoneNumber"><strong>  @SharedResource.GetString("address", currentCulture.Name) </strong></label>
+							<label class="form-label text-dark" for="PhoneNumber"><strong>  @SharedResource.GetString("address", currentCulture.Name) </strong></label>
 							<input disabled type="text" id="PhoneNumber" name="PhoneNumber" class="form-control" value="@Model.Address" />
 						</div>
 					</div>
 					<div class="col-md-4">
 						<div class="form-group">
-							<label for="PhoneNumber"><strong> @SharedResource.GetString("postalcode", currentCulture.Name) </strong></label>
+							<label class="form-label text-dark" for="PhoneNumber"><strong> @SharedResource.GetString("postalcode", currentCulture.Name) </strong></label>
 							<input disabled type="text" id="postalcode" name="postalcode" class="form-control" value="@Model.PostalCode" />
 						</div>
 					</div>
 					<div class="col-md-4">
 						<div class="form-group">
-							<label for="PhoneNumber"><strong> @SharedResource.GetString("taxoffice", currentCulture.Name) </strong></label>
+							<label class="form-label text-dark" for="PhoneNumber"><strong> @SharedResource.GetString("taxoffice", currentCulture.Name) </strong></label>
 							<input disabled type="text" id="PhoneNumber" name="PhoneNumber" class="form-control" value="@Model.TaxOffice" />
 						</div>
 					</div>
 					<br /><br /><br /><br />
 					<div class="col-md-4">
 						<div class="form-group">
-							<label for="PhoneNumber"><strong> @SharedResource.GetString("taxnumber", currentCulture.Name) </strong></label>
+							<label class="form-label text-dark" for="PhoneNumber"><strong> @SharedResource.GetString("taxnumber", currentCulture.Name) </strong></label>
 							<input disabled type="text" id="PhoneNumber" name="PhoneNumber" class="form-control" value="@Model.TaxNumber" />
 						</div>
 					</div>

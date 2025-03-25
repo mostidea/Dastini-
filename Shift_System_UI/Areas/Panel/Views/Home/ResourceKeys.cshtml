@@ -53,16 +53,16 @@
 	<div class="card-body">
 
 		<div class="card shadow-lg rounded-4 p-3">
-			<button class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#resourceModal">
+			<button class="btn btn-sm btn-info col-2" data-bs-toggle="modal" data-bs-target="#resourceModal">
 				<i class="las la-plus"></i> @SharedResource.GetString("addkey", currentCulture.Name)
 			</button>
 
 			<hr />
 
-			<p> <b> NOT </b> : Arama işlemi 'Key' yani Anahtar değerine göre yapılmalıdır! Sayfalarda key değeri 'Not Found!' ifadesini gördüğünüzde yukarıdaki buton yardımıyla ekleme işlemi yapabilirsiniz... </p>
+			<p> <b> NOT </b> : Arama işlemi 'Key' yani 'Anahtar' değerine göre yapılmalıdır! Sayfalarda key değeri 'Not Found!' ifadesini gördüğünüzde yukarıdaki buton yardımıyla ekleme işlemi yapabilirsiniz... </p>
 
 			<div class="table-responsive">
-				<table class="table table-bordered table-sm dataTable" id="datatable_1">
+				<table class="table table-bordered dataTable" id="datatable_1">
 					<thead>
 						<tr>
 							<th>@SharedResource.GetString("key", currentCulture.Name)</th>

@@ -84,20 +84,19 @@
 					</li>
 
 					<button type="button" class="btn btn-light dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-						Dil : @currentCulture.TwoLetterISOLanguageName.ToUpper()
+						@SharedResource.GetString("language", currentCulture.Name) : @currentCulture.TwoLetterISOLanguageName.ToUpper()
 						<i class="las la-angle-down ms-1"></i>
 					</button>
 					<div class="dropdown-menu">
 						<a class="dropdown-item language-change" data-culture="tr-TR" href="#">
 							<img src="~/rizztheme/assets/images/flags/2.png" alt="" height="35" class="me-2">
-							Turkish
+							@SharedResource.GetString("tr", currentCulture.Name)
 						</a>
 						<a class="dropdown-item language-change" data-culture="en-US" href="#">
 							<img src="~/rizztheme/assets/images/flags/1.png" alt="" height="35" class="me-2">
-							English
+							@SharedResource.GetString("en", currentCulture.Name)
 						</a>
 					</div>
-
 
 					@* 			<li class="dropdown">
                     <a class="nav-link dropdown-toggle arrow-none nav-icon" data-bs-toggle="dropdown" href="#" role="button"

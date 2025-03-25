@@ -36,7 +36,7 @@
 				<div class="col-md-5 text-end">
 					<form method="get">
 						<div class="d-flex align-items-center justify-content-end">
-							<label for="pageSize" class="me-2 fw-bold">
+							<label for="pageSize" class="me-2 fw-bold text-dark">
 								@SharedResource.GetString("rowcount", currentCulture.Name):
 							</label>
 							<select name="pageSize" class="form-select form-select-sm" id="pageSize" onchange="this.form.submit()" style="width: 150px;">
@@ -61,7 +61,7 @@
 			@if (Model != null && Model.Any())
 			{
 				<div class="table-responsive mt-2">
-					<table class="table table-bordered table-sm">
+					<table class="table table-bordered">
 						<thead class="table-light">
 							<tr>
 								<th>@SharedResource.GetString("image", currentCulture.Name)</th>
