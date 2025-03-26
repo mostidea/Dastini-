@@ -1,10 +1,10 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Persistence.Contexts;
-using System.Security.Claims;
 
 namespace Shift_System_UI.Controllers
 {
@@ -17,17 +17,18 @@ namespace Shift_System_UI.Controllers
       _DbContext = dbContext;
     }
 
-
     [AllowAnonymous]
     [HttpGet]
-    public async Task<IActionResult> Index(Guid? categoryId, Guid? subCategoryId)
+    public async Task<IActionResult> Index(Guid? mainCategoryId, Guid? categoryId, Guid? subCategoryId)
     {
       ViewBag.CatList = await _DbContext.SubCategories.Where(x => x.Status == true).ToListAsync();
       ViewBag.BrandList = await _DbContext.Brands.Where(x => x.Status == true).ToListAsync();
+      ViewBag.SelectedMainCategoryId = mainCategoryId;
       ViewBag.SelectedCategoryId = categoryId;
       ViewBag.SelectedSubCategoryId = subCategoryId;
 
       var query = _DbContext.Products.Include(x => x.ProductImages).Include(x => x.ProductVariants).AsQueryable();
+
       if (subCategoryId.HasValue && subCategoryId != Guid.Empty)
       {
         query = query.Where(p => p.SubCategoryId == subCategoryId.Value);
@@ -35,12 +36,24 @@ namespace Shift_System_UI.Controllers
       else if (categoryId.HasValue && categoryId != Guid.Empty)
       {
         var subCategoryIds = await _DbContext.SubCategories.Where(sc => sc.CategoryId == categoryId.Value)
-            .Select(sc => sc.Id).ToListAsync();
+          .Select(sc => sc.Id).ToListAsync();
         query = query.Where(p => subCategoryIds.Contains(p.SubCategoryId));
       }
+      else if (mainCategoryId.HasValue && mainCategoryId != Guid.Empty)
+      {
+        var categoryIds = await _DbContext.Categories.Where(c => c.MainCategoryId == mainCategoryId.Value)
+          .Select(c => c.Id).ToListAsync();
+
+        var subCategoryIds = await _DbContext.SubCategories.Where(sc => categoryIds.Contains(sc.CategoryId))
+          .Select(sc => sc.Id).ToListAsync();
+
+        query = query.Where(p => subCategoryIds.Contains(p.SubCategoryId));
+      }
+
       var products = await query.OrderByDescending(x => x.CreatedDate).Take(50).ToListAsync();
       return View(products);
     }
+
 
     [AllowAnonymous]
     [HttpGet]

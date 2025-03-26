@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using System.Text;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -52,27 +53,61 @@ namespace Shift_System_UI.Controllers
       return Redirect(Request.Headers["Referer"].ToString());
     }
 
+
     [HttpGet]
     public async Task<IActionResult> GetCategoriesHtml()
     {
-      var categories = await _DbContext.Categories.Where(x => x.Status == true).Include(c => c.SubCategories.Where(x => x.Status == true))
+      var mainCategories = await _DbContext.MainCategories
+          .Where(mc => mc.Status == true)
+          .Include(mc => mc.Categories.Where(c => c.Status == true))
+          .ThenInclude(c => c.SubCategories.Where(sc => sc.Status == true))
           .ToListAsync();
-      string html = @"<div style='background-color:whitesmoke' class='sub-menu'><div class='menu-inner'>";
-      foreach (var category in categories)
+
+      var html = new StringBuilder();
+
+      html.AppendLine("<div class='mega-menu-wrapper d-flex'>");
+
+      // Sol taraftaki ana kategoriler
+      html.AppendLine("<div class='main-category-list' style='width: 250px; background-color: #f8f8f8; padding: 10px;'>");
+      foreach (var main in mainCategories)
       {
-        html += $@" <div class='col-menu'>  <h6 class=' mb-10'>
-                 <a href='/Products/Index?categoryId={category.Id}' style='color: black;'>{category.Name}</a>
-                </h6>  <hr /> ";
-        foreach (var subCategory in category.SubCategories)
-        {
-          html += $"<a href='/Products/Index?categoryId={category.Id}&subCategoryId={subCategory.Id}'>{subCategory.Name}</a>";
-        }
-        html += "</div>";
+        //html.AppendLine($@"
+        //    <div class='main-category-item' data-target='menu-{main.Id}' style='display: flex; align-items: center; gap: 10px; padding: 8px; cursor: pointer;'>
+        //        <img src='/icons/{main.Icon}' width='24' height='24' alt='icon' />
+        //        <span>{main.Name}</span>
+        //    </div>");
       }
-      //html += @"<div class='col-menu-2'><img src='/KidifyTheme/assets/imgs/template/megamenu.png'></div>";
-      html += "</div></div>";
-      return Content(html, "text/html");
+      html.AppendLine("</div>");
+
+      // Sağ taraftaki detay menüler
+      html.AppendLine("<div class='sub-category-details flex-grow-1' style='background-color: #f0f8ff; padding: 20px;'>");
+      foreach (var main in mainCategories)
+      {
+        html.AppendLine($"<div class='detail-menu' id='menu-{main.Id}' style='display: none;'>");
+        html.AppendLine("<div class='row'>");
+
+        foreach (var cat in main.Categories)
+        {
+          html.AppendLine("<div class='col-md-3'>");
+          html.AppendLine($"<h6><a href='/Products/Index?mainCategoryId={main.Id}&categoryId={cat.Id}' style='font-weight:bold; color:#333'>{cat.Name}</a></h6>");
+          foreach (var sub in cat.SubCategories)
+          {
+            html.AppendLine($@"<div style='margin-left: 10px;'><a href='/Products/Index?mainCategoryId={main.Id}&categoryId={cat.Id}&subCategoryId={sub.Id}'>{sub.Name}</a></div>");
+          }
+          html.AppendLine("</div>");
+        }
+
+        html.AppendLine("</div>");
+        html.AppendLine("</div>");
+      }
+      html.AppendLine("</div>"); // sub-category-details
+
+      html.AppendLine("</div>"); // mega-menu-wrapper
+
+      return Content(html.ToString(), "text/html");
     }
+
+
 
     [HttpGet]
     public IActionResult Privacy()
