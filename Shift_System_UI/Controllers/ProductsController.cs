@@ -42,8 +42,6 @@ namespace Shift_System_UI.Controllers
       return View(products);
     }
 
-
-
     [AllowAnonymous]
     [HttpGet]
     public async Task<IActionResult> FilterProducts(string[] sizes, string[] colors, Guid[] categoryIds, Guid[] brandIds, int skip = 0, int take = 50)
@@ -108,6 +106,8 @@ namespace Shift_System_UI.Controllers
       return Json(new { success = true, data = products });
     }
 
+
+
     [HttpGet]
     [AllowAnonymous]
     public IActionResult Detail(Guid productId)
@@ -139,6 +139,8 @@ namespace Shift_System_UI.Controllers
       }).FirstOrDefault();
       return View(product);
     }
+
+
 
     [HttpGet]
     public async Task<IActionResult> Favourites()

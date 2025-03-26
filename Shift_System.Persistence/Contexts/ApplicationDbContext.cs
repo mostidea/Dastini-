@@ -18,6 +18,7 @@ namespace Shift_System.Persistence.Contexts
       _dispatcher = dispatcher;
     }
 
+    public DbSet<MainCategory> MainCategories => Set<MainCategory>();
     public DbSet<Coupon> Coupons => Set<Coupon>();
     public DbSet<UserLog> UserLogs => Set<UserLog>();
     public DbSet<Neighbourhood> Neighbourhoods => Set<Neighbourhood>();
@@ -60,6 +61,13 @@ namespace Shift_System.Persistence.Contexts
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
       modelBuilder.HasAnnotation("Relational:Collation", "Turkish_CI_AS");
+      ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+      // MainCategory - Category ilişkisi (1-N)
+      modelBuilder.Entity<Category>()
+          .HasOne(c => c.MainCategory)
+          .WithMany(mc => mc.Categories)
+          .HasForeignKey(c => c.MainCategoryId)
+          .OnDelete(DeleteBehavior.SetNull); // veya Restrict/SetNull ihtiyacına göre
       ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
       // OrderMarket ve Coupon arasındaki bire-çok ilişki
       modelBuilder.Entity<OrderMarket>()

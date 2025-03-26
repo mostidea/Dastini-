@@ -409,6 +409,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<bool?>("IsDeleted")
                         .HasColumnType("bit");
 
+                    b.Property<Guid?>("MainCategoryId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<string>("Name")
                         .HasColumnType("nvarchar(max)");
 
@@ -422,6 +425,8 @@ namespace Shift_System.Persistence.Migrations
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("MainCategoryId");
 
                     b.ToTable("Categories");
                 });
@@ -601,6 +606,41 @@ namespace Shift_System.Persistence.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("Favourites");
+                });
+
+            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.MainCategory", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool?>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool?>("Status")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("MainCategories");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.ModuleOfStore", b =>
@@ -1885,6 +1925,16 @@ namespace Shift_System.Persistence.Migrations
                     b.Navigation("Neighbourhood");
                 });
 
+            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Category", b =>
+                {
+                    b.HasOne("Shift_System.Domain.Entities.Tables.MainCategory", "MainCategory")
+                        .WithMany("Categories")
+                        .HasForeignKey("MainCategoryId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("MainCategory");
+                });
+
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Coupon", b =>
                 {
                     b.HasOne("Shift_System.Domain.Entities.Tables.AppUser", "AppUser")
@@ -2337,6 +2387,11 @@ namespace Shift_System.Persistence.Migrations
                     b.Navigation("OrderMarkets");
 
                     b.Navigation("Stores");
+                });
+
+            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.MainCategory", b =>
+                {
+                    b.Navigation("Categories");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.ModulePackage", b =>
