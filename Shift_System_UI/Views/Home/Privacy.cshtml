@@ -7,16 +7,32 @@
 	Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<br />
 
-<div style="font-size:large" class="container col-md-10">
+<!-- Breadcrumb Section Start -->
+<section class="breadcrumb-section pt-0">
+	<div class="container-fluid-lg">
+		<div class="row">
+			<div class="col-12">
+				<div class="breadcrumb-contain">
+					<h2>About Us</h2>
+					<nav>
+						<ol class="breadcrumb mb-0">
+							<li class="breadcrumb-item">
+								<a href="index.html">
+									<i class="fa-solid fa-house"></i>
+								</a>
+							</li>
+							<li class="breadcrumb-item active"> GİZLİLİK  </li>
+						</ol>
+					</nav>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
 
-	<p class="font-xl brand-2 wow animate__animated animate__fadeIn text-center">
-		<span class="rounded-text">  	@SharedResource.GetString("privacy", currentCulture.Name) </span>
-	</p>
 
-	<br />
-	<br />
+<div class="container col-md-12">
 
 	<p>
 		<b> Gizlilik Politikası: </b>
@@ -33,9 +49,7 @@
 		<br />
 		iv. Kullanıcı Hakları: Kullanıcıların verilerinin silinmesi veya değiştirilmesi hakkı.
 	</p>
-
-	<br />
-	<br />
+ 
 
 	<p>
 		<b> 		Kullanım Şartları:    </b>

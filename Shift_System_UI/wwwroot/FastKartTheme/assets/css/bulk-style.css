@@ -14,12 +14,12 @@
   font-family: iconly;
   font-style: normal;
   font-weight: 200;
-  src: url("/FastKartTheme/assets/fonts/Iconly-light.eot");
+  src: url("/FastKartTheme/assets/css/fonts/Iconly-light.eot");
   src: url("/FastKartTheme/assets/fonts/Iconly-light.eot?#iefix") format("embedded-opentype"),
   /* IE6-8 */
-  url("/FastKartTheme/assets/fonts/Iconly-light.woff") format("woff"),
+  url("/FastKartTheme/assets/css/fonts/Iconly-light.woff") format("woff"),
   /* FF3.6+, IE9, Chrome6+, Saf5.1+*/
-  url("/FastKartTheme/assets/fonts/Iconly-light.ttf") format("truetype"), url("https://themes.pixelstrap.com/fastkart/assets/fonts/Iconly-light.svg#Iconly-light") format("svg");
+  url("/FastKartTheme/assets/css/fonts/Iconly-light.ttf") format("truetype"), url("https://themes.pixelstrap.com/fastkart/assets/fonts/Iconly-light.svg#Iconly-light") format("svg");
 }
 
 @font-face {

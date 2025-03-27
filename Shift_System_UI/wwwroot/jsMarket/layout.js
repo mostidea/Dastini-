@@ -98,23 +98,14 @@ document.querySelectorAll('.language-change').forEach(item => {
 
 
 
-
 document.addEventListener("DOMContentLoaded", function () {
-  loadCategories();
-  function loadCategories() {
-    fetch("/Home/GetCategoriesHtml")
-      .then(response => response.text())
-      .then(html => {
-        let menusMenu = document.querySelector("#categoryMenu .has-mega-menu:nth-child(2)");
-        if (menusMenu) {
-          let existingSubMenu = menusMenu.querySelector(".sub-menu");
-          if (!existingSubMenu) {
-            menusMenu.insertAdjacentHTML("beforeend", html);
-          } else {
-            existingSubMenu.innerHTML = html;
-          }
-        }
-      })
-      .catch(error => console.error("Kategorileri alırken hata oluştu:", error));
-  }
+  fetch("/Home/GetCategoriesHtml")
+    .then(response => response.text())
+    .then(html => {
+      const categoryList = document.querySelector(".category-list");
+      if (categoryList) {
+        categoryList.innerHTML = html;
+      }
+    })
+    .catch(error => console.error("Kategorileri alırken hata oluştu:", error));
 });
