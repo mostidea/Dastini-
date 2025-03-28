@@ -1,19 +1,21 @@
 ﻿@using Shift_System.Domain.Entities.Tables
 @using Shift_System.Shared.Helpers
 @model IEnumerable<Favourite>
+@using Microsoft.AspNetCore.Localization
+@using System.Globalization
+@using Shift_System_UI.Resources
 
 @{
+	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
 	Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<!-- Breadcrumb Section Start -->
 <section class="breadcrumb-section pt-0">
 	<div class="container-fluid-lg">
 		<div class="row">
 			<div class="col-12">
 				<div class="breadcrumb-contain">
-					<h2>Favoriler</h2>
-				 
+					<h2> @SharedResource.GetString("favourites", currentCulture.Name)  </h2>
 				</div>
 			</div>
 		</div>
@@ -21,69 +23,89 @@
 </section>
 
 
-<section class="section block-section-1">
-	<div class="container">
-		<div class="text-center">
-			<p class="font-xl brand-2 wow animate__animated animate__fadeIn">
-				<span class="rounded-text">Favori Ürünleriniz</span>
-			</p>
-			<br />
+<div class="container-fluid-lg">
+	<div class="dashboard-wishlist">
 
-			<div class="box-tabs wow animate__animated animate__fadeIn">
-				<div class="row">
-					@if (Model != null && Model.Any())
-					{
-						@foreach (var item in Model)
-						{
-							<div class="col-xl-3 col-lg-3 col-md-6 col-sm-6 wow animate__animated animate__fadeIn" data-wow-delay=".1s">
-								<div class="cardProduct wow fadeInUp">
-									<div class="cardImage">
-										<label class="lbl-hot">hot</label>
-										<a href="/Products/Detail?productId=@item.ProductVariant.ProductId">
-											@{
-												// İlgili ürün görselini seçiyoruz (Showcase olanı)
-												var showcaseImage = item.ProductVariant.Product.ProductImages
-												.FirstOrDefault(img => img.Showcase == true);
-												// Eğer showcase yoksa diğer görseli alabilirsiniz
-												var hoverImage = item.ProductVariant.Product.ProductImages
-												.FirstOrDefault(img => img.Showcase != true);
-											}
-											<img class="imageMain"
-												 width="230" height="230"
-												 src="~/Uploads/ProductImages/@(showcaseImage?.ImageUrl ?? "default.png")"
-												 alt="@item.ProductVariant.Product.Name">
-											<img class="imageHover"
-												 width="230" height="230"
-												 src="~/Uploads/ProductImages/@(hoverImage?.ImageUrl ?? "default.png")"
-												 alt="@item.ProductVariant.Product.Name">
+		<div class="row g-sm-4 g-3">
+			@if (Model != null && Model.Any())
+			{
+				foreach (var item in Model)
+				{
+					var product = item.ProductVariant.Product;
+					var showcaseImage = product.ProductImages.FirstOrDefault(x => x.Showcase == true) ?? product.ProductImages.FirstOrDefault();
+					var hoverImage = product.ProductImages.FirstOrDefault(x => !x.Showcase == true) ?? showcaseImage;
+
+					<div class="col-xxl-3 col-lg-6 col-md-4 col-sm-6">
+						<div class="product-box-3 theme-bg-white h-100">
+							<div class="product-header">
+								<div class="product-image">
+									<a href="/Products/Detail?productId=@product.Id">
+										<img src="~/Uploads/ProductImages/@(showcaseImage?.ImageUrl ?? "default.png")"
+												 class="img-fluid blur-up lazyload" alt="@product.Name">
+									</a>
+
+									<div class="product-header-top">
+										<a href="/Products/DeleteFavourite?id=@item.Id" class="btn wishlist-button close_button">
+											<i data-feather="x"></i>
 										</a>
-										<div class="button-select">
-											<a href="/Products/Detail?productId=@item.ProductVariant.ProductId"> Detay </a>
-										</div>
-										<div class="box-quick-button">
-											<a class="btn" href="/Products/DeleteFavourite?id=@item.Id">
-												<svg class="d-inline-flex align-items-center justify-content-center" width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-													<path d="M6.00011 4.82166L10.1251 0.696655L11.3034 1.87499L7.17844 5.99999L11.3034 10.125L10.1251 11.3033L6.00011 7.17832L1.87511 11.3033L0.696777 10.125L4.82178 5.99999L0.696777 1.87499L1.87511 0.696655L6.00011 4.82166Z" fill="#111111"></path>
-												</svg>
-											</a>
-										</div>
-									</div>
-									<div class="cardInfo">
-										<a href="product-single.html">
-											<h6 class="font-md-bold cardTitle">@item.ProductVariant.Product.Name</h6>
-										</a>
-										<p class="font-lg cardDesc"> $16.00  </p>
 									</div>
 								</div>
 							</div>
-						}
-					}
-					else
-					{
-						<p>@Messages.Data_Not_Found_TR</p>
-					}
+
+							<div class="product-footer">
+								<div class="product-detail">
+									<span class="span-name">@product.SubCategory?.Name</span>
+
+									<a href="/Products/Detail?productId=@product.Id">
+										<h5 class="name">@product.Name</h5>
+									</a>
+
+									<p class="text-content mt-1 mb-2 product-content">
+										@(product.Description?.Length > 120 ? product.Description.Substring(0, 120) + "..." : product.Description)
+									</p>
+
+									<h6 class="unit mt-1">@item.ProductVariant?.Price</h6>
+
+									@*    <h5 class="price">
+                      <span class="theme-color">₺@item.ProductVariant?.Price.ToString("0.00")</span>
+                      @if (item.ProductVariant?.OldPrice != null && item.ProductVariant.OldPrice > item.ProductVariant.Price)
+                      {
+                        <del>₺@item.ProductVariant.OldPrice.ToString("0.00")</del>
+                      }
+                    </h5> *@
+
+									<div class="add-to-cart-box mt-2">
+										<button class="btn btn-add-cart addcart-button">
+											@SharedResource.GetString("add", currentCulture.Name)
+											<span class="add-icon"><i class="fa-solid fa-plus"></i></span>
+										</button>
+
+										<div class="cart_qty qty-box">
+											<div class="input-group">
+												<button type="button" class="qty-left-minus" data-type="minus">
+													<i class="fa fa-minus"></i>
+												</button>
+												<input class="form-control input-number qty-input"
+															 type="text" name="quantity" value="1">
+												<button type="button" class="qty-right-plus" data-type="plus">
+													<i class="fa fa-plus"></i>
+												</button>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+						</div>
+					</div>
+				}
+			}
+			else
+			{
+				<div class="col-12 text-center">
+					<p class="text-muted mt-3">@SharedResource.GetString("nofavouritesfound", currentCulture.Name)</p>
 				</div>
-			</div>
+			}
 		</div>
 	</div>
-</section>
+</div>

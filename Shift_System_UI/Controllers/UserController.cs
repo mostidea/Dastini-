@@ -26,22 +26,23 @@ namespace Shift_System_UI.Controllers
     public async Task<IActionResult> Index()
     {
       var _UserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-      var addresses = await _UnitOfWork.Repository<Address>().Entities
-          .Include(x => x.City).Include(x => x.District).Where(x => x.AppUserId == _UserId).ToListAsync();
-      var cities = await _UnitOfWork.Repository<City>().Entities.ToListAsync();
-      var marketOrders = await _UnitOfWork.Repository<OrderMarket>().Entities.Where(x => x.AppUserId == _UserId)
-          .Include(x => x.OperationType).OrderByDescending(x => x.CreatedDate).ToListAsync();
-      var loggedInUser = await _UserManager.FindByIdAsync(_UserId);
+      var _addresses = await _UnitOfWork.Repository<Address>().Entities.Include(x => x.City).Include(x => x.District).Where(x => x.AppUserId == _UserId).ToListAsync();
+      var _cities = await _UnitOfWork.Repository<City>().Entities.ToListAsync();
+      var _marketOrders = await _UnitOfWork.Repository<OrderMarket>().Entities.Where(x => x.AppUserId == _UserId).Include(x => x.OperationType).OrderByDescending(x => x.CreatedDate).ToListAsync();
+      var _loggedInUser = await _UserManager.FindByIdAsync(_UserId);
 
-      var coupons = await _UnitOfWork.Repository<Coupon>().Entities.Where(x => x.AppUserId == _UserId && x.Status == true).ToListAsync();
+      var _coupons = await _UnitOfWork.Repository<Coupon>().Entities.Where(x => x.AppUserId == _UserId && x.Status == true).ToListAsync();
+
+      var _favourites = await _UnitOfWork.Repository<Favourite>().Entities.Where(x => x.UserId == _UserId).Include(x => x.ProductVariant).ThenInclude(pv => pv.Product).ThenInclude(p => p.ProductImages).ToListAsync();
 
       var model = new AddressViewModel
       {
-        Coupons = coupons,
-        Addresses = addresses,
-        Cities = cities,
-        MarketOrders = marketOrders,
-        LoggedInUser = loggedInUser
+        Favourites = _favourites,
+        Coupons = _coupons,
+        Addresses = _addresses,
+        Cities = _cities,
+        MarketOrders = _marketOrders,
+        LoggedInUser = _loggedInUser
       };
       return View(model);
     }

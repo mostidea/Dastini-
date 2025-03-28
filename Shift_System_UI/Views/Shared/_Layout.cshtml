@@ -75,40 +75,90 @@
 	<!-- Loader End -->
 	<!-- Header Start -->
 	<header class="header-2">
-		<div class="header-notification theme-bg-color overflow-hidden py-2">
-			<div class="notification-slider">
-				<div>
-					<div class="timer-notification text-center">
-						<h6>
-							<strong class="me-1">Welcome to Fastkart!</strong>Wrap new offers/gift
-							every single day on Weekends.<strong class="ms-1">
-								New Coupon Code: Fast024
-							</strong>
-						</h6>
-					</div>
-				</div>
 
-				<div>
-					<div class="timer-notification text-center">
-						<h6>
-							Something you love is now on sale!<a href="shop-left-sidebar.html" class="text-white">
-								Buy
-								Now
-								!
-							</a>
-						</h6>
+		<div class="header-top">
+			<div class="container-fluid-lg">
+				<div class="row">
+					<div class="col-xxl-3 d-xxl-block d-none">
+						<div class="top-left-header">
+							<i class="iconly-Location icli text-white"></i>
+							<span class="text-white">1418 Riverwood Drive, CA 96052, US</span>
+						</div>
+					</div>
+
+					<div class="col-xxl-6 col-lg-9 d-lg-block d-none">
+						<div class="header-offer">
+							<div class="notification-slider">
+								<div>
+									<div class="timer-notification">
+										<h6>
+											<strong class="me-1">Welcome to Fastkart!</strong>Wrap new offers/gift
+											every single day on Weekends.<strong class="ms-1">
+												New Coupon Code: Fast024
+											</strong>
+
+										</h6>
+									</div>
+								</div>
+
+								<div>
+									<div class="timer-notification">
+										<h6>
+											Something you love is now on sale!
+											<a href="shop-left-sidebar.html" class="text-white">
+												Buy Now
+												!
+											</a>
+										</h6>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-lg-3">
+						<ul class="about-list right-nav-about">
+							<li class="right-nav-list">
+								<div class="dropdown theme-form-select">
+									<button class="btn dropdown-toggle" type="button" id="select-language"
+									data-bs-toggle="dropdown">
+										<img src="../assets/images/country/united-states.png" class="img-fluid blur-up lazyload" alt="">
+										<span>  	@currentCulture.TwoLetterISOLanguageName.ToUpper()   </span>
+									</button>
+									<ul class="dropdown-menu dropdown-menu-end">
+
+										<li>
+											<a data-culture="tr-TR" class="dropdown-item language-change" href="javascript:void(0)" id="chinese">
+												<img src="../assets/images/country/turkish.png"
+												class="img-fluid blur-up lazyload" alt="">
+												<span>@SharedResource.GetString("tr", currentCulture.Name)</span>
+											</a>
+										</li>
+										<li>
+											<a data-culture="en-US" class="dropdown-item language-change" href="javascript:void(0)" id="english">
+												<img src="../assets/images/country/united-kingdom.png"
+												class="img-fluid blur-up lazyload" alt="">
+												<span>@SharedResource.GetString("en", currentCulture.Name)</span>
+											</a>
+										</li>
+
+									</ul>
+								</div>
+							</li>
+
+						</ul>
 					</div>
 				</div>
 			</div>
-			<button class="btn close-notification"><span>Close</span> <i class="fas fa-times"></i></button>
 		</div>
+
 		<div class="top-nav top-header sticky-header sticky-header-3">
 			<div class="container-fluid-lg">
 				<div class="row">
 					<div class="col-12">
 						<div class="navbar-top">
 							<button class="navbar-toggler d-xl-none d-block p-0 me-3" type="button"
-											data-bs-toggle="offcanvas" data-bs-target="#primaryMenu">
+							data-bs-toggle="offcanvas" data-bs-target="#primaryMenu">
 								<span class="navbar-toggler-icon">
 									<i class="iconly-Category icli theme-color"></i>
 								</span>
@@ -132,44 +182,44 @@
 
 							<style type="text/css">
 								.searchbar-box {
-									position: relative; /* referans noktası */
+								position: relative; /* referans noktası */
 								}
 
 								.search-dropdown {
-									position: absolute;
-									top: 100%;
-									left: 0;
-									z-index: 999;
-									width: 100%;
-									background: #fff;
-									border: 1px solid #e4e4e4;
-									border-top: none;
-									box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-									display: none;
-									max-height: 350px;
-									overflow-y: auto;
-									padding: 10px;
+								position: absolute;
+								top: 100%;
+								left: 0;
+								z-index: 999;
+								width: 100%;
+								background: #fff;
+								border: 1px solid #e4e4e4;
+								border-top: none;
+								box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+								display: none;
+								max-height: 350px;
+								overflow-y: auto;
+								padding: 10px;
 								}
 
-									.search-dropdown a {
-										display: flex;
-										align-items: center;
-										gap: 10px;
-										padding: 6px 10px;
-										text-decoration: none;
-										color: #333;
-										border-bottom: 1px solid #f1f1f1;
-										transition: 0.2s;
-									}
+								.search-dropdown a {
+								display: flex;
+								align-items: center;
+								gap: 10px;
+								padding: 6px 10px;
+								text-decoration: none;
+								color: #333;
+								border-bottom: 1px solid #f1f1f1;
+								transition: 0.2s;
+								}
 
-										.search-dropdown a:hover {
-											background-color: #f8f8f8;
-										}
+								.search-dropdown a:hover {
+								background-color: #f8f8f8;
+								}
 
-									.search-dropdown img {
-										border-radius: 6px;
-										object-fit: cover;
-									}
+								.search-dropdown img {
+								border-radius: 6px;
+								object-fit: cover;
+								}
 
 							</style>
 							<div class="middle-box">
@@ -177,7 +227,7 @@
 									<div class="searchbar-box order-xl-1 d-none d-xl-block">
 										<form action="@Url.Action("SearchProducts", "Products")" method="get">
 											<input type="search" class="form-control" autocomplete="off" name="searchTerm" id="searchInput"
-														 placeholder="@SharedResource.GetString("productnameorvariantsearch", currentCulture.Name)">
+											placeholder="@SharedResource.GetString("productnameorvariantsearch", currentCulture.Name)">
 											<button class="btn search-button">
 												<i class="iconly-Search icli"></i>
 											</button>
@@ -185,28 +235,18 @@
 										<div id="searchResults" class="search-dropdown"></div>
 									</div>
 								</div>
-							</div>
+
+								@if (isDealer || isSuperAdmin)
+								{
+										<a class="btn theme-bg-color ms-3 fire-button" style="color:white" href="/Panel/Home/"> 
+											@SharedResource.GetString("paneloperations", currentCulture.Name)   </a>
+								}
+														 
+															</div>
 
 							<div class="rightside-menu">
-								<div class="dropdown-dollar">
-									<div class="dropdown">
-										<button class="dropdown-toggle" type="button" id="dropdownMenuButton1"
-														data-bs-toggle="dropdown">
-											<span>Language</span> <i class="fa-solid fa-angle-down"></i>
-										</button>
-										<ul class="dropdown-menu">
-											<li>
-												<a id="eng" class="dropdown-item" href="javascript:void(0)">English</a>
-											</li>
-											<li>
-												<a id="hin" class="dropdown-item" href="javascript:void(0)">Hindi</a>
-											</li>
 
-										</ul>
-									</div>
-
-								</div>
-
+							
 								<div class="option-list">
 									<ul>
 
@@ -467,10 +507,6 @@
 	<!-- mobile fix menu end -->
 	@RenderBody()
 
-	@if (isDealer || isSuperAdmin)
-	{
-		<a class="btn btn-brand-1-xl" style="width:350px;font-size:smaller" href="/Panel/Home/"> @SharedResource.GetString("paneloperations", currentCulture.Name)  </a>
-	}
 	<!-- 404 Section Start -->
 	@*     <section class="section-404 section-lg-space">
     <div class="container-fluid-lg">
