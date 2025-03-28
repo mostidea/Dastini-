@@ -52,7 +52,7 @@ $("#logoutbtn").click(function () {
     url: "/Panel/Auth/Logout", // Logout action
     success: function (data) {
       if (data === true) {
-        window.location.href = "/Home/Index/";
+        window.location.href = "/";
       }
     },
     error: function (err) {
