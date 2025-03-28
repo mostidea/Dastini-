@@ -4,10 +4,13 @@ using Microsoft.OpenApi.Models;
 using Shift_System.Application;
 using Shift_System.Application.Extensions;
 using Shift_System.Application.Interfaces;
+using Shift_System.Domain.Entities.Models;
 using Shift_System.Infrastructure.Services;
 using Shift_System.Persistence.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.Configure<PaymentSettings>(builder.Configuration.GetSection("PapelPaymentSettings"));
 
 FirebaseApp.Create(new AppOptions()
 {
