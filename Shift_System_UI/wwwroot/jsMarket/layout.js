@@ -16,10 +16,8 @@ $(document).ready(function () {
           let html = "";
           response.data.forEach(product => {
             html += `
-                            <a href="/Products/Detail?productId=${product.id}">
-                                <img src="/uploads/productimages/${product.imageUrl}" alt="${product.name}">
-                                <span>${product.name}</span>
-                            </a>`;
+                            <a href="/Products/Detail?productId=${product.id}"> <img width="45" height="45" src="/uploads/productimages/${product.imageUrl}" >
+                                <span>${product.name}</span> </a>`;
           });
           $("#searchResults").html(html).show();
         } else {
@@ -109,3 +107,4 @@ document.addEventListener("DOMContentLoaded", function () {
     })
     .catch(error => console.error("Kategorileri alırken hata oluştu:", error));
 });
+

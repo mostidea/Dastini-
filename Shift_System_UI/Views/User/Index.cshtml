@@ -3,18 +3,14 @@
 @model AddressViewModel
 
 @{
-	Layout = "~/Views/Shared/_Layout2.cshtml";
+	Layout = "~/Views/Shared/_Layout.cshtml";
 	var cities = ViewBag.Cities as List<City>;
 }
 
 <link href="~/css/cssmarket/user/index.css" rel="stylesheet" />
-
-<main class="main">
+ 
 	<div class="container">
-
-		<br />
-		<br />
-		<br />
+		 
 		<div class="row" style="margin-left:-125px;">
 			<div class="col-lg-10 m-auto">
 
@@ -191,8 +187,8 @@
 			</div>
 		</div>
 	</div>
-</main>
 
+	
 <div id="addressModal" class="modal fade" tabindex="-1">
 	<div class="modal-dialog modal-dialog-lg">
 		<div class="modal-content">

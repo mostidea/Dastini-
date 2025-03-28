@@ -3,65 +3,114 @@
 	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
 }
 
-<section class="section block-product-content">
-	<div class="container col-md-6 col-lg-4 py-4">
-
-		<center>
-			<h5>   @SharedResource.GetString("login", currentCulture.Name) </h5>
-		</center>
-		<hr />
-
-		<form id="loginForm" class="p-4 shadow rounded bg-white">
-
-			<div class="mb-3">
-				<label for="username" class="form-label">@SharedResource.GetString("user", currentCulture.Name)</label>
-				<input type="text" class="form-control form-control-sm" id="username" value="superadmin_User">
-			</div>
-
-			<div class="mb-3">
-				<label for="password" class="form-label">@SharedResource.GetString("password", currentCulture.Name)</label>
-				<input type="password" class="form-control form-control-sm" id="password" value="De*1wrlCRo04Y@Ph==R?T">
-			</div>
-
-			<div class="d-flex justify-content-between align-items-center mb-3">
-				<div class="form-check form-switch form-switch-info">
-					<input class="form-check-input" type="checkbox" id="customSwitchSuccess">
-					<label class="form-check-label" for="customSwitchSuccess">
-						@SharedResource.GetString("rememberme", currentCulture.Name)
-					</label>
-				</div>
-
-				<a href="#" style="color:#41CBD8;font-size:medium;" class="font-13">
-					<i class="dripicons-lock"></i> @SharedResource.GetString("forgotpassword", currentCulture.Name) ?
-				</a>
-
-			</div>
-
-			<div class="d-grid">
-				<button type="button" class="btn btn-brand-1-sm-sq" id="loginBtn">
-					@SharedResource.GetString("login", currentCulture.Name)
-				</button>
-			</div>
-			<br /> 	<br />
-			<a style="color:#41CBD8;font-size:medium;" class="link" href="/Panel/Auth/UnlockAccount/">
-				<i class="dripicons-lock"></i> @SharedResource.GetString("openaccount", currentCulture.Name)
-			</a>
-
-			<div class="text-center mt-3">
-				<div class="demo-spinner" style="display:none;" id="spinnerlogin">
-					<div class="spinner-grow text-primary" role="status"></div>
-					<div class="spinner-grow text-secondary" role="status"></div>
-					<div class="spinner-grow text-success" role="status"></div>
-					<div class="spinner-grow text-danger" role="status"></div>
-					<div class="spinner-grow text-warning" role="status"></div>
-					<div class="spinner-grow text-info" role="status"></div>
-					<div class="spinner-grow text-muted" role="status"></div>
-					<div class="spinner-grow text-dark" role="status"></div>
+<!-- Breadcrumb Section Start -->
+<section class="breadcrumb-section pt-0">
+	<div class="container-fluid-lg">
+		<div class="row">
+			<div class="col-12">
+				<div class="breadcrumb-contain">
+					<h2 class="mb-2"> @SharedResource.GetString("login", currentCulture.Name) </h2>
 				</div>
 			</div>
-		</form>
+		</div>
 	</div>
 </section>
+<!-- Breadcrumb Section End -->
+<!-- log in section start -->
+<section class="log-in-section background-image-2 section-b-space">
+	<div class="container-fluid-lg w-100">
+		<div class="row">
+			<div class="col-xxl-6 col-xl-5 col-lg-6 d-lg-block d-none ms-auto">
+				<div class="image-contain">
+					<img src="~/fastkarttheme/assets/images/log-in.png" class="img-fluid" alt="">
+				</div>
+			</div>
+		 
+			<div class="col-xxl-4 col-xl-5 col-lg-6 col-sm-8 mx-auto">
+				<div class="log-in-box">
+					 
+					<div class="input-box">
+						<form id="loginForm" class="row g-4">
+							<div class="col-12">
+								<div class="form-floating theme-form-floating log-in-form">
+									<input type="text" class="form-control" id="username" value="superadmin_User">
+									<label for="username"> @SharedResource.GetString("user", currentCulture.Name)  </label>
+								</div>
+							</div>
+
+							<div class="col-12">
+								<div class="form-floating theme-form-floating log-in-form">
+									<input type="password" class="form-control" id="password" value="De*1wrlCRo04Y@Ph==R?T">
+									<label for="password">@SharedResource.GetString("password", currentCulture.Name)</label>
+								</div>
+							</div>
+
+							<div class="col-12">
+								<div class="forgot-box">
+									<div class="form-check ps-0 m-0 remember-box">
+										<input class="checkbox_animated check-box" type="checkbox" id="flexCheckDefault">
+										<label class="form-check-label" for="flexCheckDefault">  @SharedResource.GetString("rememberme", currentCulture.Name) </label>
+									</div>
+									<a href="forgot.html" class="font-13 forgot-password">  @SharedResource.GetString("forgotpassword", currentCulture.Name)?</a>
+								</div>
+							</div>
+
+							<div class="col-12">
+								<button class="btn btn-animation w-100 justify-content-center" id="loginBtn" type="button">
+									@SharedResource.GetString("login", currentCulture.Name)
+								</button>
+							</div>
+						</form>
+					</div>
+
+					<div class="text-center mt-3">
+						<div class="demo-spinner" style="display:none;" id="spinnerlogin">
+							<div class="spinner-grow text-primary" role="status"></div>
+							<div class="spinner-grow text-secondary" role="status"></div>
+							<div class="spinner-grow text-success" role="status"></div>
+							<div class="spinner-grow text-danger" role="status"></div>
+							<div class="spinner-grow text-warning" role="status"></div>
+							<div class="spinner-grow text-info" role="status"></div>
+							<div class="spinner-grow text-muted" role="status"></div>
+							<div class="spinner-grow text-dark" role="status"></div>
+						</div>
+					</div>
+
+					<div class="other-log-in">
+						<h6>or</h6>
+					</div>
+
+					<div class="log-in-button">
+						<ul>
+							<li>
+								<a href="https://www.google.com/" class="btn google-button w-100">
+									<img src="~/fastkartthemeassets/images/inner-page/google.png" class="blur-up lazyload"
+											 alt=""> Log In with Google
+								</a>
+							</li>
+							<li>
+								<a href="https://www.facebook.com/" class="btn google-button w-100">
+									<img src="~/fastkartthemeassets/images/inner-page/facebook.png" class="blur-up lazyload"
+											 alt=""> Log In with Facebook
+								</a>
+							</li>
+						</ul>
+					</div>
+
+					<div class="other-log-in">
+						<h6> href="/Panel/Auth/UnlockAccount/"  @SharedResource.GetString("openaccount", currentCulture.Name)  </h6>
+					</div>
+
+					<div class="sign-up-box">
+						<h4>Don't have an account?</h4>
+						<a href="/Panel/Auth/Register/"> @SharedResource.GetString("register", currentCulture.Name) </a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- log in section end -->
 
 <script src="~/rizztheme/assets/js/jquery-3.7.1.min.js"></script>
 <script src="~/js/auth/logincshtml.js"></script>

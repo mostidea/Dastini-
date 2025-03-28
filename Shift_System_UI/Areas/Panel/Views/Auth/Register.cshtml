@@ -3,75 +3,124 @@
 	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
 }
 
-<section class="section block-product-content">
-	<div class="container col-md-6 col-lg-4 py-4">
+<!-- Breadcrumb Section Start -->
+<section class="breadcrumb-section pt-0">
+	<div class="container-fluid-lg">
+		<div class="row">
+			<div class="col-12">
+				<div class="breadcrumb-contain">
+					<h2> @SharedResource.GetString("register", currentCulture.Name) </h2>
 
-		<center>
-			<h5>@SharedResource.GetString("register", currentCulture.Name)</h5>
-		</center>
-		<hr />
-
-		<form id="registerForm" class="p-4 shadow rounded bg-white">
-			<div class="mb-3">
-				<label class="form-label">@SharedResource.GetString("user", currentCulture.Name)</label>
-				<input type="text" class="form-control form-control-sm" id="username">
-			</div>
-
-			<div class="mb-3">
-				<label class="form-label">@SharedResource.GetString("name", currentCulture.Name)</label>
-				<input type="text" class="form-control form-control-sm" id="name" required />
-			</div>
-
-			<div class="mb-3">
-				<label class="form-label">@SharedResource.GetString("surname", currentCulture.Name)</label>
-				<input type="text" class="form-control form-control-sm" id="surname" required />
-			</div>
-
-			<div class="mb-3">
-				<label class="form-label">@SharedResource.GetString("email", currentCulture.Name)</label>
-				<input type="email" class="form-control form-control-sm" id="email" required />
-			</div>
-
-			<div class="mb-3">
-				<label class="form-label">@SharedResource.GetString("phone", currentCulture.Name)</label>
-				<input type="text" class="form-control form-control-sm" id="phoneNumber" required />
-			</div>
-
-			<div class="mb-3">
-				<label class="form-label">@SharedResource.GetString("password", currentCulture.Name)</label>
-				<input type="password" class="form-control form-control-sm" id="password" required />
-			</div>
-
-			<div class="mb-3">
-				<label class="form-label">Şifre Tekrar</label>
-				<input type="password" class="form-control form-control-sm" id="confirmPassword" required />
-			</div>
-
-			<div class="mb-3 form-check">
-				<input type="checkbox" class="form-check-input" id="privacyCheck">
-				<label class="form-check-label" style="font-size:medium" for="privacyCheck">
-					Gizlilik ve Kullanım Şartlarını kabul ediyorum.
-					<a href="#" style="color:#41CBD8" class="link" data-bs-toggle="modal" data-bs-target="#privacyModal">Oku</a>
-				</label>
-			</div>
-
-			<div class="d-grid">
-				<button type="button" class="btn btn-brand-1-sm-sq mt-3" id="registerBtn">
-					@SharedResource.GetString("register", currentCulture.Name)
-				</button>
-			</div>
-
-			<div class="text-center mt-3">
-				<div class="demo-spinner" style="display:none;" id="spinnerregister">
-					<div class="spinner-grow text-primary" role="status"></div>
-					<div class="spinner-grow text-secondary" role="status"></div>
-					<div class="spinner-grow text-success" role="status"></div>
 				</div>
 			</div>
-		</form>
+		</div>
 	</div>
 </section>
 
+
+
+<section class="log-in-section section-b-space">
+	<div class="container-fluid-lg w-100">
+		<div class="row">
+			<div class="col-xxl-6 col-xl-5 col-lg-6 d-lg-block d-none ms-auto">
+				<div class="image-contain">
+					<img src="~/fastkarttheme/assets/images/sign-up.png" class="img-fluid" alt="">
+				</div>
+			</div>
+
+			<div class="col-xxl-4 col-xl-5 col-lg-6 col-sm-8 mx-auto">
+				<div class="log-in-box">
+					 
+					<div class="input-box">
+						<form id="registerForm" class="row g-4">
+							<div class="col-12">
+								<div class="form-floating theme-form-floating">
+									<input type="text" class="form-control" id="username" placeholder="@SharedResource.GetString("user", currentCulture.Name)">
+									<label for="username">@SharedResource.GetString("user", currentCulture.Name)</label>
+								</div>
+							</div>
+
+							<div class="col-12">
+								<div class="form-floating theme-form-floating">
+									<input type="text" class="form-control" id="name" placeholder="@SharedResource.GetString("name", currentCulture.Name)" required />
+									<label for="name">@SharedResource.GetString("name", currentCulture.Name)</label>
+								</div>
+							</div>
+
+							<div class="col-12">
+								<div class="form-floating theme-form-floating">
+									<input type="text" class="form-control" id="surname" placeholder="@SharedResource.GetString("surname", currentCulture.Name)" required />
+									<label for="surname">@SharedResource.GetString("surname", currentCulture.Name)</label>
+								</div>
+							</div>
+
+							<div class="col-12">
+								<div class="form-floating theme-form-floating">
+									<input type="email" class="form-control" id="email" placeholder="@SharedResource.GetString("email", currentCulture.Name)" required />
+									<label for="email">@SharedResource.GetString("email", currentCulture.Name)</label>
+								</div>
+							</div>
+
+							<div class="col-12">
+								<div class="form-floating theme-form-floating">
+									<input type="text" class="form-control" id="phoneNumber" placeholder="@SharedResource.GetString("phone", currentCulture.Name)" required />
+									<label for="phoneNumber">@SharedResource.GetString("phone", currentCulture.Name)</label>
+								</div>
+							</div>
+
+							<div class="col-12">
+								<div class="form-floating theme-form-floating">
+									<input type="password" class="form-control" id="password" placeholder="@SharedResource.GetString("password", currentCulture.Name)" required />
+									<label for="password">@SharedResource.GetString("password", currentCulture.Name)</label>
+								</div>
+							</div>
+
+							<div class="col-12">
+								<div class="form-floating theme-form-floating">
+									<input type="password" class="form-control" id="confirmPassword" placeholder="Şifre Tekrar" required />
+									<label for="confirmPassword">Şifre Tekrar</label>
+								</div>
+							</div>
+
+							<div class="col-12">
+								<div class="forgot-box">
+									<div class="form-check ps-0 m-0 remember-box">
+										<input class="checkbox_animated check-box" type="checkbox" id="privacyCheck">
+										<label class="form-check-label" for="privacyCheck">
+											Gizlilik ve Kullanım Şartlarını kabul ediyorum.
+											<a href="#" class="link" style="color:#41CBD8" data-bs-toggle="modal" data-bs-target="#privacyModal">Oku</a>
+										</label>
+									</div>
+								</div>
+							</div>
+
+							<div class="col-12">
+								<button class="btn btn-animation w-100" type="button" id="registerBtn">
+									@SharedResource.GetString("register", currentCulture.Name)
+								</button>
+							</div>
+
+							<div class="text-center mt-3">
+								<div class="demo-spinner" style="display:none;" id="spinnerregister">
+									<div class="spinner-grow text-primary" role="status"></div>
+									<div class="spinner-grow text-secondary" role="status"></div>
+									<div class="spinner-grow text-success" role="status"></div>
+								</div>
+							</div>
+						</form>
+					</div>
+
+					<div class="sign-up-box mt-3">
+						<h4>Zaten bir hesabınız var mı?</h4>
+						<a href="/Panel/Account/Login/">Giriş Yap</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- Gizlilik Modalı -->
 <div class="modal fade" id="privacyModal" tabindex="-1" aria-labelledby="privacyModalLabel" aria-hidden="true">
 	<div class="modal-dialog modal-lg">
 		<div class="modal-content">
@@ -90,5 +139,5 @@
 </div>
 
 @section Scripts {
-		<script src="~/js/auth/register.js"></script>
+	<script src="~/js/auth/register.js"></script>
 }

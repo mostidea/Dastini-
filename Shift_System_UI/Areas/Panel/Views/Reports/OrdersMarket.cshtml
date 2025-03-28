@@ -4,18 +4,18 @@
 
 @model IEnumerable<OrderMarket>
 
-	<div class="card shadow-lg rounded-4">
+<div class="card shadow-lg rounded-4">
 	<div class="card-header d-flex justify-content-between align-items-center">
 		<h5 class="card-title mb-0">
-			<i style="font-size:large" class="las la-store-alt"></i>  @SharedResource.GetString("customerorders", currentCulture.Name) 
+			<i style="font-size:large" class="las la-store-alt"></i>  @SharedResource.GetString("customerorders", currentCulture.Name)
 		</h5>
 	</div>
 
 	<div class="card-body">
 		<form method="get">
 
-				<div class="card shadow-lg rounded-4 p-3">
-		 				<div class="row mb-3 align-items-center">
+			<div class="card shadow-lg rounded-4 p-3">
+				<div class="row mb-3 align-items-center">
 					<!-- Sipariş No Arama -->
 					<div class="col-md-3">
 						<label class="fw-bold text-dark"> @SharedResource.GetString("ordernumber", currentCulture.Name) </label>
@@ -29,9 +29,9 @@
 						<select name="dateFilter" class="form-select form-select-sm" onchange="this.form.submit()">
 							@foreach (var option in new List<string> { "", "daily", "weekly", "monthly", "3months" })
 							{
-													<option value="@option" selected="@(ViewBag.DateFilter == option ? "selected" : null)">
+								<option value="@option" selected="@(ViewBag.DateFilter == option ? "selected" : null)">
 									@(option == "" ? SharedResource.GetString("all", currentCulture.Name) : SharedResource.GetString(option, currentCulture.Name))
-													</option>
+								</option>
 							}
 						</select>
 					</div>
@@ -42,9 +42,9 @@
 						<select name="statusFilter" class="form-select form-select-sm" onchange="this.form.submit()">
 							@foreach (var option in new List<string> { "", "Beklemede", "Sipariş Tamamlandı", "Sipariş Reddedildi" })
 							{
-													<option value="@option" selected="@(ViewBag.StatusFilter == option ? "selected" : null)">
+								<option value="@option" selected="@(ViewBag.StatusFilter == option ? "selected" : null)">
 									@(option == "" ? "Tümü" : option)
-													</option>
+								</option>
 							}
 						</select>
 					</div>
@@ -55,7 +55,7 @@
 						<select name="pageSize" class="form-select form-select-sm" onchange="this.form.submit()">
 							@foreach (var size in new List<int> { 250, 500, 750, 1000 })
 							{
-													<option value="@size" selected="@(ViewBag.PageSize == size ? "selected" : null)">@size</option>
+								<option value="@size" selected="@(ViewBag.PageSize == size ? "selected" : null)">@size</option>
 							}
 						</select>
 					</div>
@@ -63,71 +63,71 @@
 				</div>
 
 				<div class="d-flex justify-content-end gap-2">
-		<!-- PDF Çıktısı Butonu -->
-		<a href="@Url.Action("ExportToPdfMarket", "Reports", new { searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter })"
-			 class="btn btn-info btn-sm report-btn">
-				<i class="las la-file-pdf"></i> <span>PDF Rapor Çıktısı</span>
-		</a>
+					<!-- PDF Çıktısı Butonu -->
+					<a href="@Url.Action("ExportToPdfMarket", "Reports", new { searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter })"
+						 class="btn btn-info btn-sm report-btn">
+						<i class="las la-file-pdf"></i> <span>PDF Rapor Çıktısı</span>
+					</a>
 
-		<!-- Excel Çıktısı Butonu -->
-		<a href="@Url.Action("ExportToExcelMarket", "Reports", new { searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter })"
-			 class="btn btn-success btn-sm report-btn">
-				<i class="las la-file-excel"></i> <span>Excel Rapor Çıktısı</span>
-		</a>
+					<!-- Excel Çıktısı Butonu -->
+					<a href="@Url.Action("ExportToExcelMarket", "Reports", new { searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter })"
+						 class="btn btn-success btn-sm report-btn">
+						<i class="las la-file-excel"></i> <span>Excel Rapor Çıktısı</span>
+					</a>
 
-		<!-- Temizle Butonu (Diğerleriyle yan yana ve sağda) -->
-		<a href="@Url.Action("OrdersMarket", "Reports")" class="btn btn-secondary btn-sm">
-				<i class="las la-sync"></i> @SharedResource.GetString("clear", currentCulture.Name)
-		</a>
-</div>
+					<!-- Temizle Butonu (Diğerleriyle yan yana ve sağda) -->
+					<a href="@Url.Action("OrdersMarket", "Reports")" class="btn btn-secondary btn-sm">
+						<i class="las la-sync"></i> @SharedResource.GetString("clear", currentCulture.Name)
+					</a>
+				</div>
 
 			</div>
 
 		</form>
 
-				<div class="card shadow-lg rounded-4 p-3">
-		 
-		<!-- Tablo -->
-		<div class="table-responsive mt-2">
-			<table class="table table-bordered">
-				<thead class="table-light">
-					<tr>
-						<th>
-							<a style="color:blue" href="@Url.Action("OrdersMarket", new { searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize, page = ViewBag.CurrentPage, sortColumn = "OrderNumber", sortOrder = ViewBag.SortColumn == "OrderNumber" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
-								Sipariş No @(ViewBag.SortColumn == "OrderNumber" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
-							</a>
-						</th>
-						<th>
-							<a style="color:blue" href="@Url.Action("OrdersMarket", new { searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize, page = ViewBag.CurrentPage, sortColumn = "TotalPrice", sortOrder = ViewBag.SortColumn == "TotalPrice" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
-								Toplam @(ViewBag.SortColumn == "TotalPrice" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
-							</a>
-						</th>
-						<th>
-							<a style="color:blue" href="@Url.Action("OrdersMarket", new { searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize, page = ViewBag.CurrentPage, sortColumn = "OperationType.Name", sortOrder = ViewBag.SortColumn == "OperationType.Name" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
-								Durum @(ViewBag.SortColumn == "OperationType.Name" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
-							</a>
-						</th>
-						<th>
-							<a style="color:blue" href="@Url.Action("OrdersMarket", new { searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize, page = ViewBag.CurrentPage, sortColumn = "CreatedDate", sortOrder = ViewBag.SortColumn == "CreatedDate" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
-								Tarih @(ViewBag.SortColumn == "CreatedDate" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
-							</a>
-						</th>
+		<div class="card shadow-lg rounded-4 p-3">
+
+			<!-- Tablo -->
+			<div class="table-responsive mt-2">
+				<table class="table table-bordered">
+					<thead class="table-light">
+						<tr>
+							<th>
+								<a style="color:blue" href="@Url.Action("OrdersMarket", new { searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize, page = ViewBag.CurrentPage, sortColumn = "OrderNumber", sortOrder = ViewBag.SortColumn == "OrderNumber" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
+									Sipariş No  @(ViewBag.SortColumn == "OrderNumber" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
+								</a>
+							</th>
+							<th>
+								<a style="color:blue" href="@Url.Action("OrdersMarket", new { searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize, page = ViewBag.CurrentPage, sortColumn = "TotalPrice", sortOrder = ViewBag.SortColumn == "TotalPrice" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
+									Toplam @(ViewBag.SortColumn == "TotalPrice" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
+								</a>
+							</th>
+							<th>
+								<a style="color:blue" href="@Url.Action("OrdersMarket", new { searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize, page = ViewBag.CurrentPage, sortColumn = "OperationType.Name", sortOrder = ViewBag.SortColumn == "OperationType.Name" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
+									Durum  @(ViewBag.SortColumn == "OperationType.Name" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
+								</a>
+							</th>
+							<th>
+								<a style="color:blue" href="@Url.Action("OrdersMarket", new { searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize, page = ViewBag.CurrentPage, sortColumn = "CreatedDate", sortOrder = ViewBag.SortColumn == "CreatedDate" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
+									Tarih  @(ViewBag.SortColumn == "CreatedDate" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
+								</a>
+							</th>
 							@* 	<th>
 							<a href="@Url.Action("Orders", new { searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize, page = ViewBag.CurrentPage, sortColumn = "IsPaid", sortOrder = ViewBag.SortColumn == "IsPaid" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
 								Ödeme @(ViewBag.SortColumn == "IsPaid" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
 							</a>
 						</th> *@
-						<th>İşlemler</th>
-					</tr>
-				</thead>
-				<tbody>
+							<th>İşlemler</th>
+						</tr>
+					</thead>
+					<tbody>
 						@foreach (var item in Model)
 						{
-											<tr>
-												<td>@item.OrderNumber</td>
-												<td>₺@item.TotalPrice.ToString("F2")</td>
-												<td>
-													<span style="font-size:smaller" class="badge @(item.OperationType?.Name switch {
+							<tr>
+								<td> <a style="color:blue" href="/Panel/OrdersMarket/Detail/@item.Id">  @item.OrderNumber  </a>  </td>
+								<td>₺@item.TotalPrice.ToString("F2")</td>
+								<td>
+									<span style="font-size:smaller" class="badge @(item.OperationType?.Name switch {
         "Sipariş Reddedildi" => "bg-danger", "Sipariş Tamamlandı" => "bg-success",
         "Beklemede" => "bg-warning", "Aktif" => "bg-primary",
         "Stok Ürün Siparişi" => "bg-info", _ => "bg-secondary"    })">
@@ -140,54 +140,54 @@
 												"Stok Ürün Siparişi" => "stockproductorder",
 												_ => "unknown"
 											}, currentCulture.Name)
-													</span>
-												</td>
-												<td>@item.CreatedDate?.ToString("dd.MM.yyyy")</td>
+									</span>
+								</td>
+								<td>@item.CreatedDate?.ToString("dd.MM.yyyy")</td>
 								@* <td> @(item.IsPaid == true ? "Tamamlandı" : "Beklemede") </td> *@
-												<td>
-													<a class="btn btn-sm btn-info" href="/Panel/OrdersMarket/Detail/@item.Id">
-														<i class="las la-edit"></i>
+								<td>
+									<a class="btn btn-sm btn-info" href="/Panel/OrdersMarket/Detail/@item.Id">
+										<i class="las la-edit"></i>
 										@SharedResource.GetString("detail", currentCulture.Name)
-													</a>
-												</td>
-											</tr>
+									</a>
+								</td>
+							</tr>
 						}
-				</tbody>
-			</table>
-		</div>
+					</tbody>
+				</table>
+			</div>
 
-		<!-- Pagination -->
-		<div id="pagination" class="text-center mt-3">
-			<nav>
-				<ul class="pagination justify-content-center flex-wrap">
+			<!-- Pagination -->
+			<div id="pagination" class="text-center mt-3">
+				<nav>
+					<ul class="pagination justify-content-center flex-wrap">
 						@if (ViewBag.CurrentPage > 1)
 						{
-											<li class="page-item">
-												<a class="page-link"
-													 href="@Url.Action("Orders", new { page = ViewBag.CurrentPage - 1, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize })">«</a>
-											</li>
+							<li class="page-item">
+								<a class="page-link"
+									 href="@Url.Action("Orders", new { page = ViewBag.CurrentPage - 1, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize })">«</a>
+							</li>
 						}
 
 						@for (int i = 1; i <= ViewBag.TotalPages; i++)
 						{
-											<li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
-												<a class="page-link @(i == ViewBag.CurrentPage ? "bg-info text-white" : "")"
-													 href="@Url.Action("Orders", new { page = i, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize })">@i</a>
-											</li>
+							<li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+								<a class="page-link @(i == ViewBag.CurrentPage ? "bg-info text-white" : "")"
+									 href="@Url.Action("Orders", new { page = i, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize })">@i</a>
+							</li>
 						}
 
 						@if (ViewBag.CurrentPage < ViewBag.TotalPages)
 						{
-											<li class="page-item">
-												<a class="page-link"
-													 href="@Url.Action("Orders", new { page = ViewBag.CurrentPage + 1, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize })">»</a>
-											</li>
+							<li class="page-item">
+								<a class="page-link"
+									 href="@Url.Action("Orders", new { page = ViewBag.CurrentPage + 1, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize })">»</a>
+							</li>
 						}
 
-				</ul>
-			</nav>
-		</div> 
+					</ul>
+				</nav>
+			</div>
+
+		</div>
 
 	</div>
-
-</div> 

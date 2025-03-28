@@ -7,30 +7,18 @@
 	Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-
 <!-- Breadcrumb Section Start -->
 <section class="breadcrumb-section pt-0">
 	<div class="container-fluid-lg">
 		<div class="row">
 			<div class="col-12">
 				<div class="breadcrumb-contain">
-					<h2>About Us</h2>
-					<nav>
-						<ol class="breadcrumb mb-0">
-							<li class="breadcrumb-item">
-								<a href="index.html">
-									<i class="fa-solid fa-house"></i>
-								</a>
-							</li>
-							<li class="breadcrumb-item active"> GİZLİLİK  </li>
-						</ol>
-					</nav>
+					<h2> @SharedResource.GetString("privacy", currentCulture.Name)  </h2>
 				</div>
 			</div>
 		</div>
 	</div>
 </section>
-
 
 <div class="container col-md-12">
 
@@ -49,7 +37,7 @@
 		<br />
 		iv. Kullanıcı Hakları: Kullanıcıların verilerinin silinmesi veya değiştirilmesi hakkı.
 	</p>
- 
+
 
 	<p>
 		<b> 		Kullanım Şartları:    </b>

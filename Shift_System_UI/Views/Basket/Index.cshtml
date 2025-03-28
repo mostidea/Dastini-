@@ -4,191 +4,102 @@
 @using System.Globalization
 
 @{
-	Layout = "~/Views/Shared/_Layout.cshtml";
-	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
+  Layout = "~/Views/Shared/_Layout.cshtml";
+  var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
 }
 
-<!-- Sepet alanı, data-* ile çeviri verilerini tutuyor -->
+<!-- Breadcrumb Section Start -->
+<section class="breadcrumb-section pt-0">
+  <div class="container-fluid-lg">
+    <div class="row">
+      <div class="col-12">
+        <div class="breadcrumb-contain">
+          <h2> <i class="fa-solid fa-shopping-cart"></i> @SharedResource.GetString("basket", currentCulture.Name) </h2>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Breadcrumb Section End -->
+<!-- Cart Section Start -->
+<section class="cart-section section-b-space">
+  <div class="container-fluid-lg">
+    <div class="row g-sm-5 g-3">
+      <!-- Cart Table Full Width -->
+      <div class="col-12">
+        <div class="cart-table">
+          <div class="table-responsive-xl">
+            <table class="table">
+              <tbody id="basket-content">
+                <!-- JS ile doldurulacak -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Box Full Width -->
+      <div class="col-12">
+        <div class="summery-box">
+          <div class="summery-header">
+            <h3>@SharedResource.GetString("baskettotal", currentCulture.Name)</h3>
+          </div>
+
+          <div class="summery-contain p-4 border rounded bg-white">
+            <!-- Kupon Kodu -->
+            <div class="coupon-cart mb-4">
+              <h6 class="text-content mb-2">@SharedResource.GetString("discountcode", currentCulture.Name)</h6>
+              <div class="input-group">
+                <input type="text" class="form-control form-control-lg" id="couponCodeInput" placeholder="@SharedResource.GetString("entercoupon", currentCulture.Name)">
+                <button class="btn btn-primary btn-lg" type="button">@SharedResource.GetString("apply", currentCulture.Name)</button>
+              </div>
+            </div>
+
+            <!-- Fiyat Bilgileri -->
+            <ul class="list-unstyled">
+              <li class="d-flex justify-content-between py-2">
+                <span>@SharedResource.GetString("subtotal", currentCulture.Name)</span>
+                <span id="subtotal" class="fw-bold">₺0.00</span>
+              </li>
+              <li class="d-flex justify-content-between py-2">
+                <span>@SharedResource.GetString("discount", currentCulture.Name)</span>
+                <span id="discount" class="fw-bold">(-) ₺0.00</span>
+              </li>
+              <li class="d-flex justify-content-between py-2">
+                <span>@SharedResource.GetString("tax", currentCulture.Name) (18%)</span>
+                <span id="tax" class="fw-bold">₺0.00</span>
+              </li>
+              <li class="d-flex justify-content-between border-top pt-3 mt-3">
+                <span class="h5">@SharedResource.GetString("total", currentCulture.Name)</span>
+                <span class="h5 text-success fw-bold" id="total">₺0.00</span>
+              </li>
+            </ul>
+
+            <!-- Butonlar -->
+            <div class="d-flex flex-column gap-2 mt-4">
+              <button class="btn btn-animation btn-lg fw-bold w-100" id="btnCheckout">
+                @SharedResource.GetString("confirmorderandmakepayment", currentCulture.Name)
+              </button>
+
+              <a href="/Products/" class="btn btn-outline-secondary btn-lg w-100">
+                <i class="fa-solid fa-arrow-left-long me-1"></i>
+                @SharedResource.GetString("continueshopping", currentCulture.Name)
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Cart Section End -->
+<!-- Çeviri Data Container -->
 <div id="basket-container"
-	data-basket-empty="@SharedResource.GetString("basketempty", currentCulture.Name)"
-	data-delete="@SharedResource.GetString("delete", currentCulture.Name)"
+     data-basket-empty="@SharedResource.GetString("basketempty", currentCulture.Name)"
+     data-delete="@SharedResource.GetString("delete", currentCulture.Name)">
 </div>
 
-<br />
-<section class="section block-blog-single block-cart" style="margin-top:-65px">
-	<div class="container">
-		<div class="box-table-cart">
-			<div class="table-responsive">
-				<table class="table table-striped table-cart">
-					<thead>
-						<tr>
-							<th></th>
-							<th class="text-start"> @SharedResource.GetString("product", currentCulture.Name) </th>
-							<th> @SharedResource.GetString("size", currentCulture.Name)  </th>
-							<th> @SharedResource.GetString("color", currentCulture.Name)  </th>
-							<th> @SharedResource.GetString("unitprice", currentCulture.Name)   </th>
-							<th> @SharedResource.GetString("quantity", currentCulture.Name)  </th>
-							<th> @SharedResource.GetString("subtotal", currentCulture.Name)  </th>
-							<th>   </th>
-						</tr>
-					</thead>
-					<tbody id="basket-content">
-						<!-- Dinamik olarak doldurulacak -->
-					</tbody>
-				</table>
-			</div>
-
-			<div class="row">
-				<!-- Ödeme, İndirim ve Adres Seçimi -->
-				<div class="col-12 mb-30">
-					<div class="box-cart-total p-4 border rounded bg-light">
-						<!-- İndirim Kodu ve Toplam Tutar -->
-						<div class="row">
-							<div class="col-md-6">
-								<div class="box-form-discount p-3 border rounded bg-white">
-									<div class="box-form-discount-inner d-flex">
-										<input class="form-control me-2" type="text" placeholder="@SharedResource.GetString("discountcode", currentCulture.Name) ">
-										<button class="btn btn-apply">@SharedResource.GetString("apply", currentCulture.Name) </button>
-									</div>
-								</div>
-							</div>
-							<div class="col-md-6">
-								<div class="p-3 border rounded bg-white">
-									<div class="item-total d-flex justify-content-between">
-										<span class="font-sm">@SharedResource.GetString("subtotal", currentCulture.Name) </span>
-										<span class="font-md-bold" id="subtotal">₺0.00</span>
-									</div>
-									<div class="item-total d-flex justify-content-between">
-										<span class="font-sm">@SharedResource.GetString("tax", currentCulture.Name)  (18%)</span>
-										<span class="font-md-bold" id="tax">₺0.00</span>
-									</div>
-									<div class="item-total d-flex justify-content-between border-0">
-										<span class="font-sm">@SharedResource.GetString("total", currentCulture.Name) </span>
-										<span class="font-xl-bold" id="total">₺0.00</span>
-									</div>
-								</div>
-							</div>
-						</div>
-
-						<!-- Adres Seçimi -->
-						<div class="mt-4 p-3 border rounded bg-white">
-							<h5 class="text-center font-lg-bold mb-3">  @SharedResource.GetString("selectdeliveryaddress", currentCulture.Name) </h5>
-
-							@if (User.Identity.IsAuthenticated)
-							{
-								<select class="form-control" id="selectedAddress">
-									<option value=""> @SharedResource.GetString("selectaddress", currentCulture.Name) </option>
-									@foreach (var address in ViewBag.UserAddresses as List<Address>)
-									{
-										<option value="@address.Id">
-											@address.AddressLine1, @address.District.Name / @address.City.Name
-										</option>
-									}
-								</select>
-							}
-							else
-							{
-								<small class="d-block text-center mb-2">  @SharedResource.GetString("loginneedforaddress", currentCulture.Name)  </small>
-
-								<div class="row">
-									<div class="col-md-6">
-										<div class="form-group mb-2">
-											<label for="firstName">  @SharedResource.GetString("name", currentCulture.Name) </label>
-											<input type="text" class="form-control" id="firstName">
-										</div>
-									</div>
-									<div class="col-md-6">
-										<div class="form-group mb-2">
-											<label for="lastName">  @SharedResource.GetString("surname", currentCulture.Name) </label>
-											<input type="text" class="form-control" id="lastName">
-										</div>
-									</div>
-								</div>
-
-								<div class="row">
-									<div class="col-md-6">
-										<div class="form-group mb-2">
-											<label for="email">  @SharedResource.GetString("email", currentCulture.Name) </label>
-											<input type="email" class="form-control" id="email">
-										</div>
-									</div>
-									<div class="col-md-6">
-										<div class="form-group mb-2">
-											<label for="phone"> @SharedResource.GetString("phone", currentCulture.Name)</label>
-											<input type="tel" class="form-control" id="phone">
-										</div>
-									</div>
-								</div>
-
-								<!-- İl, İlçe, Mahalle - 3 Sütun Halinde -->
-								<div class="row">
-									<div class="col-md-4">
-										<div class="form-group mb-2">
-											<label for="city"> @SharedResource.GetString("city", currentCulture.Name)</label>
-											<select class="form-control" id="city">
-												<option value="">  @SharedResource.GetString("selectcity", currentCulture.Name) </option>
-												@foreach (var city in ViewBag.CityList as List<City>)
-												{
-													<option value="@city.Id">@city.Name</option>
-												}
-											</select>
-										</div>
-									</div>
-									<div class="col-md-4">
-										<div class="form-group mb-2">
-											<label for="district">  @SharedResource.GetString("district", currentCulture.Name)  </label>
-											<select class="form-control" id="district">
-												<option value="">  @SharedResource.GetString("selectcityfirst", currentCulture.Name)  </option>
-											</select>
-										</div>
-									</div>
-									<div class="col-md-4">
-										<div class="form-group mb-2">
-											<label for="neighbourhood"> @SharedResource.GetString("neighbourhood", currentCulture.Name)  </label>
-											<select class="form-control" id="neighbourhood">
-												<option value=""> @SharedResource.GetString("selectdistrictfirst", currentCulture.Name)  </option>
-											</select>
-										</div>
-									</div>
-								</div>
-
-								<div class="row">
-									<div class="col-md-6">
-										<div class="form-group mb-2">
-											<label for="postalCode"> @SharedResource.GetString("postalcode", currentCulture.Name)  </label>
-											<input type="number" class="form-control" id="postalCode" required />
-										</div>
-									</div>
-									<div class="col-md-6">
-										<div class="form-group mb-2">
-											<label for="addressLine1"> @SharedResource.GetString("addressdetail", currentCulture.Name)   </label>
-											<input type="text" class="form-control" id="addressLine1" placeholder="@SharedResource.GetString("streetandbuildingno", currentCulture.Name) ">
-										</div>
-									</div>
-								</div>
-							}
-						</div>
-
-						<button class="btn btn-brand-1-xl-bold w-100 font-sm-bold mt-4" id="btnCheckout">
-							@SharedResource.GetString("confirmorderandmakepayment", currentCulture.Name)
-						</button>
-					</div>
-				</div>
-
-				<div class="col-12 mt-3">
-					<div class="d-flex justify-content-between">
-						<a class="btn btn-brand-1-border-2" href="/Products/">
-							@SharedResource.GetString("continueshopping", currentCulture.Name)
-						</a>
-						<button class="btn btn-brand-1-bold" id="clear-basket"> @SharedResource.GetString("clearbasket", currentCulture.Name) </button>
-					</div>
-				</div>
-			</div>
-
-		</div>
-	</div>
-</section>
-
 @section Scripts {
-	<script src="~/jsMarket/basket/index.js"></script>
+  <script src="~/jsMarket/basket/index.js"></script>
 }
