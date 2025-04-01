@@ -1,278 +1,397 @@
-﻿@using Microsoft.AspNetCore.Localization
-@using Shift_System.Domain.Entities.Tables
-@using System.Globalization
+﻿@using Shift_System.Domain.Entities.Tables
 @using Shift_System_UI.Resources
+@using static Shift_System_UI.Controllers.HomeController
+@using Microsoft.AspNetCore.Localization
+@using System.Globalization
 @model IEnumerable<Product>
 
+
 @{
-	Layout = "~/Views/Shared/_Layout.cshtml";
-	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
+    var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
+    Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<!-- Breadcrumb Section Start -->
 <section class="breadcrumb-section pt-0">
-	<div class="container-fluid-lg">
-		<div class="row">
-			<div class="col-12">
-				<div class="breadcrumb-contain">
-					<h2> ÜRÜNLER </h2>
+    <div class="container-fluid-lg">
+        <div class="row">
+            <div class="col-12">
+                <div class="breadcrumb-contain">
+                    <h2> Ürünler </h2>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
-				</div>
-			</div>
-		</div>
-	</div>
+<section class="section-b-space shop-section">
+    <div class="container-fluid-lg">
+        <div class="row">
+            <div class="col-custom-3">
+                <div class="left-box wow fadeInUp">
+                    <div class="shop-left-sidebar">
+                        <div class="back-button">
+                            <h3><i class="fa-solid fa-arrow-left"></i> Back</h3>
+                        </div>
+
+                        <div class="filter-category">
+                            <div class="filter-title">
+                                <h2>Filters</h2>
+                                <a id="btnClearFilters" href="javascript:void(0)">  @SharedResource.GetString("clear", currentCulture.Name)  </a>
+                            </div>
+                            <ul>
+                                <li>
+                                    <a href="javascript:void(0)"> seçim </a>
+                                </li>
+
+                            </ul>
+                        </div>
+
+                        <div class="accordion custom-accordion" id="accordionExample">
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingOne">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                            data-bs-target="#collapseOne">
+                                        <span>@SharedResource.GetString("categories", currentCulture.Name)</span>
+                                    </button>
+                                </h2>
+                                <div id="collapseOne" class="accordion-collapse collapse show">
+                                    <div class="accordion-body">
+                                        <div class="form-floating theme-form-floating-2 search-box">
+                                            <input type="search" class="form-control" id="search" placeholder="Search ..">
+                                            <label for="search">Search</label>
+                                        </div>
+
+                                        <ul class="category-list custom-padding custom-height">
+                                            @foreach (var cat in ViewBag.CatList)
+                                            {
+                                                var isChecked = ViewBag.SelectedCategoryId != null && ViewBag.SelectedCategoryId == cat.Id;
+                                                string inputId = $"cat_{cat.Id}";
+                                                <li>
+                                                    <div class="form-check ps-0 m-0 category-list-box">
+                                                        <input class="checkbox_animated" type="checkbox" name="categoryIds" value="@cat.Id"
+                                                               id="cat_@cat.Id" @(isChecked ? "checked" : "") />
+                                                        <label class="form-check-label" for="@inputId">
+                                                            <span class="name">@cat.Name</span>
+                                                            <span class="number">(15)</span> <!-- Ürün sayısı burada dinamik yapılabilir -->
+                                                        </label>
+                                                    </div>
+                                                </li>
+                                            }
+                                        </ul>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingTwo">
+                                    <button class="accordion-button collapsed" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                                        <span>   @SharedResource.GetString("brands", currentCulture.Name) </span>
+                                    </button>
+                                </h2>
+                                <div id="collapseTwo" class="accordion-collapse collapse show">
+                                    <div class="accordion-body">
+                                        <ul class="category-list custom-padding">
+
+                                            @foreach (var brand in ViewBag.BrandList)
+                                            {
+                                                <li>
+                                                    <div class="form-check ps-0 m-0 category-list-box">
+                                                        <input class="checkbox_animated" type="checkbox" value="@brand.Id" id="brand_@brand.Id">
+                                                        <label class="form-check-label" for="veget">
+                                                            <span class="name">@brand.Name</span>
+                                                            <span class="number">(08)</span>
+                                                        </label>
+                                                    </div>
+                                                </li>
+                                            }
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingThree">
+                                    <button class="accordion-button collapsed" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                                        <span>Price</span>
+                                    </button>
+                                </h2>
+                                <div id="collapseThree" class="accordion-collapse collapse show">
+                                    <div class="accordion-body">
+                                        <div class="range-slider">
+                                            <input type="text" class="js-range-slider" value="">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingSix">
+                                    <button class="accordion-button collapsed" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#collapseSix">
+                                        <span>Rating</span>
+                                    </button>
+                                </h2>
+                                <div id="collapseSix" class="accordion-collapse collapse show">
+                                    <div class="accordion-body">
+                                        <ul class="category-list custom-padding">
+                                            <li>
+                                                <div class="form-check ps-0 m-0 category-list-box">
+                                                    <input class="checkbox_animated" type="checkbox">
+                                                    <div class="form-check-label">
+                                                        <ul class="rating">
+                                                            <li>
+                                                                <i data-feather="star" class="fill"></i>
+                                                            </li>
+                                                            <li>
+                                                                <i data-feather="star" class="fill"></i>
+                                                            </li>
+                                                            <li>
+                                                                <i data-feather="star"></i>
+                                                            </li>
+                                                            <li>
+                                                                <i data-feather="star" class="fill"></i>
+                                                            </li>
+                                                            <li>
+                                                                <i data-feather="star" class="fill"></i>
+                                                            </li>
+                                                        </ul>
+                                                        <span class="text-content"> (5 Star) </span>
+                                                    </div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingFour">
+                                    <button class="accordion-button collapsed" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#collapseFour">
+                                        <span>@SharedResource.GetString("sizes", currentCulture.Name)</span>
+                                    </button>
+                                </h2>
+                                <div id="collapseFour" class="accordion-collapse collapse show">
+                                    <div class="accordion-body">
+                                        <ul class="category-list custom-padding">
+                                            @foreach (var size in Model.SelectMany(p => p.ProductVariants).Select(v => v.Size).Distinct())
+                                            {
+                                                <li>
+                                                    <div class="form-check ps-0 m-0 category-list-box">
+                                                        <input class="checkbox_animated" value="@size" type="checkbox" id="size_@size">
+                                                        <label class="form-check-label" for="flexCheckDefault">
+                                                            <span class="name"> @size </span>
+                                                            <span class="number">(06)</span>
+                                                        </label>
+                                                    </div>
+                                                </li>
+                                            }
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingFive">
+                                    <button class="accordion-button collapsed" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#collapseFive">
+                                        <span>  @SharedResource.GetString("colors", currentCulture.Name) </span>
+                                    </button>
+                                </h2>
+                                <div id="collapseFive" class="accordion-collapse collapse show">
+                                    <div class="accordion-body">
+                                        <ul class="category-list custom-padding custom-height">
+                                            @foreach (var color in Model.SelectMany(p => p.ProductVariants).Select(v => v.Color).Distinct())
+                                            {
+                                                <li>
+                                                    <div class="form-check ps-0 m-0 category-list-box">
+                                                        <input value="@color" class="checkbox_animated" type="checkbox" id="color_@color">
+                                                        <label class="form-check-label" for="flexCheckDefault5">
+                                                            <span class="name"> @color </span>
+                                                            <span class="number">(05)</span>
+                                                        </label>
+                                                    </div>
+                                                </li>
+                                            }
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="col-custom-">
+                <div class="banner-contain-2 hover-effect">
+                    <img src="~/fastkarttheme/assets/images/shop/1.jpg" class="bg-img rounded-3 blur-up lazyload" alt="">
+                    <div class="banner-detail p-center-right position-relative shop-banner ms-auto banner-small">
+                        <div>
+                            <h2>Healthy, nutritious & Tasty Fruits & Veggies</h2>
+                            <h3>Save upto 50%</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="show-button">
+                    <div class="filter-button-group">
+                        <div class="filter-button d-inline-block d-lg-none">
+                            <a><i class="fa-solid fa-filter"></i> Filter Menu</a>
+                        </div>
+                    </div>
+
+                    <div class="top-filter-menu">
+                        <div class="category-dropdown">
+                            <h5 class="text-content">Sort By :</h5>
+                            <div class="dropdown">
+                                <button class="dropdown-toggle" type="button" id="dropdownMenuButton1"
+                                        data-bs-toggle="dropdown">
+                                    <span>Most Popular</span> <i class="fa-solid fa-angle-down"></i>
+                                </button>
+                                <ul class="dropdown-menu">
+
+                                    <li>
+                                        <a class="dropdown-item" id="pop" href="javascript:void(0)">Popularity</a>
+                                    </li>
+
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="grid-option d-none d-md-block">
+                            <ul>
+                                <li class="three-grid">
+                                    <a href="javascript:void(0)">
+                                        <img src="https://themes.pixelstrap.com/fastkart/assets/svg/grid-3.svg" class="blur-up lazyload" alt="">
+                                    </a>
+                                </li>
+                                <li class="grid-btn d-xxl-inline-block d-none active">
+                                    <a href="javascript:void(0)">
+                                        <img src="https://themes.pixelstrap.com/fastkart/assets/svg/grid-4.svg"
+                                             class="blur-up lazyload d-lg-inline-block d-none" alt="">
+                                        <img src="https://themes.pixelstrap.com/fastkart/assets/svg/grid.svg"
+                                             class="blur-up lazyload img-fluid d-lg-none d-inline-block" alt="">
+                                    </a>
+                                </li>
+                                <li class="list-btn">
+                                    <a href="javascript:void(0)">
+                                        <img src="https://themes.pixelstrap.com/fastkart/assets/svg/list.svg" class="blur-up lazyload" alt="">
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="productContainer" class="row g-sm-4 g-3 row-cols-xxl-4 row-cols-xl-3 row-cols-lg-2 row-cols-md-3 row-cols-2 product-list-section">
+
+                    @* İlk yüklenen ürünler burada görünecek *@
+                    @if (ViewBag.SearchTerm != null)
+                    {
+                        <center>
+                            <b>
+                                <p style="font-size:large">
+                                    @ViewBag.SearchTerm
+                                    @SharedResource.GetString("productsresults", currentCulture.Name)
+                                </p>
+                            </b>
+                        </center>
+                        <br />
+                        <br />
+                        <br />
+                        <br />
+                    }
+
+                    @foreach (var item in Model)
+                    {
+                        @Html.Partial("_ProductListPartial", new List<Product> { item })
+                    }
+
+                </div>
+
+                <br />
+                <nav class="custom-pagination">
+                    <div class="pagination justify-content-center">
+                        <!-- Daha Fazla Yükle Butonu -->
+                        <div class="text-center mt-30">
+                            <button id="btnLoadMore" style="color:white" class="btn theme-bg-color ms-3 fire-button">   @SharedResource.GetString("showmoreproducts", currentCulture.Name) </button>
+                        </div>
+                    </div>
+                </nav>
+
+        </div>
+    </div>
+    </div>
 </section>
 
 
-<div class="row">
-	<!-- Filtreler -->
-	<div class="col-lg-2 order-lg-first border-end">
-		<div class="sidebar-left">
-			<div class="box-filters-sidebar">
-				<div class="row">
-
-					<!-- Kategori Filtresi -->
-					<div class="col-lg-12 col-md-6">
-						@* <h7 class="font-3xl-bold mt-5">  @SharedResource.GetString("filter", currentCulture.Name) </h7> *@
-						<div class="block-filter">
-							<h6 class="item-collapse"> @SharedResource.GetString("categories", currentCulture.Name) </h6>
-							<div class="box-collapse">
-								<ul class="list-filter-checkbox">
-									@foreach (var cat in ViewBag.CatList)
-									{
-										bool isCategoryChecked = (ViewBag.SelectedCategoryId != null && ViewBag.SelectedCategoryId == cat.Id);
-										<li>
-											<label class="cb-container">
-												<input type="checkbox" class="filter-category" value="@cat.Id" @(isCategoryChecked ? "checked" : "")>
-												<span class="text-small"> @cat.Name </span>
-												<span class="checkmark"></span>
-											</label>
-										</li>
-									}
-								</ul>
-							</div>
-						</div>
-					</div>
-
-
-
-					<div class="col-lg-12 col-md-6">
-						<div class="block-filter">
-							<h6 class="title-filter">@SharedResource.GetString("price", currentCulture.Name)</h6>
-							<div class="box-collapse">
-								<div class="box-slider-range mt-20 mb-25">
-									<div class="row mb-20">
-										<div class="col-sm-12">
-											<div id="slider-range"></div>
-										</div>
-									</div>
-									<div class="row">
-										<div class="col-lg-12">
-											<label class="lb-slider font-sm neutral-500 mr-5"> Price Range: </label><span class="min-value-money font-sm neutral-900"></span>
-											<label class="lb-slider font-sm neutral-900"></label>-<span class="max-value-money font-sm neutral-900"></span>
-										</div>
-										<div class="col-lg-12">
-											<input class="form-control min-value" type="hidden" name="min-value" value="">
-											<input class="form-control max-value" type="hidden" name="max-value" value="">
-										</div>
-									</div>
-								</div>
-								<ul class="list-filter-checkbox">
-
-									<li>
-										<label class="cb-container">
-											<input type="checkbox"><span class="text-small"> $100 - $200 </span><span class="checkmark"></span>
-										</label><span class="number-item"> 12 </span>
-									</li>
-									<li>
-										<label class="cb-container">
-											<input type="checkbox"><span class="text-small"> $200 - $400 </span><span class="checkmark"></span>
-										</label><span class="number-item"> 24  </span>
-									</li>
-
-								</ul>
-							</div>
-						</div>
-					</div>
-
-
-					<!-- Marka -->
-					<div class="col-lg-12 col-md-6">
-						<div class="block-filter">
-							<h6 class="item-collapse"> @SharedResource.GetString("brands", currentCulture.Name) </h6>
-							<div class="box-collapse">
-								<ul class="list-filter-checkbox d-flex flex-wrap gap-2">
-									<!-- YAN YANA OLSUN -->
-									@foreach (var brand in ViewBag.BrandList)
-									{
-										<li style="list-style: none;">
-											<label class="cb-container">
-												<input type="checkbox" class="filter-brand" value="@brand.Id">
-												<span class="text-small">@brand.Name</span>
-												<span class="checkmark"></span>
-											</label>
-										</li>
-									}
-								</ul>
-							</div>
-						</div>
-					</div>
-
-					<!-- Beden -->
-					<div class="col-lg-12 col-md-6">
-						<div class="block-filter">
-							<h6 class="item-collapse"> @SharedResource.GetString("sizes", currentCulture.Name) </h6>
-							<div class="box-collapse">
-								<ul class="list-filter-checkbox d-flex flex-wrap gap-2">
-									<!-- Zaten YAN YANA -->
-									@foreach (var size in Model.SelectMany(p => p.ProductVariants).Select(v => v.Size).Distinct())
-									{
-										<li style="list-style: none;">
-											<label class="cb-container">
-												<input type="checkbox" class="filter-size" value="@size">
-												<span class="text-small">@size</span>
-												<span class="checkmark"></span>
-											</label>
-										</li>
-									}
-								</ul>
-							</div>
-						</div>
-					</div>
-
-					<!-- Renk -->
-					<div class="col-lg-12 col-md-6">
-						<div class="block-filter">
-							<h6 class="item-collapse"> @SharedResource.GetString("colors", currentCulture.Name) </h6>
-							<div class="box-collapse">
-								<ul class="list-filter-checkbox d-flex flex-wrap gap-2">
-									<!-- YAN YANA OLSUN -->
-									@foreach (var color in Model.SelectMany(p => p.ProductVariants).Select(v => v.Color).Distinct())
-									{
-										<li style="list-style: none;">
-											<label class="cb-container">
-												<input type="checkbox" class="filter-color" value="@color">
-												<span class="text-small">@color</span>
-												<span class="checkmark"></span>
-											</label>
-										</li>
-									}
-								</ul>
-							</div>
-						</div>
-					</div>
-
-
-					<hr />
-					<div class="mt-10 text-center">
-						<button id="btnClearFilters" class="btn btn-neutral-200-sm-sq"> @SharedResource.GetString("clear", currentCulture.Name) </button>
-						@* <button id="btnApplyFilters" class="btn btn-brand-1-sm-sq mr-15">Uygula</button> *@
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-
-	<!-- Ürün Listesi -->
-	<div class="col-lg-10 order-lg-last">
-		<div class="row" id="productContainer">
-			@* İlk yüklenen ürünler burada görünecek *@
-			@if (ViewBag.SearchTerm != null)
-			{
-				<center>
-					<b>
-						<p style="font-size:large">
-							@ViewBag.SearchTerm
-							@SharedResource.GetString("productsresults", currentCulture.Name)
-						</p>
-					</b>
-				</center>
-				<br />
-				<br />
-				<br />
-				<br />
-			}
-
-			@foreach (var item in Model)
-			{
-				@Html.Partial("_ProductListPartial", new List<Product> { item })
-			}
-
-		</div>
-
-		<!-- Daha Fazla Yükle Butonu -->
-		<div class="text-center mt-30">
-			<button id="btnLoadMore" class="btn btn-brand-1-sm-sq mr-15">  @SharedResource.GetString("showmoreproducts", currentCulture.Name) </button>
-		</div>
-	</div>
-</div>
-
 @section Scripts {
-	<script src="~/jsmarket/products/index.js"></script>
-	<script type="text/javascript">
+    <script src="~/jsmarket/products/index.js"></script>
+    <script type="text/javascript">
 
-				$(function () {
-				var skip = @Model.Count();
-				var take = 50;
-				var selectedCategoryId = '@(ViewBag.SelectedCategoryId ?? "")';
-				var selectedSubCategoryId = '@(ViewBag.SelectedSubCategoryId ?? "")';
+        $(function () {
+            var skip = @Model.Count();
+            var take = 3;
+            var selectedCategoryId = '@(ViewBag.SelectedCategoryId ?? "")';
+            var selectedSubCategoryId = '@(ViewBag.SelectedSubCategoryId ?? "")';
 
-				if (selectedCategoryId) {
-						$(".filter-category[value='" + selectedCategoryId + "']").prop("checked", true);
-				}
+            if (selectedCategoryId) {
+                $("#cat_" + selectedCategoryId).prop("checked", true);
+            }
 
-				if (selectedSubCategoryId) {
-						$(".filter-category[value='" + selectedSubCategoryId + "']").prop("checked", true);
-				}
+            if (selectedSubCategoryId) {
+                $("#subcat_" + selectedSubCategoryId).prop("checked", true);
+            }
 
-				$(".filter-size, .filter-color, .filter-category, .filter-brand").on("change", function () {
-						skip = 0;
-						$("#productContainer").empty();
-						loadProducts(true);
-				});
+            $("input[id^='size_'], input[id^='color_'], input[id^='cat_'], input[id^='brand_']").on("change", function () {
+                skip = 0;
+                $("#productContainer").empty();
+                loadProducts(true);
+            });
 
-				$("#btnLoadMore").on("click", function () {
-						loadProducts(false);
-				});
+            $("#btnLoadMore").on("click", function () {
+                loadProducts(false);
+            });
 
-				function loadProducts(resetFilters) {
-						var sizes = $(".filter-size:checked").map(function () { return $(this).val(); }).get();
-						var colors = $(".filter-color:checked").map(function () { return $(this).val(); }).get();
-						var categories = $(".filter-category:checked").map(function () { return $(this).val(); }).get();
-						var brands = $(".filter-brand:checked").map(function () { return $(this).val(); }).get();
+            function loadProducts(resetFilters) {
+                var sizes = $("input[id^='size_']:checked").map(function () { return $(this).val(); }).get();
+                var colors = $("input[id^='color_']:checked").map(function () { return $(this).val(); }).get();
+                var categories = $("input[id^='cat_']:checked").map(function () { return $(this).val(); }).get();
+                var brands = $("input[id^='brand_']:checked").map(function () { return $(this).val(); }).get();
 
-						$.ajax({
-								url: '@Url.Action("FilterProducts", "Products")',
-								type: "GET",
-								traditional: true,
-								data: {
-										sizes: sizes,
-										colors: colors,
-										categoryIds: categories,
-										brandIds: brands,
-										skip: skip,
-										take: take
-								},
-								success: function (response) {
-										$("#productContainer").append(response);
-										skip += take;
-								},
-								error: function (xhr, status, error) {
-										console.error(error);
-								}
-						});
-				}
+                $.ajax({
+                    url: '@Url.Action("FilterProducts", "Products")',
+                    type: "GET",
+                    traditional: true,
+                    data: {
+                        sizes: sizes,
+                        colors: colors,
+                        categoryIds: categories,
+                        brandIds: brands,
+                        skip: skip,
+                        take: take
+                    },
+                    success: function (response) {
+                        $("#productContainer").append(response);
+                        skip += take;
+                    },
+                    error: function (xhr, status, error) {
+                        console.error(error);
+                    }
+                });
+            }
 
-				$("#btnClearFilters").on("click", function () {
-						$("input[type='checkbox']").prop("checked", false);
-						skip = 0;
-						$("#productContainer").empty();
-						window.location.href = "/Products/"; // Sayfayı sıfırla
-				});
-		});
+            $("#btnClearFilters").on("click", function () {
+                $("input[type='checkbox']").prop("checked", false);
+                skip = 0;
+                $("#productContainer").empty();
+                window.location.href = "/Products/";
+            });
+        });
 
-	</script>
+    </script>
 }
-
-
-
