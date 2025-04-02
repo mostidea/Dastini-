@@ -5,103 +5,96 @@
 @model IEnumerable<Product>
 
 @{
-    var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
+	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
 }
 
 @foreach (var item in Model)
 {
-    var mainImage = item.ProductImages.FirstOrDefault(x => x.Showcase == true);
-    var hoverImage = item.ProductImages.FirstOrDefault(x => x.Showcase == false) ?? mainImage;
-    var firstVariant = item.ProductVariants.OrderBy(x => x.Price).FirstOrDefault(); // İlk varyantı bul
-    var priceProduct = firstVariant?.Price ?? 0; // Eğer fiyat yoksa 0 göster
+	var mainImage = item.ProductImages.FirstOrDefault(x => x.Showcase == true);
+	var hoverImage = item.ProductImages.FirstOrDefault(x => x.Showcase == false) ?? mainImage;
+	var firstVariant = item.ProductVariants.OrderBy(x => x.Price).FirstOrDefault(); // İlk varyantı bul
+	var priceProduct = firstVariant?.Price ?? 0; // Eğer fiyat yoksa 0 göster
 
-    <div>
-        <div class="product-box-3 h-100 wow fadeInUp">
-            <div class="product-header">
-                <div class="product-image">
-                    <a href="/Products/Detail?productId=@item.Id">
-                        <img src="/uploads/productimages/@mainImage.ImageUrl" class="img-fluid blur-up lazyload" alt="">
-                    </a>
+	<div>
+		<div class="product-box-3 h-100 wow fadeInUp">
+			<div class="product-header">
+				<div class="product-image">
+					<a href="/Products/Detail?productId=@item.Id">
+						<img src="/uploads/productimages/@mainImage.ImageUrl" class="img-fluid blur-up lazyload" alt="">
+					</a>
 
-                    <ul class="product-option">
-                        <li data-bs-toggle="tooltip" data-bs-placement="top" title="View">
-                            <a href="javascript:void(0)" data-bs-toggle="modal"
-                               data-bs-target="#view">
-                                <i data-feather="eye"></i>
-                            </a>
-                        </li>
+					<ul class="product-option">
+						<li data-bs-toggle="tooltip" data-bs-placement="top" title="View">
+							<a href="javascript:void(0)" data-bs-toggle="modal"
+								 data-bs-target="#view">
+								<i data-feather="eye"></i>
+							</a>
+						</li>
 
-                        <li data-bs-toggle="tooltip" data-bs-placement="top" title="Compare">
-                            <a href="compare.html">
-                                <i data-feather="refresh-cw"></i>
-                            </a>
-                        </li>
+						<li data-bs-toggle="tooltip" data-bs-placement="top" title="Compare">
+							<a>
+								<i data-feather="refresh-cw"></i>
+							</a>
+						</li>
 
-                        <li data-bs-toggle="tooltip" data-bs-placement="top" title="Wishlist">
-                            <a href="wishlist.html" class="notifi-wishlist">
-                                <i data-feather="heart"></i>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-            <div class="product-footer">
-                <div class="product-detail">
-                    <span class="span-name">Vegetable</span>
-                    <a href="/Products/Detail?productId=@item.Id">
-                        <h5 class="name"> @item.Name   </h5>
-                    </a>
-                    <p class="text-content mt-1 mb-2 product-content">
-                        @item.Description
-                    </p>
-                    <div class="product-rating mt-2">
-                        <ul class="rating">
-                            <li>
-                                <i data-feather="star" class="fill"></i>
-                            </li>
-                            <li>
-                                <i data-feather="star" class="fill"></i>
-                            </li>
-                            <li>
-                                <i data-feather="star" class="fill"></i>
-                            </li>
-                            <li>
-                                <i data-feather="star" class="fill"></i>
-                            </li>
-                            <li>
-                                <i data-feather="star"></i>
-                            </li>
-                        </ul>
-                        <span>(4.0)</span>
-                    </div>
-                    <h6 class="unit">250 ml</h6>
-                    <h5 class="price">
-                        <span class="theme-color"> ₺@priceProduct.ToString("N2") </span> <del>$15.15</del>
-                    </h5>
-                    <div class="add-to-cart-box bg-white">
-                        <button class="btn btn-add-cart addcart-button">
-                            Add
-                            <span class="add-icon bg-light-gray">
-                                <i class="fa-solid fa-plus"></i>
-                            </span>
-                        </button>
-                        <div class="cart_qty qty-box">
-                            <div class="input-group bg-white">
-                                <button type="button" class="qty-left-minus bg-gray"
-                                        data-type="minus" data-field="">
-                                    <i class="fa fa-minus"></i>
-                                </button>
-                                <input class="form-control input-number qty-input" type="text"
-                                       name="quantity" value="0">
-                                <button type="button" class="qty-right-plus bg-gray"
-                                        data-type="plus" data-field="">
-                                    <i class="fa fa-plus"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+						<li data-bs-toggle="tooltip" data-bs-placement="top" title="Wishlist">
+							<a href="#">
+								@* class="notifi-wishlist" *@ 
+												<i data-feather="heart"></i>
+							</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="product-footer">
+				<div class="product-detail">
+					<span class="span-name">Vegetable</span>
+					<a href="/Products/Detail?productId=@item.Id">
+						<h5 class="name"> @item.Name   </h5>
+					</a>
+					<p class="text-content mt-1 mb-2 product-content">
+						@item.Description
+					</p>
+					<div class="product-rating mt-2">
+						<ul class="rating">
+							<li>
+								<i data-feather="star" class="fill"></i>
+							</li>
+							<li>
+								<i data-feather="star"></i>
+							</li>
+						</ul>
+						<span> Puan Ort.   </span>
+					</div>
+					<h6 class="unit"> Alt Bilgi </h6>
+					<h5 class="price">
+						<span class="theme-color"> ₺@priceProduct.ToString("N2") </span> <del>$15.15</del>
+					</h5>
+					<div class="add-to-cart-box bg-white">
+						<button class="btn btn-add-cart addcart-button">
+							Sepete Ekle
+							<span class="add-icon bg-light-gray">
+								<i class="fa-solid fa-plus"></i>
+							</span>
+						</button>
+						<div class="cart_qty qty-box">
+							<div class="input-group bg-white">
+								<button type="button" class="qty-left-minus bg-gray"
+												data-type="minus" data-field="">
+									<i class="fa fa-minus"></i>
+								</button>
+								<input class="form-control input-number qty-input" type="text"
+											 name="quantity" value="0">
+								<button type="button" class="qty-right-plus bg-gray"
+												data-type="plus" data-field="">
+									<i class="fa fa-plus"></i>
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
 }

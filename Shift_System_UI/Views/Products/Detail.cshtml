@@ -5,379 +5,623 @@
 @model ProductDetailViewModel
 
 @{
-    Layout = "~/Views/Shared/_Layout.cshtml";
-    var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
+	Layout = "~/Views/Shared/_Layout.cshtml";
+	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
 }
 
 <!-- Product Left Sidebar Start -->
 <section class="product-section">
-    <div class="container-fluid-lg">
-        <div class="row">
-            <div class="col-xxl-9 col-xl-8 col-lg-7 wow fadeInUp">
-                <div class="row g-4">
-                    <div class="col-xl-6 wow fadeInUp">
-                        <div class="product-left-box">
-                            <div class="row g-sm-4 g-2">
-                                <div class="col-12">
-                                    <div class="product-main no-arrow">
+	<div class="container-fluid-lg">
+		<div class="row">
+			<div class="col-xxl-9 col-xl-8 col-lg-7 wow fadeInUp">
+				<div class="row g-4">
+					<div class="col-xl-6 wow fadeInUp">
+						<div class="product-left-box">
+							<div class="row g-2">
+								<div class="col-xxl-10 col-lg-12 col-md-10 order-xxl-2 order-lg-1 order-md-2">
+									<div class="product-main-2 no-arrow">
+										@foreach (var image in Model.Images)
+										{
+											<div>
+												<div class="slider-image">
+													<img src="/uploads/productimages/@image" data-zoom-image="/uploads/productimages/@image" class="img-fluid image_zoom_cls-5 blur-up lazyload" alt="">
+												</div>
+											</div>
+										}
+									</div>
+								</div>
 
-                                        @foreach (var image in Model.Images)
-                                        {
-                                            <div>
-                                                <div class="slider-image">
-                                                    <img src="/uploads/productimages/@image" data-zoom-image="/uploads/productimages/@image" class="img-fluid image_zoom_cls-5 blur-up lazyload" alt="">
-                                                </div>
-                                            </div>
-                                        }
+								<div class="col-xxl-2 col-lg-12 col-md-2 order-xxl-1 order-lg-2 order-md-1">
+									<div class="left-slider-image-2 left-slider no-arrow slick-top">
+										@foreach (var image in Model.Images)
+										{
+											<div>
+												<div class="slider-image">
+													<img src="/uploads/productimages/@image" data-zoom-image="/uploads/productimages/@image" class="img-fluid image_zoom_cls-5 blur-up lazyload" alt="">
+												</div>
+											</div>
+										}
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
 
-                                    </div>
-                                </div>
+					<div class="col-xl-6 wow fadeInUp" data-wow-delay="0.1s">
+						<div class="right-box-contain">
+							<h6 class="offer-top">30% Off</h6>
+							<h3 class="name"> @Model.Name </h3>
+							<div class="price-rating">
+								<h3 class="theme-color price">
+									@(Model.Variants.Any() ? Model.Variants.First().Price.ToString("C") : "Fiyat Bilgisi Yok")
+									<del class="text-content">$58.46</del> <span class="offer theme-color">(8% off)</span>
+								</h3>
+								<div class="product-rating custom-rate">
+									<ul class="rating">
+										<li>
+											<i data-feather="star" class="fill"></i>
+										</li>
+										<li>
+											<i data-feather="star" class="fill"></i>
+										</li>
+										<li>
+											<i data-feather="star" class="fill"></i>
+										</li>
+										<li>
+											<i data-feather="star" class="fill"></i>
+										</li>
+										<li>
+											<i data-feather="star"></i>
+										</li>
+									</ul>
+									<span class="review">23 Customer Review</span>
+								</div>
+							</div>
 
-                                <div class="col-12">
-                                    <div class="left-slider-image left-slider no-arrow slick-top">
+							<div class="product-contain">
+								<p class="w-100">
+									@Model.Description
+								</p>
+							</div>
 
-                                        @foreach (var image in Model.Images)
-                                        {
-                                            <div>
-                                                <div class="sidebar-image">
-                                                    <img src="/uploads/productimages/@image" class="img-fluid blur-up lazyload" alt="">
-                                                </div>
-                                            </div>
-                                        }
+							<div class="product-package">
+								<div class="product-title">
+									<h4> Renk & Beden Seçenekleri </h4>
+								</div>
 
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+								<ul class="select-package">
+									@foreach (var variant in Model.Variants)
+									{
+										<li>
+											<a href="javascript:void(0)" class="variant-option"
+												 data-id="@variant.Id" data-size="@variant.Size"
+												 data-color="@variant.Color" data-code="@variant.Code"
+												 data-stock="@variant.Stock" data-price="@variant.Price">
+												@variant.Color / @variant.Size
+											</a>
+										</li>
+									}
+								</ul>
 
-                    <div class="col-xl-6 wow fadeInUp">
-                        <div class="right-box-contain">
-                            <h6 class="offer-top">30% Off</h6>
-                            <h2 class="name"> @Model.Name </h2>
-                            <div class="price-rating">
-                                <h3 class="theme-color price">
-                                    @(Model.Variants.Any() ? Model.Variants.First().Price.ToString("C") : "Fiyat Bilgisi Yok")
-                                    <del class="text-content">$58.46</del> <span class="offer theme-color">(8% off)</span>
-                                </h3>
-                                <div class="product-rating custom-rate">
-                                    <ul class="rating">
-                                        <li>
-                                            <i data-feather="star" class="fill"></i>
-                                        </li>
-                                        <li>
-                                            <i data-feather="star" class="fill"></i>
-                                        </li>
-                                        <li>
-                                            <i data-feather="star" class="fill"></i>
-                                        </li>
-                                        <li>
-                                            <i data-feather="star" class="fill"></i>
-                                        </li>
-                                        <li>
-                                            <i data-feather="star"></i>
-                                        </li>
-                                    </ul>
-                                    <span class="review">23 Customer Review</span>
-                                </div>
-                            </div>
+							</div>
 
-                            <div class="product-contain">
-                                <p class="w-100">
-                                    @Model.Description
-                                </p>
-                            </div>
+							<br />
+							<div class="dynamic-checkout">
+								<button class="bg-theme btn btn-md">
+									Şimdi Al
+								</button>
+								<button id="btnCartAddDetail" class="border-theme-color btn btn-md scroll-button" type="submit">
+									<i class="ri-shopping-cart-line me-1"></i> @SharedResource.GetString("addtocart", currentCulture.Name)
+								</button>
+							</div>
 
-                            <div class="product-package">
-                                <div class="product-title">
-                                    <h4> Renk & Beden Seçenekleri </h4>
-                                </div>
+							<div class="buy-box">
+								<a href="#" id="btnFavouriteDetail"> <i data-feather="heart"></i> <span>  @SharedResource.GetString("addtofavourites", currentCulture.Name)  </span> </a>
+								<a href="#">
+									<i data-feather="shuffle"></i>
+									<span> Karşılaştırma </span>
+								</a>
+							</div>
 
-                                <ul class="select-package">
-                                    @foreach (var variant in Model.Variants)
-                                    {
-                                        <li>
-                                            <a href="javascript:void(0)" class="variant-option"
-                                               data-id="@variant.Id" data-size="@variant.Size"
-                                               data-color="@variant.Color" data-code="@variant.Code"
-                                               data-stock="@variant.Stock" data-price="@variant.Price">
-                                                @variant.Color / @variant.Size
-                                            </a>
-                                        </li>
-                                    }
-                                </ul>
+							<div class="pickup-box">
+								<div class="product-title">
+									<h4>Store Information</h4>
+								</div>
 
-                            </div>
+								<div class="pickup-detail">
+									<h4 class="text-content w-100">
+										I would like the people that buy my clothes to
+										understand that for me it's one small piece of art. I love the 2000s because
+										everyone started to love haute couture. The only way to do something in
+										depth is to work hard.
+									</h4>
+								</div>
 
-                            <br />
-                            <br />
-                            <div class="dynamic-checkout">
-                                <button class="bg-theme btn btn-md">
-                                    <div> Şimdi Al </div>
-                                </button>
-                                <button id="btnCartAddDetail" class="border-theme-color btn btn-md scroll-button" type="submit">
-                                    <div><i class="ri-shopping-cart-line me-1"></i>@SharedResource.GetString("addtocart", currentCulture.Name)</div>
-                                </button>
-                            </div>
+								<div class="product-info">
+									<ul class="product-info-list product-info-list-2">
+										<li>Type : <a href="javascript:void(0)">Long Sleeve</a></li>
+										<li>MFG : <a href="javascript:void(0)">Jun 4, 2022</a></li>
+										<li>Stock : <a href="javascript:void(0)">5 Items Left</a></li>
+									</ul>
+								</div>
+							</div>
 
-                            <div class="buy-box">
-                                <a href="#" id="btnFavouriteDetail"> <i data-feather="heart"></i> <span>  @SharedResource.GetString("addtofavourites", currentCulture.Name)  </span> </a>
-                                <a href="#">
-                                    <i data-feather="shuffle"></i>
-                                    <span> Karşılaştırma </span>
-                                </a>
-                            </div>
+							<div class="payment-option">
+								<div class="product-title">
+									<h4>Guaranteed Safe Checkout</h4>
+								</div>
+								<ul>
+									<li>
+										<a href="javascript:void(0)">
+											<img src="https://themes.pixelstrap.com/fastkart/assets/images/product/payment/1.svg"
+													 class="blur-up lazyload" alt="">
+										</a>
+									</li>
+									<li>
+										<a href="javascript:void(0)">
+											<img src="https://themes.pixelstrap.com/fastkart/assets/images/product/payment/2.svg"
+													 class="blur-up lazyload" alt="">
+										</a>
+									</li>
+									<li>
+										<a href="javascript:void(0)">
+											<img src="https://themes.pixelstrap.com/fastkart/assets/images/product/payment/3.svg"
+													 class="blur-up lazyload" alt="">
+										</a>
+									</li>
+									<li>
+										<a href="javascript:void(0)">
+											<img src="https://themes.pixelstrap.com/fastkart/assets/images/product/payment/4.svg"
+													 class="blur-up lazyload" alt="">
+										</a>
+									</li>
+									<li>
+										<a href="javascript:void(0)">
+											<img src="https://themes.pixelstrap.com/fastkart/assets/images/product/payment/5.svg"
+													 class="blur-up lazyload" alt="">
+										</a>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
 
-                            <div class="pickup-box">
-                                <div class="product-title">
-                                    <h4>Store Information</h4>
-                                </div>
+					<div class="col-12">
+						<div class="product-section-box">
+							<ul class="nav nav-tabs custom-nav" id="myTab" role="tablist">
+								<li class="nav-item" role="presentation">
+									<button class="nav-link active" id="description-tab" data-bs-toggle="tab"
+													data-bs-target="#description" type="button" role="tab">
+										Açıklama
+									</button>
+								</li>
 
-                                <div class="pickup-detail">
-                                    <h4 class="text-content w-100">
-                                        I would like the people that buy my clothes to
-                                        understand that for me it's one small piece of art. I love the 2000s because
-                                        everyone started to love haute couture. The only way to do something in
-                                        depth is to work hard.
-                                    </h4>
-                                </div>
+								<li class="nav-item" role="presentation">
+									<button class="nav-link" id="info-tab" data-bs-toggle="tab"
+													data-bs-target="#info" type="button" role="tab">
+										Additional info
+									</button>
+								</li>
 
-                                <div class="product-info">
-                                    <ul class="product-info-list product-info-list-2">
-                                        <li>Type : <a href="javascript:void(0)">Long Sleeve</a></li>
-                                        <li>MFG : <a href="javascript:void(0)">Jun 4, 2022</a></li>
-                                        <li>Stock : <a href="javascript:void(0)">5 Items Left</a></li>
-                                    </ul>
-                                </div>
-                            </div>
+								<li class="nav-item" role="presentation">
+									<button class="nav-link" id="care-tab" data-bs-toggle="tab"
+													data-bs-target="#care" type="button" role="tab">
+										Care
+										Instructions
+									</button>
+								</li>
 
-                            <div class="payment-option">
-                                <div class="product-title">
-                                    <h4>Guaranteed Safe Checkout</h4>
-                                </div>
-                                <ul>
-                                    <li>
-                                        <a href="javascript:void(0)">
-                                            <img src="https://themes.pixelstrap.com/fastkart/assets/images/product/payment/1.svg"
-                                                 class="blur-up lazyload" alt="">
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="javascript:void(0)">
-                                            <img src="https://themes.pixelstrap.com/fastkart/assets/images/product/payment/2.svg"
-                                                 class="blur-up lazyload" alt="">
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="javascript:void(0)">
-                                            <img src="https://themes.pixelstrap.com/fastkart/assets/images/product/payment/3.svg"
-                                                 class="blur-up lazyload" alt="">
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="javascript:void(0)">
-                                            <img src="https://themes.pixelstrap.com/fastkart/assets/images/product/payment/4.svg"
-                                                 class="blur-up lazyload" alt="">
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="javascript:void(0)">
-                                            <img src="https://themes.pixelstrap.com/fastkart/assets/images/product/payment/5.svg"
-                                                 class="blur-up lazyload" alt="">
-                                        </a>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+								<li class="nav-item" role="presentation">
+									<button class="nav-link" id="review-tab" data-bs-toggle="tab"
+													data-bs-target="#review" type="button" role="tab">
+										Yorumlar
+									</button>
+								</li>
+							</ul>
 
-            <div class="col-xxl-3 col-xl-4 col-lg-5 d-none d-lg-block wow fadeInUp">
-                <div class="right-sidebar-box">
-                    <div class="vendor-box">
-                        <div class="vendor-contain">
-                            <div class="vendor-image">
-                                <img src="../assets/images/product/vendor.png" class="blur-up lazyload" alt="">
-                            </div>
+							<div class="tab-content custom-tab" id="myTabContent">
+								<div class="tab-pane fade show active" id="description" role="tabpanel">
+									<div class="product-description">
 
-                            <div class="vendor-name">
-                                <h5 class="fw-500">Noodles Co.</h5>
+										<div class="nav-desh">
+											<div class="desh-title">
+												<h5>Organic:</h5>
+											</div>
+											<p>
+												vitae et leo duis ut diam quam nulla porttitor massa id neque aliquam
 
-                                <div class="product-rating mt-1">
-                                    <ul class="rating">
-                                        <li>
-                                            <i data-feather="star" class="fill"></i>
-                                        </li>
-                                        <li>
-                                            <i data-feather="star" class="fill"></i>
-                                        </li>
-                                        <li>
-                                            <i data-feather="star" class="fill"></i>
-                                        </li>
-                                        <li>
-                                            <i data-feather="star" class="fill"></i>
-                                        </li>
-                                        <li>
-                                            <i data-feather="star"></i>
-                                        </li>
-                                    </ul>
-                                    <span>(36 Reviews)</span>
-                                </div>
+											</p>
+										</div>
 
-                            </div>
-                        </div>
+										<div class="banner-contain nav-desh">
+											<img src="../assets/images/vegetable/banner/14.jpg"
+													 class="bg-img blur-up lazyload" alt="">
+											<div class="banner-details p-center banner-b-space w-100 text-center">
+												<div>
+													<h6 class="ls-expanded theme-color mb-sm-3 mb-1">SUMMER</h6>
+													<h2>VEGETABLE</h2>
+													<p class="mx-auto mt-1">Save up to 5% OFF</p>
+												</div>
+											</div>
+										</div>
 
-                        <p class="vendor-detail">
-                            Noodles & Company is an American fast-casual
-                            restaurant that offers international and American noodle dishes and pasta.
-                        </p>
+										<div class="nav-desh">
+											<div class="desh-title">
+												<h5>From The Manufacturer:</h5>
+											</div>
+											<p>
+												Jelly beans shortbread chupa chups carrot cake jelly-o halvah apple
 
-                        <div class="vendor-list">
-                            <ul>
-                                <li>
-                                    <div class="address-contact">
-                                        <i data-feather="map-pin"></i>
-                                        <h5>Address: <span class="text-content">1288 Franklin Avenue</span></h5>
-                                    </div>
-                                </li>
+											</p>
 
-                                <li>
-                                    <div class="address-contact">
-                                        <i data-feather="headphones"></i>
-                                        <h5>Contact Seller: <span class="text-content">(+1)-123-456-789</span></h5>
-                                    </div>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
+										</div>
+									</div>
+								</div>
 
-                    <div class="pt-25">
-                        <div class="hot-line-number">
-                            <h5>Hotline Order:</h5>
-                            <h6>Mon - Fri: 07:00 am - 08:30PM</h6>
-                            <h3>(+1) 123 456 789</h3>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+								<div class="tab-pane fade" id="info" role="tabpanel">
+									<div class="table-responsive">
+										<table class="table info-table">
+											<tbody>
+												<tr>
+													<td>Specialty</td>
+													<td>Vegetarian</td>
+												</tr>
+
+											</tbody>
+										</table>
+									</div>
+								</div>
+
+								<div class="tab-pane fade" id="care" role="tabpanel">
+									<div class="information-box">
+										<ul>
+											<li> Store cream cakes in a refrigerator.  </li>
+										</ul>
+									</div>
+								</div>
+
+								<div class="tab-pane fade" id="review" role="tabpanel">
+									<div class="review-box">
+										<div class="row">
+											<div class="col-xl-5">
+												<div class="product-rating-box">
+													<div class="row">
+														<div class="col-xl-12">
+															<div class="product-main-rating">
+																<h2> 3.40 <i data-feather="star"></i> </h2>
+																<h5>5 Overall Rating</h5>
+															</div>
+														</div>
+
+														<div class="col-xl-12">
+															<ul class="product-rating-list">
+																<li>
+																	<div class="rating-product">
+																		<h5>5<i data-feather="star"></i></h5>
+																		<div class="progress">
+																			<div class="progress-bar"
+																					 style="width: 40%;">
+																			</div>
+																		</div>
+																		<h5 class="total">2</h5>
+																	</div>
+																</li>
+																<li>
+																	<div class="rating-product">
+																		<h5>4<i data-feather="star"></i></h5>
+																		<div class="progress">
+																			<div class="progress-bar"
+																					 style="width: 20%;">
+																			</div>
+																		</div>
+																		<h5 class="total">1</h5>
+																	</div>
+																</li>
+																<li>
+																	<div class="rating-product">
+																		<h5>3<i data-feather="star"></i></h5>
+																		<div class="progress">
+																			<div class="progress-bar"
+																					 style="width: 0%;">
+																			</div>
+																		</div>
+																		<h5 class="total">0</h5>
+																	</div>
+																</li>
+																<li>
+																	<div class="rating-product">
+																		<h5>2<i data-feather="star"></i></h5>
+																		<div class="progress">
+																			<div class="progress-bar"
+																					 style="width: 20%;">
+																			</div>
+																		</div>
+																		<h5 class="total">1</h5>
+																	</div>
+																</li>
+																<li>
+																	<div class="rating-product">
+																		<h5>1<i data-feather="star"></i></h5>
+																		<div class="progress">
+																			<div class="progress-bar"
+																					 style="width: 20%;">
+																			</div>
+																		</div>
+																		<h5 class="total">1</h5>
+																	</div>
+																</li>
+
+															</ul>
+
+															<div class="review-title-2">
+																<h4 class="fw-bold">Review this product</h4>
+																<p>Let other customers know what you think</p>
+																<button class="btn" type="button"
+																				data-bs-toggle="modal"
+																				data-bs-target="#writereview">
+																	Write a
+																	review
+																</button>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+
+											<div class="col-xl-7">
+												<div class="review-people">
+													<ul class="review-list">
+
+														<li>
+															<div class="people-box">
+																<div>
+																	<div class="people-image people-text">
+																		<img alt="user" class="img-fluid "
+																				 src="~/fastkarttheme/assets/images/review/1.jpg">
+																	</div>
+																</div>
+																<div class="people-comment">
+																	<div class="people-name">
+																		<a href="javascript:void(0)"
+																			 class="name">Jack Doe</a>
+																		<div class="date-time">
+																			<h6 class="text-content">
+																				yorum tarihi
+																			</h6>
+																			<div class="product-rating">
+																				<ul class="rating">
+																					<li>
+																						<i data-feather="star"
+																							 class="fill"></i>
+																					</li>
+																					<li>
+																						<i data-feather="star"
+																							 class="fill"></i>
+																					</li>
+																					<li>
+																						<i data-feather="star"
+																							 class="fill"></i>
+																					</li>
+																					<li>
+																						<i data-feather="star"
+																							 class="fill"></i>
+																					</li>
+																					<li>
+																						<i data-feather="star"></i>
+																					</li>
+																				</ul>
+																			</div>
+																		</div>
+																	</div>
+																	<div class="reply">
+																		<p>
+																			Avoid sdgfhgdhg
+																		</p>
+																	</div>
+																</div>
+															</div>
+														</li>
+
+													</ul>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</div>
+
+			<div class="col-xxl-3 col-xl-4 col-lg-5 d-none d-lg-block wow fadeInUp">
+				<div class="right-sidebar-box">
+					<div class="vendor-box">
+						<div class="vendor-contain">
+							<div class="vendor-image">
+								<img src="../assets/images/product/vendor.png" class="blur-up lazyload" alt="">
+							</div>
+
+							<div class="vendor-name">
+								<h5 class="fw-500">Noodles Co.</h5>
+
+								<div class="product-rating mt-1">
+									<ul class="rating">
+										<li>
+											<i data-feather="star" class="fill"></i>
+										</li>
+										<li>
+											<i data-feather="star" class="fill"></i>
+										</li>
+										<li>
+											<i data-feather="star" class="fill"></i>
+										</li>
+										<li>
+											<i data-feather="star" class="fill"></i>
+										</li>
+										<li>
+											<i data-feather="star"></i>
+										</li>
+									</ul>
+									<span>(36 Reviews)</span>
+								</div>
+
+							</div>
+						</div>
+
+						<p class="vendor-detail">
+							Noodles & Company is an American fast-casual
+							restaurant that offers international and American noodle dishes and pasta.
+						</p>
+
+						<div class="vendor-list">
+							<ul>
+								<li>
+									<div class="address-contact">
+										<i data-feather="map-pin"></i>
+										<h5>Address: <span class="text-content">1288 Franklin Avenue</span></h5>
+									</div>
+								</li>
+
+								<li>
+									<div class="address-contact">
+										<i data-feather="headphones"></i>
+										<h5>Contact Seller: <span class="text-content">(+1)-123-456-789</span></h5>
+									</div>
+								</li>
+							</ul>
+						</div>
+					</div>
+
+					<div class="pt-25">
+						<div class="hot-line-number">
+							<h5>Hotline Order:</h5>
+							<h6>Mon - Fri: 07:00 am - 08:30PM</h6>
+							<h3>(+1) 123 456 789</h3>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
 </section>
 <!-- Product Left Sidebar End -->
+<br />
+<br />
+
 @section Scripts {
+	<script type="text/javascript">
 
-    <script type="text/javascript">
+		let selectedVariant = null;
 
-        let selectedVariant = null;
+		$(document).ready(function () {
 
-        $(document).ready(function () {
+				// 🔹 Sepet sayısını güncelleyen fonksiyon
+				function updateBasketCount() {
+						$.ajax({
+								url: "/Basket/GetBasketItemCount",
+								type: "GET",
+								success: function (response) {
+										if (response.success) {
+												let basketCount = response.count;
+												let basketBadge = $("#basketItemCount");
 
-            // 🔹 Sepet sayısını güncelleyen fonksiyon
-            function updateBasketCount() {
-                $.ajax({
-                    url: "/Basket/GetBasketItemCount",
-                    type: "GET",
-                    success: function (response) {
-                        if (response.success) {
-                            let basketCount = response.count;
-                            let basketBadge = $("#basketItemCount");
+												if (basketCount > 0) {
+														basketBadge.text(basketCount).show();
+												} else {
+														basketBadge.hide();
+												}
+										}
+								},
+								error: function () {
+										console.error("Sepet sayısını alırken hata oluştu.");
+								}
+						});
+				}
 
-                            if (basketCount > 0) {
-                                basketBadge.text(basketCount).show();
-                            } else {
-                                basketBadge.hide();
-                            }
-                        }
-                    },
-                    error: function () {
-                        console.error("Sepet sayısını alırken hata oluştu.");
-                    }
-                });
-            }
+				// Varyant seçimlerini yönet
+				$(".variant-option").on("click", function () {
+						$(".variant-option").removeClass("active");
+						$(this).addClass("active");
 
-            // Varyant seçimlerini yönet
-            $(".variant-option").on("click", function () {
-                $(".variant-option").removeClass("active");
-                $(this).addClass("active");
+						// Seçili varyantın bilgilerini al
+						selectedVariant = {
+								id: $(this).data("id"),
+								size: $(this).data("size"),
+								color: $(this).data("color"),
+								code: $(this).data("code"),
+								stock: $(this).data("stock"),
+								price: $(this).data("price"),
+								image: $(this).data("image")
+						};
+				});
 
-                // Seçili varyantın bilgilerini al
-                selectedVariant = {
-                    id: $(this).data("id"),
-                    size: $(this).data("size"),
-                    color: $(this).data("color"),
-                    code: $(this).data("code"),
-                    stock: $(this).data("stock"),
-                    price: $(this).data("price"),
-                    image: $(this).data("image")
-                };
-            });
+				// Favorilere ekleme butonuna tıklama olayı (AJAX ile)
+				$("#btnFavouriteDetail").on("click", function () {
+						if (!selectedVariant) {
+								Swal.fire({
+										icon: "warning",
+										text: "Lütfen bir beden ve renk seçiniz!",
+										confirmButtonText: "Tamam"
+								});
+								return;
+						}
 
-            // Favorilere ekleme butonuna tıklama olayı (AJAX ile)
-            $("#btnFavouriteDetail").on("click", function () {
-                if (!selectedVariant) {
-                    Swal.fire({
-                        icon: "warning",
-                        text: "Lütfen bir beden ve renk seçiniz!",
-                        confirmButtonText: "Tamam"
-                    });
-                    return;
-                }
+						$.ajax({
+								url: "/Products/AddFavourite?ProductVariantId=" + selectedVariant.id,
+								type: "POST",
+								success: function (response) {
+										Swal.fire({
+												icon: response.success ? "success" : "warning",
+												// title: response.success ? "Başarılı!" : "Uyarı!",
+												text: response.message
+										});
+								},
+								error: function () {
+										Swal.fire({
+												icon: "error",
+												title: "Bağlantı Hatası!",
+												text: "Lütfen tekrar deneyin.",
+												confirmButtonText: "Tamam"
+										});
+								}
+						});
+				});
 
-                $.ajax({
-                    url: "/Products/AddFavourite?ProductVariantId=" + selectedVariant.id,
-                    type: "POST",
-                    success: function (response) {
-                        Swal.fire({
-                            icon: response.success ? "success" : "warning",
-                            // title: response.success ? "Başarılı!" : "Uyarı!",
-                            text: response.message
-                        });
-                    },
-                    error: function () {
-                        Swal.fire({
-                            icon: "error",
-                            title: "Bağlantı Hatası!",
-                            text: "Lütfen tekrar deneyin.",
-                            confirmButtonText: "Tamam"
-                        });
-                    }
-                });
-            });
+				// Sepete ekleme butonu (AJAX ile)
+				$("#btnCartAddDetail").on("click", function () {
+						if (!selectedVariant) {
+								$.notify({ icon: 'fa fa-exclamation-triangle', message: 'Lütfen bir beden ve renk seçiniz!' }, { type: 'warning' });
+								return;
+						}
 
-            // Sepete ekleme butonu (AJAX ile)
-            $("#btnCartAddDetail").on("click", function () {
-                if (!selectedVariant) {
-                    $.notify({ icon: 'fa fa-exclamation-triangle', message: 'Lütfen bir beden ve renk seçiniz!' }, { type: 'warning' });
-                    return;
-                }
+						$.ajax({
+								url: "/Basket/AddToBasket",
+								type: "POST",
+								data: {
+										productId: "@Model.Id",
+										productVariantId: selectedVariant.id,
+										size: selectedVariant.size,
+										color: selectedVariant.color,
+										productName: "@Model.Name",
+										productCode: selectedVariant.code,
+										price: selectedVariant.price,
+										quantity: 1
+								},
+								success: function (response) {
+										$.notify(
+												{ icon: 'fa ' + (response.success ? 'fa-check' : 'fa-times'), message: response.message },
+												{ type: response.success ? 'success' : 'danger' }
+										);
+										updateBasketCount();
+								},
+								error: function () {
+										$.notify({ icon: 'fa fa-times', message: 'Bir hata oluştu!' }, { type: 'danger' });
+								}
+						});
+				});
+		});
 
-                $.ajax({
-                    url: "/Basket/AddToBasket",
-                    type: "POST",
-                    data: {
-                        productId: "@Model.Id",
-                        productVariantId: selectedVariant.id,
-                        size: selectedVariant.size,
-                        color: selectedVariant.color,
-                        productName: "@Model.Name",
-                        productCode: selectedVariant.code,
-                        price: selectedVariant.price,
-                        quantity: 1
-                    },
-                    success: function (response) {
-                        $.notify(
-                            { icon: 'fa ' + (response.success ? 'fa-check' : 'fa-times'), message: response.message },
-                            { type: response.success ? 'success' : 'danger' }
-                        );
-                        updateBasketCount();
-                    },
-                    error: function () {
-                        $.notify({ icon: 'fa fa-times', message: 'Bir hata oluştu!' }, { type: 'danger' });
-                    }
-                });
-            });
-        });
-
-    </script>
+	</script>
 }
