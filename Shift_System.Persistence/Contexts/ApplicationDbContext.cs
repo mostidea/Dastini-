@@ -34,6 +34,7 @@ namespace Shift_System.Persistence.Contexts
     public DbSet<StoresLicence> StoresLicences => Set<StoresLicence>();
     public DbSet<PaymentCard> PaymentCards => Set<PaymentCard>();
     public DbSet<Ticket> Tickets => Set<Ticket>();
+    public DbSet<TicketMarket> TicketMarkets => Set<TicketMarket>();
     public DbSet<TicketAnswer> TicketAnswers => Set<TicketAnswer>();
     ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     public DbSet<Banner> Banners => Set<Banner>();

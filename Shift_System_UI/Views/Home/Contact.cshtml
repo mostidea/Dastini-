@@ -1,0 +1,174 @@
+﻿@using Microsoft.AspNetCore.Localization
+@using System.Globalization
+@using Shift_System_UI.Resources
+
+@{
+	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="breadcrumb-section pt-0">
+	<div class="container-fluid-lg">
+		<div class="row">
+			<div class="col-12">
+				<div class="breadcrumb-contain">
+					<h2> @SharedResource.GetString("contact", currentCulture.Name) </h2>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="contact-box-section">
+	<div class="container-fluid-lg">
+		<div class="row g-lg-5 g-3">
+			<div class="col-lg-6">
+				<div class="left-sidebar-box">
+					<div class="row">
+						<div class="col-xl-12">
+							<div class="contact-image">
+								<img src="~/fastkarttheme/assets/images/contact-us.png" class="img-fluid blur-up lazyloaded" alt="">
+							</div>
+						</div>
+						<div class="col-xl-12">
+							<div class="contact-title">
+								<h3> @SharedResource.GetString("contactus", currentCulture.Name)   </h3>
+							</div>
+
+							<div class="contact-detail">
+								<div class="row g-4">
+									<div class="col-xxl-6 col-lg-12 col-sm-6">
+										<div class="contact-detail-box">
+											<div class="contact-icon">
+												<i class="fa-solid fa-phone"></i>
+											</div>
+											<div class="contact-detail-title">
+												<h4>@SharedResource.GetString("phone", currentCulture.Name)</h4>
+											</div>
+
+											<div class="contact-detail-contain">
+												<p>(+1) 618 190 496</p>
+											</div>
+										</div>
+									</div>
+
+									<div class="col-xxl-6 col-lg-12 col-sm-6">
+										<div class="contact-detail-box">
+											<div class="contact-icon">
+												<i class="fa-solid fa-envelope"></i>
+											</div>
+											<div class="contact-detail-title">
+												<h4>@SharedResource.GetString("email", currentCulture.Name)</h4>
+											</div>
+											<div class="contact-detail-contain">
+												<p>geweto9420@chokxus.com</p>
+											</div>
+										</div>
+									</div>
+
+									<div class="col-xxl-6 col-lg-12 col-sm-6">
+										<div class="contact-detail-box">
+											<div class="contact-icon">
+												<i class="fa-solid fa-location-dot"></i>
+											</div>
+											<div class="contact-detail-title">
+												<h4> @SharedResource.GetString("address", currentCulture.Name)  </h4>
+											</div>
+											<div class="contact-detail-contain">
+												<p>Cruce Casa de Postas 29</p>
+											</div>
+										</div>
+									</div>
+
+									<div class="col-xxl-6 col-lg-12 col-sm-6">
+										<div class="contact-detail-box">
+											<div class="contact-icon">
+												<i class="fa-solid fa-building"></i>
+											</div>
+											<div class="contact-detail-title">
+												<h4>Bournemouth Office</h4>
+											</div>
+
+											<div class="contact-detail-contain">
+												<p>Visitación de la Encina 22</p>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="col-lg-6">
+				<div class="title d-xxl-none d-block">
+					<h2>Contact Us</h2>
+				</div>
+				<div class="right-sidebar-box">
+					<div class="row">
+						<div class="col-xxl-6 col-lg-12 col-sm-6">
+							<div class="mb-md-4 mb-3 custom-form">
+								<label for="exampleFormControlInput" class="form-label"> @SharedResource.GetString("name", currentCulture.Name)  </label>
+								<div class="custom-input">
+									<input type="text" class="form-control" id="exampleFormControlInput">
+									<i class="fa-solid fa-user"></i>
+								</div>
+							</div>
+						</div>
+
+						<div class="col-xxl-6 col-lg-12 col-sm-6">
+							<div class="mb-md-4 mb-3 custom-form">
+								<label for="exampleFormControlInput1" class="form-label">  @SharedResource.GetString("surname", currentCulture.Name) </label>
+								<div class="custom-input">
+									<input type="text" class="form-control" id="exampleFormControlInput1">
+									<i class="fa-solid fa-user"></i>
+								</div>
+							</div>
+						</div>
+
+						<div class="col-xxl-6 col-lg-12 col-sm-6">
+							<div class="mb-md-4 mb-3 custom-form">
+								<label for="exampleFormControlInput2" class="form-label"> @SharedResource.GetString("email", currentCulture.Name)  </label>
+								<div class="custom-input">
+									<input type="email" class="form-control" id="exampleFormControlInput2">
+									<i class="fa-solid fa-envelope"></i>
+								</div>
+							</div>
+						</div>
+
+						<div class="col-xxl-6 col-lg-12 col-sm-6">
+							<div class="mb-md-4 mb-3 custom-form">
+								<label for="exampleFormControlInput3" class="form-label">  @SharedResource.GetString("phone", currentCulture.Name) </label>
+								<div class="custom-input">
+									<input type="tel" class="form-control" id="exampleFormControlInput3" maxlength="10" oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);">
+									<i class="fa-solid fa-mobile-screen-button"></i>
+								</div>
+							</div>
+						</div>
+
+						<div class="col-12">
+							<div class="mb-md-4 mb-3 custom-form">
+								<label for="exampleFormControlTextarea" class="form-label"> @SharedResource.GetString("message", currentCulture.Name) </label>
+								<div class="custom-textarea">
+									<textarea class="form-control" id="exampleFormControlTextarea" rows="6"></textarea>
+									<i class="fa-solid fa-message"></i>
+								</div>
+							</div>
+						</div>
+					</div>
+					<button id="btnSendContact" class="btn btn-animation btn-md fw-bold ms-auto">  @SharedResource.GetString("send", currentCulture.Name) </button>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<br />
+<br />
+<br />
+
+
+@section Scripts {
+	<script src="~/jsmarket/home/contact.js"></script>
+}

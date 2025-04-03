@@ -1,98 +1,130 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using System.Text;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Shift_System.Domain.Entities.Models;
+using Shift_System.Domain.Entities.Tables;
 using Shift_System.Persistence.Contexts;
-using System.Text;
 
 namespace Shift_System_UI.Controllers
 {
-    [AllowAnonymous]
-    public class HomeController : Controller
+  [AllowAnonymous]
+  public class HomeController : Controller
+  {
+    private readonly ApplicationDbContext _DbContext;
+    public HomeController(ApplicationDbContext dbContext)
     {
-        private readonly ApplicationDbContext _DbContext;
-        public HomeController(ApplicationDbContext dbContext)
-        {
-            _DbContext = dbContext;
-        }
-
-        [HttpGet]
-        public async Task<IActionResult> Index()
-        {
-            return View();
-        }
-
-        public IActionResult ChangeLanguage(string culture)
-        {
-            Response.Cookies.Append(
-                CookieRequestCultureProvider.DefaultCookieName,
-                CookieRequestCultureProvider.MakeCookieValue(new RequestCulture(culture)),
-                new CookieOptions
-                {
-                    Expires = DateTime.UtcNow.AddYears(1),
-                    Path = "/",
-                    HttpOnly = false, // Bunu test etmek için false yapabilirsin
-                    Secure = false // Eğer HTTPS kullanmıyorsan bunu false yap
-                }
-            );
-
-            return Redirect(Request.Headers["Referer"].ToString());
-        }
-
-        [HttpGet]
-        public async Task<IActionResult> GetCategoriesHtml()
-        {
-            var mainCategories = await _DbContext.MainCategories.Where(mc => mc.Status == true)
-                .Include(mc => mc.Categories.Where(c => c.Status == true)).ThenInclude(c => c.SubCategories.Where(sc => sc.Status == true)).ToListAsync();
-            var html = new StringBuilder();
-            foreach (var main in mainCategories)
-            {
-                html.AppendLine(@"<li class='onhover-category-list'>");
-                html.AppendLine($@" <a href='/Products/Index?mainCategoryId={main.Id}' class='category-name'> <img src='https://themes.pixelstrap.com/fastkart/assets/svg/1/vegetable.svg' alt=''>
-                <h6>{main.Name}</h6> <i class='fa-solid fa-angle-right'></i> </a>");
-                html.AppendLine(@"<div class='onhover-category-box'>");
-                int listCounter = 1;
-                foreach (var category in main.Categories)
-                {
-                    html.AppendLine($@"<div class='list-{listCounter}'>");
-                    html.AppendLine(@"<div class='category-title-box'>");
-                    html.AppendLine($@"<h5> <a href='/Products/Index?mainCategoryId={main.Id}&categoryId={category.Id}'> {category.Name} </a> </h5> ");
-                    html.AppendLine(" </div>");
-                    if (category.SubCategories != null && category.SubCategories.Any())
-                    {
-                        html.AppendLine("<ul>");
-                        foreach (var sub in category.SubCategories)
-                        {
-                            html.AppendLine($@"<li> <a href='/Products/Index?mainCategoryId={main.Id}&categoryId={category.Id}&subCategoryId={sub.Id}'>
-                                {sub.Name} </a> </li>");
-                        }
-                        html.AppendLine("</ul>");
-                    }
-                    else
-                    {
-                        html.AppendLine("<small>-</small>");
-                    }
-                    html.AppendLine("</div>");
-                    listCounter++;
-                }
-                html.AppendLine("</div>");
-                html.AppendLine("</li>");
-            }
-            return Content(html.ToString(), "text/html");
-        }
-
-        [HttpGet]
-        public IActionResult Privacy()
-        {
-            ViewBag.PrivacyText = _DbContext.WebSiteSettings.FirstAsync(x => x.Name == "MarketSözleşme").Result.Value;
-            return View();
-        }
-
-        [HttpGet]
-        public IActionResult About()
-        {
-            return View();
-        }
-
+      _DbContext = dbContext;
     }
+
+    [HttpGet]
+    public async Task<IActionResult> Index()
+    {
+      return View();
+    }
+
+    public IActionResult ChangeLanguage(string culture)
+    {
+      Response.Cookies.Append(
+          CookieRequestCultureProvider.DefaultCookieName,
+          CookieRequestCultureProvider.MakeCookieValue(new RequestCulture(culture)),
+          new CookieOptions
+          {
+            Expires = DateTime.UtcNow.AddYears(1),
+            Path = "/",
+            HttpOnly = false, // Bunu test etmek için false yapabilirsin
+            Secure = false // Eğer HTTPS kullanmıyorsan bunu false yap
+          }
+      );
+
+      return Redirect(Request.Headers["Referer"].ToString());
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> GetCategoriesHtml()
+    {
+      var mainCategories = await _DbContext.MainCategories.Where(mc => mc.Status == true)
+          .Include(mc => mc.Categories.Where(c => c.Status == true)).ThenInclude(c => c.SubCategories.Where(sc => sc.Status == true)).ToListAsync();
+      var html = new StringBuilder();
+      foreach (var main in mainCategories)
+      {
+        html.AppendLine(@"<li class='onhover-category-list'>");
+        html.AppendLine($@" <a href='/Products/Index?mainCategoryId={main.Id}' class='category-name'> <img src='https://themes.pixelstrap.com/fastkart/assets/svg/1/vegetable.svg' alt=''>
+                <h6>{main.Name}</h6> <i class='fa-solid fa-angle-right'></i> </a>");
+        html.AppendLine(@"<div class='onhover-category-box'>");
+        int listCounter = 1;
+        foreach (var category in main.Categories)
+        {
+          html.AppendLine($@"<div class='list-{listCounter}'>");
+          html.AppendLine(@"<div class='category-title-box'>");
+          html.AppendLine($@"<h5> <a href='/Products/Index?mainCategoryId={main.Id}&categoryId={category.Id}'> {category.Name} </a> </h5> ");
+          html.AppendLine(" </div>");
+          if (category.SubCategories != null && category.SubCategories.Any())
+          {
+            html.AppendLine("<ul>");
+            foreach (var sub in category.SubCategories)
+            {
+              html.AppendLine($@"<li> <a href='/Products/Index?mainCategoryId={main.Id}&categoryId={category.Id}&subCategoryId={sub.Id}'>
+                                {sub.Name} </a> </li>");
+            }
+            html.AppendLine("</ul>");
+          }
+          else
+          {
+            html.AppendLine("<small>-</small>");
+          }
+          html.AppendLine("</div>");
+          listCounter++;
+        }
+        html.AppendLine("</div>");
+        html.AppendLine("</li>");
+      }
+      return Content(html.ToString(), "text/html");
+    }
+
+    [HttpGet]
+    public IActionResult Privacy()
+    {
+      ViewBag.PrivacyText = _DbContext.WebSiteSettings.FirstAsync(x => x.Name == "MarketSözleşme").Result.Value;
+      return View();
+    }
+
+    [HttpGet]
+    public IActionResult About()
+    {
+      return View();
+    }
+
+    [HttpGet]
+    public IActionResult Contact()
+    {
+      return View();
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> AddContact([FromBody] AddTicketMarketDto dto)
+    {
+      if (string.IsNullOrWhiteSpace(dto.NameSurname) || string.IsNullOrWhiteSpace(dto.EMail) || string.IsNullOrWhiteSpace(dto.Phone) || string.IsNullOrWhiteSpace(dto.Message))
+      {
+        return Json(false);
+      }
+      var _data = new TicketMarket
+      {
+        NameSurname = dto.NameSurname,
+        EMail = dto.EMail,
+        Phone = dto.Phone,
+        Subject = dto.Subject,
+        Message = dto.Message,
+      };
+      await _DbContext.AddAsync(_data);
+      await _DbContext.SaveChangesAsync();
+      return Json(true);
+    }
+
+
+
+
+
+  }
 }

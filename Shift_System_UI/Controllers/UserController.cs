@@ -28,13 +28,13 @@ namespace Shift_System_UI.Controllers
       var _UserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
       var _addresses = await _UnitOfWork.Repository<Address>().Entities.Include(x => x.City).Include(x => x.District).Where(x => x.AppUserId == _UserId).ToListAsync();
       var _cities = await _UnitOfWork.Repository<City>().Entities.ToListAsync();
-      var _marketOrders = await _UnitOfWork.Repository<OrderMarket>().Entities.Where(x => x.AppUserId == _UserId).Include(x => x.OperationType).OrderByDescending(x => x.CreatedDate).ToListAsync();
+      var _marketOrders = await _UnitOfWork.Repository<OrderMarket>().Entities.Where(x => x.AppUserId == _UserId).Include(x => x.OperationType)
+       .Include(x => x.OrderDetailMarkets).ThenInclude(odm => odm.ProductVariant).ThenInclude(pv => pv.Product)
+      .ThenInclude(p => p.ProductImages).OrderByDescending(x => x.CreatedDate).ToListAsync();
+
       var _loggedInUser = await _UserManager.FindByIdAsync(_UserId);
-
       var _coupons = await _UnitOfWork.Repository<Coupon>().Entities.Where(x => x.AppUserId == _UserId && x.Status == true).ToListAsync();
-
       var _favourites = await _UnitOfWork.Repository<Favourite>().Entities.Where(x => x.UserId == _UserId).Include(x => x.ProductVariant).ThenInclude(pv => pv.Product).ThenInclude(p => p.ProductImages).ToListAsync();
-
       var model = new AddressViewModel
       {
         Favourites = _favourites,

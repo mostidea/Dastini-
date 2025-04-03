@@ -720,4 +720,13 @@
   <data name="openall" xml:space="preserve">
     <value>Open All</value>
   </data>
+  <data name="tr" xml:space="preserve">
+    <value>Turkish</value>
+  </data>
+  <data name="en" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="language" xml:space="preserve">
+    <value>Language</value>
+  </data>
 </root>

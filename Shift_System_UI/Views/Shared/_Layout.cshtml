@@ -8,23 +8,23 @@
 @using Shift_System_UI.Resources
 
 @{
-    var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
-    var user = await UserManager.GetUserAsync(User);
-    string fullname = "";
-    string usermail = "";
-    string picturepath = "";
-    List<string> roles = new List<string>();
-    bool isSuperAdmin = false;
-    bool isDealer = false;
-    if (user != null)
-    {
-        fullname = user.FullName;
-        usermail = user.Email;
-        picturepath = user.Picture;
-        roles = (await UserManager.GetRolesAsync(user)).ToList();
-        isDealer = roles.Contains("Dealer");
-        isSuperAdmin = roles.Contains("SuperAdmin");
-    }
+	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
+	var user = await UserManager.GetUserAsync(User);
+	string fullname = "";
+	string usermail = "";
+	string picturepath = "";
+	List<string> roles = new List<string>();
+	bool isSuperAdmin = false;
+	bool isDealer = false;
+	if (user != null)
+	{
+		fullname = user.FullName;
+		usermail = user.Email;
+		picturepath = user.Picture;
+		roles = (await UserManager.GetRolesAsync(user)).ToList();
+		isDealer = roles.Contains("Dealer");
+		isSuperAdmin = roles.Contains("SuperAdmin");
+	}
 }
 
 <!DOCTYPE html>
@@ -32,739 +32,750 @@
 
 <!-- Mirrored from themes.pixelstrap.com/fastkart/front-end/404.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 26 Mar 2025 10:00:15 GMT -->
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Fastkart">
-    <meta name="keywords" content="Fastkart">
-    <meta name="author" content="Fastkart">
-    @* <link rel="icon" href="~/FastKartTheme/assets/images/favicon/1.png" type="image/x-icon"> *@
-    <title> @await Component.InvokeAsync("HeaderTitleMarket") </title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Fastkart">
+	<meta name="keywords" content="Fastkart">
+	<meta name="author" content="Fastkart">
+	@* <link rel="icon" href="~/FastKartTheme/assets/images/favicon/1.png" type="image/x-icon"> *@
+	<title> @await Component.InvokeAsync("HeaderTitleMarket") </title>
 
-    <!-- Google font -->
-    <link rel="preconnect" href="https://fonts.gstatic.com/">
-    <link href="https://fonts.googleapis.com/css2?family=Russo+One&amp;display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap">
-    <link rel="stylesheet" href="~/fastkarttheme/assets/css/animate.compat.css" />
-    <!-- bootstrap css -->
-    <link id="rtl-link" rel="stylesheet" type="text/css" href="~/FastKartTheme/assets/css/vendors/bootstrap.css">
+	<!-- Google font -->
+	<link rel="preconnect" href="https://fonts.gstatic.com/">
+	<link href="https://fonts.googleapis.com/css2?family=Russo+One&amp;display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap">
+	<link rel="stylesheet" href="~/fastkarttheme/assets/css/animate.compat.css" />
+	<!-- bootstrap css -->
+	<link id="rtl-link" rel="stylesheet" type="text/css" href="~/FastKartTheme/assets/css/vendors/bootstrap.css">
 
-    <!-- Iconly css -->
-    <link rel="stylesheet" type="text/css" href="~/FastKartTheme/assets/css/bulk-style.css">
+	<!-- Iconly css -->
+	<link rel="stylesheet" type="text/css" href="~/FastKartTheme/assets/css/bulk-style.css">
 
-    <!-- Template css -->
-    <link id="color-link" rel="stylesheet" type="text/css" href="~/FastKartTheme/assets/css/style.css">
+	<!-- Template css -->
+	<link id="color-link" rel="stylesheet" type="text/css" href="~/FastKartTheme/assets/css/style.css">
 
-    <!-- Sweet Alert -->
-    <link href="~/rizztheme/assets/libs/sweetalert2/sweetalert2.min.css" rel="stylesheet" type="text/css">
-    <link href="~/rizztheme/assets/libs/animate.css/animate.min.css" rel="stylesheet" type="text/css">
+	<!-- Sweet Alert -->
+	<link href="~/rizztheme/assets/libs/sweetalert2/sweetalert2.min.css" rel="stylesheet" type="text/css">
+	<link href="~/rizztheme/assets/libs/animate.css/animate.min.css" rel="stylesheet" type="text/css">
 </head>
 
 <body>
 
-    <!-- Loader Start -->
-    <div class="fullpage-loader">
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-    </div>
-    <!-- Loader End -->
-    <!-- Header Start -->
-    <header class="header-2">
-        <div class="header-top">
-            <div class="container-fluid-lg">
-                <div class="row">
-                    <div class="col-xxl-3 d-xxl-block d-none">
-                        <div class="top-left-header">
-                            <i class="iconly-Location icli text-white"></i>
-                            <span class="text-white">1418 Riverwood Drive, CA 96052, US</span>
-                        </div>
-                    </div>
+	<!-- Loader Start -->
+	<div class="fullpage-loader">
+		<span></span>
+		<span></span>
+		<span></span>
+		<span></span>
+		<span></span>
+		<span></span>
+	</div>
+	<!-- Loader End -->
+	<!-- Header Start -->
+	<header class="header-2">
+		<div class="header-top">
+			<div class="container-fluid-lg">
+				<div class="row">
+					<div class="col-xxl-3 d-xxl-block d-none">
+						<div class="top-left-header">
+							<i class="iconly-Location icli text-white"></i>
+							<span class="text-white">1418 Riverwood Drive, CA 96052, US</span>
+						</div>
+					</div>
 
-                    <div class="col-xxl-6 col-lg-9 d-lg-block d-none">
-                        <div class="header-offer">
-                            <div class="notification-slider">
-                                <div>
-                                    <div class="timer-notification">
-                                        <h6>
-                                            <strong class="me-1">Welcome to Fastkart!</strong>Wrap new offers/gift
-                                            every single day on Weekends.<strong class="ms-1">
-                                                New Coupon Code: Fast024
-                                            </strong>
+					<div class="col-xxl-6 col-lg-9 d-lg-block d-none">
+						<div class="header-offer">
+							<div class="notification-slider">
+								<div>
+									<div class="timer-notification">
+										<h6>
+											<strong class="me-1">Welcome to Fastkart!</strong>Wrap new offers/gift
+											every single day on Weekends.<strong class="ms-1">
+												New Coupon Code: Fast024
+											</strong>
 
-                                        </h6>
-                                    </div>
-                                </div>
+										</h6>
+									</div>
+								</div>
 
-                                <div>
-                                    <div class="timer-notification">
-                                        <h6>
-                                            Something you love is now on sale!
-                                            <a href="shop-left-sidebar.html" class="text-white">
-                                                Buy Now
-                                                !
-                                            </a>
-                                        </h6>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+								<div>
+									<div class="timer-notification">
+										<h6>
+											Something you love is now on sale!
+											<a href="shop-left-sidebar.html" class="text-white">
+												Buy Now
+												!
+											</a>
+										</h6>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
 
-                    <div class="col-lg-3">
-                        <ul class="about-list right-nav-about">
-                            <li class="right-nav-list">
-                                <div class="dropdown theme-form-select">
-                                    <button class="btn dropdown-toggle" type="button" id="select-language"
-                                            data-bs-toggle="dropdown">
-                                        <img src="../assets/images/country/united-states.png" class="img-fluid blur-up lazyload" alt="">
-                                        <span> @currentCulture.TwoLetterISOLanguageName.ToUpper()   </span>
-                                    </button>
-                                    <ul class="dropdown-menu dropdown-menu-end">
+					<div class="col-lg-3">
+						<ul class="about-list right-nav-about">
+							<li class="right-nav-list">
+								<div class="dropdown theme-form-select">
+									@{
+										var flagImage = currentCulture.TwoLetterISOLanguageName == "tr"
+										? Url.Content("~/fastkarttheme/assets/images/turkish.png")
+										: Url.Content("~/fastkarttheme/assets/images/united-kingdom.png");
+									}
 
-                                        <li>
-                                            <a data-culture="tr-TR" class="dropdown-item language-change" href="javascript:void(0)" id="chinese">
-                                                <img src="~/fastkarttheme/assets/images/turkish.png"
-                                                     class="img-fluid blur-up lazyload" alt="">
-                                                <span>@SharedResource.GetString("tr", currentCulture.Name)</span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a data-culture="en-US" class="dropdown-item language-change" href="javascript:void(0)" id="english">
-                                                <img src="~/fastkarttheme/assets/images/united-kingdom.png"
-                                                     class="img-fluid blur-up lazyload" alt="">
-                                                <span>@SharedResource.GetString("en", currentCulture.Name)</span>
-                                            </a>
-                                        </li>
+									<button class="btn dropdown-toggle" type="button" id="select-language"
+													data-bs-toggle="dropdown">
+										<img src="@flagImage" class="img-fluid blur-up lazyload" alt="">
+										<span>@currentCulture.TwoLetterISOLanguageName.ToUpper()</span>
+									</button>
 
-                                    </ul>
-                                </div>
-                            </li>
+									<ul class="dropdown-menu dropdown-menu-end">
 
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
+										<li>
+											<a data-culture="tr-TR" class="dropdown-item language-change" href="javascript:void(0)" id="chinese">
+												<img src="~/fastkarttheme/assets/images/turkish.png"
+														 class="img-fluid blur-up lazyload" alt="">
+												<span>@SharedResource.GetString("tr", currentCulture.Name)</span>
+											</a>
+										</li>
+										<li>
+											<a data-culture="en-US" class="dropdown-item language-change" href="javascript:void(0)" id="english">
+												<img src="~/fastkarttheme/assets/images/united-kingdom.png"
+														 class="img-fluid blur-up lazyload" alt="">
+												<span>@SharedResource.GetString("en", currentCulture.Name)</span>
+											</a>
+										</li>
 
-        <div class="top-nav top-header sticky-header sticky-header-3">
-            <div class="container-fluid-lg">
-                <div class="row">
-                    <div class="col-12">
-                        <div class="navbar-top">
-                            <button class="navbar-toggler d-xl-none d-block p-0 me-3" type="button"
-                                    data-bs-toggle="offcanvas" data-bs-target="#primaryMenu">
-                                <span class="navbar-toggler-icon">
-                                    <i class="iconly-Category icli theme-color"></i>
-                                </span>
-                            </button>
-                            <a href="/" class="web-logo nav-logo">
-                                @* <img src="~/fastkarttheme/assets/images/logo/3.png" class="img-fluid blur-up lazyload" alt=""> *@
-                                @await Component.InvokeAsync("SiteLogoMarket")
-                            </a>
+									</ul>
+								</div>
+							</li>
 
-                            <div class="search-full">
-                                <div class="input-group">
-                                    <span class="input-group-text">
-                                        <i data-feather="search" class="font-light"></i>
-                                    </span>
-                                    <input type="text" class="form-control search-type" placeholder="Search here..">
-                                    <span class="input-group-text close-search">
-                                        <i data-feather="x" class="font-light"></i>
-                                    </span>
-                                </div>
-                            </div>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
 
-                            <style type="text/css">
-                                .searchbar-box {
-                                    position: relative; /* referans noktası */
-                                }
+		<div class="top-nav top-header sticky-header sticky-header-3">
+			<div class="container-fluid-lg">
+				<div class="row">
+					<div class="col-12">
+						<div class="navbar-top">
+							<button class="navbar-toggler d-xl-none d-block p-0 me-3" type="button"
+											data-bs-toggle="offcanvas" data-bs-target="#primaryMenu">
+								<span class="navbar-toggler-icon">
+									<i class="iconly-Category icli theme-color"></i>
+								</span>
+							</button>
+							<a href="/" class="web-logo nav-logo">
+								@* <img src="~/fastkarttheme/assets/images/logo/3.png" class="img-fluid blur-up lazyload" alt=""> *@
+								@await Component.InvokeAsync("SiteLogoMarket")
+							</a>
 
-                                .search-dropdown {
-                                    position: absolute;
-                                    top: 100%;
-                                    left: 0;
-                                    z-index: 999;
-                                    width: 100%;
-                                    background: #fff;
-                                    border: 1px solid #e4e4e4;
-                                    border-top: none;
-                                    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-                                    display: none;
-                                    max-height: 350px;
-                                    overflow-y: auto;
-                                    padding: 10px;
-                                }
+							<div class="search-full">
+								<div class="input-group">
+									<span class="input-group-text">
+										<i data-feather="search" class="font-light"></i>
+									</span>
+									<input type="text" class="form-control search-type" placeholder="Search here..">
+									<span class="input-group-text close-search">
+										<i data-feather="x" class="font-light"></i>
+									</span>
+								</div>
+							</div>
 
-                                    .search-dropdown a {
-                                        display: flex;
-                                        align-items: center;
-                                        gap: 10px;
-                                        padding: 6px 10px;
-                                        text-decoration: none;
-                                        color: #333;
-                                        border-bottom: 1px solid #f1f1f1;
-                                        transition: 0.2s;
-                                    }
+							<style type="text/css">
+								.searchbar-box {
+									position: relative; /* referans noktası */
+								}
 
-                                        .search-dropdown a:hover {
-                                            background-color: #f8f8f8;
-                                        }
+								.search-dropdown {
+									position: absolute;
+									top: 100%;
+									left: 0;
+									z-index: 999;
+									width: 100%;
+									background: #fff;
+									border: 1px solid #e4e4e4;
+									border-top: none;
+									box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+									display: none;
+									max-height: 350px;
+									overflow-y: auto;
+									padding: 10px;
+								}
 
-                                    .search-dropdown img {
-                                        border-radius: 6px;
-                                        object-fit: cover;
-                                    }
+									.search-dropdown a {
+										display: flex;
+										align-items: center;
+										gap: 10px;
+										padding: 6px 10px;
+										text-decoration: none;
+										color: #333;
+										border-bottom: 1px solid #f1f1f1;
+										transition: 0.2s;
+									}
 
-                            </style>
-                            <div class="middle-box">
-                                <div class="center-box">
-                                    <div class="searchbar-box order-xl-1 d-none d-xl-block">
-                                        <form action="@Url.Action("SearchProducts", "Products")" method="get">
-                                            <input type="search" class="form-control" autocomplete="off" name="searchTerm" id="searchInput"
-                                                   placeholder="@SharedResource.GetString("productnameorvariantsearch", currentCulture.Name)">
-                                            <button class="btn search-button">
-                                                <i class="iconly-Search icli"></i>
-                                            </button>
-                                        </form>
-                                        <div id="searchResults" class="search-dropdown"></div>
-                                    </div>
-                                </div>
+										.search-dropdown a:hover {
+											background-color: #f8f8f8;
+										}
 
-                                @if (isDealer || isSuperAdmin)
-                                {
-                                    <a class="btn theme-bg-color ms-3 fire-button" style="color:white" href="/Panel/Home/">
-                                        @SharedResource.GetString("paneloperations", currentCulture.Name)
-                                    </a>
-                                }
+									.search-dropdown img {
+										border-radius: 6px;
+										object-fit: cover;
+									}
 
-                            </div>
+							</style>
+							<div class="middle-box">
+								<div class="center-box">
+									<div class="searchbar-box order-xl-1 d-none d-xl-block">
+										<form action="@Url.Action("SearchProducts", "Products")" method="get">
+											<input type="search" class="form-control" autocomplete="off" name="searchTerm" id="searchInput"
+														 placeholder="@SharedResource.GetString("productnameorvariantsearch", currentCulture.Name)">
+											<button class="btn search-button">
+												<i class="iconly-Search icli"></i>
+											</button>
+										</form>
+										<div id="searchResults" class="search-dropdown"></div>
+									</div>
+								</div>
 
-                            <div class="rightside-menu">
+								@if (isDealer || isSuperAdmin)
+								{
+									<a class="btn theme-bg-color ms-3 fire-button" style="color:white" href="/Panel/Home/">
+										@SharedResource.GetString("paneloperations", currentCulture.Name)
+									</a>
+								}
+
+							</div>
+
+							<div class="rightside-menu">
 
 
-                                <div class="option-list">
-                                    <ul>
+								<div class="option-list">
+									<ul>
 
-                                        <li>
-                                            <a href="/User/" class="header-icon user-icon search-icon">
-                                                <i class="iconly-Profile icli"></i>
-                                            </a>
-                                        </li>
+										<li>
+											<a href="/User/" class="header-icon user-icon search-icon">
+												<i class="iconly-Profile icli"></i>
+											</a>
+										</li>
 
-                                        <li>
-                                            <a href="javascript:void(0)" class="header-icon search-box search-icon">
-                                                <i class="iconly-Search icli"></i>
-                                            </a>
-                                        </li>
+										<li>
+											<a href="javascript:void(0)" class="header-icon search-box search-icon">
+												<i class="iconly-Search icli"></i>
+											</a>
+										</li>
 
-                                        <li>
-                                            <a href="compare.html" class="header-icon">
-                                                @* <small class="badge-number">2</small> *@
-                                                <i class="iconly-Swap icli"></i>
-                                            </a>
-                                        </li>
+										<li>
+											<a href="compare.html" class="header-icon">
+												@* <small class="badge-number">2</small> *@
+												<i class="iconly-Swap icli"></i>
+											</a>
+										</li>
 
-                                        <li class="onhover-dropdown">
-                                            <a href="/Products/Favourites/" class="header-icon swap-icon">
-                                                @* <small class="badge-number">2</small> *@
-                                                <i class="iconly-Heart icli"></i>
-                                            </a>
-                                        </li>
+										<li class="onhover-dropdown">
+											<a href="/Products/Favourites/" class="header-icon swap-icon">
+												@* <small class="badge-number">2</small> *@
+												<i class="iconly-Heart icli"></i>
+											</a>
+										</li>
 
-                                        <li class="onhover-dropdown">
-                                            <a href="/Basket/" class="header-icon bag-icon">
-                                                <small id="basketItemCount" style="display: none;" class="badge-number"> 0 </small>
-                                                <i class="iconly-Bag-2 icli"></i>
-                                            </a>
-                                            <div class="onhover-div">
+										<li class="onhover-dropdown">
+											<a href="/Basket/" class="header-icon bag-icon">
+												<small id="basketItemCount" style="display: none;" class="badge-number"> 0 </small>
+												<i class="iconly-Bag-2 icli"></i>
+											</a>
+											<div class="onhover-div">
 
-                                                <ul class="cart-list">
-                                                    <li>
-                                                        <div class="drop-cart">
-                                                            <a href="product-left-thumbnail.html" class="drop-image">
-                                                                <img src="~/fastkarttheme/assets/images/vegetable/product/1.png"
-                                                                     class="blur-up lazyload" alt="">
-                                                            </a>
+												<ul class="cart-list">
+													<li>
+														<div class="drop-cart">
+															<a href="product-left-thumbnail.html" class="drop-image">
+																<img src="~/fastkarttheme/assets/images/vegetable/product/1.png"
+																		 class="blur-up lazyload" alt="">
+															</a>
 
-                                                            <div class="drop-contain">
-                                                                <a href="product-left-thumbnail.html">
-                                                                    <h5>Fantasy Crunchy Choco Chip Cookies</h5>
-                                                                </a>
-                                                                <h6><span>1 x</span> $80.58</h6>
-                                                                <button class="close-button">
-                                                                    <i class="fa-solid fa-xmark"></i>
-                                                                </button>
-                                                            </div>
-                                                        </div>
-                                                    </li>
-                                                </ul>
+															<div class="drop-contain">
+																<a href="product-left-thumbnail.html">
+																	<h5>Fantasy Crunchy Choco Chip Cookies</h5>
+																</a>
+																<h6><span>1 x</span> $80.58</h6>
+																<button class="close-button">
+																	<i class="fa-solid fa-xmark"></i>
+																</button>
+															</div>
+														</div>
+													</li>
+												</ul>
 
-                                                <div class="price-box">
-                                                    <h5>Price :</h5>
-                                                    <h4 class="theme-color fw-bold">$106.58</h4>
-                                                </div>
+												<div class="price-box">
+													<h5>Price :</h5>
+													<h4 class="theme-color fw-bold">$106.58</h4>
+												</div>
 
-                                                <div class="button-group">
-                                                    <a href="cart.html" class="btn btn-sm cart-button"> Sepet </a>
-                                                    <a href="checkout.html" class="btn btn-sm cart-button theme-bg-color
+												<div class="button-group">
+													<a href="cart.html" class="btn btn-sm cart-button"> Sepet </a>
+													<a href="checkout.html" class="btn btn-sm cart-button theme-bg-color
                                                     text-white"> Ödeme Yap </a>
-                                                </div>
+												</div>
 
-                                            </div>
-                                        </li>
+											</div>
+										</li>
 
-                                        <li>
-                                            <a href="/User/" class="header-icon">
-                                                <i class="iconly-Profile icli"></i>
-                                            </a>
-                                        </li>
+										<li>
+											<a href="/User/" class="header-icon">
+												<i class="iconly-Profile icli"></i>
+											</a>
+										</li>
 
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="container-fluid-lg">
-            <div class="row">
-                <div class="col-12">
-                    <div class="main-nav">
-                        <div class="header-nav-left">
-                            <button class="dropdown-category dropdown-category-2">
-                                <i class="iconly-Category icli"></i>
-                                <span>All Categories</span>
-                            </button>
+									</ul>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="container-fluid-lg">
+			<div class="row">
+				<div class="col-12">
+					<div class="main-nav">
+						<div class="header-nav-left">
+							<button class="dropdown-category dropdown-category-2">
+								<i class="iconly-Category icli"></i>
+								<span>All Categories</span>
+							</button>
 
-                            <div class="category-dropdown">
-                                <div class="category-title">
-                                    <h5>Categories</h5>
-                                    <button type="button" class="btn p-0 close-button text-content">
-                                        <i class="fa-solid fa-xmark"></i>
-                                    </button>
-                                </div>
+							<div class="category-dropdown">
+								<div class="category-title">
+									<h5>Categories</h5>
+									<button type="button" class="btn p-0 close-button text-content">
+										<i class="fa-solid fa-xmark"></i>
+									</button>
+								</div>
 
-                                <ul class="category-list">
-                                    <li class="onhover-category-list">
-                                        <a href="javascript:void(0)" class="category-name">
-                                            <img src="https://themes.pixelstrap.com/fastkart/assets/svg/1/vegetable.svg" alt="">
-                                            <h6>Vegetables & Fruit</h6>
-                                            <i class="fa-solid fa-angle-right"></i>
-                                        </a>
+								<ul class="category-list">
+									<li class="onhover-category-list">
+										<a href="javascript:void(0)" class="category-name">
+											<img src="https://themes.pixelstrap.com/fastkart/assets/svg/1/vegetable.svg" alt="">
+											<h6>Vegetables & Fruit</h6>
+											<i class="fa-solid fa-angle-right"></i>
+										</a>
 
-                                        <div class="onhover-category-box">
-                                            <div class="list-1">
-                                                <div class="category-title-box">
-                                                    <h5>Organic Vegetables</h5>
-                                                </div>
-                                                <ul>
-                                                    <li>
-                                                        <a href="javascript:void(0)">Potato & Tomato</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="javascript:void(0)">Cucumber & Capsicum</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="javascript:void(0)">Leafy Vegetables</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="javascript:void(0)">Root Vegetables</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="javascript:void(0)">Beans & Okra</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="javascript:void(0)">Cabbage & Cauliflower</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="javascript:void(0)">Gourd & Drumstick</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="javascript:void(0)">Specialty</a>
-                                                    </li>
-                                                </ul>
-                                            </div>
+										<div class="onhover-category-box">
+											<div class="list-1">
+												<div class="category-title-box">
+													<h5>Organic Vegetables</h5>
+												</div>
+												<ul>
+													<li>
+														<a href="javascript:void(0)">Potato & Tomato</a>
+													</li>
+													<li>
+														<a href="javascript:void(0)">Cucumber & Capsicum</a>
+													</li>
+													<li>
+														<a href="javascript:void(0)">Leafy Vegetables</a>
+													</li>
+													<li>
+														<a href="javascript:void(0)">Root Vegetables</a>
+													</li>
+													<li>
+														<a href="javascript:void(0)">Beans & Okra</a>
+													</li>
+													<li>
+														<a href="javascript:void(0)">Cabbage & Cauliflower</a>
+													</li>
+													<li>
+														<a href="javascript:void(0)">Gourd & Drumstick</a>
+													</li>
+													<li>
+														<a href="javascript:void(0)">Specialty</a>
+													</li>
+												</ul>
+											</div>
 
-                                            <div class="list-2">
-                                                <div class="category-title-box">
-                                                    <h5>Fresh Fruit</h5>
-                                                </div>
-                                                <ul>
-                                                    <li>
-                                                        <a href="javascript:void(0)">Banana & Papaya</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="javascript:void(0)">Kiwi, Citrus Fruit</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="javascript:void(0)">Apples & Pomegranate</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="javascript:void(0)">Seasonal Fruits</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="javascript:void(0)">Mangoes</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="javascript:void(0)">Fruit Baskets</a>
-                                                    </li>
-                                                </ul>
-                                            </div>
-                                        </div>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
+											<div class="list-2">
+												<div class="category-title-box">
+													<h5>Fresh Fruit</h5>
+												</div>
+												<ul>
+													<li>
+														<a href="javascript:void(0)">Banana & Papaya</a>
+													</li>
+													<li>
+														<a href="javascript:void(0)">Kiwi, Citrus Fruit</a>
+													</li>
+													<li>
+														<a href="javascript:void(0)">Apples & Pomegranate</a>
+													</li>
+													<li>
+														<a href="javascript:void(0)">Seasonal Fruits</a>
+													</li>
+													<li>
+														<a href="javascript:void(0)">Mangoes</a>
+													</li>
+													<li>
+														<a href="javascript:void(0)">Fruit Baskets</a>
+													</li>
+												</ul>
+											</div>
+										</div>
+									</li>
+								</ul>
+							</div>
+						</div>
 
-                        <div class="main-nav navbar navbar-expand-xl navbar-light navbar-sticky">
-                            <div class="offcanvas offcanvas-collapse order-xl-2" id="primaryMenu">
-                                <div class="offcanvas-header navbar-shadow">
-                                    <h5> Menu </h5>
-                                    <button class="btn-close lead" type="button" data-bs-dismiss="offcanvas"></button>
-                                </div>
-                                <div class="offcanvas-body">
-                                    <ul class="navbar-nav">
+						<div class="main-nav navbar navbar-expand-xl navbar-light navbar-sticky">
+							<div class="offcanvas offcanvas-collapse order-xl-2" id="primaryMenu">
+								<div class="offcanvas-header navbar-shadow">
+									<h5> Menu </h5>
+									<button class="btn-close lead" type="button" data-bs-dismiss="offcanvas"></button>
+								</div>
+								<div class="offcanvas-body">
+									<ul class="navbar-nav">
 
-                                        <li class="nav-item dropdown">
-                                            <a class="nav-link dropdown-toggle" href="/Products/"> Ürünler </a>
-                                        </li>
+										<li class="nav-item dropdown">
+											<a class="nav-link dropdown-toggle" href="/Products/"> Ürünler </a>
+										</li>
 
-                                        <li class="nav-item dropdown">
-                                            <a class="nav-link dropdown-toggle" href="/Home/Privacy/"> @* <i class="iconly-Lock icli"></i> *@  Gizlilik </a>
-                                        </li>
+										<li class="nav-item dropdown">
+											<a class="nav-link dropdown-toggle" href="/Home/Privacy/"> @* <i class="iconly-Lock icli"></i> *@  Gizlilik </a>
+										</li>
 
-                                        <li class="nav-item dropdown">
-                                            <a class="nav-link dropdown-toggle" href="/Home/About/"> @* <i class="iconly-Info-Circle icli"></i> *@  Hakkımızda </a>
-                                        </li>
+										<li class="nav-item dropdown">
+											<a class="nav-link dropdown-toggle" href="/Home/About/">  Hakkımızda </a>
+										</li>
 
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
+										<li class="nav-item dropdown">
+											<a class="nav-link dropdown-toggle" href="/Home/Contact/">  İletişim </a>
+										</li>
 
-                        <div class="right-nav">
-                            <div class="nav-number">
-                                <img src="~/fastkarttheme/assets/images/icon/music.png" class="img-fluid blur-up lazyload" alt="">
-                                <span>(123) 456 7890</span>
-                            </div>
-                            <a href="javascript:void(0)" class="btn theme-bg-color ms-3 fire-button"> <span>Hot Deals</span> </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </header>
-    <!-- Header End -->
-    <!-- mobile fix menu start -->
-    <div class="mobile-menu d-md-none d-block mobile-cart">
-        <ul>
-            <li class="active">
-                <a href="index.html">
-                    <i class="iconly-Home icli"></i>
-                    <span>Home</span>
-                </a>
-            </li>
+									</ul>
+								</div>
+							</div>
+						</div>
 
-            <li class="mobile-category">
-                <a href="javascript:void(0)">
-                    <i class="iconly-Category icli js-link"></i>
-                    <span>Category</span>
-                </a>
-            </li>
+						<div class="right-nav">
+							<div class="nav-number">
+								<img src="~/fastkarttheme/assets/images/icon/music.png" class="img-fluid blur-up lazyload" alt="">
+								<span>(123) 456 7890</span>
+							</div>
+							<a href="javascript:void(0)" class="btn theme-bg-color ms-3 fire-button"> <span>Hot Deals</span> </a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</header>
+	<!-- Header End -->
+	<!-- mobile fix menu start -->
+	<div class="mobile-menu d-md-none d-block mobile-cart">
+		<ul>
+			<li class="active">
+				<a href="index.html">
+					<i class="iconly-Home icli"></i>
+					<span>Home</span>
+				</a>
+			</li>
 
-            <li>
-                <a href="search.html" class="search-box">
-                    <i class="iconly-Search icli"></i>
-                    <span>Search</span>
-                </a>
-            </li>
+			<li class="mobile-category">
+				<a href="javascript:void(0)">
+					<i class="iconly-Category icli js-link"></i>
+					<span>Category</span>
+				</a>
+			</li>
 
-            <li>
-                <a href="wishlist.html" class="notifi-wishlist">
-                    <i class="iconly-Heart icli"></i>
-                    <span>My Wish</span>
-                </a>
-            </li>
+			<li>
+				<a href="search.html" class="search-box">
+					<i class="iconly-Search icli"></i>
+					<span>Search</span>
+				</a>
+			</li>
 
-            <li>
-                <a href="cart.html">
-                    <i class="iconly-Bag-2 icli fly-cate"></i>
-                    <span>Cart</span>
-                </a>
-            </li>
-        </ul>
-    </div>
-    <!-- mobile fix menu end -->
-    @RenderBody()
+			<li>
+				<a href="wishlist.html" class="notifi-wishlist">
+					<i class="iconly-Heart icli"></i>
+					<span>My Wish</span>
+				</a>
+			</li>
 
-    <!-- 404 Section Start -->
-    @*     <section class="section-404 section-lg-space">
+			<li>
+				<a href="cart.html">
+					<i class="iconly-Bag-2 icli fly-cate"></i>
+					<span>Cart</span>
+				</a>
+			</li>
+		</ul>
+	</div>
+	<!-- mobile fix menu end -->
+	@RenderBody()
+
+	<!-- 404 Section Start -->
+	@*     <section class="section-404 section-lg-space">
     <div class="container-fluid-lg">
     </div>  BOŞ
     </section> *@
-    <!-- 404 Section End -->
-    <!-- Footer Section Start -->
-    <footer class="section-t-space">
-        <div class="container-fluid-lg">
-            <div class="service-section">
-                <div class="row g-3">
-                    <div class="col-12">
-                        <div class="service-contain">
-                            <div class="service-box">
-                                <div class="service-image">
-                                    <img src="https://themes.pixelstrap.com/fastkart/assets/svg/product.svg" class="blur-up lazyload" alt="">
-                                </div>
+	<!-- 404 Section End -->
+	<!-- Footer Section Start -->
+	<footer class="section-t-space">
+		<div class="container-fluid-lg">
+			<div class="service-section">
+				<div class="row g-3">
+					<div class="col-12">
+						<div class="service-contain">
+							<div class="service-box">
+								<div class="service-image">
+									<img src="https://themes.pixelstrap.com/fastkart/assets/svg/product.svg" class="blur-up lazyload" alt="">
+								</div>
 
-                                <div class="service-detail">
-                                    <h5> Güvenilir ve Doğru Ürünler </h5>
-                                </div>
-                            </div>
+								<div class="service-detail">
+									<h5> Güvenilir ve Doğru Ürünler </h5>
+								</div>
+							</div>
 
-                            <div class="service-box">
-                                <div class="service-image">
-                                    <img src="https://themes.pixelstrap.com/fastkart/assets/svg/delivery.svg" class="blur-up lazyload" alt="">
-                                </div>
+							<div class="service-box">
+								<div class="service-image">
+									<img src="https://themes.pixelstrap.com/fastkart/assets/svg/delivery.svg" class="blur-up lazyload" alt="">
+								</div>
 
-                                <div class="service-detail">
-                                    <h5> Ücretsiz Kargo İmkanı</h5>
-                                </div>
-                            </div>
+								<div class="service-detail">
+									<h5> Ücretsiz Kargo İmkanı</h5>
+								</div>
+							</div>
 
-                            <div class="service-box">
-                                <div class="service-image">
-                                    <img src="https://themes.pixelstrap.com/fastkart/assets/svg/discount.svg" class="blur-up lazyload" alt="">
-                                </div>
+							<div class="service-box">
+								<div class="service-image">
+									<img src="https://themes.pixelstrap.com/fastkart/assets/svg/discount.svg" class="blur-up lazyload" alt="">
+								</div>
 
-                                <div class="service-detail">
-                                    <h5> İndirim & Kampanyalar </h5>
-                                </div>
-                            </div>
+								<div class="service-detail">
+									<h5> İndirim & Kampanyalar </h5>
+								</div>
+							</div>
 
-                            <div class="service-box">
-                                <div class="service-image">
-                                    <img src="https://themes.pixelstrap.com/fastkart/assets/svg/market.svg" class="blur-up lazyload" alt="">
-                                </div>
+							<div class="service-box">
+								<div class="service-image">
+									<img src="https://themes.pixelstrap.com/fastkart/assets/svg/market.svg" class="blur-up lazyload" alt="">
+								</div>
 
-                                <div class="service-detail">
-                                    <h5> En İyi Fiyat Garantisi </h5>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+								<div class="service-detail">
+									<h5> En İyi Fiyat Garantisi </h5>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
 
-            <div class="main-footer section-b-space section-t-space">
-                <div class="row g-md-4 g-3">
-                    <div class="col-xl-3 col-lg-4 col-sm-6">
-                        <div class="footer-logo">
-                            <div class="theme-logo">
-                                <a href="/Home/">
-                                    @await Component.InvokeAsync("SiteLogoMarket")
-                                </a>
-                            </div>
+			<div class="main-footer section-b-space section-t-space">
+				<div class="row g-md-4 g-3">
+					<div class="col-xl-3 col-lg-4 col-sm-6">
+						<div class="footer-logo">
+							<div class="theme-logo">
+								<a href="/Home/">
+									@await Component.InvokeAsync("SiteLogoMarket")
+								</a>
+							</div>
 
-                            <div class="footer-logo-contain">
-                                <p>
-                                    We are a friendly sa
-                                </p>
+							<div class="footer-logo-contain">
+								<p>
+									We are a friendly sa
+								</p>
 
-                                <ul class="address">
-                                    <li>
-                                        <i data-feather="home"></i>
-                                        <a href="javascript:void(0)">1418 Riverwood Drive, CA 96052, US</a>
-                                    </li>
-                                    <li>
-                                        <i data-feather="mail"></i>
-                                        <a href="javascript:void(0)">support@fastkart.com</a>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
+								<ul class="address">
+									<li>
+										<i data-feather="home"></i>
+										<a href="javascript:void(0)">1418 Riverwood Drive, CA 96052, US</a>
+									</li>
+									<li>
+										<i data-feather="mail"></i>
+										<a href="javascript:void(0)">support@fastkart.com</a>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
 
-                    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6">
-                        <div class="footer-title">
-                            <h4>Categories</h4>
-                        </div>
+					<div class="col-xl-2 col-lg-3 col-md-4 col-sm-6">
+						<div class="footer-title">
+							<h4>Categories</h4>
+						</div>
 
-                        <div class="footer-contain">
-                            <ul>
-                                <li>
-                                    <a href="shop-left-sidebar.html" class="text-content">Vegetables & Fruit</a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
+						<div class="footer-contain">
+							<ul>
+								<li>
+									<a href="shop-left-sidebar.html" class="text-content">Vegetables & Fruit</a>
+								</li>
+							</ul>
+						</div>
+					</div>
 
-                    <div class="col-xl col-lg-2 col-sm-3">
-                        <div class="footer-title">
-                            <h4>Useful Links</h4>
-                        </div>
+					<div class="col-xl col-lg-2 col-sm-3">
+						<div class="footer-title">
+							<h4>Useful Links</h4>
+						</div>
 
-                        <div class="footer-contain">
-                            <ul>
-                                <li>
-                                    <a href="index.html" class="text-content">Home</a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
+						<div class="footer-contain">
+							<ul>
+								<li>
+									<a href="index.html" class="text-content">Home</a>
+								</li>
+							</ul>
+						</div>
+					</div>
 
-                    <div class="col-xl-2 col-sm-3">
-                        <div class="footer-title">
-                            <h4>Help Center</h4>
-                        </div>
+					<div class="col-xl-2 col-sm-3">
+						<div class="footer-title">
+							<h4>Help Center</h4>
+						</div>
 
-                        <div class="footer-contain">
-                            <ul>
-                                <li>
-                                    <a href="order-success.html" class="text-content">Your Order</a>
-                                </li>
+						<div class="footer-contain">
+							<ul>
+								<li>
+									<a href="order-success.html" class="text-content">Your Order</a>
+								</li>
 
-                            </ul>
-                        </div>
-                    </div>
+							</ul>
+						</div>
+					</div>
 
-                    <div class="col-xl-3 col-lg-4 col-sm-6">
-                        <div class="footer-title">
-                            <h4>Contact Us</h4>
-                        </div>
+					<div class="col-xl-3 col-lg-4 col-sm-6">
+						<div class="footer-title">
+							<h4>Contact Us</h4>
+						</div>
 
-                        <div class="footer-contact">
-                            <ul>
-                                <li>
-                                    <div class="footer-number">
-                                        <i data-feather="phone"></i>
-                                        <div class="contact-number">
-                                            <h6 class="text-content">Hotline 24/7 :</h6>
-                                            <h5>+91 888 104 2340</h5>
-                                        </div>
-                                    </div>
-                                </li>
+						<div class="footer-contact">
+							<ul>
+								<li>
+									<div class="footer-number">
+										<i data-feather="phone"></i>
+										<div class="contact-number">
+											<h6 class="text-content">Hotline 24/7 :</h6>
+											<h5>+91 888 104 2340</h5>
+										</div>
+									</div>
+								</li>
 
-                                <li>
-                                    <div class="footer-number">
-                                        <i data-feather="mail"></i>
-                                        <div class="contact-number">
-                                            <h6 class="text-content">Email Address :</h6>
-                                            <h5>fastkart@hotmail.com</h5>
-                                        </div>
-                                    </div>
-                                </li>
+								<li>
+									<div class="footer-number">
+										<i data-feather="mail"></i>
+										<div class="contact-number">
+											<h6 class="text-content">Email Address :</h6>
+											<h5>fastkart@hotmail.com</h5>
+										</div>
+									</div>
+								</li>
 
-                                <li class="social-app">
-                                    <h5 class="mb-2 text-content">Download App :</h5>
-                                    <ul>
-                                        <li class="mb-0">
-                                            <a href="https://play.google.com/store/apps" target="_blank">
-                                                @* <img src="https://themes.pixelstrap.com/fastkart/assets/images/playstore.svg" class="blur-up lazyload" alt=""> *@
-                                            </a>
-                                        </li>
-                                        <li class="mb-0">
-                                            <a href="https://www.apple.com/in/app-store/" target="_blank">
-                                                @* <img src="https://themes.pixelstrap.com/fastkart/assets/images/appstore.svg" class="blur-up lazyload" alt=""> *@
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
+								<li class="social-app">
+									<h5 class="mb-2 text-content">Download App :</h5>
+									<ul>
+										<li class="mb-0">
+											<a href="https://play.google.com/store/apps" target="_blank">
+												<img src="https://themes.pixelstrap.com/fastkart/assets/images/playstore.svg" class="blur-up lazyload" alt="">
+											</a>
+										</li>
+										<li class="mb-0">
+											<a href="https://www.apple.com/in/app-store/" target="_blank">
+												<img src="https://themes.pixelstrap.com/fastkart/assets/images/appstore.svg" class="blur-up lazyload" alt="">
+											</a>
+										</li>
+									</ul>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
 
-            <div class="sub-footer section-small-space">
-                <div class="reserve">
-                    <h6 class="text-content">©2022 Fastkart All rights reserved</h6>
-                </div>
+			<div class="sub-footer section-small-space">
+				<div class="reserve">
+					<h6 class="text-content">©2022 Fastkart All rights reserved</h6>
+				</div>
 
-                <div class="payment">
-                    @* <img src="~/FastKartTheme/assets/images/payment/1.png" class="blur-up lazyload" alt=""> *@
-                </div>
+				<div class="payment">
+					@* <img src="~/FastKartTheme/assets/images/payment/1.png" class="blur-up lazyload" alt=""> *@
+				</div>
 
-                <div class="social-link">
-                    <h6 class="text-content">Stay connected :</h6>
-                    <ul>
-                        <li>
-                            <a href="https://www.facebook.com/" target="_blank">
-                                <i class="fa-brands fa-facebook-f"></i>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://twitter.com/" target="_blank">
-                                <i class="fa-brands fa-twitter"></i>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://www.instagram.com/" target="_blank">
-                                <i class="fa-brands fa-instagram"></i>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://in.pinterest.com/" target="_blank">
-                                <i class="fa-brands fa-pinterest-p"></i>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </footer>
-    <!-- Footer Section End -->
-    <!-- Tap to top and theme setting button start -->
-    <div class="theme-option">
-        <div class="back-to-top">
-            <a id="back-to-top" href="#"> <i class="fas fa-chevron-up"></i> </a>
-        </div>
-    </div>
-    <!-- Tap to top and theme setting button end -->
-    <!-- Bg overlay Start -->
-    <div class="bg-overlay"></div>
-    <!-- Bg overlay End -->
-    <!-- Sweet-Alert  -->
-    <script src="~/rizztheme/assets/libs/sweetalert2/sweetalert2.min.js"></script>
-    <script src="~/rizztheme/assets/js/pages/sweet-alert.init.js"></script>
+				<div class="social-link">
+					<h6 class="text-content">Stay connected :</h6>
+					<ul>
+						<li>
+							<a href="https://www.facebook.com/" target="_blank">
+								<i class="fa-brands fa-facebook-f"></i>
+							</a>
+						</li>
+						<li>
+							<a href="https://twitter.com/" target="_blank">
+								<i class="fa-brands fa-twitter"></i>
+							</a>
+						</li>
+						<li>
+							<a href="https://www.instagram.com/" target="_blank">
+								<i class="fa-brands fa-instagram"></i>
+							</a>
+						</li>
+						<li>
+							<a href="https://in.pinterest.com/" target="_blank">
+								<i class="fa-brands fa-pinterest-p"></i>
+							</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</footer>
+	<!-- Footer Section End -->
+	<!-- Tap to top and theme setting button start -->
+	<div class="theme-option">
+		<div class="back-to-top">
+			<a id="back-to-top" href="#"> <i class="fas fa-chevron-up"></i> </a>
+		</div>
+	</div>
+	<!-- Tap to top and theme setting button end -->
+	<!-- Bg overlay Start -->
+	<div class="bg-overlay"></div>
+	<!-- Bg overlay End -->
+	<!-- Sweet-Alert  -->
+	<script src="~/rizztheme/assets/libs/sweetalert2/sweetalert2.min.js"></script>
+	<script src="~/rizztheme/assets/js/pages/sweet-alert.init.js"></script>
 
-    <!-- latest jquery-->
-    <script src="~/FastKartTheme/assets/js/jquery-3.6.0.min.js"></script>
+	<!-- latest jquery-->
+	<script src="~/FastKartTheme/assets/js/jquery-3.6.0.min.js"></script>
 
-    <!-- jquery ui-->
-    <script src="~/FastKartTheme/assets/js/jquery-ui.min.js"></script>
+	<!-- jquery ui-->
+	<script src="~/FastKartTheme/assets/js/jquery-ui.min.js"></script>
 
-    <!-- Bootstrap js-->
-    <script src="~/FastKartTheme/assets/js/bootstrap/bootstrap.bundle.min.js"></script>
-    <script src="~/FastKartTheme/assets/js/bootstrap/popper.min.js"></script>
-    <script src="~/FastKartTheme/assets/js/bootstrap/bootstrap-notify.min.js"></script>
+	<!-- Bootstrap js-->
+	<script src="~/FastKartTheme/assets/js/bootstrap/bootstrap.bundle.min.js"></script>
+	<script src="~/FastKartTheme/assets/js/bootstrap/popper.min.js"></script>
+	<script src="~/FastKartTheme/assets/js/bootstrap/bootstrap-notify.min.js"></script>
 
-    <!-- Lazyload Js -->
-    <script src="~/FastKartTheme/assets/js/lazysizes.min.js"></script>
+	<!-- Lazyload Js -->
+	<script src="~/FastKartTheme/assets/js/lazysizes.min.js"></script>
 
-    <!-- Slick js-->
-    <script src="~/FastKartTheme/assets/js/slick/slick.js"></script>
-    <script src="~/FastKartTheme/assets/js/slick/slick-animation.min.js"></script>
-    <script src="~/FastKartTheme/assets/js/slick/custom_slick.js"></script>
+	<!-- Slick js-->
+	<script src="~/FastKartTheme/assets/js/slick/slick.js"></script>
+	<script src="~/FastKartTheme/assets/js/slick/slick-animation.min.js"></script>
+	<script src="~/FastKartTheme/assets/js/slick/custom_slick.js"></script>
 
-    <!-- feather icon js-->
-    <script src="~/FastKartTheme/assets/js/feather/feather.min.js"></script>
-    <script src="~/FastKartTheme/assets/js/feather/feather-icon.js"></script>
+	<!-- feather icon js-->
+	<script src="~/FastKartTheme/assets/js/feather/feather.min.js"></script>
+	<script src="~/FastKartTheme/assets/js/feather/feather-icon.js"></script>
 
-    <!-- script js -->
-    <script src="~/FastKartTheme/assets/js/script.js"></script>
+	<!-- script js -->
+	<script src="~/FastKartTheme/assets/js/script.js"></script>
 
-    <!-- theme setting js -->
-    <script src="~/FastKartTheme/assets/js/theme-setting.js"></script>
+	<!-- theme setting js -->
+	<script src="~/FastKartTheme/assets/js/theme-setting.js"></script>
 
-    @* <script src="~/js/layout.js"> </script> *@
-    <script src="~/jsmarket/layout.js"></script>
+	@* <script src="~/js/layout.js"> </script> *@
+	<script src="~/jsmarket/layout.js"></script>
 
-    @await RenderSectionAsync("Scripts", required: false)
+	@await RenderSectionAsync("Scripts", required: false)
 
 </body>
 
