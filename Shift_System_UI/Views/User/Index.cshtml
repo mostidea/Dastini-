@@ -50,31 +50,7 @@
 								DashBoard
 							</button>
 						</li>
-						<li class="nav-item" role="presentation">
-							<button class="nav-link" id="pills-order-tab" data-bs-toggle="pill"
-											data-bs-target="#pills-order" type="button">
-								<i data-feather="shopping-bag"></i> Siparişlerim
-							</button>
-						</li>
-						<li class="nav-item" role="presentation">
-							<button class="nav-link" id="pills-wishlist-tab" data-bs-toggle="pill"
-											data-bs-target="#pills-wishlist" type="button">
-								<i data-feather="heart"></i>
-								Favorilerim
-							</button>
-						</li>
-						<li class="nav-item" role="presentation">
-							<button class="nav-link" id="pills-card-tab" data-bs-toggle="pill"
-											data-bs-target="#pills-card" type="button" role="tab">
-								<i data-feather="credit-card"></i> Kayıtlı Kartlarım
-							</button>
-						</li>
-						<li class="nav-item" role="presentation">
-							<button class="nav-link" id="pills-address-tab" data-bs-toggle="pill"
-											data-bs-target="#pills-address" type="button" role="tab">
-								<i data-feather="map-pin"></i> Adreslerim
-							</button>
-						</li>
+
 						<li class="nav-item" role="presentation">
 							<button class="nav-link" id="pills-profile-tab" data-bs-toggle="pill"
 											data-bs-target="#pills-profile" type="button" role="tab">
@@ -82,10 +58,25 @@
 								Profilim
 							</button>
 						</li>
+
+						<li class="nav-item" role="presentation">
+							<button class="nav-link" id="pills-order-tab" data-bs-toggle="pill"
+											data-bs-target="#pills-order" type="button">
+								<i data-feather="shopping-bag"></i> Siparişlerim
+							</button>
+						</li>
+				
+						<li class="nav-item" role="presentation">
+							<button class="nav-link" id="pills-address-tab" data-bs-toggle="pill"
+											data-bs-target="#pills-address" type="button" role="tab">
+								<i data-feather="map-pin"></i> Adreslerim
+							</button>
+						</li>
+
 						<li class="nav-item" role="presentation">
 							<button class="nav-link" id="pills-download-tab" data-bs-toggle="pill"
 											data-bs-target="#pills-download" type="button" role="tab">
-								<i data-feather="download"></i>Download
+								<i data-feather="download"></i> Kuponlarım
 							</button>
 						</li>
 						<li class="nav-item" role="presentation">
@@ -238,81 +229,7 @@
 								</div>
 							</div>
 						</div>
-
-						<div class="tab-pane fade" id="pills-wishlist" role="tabpanel">
-							<div class="dashboard-wishlist">
-								<div class="title">
-									<h2>My Wishlist History</h2>
-									<span class="title-leaf title-leaf-gray">
-										<svg class="icon-width bg-gray">
-											<use xlink:href="https://themes.pixelstrap.com/fastkart/assets/svg/leaf.svg#leaf"></use>
-										</svg>
-									</span>
-								</div>
-								<div class="row g-sm-4 g-3">
-
-									@foreach (var item in Model.Favourites)
-									{
-										var product = item.ProductVariant.Product;
-										var showcaseImage = product.ProductImages.FirstOrDefault(x => x.Showcase == true) ?? product.ProductImages.FirstOrDefault();
-										var hoverImage = product.ProductImages.FirstOrDefault(x => !x.Showcase == true) ?? showcaseImage;
-
-										<div class="col-xxl-3 col-lg-6 col-md-4 col-sm-6">
-											<div class="product-box-3 theme-bg-white h-100">
-												<div class="product-header">
-													<div class="product-image">
-														<a href="/Products/Detail?productId=@product.Id">
-															<img src="~/Uploads/ProductImages/@(showcaseImage?.ImageUrl ?? "default.png")"
-																	 class="img-fluid blur-up lazyload" alt="">
-														</a>
-														<div class="product-header-top">
-															<a href="/Products/DeleteFavourite?id=@item.Id" class="btn wishlist-button close_button">
-																<i data-feather="x"></i>
-															</a>
-														</div>
-													</div>
-												</div>
-												<div class="product-footer">
-													<div class="product-detail">
-														<span class="span-name"> @product.SubCategory?.Name </span>
-														<a>
-															<h5 class="name">  @product.Name  </h5>
-														</a>
-														<p class="text-content mt-1 mb-2 product-content">
-															Cheesy feet
-															sdFDDFHgfdFDHGFHJFGASDFGGFD
-															croque monsieur.
-														</p>
-														<h6 class="unit mt-1">250 ml</h6>
-														<h5 class="price">
-															<span class="theme-color"> @item.ProductVariant?.Price </span>
-															<del>$15.15</del>
-														</h5>
-														<div class="add-to-cart-box mt-2">
-															<button class="btn btn-add-cart addcart-button"
-																			tabindex="0">
-																Add
-																<span class="add-icon">
-																	<i class="fa-solid fa-plus"></i>
-																</span>
-															</button>
-															<div class="cart_qty qty-box">
-																<div class="input-group">
-																	<a href="/Products/Detail?productId=@item.Id" class="qty-right-plus" data-type="plus" data-field="">
-																		<i class="fa fa-plus"></i>
-																	</a>
-																</div>
-															</div>
-														</div>
-													</div>
-												</div>
-											</div>
-										</div>
-									}
-								</div>
-							</div>
-						</div>
-
+										 
 						<div class="tab-pane fade" id="pills-order" role="tabpanel">
 							<div class="dashboard-order">
 								<div class="title">
@@ -343,7 +260,7 @@
 												</div>
 
 												<div class="d-flex align-items-center gap-2">
-														<button style="color:white" class="btn btn-sm theme-bg-color ms-3 fire-button toggle-detail" type="button">
+													<button style="color:white" class="btn btn-sm theme-bg-color ms-3 fire-button toggle-detail" type="button">
 														Detay
 													</button>
 													<button class="btn btn-sm btn-animation w-100 justify-content-center">
@@ -371,10 +288,10 @@
 																	<div class="size-box">
 																		<h6 class="text-content"> Fiyat : </h6>
 																		<h5> @item2.UnitPrice.Value.ToString("C") </h5>
-															&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+																		&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 																		<h6 class="text-content"> Adet : </h6>
 																		<h5> @item2.Quantity </h5>
-																&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+																		&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 																		<h6 class="text-content">Puan : </h6>
 																		<div class="product-rating ms-2">
 																			<ul class="rating">
@@ -425,8 +342,7 @@
 
 									<button class="btn theme-bg-color text-white btn-sm fw-bold mt-lg-0 mt-3"
 													data-bs-toggle="modal" data-bs-target="#add-address">
-										<i data-feather="plus"
-											 class="me-2"></i> Add New Address
+										<i data-feather="plus" class="me-2"></i> Add New Address
 									</button>
 								</div>
 
@@ -434,13 +350,9 @@
 
 									@foreach (var item in Model.Addresses)
 									{
-										<div class="col-xxl-4 col-xl-6 col-lg-12 col-md-6">
+										<div class="col-xxl-6 col-xl-6 col-lg-12 col-md-6">
 											<div class="address-box">
 												<div>
-													<div class="form-check">
-														<input class="form-check-input" type="radio" name="jack"
-																	 id="flexRadioDefault2" checked>
-													</div>
 
 													<div class="label">
 														<label>@item.Name</label>
@@ -449,31 +361,27 @@
 													<div class="table-responsive address-table">
 														<table class="table">
 															<tbody>
+
 																<tr>
-																	<td colspan="2">  @item.Name </td>
+																	<td> Address : </td>
+																	<td> <p> @item.AddressLine1 </p> </td>
+																</tr>
+																<tr>
+																	<td>Posta Kodu : </td>
+																	<td> <p> @item.PostalCode </p> </td>
 																</tr>
 
 																<tr>
-																	<td>Address :</td>
-																	<td>
-																		<p>
-																			@item.AddressLine1
-																		</p>
-																	</td>
-																</tr>
-
-																<tr>
-																	<td> Posta Kodu :</td>
-																	<td> @item.PostalCode </td>
-																</tr>
-
-																<tr>
-																	<td>Phone :</td>
-																	<td>+ 812-710-3798</td>
+																	<td> Mahalle :</td>
+																	<td> @item.Neighbourhood.Name </td>
 																</tr>
 																<tr>
-																	<td>İl İlçe :</td>
-																	<td> @item.District.Name / @item.City.Name </td>
+																	<td> İlçe :</td>
+																	<td> @item.District.Name </td>
+																</tr>
+																<tr>
+																	<td> İl :</td>
+																	<td> @item.City.Name </td>
 																</tr>
 															</tbody>
 														</table>
@@ -496,264 +404,12 @@
 										</div>
 									}
 
-
-								</div>
-							</div>
-						</div>
-
-						<div class="tab-pane fade" id="pills-card" role="tabpanel">
-							<div class="dashboard-card">
-								<div class="title title-flex">
-									<div>
-										<h2>My Card Details</h2>
-										<span class="title-leaf">
-											<svg class="icon-width bg-gray">
-												<use xlink:href="https://themes.pixelstrap.com/fastkart/assets/svg/leaf.svg#leaf"></use>
-											</svg>
-										</span>
-									</div>
-
-									<button class="btn theme-bg-color text-white btn-sm fw-bold mt-lg-0 mt-3"
-													data-bs-toggle="modal" data-bs-target="#editCard">
-										<i data-feather="plus"
-											 class="me-2"></i> Add New Card
-									</button>
-								</div>
-
-								<div class="row g-4">
-									<div class="col-xxl-4 col-xl-6 col-lg-12 col-sm-6">
-										<div class="payment-card-detail">
-											<div class="card-details">
-												<div class="card-number">
-													<h4>XXXX - XXXX - XXXX - 2548</h4>
-												</div>
-
-												<div class="valid-detail">
-													<div class="title">
-														<span>valid</span>
-														<span>thru</span>
-													</div>
-													<div class="date">
-														<h3>08/05</h3>
-													</div>
-													<div class="primary">
-														<span class="badge bg-pill badge-light">primary</span>
-													</div>
-												</div>
-
-												<div class="name-detail">
-													<div class="name">
-														<h5>Audrey Carol</h5>
-													</div>
-													<div class="card-img">
-														<img src="../assets/images/payment-icon/1.jpg"
-																 class="img-fluid blur-up lazyloaded" alt="">
-													</div>
-												</div>
-											</div>
-
-											<div class="edit-card">
-												<a data-bs-toggle="modal" data-bs-target="#editCard"
-													 href="javascript:void(0)"><i class="far fa-edit"></i> edit</a>
-												<a href="javascript:void(0)" data-bs-toggle="modal"
-													 data-bs-target="#removeProfile">
-													<i class="far fa-minus-square"></i> delete
-												</a>
-											</div>
-										</div>
-
-										<div class="edit-card-mobile">
-											<a data-bs-toggle="modal" data-bs-target="#editCard"
-												 href="javascript:void(0)"><i class="far fa-edit"></i> edit</a>
-											<a href="javascript:void(0)">
-												<i class="far fa-minus-square"></i>
-												delete
-											</a>
-										</div>
-									</div>
-
-									<div class="col-xxl-4 col-xl-6 col-lg-12 col-sm-6">
-										<div class="payment-card-detail">
-											<div class="card-details card-visa">
-												<div class="card-number">
-													<h4>XXXX - XXXX - XXXX - 1536</h4>
-												</div>
-
-												<div class="valid-detail">
-													<div class="title">
-														<span>valid</span>
-														<span>thru</span>
-													</div>
-													<div class="date">
-														<h3>12/23</h3>
-													</div>
-													<div class="primary">
-														<span class="badge bg-pill badge-light">primary</span>
-													</div>
-												</div>
-
-												<div class="name-detail">
-													<div class="name">
-														<h5>Leah Heather</h5>
-													</div>
-													<div class="card-img">
-														<img src="../assets/images/payment-icon/2.jpg"
-																 class="img-fluid blur-up lazyloaded" alt="">
-													</div>
-												</div>
-											</div>
-
-											<div class="edit-card">
-												<a data-bs-toggle="modal" data-bs-target="#editCard"
-													 href="javascript:void(0)"><i class="far fa-edit"></i> edit</a>
-												<a href="javascript:void(0)" data-bs-toggle="modal"
-													 data-bs-target="#removeProfile">
-													<i class="far fa-minus-square"></i> delete
-												</a>
-											</div>
-										</div>
-
-										<div class="edit-card-mobile">
-											<a data-bs-toggle="modal" data-bs-target="#editCard"
-												 href="javascript:void(0)"><i class="far fa-edit"></i> edit</a>
-											<a href="javascript:void(0)">
-												<i class="far fa-minus-square"></i>
-												delete
-											</a>
-										</div>
-									</div>
-
-									<div class="col-xxl-4 col-xl-6 col-lg-12 col-sm-6">
-										<div class="payment-card-detail">
-											<div class="card-details debit-card">
-												<div class="card-number">
-													<h4>XXXX - XXXX - XXXX - 1366</h4>
-												</div>
-
-												<div class="valid-detail">
-													<div class="title">
-														<span>valid</span>
-														<span>thru</span>
-													</div>
-													<div class="date">
-														<h3>05/21</h3>
-													</div>
-													<div class="primary">
-														<span class="badge bg-pill badge-light">primary</span>
-													</div>
-												</div>
-
-												<div class="name-detail">
-													<div class="name">
-														<h5>mark jecno</h5>
-													</div>
-													<div class="card-img">
-														<img src="../assets/images/payment-icon/3.jpg"
-																 class="img-fluid blur-up lazyloaded" alt="">
-													</div>
-												</div>
-											</div>
-
-											<div class="edit-card">
-												<a data-bs-toggle="modal" data-bs-target="#editCard"
-													 href="javascript:void(0)"><i class="far fa-edit"></i> edit</a>
-												<a href="javascript:void(0)" data-bs-toggle="modal"
-													 data-bs-target="#removeProfile">
-													<i class="far fa-minus-square"></i> delete
-												</a>
-											</div>
-										</div>
-
-										<div class="edit-card-mobile">
-											<a data-bs-toggle="modal" data-bs-target="#editCard"
-												 href="javascript:void(0)"><i class="far fa-edit"></i> edit</a>
-											<a href="javascript:void(0)">
-												<i class="far fa-minus-square"></i>
-												delete
-											</a>
-										</div>
-									</div>
 								</div>
 							</div>
 						</div>
 
 						<div class="tab-pane fade" id="pills-profile" role="tabpanel">
 							<div class="dashboard-profile">
-								<div class="title">
-									<h2>My Profile</h2>
-									<span class="title-leaf">
-										<svg class="icon-width bg-gray">
-											<use xlink:href="https://themes.pixelstrap.com/fastkart/assets/svg/leaf.svg#leaf"></use>
-										</svg>
-									</span>
-								</div>
-
-								<div class="profile-detail dashboard-bg-box">
-									<div class="dashboard-title">
-										<h3>Profile Name</h3>
-									</div>
-									<div class="profile-name-detail">
-										<div class="d-sm-flex align-items-center d-block">
-											<h3> Emrah Bey </h3>
-											<div class="product-rating profile-rating">
-												<ul class="rating">
-													<li>
-														<i data-feather="star" class="fill"></i>
-													</li>
-													<li>
-														<i data-feather="star" class="fill"></i>
-													</li>
-													<li>
-														<i data-feather="star" class="fill"></i>
-													</li>
-													<li>
-														<i data-feather="star"></i>
-													</li>
-													<li>
-														<i data-feather="star"></i>
-													</li>
-												</ul>
-											</div>
-										</div>
-
-										<a href="javascript:void(0)" data-bs-toggle="modal"
-											 data-bs-target="#editProfile">Edit</a>
-									</div>
-
-									<div class="location-profile">
-										<ul>
-											<li>
-												<div class="location-box">
-													<i data-feather="map-pin"></i>
-													<h6>Downers Grove, IL</h6>
-												</div>
-											</li>
-
-											<li>
-												<div class="location-box">
-													<i data-feather="mail"></i>
-													<h6>vicki.pope@gmail.com</h6>
-												</div>
-											</li>
-
-											<li>
-												<div class="location-box">
-													<i data-feather="check-square"></i>
-													<h6>Licensed for 2 years</h6>
-												</div>
-											</li>
-										</ul>
-									</div>
-
-									<div class="profile-description">
-										<p>
-											Residences can be classified by and how they are connected to
-											neighbouring residences and land. Different types of housing tenure can
-											be used for the same physical type.
-										</p>
-									</div>
-								</div>
-
 								<div class="profile-about dashboard-bg-box">
 									<div class="row">
 										<div class="col-xxl-7">
@@ -765,26 +421,22 @@
 												<table class="table">
 													<tbody>
 														<tr>
-															<td>Gender :</td>
-															<td>Female</td>
+															<td> Kullanıcı Adı :</td>
+															<td> <input type="text" class="form-control" value="@Model.LoggedInUser.UserName" /> </td>
 														</tr>
 														<tr>
-															<td>Birthday :</td>
-															<td>21/05/1997</td>
+															<td> Ad Soyad :</td>
+															<td> <input type="text" class="form-control" value="@Model.LoggedInUser.FullName" /> </td>
 														</tr>
 														<tr>
-															<td>Phone Number :</td>
+															<td> Telefon :</td>
 															<td>
 																<a href="javascript:void(0)">
-																	+91 846 - 547 -
-																	210
+																	<input type="text" class="form-control" value="@Model.LoggedInUser.PhoneNumber" />
 																</a>
 															</td>
 														</tr>
-														<tr>
-															<td>Address :</td>
-															<td>549 Sulphur Springs Road, Downers, IL</td>
-														</tr>
+
 													</tbody>
 												</table>
 											</div>
@@ -836,7 +488,7 @@
 						<div class="tab-pane fade" id="pills-download" role="tabpanel">
 							<div class="dashboard-download">
 								<div class="title">
-									<h2>My Download</h2>
+									<h2> Kuponlarım </h2>
 									<span class="title-leaf">
 										<svg class="icon-width bg-gray">
 											<use xlink:href="https://themes.pixelstrap.com/fastkart/assets/svg/leaf.svg#leaf"></use>
@@ -845,56 +497,6 @@
 								</div>
 
 								<div class="download-detail dashboard-bg-box">
-									<form>
-										<div class="input-group download-form">
-											<input type="text" class="form-control"
-														 placeholder="Search your download">
-											<button class="btn theme-bg-color text-light" type="button"
-															id="button-addon2">
-												Search
-											</button>
-										</div>
-									</form>
-
-									<div class="select-filter-box">
-										<select class="form-select">
-											<option selected="">All marketplaces</option>
-											<option value="1">One</option>
-											<option value="2">Two</option>
-											<option value="3">Three</option>
-										</select>
-
-
-										<ul class="nav nav-pills filter-box" id="pills-tab" role="tablist">
-											<li class="nav-item" role="presentation">
-												<button class="nav-link active" id="pills-data-tab"
-																data-bs-toggle="pill" data-bs-target="#pills-data"
-																type="button">
-													Data Purchased
-												</button>
-											</li>
-											<li class="nav-item" role="presentation">
-												<button class="nav-link" id="pills-title-tab" data-bs-toggle="pill"
-																data-bs-target="#pills-title" type="button">
-													Title
-												</button>
-											</li>
-											<li class="nav-item" role="presentation">
-												<button class="nav-link" id="pills-rating-tab" data-bs-toggle="pill"
-																data-bs-target="#pills-rating" type="button">
-													My Rating
-												</button>
-											</li>
-											<li class="nav-item" role="presentation">
-												<button class="nav-link" id="pills-recent-tab" data-bs-toggle="pill"
-																data-bs-target="#pills-recent" type="button">
-													Recent
-													Updates
-												</button>
-											</li>
-										</ul>
-									</div>
-
 									<div class="tab-content" id="pills-tabContent">
 										<div class="tab-pane fade show active" id="pills-data" role="tabpanel">
 											<div class="download-table">
@@ -902,587 +504,29 @@
 													<table class="table">
 														<thead>
 															<tr>
-																<th>No</th>
-																<th>Image</th>
-																<th>Name</th>
-																<th></th>
+																<th> Kupon Adı </th>
+																<th> Tutar </th>
+																<th> Son Kullanma Tarihi </th>
 															</tr>
 														</thead>
 														<tbody>
-															<tr>
-																<td>1</td>
-																<td>
-																	<img src="../assets/images/theme-icon/1.png"
-																			 class="img-fluid" alt="">
-																</td>
-																<td>Sheltos - Real Estate Angular 17 Template</td>
-																<td>
-																	<div class="dropdown download-dropdown">
-																		<button class="btn dropdown-toggle"
-																						type="button"
-																						data-bs-toggle="dropdown">
-																			Download
-																		</button>
-																		<ul class="dropdown-menu">
-																			<li>
-																				<a class="dropdown-item"
-																					 href="#">
-																					All files
-																					& documentation
-																				</a>
-																			</li>
-																			<li>
-																				<a class="dropdown-item"
-																					 href="#">
-																					License
-																					certificate & purchase code
-																					(PDF)
-																				</a>
-																			</li>
-																			<li>
-																				<a class="dropdown-item"
-																					 href="#">
-																					License
-																					certificate & purchase code
-																					(text)
-																				</a>
-																			</li>
-																		</ul>
-																	</div>
-																</td>
-															</tr>
-															<tr>
-																<td>2</td>
-																<td>
-																	<img src="../assets/images/theme-icon/2.png"
-																			 class="img-fluid" alt="">
-																</td>
-																<td>
-																	Oslo - Multipurpose Shopify Theme. Fast, Clean,
-																	and
-																	Flexible. OS 2.0
-																</td>
-																<td>
-																	<div class="dropdown download-dropdown">
-																		<button class="btn dropdown-toggle"
-																						type="button"
-																						data-bs-toggle="dropdown">
-																			Download
-																		</button>
-																		<ul class="dropdown-menu">
-																			<li>
-																				<a class="dropdown-item"
-																					 href="#">
-																					All files
-																					& documentation
-																				</a>
-																			</li>
-																			<li>
-																				<a class="dropdown-item"
-																					 href="#">
-																					License
-																					certificate & purchase code
-																					(PDF)
-																				</a>
-																			</li>
-																			<li>
-																				<a class="dropdown-item"
-																					 href="#">
-																					License
-																					certificate & purchase code
-																					(text)
-																				</a>
-																			</li>
-																		</ul>
-																	</div>
-																</td>
-															</tr>
-															<tr>
-																<td>3</td>
-																<td>
-																	<img src="../assets/images/theme-icon/3.png"
-																			 class="img-fluid" alt="">
-																</td>
-																<td>Boho - React JS Admin Dashboard Template</td>
-																<td>
-																	<div class="dropdown download-dropdown">
-																		<button class="btn dropdown-toggle"
-																						type="button"
-																						data-bs-toggle="dropdown">
-																			Download
-																		</button>
-																		<ul class="dropdown-menu">
-																			<li>
-																				<a class="dropdown-item"
-																					 href="#">
-																					All files
-																					& documentation
-																				</a>
-																			</li>
-																			<li>
-																				<a class="dropdown-item"
-																					 href="#">
-																					License
-																					certificate & purchase code
-																					(PDF)
-																				</a>
-																			</li>
-																			<li>
-																				<a class="dropdown-item"
-																					 href="#">
-																					License
-																					certificate & purchase code
-																					(text)
-																				</a>
-																			</li>
-																		</ul>
-																	</div>
-																</td>
-															</tr>
-														</tbody>
-													</table>
-												</div>
-											</div>
-										</div>
-										<div class="tab-pane fade" id="pills-title">
-											<div class="download-table">
-												<div class="table-responsive">
-													<table class="table">
-														<thead>
-															<tr>
-																<th>No</th>
-																<th>Image</th>
-																<th>Name</th>
-																<th></th>
-															</tr>
-														</thead>
-														<tbody>
-															<tr>
-																<td>1</td>
-																<td>
-																	<img src="../assets/images/theme-icon/1.png"
-																			 class="img-fluid" alt="">
-																</td>
-																<td>Sheltos - Real Estate Angular 17 Template</td>
-																<td>
-																	<div class="dropdown download-dropdown">
-																		<button class="btn dropdown-toggle"
-																						type="button"
-																						data-bs-toggle="dropdown">
-																			Download
-																		</button>
-																		<ul class="dropdown-menu">
-																			<li>
-																				<a class="dropdown-item"
-																					 href="#">
-																					All files
-																					& documentation
-																				</a>
-																			</li>
-																			<li>
-																				<a class="dropdown-item"
-																					 href="#">
-																					License
-																					certificate & purchase code
-																					(PDF)
-																				</a>
-																			</li>
-																			<li>
-																				<a class="dropdown-item"
-																					 href="#">
-																					License
-																					certificate & purchase code
-																					(text)
-																				</a>
-																			</li>
-																		</ul>
-																	</div>
-																</td>
-															</tr>
-															<tr>
-																<td>2</td>
-																<td>
-																	<img src="../assets/images/theme-icon/2.png"
-																			 class="img-fluid" alt="">
-																</td>
-																<td>
-																	Oslo - Multipurpose Shopify Theme. Fast, Clean,
-																	and
-																	Flexible. OS 2.0
-																</td>
-																<td>
-																	<div class="dropdown download-dropdown">
-																		<button class="btn dropdown-toggle"
-																						type="button"
-																						data-bs-toggle="dropdown">
-																			Download
-																		</button>
-																		<ul class="dropdown-menu">
-																			<li>
-																				<a class="dropdown-item"
-																					 href="#">
-																					All files
-																					& documentation
-																				</a>
-																			</li>
-																			<li>
-																				<a class="dropdown-item"
-																					 href="#">
-																					License
-																					certificate & purchase code
-																					(PDF)
-																				</a>
-																			</li>
-																			<li>
-																				<a class="dropdown-item"
-																					 href="#">
-																					License
-																					certificate & purchase code
-																					(text)
-																				</a>
-																			</li>
-																		</ul>
-																	</div>
-																</td>
-															</tr>
-															<tr>
-																<td>3</td>
-																<td>
-																	<img src="../assets/images/theme-icon/3.png"
-																			 class="img-fluid" alt="">
-																</td>
-																<td>Boho - React JS Admin Dashboard Template</td>
-																<td>
-																	<div class="dropdown download-dropdown">
-																		<button class="btn dropdown-toggle"
-																						type="button"
-																						data-bs-toggle="dropdown">
-																			Download
-																		</button>
-																		<ul class="dropdown-menu">
-																			<li>
-																				<a class="dropdown-item"
-																					 href="#">
-																					All files
-																					& documentation
-																				</a>
-																			</li>
-																			<li>
-																				<a class="dropdown-item"
-																					 href="#">
-																					License
-																					certificate & purchase code
-																					(PDF)
-																				</a>
-																			</li>
-																			<li>
-																				<a class="dropdown-item"
-																					 href="#">
-																					License
-																					certificate & purchase code
-																					(text)
-																				</a>
-																			</li>
-																		</ul>
-																	</div>
-																</td>
-															</tr>
-														</tbody>
-													</table>
-												</div>
-											</div>
-										</div>
-										<div class="tab-pane fade" id="pills-rating">
-											<div class="download-table">
-												<div class="table-responsive">
-													<table class="table">
-														<thead>
-															<tr>
-																<th>No</th>
-																<th>Image</th>
-																<th>Name</th>
-																<th></th>
-															</tr>
-														</thead>
-														<tbody>
-															<tr>
-																<td>1</td>
-																<td>
-																	<img src="../assets/images/theme-icon/1.png"
-																			 class="img-fluid" alt="">
-																</td>
-																<td>Sheltos - Real Estate Angular 17 Template</td>
-																<td>
-																	<div class="dropdown download-dropdown">
-																		<button class="btn dropdown-toggle"
-																						type="button"
-																						data-bs-toggle="dropdown">
-																			Download
-																		</button>
-																		<ul class="dropdown-menu">
-																			<li>
-																				<a class="dropdown-item"
-																					 href="#">
-																					All files
-																					& documentation
-																				</a>
-																			</li>
-																			<li>
-																				<a class="dropdown-item"
-																					 href="#">
-																					License
-																					certificate & purchase code
-																					(PDF)
-																				</a>
-																			</li>
-																			<li>
-																				<a class="dropdown-item"
-																					 href="#">
-																					License
-																					certificate & purchase code
-																					(text)
-																				</a>
-																			</li>
-																		</ul>
-																	</div>
-																</td>
-															</tr>
-															<tr>
-																<td>2</td>
-																<td>
-																	<img src="../assets/images/theme-icon/2.png"
-																			 class="img-fluid" alt="">
-																</td>
-																<td>
-																	Oslo - Multipurpose Shopify Theme. Fast, Clean,
-																	and
-																	Flexible. OS 2.0
-																</td>
-																<td>
-																	<div class="dropdown download-dropdown">
-																		<button class="btn dropdown-toggle"
-																						type="button"
-																						data-bs-toggle="dropdown">
-																			Download
-																		</button>
-																		<ul class="dropdown-menu">
-																			<li>
-																				<a class="dropdown-item"
-																					 href="#">
-																					All files
-																					& documentation
-																				</a>
-																			</li>
-																			<li>
-																				<a class="dropdown-item"
-																					 href="#">
-																					License
-																					certificate & purchase code
-																					(PDF)
-																				</a>
-																			</li>
-																			<li>
-																				<a class="dropdown-item"
-																					 href="#">
-																					License
-																					certificate & purchase code
-																					(text)
-																				</a>
-																			</li>
-																		</ul>
-																	</div>
-																</td>
-															</tr>
-															<tr>
-																<td>3</td>
-																<td>
-																	<img src="../assets/images/theme-icon/3.png"
-																			 class="img-fluid" alt="">
-																</td>
-																<td>Boho - React JS Admin Dashboard Template</td>
-																<td>
-																	<div class="dropdown download-dropdown">
-																		<button class="btn dropdown-toggle"
-																						type="button"
-																						data-bs-toggle="dropdown">
-																			Download
-																		</button>
-																		<ul class="dropdown-menu">
-																			<li>
-																				<a class="dropdown-item"
-																					 href="#">
-																					All files
-																					& documentation
-																				</a>
-																			</li>
-																			<li>
-																				<a class="dropdown-item"
-																					 href="#">
-																					License
-																					certificate & purchase code
-																					(PDF)
-																				</a>
-																			</li>
-																			<li>
-																				<a class="dropdown-item"
-																					 href="#">
-																					License
-																					certificate & purchase code
-																					(text)
-																				</a>
-																			</li>
-																		</ul>
-																	</div>
-																</td>
-															</tr>
-														</tbody>
-													</table>
-												</div>
-											</div>
-										</div>
-										<div class="tab-pane fade" id="pills-recent">
-											<div class="download-table">
-												<div class="table-responsive">
-													<table class="table">
-														<thead>
-															<tr>
-																<th>No</th>
-																<th>Image</th>
-																<th>Name</th>
-																<th></th>
-															</tr>
-														</thead>
-														<tbody>
-															<tr>
-																<td>1</td>
-																<td>
-																	<img src="../assets/images/theme-icon/1.png"
-																			 class="img-fluid" alt="">
-																</td>
-																<td>Sheltos - Real Estate Angular 17 Template</td>
-																<td>
-																	<div class="dropdown download-dropdown">
-																		<button class="btn dropdown-toggle"
-																						type="button"
-																						data-bs-toggle="dropdown">
-																			Download
-																		</button>
-																		<ul class="dropdown-menu">
-																			<li>
-																				<a class="dropdown-item"
-																					 href="#">
-																					All files
-																					& documentation
-																				</a>
-																			</li>
-																			<li>
-																				<a class="dropdown-item"
-																					 href="#">
-																					License
-																					certificate & purchase code
-																					(PDF)
-																				</a>
-																			</li>
-																			<li>
-																				<a class="dropdown-item"
-																					 href="#">
-																					License
-																					certificate & purchase code
-																					(text)
-																				</a>
-																			</li>
-																		</ul>
-																	</div>
-																</td>
-															</tr>
-															<tr>
-																<td>2</td>
-																<td>
-																	<img src="../assets/images/theme-icon/2.png"
-																			 class="img-fluid" alt="">
-																</td>
-																<td>
-																	Oslo - Multipurpose Shopify Theme. Fast, Clean,
-																	and
-																	Flexible. OS 2.0
-																</td>
-																<td>
-																	<div class="dropdown download-dropdown">
-																		<button class="btn dropdown-toggle"
-																						type="button"
-																						data-bs-toggle="dropdown">
-																			Download
-																		</button>
-																		<ul class="dropdown-menu">
-																			<li>
-																				<a class="dropdown-item"
-																					 href="#">
-																					All files
-																					& documentation
-																				</a>
-																			</li>
-																			<li>
-																				<a class="dropdown-item"
-																					 href="#">
-																					License
-																					certificate & purchase code
-																					(PDF)
-																				</a>
-																			</li>
-																			<li>
-																				<a class="dropdown-item"
-																					 href="#">
-																					License
-																					certificate & purchase code
-																					(text)
-																				</a>
-																			</li>
-																		</ul>
-																	</div>
-																</td>
-															</tr>
-															<tr>
-																<td>3</td>
-																<td>
-																	<img src="../assets/images/theme-icon/3.png"
-																			 class="img-fluid" alt="">
-																</td>
-																<td>Boho - React JS Admin Dashboard Template</td>
-																<td>
-																	<div class="dropdown download-dropdown">
-																		<button class="btn dropdown-toggle"
-																						type="button"
-																						data-bs-toggle="dropdown">
-																			Download
-																		</button>
-																		<ul class="dropdown-menu">
-																			<li>
-																				<a class="dropdown-item"
-																					 href="#">
-																					All files
-																					& documentation
-																				</a>
-																			</li>
-																			<li>
-																				<a class="dropdown-item"
-																					 href="#">
-																					License
-																					certificate & purchase code
-																					(PDF)
-																				</a>
-																			</li>
-																			<li>
-																				<a class="dropdown-item"
-																					 href="#">
-																					License
-																					certificate & purchase code
-																					(text)
-																				</a>
-																			</li>
-																		</ul>
-																	</div>
-																</td>
-															</tr>
+															@if (Model.Coupons != null && Model.Coupons.Any())
+															{
+																foreach (var item in Model.Coupons)
+																{
+																	<tr>
+																		<td>@item.Name</td>
+																		<td>@item.Price.ToString("C")</td>
+																		<td>@item.ExpirationDate</td>
+																	</tr>
+																}
+															}
+															else
+															{
+																<tr>
+																	<td colspan="3">Kupon bulunamadı.</td>
+																</tr>
+															}
 														</tbody>
 													</table>
 												</div>
@@ -1504,8 +548,7 @@
 										<div class="d-flex align-items-start">
 											<h6> SMS bildirimleri </h6>
 											<div class="form-check form-switch switch-radio ms-auto">
-												<input class="form-check-input" type="checkbox" role="switch"
-															 id="redio">
+												<input class="form-check-input" type="checkbox" role="switch" id="redio">
 												<label class="form-check-label" for="redio"></label>
 											</div>
 										</div>
@@ -1532,47 +575,6 @@
 									</button>
 								</div>
 
-								<div class="dashboard-bg-box mt-4">
-									<div class="dashboard-title mb-4">
-										<h3>Account settings</h3>
-									</div>
-
-									<div class="privacy-box">
-										<div class="d-flex align-items-start">
-											<h6>Deleting Your Account Will Permanently</h6>
-											<div class="form-check form-switch switch-radio ms-auto">
-												<input class="form-check-input" type="checkbox" role="switch"
-															 id="redio3">
-												<label class="form-check-label" for="redio3"></label>
-											</div>
-										</div>
-										<p class="text-content">
-											Once your account is deleted, you will be logged out
-											and will be unable to log in back.
-										</p>
-									</div>
-
-									<div class="privacy-box">
-										<div class="d-flex align-items-start">
-											<h6>Deleting Your Account Will Temporary</h6>
-											<div class="form-check form-switch switch-radio ms-auto">
-												<input class="form-check-input" type="checkbox" role="switch"
-															 id="redio4">
-												<label class="form-check-label" for="redio4"></label>
-											</div>
-										</div>
-
-										<p class="text-content">
-											Once your account is deleted, you will be logged out
-											and you will be create new account
-										</p>
-									</div>
-
-									<button class="btn theme-bg-color btn-md fw-bold mt-4 text-white">
-										Delete My
-										Account
-									</button>
-								</div>
 							</div>
 						</div>
 
@@ -1583,3 +585,187 @@
 	</div>
 </section>
 <!-- User Dashboard Section End -->
+<!-- Edit Profile Start -->
+<div class="modal fade theme-modal" id="editProfile" tabindex="-1">
+	<div class="modal-dialog modal-lg modal-dialog-centered modal-fullscreen-sm-down">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="exampleModalLabel2">Edit Profile</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal">
+					<i class="fa-solid fa-xmark"></i>
+				</button>
+			</div>
+			<div class="modal-body">
+				<div class="row g-4">
+					<div class="col-xxl-12">
+						<form>
+							<div class="form-floating theme-form-floating">
+								<input type="text" class="form-control" id="pname" value="Jack Jennas">
+								<label for="pname">Full Name</label>
+							</div>
+						</form>
+					</div>
+
+					<div class="col-xxl-6">
+						<form>
+							<div class="form-floating theme-form-floating">
+								<input type="email" class="form-control" id="email1" value="vicki.pope@gmail.com">
+								<label for="email1">Email address</label>
+							</div>
+						</form>
+					</div>
+
+					<div class="col-xxl-6">
+						<form>
+							<div class="form-floating theme-form-floating">
+								<input class="form-control" type="tel" value="4567891234" name="mobile" id="mobile"
+											 maxlength="10" oninput="javascript: if (this.value.length > this.maxLength) this.value =
+                                            this.value.slice(0, this.maxLength);">
+								<label for="mobile">Email address</label>
+							</div>
+						</form>
+					</div>
+
+					<div class="col-12">
+						<form>
+							<div class="form-floating theme-form-floating">
+								<input type="text" class="form-control" id="address1"
+											 value="8424 James Lane South San Francisco">
+								<label for="address1">Add Address</label>
+							</div>
+						</form>
+					</div>
+
+					<div class="col-12">
+						<form>
+							<div class="form-floating theme-form-floating">
+								<input type="text" class="form-control" id="address2" value="CA 94080">
+								<label for="address2">Add Address 2</label>
+							</div>
+						</form>
+					</div>
+
+					<div class="col-xxl-4">
+						<form>
+							<div class="form-floating theme-form-floating">
+								<select class="form-select" id="floatingSelect1">
+									<option selected>Choose Your Country</option>
+									<option value="kingdom">United Kingdom</option>
+									<option value="states">United States</option>
+									<option value="fra">France</option>
+									<option value="china">China</option>
+									<option value="spain">Spain</option>
+									<option value="italy">Italy</option>
+									<option value="turkey">Turkey</option>
+									<option value="germany">Germany</option>
+									<option value="russian">Russian Federation</option>
+									<option value="malay">Malaysia</option>
+									<option value="mexico">Mexico</option>
+									<option value="austria">Austria</option>
+									<option value="hong">Hong Kong SAR, China</option>
+									<option value="ukraine">Ukraine</option>
+									<option value="thailand">Thailand</option>
+									<option value="saudi">Saudi Arabia</option>
+									<option value="canada">Canada</option>
+									<option value="singa">Singapore</option>
+								</select>
+								<label for="floatingSelect">Country</label>
+							</div>
+						</form>
+					</div>
+
+					<div class="col-xxl-4">
+						<form>
+							<div class="form-floating theme-form-floating">
+								<select class="form-select" id="floatingSelect">
+									<option selected>Choose Your City</option>
+									<option value="kingdom">India</option>
+									<option value="states">Canada</option>
+									<option value="fra">Dubai</option>
+									<option value="china">Los Angeles</option>
+									<option value="spain">Thailand</option>
+								</select>
+								<label for="floatingSelect">City</label>
+							</div>
+						</form>
+					</div>
+
+					<div class="col-xxl-4">
+						<form>
+							<div class="form-floating theme-form-floating">
+								<input type="text" class="form-control" id="address3" value="94080">
+								<label for="address3">Pin Code</label>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-animation btn-md fw-bold"
+								data-bs-dismiss="modal">
+					Close
+				</button>
+				<button type="button" data-bs-dismiss="modal"
+								class="btn theme-bg-color btn-md fw-bold text-light">
+					Save changes
+				</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- Edit Profile End -->
+<!-- Add address modal box start -->
+<div class="modal fade theme-modal" id="add-address" tabindex="-1">
+	<div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="exampleModalLabel">Add a new address</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal">
+					<i class="fa-solid fa-xmark"></i>
+				</button>
+			</div>
+			<div class="modal-body">
+				<form>
+					<div class="form-floating mb-4 theme-form-floating">
+						<input type="text" class="form-control" id="fname" placeholder="Enter First Name">
+						<label for="fname">First Name</label>
+					</div>
+				</form>
+
+				<form>
+					<div class="form-floating mb-4 theme-form-floating">
+						<input type="text" class="form-control" id="lname" placeholder="Enter Last Name">
+						<label for="lname">Last Name</label>
+					</div>
+				</form>
+
+				<form>
+					<div class="form-floating mb-4 theme-form-floating">
+						<input type="email" class="form-control" id="email" placeholder="Enter Email Address">
+						<label for="email">Email Address</label>
+					</div>
+				</form>
+
+				<form>
+					<div class="form-floating mb-4 theme-form-floating">
+						<textarea class="form-control" placeholder="Leave a comment here" id="address"
+											style="height: 100px"></textarea>
+						<label for="address">Enter Address</label>
+					</div>
+				</form>
+
+				<form>
+					<div class="form-floating mb-4 theme-form-floating">
+						<input type="email" class="form-control" id="pin" placeholder="Enter Pin Code">
+						<label for="pin">Pin Code</label>
+					</div>
+				</form>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-secondary btn-md" data-bs-dismiss="modal">Close</button>
+				<button type="button" class="btn theme-bg-color btn-md text-white" data-bs-dismiss="modal"> Save changes </button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- Add address modal box end -->

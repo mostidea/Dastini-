@@ -26,14 +26,14 @@ namespace Shift_System_UI.Controllers
     public async Task<IActionResult> Index()
     {
       var _UserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-      var _addresses = await _UnitOfWork.Repository<Address>().Entities.Include(x => x.City).Include(x => x.District).Where(x => x.AppUserId == _UserId).ToListAsync();
+      var _addresses = await _UnitOfWork.Repository<Address>().Entities.Include(x => x.City).Include(x => x.District).Include(x => x.Neighbourhood)
+        .Where(x => x.AppUserId == _UserId).ToListAsync();
       var _cities = await _UnitOfWork.Repository<City>().Entities.ToListAsync();
       var _marketOrders = await _UnitOfWork.Repository<OrderMarket>().Entities.Where(x => x.AppUserId == _UserId).Include(x => x.OperationType)
        .Include(x => x.OrderDetailMarkets).ThenInclude(odm => odm.ProductVariant).ThenInclude(pv => pv.Product)
       .ThenInclude(p => p.ProductImages).OrderByDescending(x => x.CreatedDate).ToListAsync();
-
       var _loggedInUser = await _UserManager.FindByIdAsync(_UserId);
-      var _coupons = await _UnitOfWork.Repository<Coupon>().Entities.Where(x => x.AppUserId == _UserId && x.Status == true).ToListAsync();
+      var _coupons = await _UnitOfWork.Repository<Coupon>().Entities.Where(x => x.AppUserId == _UserId && x.Status != false).ToListAsync();
       var _favourites = await _UnitOfWork.Repository<Favourite>().Entities.Where(x => x.UserId == _UserId).Include(x => x.ProductVariant).ThenInclude(pv => pv.Product).ThenInclude(p => p.ProductImages).ToListAsync();
       var model = new AddressViewModel
       {
@@ -54,15 +54,9 @@ namespace Shift_System_UI.Controllers
         return Json(new { success = false, message = "Geçersiz veri! Lütfen tüm alanları doldurun." });
       if (model.CityId == Guid.Empty || model.DistrictId == Guid.Empty || model.NeighbourhoodId == Guid.Empty)
         return Json(new { success = false, message = "Lütfen şehir, ilçe ve mahalle seçiniz." });
-      var cityName = await _UnitOfWork.Repository<City>().Entities.Where(c => c.Id == model.CityId)
-                                .Select(c => c.Name)
-                                .FirstOrDefaultAsync();
-      var districtName = await _UnitOfWork.Repository<District>().Entities.Where(d => d.Id == model.DistrictId)
-                                       .Select(d => d.Name)
-                                       .FirstOrDefaultAsync();
-      var neighbourhoodName = await _UnitOfWork.Repository<Neighbourhood>().Entities.Where(n => n.Id == model.NeighbourhoodId)
-                                                 .Select(n => n.Name)
-                                                 .FirstOrDefaultAsync();
+      var cityName = await _UnitOfWork.Repository<City>().Entities.Where(c => c.Id == model.CityId).Select(c => c.Name).FirstOrDefaultAsync();
+      var districtName = await _UnitOfWork.Repository<District>().Entities.Where(d => d.Id == model.DistrictId).Select(d => d.Name).FirstOrDefaultAsync();
+      var neighbourhoodName = await _UnitOfWork.Repository<Neighbourhood>().Entities.Where(n => n.Id == model.NeighbourhoodId).Select(n => n.Name).FirstOrDefaultAsync();
       if (string.IsNullOrEmpty(cityName) || string.IsNullOrEmpty(districtName) || string.IsNullOrEmpty(neighbourhoodName))
         return Json(new { success = false, message = "Adres bilgileri eksik veya hatalı!" });
       var fullAddress = $"{model.AddressLine1}, {neighbourhoodName}, {districtName}, {cityName}, Türkiye";

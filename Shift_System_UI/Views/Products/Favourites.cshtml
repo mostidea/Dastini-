@@ -10,23 +10,24 @@
 	Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
+@* href="/Products/DeleteFavourite?id=@item.Id" *@
+@* href="/Products/Detail?productId=@product.Id" *@
+
 <section class="breadcrumb-section pt-0">
 	<div class="container-fluid-lg">
 		<div class="row">
 			<div class="col-12">
 				<div class="breadcrumb-contain">
-					<h2> @SharedResource.GetString("favourites", currentCulture.Name)  </h2>
+					<h2> @SharedResource.GetString("favourites", currentCulture.Name) </h2>
 				</div>
 			</div>
 		</div>
 	</div>
 </section>
 
-
-<div class="container-fluid-lg">
-	<div class="dashboard-wishlist">
-
-		<div class="row g-sm-4 g-3">
+<section class="wishlist-section section-b-space">
+	<div class="container-fluid-lg">
+		<div class="row g-sm-3 g-2">
 			@if (Model != null && Model.Any())
 			{
 				foreach (var item in Model)
@@ -35,77 +36,44 @@
 					var showcaseImage = product.ProductImages.FirstOrDefault(x => x.Showcase == true) ?? product.ProductImages.FirstOrDefault();
 					var hoverImage = product.ProductImages.FirstOrDefault(x => !x.Showcase == true) ?? showcaseImage;
 
-					<div class="col-xxl-3 col-lg-6 col-md-4 col-sm-6">
-						<div class="product-box-3 theme-bg-white h-100">
-							<div class="product-header">
-								<div class="product-image">
-									<a href="/Products/Detail?productId=@product.Id">
-										<img src="~/Uploads/ProductImages/@(showcaseImage?.ImageUrl ?? "default.png")"
-												 class="img-fluid blur-up lazyload" alt="@product.Name">
-									</a>
+									<div class="col-xxl-2 col-lg-3 col-md-4 col-6 product-box-contain">
+										<div class="product-box-3 h-100">
+											<div class="product-header">
+												<div class="product-image">
+													<a href="/Products/Detail?productId=@product.Id">
+														<img src="~/Uploads/ProductImages/@showcaseImage?.ImageUrl" class="img-fluid blur-up lazyload" alt="">
+													</a>
 
-									<div class="product-header-top">
-										<a href="/Products/DeleteFavourite?id=@item.Id" class="btn wishlist-button close_button">
-											<i data-feather="x"></i>
-										</a>
-									</div>
-								</div>
-							</div>
-
-							<div class="product-footer">
-								<div class="product-detail">
-									<span class="span-name">@product.SubCategory?.Name</span>
-
-									<a href="/Products/Detail?productId=@product.Id">
-										<h5 class="name">@product.Name</h5>
-									</a>
-
-									<p class="text-content mt-1 mb-2 product-content">
-										@(product.Description?.Length > 120 ? product.Description.Substring(0, 120) + "..." : product.Description)
-									</p>
-
-									<h6 class="unit mt-1">@item.ProductVariant?.Price</h6>
-
-									@*    <h5 class="price">
-                      <span class="theme-color">₺@item.ProductVariant?.Price.ToString("0.00")</span>
-                      @if (item.ProductVariant?.OldPrice != null && item.ProductVariant.OldPrice > item.ProductVariant.Price)
-                      {
-                        <del>₺@item.ProductVariant.OldPrice.ToString("0.00")</del>
-                      }
-                    </h5> *@
-
-									<div class="add-to-cart-box mt-2">
-										<button class="btn btn-add-cart addcart-button">
-											@SharedResource.GetString("add", currentCulture.Name)
-											<span class="add-icon"><i class="fa-solid fa-plus"></i></span>
-										</button>
-
-										<div class="cart_qty qty-box">
-											<div class="input-group">
-												<button type="button" class="qty-left-minus" data-type="minus">
-													<i class="fa fa-minus"></i>
-												</button>
-												<input class="form-control input-number qty-input"
-															 type="text" name="quantity" value="1">
-												<button type="button" class="qty-right-plus" data-type="plus">
-													<i class="fa fa-plus"></i>
-												</button>
+													<div class="product-header-top">
+																<a href="/Products/DeleteFavourite?id=@item.Id" class="btn wishlist-button close_button">
+															<i data-feather="x"></i>
+														</a>
+													</div>
+												</div>
+											</div> 
+											<div class="product-footer">
+												<div class="product-detail">
+													<span class="span-name"> @product.SubCategory?.Name </span>
+													<a href="/Products/Detail?productId=@product.Id">
+														<h5 class="name"> @product.Name </h5>
+													</a>
+													<h6 class="unit mt-1">250 ml</h6>
+													<h5 class="price">
+																<span class="theme-color"> @item.ProductVariant?.Price.ToString("C") </span>
+																							</h5> 
+												</div>
 											</div>
 										</div>
 									</div>
-								</div>
-							</div>
-
-						</div>
-					</div>
 				}
 			}
 			else
 			{
-				<div class="col-12 text-center">
-					<p class="text-muted mt-3">@SharedResource.GetString("nofavouritesfound", currentCulture.Name)</p>
-				</div>
+						<div class="col-12 text-center">
+							<p class="text-muted mt-3">@SharedResource.GetString("nofavouritesfound", currentCulture.Name)</p>
+						</div>
 			}
+
 		</div>
 	</div>
-</div>
+</section>
