@@ -4,7 +4,7 @@ namespace Shift_System.Domain.Entities.Models
 {
   public class AddressViewModel
   {
-    public List<Favourite> Favourites { get; set; }
+    public int Favourites { get; set; }
     public List<Coupon> Coupons { get; set; }
     public List<Address> Addresses { get; set; }
     public List<City> Cities { get; set; }

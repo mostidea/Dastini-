@@ -1,5 +1,4 @@
 ﻿
-
 $(document).ready(function () {
   let basketContainer = $("#basket-container");
   let basketEmptyText = basketContainer.data("basket-empty");
@@ -121,79 +120,106 @@ $(document).ready(function () {
     });
   });
 
-  $(document).ready(function () {
-    function checkCheckoutAvailability() {
-      let userLoggedIn = $('#selectedAddress').length > 0;
-      let isValid = false;
+  function checkCheckoutAvailability() {
+    let userLoggedIn = $('#selectedAddress').length > 0;
+    let isValid = false;
 
-      if (userLoggedIn) {
-        isValid = $('#selectedAddress').val().trim() !== "";
-      } else {
-        isValid =
-          $('#city').val().trim() !== "" &&
-          $('#district').val().trim() !== "" &&
-          $('#neighbourhood').val().trim() !== "" &&
-          $('#addressLine1').val().trim() !== "" &&
-          $('#postalCode').val().trim() !== "" &&
-          $('#firstName').val().trim() !== "" &&
-          $('#lastName').val().trim() !== "" &&
-          $('#email').val().trim() !== "" &&
-          $('#phone').val().trim() !== "";
-      }
-
-      $("#btnCheckout").prop("disabled", !isValid);
+    if (userLoggedIn) {
+      isValid = $('#selectedAddress').val().trim() !== "";
+    } else {
+      isValid =
+        $('#city').val().trim() !== "" &&
+        $('#district').val().trim() !== "" &&
+        $('#neighbourhood').val().trim() !== "" &&
+        $('#addressLine1').val().trim() !== "" &&
+        $('#postalCode').val().trim() !== "" &&
+        $('#firstName').val().trim() !== "" &&
+        $('#lastName').val().trim() !== "" &&
+        $('#email').val().trim() !== "" &&
+        $('#phone').val().trim() !== "";
     }
 
-    // Adres ve kullanıcı bilgileri değiştiğinde kontrolü güncelle
-    $('#selectedAddress, #city, #district, #neighbourhood, #addressLine1, #postalCode, #firstName, #lastName, #email, #phone').on('input change', checkCheckoutAvailability);
+    $("#btnCheckout").prop("disabled", !isValid);
+  }
 
-    $('#btnCheckout').on('click', function () {
-      let requestData;
-      let userLoggedIn = $('#selectedAddress').length > 0;
+  // Adres ve kullanıcı bilgileri değiştiğinde kontrolü güncelle
+  $('#selectedAddress, #city, #district, #neighbourhood, #addressLine1, #postalCode, #firstName, #lastName, #email, #phone').on('input change', checkCheckoutAvailability);
 
-      if (userLoggedIn) {
-        let addressId = $('#selectedAddress').val();
-        requestData = { addressId: addressId };
+  $('#btnCheckout').on('click', function () {
+    let requestData;
+    let userLoggedIn = $('#selectedAddress').length > 0;
+
+    if (userLoggedIn) {
+      let addressId = $('#selectedAddress').val();
+      requestData = { addressId: addressId };
+    } else {
+      requestData = {
+        cityId: $('#city').val(),
+        districtId: $('#district').val(),
+        neighbourhoodId: $('#neighbourhood').val(),
+        addressLine1: $('#addressLine1').val(),
+        postalCode: $('#postalCode').val(),
+        fullName: $('#firstName').val() + " " + $('#lastName').val(),
+        email: $('#email').val(),
+        phone: $('#phone').val()
+      };
+    }
+
+    // Butonu devre dışı bırak ve spinner ekle
+    $('#btnCheckout')
+      .prop("disabled", true)
+      .html('<span class="spinner-border spinner-border-sm"></span> Lütfen bekleyin...');
+
+    $.post('/Basket/AddOrder', requestData, function (response) {
+      if (response.success) {
+        Swal.fire("Başarılı", "Siparişiniz oluşturuldu!", "success").then(() => {
+          window.location.href = `/Basket/OrderConfirmation?orderId=${response.orderId}`;
+        });
       } else {
-        requestData = {
-          cityId: $('#city').val(),
-          districtId: $('#district').val(),
-          neighbourhoodId: $('#neighbourhood').val(),
-          addressLine1: $('#addressLine1').val(),
-          postalCode: $('#postalCode').val(),
-          fullName: $('#firstName').val() + " " + $('#lastName').val(),
-          email: $('#email').val(),
-          phone: $('#phone').val()
-        };
-      }
-
-      // Butonu devre dışı bırak ve spinner ekle
-      $('#btnCheckout')
-        .prop("disabled", true)
-        .html('<span class="spinner-border spinner-border-sm"></span> Lütfen bekleyin...');
-
-      $.post('/Basket/AddOrder', requestData, function (response) {
-        if (response.success) {
-          Swal.fire("Başarılı", "Siparişiniz oluşturuldu!", "success").then(() => {
-            window.location.href = `/Basket/OrderConfirmation?orderId=${response.orderId}`;
-          });
-        } else {
-          Swal.fire("", response.message, "warning");
-          $('#btnCheckout').prop("disabled", false).text("Siparişi Onayla ve Ödeme Yap");
-        }
-      }).fail(function () {
-        Swal.fire("Hata", "İşlem sırasında bir hata oluştu.", "error");
+        Swal.fire("", response.message, "warning");
         $('#btnCheckout').prop("disabled", false).text("Siparişi Onayla ve Ödeme Yap");
-      });
+      }
+    }).fail(function () {
+      Swal.fire("Hata", "İşlem sırasında bir hata oluştu.", "error");
+      $('#btnCheckout').prop("disabled", false).text("Siparişi Onayla ve Ödeme Yap");
     });
-
-    // Sayfa yüklendiğinde buton durumunu kontrol et
-    checkCheckoutAvailability();
   });
 
+  // Sayfa yüklendiğinde buton durumunu kontrol et
+  checkCheckoutAvailability();
 
 });
 
+
+
+
+
+
+
+
+
+
+function updateBasketCount() {
+  $.ajax({
+    url: "/Basket/GetBasketItemCount",
+    type: "GET",
+    success: function (response) {
+      if (response.success) {
+        let basketCount = response.count;
+        let basketBadge = $("#basketItemCount");
+
+        if (basketCount > 0) {
+          basketBadge.text(basketCount).show();
+        } else {
+          basketBadge.hide();
+        }
+      }
+    },
+    error: function () {
+      console.error("Sepet sayısını alırken hata oluştu.");
+    }
+  });
+}
 
 $(document).ready(function () {
   $('#city').change(function () {
@@ -223,9 +249,7 @@ $(document).ready(function () {
       $('#neighbourhood').html('<option value="">Önce İlçe Seçiniz</option>');
     }
   });
-
 });
-
 
 $(document).ready(function () {
   $('#district').change(function () {
@@ -255,27 +279,3 @@ $(document).ready(function () {
     }
   });
 });
-
-
-
-function updateBasketCount() {
-  $.ajax({
-    url: "/Basket/GetBasketItemCount",
-    type: "GET",
-    success: function (response) {
-      if (response.success) {
-        let basketCount = response.count;
-        let basketBadge = $("#basketItemCount");
-
-        if (basketCount > 0) {
-          basketBadge.text(basketCount).show();
-        } else {
-          basketBadge.hide();
-        }
-      }
-    },
-    error: function () {
-      console.error("Sepet sayısını alırken hata oluştu.");
-    }
-  });
-}

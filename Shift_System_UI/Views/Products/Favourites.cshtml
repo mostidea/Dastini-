@@ -36,42 +36,41 @@
 					var showcaseImage = product.ProductImages.FirstOrDefault(x => x.Showcase == true) ?? product.ProductImages.FirstOrDefault();
 					var hoverImage = product.ProductImages.FirstOrDefault(x => !x.Showcase == true) ?? showcaseImage;
 
-									<div class="col-xxl-2 col-lg-3 col-md-4 col-6 product-box-contain">
-										<div class="product-box-3 h-100">
-											<div class="product-header">
-												<div class="product-image">
-													<a href="/Products/Detail?productId=@product.Id">
-														<img src="~/Uploads/ProductImages/@showcaseImage?.ImageUrl" class="img-fluid blur-up lazyload" alt="">
-													</a>
+					<div class="col-xxl-2 col-lg-3 col-md-4 col-6 product-box-contain">
+						<div class="product-box-3 h-100">
+							<div class="product-header">
+								<div class="product-image">
+									<a href="/Products/Detail?productId=@product.Id">
+										<img src="~/Uploads/ProductImages/@showcaseImage?.ImageUrl" class="img-fluid blur-up lazyload" alt="">
+									</a>
 
-													<div class="product-header-top">
-																<a href="/Products/DeleteFavourite?id=@item.Id" class="btn wishlist-button close_button">
-															<i data-feather="x"></i>
-														</a>
-													</div>
-												</div>
-											</div> 
-											<div class="product-footer">
-												<div class="product-detail">
-													<span class="span-name"> @product.SubCategory?.Name </span>
-													<a href="/Products/Detail?productId=@product.Id">
-														<h5 class="name"> @product.Name </h5>
-													</a>
-													<h6 class="unit mt-1">250 ml</h6>
-													<h5 class="price">
-																<span class="theme-color"> @item.ProductVariant?.Price.ToString("C") </span>
-																							</h5> 
-												</div>
-											</div>
-										</div>
+									<div class="product-header-top">
+										<a href="/Products/DeleteFavourite?id=@item.Id" class="btn wishlist-button close_button">
+											<i data-feather="x"></i>
+										</a>
 									</div>
+								</div>
+							</div>
+							<div class="product-footer">
+								<div class="product-detail">
+									<span class="span-name"> @product.SubCategory?.Name </span>
+									<a href="/Products/Detail?productId=@product.Id">
+										<h5 class="name"> @product.Name </h5>
+									</a>
+									<h5 class="price">
+										<span class="theme-color"> @item.ProductVariant?.Price.ToString("C") </span>
+									</h5>
+								</div>
+							</div>
+						</div>
+					</div>
 				}
 			}
 			else
 			{
-						<div class="col-12 text-center">
-							<p class="text-muted mt-3">@SharedResource.GetString("nofavouritesfound", currentCulture.Name)</p>
-						</div>
+				<div class="col-12 text-center">
+					<p class="text-muted mt-3">@SharedResource.GetString("nofavouritesfound", currentCulture.Name)</p>
+				</div>
 			}
 
 		</div>

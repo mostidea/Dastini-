@@ -48,33 +48,35 @@ namespace Shift_System_UI.Controllers
       ViewBag.DistrictList = districtList;
 
       var _basket = HttpContext.Session.GetObjectFromJson<List<BasketItem>>(BasketMarketSessionKey) ?? new List<BasketItem>();
+      decimal basketTotal = _basket.Sum(item => item.Price * item.Quantity);
+      ViewBag.BasketTotal = basketTotal;
       return View(_basket);
     }
 
     [HttpPost]
-    public IActionResult AddToBasket(Guid productId, Guid productVariantId, string size, string color, string productName, string productCode, decimal price, int quantity = 1)
+    public async Task<IActionResult> AddToBasket(Guid productVariantId)
     {
-      var productImage = _DbContext.ProductImages.Where(pi => pi.ProductId == productId && pi.Showcase == true)
-              .Select(pi => pi.ImageUrl).FirstOrDefault();
+      var _findVariant = await _UnitOfWork.Repository<ProductVariant>().Entities.Include(x => x.Product)
+        .ThenInclude(x => x.ProductImages).FirstOrDefaultAsync(x => x.Id == productVariantId);
       var basket = HttpContext.Session.GetObjectFromJson<List<BasketItem>>(BasketMarketSessionKey) ?? new List<BasketItem>();
       var existingItem = basket.FirstOrDefault(i => i.ProductVariantId == productVariantId);
       if (existingItem != null)
       {
-        existingItem.Quantity += quantity;
+        existingItem.Quantity += 1;
       }
       else
       {
         basket.Add(new BasketItem
         {
-          ImageUrl = ("/uploads/productimages/" + productImage) ?? "~/uploads/productimages/default.jpg",
-          Color = color,
-          Size = size,
-          Code = productCode,
-          ProductId = productId,
+          ImageUrl = "/uploads/productimages/" + _findVariant.Product.ProductImages.FirstOrDefault(x => x.Showcase == true).ImageUrl,
+          Color = _findVariant.Color,
+          Size = _findVariant.Size,
+          Code = _findVariant.Code,
+          ProductId = _findVariant.ProductId,
           ProductVariantId = productVariantId,
-          ProductName = productName,
-          Price = price,
-          Quantity = quantity
+          ProductName = _findVariant.Product.Name,
+          Price = (decimal)_findVariant.Price,
+          Quantity = 1
         });
       }
       HttpContext.Session.SetObjectAsJson(BasketMarketSessionKey, basket);

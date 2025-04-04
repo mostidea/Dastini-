@@ -65,7 +65,7 @@
 								<i data-feather="shopping-bag"></i> Siparişlerim
 							</button>
 						</li>
-				
+
 						<li class="nav-item" role="presentation">
 							<button class="nav-link" id="pills-address-tab" data-bs-toggle="pill"
 											data-bs-target="#pills-address" type="button" role="tab">
@@ -138,8 +138,8 @@
 												<img src="https://themes.pixelstrap.com/fastkart/assets/images/svg/pending.svg" class="blur-up lazyload"
 														 alt="">
 												<div class="total-detail">
-													<h5>Total Pending Order</h5>
-													<h3>254</h3>
+													<h5> Tamamlandı </h5>
+													<h3> 999999 </h3>
 												</div>
 											</div>
 										</div>
@@ -151,85 +151,17 @@
 												<img src="https://themes.pixelstrap.com/fastkart/assets/images/svg/wishlist.svg"
 														 class="blur-up lazyload" alt="">
 												<div class="total-detail">
-													<h5>Total Wishlist</h5>
-													<h3> @Model.Favourites.Count() </h3>
+													<h5> Total Wishlist </h5>
+													<h3> @Model.Favourites </h3>
 												</div>
 											</div>
 										</div>
 									</div>
 								</div>
 
-								<div class="dashboard-title">
-									<h3>Account Information</h3>
-								</div>
-
-								<div class="row g-4">
-									<div class="col-xxl-6">
-										<div class="dashboard-content-title">
-											<h4>
-												Contact Information <a href="javascript:void(0)"
-																							 data-bs-toggle="modal" data-bs-target="#editProfile">Edit</a>
-											</h4>
-										</div>
-										<div class="dashboard-detail">
-											<h6 class="text-content">MARK JECNO</h6>
-											<h6 class="text-content">vicki.pope@gmail.com</h6>
-											<a href="javascript:void(0)">Change Password</a>
-										</div>
-									</div>
-
-									<div class="col-xxl-6">
-										<div class="dashboard-content-title">
-											<h4>
-												Newsletters <a href="javascript:void(0)" data-bs-toggle="modal"
-													 data-bs-target="#editProfile">Edit</a>
-											</h4>
-										</div>
-										<div class="dashboard-detail">
-											<h6 class="text-content">
-												You are currently not subscribed to any
-												newsletter
-											</h6>
-										</div>
-									</div>
-
-									<div class="col-12">
-										<div class="dashboard-content-title">
-											<h4>
-												Address Book <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#editProfile">Edit</a>
-											</h4>
-										</div>
-
-										<div class="row g-4">
-											<div class="col-xxl-6">
-												<div class="dashboard-detail">
-													<h6 class="text-content">Default Billing Address</h6>
-													<h6 class="text-content">
-														You have not set a default billing
-														address.
-													</h6>
-													<a href="javascript:void(0)" data-bs-toggle="modal"
-														 data-bs-target="#editProfile">Edit Address</a>
-												</div>
-											</div>
-
-											<div class="col-xxl-6">
-												<div class="dashboard-detail">
-													<h6 class="text-content">Default Shipping Address</h6>
-													<h6 class="text-content">
-														You have not set a default shipping
-														address.
-													</h6>
-													<a href="javascript:void(0)" data-bs-toggle="modal"
-														 data-bs-target="#editProfile">Edit Address</a>
-												</div>
-											</div>
-										</div>
-									</div>
-								</div>
 							</div>
 						</div>
-										 
+
 						<div class="tab-pane fade" id="pills-order" role="tabpanel">
 							<div class="dashboard-order">
 								<div class="title">
@@ -295,11 +227,11 @@
 																		<h6 class="text-content">Puan : </h6>
 																		<div class="product-rating ms-2">
 																			<ul class="rating">
-																				<li><i data-feather="star" class="fill"></i></li>
-																				<li><i data-feather="star" class="fill"></i></li>
-																				<li><i data-feather="star" class="fill"></i></li>
-																				<li><i data-feather="star" class="fill"></i></li>
-																				<li><i data-feather="star"></i></li>
+																				<li> <i data-feather="star" class="fill"> </i> </li>
+																				<li> <i data-feather="star" class="fill"></i></li>
+																				<li> <i data-feather="star" class="fill"></i></li>
+																				<li> <i data-feather="star" class="fill"></i></li>
+																				<li> <i data-feather="star"></i> </li>
 																			</ul>
 																		</div>
 																	</div>
@@ -325,8 +257,6 @@
 								});
 							</script>
 						}
-
-
 
 						<div class="tab-pane fade" id="pills-address" role="tabpanel">
 							<div class="dashboard-address">
@@ -560,8 +490,7 @@
 										<div class="d-flex align-items-start">
 											<h6> E-Posta Bildirimleri </h6>
 											<div class="form-check form-switch switch-radio ms-auto">
-												<input class="form-check-input" type="checkbox" role="switch"
-															 id="redio2">
+												<input class="form-check-input" type="checkbox" role="switch" checked id="redio2">
 												<label class="form-check-label" for="redio2"></label>
 											</div>
 										</div>
@@ -609,7 +538,7 @@
 					<div class="col-xxl-6">
 						<form>
 							<div class="form-floating theme-form-floating">
-								<input type="email" class="form-control" id="email1" value="vicki.pope@gmail.com">
+								<input type="email" class="form-control" id="email1">
 								<label for="email1">Email address</label>
 							</div>
 						</form>

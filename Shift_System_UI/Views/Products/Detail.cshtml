@@ -548,13 +548,7 @@
 						// Seçili varyantın bilgilerini al
 						selectedVariant = {
 								id: $(this).data("id"),
-								size: $(this).data("size"),
-								color: $(this).data("color"),
-								code: $(this).data("code"),
-								stock: $(this).data("stock"),
-								price: $(this).data("price"),
-								image: $(this).data("image")
-						};
+													};
 				});
 
 				// Favorilere ekleme butonuna tıklama olayı (AJAX ile)
@@ -600,14 +594,7 @@
 								url: "/Basket/AddToBasket",
 								type: "POST",
 								data: {
-										productId: "@Model.Id",
-										productVariantId: selectedVariant.id,
-										size: selectedVariant.size,
-										color: selectedVariant.color,
-										productName: "@Model.Name",
-										productCode: selectedVariant.code,
-										price: selectedVariant.price,
-										quantity: 1
+ 										productVariantId: selectedVariant.id,
 								},
 								success: function (response) {
 										$.notify(
