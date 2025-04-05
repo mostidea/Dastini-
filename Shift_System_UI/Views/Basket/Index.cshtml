@@ -10,7 +10,6 @@
     var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
 }
 
-<!-- Breadcrumb Section Start -->
 <section class="breadcrumb-section pt-0">
     <div class="container-fluid-lg">
         <div class="row">
@@ -22,8 +21,7 @@
         </div>
     </div>
 </section>
-<!-- Breadcrumb Section End -->
-<!-- Cart Section Start -->
+
 <section class="cart-section section-b-space">
     <div class="container-fluid-lg">
         <div class="row g-sm-5 g-3">
@@ -187,7 +185,93 @@
         </div>
     </div>
 </section>
-<!-- Cart Section End -->
+
+<!-- Checkout section Start -->
+<section class="checkout-section-2 section-b-space">
+    <div class="container-fluid-lg">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="left-sidebar-checkout">
+                    <div class="checkout-detail-box">
+                        <ul>
+                            <li>
+                                <div class="checkout-icon">
+                                    <lord-icon target=".nav-item" src="https://cdn.lordicon.com/ggihhudh.json"
+                                               trigger="loop-on-hover" colors="primary:#121331,secondary:#646e78,tertiary:#0baf9a" class="lord-icon">
+                                    </lord-icon>
+                                </div>
+                                <div class="checkout-box">
+                                    <div class="checkout-title">
+                                        <h4>Delivery Address</h4>
+                                    </div>
+
+                                    <div class="checkout-detail">
+                                        <div class="row g-4">
+
+                                            @foreach (var item in ViewBag.UserAddresses)
+                                            {
+                                                <div class="col-xxl-4 col-lg-12 col-md-4">
+                                                    <div class="delivery-address-box">
+                                                        <div>
+                                                            <div class="form-check">
+                                                                <input class="form-check-input" type="radio" name="jack"
+                                                                       id="flexRadioDefault1">
+                                                            </div>
+
+                                                            <div class="label">
+                                                                <label> @item.Name </label>
+                                                            </div>
+
+                                                            <ul class="delivery-address-detail">
+                                                                <li>
+                                                                    <h4 class="fw-500">Jack Jennas</h4>
+                                                                </li>
+
+                                                                <li>
+                                                                    <p class="text-content">
+                                                                        <span class="text-title">
+                                                                            Address
+                                                                            :
+                                                                        </span>8424 James Lane South San
+                                                                        Francisco, CA 94080
+                                                                    </p>
+                                                                </li>
+
+                                                                <li>
+                                                                    <h6 class="text-content">
+                                                                        <span class="text-title">
+                                                                            Pin Code
+                                                                            :
+                                                                        </span> +380
+                                                                    </h6>
+                                                                </li>
+
+                                                                <li>
+                                                                    <h6 class="text-content mb-0">
+                                                                        <span class="text-title">
+                                                                            Phone
+                                                                            :
+                                                                        </span> + 380 (0564) 53 - 29 - 68
+                                                                    </h6>
+                                                                </li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            }
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
 <div id="basket-container"
      data-basket-empty="@SharedResource.GetString("basketempty", currentCulture.Name)"
@@ -197,3 +281,41 @@
 @section Scripts {
     <script src="~/jsMarket/basket/index.js"></script>
 }
+
+
+
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fastkart">
+    <meta name="keywords" content="Fastkart">
+    <meta name="author" content="Fastkart">
+    <link rel="icon" href="~/fastkarttheme/assets/images/favicon/1.png" type="image/x-icon">
+    <title>On-demand last-mile delivery</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com/">
+    <link href="https://fonts.googleapis.com/css2?family=Russo+One&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800;900&amp;display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap">
+    <link id="rtl-link" rel="stylesheet" type="text/css" href="~/fastkarttheme/assets/css/vendors/bootstrap.css">
+    <link rel="stylesheet" type="text/css" href="~/fastkarttheme/assets/css/bulk-style.css">
+    <link id="color-link" rel="stylesheet" type="text/css" href="~/fastkarttheme/assets/css/style.css">
+</head>
+<script src="~/fastkarttheme/assets/js/jquery-3.6.0.min.js"></script>
+<script src="~/fastkarttheme/assets/js/jquery-ui.min.js"></script>
+<script src="~/fastkarttheme/assets/js/lusqsztk.js"></script>
+<script src="~/fastkarttheme/assets/js/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="~/fastkarttheme/assets/js/bootstrap/popper.min.js"></script>
+<script src="~/fastkarttheme/assets/js/bootstrap/bootstrap-notify.min.js"></script>
+<script src="~/fastkarttheme/assets/js/feather/feather.min.js"></script>
+<script src="~/fastkarttheme/assets/js/feather/feather-icon.js"></script>
+<script src="~/fastkarttheme/assets/js/lazysizes.min.js"></script>
+<script src="~/fastkarttheme/assets/js/delivery-option.js"></script>
+<script src="~/fastkarttheme/assets/js/slick/slick.js"></script>
+<script src="~/fastkarttheme/assets/js/slick/custom_slick.js"></script>
+<script src="~/fastkarttheme/assets/js/quantity.js"></script>
+<script src="~/fastkarttheme/assets/js/script.js"></script>
+<script src="~/fastkarttheme/assets/js/theme-setting.js"></script>

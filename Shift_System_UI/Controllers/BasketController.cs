@@ -34,14 +34,13 @@ namespace Shift_System_UI.Controllers
             var cityList = await _DbContext.Cities.ToListAsync();
             var districtList = await _DbContext.Districts.ToListAsync();
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            var addresses = new List<Address>();
             var coupons = new List<Coupon>();
             if (!string.IsNullOrEmpty(userId))
             {
                 coupons = await _DbContext.Coupons.Where(a => a.AppUserId == userId).ToListAsync();
-                addresses = await _DbContext.Addresses.Where(a => a.AppUserId == userId).ToListAsync();
             }
-            ViewBag.UserAddresses = addresses;
+            ViewBag.UserAddresses = await _DbContext.Addresses.Where(a => a.AppUserId == userId).Include(x => x.AppUser)
+                .Include(x => x.City).Include(x => x.District).Include(x => x.Neighbourhood).ToListAsync();
             ViewBag.UserCoupons = coupons;
 
             ViewBag.CityList = cityList;
@@ -127,11 +126,26 @@ namespace Shift_System_UI.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> AddOrder(Guid? addressId, Guid? cityId, Guid? districtId, Guid? neighbourhoodId, string? addressLine1, string? postalCode, string? fullName, string? email, string? phone)
+        public async Task<IActionResult> AddOrder([FromQuery] AddOrderRequest request)
         {
-            var result = await _OrderServiceMarket.AddOrder(addressId, cityId, districtId, neighbourhoodId, addressLine1, postalCode, fullName, email, phone);
+            var result = await _OrderServiceMarket.AddOrder(request.AddressId, request.CityId, request.DistrictId, request.NeighbourhoodId, request.AddressLine1,
+                request.PostalCode, request.FullName, request.Email, request.Phone);
             return Json(new { success = result.Success, message = result.Message, orderId = result.OrderId });
         }
+        public class AddOrderRequest
+        {
+            public Guid? AddressId { get; set; }
+            public Guid? CityId { get; set; }
+            public Guid? DistrictId { get; set; }
+            public Guid? NeighbourhoodId { get; set; }
+            public string? AddressLine1 { get; set; }
+            public string? PostalCode { get; set; }
+            public string? FullName { get; set; }
+            public string? Email { get; set; }
+            public string? Phone { get; set; }
+        }
+
+
 
         [HttpGet]
         public async Task<IActionResult> GetNeighbourhoodsByDistrictId(Guid districtId)
