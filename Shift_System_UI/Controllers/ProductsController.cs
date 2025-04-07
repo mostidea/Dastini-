@@ -153,7 +153,6 @@ namespace Shift_System_UI.Controllers
       return View(favourites);
     }
 
-
     [HttpPost]
     [AllowAnonymous]
     public async Task<IActionResult> AddFavourite(Guid ProductVariantId)

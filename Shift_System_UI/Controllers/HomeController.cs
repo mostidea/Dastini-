@@ -1,11 +1,11 @@
-﻿using System.Text;
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Persistence.Contexts;
+using System.Text;
 
 namespace Shift_System_UI.Controllers
 {
@@ -121,10 +121,6 @@ namespace Shift_System_UI.Controllers
       await _DbContext.SaveChangesAsync();
       return Json(true);
     }
-
-
-
-
 
   }
 }
