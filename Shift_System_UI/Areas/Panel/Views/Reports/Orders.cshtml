@@ -8,7 +8,7 @@
 	<div class="card-header d-flex justify-content-between align-items-center">
 		<h5 class="card-title mb-0">
 			<i style="font-size:large" class="las la-boxes"></i>
-			@SharedResource.GetString("headquartersorders", currentCulture.Name) 
+			@SharedResource.GetString("headquartersorders", currentCulture.Name)
 		</h5>
 	</div>
 
@@ -127,14 +127,13 @@
 									Ödeme @(ViewBag.SortColumn == "IsPaid" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
 								</a>
 							</th>
-							<th>İşlemler</th>
 						</tr>
 					</thead>
 					<tbody>
 						@foreach (var item in Model)
 						{
 							<tr>
-								<td>@item.OrderNumber</td>
+								<td>  <a style="color:blue" href="/Panel/Orders/DetailsById/@item.Id">  @item.OrderNumber </a> </td>
 								<td>₺@item.TotalPrice.ToString("F2")</td>
 								@* <td>@item.OperationType?.Name</td> *@
 								<td>
@@ -159,12 +158,7 @@
 										@(item.IsPaid == true ? "Tamamlandı" : "Beklemede")
 									</span>
 								</td>
-								<td>
-									<a class="btn btn-sm btn-info" href="/Panel/Orders/DetailsById/@item.Id">
-										<i class="las la-edit"></i>
-										@SharedResource.GetString("detail", currentCulture.Name)
-									</a>
-								</td>
+							 
 							</tr>
 						}
 					</tbody>

@@ -117,14 +117,13 @@
 								Ödeme @(ViewBag.SortColumn == "IsPaid" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
 							</a>
 						</th> *@
-							<th>İşlemler</th>
 						</tr>
 					</thead>
 					<tbody>
 						@foreach (var item in Model)
 						{
 							<tr>
-								<td> <a style="color:blue" href="/Panel/OrdersMarket/Detail/@item.Id">  @item.OrderNumber  </a>  </td>
+								<td> <a style="color:blue" href="/Panel/OrdersMarket/Detail/@item.Id"> @item.OrderNumber  </a> </td>
 								<td>₺@item.TotalPrice.ToString("F2")</td>
 								<td>
 									<span style="font-size:smaller" class="badge @(item.OperationType?.Name switch {
@@ -144,12 +143,6 @@
 								</td>
 								<td>@item.CreatedDate?.ToString("dd.MM.yyyy")</td>
 								@* <td> @(item.IsPaid == true ? "Tamamlandı" : "Beklemede") </td> *@
-								<td>
-									<a class="btn btn-sm btn-info" href="/Panel/OrdersMarket/Detail/@item.Id">
-										<i class="las la-edit"></i>
-										@SharedResource.GetString("detail", currentCulture.Name)
-									</a>
-								</td>
 							</tr>
 						}
 					</tbody>
