@@ -220,10 +220,8 @@
 																	<div class="size-box">
 																		<h6 class="text-content"> Fiyat : </h6>
 																		<h5> @item2.UnitPrice.Value.ToString("C") </h5>
-																		&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 																		<h6 class="text-content"> Adet : </h6>
 																		<h5> @item2.Quantity </h5>
-																		&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 																		<h6 class="text-content">Puan : </h6>
 																		<div class="product-rating ms-2">
 																			<ul class="rating">
@@ -247,22 +245,11 @@
 							</div>
 						</div>
 
-						@section Scripts {
-							<script type="text/javascript">
-								document.querySelectorAll(".toggle-detail").forEach(function (btn) {
-									btn.addEventListener("click", function () {
-										const detailBox = btn.closest(".order-box").querySelector(".order-details-content");
-										detailBox.classList.toggle("d-none");
-									});
-								});
-							</script>
-						}
-
 						<div class="tab-pane fade" id="pills-address" role="tabpanel">
 							<div class="dashboard-address">
 								<div class="title title-flex">
 									<div>
-										<h2>My Address Book</h2>
+										<h2>Kayıtlı Adreslerim</h2>
 										<span class="title-leaf">
 											<svg class="icon-width bg-gray">
 												<use xlink:href="https://themes.pixelstrap.com/fastkart/assets/svg/leaf.svg#leaf"></use>
@@ -319,13 +306,11 @@
 												</div>
 
 												<div class="button-group">
-													<button class="btn btn-sm add-button w-100" data-bs-toggle="modal"
-																	data-bs-target="#editProfile">
+													<button class="btn btn-sm add-button w-100" data-bs-toggle="modal" onclick="openEditModal('@item.Id')">
 														<i data-feather="edit"></i>
 														Edit
 													</button>
-													<button class="btn btn-sm add-button w-100" data-bs-toggle="modal"
-																	data-bs-target="#removeProfile">
+													<button class="btn btn-sm add-button w-100" data-bs-toggle="modal" data-bs-target="#removeProfile">
 														<i data-feather="trash-2"></i>
 														Remove
 													</button>
@@ -513,8 +498,9 @@
 		</div>
 	</div>
 </section>
-<!-- User Dashboard Section End -->
-<!-- Edit Profile Start -->
+
+
+
 <div class="modal fade theme-modal" id="editProfile" tabindex="-1">
 	<div class="modal-dialog modal-lg modal-dialog-centered modal-fullscreen-sm-down">
 		<div class="modal-content">
@@ -642,59 +628,135 @@
 		</div>
 	</div>
 </div>
-<!-- Edit Profile End -->
-<!-- Add address modal box start -->
+
+
+
+
+<!-- Add Address Modal -->
 <div class="modal fade theme-modal" id="add-address" tabindex="-1">
 	<div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down">
 		<div class="modal-content">
 			<div class="modal-header">
-				<h5 class="modal-title" id="exampleModalLabel">Add a new address</h5>
+				<h5 class="modal-title">Yeni Adres Ekle</h5>
 				<button type="button" class="btn-close" data-bs-dismiss="modal">
 					<i class="fa-solid fa-xmark"></i>
 				</button>
 			</div>
 			<div class="modal-body">
 				<form>
-					<div class="form-floating mb-4 theme-form-floating">
-						<input type="text" class="form-control" id="fname" placeholder="Enter First Name">
-						<label for="fname">First Name</label>
+					<div class="form-floating mb-3">
+						<input type="text" class="form-control" id="name" placeholder="Adres Adı" />
+						<label for="name">Adres Adı</label>
 					</div>
-				</form>
-
-				<form>
-					<div class="form-floating mb-4 theme-form-floating">
-						<input type="text" class="form-control" id="lname" placeholder="Enter Last Name">
-						<label for="lname">Last Name</label>
+					<div class="form-floating mb-3">
+						<textarea class="form-control" id="addressLine1" placeholder="Adres Detayı" style="height:100px"></textarea>
+						<label for="addressLine1">Adres Detayı</label>
 					</div>
-				</form>
-
-				<form>
-					<div class="form-floating mb-4 theme-form-floating">
-						<input type="email" class="form-control" id="email" placeholder="Enter Email Address">
-						<label for="email">Email Address</label>
+					<div class="form-floating mb-3">
+						<input type="text" class="form-control" id="postalCode" placeholder="Posta Kodu" />
+						<label for="postalCode">Posta Kodu</label>
 					</div>
-				</form>
-
-				<form>
-					<div class="form-floating mb-4 theme-form-floating">
-						<textarea class="form-control" placeholder="Leave a comment here" id="address"
-											style="height: 100px"></textarea>
-						<label for="address">Enter Address</label>
+					<div class="form-floating mb-3">
+						<select class="form-select" id="cityId" onchange="getDistrictsForAdd(this.value)">
+							<option selected disabled>Şehir seçiniz</option>
+							@foreach (var city in Model.Cities)
+							{
+								<option value="@city.Id">@city.Name</option>
+							}
+						</select>
+						<label for="cityId">Şehir</label>
 					</div>
-				</form>
-
-				<form>
-					<div class="form-floating mb-4 theme-form-floating">
-						<input type="email" class="form-control" id="pin" placeholder="Enter Pin Code">
-						<label for="pin">Pin Code</label>
+					<div class="form-floating mb-3">
+						<select class="form-select" id="districtId" onchange="getNeighbourhoodsForAdd(this.value)">
+							<option selected disabled>İlçe seçiniz</option>
+						</select>
+						<label for="districtId">İlçe</label>
+					</div>
+					<div class="form-floating mb-3">
+						<select class="form-select" id="neighbourhoodId">
+							<option selected disabled>Mahalle seçiniz</option>
+						</select>
+						<label for="neighbourhoodId">Mahalle</label>
 					</div>
 				</form>
 			</div>
 			<div class="modal-footer">
-				<button type="button" class="btn btn-secondary btn-md" data-bs-dismiss="modal">Close</button>
-				<button type="button" class="btn theme-bg-color btn-md text-white" data-bs-dismiss="modal"> Save changes </button>
+				<button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">
+					<i data-feather="x"></i> Kapat
+				</button>
+				<button type="button" class="btn btn-sm theme-bg-color text-white fw-bold" onclick="submitAddress()">
+					<i data-feather="save"></i> Kaydet
+				</button>
 			</div>
+
 		</div>
 	</div>
 </div>
-<!-- Add address modal box end -->
+
+<!-- Edit Address Modal -->
+<div class="modal fade theme-modal" id="edit-address-modal" tabindex="-1">
+	<div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">Adres Güncelle</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal">
+					<i class="fa-solid fa-xmark"></i>
+				</button>
+			</div>
+			<div class="modal-body">
+				<form>
+					<input type="hidden" id="edit-id" />
+					<div class="form-floating mb-3">
+						<input type="text" class="form-control" id="edit-name" placeholder="Adres Adı" />
+						<label for="edit-name">Adres Adı</label>
+					</div>
+					<div class="form-floating mb-3">
+						<textarea class="form-control" id="edit-addressLine1" placeholder="Adres Detayı" style="height:100px"></textarea>
+						<label for="edit-addressLine1">Adres Detayı</label>
+					</div>
+					<div class="form-floating mb-3">
+						<input type="text" class="form-control" id="edit-postalCode" placeholder="Posta Kodu" />
+						<label for="edit-postalCode">Posta Kodu</label>
+					</div>
+					<div class="form-floating mb-3">
+						<select class="form-select" id="edit-cityId" onchange="getDistrictsForEdit(this.value)">
+							<option selected disabled>Şehir seçiniz</option>
+							@foreach (var city in Model.Cities)
+							{
+								<option value="@city.Id">@city.Name</option>
+							}
+						</select>
+						<label for="edit-cityId">Şehir</label>
+					</div>
+					<div class="form-floating mb-3">
+						<select class="form-select" id="edit-districtId" onchange="getNeighbourhoodsForEdit(this.value)">
+							<option selected disabled>İlçe seçiniz</option>
+						</select>
+						<label for="edit-districtId">İlçe</label>
+					</div>
+					<div class="form-floating mb-3">
+						<select class="form-select" id="edit-neighbourhoodId">
+							<option selected disabled>Mahalle seçiniz</option>
+						</select>
+						<label for="edit-neighbourhoodId">Mahalle</label>
+					</div>
+				</form>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">
+					<i data-feather="x"></i> Kapat
+				</button>
+				<button type="button" class="btn btn-sm theme-bg-color text-white fw-bold" onclick="submitEditAddress()">
+					<i data-feather="edit-3"></i> Güncelle
+				</button>
+			</div>
+
+		</div>
+	</div>
+</div>
+
+
+
+@section Scripts {
+	<script src="~/jsmarket/user/index.js"></script>
+}

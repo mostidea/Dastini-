@@ -729,4 +729,7 @@
   <data name="language" xml:space="preserve">
     <value>Dil</value>
   </data>
+  <data name="favourites" xml:space="preserve">
+    <value>Favoriler</value>
+  </data>
 </root>

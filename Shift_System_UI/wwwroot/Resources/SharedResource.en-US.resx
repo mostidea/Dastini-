@@ -729,4 +729,7 @@
   <data name="language" xml:space="preserve">
     <value>Language</value>
   </data>
+  <data name="favourites" xml:space="preserve">
+    <value>Favourites</value>
+  </data>
 </root>
