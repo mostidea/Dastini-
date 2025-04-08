@@ -1,162 +1,97 @@
-﻿@using Microsoft.AspNetCore.Localization
+﻿ @using Microsoft.AspNetCore.Localization
 @using Shift_System.Domain.Entities.Tables
 @using Shift_System_UI.Resources
 @using System.Globalization
 @model IEnumerable<Product>
 
-
-
-	<head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Fastkart">
-    <meta name="keywords" content="Fastkart">
-    <meta name="author" content="Fastkart">
-    @* <link rel="icon" href="~/FastKartTheme/assets/images/favicon/1.png" type="image/x-icon"> *@
-    <title> @await Component.InvokeAsync("HeaderTitleMarket") </title>
-
-    <!-- Google font -->
-    <link rel="preconnect" href="https://fonts.gstatic.com/">
-    <link href="https://fonts.googleapis.com/css2?family=Russo+One&amp;display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap">
-    <link rel="stylesheet" href="~/fastkarttheme/assets/css/animate.compat.css" />
-    <!-- bootstrap css -->
-    <link id="rtl-link" rel="stylesheet" type="text/css" href="~/FastKartTheme/assets/css/vendors/bootstrap.css">
-
-    <!-- Iconly css -->
-    <link rel="stylesheet" type="text/css" href="~/FastKartTheme/assets/css/bulk-style.css">
-
-    <!-- Template css -->
-    <link id="color-link" rel="stylesheet" type="text/css" href="~/FastKartTheme/assets/css/style.css">
-
-    <!-- Sweet Alert -->
-    <link href="~/rizztheme/assets/libs/sweetalert2/sweetalert2.min.css" rel="stylesheet" type="text/css">
-    <link href="~/rizztheme/assets/libs/animate.css/animate.min.css" rel="stylesheet" type="text/css">
-</head>
-
-<!-- latest jquery-->
-<script src="~/FastKartTheme/assets/js/jquery-3.6.0.min.js"></script>
-
-<!-- jquery ui-->
-<script src="~/FastKartTheme/assets/js/jquery-ui.min.js"></script>
-
-<!-- Bootstrap js-->
-<script src="~/FastKartTheme/assets/js/bootstrap/bootstrap.bundle.min.js"></script>
-<script src="~/FastKartTheme/assets/js/bootstrap/popper.min.js"></script>
-<script src="~/FastKartTheme/assets/js/bootstrap/bootstrap-notify.min.js"></script>
-
-<!-- Lazyload Js -->
-<script src="~/FastKartTheme/assets/js/lazysizes.min.js"></script>
-
-<!-- Slick js-->
-<script src="~/FastKartTheme/assets/js/slick/slick.js"></script>
-<script src="~/FastKartTheme/assets/js/slick/slick-animation.min.js"></script>
-<script src="~/FastKartTheme/assets/js/slick/custom_slick.js"></script>
-
-<!-- feather icon js-->
 <script src="~/FastKartTheme/assets/js/feather/feather.min.js"></script>
 <script src="~/FastKartTheme/assets/js/feather/feather-icon.js"></script>
 
-<!-- script js -->
-<script src="~/FastKartTheme/assets/js/script.js"></script>
+<style type="text/css">
+    .product-box-3 {
+        position: relative;
+        padding-bottom: 65px;
+    }
 
-<!-- theme setting js -->
-<script src="~/FastKartTheme/assets/js/theme-setting.js"></script>
+    .add-to-cart-fixed {
+        position: absolute;
+        bottom: 10px;
+        left: 15px;
+        right: 15px;
+    }
 
+    .product-footer .name {
+        font-size: 1rem;
+        margin: 0.4rem 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .product-footer .price {
+        font-size: 0.95rem;
+    }
+
+    .product-footer {
+        padding: 12px;
+    }
+</style>
 
 @{
-	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
+  var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
 }
 
 @foreach (var item in Model)
 {
-	var mainImage = item.ProductImages.FirstOrDefault(x => x.Showcase == true);
-	var hoverImage = item.ProductImages.FirstOrDefault(x => x.Showcase == false) ?? mainImage;
-	var firstVariant = item.ProductVariants.OrderBy(x => x.Price).FirstOrDefault(); // İlk varyantı bul
-	var priceProduct = firstVariant?.Price ?? 0; // Eğer fiyat yoksa 0 göster
+  var mainImage = item.ProductImages.FirstOrDefault(x => x.Showcase == true);
+  var firstVariant = item.ProductVariants.OrderBy(x => x.Price).FirstOrDefault();
+  var priceProduct = firstVariant?.Price ?? 0;
 
-	<div>
-		<div class="product-box-3 h-100 wow fadeInUp">
-			<div class="product-header">
-				<div class="product-image">
-					<a href="/Products/Detail?productId=@item.Id">
-						<img src="/uploads/productimages/@mainImage.ImageUrl" class="img-fluid blur-up lazyload" alt="">
-					</a>
+      <div>
+          <div class="product-box-3 h-100 wow fadeInUp">
+              <div class="product-header">
+                  <div class="product-image">
+                      <a href="/Products/Detail?id=@item.Slug">
+                          <img src="/uploads/productimages/@mainImage.ImageUrl" class="img-fluid blur-up lazyload" alt="">
+                      </a>
 
-					<ul class="product-option">
-						<li data-bs-toggle="tooltip" data-bs-placement="top" title="View">
-							<a href="javascript:void(0)" data-bs-toggle="modal"
-								 data-bs-target="#view">
-								<i data-feather="eye"></i>
-							</a>
-						</li>
+                      <ul class="product-option">
+                          <li data-bs-toggle="tooltip" data-bs-placement="top" title="View">
+                              <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#view">
+                                  <i data-feather="eye"></i>
+                              </a>
+                          </li>
+                          <li data-bs-toggle="tooltip" data-bs-placement="top" title="Compare">
+                              <a href="#">
+                                  <i data-feather="refresh-cw"></i>
+                              </a>
+                          </li>
+                          <li data-bs-toggle="tooltip" data-bs-placement="top" title="Wishlist">
+                              <a href="#">
+                                  <i data-feather="heart"></i>
+                              </a>
+                          </li>
+                      </ul>
+                  </div>
+              </div>
 
-						<li data-bs-toggle="tooltip" data-bs-placement="top" title="Compare">
-							<a href="#">
-								<i data-feather="refresh-cw"></i>
-							</a>
-						</li>
+              <div class="product-footer text-center">
+                  <a href="/Products/Detail?productId=@item.Slug">
+                      <h5 class="name">@item.Name</h5>
+                  </a>
+                  <h5 class="price">
+                      <span class="theme-color">₺@priceProduct.ToString("N2")</span>
+                  </h5>
 
-						<li data-bs-toggle="tooltip" data-bs-placement="top" title="Wishlist">
-							<a href="#" >
-								@* class="notifi-wishlist" *@ 
-												<i data-feather="heart"></i>
-							</a>
-						</li>
-					</ul>
-				</div>
-			</div>
-
-			<div class="product-footer">
-				<div class="product-detail">
-					<span class="span-name">Vegetable</span>
-					<a href="/Products/Detail?productId=@item.Id">
-						<h5 class="name"> @item.Name   </h5>
-					</a>
-					<p class="text-content mt-1 mb-2 product-content">
-						@item.Description
-					</p>
-					<div class="product-rating mt-2">
-						<ul class="rating">
-							<li>
-								<i data-feather="star" class="fill"></i>
-							</li>
-							<li>
-								<i data-feather="star"></i>
-							</li>
-						</ul>
-						<span> Puan Ort.   </span>
-					</div>
-					<h6 class="unit"> Alt Bilgi </h6>
-					<h5 class="price">
-						<span class="theme-color"> ₺@priceProduct.ToString("N2") </span> <del>$15.15</del>
-					</h5>
-					<div class="add-to-cart-box bg-white">
-						<button class="btn btn-add-cart addcart-button">
-							Sepete Ekle
-							<span class="add-icon bg-light-gray">
-								<i class="fa-solid fa-plus"></i>
-							</span>
-						</button>
-						<div class="cart_qty qty-box">
-							<div class="input-group bg-white">
-								<button type="button" class="qty-left-minus bg-gray"
-												data-type="minus" data-field="">
-									<i class="fa fa-minus"></i>
-								</button>
-								<input class="form-control input-number qty-input" type="text"
-											 name="quantity" value="0">
-								<button type="button" class="qty-right-plus bg-gray"
-												data-type="plus" data-field="">
-									<i class="fa fa-plus"></i>
-								</button>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
+                  <div class="add-to-cart-box add-to-cart-fixed text-center">
+                      <a href="javascript:void(0)" class="btn btn-sm theme-bg-color fire-button w-100" style="color:white">
+            @SharedResource.GetString("addtocart", currentCulture.Name)
+                          <span class="add-icon bg-light-gray ms-2">
+                              <i class="iconly-Bag-2 icli fly-cate"></i>
+                          </span>
+                      </a>
+                  </div>
+              </div>
+          </div>
+      </div>
 }

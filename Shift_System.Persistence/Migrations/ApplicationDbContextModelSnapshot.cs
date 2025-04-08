@@ -201,6 +201,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<string>("PostalCode")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Slug")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<bool?>("Status")
                         .HasColumnType("bit");
 
@@ -339,6 +342,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<string>("PageUrl")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Slug")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<bool?>("Status")
                         .HasColumnType("bit");
 
@@ -377,6 +383,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<string>("Name")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Slug")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<bool?>("Status")
                         .HasColumnType("bit");
 
@@ -413,6 +422,9 @@ namespace Shift_System.Persistence.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Slug")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool?>("Status")
@@ -456,6 +468,9 @@ namespace Shift_System.Persistence.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Slug")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool?>("Status")
@@ -506,6 +521,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<float>("Price")
                         .HasColumnType("real");
 
+                    b.Property<string>("Slug")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<bool?>("Status")
                         .HasColumnType("bit");
 
@@ -544,6 +562,9 @@ namespace Shift_System.Persistence.Migrations
                         .HasColumnType("bit");
 
                     b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Slug")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool?>("Status")
@@ -586,6 +607,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<Guid>("ProductVariantId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("Slug")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<bool?>("Status")
                         .HasColumnType("bit");
 
@@ -627,6 +651,9 @@ namespace Shift_System.Persistence.Migrations
                         .HasColumnType("bit");
 
                     b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Slug")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool?>("Status")
@@ -675,6 +702,9 @@ namespace Shift_System.Persistence.Migrations
 
                     b.Property<Guid?>("OperationTypeId")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Slug")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("StartDate")
                         .HasColumnType("datetime2");
@@ -729,6 +759,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<decimal>("Price")
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<string>("Slug")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<bool?>("Status")
                         .HasColumnType("bit");
 
@@ -765,6 +798,9 @@ namespace Shift_System.Persistence.Migrations
                         .HasColumnType("bit");
 
                     b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Slug")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool?>("Status")
@@ -813,6 +849,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<Guid?>("OperationTypeId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("Slug")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<bool?>("Status")
                         .HasColumnType("bit");
 
@@ -850,6 +889,9 @@ namespace Shift_System.Persistence.Migrations
                         .HasColumnType("bit");
 
                     b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Slug")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool?>("Status")
@@ -897,6 +939,9 @@ namespace Shift_System.Persistence.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("RejectedAnswer")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Slug")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool?>("Status")
@@ -959,6 +1004,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<int>("Quantity")
                         .HasColumnType("int");
 
+                    b.Property<string>("Slug")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<bool?>("Status")
                         .HasColumnType("bit");
 
@@ -1014,6 +1062,9 @@ namespace Shift_System.Persistence.Migrations
 
                     b.Property<int>("Quantity")
                         .HasColumnType("int");
+
+                    b.Property<string>("Slug")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<bool?>("Status")
                         .HasColumnType("bit");
@@ -1110,6 +1161,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<string>("RejectedAnswer")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Slug")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<bool?>("Status")
                         .HasColumnType("bit");
 
@@ -1182,6 +1236,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<string>("Name")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Slug")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<bool?>("Status")
                         .HasColumnType("bit");
 
@@ -1218,6 +1275,9 @@ namespace Shift_System.Persistence.Migrations
                         .HasColumnType("bit");
 
                     b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Slug")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool?>("Status")
@@ -1271,6 +1331,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<bool?>("Showcase")
                         .HasColumnType("bit");
 
+                    b.Property<string>("Slug")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<bool?>("Status")
                         .HasColumnType("bit");
 
@@ -1316,6 +1379,9 @@ namespace Shift_System.Persistence.Migrations
 
                     b.Property<int>("Quantity")
                         .HasColumnType("int");
+
+                    b.Property<string>("Slug")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<bool?>("Status")
                         .HasColumnType("bit");
@@ -1395,6 +1461,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<string>("Size")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Slug")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<bool?>("Status")
                         .HasColumnType("bit");
 
@@ -1433,6 +1502,9 @@ namespace Shift_System.Persistence.Migrations
                         .HasColumnType("bit");
 
                     b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Slug")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool?>("Status")
@@ -1474,6 +1546,9 @@ namespace Shift_System.Persistence.Migrations
                         .HasColumnType("bit");
 
                     b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Slug")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool?>("Status")
@@ -1537,6 +1612,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<string>("PostalCode")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Slug")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<bool?>("Status")
                         .HasColumnType("bit");
 
@@ -1593,6 +1671,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<string>("Name")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Slug")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<bool?>("Status")
                         .HasColumnType("bit");
 
@@ -1637,6 +1718,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<string>("Name")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Slug")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<bool?>("Status")
                         .HasColumnType("bit");
 
@@ -1679,6 +1763,9 @@ namespace Shift_System.Persistence.Migrations
 
                     b.Property<Guid>("OperationTypeId")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Slug")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<bool?>("Status")
                         .HasColumnType("bit");
@@ -1733,6 +1820,9 @@ namespace Shift_System.Persistence.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Slug")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool?>("Status")
@@ -1793,6 +1883,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<string>("Phone")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Slug")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<bool?>("Status")
                         .HasColumnType("bit");
 
@@ -1834,6 +1927,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<Guid?>("OperationTypeId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("Slug")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<bool?>("Status")
                         .HasColumnType("bit");
 
@@ -1874,6 +1970,9 @@ namespace Shift_System.Persistence.Migrations
                         .HasColumnType("bit");
 
                     b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Slug")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool?>("Status")

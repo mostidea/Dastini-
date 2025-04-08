@@ -43,18 +43,15 @@ namespace Shift_System_UI.Controllers
         var subCategoryIds = await _DbContext.SubCategories.Where(sc => categoryIds.Contains(sc.CategoryId)).Select(sc => sc.Id).ToListAsync();
         query = query.Where(p => subCategoryIds.Contains(p.SubCategoryId));
       }
-      var products = await query.OrderByDescending(x => x.CreatedDate).Take(3).ToListAsync();
+      var products = await query.OrderByDescending(x => x.CreatedDate).Take(50).ToListAsync();
       return View(products);
     }
 
     [AllowAnonymous]
     [HttpGet]
-    public async Task<IActionResult> FilterProducts(string[] sizes, string[] colors, Guid[] categoryIds, Guid[] brandIds, int skip = 0, int take = 50)
+    public async Task<IActionResult> FilterProducts(string[] sizes, string[] colors, Guid[] categoryIds, Guid[] brandIds, int skip = 0, int take = 20)
     {
-      IQueryable<Product> query = _DbContext.Products
-          .Include(x => x.ProductImages)
-          .Include(x => x.ProductVariants)
-          .AsQueryable();
+      IQueryable<Product> query = _DbContext.Products.Include(x => x.Brand).Include(x => x.SubCategory).Include(x => x.ProductImages).Include(x => x.ProductVariants).AsQueryable();
       if (sizes != null && sizes.Any())
       {
         query = query.Where(p => p.ProductVariants.Any(v => sizes.Contains(v.Size)));
@@ -86,7 +83,7 @@ namespace Shift_System_UI.Controllers
       {
         return RedirectToAction("Index");
       }
-      var products = await _DbContext.Products.Include(x => x.ProductImages).Include(x => x.ProductVariants)
+      var products = await _DbContext.Products.Include(x => x.Brand).Include(x => x.SubCategory).Include(x => x.ProductImages).Include(x => x.ProductVariants)
 .Where(p => p.Name.Contains(searchTerm) || p.ProductVariants.Any(v => v.Code.Contains(searchTerm))).ToListAsync();
       return View("Index", products);
     }
@@ -113,32 +110,28 @@ namespace Shift_System_UI.Controllers
 
     [HttpGet]
     [AllowAnonymous]
-    public IActionResult Detail(Guid productId)
+    public IActionResult Detail(string id)
     {
-      var product = _DbContext.Products.Where(p => p.Id == productId).Select(p => new ProductDetailViewModel
+      var product = _DbContext.Products.Where(p => p.Slug == id).Select(p => new ProductDetailViewModel
       {
         Id = p.Id,
         Name = p.Name,
         Description = p.Description,
-        Images = _DbContext.ProductImages
-         .Where(pi => pi.ProductId == productId)
-         .Select(pi => pi.ImageUrl)
-         .ToList(),
-        Variants = _DbContext.ProductVariants
-         .Where(v => v.Status == true && v.ProductId == productId)
-         .Select(v => new ProductVariantViewModel
-         {
-           Id = v.Id,
-           Name = v.Name,
-           QRCodeImage = v.QRCodeImage,
-           BarcodeImage = v.BarcodeImage,
-           Code = v.Code,
-           Stock = v.Stock ?? 0,
-           Price = (decimal)v.Price,
-           Size = v.Size,
-           Color = v.Color
-         })
-         .ToList()
+        Images = _DbContext.ProductImages.Where(pi => pi.ProductId == p.Id).Select(pi => pi.ImageUrl).ToList(),
+
+        Variants = _DbContext.ProductVariants.Where(v => v.Status == true && v.ProductId == p.Id).Select(v => new ProductVariantViewModel
+        {
+          Id = v.Id,
+          Name = v.Name,
+          QRCodeImage = v.QRCodeImage,
+          BarcodeImage = v.BarcodeImage,
+          Code = v.Code,
+          Stock = v.Stock ?? 0,
+          Price = (decimal)v.Price,
+          Size = v.Size,
+          Color = v.Color
+        })
+                  .ToList()
       }).FirstOrDefault();
       return View(product);
     }

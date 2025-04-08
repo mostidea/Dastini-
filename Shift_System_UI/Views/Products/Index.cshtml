@@ -10,21 +10,6 @@
 	Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<head>
-	<!-- bootstrap css -->
-	<link id="rtl-link" rel="stylesheet" type="text/css" href="~/fastkarttheme/assets/css/vendors/bootstrap.css">
-
-	<!-- wow css -->
-	<link rel="stylesheet" href="~/fastkarttheme/assets/css/animate.min.css">
-
-	<!-- Iconly css -->
-	<link rel="stylesheet" type="text/css" href="~/fastkarttheme/assets/css/bulk-style.css">
-
-	<!-- Template css -->
-	<link id="color-link" rel="stylesheet" type="text/css" href="~/fastkarttheme/assets/css/style.css">
-</head>
-
-
 <section class="breadcrumb-section pt-0">
 	<div class="container-fluid-lg">
 		<div class="row">
@@ -55,11 +40,9 @@
 								</a>
 							</div>
 							<ul id="selectedvalues">
-
-								<li>
+								@* 		<li>
 									<a href="javascript:void(0)">  seçim  </a>
-								</li>
-
+								</li> *@
 							</ul>
 						</div>
 
@@ -281,7 +264,8 @@
 							</div>
 						</div>
 
-						<div class="grid-option d-none d-md-block">
+						@* listeleme seçeneği tekli 3 lü 4lü *@
+						@* 	<div class="grid-option d-none d-md-block">
 							<ul>
 								<li class="three-grid">
 									<a href="javascript:void(0)">
@@ -290,10 +274,8 @@
 								</li>
 								<li class="grid-btn d-xxl-inline-block d-none active">
 									<a href="javascript:void(0)">
-										<img src="https://themes.pixelstrap.com/fastkart/assets/svg/grid-4.svg"
-												 class="blur-up lazyload d-lg-inline-block d-none" alt="">
-										<img src="https://themes.pixelstrap.com/fastkart/assets/svg/grid.svg"
-												 class="blur-up lazyload img-fluid d-lg-none d-inline-block" alt="">
+										<img src="https://themes.pixelstrap.com/fastkart/assets/svg/grid-4.svg" class="blur-up lazyload d-lg-inline-block d-none" alt="">
+										<img src="https://themes.pixelstrap.com/fastkart/assets/svg/grid.svg" class="blur-up lazyload img-fluid d-lg-none d-inline-block" alt="">
 									</a>
 								</li>
 								<li class="list-btn">
@@ -302,11 +284,12 @@
 									</a>
 								</li>
 							</ul>
-						</div>
+						</div> *@
+
 					</div>
 				</div>
 
-				<div id="productContainer" class="row g-sm-4 g-3 row-cols-xxl-4 row-cols-xl-3 row-cols-lg-2 row-cols-md-3 row-cols-2 product-list-section">
+				<div id="productContainer" class="row g-sm-4 g-3 row-cols-xxl-5 row-cols-xl-3 row-cols-lg-2 row-cols-md-3 row-cols-2 product-list-section">
 
 					@* İlk yüklenen ürünler burada görünecek *@
 					@if (ViewBag.SearchTerm != null)
@@ -333,6 +316,7 @@
 				</div>
 
 				<br />
+				<hr />
 				<nav class="custom-pagination">
 					<div class="pagination justify-content-center">
 						<!-- Daha Fazla Yükle Butonu -->
@@ -353,76 +337,106 @@
 <br />
 
 @section Scripts {
-
 	@* mobile filter sidebar and price range *@
 	<script src="~/fastkarttheme/assets/js/ion.rangeSlider.min.js"></script>
 	<script src="~/fastkarttheme/assets/js/filter-sidebar.js"></script>
-
 	<script src="~/jsmarket/products/index.js"></script>
+
 	<script type="text/javascript">
 
-		$(function () {
+						 
+		// seçili üzerindeki çarpıdan silecek
+			function updateSelectedFilters() {
+		$("#selectedvalues").empty();
 
-							var skip = @(Model.Count());
+		$("input[type='checkbox']:checked").each(function () {
+			var label = $(this).closest(".category-list-box").find("label .name").text();
+			var inputId = $(this).attr("id");
 
-				var take = 3;
-				var selectedCategoryId = '@(ViewBag.SelectedCategoryId ?? "")';
-				var selectedSubCategoryId = '@(ViewBag.SelectedSubCategoryId ?? "")';
-
-				if (selectedCategoryId) {
-						$("#cat_" + selectedCategoryId).prop("checked", true);
-				}
-
-				if (selectedSubCategoryId) {
-						$("#subcat_" + selectedSubCategoryId).prop("checked", true);
-				}
-
-				$("input[id^='size_'], input[id^='color_'], input[id^='cat_'], input[id^='brand_']").on("change", function () {
-						skip = 0;
-						$("#productContainer").empty();
-						loadProducts(true);
-				});
-
-				$("#btnLoadMore").on("click", function () {
-						loadProducts(false);
-				});
-
-				function loadProducts(resetFilters) {
-						var sizes = $("input[id^='size_']:checked").map(function () { return $(this).val(); }).get();
-						var colors = $("input[id^='color_']:checked").map(function () { return $(this).val(); }).get();
-						var categories = $("input[id^='cat_']:checked").map(function () { return $(this).val(); }).get();
-						var brands = $("input[id^='brand_']:checked").map(function () { return $(this).val(); }).get();
-
-						$.ajax({
-								url: '@Url.Action("FilterProducts", "Products")',
-								type: "GET",
-								traditional: true,
-								data: {
-										sizes: sizes,
-										colors: colors,
-										categoryIds: categories,
-										brandIds: brands,
-										skip: skip,
-										take: take
-								},
-								success: function (response) {
-										$("#productContainer").append(response);
-										skip += take;
-								},
-								error: function (xhr, status, error) {
-										console.error(error);
-								}
-						});
-				}
-
-				$("#btnClearFilters").on("click", function () {
-						$("input[type='checkbox']").prop("checked", false);
-						skip = 0;
-						$("#productContainer").empty();
-						window.location.href = "/Products/";
-				});
-
+			if (label) {
+				$("#selectedvalues").append(`
+					<li>
+						<a href="javascript:void(0)" data-id="${inputId}">
+							${label}
+						</a>
+					</li>
+				`);
+			}
 		});
 
+		// Etikete tıklandığında checkbox'ı kaldır
+		$("#selectedvalues a").on("click", function () {
+			var checkboxId = $(this).data("id");
+			$("#" + checkboxId).prop("checked", false).trigger("change");
+		});
+	}
+
+
+
+				$(function () {
+
+									var skip = @(Model.Count());
+
+						var take = 20;
+						var selectedCategoryId = '@(ViewBag.SelectedCategoryId ?? "")';
+						var selectedSubCategoryId = '@(ViewBag.SelectedSubCategoryId ?? "")';
+
+						if (selectedCategoryId) {
+								$("#cat_" + selectedCategoryId).prop("checked", true);
+						}
+
+						if (selectedSubCategoryId) {
+								$("#subcat_" + selectedSubCategoryId).prop("checked", true);
+						}
+
+						$("input[id^='size_'], input[id^='color_'], input[id^='cat_'], input[id^='brand_']").on("change", function () {
+								skip = 0;
+								$("#productContainer").empty();
+									updateSelectedFilters(); // seçilenleri göster
+								loadProducts(true);
+						});
+
+						$("#btnLoadMore").on("click", function () {
+								loadProducts(false);
+						});
+
+						function loadProducts(resetFilters) {
+								var sizes = $("input[id^='size_']:checked").map(function () { return $(this).val(); }).get();
+								var colors = $("input[id^='color_']:checked").map(function () { return $(this).val(); }).get();
+								var categories = $("input[id^='cat_']:checked").map(function () { return $(this).val(); }).get();
+								var brands = $("input[id^='brand_']:checked").map(function () { return $(this).val(); }).get();
+
+								$.ajax({
+										url: '@Url.Action("FilterProducts", "Products")',
+										type: "GET",
+										traditional: true,
+										data: {
+												sizes: sizes,
+												colors: colors,
+												categoryIds: categories,
+												brandIds: brands,
+												skip: skip,
+												take: take
+										},
+										success: function (response) {
+												$("#productContainer").append(response);
+												skip += take;
+										},
+										error: function (xhr, status, error) {
+												console.error(error);
+										}
+								});
+						}
+
+						$("#btnClearFilters").on("click", function () {
+			$("input[type='checkbox']").prop("checked", false);
+			skip = 0;
+			$("#productContainer").empty();
+			$("#selectedvalues").empty(); // etiketleri de temizle
+			window.location.href = "/Products/";
+		});
+
+
+				});
 	</script>
 }
