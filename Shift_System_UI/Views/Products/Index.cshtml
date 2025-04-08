@@ -10,6 +10,21 @@
 	Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
+<head>
+	<!-- bootstrap css -->
+	<link id="rtl-link" rel="stylesheet" type="text/css" href="~/fastkarttheme/assets/css/vendors/bootstrap.css">
+
+	<!-- wow css -->
+	<link rel="stylesheet" href="~/fastkarttheme/assets/css/animate.min.css">
+
+	<!-- Iconly css -->
+	<link rel="stylesheet" type="text/css" href="~/fastkarttheme/assets/css/bulk-style.css">
+
+	<!-- Template css -->
+	<link id="color-link" rel="stylesheet" type="text/css" href="~/fastkarttheme/assets/css/style.css">
+</head>
+
+
 <section class="breadcrumb-section pt-0">
 	<div class="container-fluid-lg">
 		<div class="row">
@@ -35,8 +50,9 @@
 						<div class="filter-category">
 							<div class="filter-title">
 								<h2>Filters</h2>
-								<a id="btnClearFilters" style="color:white" class="btn btn-sm theme-bg-color ms-3 fire-button" href="javascript:void(0)"> 
-									@SharedResource.GetString("clear", currentCulture.Name)  </a>
+								<a id="btnClearFilters" style="color:white" class="btn btn-sm theme-bg-color ms-3 fire-button" href="javascript:void(0)">
+									@SharedResource.GetString("clear", currentCulture.Name)
+								</a>
 							</div>
 							<ul id="selectedvalues">
 
@@ -336,14 +352,19 @@
 <br />
 <br />
 
-
 @section Scripts {
+
+	@* mobile filter sidebar and price range *@
+	<script src="~/fastkarttheme/assets/js/ion.rangeSlider.min.js"></script>
+	<script src="~/fastkarttheme/assets/js/filter-sidebar.js"></script>
+
 	<script src="~/jsmarket/products/index.js"></script>
 	<script type="text/javascript">
 
 		$(function () {
 
-				var skip = @Model.Count();
+							var skip = @(Model.Count());
+
 				var take = 3;
 				var selectedCategoryId = '@(ViewBag.SelectedCategoryId ?? "")';
 				var selectedSubCategoryId = '@(ViewBag.SelectedSubCategoryId ?? "")';
