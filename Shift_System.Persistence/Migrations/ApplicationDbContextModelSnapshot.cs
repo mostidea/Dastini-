@@ -1856,6 +1856,9 @@ namespace Shift_System.Persistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("AppUserId")
+                        .HasColumnType("nvarchar(450)");
+
                     b.Property<Guid?>("CreatedBy")
                         .HasColumnType("uniqueidentifier");
 
@@ -1898,7 +1901,14 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<DateTime?>("UpdatedDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("AppUserId");
+
+                    b.HasIndex("UserId");
 
                     b.ToTable("TicketMarkets");
                 });
@@ -2453,6 +2463,20 @@ namespace Shift_System.Persistence.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.TicketMarket", b =>
+                {
+                    b.HasOne("Shift_System.Domain.Entities.Tables.AppUser", null)
+                        .WithMany("TicketMarkets")
+                        .HasForeignKey("AppUserId");
+
+                    b.HasOne("Shift_System.Domain.Entities.Tables.AppUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.UserLog", b =>
                 {
                     b.HasOne("Shift_System.Domain.Entities.Tables.OperationType", "OperationType")
@@ -2490,6 +2514,8 @@ namespace Shift_System.Persistence.Migrations
                     b.Navigation("Stores");
 
                     b.Navigation("TicketAnswers");
+
+                    b.Navigation("TicketMarkets");
 
                     b.Navigation("Tickets");
 

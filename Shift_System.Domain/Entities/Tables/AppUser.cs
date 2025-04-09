@@ -25,5 +25,7 @@ namespace Shift_System.Domain.Entities.Tables
     public ICollection<Address> Addresses { get; set; } = new List<Address>();
     // User-Coupon ilişkilendirme
     public ICollection<Coupon> Coupons { get; set; } = new List<Coupon>();
+    public ICollection<TicketMarket> TicketMarkets { get; set; } = new List<TicketMarket>();
+
   }
 }

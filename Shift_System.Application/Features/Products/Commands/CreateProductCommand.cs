@@ -1,6 +1,5 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Http;
-using Microsoft.EntityFrameworkCore;
 using Shift_System.Application.Common.Mappings;
 using Shift_System.Application.Extensions;
 using Shift_System.Application.Features.Products.Events;
@@ -17,7 +16,6 @@ namespace Shift_System.Application.Features.Products.Commands
     public Guid SubCategoryId { get; set; }
     public Guid BrandId { get; set; }
     public List<ProductVariantDto>? Variants { get; set; } = new List<ProductVariantDto>();
-
     public List<IFormFile>? ImageUrls { get; set; } = new List<IFormFile>();
   }
 
@@ -34,10 +32,12 @@ namespace Shift_System.Application.Features.Products.Commands
     private readonly IUnitOfWork _unitOfWork;
     private static readonly string[] AllowedImageExtensions = { ".jpg", ".jpeg", ".png", ".gif", ".bmp", ".tiff", ".webp", ".svg", ".ico" };
     private const int MaxImageCount = 8; // Maksimum resim sayısı
+    private readonly SlugGenerator _SlugGenerator;
 
-    public CreateProductCommandHandler(IUnitOfWork unitOfWork)
+    public CreateProductCommandHandler(IUnitOfWork unitOfWork, SlugGenerator slugGenerator)
     {
       _unitOfWork = unitOfWork;
+      _SlugGenerator = slugGenerator;
     }
 
     public async Task<Result<Guid>> Handle(CreateProductCommand command, CancellationToken cancellationToken)
@@ -93,20 +93,16 @@ namespace Shift_System.Application.Features.Products.Commands
       // Ürün oluşturma
       var product = new Product
       {
-        Slug = await GenerateUniqueSlugAsync(),
+        Slug = await _SlugGenerator.GenerateUniqueSlugAsync<TicketMarket>(p => p.Slug),
         Name = command.Name,
         Description = command.Description,
         SubCategoryId = command.SubCategoryId,
         BrandId = command.BrandId,
       };
       await _unitOfWork.Repository<Product>().AddAsync(product);
-
-      //// Varyantları ekle
-      //if (command.Variants != null && command.Variants.Any())
       //{
       foreach (var variant in command.Variants)
       {
-
         // 📌 Her varyant için ayrı barkod ve QR kod oluştur
         string variantBarcode = BarcodeHelper.GenerateEAN13Barcode();
         string variantBarcodeImage = BarcodeHelper.GenerateBarcode(variantBarcode, barcodeFolderPath);
@@ -116,7 +112,7 @@ namespace Shift_System.Application.Features.Products.Commands
 
         var productVariant = new ProductVariant
         {
-          Slug = await GenerateUniqueSlugAsync(),
+          Slug = await _SlugGenerator.GenerateUniqueSlugAsync<TicketMarket>(p => p.Slug),
           ProductId = product.Id,
           Size = variant.Size,
           Color = variant.Color,
@@ -130,6 +126,7 @@ namespace Shift_System.Application.Features.Products.Commands
         };
         await _unitOfWork.Repository<ProductVariant>().AddAsync(productVariant);
       }
+
       int existingImageCount = _unitOfWork.Repository<ProductImage>().Entities.Count(x => x.ProductId == product.Id && x.IsDeleted != true);
       int remainingImageSlots = MaxImageCount - existingImageCount;
 
@@ -174,7 +171,7 @@ namespace Shift_System.Application.Features.Products.Commands
           catch (Exception ex)
           {
             Console.WriteLine($"Dosya işlenirken hata oluştu: {ex.Message}");
-            throw new Exception(Messages.Unexpected_Error_TR, ex); // İç istisna bilgisi eklenmiş olur
+            throw new Exception(Messages.Unexpected_Error_TR, ex);
           }
         }
       }
@@ -183,22 +180,6 @@ namespace Shift_System.Application.Features.Products.Commands
       await _unitOfWork.Save(cancellationToken);
 
       return Result<Guid>.Success(product.Id, Messages.Added_Success_TR);
-    }
-
-    public async Task<string> GenerateUniqueSlugAsync()
-    {
-      const string chars = "abcdefghijklmnopqrstuvwxyz0123456789";
-      var random = new Random();
-      string slug;
-      bool exists;
-      do
-      {
-        slug = new string(Enumerable.Repeat(chars, 5).Select(s => s[random.Next(s.Length)]).ToArray());
-        exists = await _unitOfWork.Repository<Product>().Entities.AnyAsync(p => p.Slug == slug);
-      }
-      while (exists);
-
-      return slug;
     }
 
   }

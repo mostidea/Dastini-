@@ -1,11 +1,13 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using System.Security.Claims;
+using System.Text;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Shift_System.Application.Extensions;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Persistence.Contexts;
-using System.Text;
 
 namespace Shift_System_UI.Controllers
 {
@@ -13,9 +15,11 @@ namespace Shift_System_UI.Controllers
   public class HomeController : Controller
   {
     private readonly ApplicationDbContext _DbContext;
-    public HomeController(ApplicationDbContext dbContext)
+    private readonly SlugGenerator _SlugGenerator;
+    public HomeController(ApplicationDbContext dbContext, SlugGenerator slugGenerator)
     {
       _DbContext = dbContext;
+      _SlugGenerator = slugGenerator;
     }
 
     [HttpGet]
@@ -105,17 +109,17 @@ namespace Shift_System_UI.Controllers
     [HttpPost]
     public async Task<IActionResult> AddContact([FromBody] AddTicketMarketDto dto)
     {
-      if (string.IsNullOrWhiteSpace(dto.NameSurname) || string.IsNullOrWhiteSpace(dto.EMail) || string.IsNullOrWhiteSpace(dto.Phone) || string.IsNullOrWhiteSpace(dto.Message))
-      {
+      if (new[] { dto.NameSurname, dto.EMail, dto.Phone, dto.Message }.Any(string.IsNullOrWhiteSpace))
         return Json(false);
-      }
       var _data = new TicketMarket
       {
+        Slug = await _SlugGenerator.GenerateUniqueSlugAsync<TicketMarket>(p => p.Slug),
         NameSurname = dto.NameSurname,
         EMail = dto.EMail,
         Phone = dto.Phone,
         Subject = dto.Subject,
         Message = dto.Message,
+        UserId = User.Identity.IsAuthenticated ? User.FindFirstValue(ClaimTypes.NameIdentifier) : null
       };
       await _DbContext.AddAsync(_data);
       await _DbContext.SaveChangesAsync();

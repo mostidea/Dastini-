@@ -1,4 +1,4 @@
-﻿ @using Microsoft.AspNetCore.Localization
+﻿@using Microsoft.AspNetCore.Localization
 @using Shift_System.Domain.Entities.Tables
 @using Shift_System_UI.Resources
 @using System.Globalization
@@ -8,90 +8,86 @@
 <script src="~/FastKartTheme/assets/js/feather/feather-icon.js"></script>
 
 <style type="text/css">
-    .product-box-3 {
-        position: relative;
-        padding-bottom: 65px;
-    }
+	.product-box-3 {
+		position: relative;
+		padding-bottom: 65px;
+	}
 
-    .add-to-cart-fixed {
-        position: absolute;
-        bottom: 10px;
-        left: 15px;
-        right: 15px;
-    }
+	.add-to-cart-fixed {
+		position: absolute;
+		bottom: 10px;
+		left: 15px;
+		right: 15px;
+	}
 
-    .product-footer .name {
-        font-size: 1rem;
-        margin: 0.4rem 0;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
+	.product-footer .name {
+		font-size: 1rem;
+		margin: 0.4rem 0;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
 
-    .product-footer .price {
-        font-size: 0.95rem;
-    }
+	.product-footer .price {
+		font-size: 0.95rem;
+	}
 
-    .product-footer {
-        padding: 12px;
-    }
+	.product-footer {
+		padding: 12px;
+	}
 </style>
 
 @{
-  var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
+	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
 }
 
 @foreach (var item in Model)
 {
-  var mainImage = item.ProductImages.FirstOrDefault(x => x.Showcase == true);
-  var firstVariant = item.ProductVariants.OrderBy(x => x.Price).FirstOrDefault();
-  var priceProduct = firstVariant?.Price ?? 0;
+	var mainImage = item.ProductImages.FirstOrDefault(x => x.Showcase == true);
+	var firstVariant = item.ProductVariants.OrderBy(x => x.Price).FirstOrDefault();
+	var priceProduct = firstVariant?.Price ?? 0;
 
-      <div>
-          <div class="product-box-3 h-100 wow fadeInUp">
-              <div class="product-header">
-                  <div class="product-image">
-                      <a href="/Products/Detail?id=@item.Slug">
-                          <img src="/uploads/productimages/@mainImage.ImageUrl" class="img-fluid blur-up lazyload" alt="">
-                      </a>
+	<div>
+		<div class="product-box-3 h-100 wow fadeInUp">
+			<div class="product-header">
+				<div class="product-image">
+					<a href="/Products/Detail?id=@item.Slug">
+						<img src="/uploads/productimages/@mainImage.ImageUrl" class="img-fluid blur-up lazyload" alt="">
+					</a>
 
-                      <ul class="product-option">
-                          <li data-bs-toggle="tooltip" data-bs-placement="top" title="View">
-                              <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#view">
-                                  <i data-feather="eye"></i>
-                              </a>
-                          </li>
-                          <li data-bs-toggle="tooltip" data-bs-placement="top" title="Compare">
-                              <a href="#">
-                                  <i data-feather="refresh-cw"></i>
-                              </a>
-                          </li>
-                          <li data-bs-toggle="tooltip" data-bs-placement="top" title="Wishlist">
-                              <a href="#">
-                                  <i data-feather="heart"></i>
-                              </a>
-                          </li>
-                      </ul>
-                  </div>
-              </div>
+					<ul class="product-option">
+						<li data-bs-toggle="tooltip" data-bs-placement="top" title="View">
+							<a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#view">
+								<i data-feather="eye"></i>
+							</a>
+						</li>
+						<li data-bs-toggle="tooltip" data-bs-placement="top" title="Compare">
+							<a href="#"> <i data-feather="refresh-cw"></i> </a>
+						</li>
+						<li data-bs-toggle="tooltip" data-bs-placement="top" title="Wishlist">
+							<a href="#"> <i data-feather="heart"></i> </a>
+						</li>
+					</ul>
+				</div>
+			</div>
 
-              <div class="product-footer text-center">
-                  <a href="/Products/Detail?productId=@item.Slug">
-                      <h5 class="name">@item.Name</h5>
-                  </a>
-                  <h5 class="price">
-                      <span class="theme-color">₺@priceProduct.ToString("N2")</span>
-                  </h5>
+			<div class="product-footer text-center">
+				<a href="/Products/Detail?id=@item.Slug">
+					<h5 class="name">@item.Name</h5>
+				</a>
+				<h5 class="price">
+					<span class="theme-color">₺@priceProduct.ToString("N2")</span>
+				</h5>
 
-                  <div class="add-to-cart-box add-to-cart-fixed text-center">
-                      <a href="javascript:void(0)" class="btn btn-sm theme-bg-color fire-button w-100" style="color:white">
-            @SharedResource.GetString("addtocart", currentCulture.Name)
-                          <span class="add-icon bg-light-gray ms-2">
-                              <i class="iconly-Bag-2 icli fly-cate"></i>
-                          </span>
-                      </a>
-                  </div>
-              </div>
-          </div>
-      </div>
+				<div class="add-to-cart-box add-to-cart-fixed text-center">
+					<a href="javascript:void(0)" class="btn btn-sm theme-bg-color fire-button w-100" style="color:white">
+						@SharedResource.GetString("addtocart", currentCulture.Name)
+						<span class="add-icon bg-light-gray ms-2">
+							<i class="iconly-Bag-2 icli fly-cate"></i>
+						</span>
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
 }

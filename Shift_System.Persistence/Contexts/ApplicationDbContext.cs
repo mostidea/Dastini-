@@ -63,6 +63,12 @@ namespace Shift_System.Persistence.Contexts
     {
       modelBuilder.HasAnnotation("Relational:Collation", "Turkish_CI_AS");
       ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+      modelBuilder.Entity<TicketMarket>()
+      .HasOne(tm => tm.User)
+      .WithMany() // AppUser'a navigation yazdıysan: .WithMany(u => u.TicketMarkets)
+      .HasForeignKey(tm => tm.UserId)
+      .OnDelete(DeleteBehavior.SetNull); // Kullanıcı silinirse TicketMarket kaydı kalır
+      ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
       // MainCategory - Category ilişkisi (1-N)
       modelBuilder.Entity<Category>()
           .HasOne(c => c.MainCategory)

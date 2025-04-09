@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;
 using Shift_System.Application;
+using Shift_System.Application.DTOs.Email;
 using Shift_System.Application.Interfaces;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
@@ -19,12 +20,13 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     private readonly ApplicationDbContext _DbContext;
     private readonly IHubContext<NotificationHub> _HubContext;
     private readonly ITicketService _TicketService;
-
-    public TicketController(ApplicationDbContext dbContext, IHubContext<NotificationHub> hubContext, ITicketService ticketService)
+    private readonly IEmailService _EmailService;
+    public TicketController(ApplicationDbContext dbContext, IHubContext<NotificationHub> hubContext, ITicketService ticketService, IEmailService emailService)
     {
       _DbContext = dbContext;
       _HubContext = hubContext;
       _TicketService = ticketService;
+      _EmailService = emailService;
     }
 
     [HttpGet]
@@ -116,6 +118,47 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       await _DbContext.SaveChangesAsync();
       return Json(new { success = true, message = Messages.TicketClosedSuccess });
     }
+
+    [HttpGet]
+    [Authorize(Roles = "SuperAdmin")]
+    public async Task<IActionResult> Market() => View(await _DbContext.TicketMarkets.Include(x => x.User).OrderByDescending(x => x.CreatedDate).ToListAsync());
+
+    [HttpPost]
+    [Authorize(Roles = "SuperAdmin")]
+    public async Task<IActionResult> CloseTicketMarket([FromBody] CloseTicketDto dto)
+    {
+      var ticket = await _DbContext.TicketMarkets.Include(t => t.User).FirstOrDefaultAsync(t => t.Id == dto.Id);
+      if (ticket == null)
+        return Json(new { success = false, message = "Ticket bulunamadı." });
+      if (ticket.Status == true)
+        return Json(new { success = false, message = "Zaten kapatılmış." });
+      ticket.Status = true;
+      ticket.Description = dto.Note;
+      await _DbContext.SaveChangesAsync();
+
+      if (!string.IsNullOrWhiteSpace(ticket.EMail))
+      {
+        var mailDto = new EmailRequestDto
+        {
+          To = ticket.EMail,
+          Subject = $"Talebiniz Kapatıldı - {ticket.Subject}",
+          Body = $@" <p>Merhaba {ticket.NameSurname},</p>
+                <p>Destek talebiniz kapatılmıştır. Cevap:</p>
+                <blockquote>{dto.Note}</blockquote>
+                <br/>İyi günler."
+        };
+                await _EmailService.SendAsync(mailDto);
+      }
+
+      return Json(new { success = true, message = "Ticket başarıyla kapatıldı ve kullanıcıya e-posta gönderildi." });
+    }
+
+    public class CloseTicketDto
+    {
+      public Guid Id { get; set; }
+      public string Note { get; set; }
+    }
+
 
   }
 }

@@ -45,7 +45,6 @@
 											<div class="contact-detail-title">
 												<h4>@SharedResource.GetString("phone", currentCulture.Name)</h4>
 											</div>
-
 											<div class="contact-detail-contain">
 												<p>(+1) 618 190 496</p>
 											</div>
@@ -131,7 +130,7 @@
 							<div class="mb-md-4 mb-3 custom-form">
 								<label for="exampleFormControlInput2" class="form-label"> @SharedResource.GetString("email", currentCulture.Name)  </label>
 								<div class="custom-input">
-									<input type="email" class="form-control" id="exampleFormControlInput2">
+									<input type="email" class="form-control" required id="exampleFormControlInput2">
 									<i class="fa-solid fa-envelope"></i>
 								</div>
 							</div>
@@ -168,7 +167,6 @@
 <br />
 <br />
 
-
 @section Scripts {
-	<script src="~/jsmarket/home/contact.js"></script>
+		<script src="~/jsmarket/home/contact.js"></script>
 }

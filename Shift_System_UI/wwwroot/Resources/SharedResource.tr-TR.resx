@@ -732,4 +732,7 @@
   <data name="favourites" xml:space="preserve">
     <value>Favoriler</value>
   </data>
+  <data name="ticketsmarket" xml:space="preserve">
+    <value>Market Talepleri</value>
+  </data>
 </root>
