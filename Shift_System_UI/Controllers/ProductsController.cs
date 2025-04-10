@@ -1,10 +1,10 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Persistence.Contexts;
-using System.Security.Claims;
 
 namespace Shift_System_UI.Controllers
 {
@@ -83,8 +83,8 @@ namespace Shift_System_UI.Controllers
       {
         return RedirectToAction("Index");
       }
-      var products = await _DbContext.Products.Include(x => x.Brand).Include(x => x.SubCategory).Include(x => x.ProductImages).Include(x => x.ProductVariants)
-.Where(p => p.Name.Contains(searchTerm) || p.ProductVariants.Any(v => v.Code.Contains(searchTerm))).ToListAsync();
+      var products = await _DbContext.Products.Include(x => x.Brand).Include(x => x.SubCategory).Include(x => x.ProductImages)
+        .Include(x => x.ProductVariants).Where(p => p.Name.Contains(searchTerm) || p.ProductVariants.Any(v => v.Code.Contains(searchTerm))).ToListAsync();
       return View("Index", products);
     }
 
@@ -96,8 +96,7 @@ namespace Shift_System_UI.Controllers
       {
         return Json(new { success = false, data = new List<object>() });
       }
-      var products = await _DbContext.Products.Include(x => x.ProductImages)
-.Where(p => p.Name.Contains(searchTerm) || p.ProductVariants.Any(v => v.Code.Contains(searchTerm)))
+      var products = await _DbContext.Products.Include(x => x.ProductImages).Where(p => p.Name.Contains(searchTerm) || p.ProductVariants.Any(v => v.Code.Contains(searchTerm)))
 .Take(5).Select(p => new
 {
   Id = p.Id,
@@ -118,7 +117,6 @@ namespace Shift_System_UI.Controllers
         Name = p.Name,
         Description = p.Description,
         Images = _DbContext.ProductImages.Where(pi => pi.ProductId == p.Id).Select(pi => pi.ImageUrl).ToList(),
-
         Variants = _DbContext.ProductVariants.Where(v => v.Status == true && v.ProductId == p.Id).Select(v => new ProductVariantViewModel
         {
           Id = v.Id,
@@ -130,8 +128,7 @@ namespace Shift_System_UI.Controllers
           Price = (decimal)v.Price,
           Size = v.Size,
           Color = v.Color
-        })
-                  .ToList()
+        }).ToList()
       }).FirstOrDefault();
       return View(product);
     }
@@ -140,9 +137,8 @@ namespace Shift_System_UI.Controllers
     public async Task<IActionResult> Favourites()
     {
       var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-
       var favourites = await _DbContext.Favourites.Where(x => x.UserId == userId).Include(x => x.ProductVariant).ThenInclude(pv => pv.Product)
-                  .ThenInclude(p => p.ProductImages).Include(x => x.ProductVariant).ThenInclude(pv => pv.Product).ThenInclude(p => p.SubCategory).ToListAsync();
+            .ThenInclude(p => p.ProductImages).Include(x => x.ProductVariant).ThenInclude(pv => pv.Product).ThenInclude(p => p.SubCategory).ToListAsync();
       return View(favourites);
     }
 

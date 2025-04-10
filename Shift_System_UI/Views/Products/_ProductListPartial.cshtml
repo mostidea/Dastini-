@@ -4,90 +4,181 @@
 @using System.Globalization
 @model IEnumerable<Product>
 
-<script src="~/FastKartTheme/assets/js/feather/feather.min.js"></script>
-<script src="~/FastKartTheme/assets/js/feather/feather-icon.js"></script>
-
-<style type="text/css">
-	.product-box-3 {
-		position: relative;
-		padding-bottom: 65px;
-	}
-
-	.add-to-cart-fixed {
-		position: absolute;
-		bottom: 10px;
-		left: 15px;
-		right: 15px;
-	}
-
-	.product-footer .name {
-		font-size: 1rem;
-		margin: 0.4rem 0;
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
-	}
-
-	.product-footer .price {
-		font-size: 0.95rem;
-	}
-
-	.product-footer {
-		padding: 12px;
-	}
-</style>
-
 @{
 	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
 }
 
+@section Scripts {
+				<script src="~/FastKartTheme/assets/js/feather/feather.min.js"></script>
+				<script src="~/FastKartTheme/assets/js/feather/feather-icon.js"></script>
+				<script>
+						function addToCart(productName) {
+								Swal.fire("Başarılı!", "Kategori eklendi.", "success");
+						}
+				</script>
+}
+
+<style>
+	.product-detail .name {
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		min-height: 48px;
+	}
+
+	.carousel-inner img {
+		height: 230px;
+		object-fit: contain;
+	}
+
+	.carousel-indicators-custom {
+		display: flex;
+		justify-content: center;
+		gap: 6px;
+		margin-top: 8px;
+	}
+
+	.carousel-indicators-custom button {
+		width: 10px;
+		height: 10px;
+		border-radius: 100%;
+		border: none;
+		background-color: #ccc;
+		transition: background-color 0.3s ease;
+	}
+
+	.carousel-indicators-custom button.active {
+		background-color: #000;
+	}
+
+	.badge-variant {
+		border-radius: 8px;
+		font-size: 11px;
+		padding: 4px 8px;
+		background-color: #f8f8f8;
+	}
+
+	.add-to-cart-box .btn {
+		font-size: 14px;
+		padding: 8px 16px;
+	}
+</style>
+
 @foreach (var item in Model)
 {
-	var mainImage = item.ProductImages.FirstOrDefault(x => x.Showcase == true);
 	var firstVariant = item.ProductVariants.OrderBy(x => x.Price).FirstOrDefault();
 	var priceProduct = firstVariant?.Price ?? 0;
+	var productImages = item.ProductImages.ToList();
+	var colorVariants = item.ProductVariants.Where(v => !string.IsNullOrEmpty(v.Color)).Select(v => v.Color).Distinct().ToList();
+	var sizeVariants = item.ProductVariants.Where(v => !string.IsNullOrEmpty(v.Size)).Select(v => v.Size).Distinct().ToList();
+	var id = item.Id.ToString("N");
 
-	<div>
-		<div class="product-box-3 h-100 wow fadeInUp">
-			<div class="product-header">
-				<div class="product-image">
-					<a href="/Products/Detail?id=@item.Slug">
-						<img src="/uploads/productimages/@mainImage.ImageUrl" class="img-fluid blur-up lazyload" alt="">
-					</a>
+			<div>
+				<div class="product-box-3 h-100 wow fadeInUp" data-wow-delay="0.25s">
+					<div class="product-header">
+						<div class="product-image">
+							<a href="product-left-thumbnail.html">
+								<div id="carousel-@id" class="carousel slide" data-bs-ride="carousel">
+									<div class="carousel-inner">
+								@for (int i = 0; i < productImages.Count; i++)
+								{
+									var image = productImages[i];
+													<div class="carousel-item @(i == 0 ? "active" : "")">
+														<img src="/uploads/productimages/@image.ImageUrl" class="d-block w-100 img-fluid blur-up lazyload" alt="Product Image">
+													</div>
+								}
+									</div>
 
-					<ul class="product-option">
-						<li data-bs-toggle="tooltip" data-bs-placement="top" title="View">
-							<a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#view">
-								<i data-feather="eye"></i>
+							@if (productImages.Count > 1)
+							{
+												<div class="carousel-indicators-custom">
+									@for (int i = 0; i < productImages.Count; i++)
+									{
+																<button type="button" data-bs-target="#carousel-@id" data-bs-slide-to="@i" class="@(i == 0 ? "active" : "")" aria-current="@(i == 0 ? "true" : null)">
+																</button>
+									}
+												</div>
+							}
+								</div>
 							</a>
-						</li>
-						<li data-bs-toggle="tooltip" data-bs-placement="top" title="Compare">
-							<a href="#"> <i data-feather="refresh-cw"></i> </a>
-						</li>
-						<li data-bs-toggle="tooltip" data-bs-placement="top" title="Wishlist">
-							<a href="#"> <i data-feather="heart"></i> </a>
-						</li>
-					</ul>
+
+							<ul class="product-option">
+								<li><a href="#"><i data-feather="eye"></i></a></li>
+								<li><a href="#"><i data-feather="refresh-cw"></i></a></li>
+								<li><a href="#"><i data-feather="heart"></i></a></li>
+							</ul>
+						</div>
+					</div>
+
+					<div class="product-footer">
+						<div class="product-detail">
+							<span class="span-name">Vegetable</span>
+							<a href="product-left-thumbnail.html">
+								<h5 class="name">@item.Name</h5>
+							</a>
+							<p class="text-content mt-1 mb-2 product-content">Açıklama burada olabilir...</p>
+
+							<div class="product-rating mt-2">
+								<ul class="rating">
+									<li><i data-feather="star" class="fill"></i></li>
+									<li><i data-feather="star" class="fill"></i></li>
+									<li><i data-feather="star" class="fill"></i></li>
+									<li><i data-feather="star"></i></li>
+									<li><i data-feather="star"></i></li>
+								</ul>
+								<span>(3.8)</span>
+							</div>
+
+							<h6 class="unit">1 Kg</h6>
+
+							<h5 class="price">
+								<span class="theme-color">₺@priceProduct.ToString("N2")</span> <del>$14.69</del>
+							</h5>
+
+							<div class="mt-2 d-flex flex-wrap align-items-center gap-3">
+						@if (colorVariants.Any())
+						{
+											<div class="d-flex align-items-center gap-1 flex-wrap">
+												<strong class="me-1">Renkler:</strong>
+								@foreach (var color in colorVariants.Take(3))
+								{
+															<span class="badge badge-variant">@color</span>
+								}
+								@if (colorVariants.Count > 3)
+								{
+															<a href="#" class="text-muted small align-self-center">+@((colorVariants.Count - 3)) renk daha</a>
+								}
+											</div>
+						}
+
+						@if (sizeVariants.Any())
+						{
+											<div class="d-flex align-items-center gap-1 flex-wrap">
+												<strong class="me-1">Bedenler:</strong>
+								@foreach (var size in sizeVariants.Take(3))
+								{
+															<span class="badge badge-variant">@size</span>
+								}
+								@if (sizeVariants.Count > 3)
+								{
+															<a href="#" class="text-muted small align-self-center">+@((sizeVariants.Count - 3)) beden daha</a>
+								}
+											</div>
+						}
+							</div>
+
+							<div class="add-to-cart-box bg-white mt-3">
+								<button class="btn btn-add-cart addcart-button">
+									Sepete Ekle
+									<span class="add-icon bg-light-gray">
+										<i class="fa-solid fa-plus"></i>
+									</span>
+								</button>
+							</div>
+						</div>
+					</div>
 				</div>
 			</div>
-
-			<div class="product-footer text-center">
-				<a href="/Products/Detail?id=@item.Slug">
-					<h5 class="name">@item.Name</h5>
-				</a>
-				<h5 class="price">
-					<span class="theme-color">₺@priceProduct.ToString("N2")</span>
-				</h5>
-
-				<div class="add-to-cart-box add-to-cart-fixed text-center">
-					<a href="javascript:void(0)" class="btn btn-sm theme-bg-color fire-button w-100" style="color:white">
-						@SharedResource.GetString("addtocart", currentCulture.Name)
-						<span class="add-icon bg-light-gray ms-2">
-							<i class="iconly-Bag-2 icli fly-cate"></i>
-						</span>
-					</a>
-				</div>
-			</div>
-		</div>
-	</div>
 }
