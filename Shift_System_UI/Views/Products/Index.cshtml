@@ -316,7 +316,7 @@
 
 		$(function () {
 
-			var skip = @(Model.Count());
+			var skip = @Model.Count();
 			var take = 20;
 			var selectedCategoryId = '@(ViewBag.SelectedCategoryId ?? "")';
 			var selectedSubCategoryId = '@(ViewBag.SelectedSubCategoryId ?? "")';

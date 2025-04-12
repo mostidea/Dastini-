@@ -32102,9 +32102,9 @@ body.rtl .menu-label {
   }
 
     .product-box-3 .product-header .product-image {
+      padding: 0 !important;
+      margin: 0 auto;
       text-align: center;
-      padding: 20px;
-      display: block
     }
 
 @media(max-width: 480px) {
@@ -32114,12 +32114,13 @@ body.rtl .menu-label {
 }
 
 .product-box-3 .product-header .product-image img {
-  width: 100%;
-  height: calc(100px + 40*(100vw - 320px)/1600);
-  -o-object-fit: contain;
-  object-fit: contain;
-  -webkit-transition: all .3s ease-in-out;
-  transition: all .3s ease-in-out
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  padding: 0 !important;
+  display: block;
+  margin: 0 auto;
 }
 
 .product-box-3 .product-header .product-image .product-option {
