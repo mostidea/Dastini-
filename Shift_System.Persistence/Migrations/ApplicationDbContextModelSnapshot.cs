@@ -315,50 +315,6 @@ namespace Shift_System.Persistence.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
-            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Banner", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid?>("CreatedBy")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTime?>("CreatedDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("Description")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("ImageUrl")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool?>("IsDeleted")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("Name")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("PageUrl")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Slug")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool?>("Status")
-                        .HasColumnType("bit");
-
-                    b.Property<Guid?>("UpdatedBy")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTime?>("UpdatedDate")
-                        .HasColumnType("datetime2");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Banners");
-                });
-
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Brand", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1521,52 +1477,6 @@ namespace Shift_System.Persistence.Migrations
                     b.ToTable("ShiftLists");
                 });
 
-            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Slider", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("BannerId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid?>("CreatedBy")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTime?>("CreatedDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("Description")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("ImageUrl")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool?>("IsDeleted")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("Name")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Slug")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool?>("Status")
-                        .HasColumnType("bit");
-
-                    b.Property<Guid?>("UpdatedBy")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTime?>("UpdatedDate")
-                        .HasColumnType("datetime2");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("BannerId");
-
-                    b.ToTable("Sliders");
-                });
-
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Store", b =>
                 {
                     b.Property<Guid>("Id")
@@ -2372,17 +2282,6 @@ namespace Shift_System.Persistence.Migrations
                     b.Navigation("Product");
                 });
 
-            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Slider", b =>
-                {
-                    b.HasOne("Shift_System.Domain.Entities.Tables.Banner", "Banner")
-                        .WithMany("Sliders")
-                        .HasForeignKey("BannerId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Banner");
-                });
-
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Store", b =>
                 {
                     b.HasOne("Shift_System.Domain.Entities.Tables.City", "City")
@@ -2520,11 +2419,6 @@ namespace Shift_System.Persistence.Migrations
                     b.Navigation("Tickets");
 
                     b.Navigation("UserLogs");
-                });
-
-            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Banner", b =>
-                {
-                    b.Navigation("Sliders");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Brand", b =>

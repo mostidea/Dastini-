@@ -26,8 +26,6 @@ public static class IServiceCollectionExtensions
       .AddScoped<IUserManagementService, UserManagementService>()
       .AddScoped<IUserRoleService, UserRoleService>()
       .AddScoped<IUserCreateService, UserCreateService>()
-          .AddScoped<IBannerService, BannerService>()
-      .AddScoped<ISliderService, SliderService>()
       .AddScoped<IPaymentCardService, PaymentCardService>()
       .AddScoped<IOrderService, OrderService>()
       .AddScoped<INotificationService, NotificationService>()

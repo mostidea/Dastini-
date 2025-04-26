@@ -37,8 +37,6 @@ namespace Shift_System.Persistence.Contexts
     public DbSet<TicketMarket> TicketMarkets => Set<TicketMarket>();
     public DbSet<TicketAnswer> TicketAnswers => Set<TicketAnswer>();
     ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    public DbSet<Banner> Banners => Set<Banner>();
-    public DbSet<Slider> Sliders => Set<Slider>();
     public DbSet<WebSiteSetting> WebSiteSettings => Set<WebSiteSetting>();
     ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     public DbSet<ModulePackage> ModulePackages => Set<ModulePackage>();
@@ -317,12 +315,8 @@ namespace Shift_System.Persistence.Contexts
           .HasForeignKey(w => w.UserId) // Foreign key on Warehouse table
           .OnDelete(DeleteBehavior.Cascade); // Configure delete behavior
                                              ////////////////////////////////////////////////////////////////////////////////////////////////
-      modelBuilder.Entity<Slider>()
-.HasOne(s => s.Banner)
-.WithMany(b => b.Sliders)
-.HasForeignKey(s => s.BannerId)
-.OnDelete(DeleteBehavior.Cascade); // Cascade davranışı
-                                   // UsersOfModule ile AppUser arasındaki ilişki 
+
+                                             // UsersOfModule ile AppUser arasındaki ilişki 
       modelBuilder.Entity<ModuleOfStore>()
           .HasOne(uom => uom.Store)
           .WithMany(au => au.ModuleOfStores)
