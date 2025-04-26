@@ -356,6 +356,60 @@ namespace Shift_System.Persistence.Migrations
                     b.ToTable("Brands");
                 });
 
+            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Campaign", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("DiscountRate")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ImageUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool?>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Slug")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool?>("Status")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid?>("SubCategoryId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("SubCategoryId1")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SubCategoryId");
+
+                    b.HasIndex("SubCategoryId1");
+
+                    b.ToTable("Campaigns");
+                });
+
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Category", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1994,6 +2048,20 @@ namespace Shift_System.Persistence.Migrations
                     b.Navigation("Neighbourhood");
                 });
 
+            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Campaign", b =>
+                {
+                    b.HasOne("Shift_System.Domain.Entities.Tables.SubCategory", "SubCategory")
+                        .WithMany()
+                        .HasForeignKey("SubCategoryId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Shift_System.Domain.Entities.Tables.SubCategory", null)
+                        .WithMany("Campaigns")
+                        .HasForeignKey("SubCategoryId1");
+
+                    b.Navigation("SubCategory");
+                });
+
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Category", b =>
                 {
                     b.HasOne("Shift_System.Domain.Entities.Tables.MainCategory", "MainCategory")
@@ -2539,6 +2607,8 @@ namespace Shift_System.Persistence.Migrations
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.SubCategory", b =>
                 {
+                    b.Navigation("Campaigns");
+
                     b.Navigation("Products");
                 });
 

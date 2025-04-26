@@ -18,6 +18,7 @@ namespace Shift_System.Persistence.Contexts
       _dispatcher = dispatcher;
     }
 
+    public DbSet<Campaign> Campaigns => Set<Campaign>();
     public DbSet<MainCategory> MainCategories => Set<MainCategory>();
     public DbSet<Coupon> Coupons => Set<Coupon>();
     public DbSet<UserLog> UserLogs => Set<UserLog>();
@@ -61,6 +62,15 @@ namespace Shift_System.Persistence.Contexts
     {
       modelBuilder.HasAnnotation("Relational:Collation", "Turkish_CI_AS");
       ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+      modelBuilder.Entity<Campaign>()
+        .HasOne(x => x.SubCategory)
+        .WithMany()
+        .HasForeignKey(x => x.SubCategoryId)
+        .OnDelete(DeleteBehavior.Restrict);
+
+      ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
       modelBuilder.Entity<TicketMarket>()
       .HasOne(tm => tm.User)
       .WithMany() // AppUser'a navigation yazdıysan: .WithMany(u => u.TicketMarkets)
@@ -316,7 +326,7 @@ namespace Shift_System.Persistence.Contexts
           .OnDelete(DeleteBehavior.Cascade); // Configure delete behavior
                                              ////////////////////////////////////////////////////////////////////////////////////////////////
 
-                                             // UsersOfModule ile AppUser arasındaki ilişki 
+      // UsersOfModule ile AppUser arasındaki ilişki 
       modelBuilder.Entity<ModuleOfStore>()
           .HasOne(uom => uom.Store)
           .WithMany(au => au.ModuleOfStores)
