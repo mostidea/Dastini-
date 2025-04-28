@@ -18,6 +18,7 @@ namespace Shift_System.Persistence.Contexts
       _dispatcher = dispatcher;
     }
 
+    public DbSet<Invoice> Invoices => Set<Invoice>();
     public DbSet<Campaign> Campaigns => Set<Campaign>();
     public DbSet<MainCategory> MainCategories => Set<MainCategory>();
     public DbSet<Coupon> Coupons => Set<Coupon>();
@@ -62,20 +63,11 @@ namespace Shift_System.Persistence.Contexts
     {
       modelBuilder.HasAnnotation("Relational:Collation", "Turkish_CI_AS");
       ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-      modelBuilder.Entity<Campaign>()
-        .HasOne(x => x.SubCategory)
-        .WithMany()
-        .HasForeignKey(x => x.SubCategoryId)
-        .OnDelete(DeleteBehavior.Restrict);
-
+      modelBuilder.Entity<OrderMarket>().HasOne(o => o.Invoice).WithOne().HasForeignKey<OrderMarket>(o => o.InvoiceId).OnDelete(DeleteBehavior.SetNull);
       ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-      modelBuilder.Entity<TicketMarket>()
-      .HasOne(tm => tm.User)
-      .WithMany() // AppUser'a navigation yazdıysan: .WithMany(u => u.TicketMarkets)
-      .HasForeignKey(tm => tm.UserId)
-      .OnDelete(DeleteBehavior.SetNull); // Kullanıcı silinirse TicketMarket kaydı kalır
+      modelBuilder.Entity<Campaign>().HasOne(x => x.SubCategory).WithMany().HasForeignKey(x => x.SubCategoryId).OnDelete(DeleteBehavior.Restrict);
+      ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+      modelBuilder.Entity<TicketMarket>().HasOne(tm => tm.User).WithMany().HasForeignKey(tm => tm.UserId).OnDelete(DeleteBehavior.SetNull);
       ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
       // MainCategory - Category ilişkisi (1-N)
       modelBuilder.Entity<Category>()

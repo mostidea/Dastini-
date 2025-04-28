@@ -5,6 +5,13 @@ namespace Shift_System.Domain.Entities.Tables
   public class OrderMarket : BaseAuditableEntity
   {
 
+    public bool? Invoiced { get; set; }
+
+
+    public Guid? InvoiceId { get; set; }
+    public Invoice? Invoice { get; set; }
+
+
     public double? Latitude { get; set; }
     public double? Longitude { get; set; }
 
