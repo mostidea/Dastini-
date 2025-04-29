@@ -7,9 +7,8 @@ namespace Shift_System.Domain.Entities.Tables
 
     public bool? Invoiced { get; set; }
 
-
-    public Guid? InvoiceId { get; set; }
-    public Invoice? Invoice { get; set; }
+    //public Guid? InvoiceId { get; set; }
+    //public Invoice? Invoice { get; set; }
 
 
     public double? Latitude { get; set; }

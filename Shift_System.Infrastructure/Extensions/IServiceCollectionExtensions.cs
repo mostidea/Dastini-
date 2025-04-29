@@ -35,7 +35,6 @@ public static class IServiceCollectionExtensions
       .AddScoped<IOrderServiceMarket, OrderServiceMarket>()
       .AddScoped<IUserLogSaveService, UserLogSaveService>()
       .AddScoped<IProductStockService, ProductStockService>()
-      .AddScoped<IPaymentService, PaymentService>()
 
       .AddScoped<SlugGenerator>()
 

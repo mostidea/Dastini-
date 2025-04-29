@@ -1,0 +1,83 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+	<title>Credit Card Payment Form</title>
+
+	<link href="{{APIHOST}}/sf/ccform/assets/css/style.css" rel="stylesheet" />
+	<link href="{{APIHOST}}/sf/ccform/assets/css/vendor/bootstrap.min.css" rel="stylesheet" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" />
+	<link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+
+	<div class="container" style="max-width: 980px">
+		<div class="row">
+			<div class="col-lg-12 col-sm-12 py-2">
+
+				<div class="float-right mb-1">
+
+					<div id="language">
+						<button id="EN" class="btn border btn-sm">EN</button>
+						<button id="TR" class="btn border btn-sm current-lang">TR</button>
+					</div>
+
+				</div>
+
+				<form method="post" action="{{APIHOST}}/api/Payment/ProcessCardForm">
+					<input type="hidden" id="ThreeDSessionId" name="ThreeDSessionId" value="PE11216A3ECFF4D058A3D253FC1635B4A5ECE98A3A806498FAE0FBC1F8ED4E666">
+					<div class="form-group">
+						<label id="chnlabel" for="CardHolderName">Kart Sahibi</label>
+						<input class="form control" type="text" autocomplete="off" id="CardHolderName" name="CardHolderName" value="" />
+					</div>
+					<div class="form-group">
+						<label id="cnlabel" for="CardNo">Kart Numarası</label>
+						<input class="form control" type="text" autocomplete="off" id="CardNo" name="CardNo" value="" />
+					</div>
+
+					<div class="row">
+
+						<div class="col">
+							<label id="edlabe" for="ExpireDate">
+								Son Kullanma Tarih
+								i (AA/YY)
+							</label>
+							<input class="form control" type="text" autocomplete="off" id="ExpireDate" name="ExpireDate" value="" />
+						</div>
+
+						<div class="col">
+
+							<label id="cvvlabel" for="Cvv">
+								Güvenlik Kodu (CVV)
+							</label>
+							<input class="form-control" type="text" autocomplete="off" id="Cvv" name="Cvv" value="" />
+						</div>
+					</div>
+
+					<div class="py-3">
+						<div class="total">
+							<span id="paytext">You are paying: </span>
+							<div id="amount"></div>
+							<input type="hidden" id="amountinput" name="Amount" readonly />
+						</div>
+					</div>
+
+					<div>
+
+						<button type="submit" id="paybtn" value="Ödemeyi Tamamla" class="btn btn-qlubpayment">
+							Ödemeyi Tamamla
+						</button>
+
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</body>
+<script src="{{APIHOST}}/sf/ccform/assets/js/payment-form.js"></script>
+<script src='{{APIHOST}}/sf/ccform/imask.js'></script>
+</html> 

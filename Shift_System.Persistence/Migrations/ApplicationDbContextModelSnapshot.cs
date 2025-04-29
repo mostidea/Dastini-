@@ -642,71 +642,6 @@ namespace Shift_System.Persistence.Migrations
                     b.ToTable("Favourites");
                 });
 
-            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Invoice", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<decimal?>("Amount")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.Property<Guid?>("CreatedBy")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTime?>("CreatedDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("Description")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("EnvelopeUUID")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("InvoiceNumber")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool?>("IsDeleted")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("IsSent")
-                        .HasColumnType("bit");
-
-                    b.Property<DateTime?>("IssueDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("Name")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("ReceiverAddress")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("ReceiverName")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("ReceiverVKN_TCKN")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Slug")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool?>("Status")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("UUID")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<Guid?>("UpdatedBy")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTime?>("UpdatedDate")
-                        .HasColumnType("datetime2");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Invoices");
-                });
-
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.MainCategory", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1203,9 +1138,6 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<string>("FullName")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<Guid?>("InvoiceId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<bool?>("Invoiced")
                         .HasColumnType("bit");
 
@@ -1274,10 +1206,6 @@ namespace Shift_System.Persistence.Migrations
                     b.HasIndex("CouponId");
 
                     b.HasIndex("DistrictId");
-
-                    b.HasIndex("InvoiceId")
-                        .IsUnique()
-                        .HasFilter("[InvoiceId] IS NOT NULL");
 
                     b.HasIndex("NeighbourhoodId");
 
@@ -1519,9 +1447,6 @@ namespace Shift_System.Persistence.Migrations
 
                     b.Property<string>("Description")
                         .HasColumnType("nvarchar(max)");
-
-                    b.Property<int?>("Discount")
-                        .HasColumnType("int");
 
                     b.Property<bool?>("IsDeleted")
                         .HasColumnType("bit");
@@ -2328,11 +2253,6 @@ namespace Shift_System.Persistence.Migrations
                         .HasForeignKey("DistrictId")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("Shift_System.Domain.Entities.Tables.Invoice", "Invoice")
-                        .WithOne()
-                        .HasForeignKey("Shift_System.Domain.Entities.Tables.OrderMarket", "InvoiceId")
-                        .OnDelete(DeleteBehavior.SetNull);
-
                     b.HasOne("Shift_System.Domain.Entities.Tables.Neighbourhood", "Neighbourhood")
                         .WithMany("OrderMarkets")
                         .HasForeignKey("NeighbourhoodId")
@@ -2357,8 +2277,6 @@ namespace Shift_System.Persistence.Migrations
                     b.Navigation("Coupon");
 
                     b.Navigation("District");
-
-                    b.Navigation("Invoice");
 
                     b.Navigation("Neighbourhood");
 

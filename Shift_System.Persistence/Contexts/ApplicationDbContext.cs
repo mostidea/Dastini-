@@ -18,7 +18,6 @@ namespace Shift_System.Persistence.Contexts
       _dispatcher = dispatcher;
     }
 
-    public DbSet<Invoice> Invoices => Set<Invoice>();
     public DbSet<Campaign> Campaigns => Set<Campaign>();
     public DbSet<MainCategory> MainCategories => Set<MainCategory>();
     public DbSet<Coupon> Coupons => Set<Coupon>();
@@ -62,8 +61,6 @@ namespace Shift_System.Persistence.Contexts
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
       modelBuilder.HasAnnotation("Relational:Collation", "Turkish_CI_AS");
-      ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-      modelBuilder.Entity<OrderMarket>().HasOne(o => o.Invoice).WithOne().HasForeignKey<OrderMarket>(o => o.InvoiceId).OnDelete(DeleteBehavior.SetNull);
       ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
       modelBuilder.Entity<Campaign>().HasOne(x => x.SubCategory).WithMany().HasForeignKey(x => x.SubCategoryId).OnDelete(DeleteBehavior.Restrict);
       ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
