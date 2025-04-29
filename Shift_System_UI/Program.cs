@@ -1,20 +1,17 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using System.Globalization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc.Authorization;
 using Microsoft.Extensions.Options;
 using Shift_System.Application;
 using Shift_System.Application.Extensions;
-using Shift_System.Domain.Entities.Models;
 using Shift_System.Infrastructure.Services;
 using Shift_System.Persistence.Contexts;
 using Shift_System.Persistence.Extensions;
 using Shift_System_UI.Data;
-using System.Globalization;
 
 var builder = WebApplication.CreateBuilder(args);
-
-builder.Services.Configure<PaymentSettings>(builder.Configuration.GetSection("PapelPaymentSettings"));
 
 // 🔹 Localization için servisleri ekle
 var supportedCultures = new[]
