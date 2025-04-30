@@ -30,6 +30,7 @@ builder.Services.AddCors(options =>
 });
 
 builder.Services.AddTransient<IAuthService, AuthService>();
+builder.Services.AddScoped<IPapelPaymentService, PapelPaymentService>();
 
 // Uygulama servislerini ekleyin
 builder.Services.AddApplicationLayer();

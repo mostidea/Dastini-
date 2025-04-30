@@ -75,7 +75,7 @@ namespace Shift_System.Application.Interfaces
       var json = await response.Content.ReadFromJsonAsync<Dictionary<string, string>>();
       return json?["threeDSessionId"];
     }
-    
+
     public async Task<string> ProcessCardFormAsync(string threeDSessionId)
     {
       var request = new ProcessCardFormRequest
