@@ -4,12 +4,15 @@ namespace Shift_System.Domain.Entities.Tables
 {
   public class AppUser : IdentityUser
   {
+
+    public int? TCNo { get; set; }
+    public int? TaxNumber { get; set; }
+
+
     public string? FullName { get; set; }
     // BaseAuditableEntity özellikleri
     public Guid? CreatedBy { get; set; }
     public DateTime? CreatedDate { get; set; } = DateTime.Now;
-    public Guid? UpdatedBy { get; set; }
-    public DateTime? UpdatedDate { get; set; }
     public bool? IsDeleted { get; set; }
     //public bool Status { get; set; }
     public string? Picture { get; set; }
