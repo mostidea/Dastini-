@@ -6,12 +6,17 @@ using Microsoft.AspNetCore.Mvc.Authorization;
 using Microsoft.Extensions.Options;
 using Shift_System.Application;
 using Shift_System.Application.Extensions;
+using Shift_System.Application.Interfaces;
 using Shift_System.Infrastructure.Services;
 using Shift_System.Persistence.Contexts;
 using Shift_System.Persistence.Extensions;
 using Shift_System_UI.Data;
 
 var builder = WebApplication.CreateBuilder(args);
+
+
+builder.Services.AddHttpClient<IPapelPaymentService, PapelPaymentService>();
+
 
 // 🔹 Localization için servisleri ekle
 var supportedCultures = new[]

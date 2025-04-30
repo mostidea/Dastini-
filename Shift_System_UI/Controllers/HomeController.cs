@@ -126,12 +126,5 @@ namespace Shift_System_UI.Controllers
       return Json(true);
     }
 
-    [HttpGet]
-    public IActionResult Odeme()
-    {
-      return View();  
-    }
-
-
   }
 }

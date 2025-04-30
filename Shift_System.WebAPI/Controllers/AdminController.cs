@@ -10,6 +10,5 @@ namespace Shift_System.WebAPI.Controllers
   {
 
 
-
   }
 }
