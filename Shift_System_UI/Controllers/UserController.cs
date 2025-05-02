@@ -28,8 +28,7 @@ namespace Shift_System_UI.Controllers
       var _UserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
       var _addresses = await _UnitOfWork.Repository<Address>().Entities.Include(x => x.City).Include(x => x.District).Include(x => x.Neighbourhood).Where(x => x.AppUserId == _UserId).ToListAsync();
       var _cities = await _UnitOfWork.Repository<City>().Entities.ToListAsync();
-      var _marketOrders = await _UnitOfWork.Repository<OrderMarket>().Entities.Where(x => x.AppUserId == _UserId).Include(x => x.OperationType).Include(x => x.OrderDetailMarkets).ThenInclude(odm => odm.ProductVariant).ThenInclude(pv => pv.Product)
-      .ThenInclude(p => p.ProductImages).OrderByDescending(x => x.CreatedDate).ToListAsync();
+      var _marketOrders = await _UnitOfWork.Repository<OrderMarket>().Entities.Where(x => x.AppUserId == _UserId).Include(x => x.OperationType).Include(x => x.OrderDetailMarkets).ThenInclude(odm => odm.ProductVariant).ThenInclude(pv => pv.Product).ThenInclude(p => p.ProductImages).OrderByDescending(x => x.CreatedDate).ToListAsync();
       var _loggedInUser = await _UserManager.FindByIdAsync(_UserId);
       var _coupons = await _UnitOfWork.Repository<Coupon>().Entities.Where(x => x.AppUserId == _UserId && x.Status != false).ToListAsync();
       var _favourites = _UnitOfWork.Repository<Favourite>().Entities.Where(x => x.UserId == _UserId).Include(x => x.ProductVariant).ThenInclude(pv => pv.Product).ThenInclude(p => p.ProductImages).Count();
@@ -92,12 +91,9 @@ namespace Shift_System_UI.Controllers
                    existingAddress.DistrictId != model.DistrictId ||
                    existingAddress.NeighbourhoodId != model.NeighbourhoodId ||
                    existingAddress.AddressLine1 != model.AddressLine1;
-      string cityName = await _UnitOfWork.Repository<City>().Entities
-.Where(c => c.Id == model.CityId).Select(c => c.Name).FirstOrDefaultAsync();
-      string districtName = await _UnitOfWork.Repository<District>().Entities
-          .Where(d => d.Id == model.DistrictId).Select(d => d.Name).FirstOrDefaultAsync();
-      string neighbourhoodName = await _UnitOfWork.Repository<Neighbourhood>().Entities.Where(n => n.Id == model.NeighbourhoodId)
-.Select(n => n.Name).FirstOrDefaultAsync();
+      string cityName = await _UnitOfWork.Repository<City>().Entities.Where(c => c.Id == model.CityId).Select(c => c.Name).FirstOrDefaultAsync();
+      string districtName = await _UnitOfWork.Repository<District>().Entities.Where(d => d.Id == model.DistrictId).Select(d => d.Name).FirstOrDefaultAsync();
+      string neighbourhoodName = await _UnitOfWork.Repository<Neighbourhood>().Entities.Where(n => n.Id == model.NeighbourhoodId).Select(n => n.Name).FirstOrDefaultAsync();
       if (string.IsNullOrEmpty(cityName) || string.IsNullOrEmpty(districtName) || string.IsNullOrEmpty(neighbourhoodName))
         return Json(new { success = false, message = "Adres bilgileri eksik veya hatalı!" });
       if (isLocationChanged)
@@ -136,25 +132,21 @@ namespace Shift_System_UI.Controllers
     {
       if (cityId == Guid.Empty)
         return Json(new { success = false, message = "Şehir ID geçersiz!" });
-      var districts = await _UnitOfWork.Repository<District>().Entities
-.Where(d => d.CityId == cityId).ToListAsync();
+      var districts = await _UnitOfWork.Repository<District>().Entities.Where(d => d.CityId == cityId).ToListAsync();
       return Json(districts);
     }
 
     [HttpGet]
     public async Task<IActionResult> GetNeighbourhoodsByDistrictId(Guid districtId)
     {
-      var neighbourhoods = await _UnitOfWork.Repository<Neighbourhood>().Entities
-          .Where(n => n.DistrictId == districtId).ToListAsync();
+      var neighbourhoods = await _UnitOfWork.Repository<Neighbourhood>().Entities.Where(n => n.DistrictId == districtId).ToListAsync();
       return Json(new { success = true, data = neighbourhoods });
     }
 
     [HttpGet]
     public async Task<IActionResult> GetById(Guid id)
     {
-      var address = await _UnitOfWork.Repository<Address>().Entities
-          .Include(a => a.City).Include(a => a.District)
-          .Include(a => a.Neighbourhood).FirstOrDefaultAsync(a => a.Id == id);
+      var address = await _UnitOfWork.Repository<Address>().Entities.Include(a => a.City).Include(a => a.District).Include(a => a.Neighbourhood).FirstOrDefaultAsync(a => a.Id == id);
       if (address == null)
         return Json(new { success = false, message = "Adres bulunamadı!" });
       return Json(new

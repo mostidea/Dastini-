@@ -170,23 +170,44 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       return Json(new { success = true, message = Messages.File_Deleted_Success_TR });
     }
 
+
+
+
+
+
     [HttpGet]
     [AllowAnonymous]
     [Route("/Panel/Account/Login/")]
     public IActionResult Login()
     {
-      //string returnUrl = null
-      //if (!string.IsNullOrEmpty(returnUrl) && returnUrl.Length > 2000)
-      //{ return RedirectToAction("Index", "Home"); //}
-      //ViewData["ReturnUrl"] = returnUrl;
       return View();
     }
+
     [HttpPost]
     [AllowAnonymous]
     public async Task<IActionResult> Login(string username, string password)
     {
       return await _AuthenticationService.Login(username, password);
     }
+
+    [HttpGet]
+    [AllowAnonymous]
+    public IActionResult VerifyOtp()
+    {
+      return View();
+    }
+
+    [HttpPost]
+    [AllowAnonymous]
+    public async Task<IActionResult> VerifyOtp(string phone, int otpCode)
+    {
+      return await _AuthenticationService.VerifyOtp(phone, otpCode);
+    }
+
+
+
+
+
 
     [HttpGet]
     [AllowAnonymous]

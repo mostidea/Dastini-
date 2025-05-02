@@ -7,6 +7,7 @@ namespace Shift_System.Domain.Entities.Tables
 
     public int? TCNo { get; set; }
     public int? TaxNumber { get; set; }
+    public int? OTPCode { get; set; }
 
 
     public string? FullName { get; set; }

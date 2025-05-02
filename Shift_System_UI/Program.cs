@@ -14,9 +14,7 @@ using Shift_System_UI.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
-
 builder.Services.AddHttpClient<IPapelPaymentService, PapelPaymentService>();
-
 
 // 🔹 Localization için servisleri ekle
 var supportedCultures = new[]
@@ -61,7 +59,7 @@ builder.Services.AddScoped<WebSiteSettingService>();
 builder.Services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
 builder.Services.AddSession(options =>
 {
-  options.IdleTimeout = TimeSpan.FromMinutes(99999); // Oturum süresi, 15 dakika
+  options.IdleTimeout = TimeSpan.FromDays(2); // Oturum süresi, 15 dakika
   options.Cookie.HttpOnly = false; // Sadece HTTP istekleriyle erişim
   options.Cookie.IsEssential = true; // GDPR uyumluluğu için gerekli
   options.Cookie.SecurePolicy = CookieSecurePolicy.None; // Sadece HTTPS üzerinden gönder

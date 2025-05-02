@@ -1,5 +1,6 @@
 ﻿
 
+
 $("#loginBtn").on("click", function (event) {
   document.getElementById("loginBtn").disabled = true;
   document.getElementById("spinnerlogin").style.display = "block";
@@ -15,22 +16,20 @@ $("#loginBtn").on("click", function (event) {
     data: _data,
     success: function (response) {
       if (response.success) {
-        window.location.href = response.redirectUrl; // ✅ Doğru yönlendirme yapılıyor
+        if (response.step === "verify") {
+          window.location.href = "/Panel/Auth/VerifyOtp?phone=" + response.phone;
+        }
+        else {
+          window.location.href = response.redirectUrl;
+        }
       } else {
         Swal.fire("", response.message, "warning");
         document.getElementById("spinnerlogin").style.display = "none";
         document.getElementById("loginBtn").disabled = false;
       }
-    },
-    error: function (xhr, textStatus, errorThrown) {
-      Swal.fire("", "Giriş sırasında bir hata oluştu!", "error");
-      document.getElementById("spinnerlogin").style.display = "none";
-      document.getElementById("loginBtn").disabled = false;
     }
   });
 });
-
-
 
 
 
@@ -84,6 +83,35 @@ $('.font-13').on('click', function () {
 
 
 
+$("#verifyBtn").click(function () {
+
+  let otpCode = "";
+  $("#otp input").each(function () {
+    otpCode += $(this).val();
+  });
+
+  if (otpCode.length != 6) {
+    alert("Lütfen 6 haneli kodu giriniz.");
+    return;
+  }
+
+  $.ajax({
+    url: '/Panel/Auth/VerifyOtp',
+    type: 'POST',
+    data: {
+      phone: $("#phoneNumber").val(),
+      otpCode: otpCode
+    },
+    success: function (response) {
+      if (response.success) {
+        window.location.href = response.redirectUrl;
+      } else {
+        alert(response.message);
+      }
+    }
+  });
+
+});
 
 
 

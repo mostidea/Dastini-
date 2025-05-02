@@ -16,38 +16,31 @@ namespace Shift_System.Application.Interfaces
     private readonly IEmailService _EmailService;
     private readonly IHttpContextAccessor _HttpContextAccessor;
     private readonly IUserLogSaveService _UserLogSaveService;
-    public AuthenticationService(UserManager<AppUser> userManager, SignInManager<AppUser> signInManager, IEmailService emailService, IHttpContextAccessor httpContextAccessor, IUserLogSaveService userLogSaveService)
+    private readonly ISmsService _SmsService;
+
+    public AuthenticationService(UserManager<AppUser> userManager, SignInManager<AppUser> signInManager, IEmailService emailService, IHttpContextAccessor httpContextAccessor, IUserLogSaveService userLogSaveService, ISmsService smsService)
     {
       _UserManager = userManager;
       _SignInManager = signInManager;
       _EmailService = emailService;
       _HttpContextAccessor = httpContextAccessor;
       _UserLogSaveService = userLogSaveService;
+      _SmsService = smsService;
     }
 
     public async Task<JsonResult> Login(string username, string password)
     {
       var user = await _UserManager.FindByNameAsync(username);
       if (user == null)
-      {
         return new JsonResult(new { success = false, message = Messages.User_Not_Found_TR });
-      }
 
       if (!user.EmailConfirmed)
-      {
         return new JsonResult(new { success = false, message = Messages.Account_Not_Activated_TR });
-      }
 
       if (user.LockoutEnd.HasValue && user.LockoutEnd.Value > DateTimeOffset.UtcNow)
-      {
-        return new JsonResult(new
-        {
-          success = false,
-          message = "Hesabınız kilitlenmiştir. Lütfen 15 dakika sonra tekrar deneyin."
-        });
-      }
+        return new JsonResult(new { success = false, message = "Hesabınız kilitlenmiştir. Lütfen sonra tekrar deneyin." });
 
-      var result = await _SignInManager.PasswordSignInAsync(username, password, true, true);
+      var result = await _SignInManager.CheckPasswordSignInAsync(user, password, true);
 
       if (!result.Succeeded)
       {
@@ -57,30 +50,30 @@ namespace Shift_System.Application.Interfaces
         bool isLockedOut = await _UserManager.IsLockedOutAsync(user);
 
         if (isLockedOut)
-        {
-          return new JsonResult(new
-          {
-            success = false,
-            message = "Hesabınız çok fazla yanlış giriş nedeniyle kilitlenmiştir!"
-          });
-        }
+          return new JsonResult(new { success = false, message = "Hesabınız kilitlendi!" });
 
-        return new JsonResult(new
-        {
-          success = false,
-          message = $"{Messages.Password_Failed_TR} Kalan deneme hakkı: {remainingAttempts}"
-        });
+        return new JsonResult(new { success = false, message = $"{Messages.Password_Failed_TR} Kalan deneme hakkı: {remainingAttempts}" });
       }
-
-      try
+      var roles = await _UserManager.GetRolesAsync(user);
+      if (roles == null || !roles.Any())
       {
-        var roles = await _UserManager.GetRolesAsync(user);
+        var otpCode = new Random().Next(100000, 999999);
+        user.OTPCode = otpCode;
+        await _UserManager.UpdateAsync(user);
+        SmsSendModel _smsSendModel = new SmsSendModel
+        {
+          PhoneNumber = user.PhoneNumber,
+          Message = $"Giriş OTP Kodunuz: {otpCode}"
+        };
+        await _SmsService.SendSmsAsync(_smsSendModel);
+        return new JsonResult(new { success = true, message = "OTP kodunuz gönderildi. Lütfen doğrulayın.", step = "verify", phone = user.PhoneNumber });
+
+      }
+      else
+      {
+        await _SignInManager.SignInAsync(user, true);
         bool isPanel = roles.Any(role => role == "SuperAdmin" || role == "Dealer" || role == "Admin");
         return new JsonResult(new { success = true, redirectUrl = isPanel ? "/Panel/Home/" : "/Home/Index/" });
-      }
-      catch (Exception ex)
-      {
-        return new JsonResult(new { success = false, message = Messages.Operation_Failed_TR + " " + ex.Message });
       }
     }
 
@@ -250,6 +243,26 @@ namespace Shift_System.Application.Interfaces
       }
       var errors = string.Join(", ", result.Errors.Select(e => e.Description));
       return new JsonResult(new { success = false, message = $"Güncelleme işlemi başarısız: {errors}" });
+    }
+
+    public async Task<JsonResult> VerifyOtp(string phone, int otpCode)
+    {
+      var user = await _UserManager.Users.FirstOrDefaultAsync(u => u.PhoneNumber == phone);
+      if (user == null)
+        return new JsonResult(new { success = false, message = Messages.User_Not_Found_TR });
+
+      if (user.OTPCode != otpCode)
+        return new JsonResult(new { success = false, message = "Girilen OTP kodu hatalı!" });
+
+      user.OTPCode = null;
+      await _UserManager.UpdateAsync(user);
+
+      await _SignInManager.SignInAsync(user, true);
+
+      var roles = await _UserManager.GetRolesAsync(user);
+      bool isPanel = roles.Any(role => role == "SuperAdmin" || role == "Dealer" || role == "Admin");
+
+      return new JsonResult(new { success = true, redirectUrl = isPanel ? "/Panel/Home/" : "/Home/Index/" });
     }
 
   }
