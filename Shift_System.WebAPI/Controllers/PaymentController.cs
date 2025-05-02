@@ -4,31 +4,31 @@ using Shift_System.Application.Interfaces;
 
 namespace Shift_System.WebAPI.Controllers
 {
-  [ApiController]
-  [Route("api/[controller]")]
-  [AllowAnonymous]
-  public class PaymentController : ControllerBase
-  {
-    private readonly IPapelPaymentService _paymentService;
+    [ApiController]
+    [Route("api/[controller]")]
+    [AllowAnonymous]
 
-    public PaymentController(IPapelPaymentService paymentService)
+    public class PaymentController : ControllerBase
     {
-      _paymentService = paymentService;
-    }
+        private readonly IPaymentService _paymentService;
 
-    [HttpGet("start")]
-    public async Task<IActionResult> Start3DPayment()
-    {
-      var sessionId = await _paymentService.StartThreeDPaymentAsync();
-      return Ok(new { threeDSessionId = sessionId });
-    }
+        public PaymentController(IPaymentService paymentService)
+        {
+            _paymentService = paymentService;
+        }
 
-    [HttpPost("html")]
-    public async Task<IActionResult> Get3DFormHtml([FromBody] string sessionId)
-    {
-      var html = await _paymentService.ProcessCardFormAsync(sessionId);
-      return Content(html, "text/html");
-    }
+        [HttpPost("start-three-d")]
+        public async Task<IActionResult> StartThreeD()
+        {
+            var threeDSessionId = await _paymentService.InitThreeDAsync();
+            return Ok(new { ThreeDSessionId = threeDSessionId });
+        }
 
-  }
+        [HttpPost("process-card")]
+        public async Task<IActionResult> ProcessCard([FromBody] string threeDSessionId)
+        {
+            var result = await _paymentService.ProcessCardFormAsync(threeDSessionId);
+            return Content(result, "text/html");
+        }
+    }
 }
