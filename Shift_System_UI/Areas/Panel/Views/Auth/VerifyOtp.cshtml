@@ -1,4 +1,7 @@
-﻿@{
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<AppUser> SignInManager
+
+@{
 	Layout = "~/Views/Shared/_Layout.cshtml";
 	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
 	var phone = Context.Request.Query["phone"].ToString();
@@ -6,6 +9,15 @@
 	var maskedPhone = phoneDigits.Length > 4
 		? new string('*', phoneDigits.Length - 4) + phoneDigits[^4..]
 		: phoneDigits;
+}
+
+@{
+	if (SignInManager.IsSignedIn(User))
+	{
+		<script>
+			window.location.href = "/Home/Index";
+		</script>
+	}
 }
 
 <section class="breadcrumb-section pt-0">
