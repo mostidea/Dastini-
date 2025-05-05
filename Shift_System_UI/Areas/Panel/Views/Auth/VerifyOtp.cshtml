@@ -1,22 +1,11 @@
 ﻿@{
 	Layout = "~/Views/Shared/_Layout.cshtml";
 	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
-	var phoneRaw = Context.Request.Query["phone"];
-	var phoneStr = phoneRaw.ToString();
-	if (string.IsNullOrEmpty(phoneStr))
-	{
-		phoneStr = "";
-	}
-	var phoneDigits = System.Text.RegularExpressions.Regex.Replace(phoneStr, "[^0-9]", "");
-	var maskedPhone = "";
-	if (phoneDigits.Length > 4)
-	{
-		maskedPhone = new string('*', phoneDigits.Length - 4) + phoneDigits.Substring(phoneDigits.Length - 4);
-	}
-	else
-	{
-		maskedPhone = phoneDigits;
-	}
+	var phone = Context.Request.Query["phone"].ToString();
+	var phoneDigits = System.Text.RegularExpressions.Regex.Replace(phone ?? "", "[^0-9]", "");
+	var maskedPhone = phoneDigits.Length > 4
+		? new string('*', phoneDigits.Length - 4) + phoneDigits[^4..]
+		: phoneDigits;
 }
 
 <section class="breadcrumb-section pt-0">
@@ -65,7 +54,7 @@
 							</h5>
 						</div>
 
-						<button id="verifyBtn" class="btn btn-animation w-100 mt-3" type="button">Doğrula</button>
+						<button id="verifyBtn" class="btn theme-bg-color text-white w-100 mt-3" type="button">Doğrula</button>
 
 					</div>
 				</div>
