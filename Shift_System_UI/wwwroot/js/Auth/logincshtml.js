@@ -84,17 +84,14 @@ $('.font-13').on('click', function () {
 
 
 $("#verifyBtn").click(function () {
-
   let otpCode = "";
   $("#otp input").each(function () {
     otpCode += $(this).val();
   });
-
   if (otpCode.length != 6) {
     alert("Lütfen 6 haneli kodu giriniz.");
     return;
   }
-
   $.ajax({
     url: '/Panel/Auth/VerifyOtp',
     type: 'POST',
@@ -106,11 +103,41 @@ $("#verifyBtn").click(function () {
       if (response.success) {
         window.location.href = response.redirectUrl;
       } else {
-        alert(response.message);
+        Swal.fire("", response.message, "warning");
       }
     }
   });
+});
+ 
 
+$(document).ready(function () {
+  $("#otp input").on("input", function (e) {
+    var input = $(this);
+    var value = input.val();
+    var maxLength = input.attr("maxlength");
+
+    // Sadece rakam girilsin (istersen kaldırabilirsin)
+    input.val(value.replace(/[^0-9]/g, ''));
+
+    // Eğer değer doluysa sonraki input'a geç
+    if (value.length >= maxLength) {
+      input.next('input').focus();
+    }
+  });
+
+  $("#otp input").on("keydown", function (e) {
+    var input = $(this);
+
+    // Geri tuşuna basıldıysa ve input boşsa, önceki input'a geç
+    if (e.key === "Backspace" && input.val() === "") {
+      input.prev('input').focus();
+    }
+  });
+
+  // Otomatik input dolunca hepsini seçsin (kopyala yapıştır için güzel olur)
+  $("#otp input").on("focus", function () {
+    $(this).select();
+  });
 });
 
 

@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Shift_System.Application.DTOs.Email;
 using Shift_System.Application.Repositories;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
@@ -17,13 +18,16 @@ namespace Shift_System.Application.Interfaces
     private readonly UserManager<AppUser> _UserManager;
     private readonly RoleManager<IdentityRole> _RoleManager;
     private readonly GeoLocationService _GeoLocationService;
+    private readonly IEmailService _EmailService;
+
     public UserCreateService(UserManager<AppUser> userManager, RoleManager<IdentityRole> roleManager,
-                            IUnitOfWork unitOfWork, GeoLocationService geoLocationService)
+                            IUnitOfWork unitOfWork, GeoLocationService geoLocationService, IEmailService emailService)
     {
       _UserManager = userManager;
       _RoleManager = roleManager;
       _UnitOfWork = unitOfWork;
       _GeoLocationService = geoLocationService;
+      _EmailService = emailService;
     }
 
     public async Task<(bool Success, string Message)> CreateUserAsync(CreateUserViewModel model, string currentUsername, string currentUserId)
@@ -72,20 +76,11 @@ namespace Shift_System.Application.Interfaces
         if (model.IsStore == true)
         {
           // Şehir, ilçe, mahalle isimlerini veritabanından al
-          var cityName = await _UnitOfWork.Repository<City>().Entities
-              .Where(c => c.Id == model.CityId)
-              .Select(c => c.Name)
-              .FirstOrDefaultAsync();
+          var cityName = await _UnitOfWork.Repository<City>().Entities.Where(c => c.Id == model.CityId).Select(c => c.Name).FirstOrDefaultAsync();
 
-          var districtName = await _UnitOfWork.Repository<District>().Entities
-              .Where(d => d.Id == model.DistrictId)
-              .Select(d => d.Name)
-              .FirstOrDefaultAsync();
+          var districtName = await _UnitOfWork.Repository<District>().Entities.Where(d => d.Id == model.DistrictId).Select(d => d.Name).FirstOrDefaultAsync();
 
-          var neighbourhoodName = await _UnitOfWork.Repository<Neighbourhood>().Entities
-              .Where(n => n.Id == model.NeighbourhoodId)
-              .Select(n => n.Name)
-              .FirstOrDefaultAsync();
+          var neighbourhoodName = await _UnitOfWork.Repository<Neighbourhood>().Entities.Where(n => n.Id == model.NeighbourhoodId).Select(n => n.Name).FirstOrDefaultAsync();
 
           if (string.IsNullOrEmpty(cityName) || string.IsNullOrEmpty(districtName) || string.IsNullOrEmpty(neighbourhoodName))
           {
@@ -122,6 +117,18 @@ namespace Shift_System.Application.Interfaces
           {
             await _UnitOfWork.Repository<Store>().AddAsync(store);
             await _UnitOfWork.Save(new CancellationToken());
+            // Kullanıcıya şifreyi mail olarak gönderelim
+            await _EmailService.SendAsync(new EmailRequestDto
+            {
+              To = user.Email,
+              Subject = "Hesabınız Oluşturuldu",
+              Body = $"Merhaba {user.FullName},<br><br>" +
+                       $"Sistemimize kaydınız başarıyla tamamlandı.<br><br>" +
+                       $"Kullanıcı adınız: <strong>{user.UserName}</strong><br>" +
+                       $"Şifreniz: <strong>{model.Password}</strong><br><br>" +
+                       $"Lütfen şifrenizi kimseyle paylaşmayınız ve güvenli bir şekilde saklayınız.<br><br>" +
+                       $"İyi günler dileriz."
+            });
 
             return (true, Messages.User_Created_Successfully_TR);
           }

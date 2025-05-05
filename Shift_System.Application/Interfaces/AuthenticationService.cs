@@ -63,11 +63,10 @@ namespace Shift_System.Application.Interfaces
         SmsSendModel _smsSendModel = new SmsSendModel
         {
           PhoneNumber = user.PhoneNumber,
-          Message = $"Giriş OTP Kodunuz: {otpCode}"
+          Message = $"{otpCode} Giris OTP Kodu"
         };
         await _SmsService.SendSmsAsync(_smsSendModel);
         return new JsonResult(new { success = true, message = "OTP kodunuz gönderildi. Lütfen doğrulayın.", step = "verify", phone = user.PhoneNumber });
-
       }
       else
       {

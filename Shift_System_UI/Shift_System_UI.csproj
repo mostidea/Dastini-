@@ -8,7 +8,6 @@
  
 	<ItemGroup>
     <Compile Remove="Models\**" />
-    <Compile Remove="wwwroot\jsMarket\products\**" />
     <Compile Remove="wwwroot\js\store\**" />
     <Compile Remove="wwwroot\Tema2\**" />
     <Compile Remove="wwwroot\Tema\charts\**" />
@@ -18,7 +17,6 @@
     <Compile Remove="wwwroot\Uploads\Products\**" />
     <Compile Remove="wwwroot\Uploads\Tickets\**" />
     <Content Remove="Models\**" />
-    <Content Remove="wwwroot\jsMarket\products\**" />
     <Content Remove="wwwroot\js\store\**" />
     <Content Remove="wwwroot\Tema2\**" />
     <Content Remove="wwwroot\Tema\charts\**" />
@@ -28,7 +26,6 @@
     <Content Remove="wwwroot\Uploads\Products\**" />
     <Content Remove="wwwroot\Uploads\Tickets\**" />
     <EmbeddedResource Remove="Models\**" />
-    <EmbeddedResource Remove="wwwroot\jsMarket\products\**" />
     <EmbeddedResource Remove="wwwroot\js\store\**" />
     <EmbeddedResource Remove="wwwroot\Tema2\**" />
     <EmbeddedResource Remove="wwwroot\Tema\charts\**" />
@@ -38,7 +35,6 @@
     <EmbeddedResource Remove="wwwroot\Uploads\Products\**" />
     <EmbeddedResource Remove="wwwroot\Uploads\Tickets\**" />
     <None Remove="Models\**" />
-    <None Remove="wwwroot\jsMarket\products\**" />
     <None Remove="wwwroot\js\store\**" />
     <None Remove="wwwroot\Tema2\**" />
     <None Remove="wwwroot\Tema\charts\**" />
