@@ -6,358 +6,354 @@
 @model IEnumerable<BasketItem>
 
 @{
- Layout = "~/Views/Shared/_Layout.cshtml";
- var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
+	Layout = "~/Views/Shared/_Layout.cshtml";
+	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
 }
 
 <section class="breadcrumb-section pt-0">
- <div class="container-fluid-lg">
-  <div class="row">
-   <div class="col-12">
-    <div class="breadcrumb-contain">
-     <h2>Cart</h2>
-    </div>
-   </div>
-  </div>
- </div>
+	<div class="container-fluid-lg">
+		<div class="row">
+			<div class="col-12">
+				<div class="breadcrumb-contain">
+					<h2>Cart</h2>
+				</div>
+			</div>
+		</div>
+	</div>
 </section>
 
 <section class="cart-section section-b-space">
- <div class="container-fluid-lg">
-  <div class="row g-sm-5 g-3">
-   <div class="col-xxl-9">
-    <div class="cart-table">
-     <div class="table-responsive-xl">
+	<div class="container-fluid-lg">
+		<div class="row g-sm-5 g-3">
+			<div class="col-xxl-9">
+				<div class="cart-table">
+					<div class="table-responsive-xl">
 
-      @if (Model == null || !Model.Any())
-      {
-       <p> Sepet Boş </p>
-      }
-      else
-      {
-       <table class="table">
-        <tbody>
-         @foreach (var item in Model)
-         {
-          <tr class="product-box-contain">
-           <td class="product-detail">
-            <div class="product border-0">
-             <a href="product-left-thumbnail.html" class="product-image">
-              <img src="@item.ImageUrl" class="img-fluid blur-up lazyload" alt="">
-             </a>
-             <div class="product-detail">
-              <ul>
-               <li class="name">
-                <a href="product-left-thumbnail.html"> @item.ProductName </a>
-               </li>
+						@if (Model == null || !Model.Any())
+						{
+							<p> Sepet Boş </p>
+						}
+						else
+						{
+							<table class="table">
+								<tbody>
+									@foreach (var item in Model)
+									{
+										<tr class="product-box-contain">
+											<td class="product-detail">
+												<div class="product border-0">
+													<a href="product-left-thumbnail.html" class="product-image">
+														<img src="@item.ImageUrl" class="img-fluid blur-up lazyload" alt="">
+													</a>
+													<div class="product-detail">
+														<ul>
+															<li class="name">
+																<a href="product-left-thumbnail.html"> @item.ProductName </a>
+															</li>
 
-               <li class="text-content">
-                <span class="text-title"> Renk : </span> @item.Color
-               </li>
+															<li class="text-content">
+																<span class="text-title"> Renk : </span> @item.Color
+															</li>
 
-               <li class="text-content">
-                <span class="text-title"> Beden </span> @item.Size
-               </li>
-               <li class="quantity-price-box">
-                <div class="cart_qty">
-                 <div class="input-group">
-                  <button type="button" class="btn qty-left-minus"
-                          data-type="minus" data-field="">
-                   <i class="fa fa-minus ms-0"></i>
-                  </button>
-                  <input class="form-control input-number qty-input"
-                         type="text" name="quantity" value="0">
-                  <button type="button" class="btn qty-right-plus"
-                          data-type="plus" data-field="">
-                   <i class="fa fa-plus ms-0"></i>
-                  </button>
-                 </div>
-                </div>
-               </li>
-              </ul>
-             </div>
-            </div>
-           </td>
+															<li class="text-content">
+																<span class="text-title"> Beden </span> @item.Size
+															</li>
+															<li class="quantity-price-box">
+																<div class="cart_qty">
+																	<div class="input-group">
+																		<button type="button" class="btn qty-left-minus"
+																						data-type="minus" data-field="">
+																			<i class="fa fa-minus ms-0"></i>
+																		</button>
+																		<input class="form-control input-number qty-input" type="text" name="quantity" value="0">
+																		<button type="button" class="btn qty-right-plus" data-type="plus" data-field="">
+																			<i class="fa fa-plus ms-0"></i>
+																		</button>
+																	</div>
+																</div>
+															</li>
+														</ul>
+													</div>
+												</div>
+											</td>
 
-           <td class="price">
-            <h4 class="table-title text-content"> Fiyat </h4>
-            <h5> @item.Price ₺  <del class="text-content"> $45.68  </del>  </h5>
-            <h6 class="theme-color"> Kazancın : 30 ₺ </h6>
-           </td>
+											<td class="price">
+												<h4 class="table-title text-content"> Fiyat </h4>
+												<h5> @item.Price ₺  <del class="text-content"> $45.68  </del>  </h5>
+												<h6 class="theme-color"> Kazancın : 30 ₺ </h6>
+											</td>
 
-           <td class="quantity">
-            <h4 class="table-title text-content"> Adet </h4>
-            <div class="quantity-price">
-             <div class="cart_qty">
+											<td class="quantity">
+												<h4 class="table-title text-content"> Adet </h4>
+												<div class="quantity-price">
+													<div class="cart_qty">
 
-              <form action="/Basket/UpdateQuantity" method="post">
-               <input type="hidden" name="productId" value="@item.ProductVariantId" />
-               <input type="hidden" name="quantity" value="@item.Quantity" />
+														<form action="/Basket/UpdateQuantity" method="post">
+															<input type="hidden" name="productId" value="@item.ProductVariantId" />
+															<input type="hidden" name="quantity" value="@item.Quantity" />
 
-               <div class="input-group">
-                <button type="submit" name="actionType" value="decrease" class="btn qty-left-minus" data-type="minus" data-field="">
-                 <i class="fa fa-minus ms-0"></i>
-                </button>
+															<div class="input-group">
+																<button type="submit" name="actionType" value="decrease" class="btn qty-left-minus" data-type="minus" data-field="">
+																	<i class="fa fa-minus ms-0"></i>
+																</button>
 
-                <input class="form-control input-number qty-input" type="text" name="quantity" value="@item.Quantity" />
+																<input class="form-control input-number qty-input" type="text" name="quantity" value="@item.Quantity" />
 
-                <button type="submit" name="actionType" value="increase" class="btn qty-right-plus" data-type="plus" data-field="">
-                 <i class="fa fa-plus ms-0"></i>
-                </button>
-               </div>
-              </form>
+																<button type="submit" name="actionType" value="increase" class="btn qty-right-plus" data-type="plus" data-field="">
+																	<i class="fa fa-plus ms-0"></i>
+																</button>
+															</div>
+														</form>
 
-             </div>
-            </div>
-           </td>
+													</div>
+												</div>
+											</td>
 
-           <td class="subtotal">
-            <h4 class="table-title text-content"> Ara Toplam </h4>
-            <h5> @(item.Price * item.Quantity) ₺ </h5>
-           </td>
+											<td class="subtotal">
+												<h4 class="table-title text-content"> Ara Toplam </h4>
+												<h5> @(item.Price * item.Quantity) ₺ </h5>
+											</td>
 
-           <td class="save-remove">
-            <h4 class="table-title text-content"> </h4>
-            <a style="color:white;width:40%" class="btn btn-sm theme-bg-color fire-button" href="/Basket/RemoveFromBasket?ProductVariantId=@item.ProductVariantId"> X </a>
-           </td>
+											<td class="save-remove">
+												<h4 class="table-title text-content"> </h4>
+												<a style="color:white;width:40%" class="btn btn-sm theme-bg-color fire-button" href="/Basket/RemoveFromBasket?ProductVariantId=@item.ProductVariantId"> X </a>
+											</td>
 
-          </tr>
-         }
-        </tbody>
-       </table>
-      }
+										</tr>
+									}
+								</tbody>
+							</table>
+						}
 
-     </div>
-    </div>
-   </div>
+					</div>
+				</div>
+			</div>
 
-   <div class="col-xxl-3">
-    <div class="summery-box p-sticky">
-     <div class="summery-header">
-      <h3> Sipariş Özeti </h3>
-     </div>
+			<div class="col-xxl-3">
+				<div class="summery-box p-sticky">
+					<div class="summery-header">
+						<h3> Sipariş Özeti </h3>
+					</div>
 
-     <div class="summery-contain">
-      <div class="coupon-cart">
-       <div class="mb-3 coupon-box input-group">
-        <input type="email" class="form-control" id="exampleFormControlInput1" placeholder="Enter Coupon Code Here...">
-        <button class="btn-apply">Uygula</button>
-       </div>
-      </div>
-      <ul>
-       <li>
-        <h4> Toplam </h4>
-        <h4 class="price"> @ViewBag.BasketTotal ₺  </h4>
-       </li>
+					<div class="summery-contain">
+						<div class="coupon-cart">
+							<div class="mb-3 coupon-box input-group">
+								<input type="email" class="form-control" id="exampleFormControlInput1" placeholder="Enter Coupon Code Here...">
+								<button class="btn-apply">Uygula</button>
+							</div>
+						</div>
+						<ul>
+							<li>
+								<h4> Toplam </h4>
+								<h4 class="price"> @ViewBag.BasketTotal ₺  </h4>
+							</li>
 
-       <li>
-        <h4>Kupon İndirimi  </h4>
-        <h4 class="price"> 958 ₺ </h4>
-       </li>
+							<li>
+								<h4>Kupon İndirimi  </h4>
+								<h4 class="price"> 958 ₺ </h4>
+							</li>
 
-       <li class="align-items-start">
-        <h4>KDV</h4>
-        <h4 class="price text-end"> %20 </h4>
-       </li>
-      </ul>
-     </div>
+							<li class="align-items-start">
+								<h4>KDV</h4>
+								<h4 class="price text-end"> %20 </h4>
+							</li>
+						</ul>
+					</div>
 
-     <ul class="summery-total">
-      <li class="list-total border-top-0">
-       <h4>Genel Toplam  </h4>
-       <h4 class="price theme-color"> @ViewBag.BasketTotalWithVAT ₺ </h4>
-      </li>
-     </ul>
+					<ul class="summery-total">
+						<li class="list-total border-top-0">
+							<h4>Genel Toplam  </h4>
+							<h4 class="price theme-color"> @ViewBag.BasketTotalWithVAT ₺ </h4>
+						</li>
+					</ul>
 
-     <div class="button-group cart-button">
-      <ul>
-       <li>
-        <button id="btnCheckout" class="btn btn-animation proceed-btn fw-bold">
-         Ödeme Yap
-        </button>
-       </li>
+					<div class="button-group cart-button">
+						<ul>
+							<li>
+								<button id="btnCheckout" class="btn btn-animation proceed-btn fw-bold">
+									Ödeme Yap
+								</button>
+							</li>
 
-       <li>
-        <button onclick="location.href = '/';" class="btn btn-light shopping-button text-dark">
-         <i class="fa-solid fa-arrow-left-long"></i>Return To Shopping
-        </button>
-       </li>
-      </ul>
-     </div>
+							<li>
+								<button onclick="location.href = '/';" class="btn btn-light shopping-button text-dark">
+									<i class="fa-solid fa-arrow-left-long"></i>Return To Shopping
+								</button>
+							</li>
+						</ul>
+					</div>
 
-    </div>
-   </div>
-  </div>
- </div>
+				</div>
+			</div>
+		</div>
+	</div>
 </section>
 
 <section class="checkout-section-2 section-b-space">
- <div class="container-fluid-lg">
-  <div class="row">
-   <div class="col-lg-12">
-    <div class="left-sidebar-checkout">
-     <div class="checkout-detail-box">
-      <ul>
-       <li>
-        <div class="checkout-icon">
-         <lord-icon target=".nav-item" src="https://cdn.lordicon.com/ggihhudh.json"
-                    trigger="loop-on-hover" colors="primary:#121331,secondary:#646e78,tertiary:#0baf9a" class="lord-icon">
-         </lord-icon>
-        </div>
-        <div class="checkout-box">
-         <div class="checkout-title">
-          <h4>Delivery Address</h4>
-         </div>
+	<div class="container-fluid-lg">
+		<div class="row">
+			<div class="col-lg-12">
+				<div class="left-sidebar-checkout">
+					<div class="checkout-detail-box">
+						<ul>
+							<li>
+								<div class="checkout-icon">
+									<lord-icon target=".nav-item" src="https://cdn.lordicon.com/ggihhudh.json" trigger="loop-on-hover" colors="primary:#121331,secondary:#646e78,tertiary:#0baf9a" class="lord-icon">
+									</lord-icon>
+								</div>
+								<div class="checkout-box">
+									<div class="checkout-title">
+										<h4>Delivery Address</h4>
+									</div>
 
-         <div class="checkout-detail">
-          <div class="row g-4">
-           @if (User.Identity.IsAuthenticated)
-           {
-            @foreach (var item in ViewBag.UserAddresses)
-            {
-             <div class="col-xxl-4 col-lg-12 col-md-4">
-              <div class="delivery-address-box">
-               <div>
-                <div class="form-check">
-                 <!-- 🔧 name ve value düzeltildi -->
-                 <input class="form-check-input" style="font-size:large" name="selectedAddress" value="@item.Id" type="radio" id="address_@item.Id">
-                </div>
+									<div class="checkout-detail">
+										<div class="row g-4">
+											@if (User.Identity.IsAuthenticated)
+											{
+												@foreach (var item in ViewBag.UserAddresses)
+												{
+													<div class="col-xxl-4 col-lg-12 col-md-4">
+														<div class="delivery-address-box">
+															<div>
+																<div class="form-check">
+																	<input class="form-check-input" style="font-size:large" name="selectedAddress" value="@item.Id" type="radio" id="address_@item.Id">
+																</div>
 
-                <div class="label">
-                 <label for="address_@item.Id"> @item.Name </label>
-                </div>
+																<div class="label">
+																	<label for="address_@item.Id"> @item.Name </label>
+																</div>
 
-                <ul class="delivery-address-detail">
-                 <li>
-                  <h4 class="fw-500">  @item.Name </h4>
-                 </li>
+																<ul class="delivery-address-detail">
+																	<li>
+																		<h4 class="fw-500">  @item.Name </h4>
+																	</li>
 
-                 <li>
-                  <p class="text-content">
-                   <span class="text-title">Address:</span>
-                   @item.AddressLine1, @item.Neighbourhood.Name
-                  </p>
-                 </li>
+																	<li>
+																		<p class="text-content">
+																			<span class="text-title">Address:</span>
+																			@item.AddressLine1, @item.Neighbourhood.Name
+																		</p>
+																	</li>
 
-                 <li>
-                  <h6 class="text-content">
-                   <span class="text-title"> İl İlçe :</span>  @item.District.Name / @item.City.Name
-                  </h6>
-                 </li>
+																	<li>
+																		<h6 class="text-content">
+																			<span class="text-title"> İl İlçe :</span>  @item.District.Name / @item.City.Name
+																		</h6>
+																	</li>
 
-                 <li>
-                  <h6 class="text-content">
-                   <span class="text-title"> Posta Kodu :</span> @item.PostalCode
-                  </h6>
-                 </li>
+																	<li>
+																		<h6 class="text-content">
+																			<span class="text-title"> Posta Kodu :</span> @item.PostalCode
+																		</h6>
+																	</li>
 
-                </ul>
-               </div>
-              </div>
-             </div>
+																</ul>
+															</div>
+														</div>
+													</div>
 
-            }
-           }
-           else
-           {
-            <small class="d-block text-center mb-2">  @SharedResource.GetString("loginneedforaddress", currentCulture.Name)  </small>
+												}
+											}
+											else
+											{
+												<small class="d-block text-center mb-2">  @SharedResource.GetString("loginneedforaddress", currentCulture.Name)  </small>
 
-            <div class="row">
-             <div class="col-md-6">
-              <div class="form-group mb-2">
-               <label for="firstName">  @SharedResource.GetString("name", currentCulture.Name) </label>
-               <input type="text" class="form-control" id="firstName">
-              </div>
-             </div>
-             <div class="col-md-6">
-              <div class="form-group mb-2">
-               <label for="lastName">  @SharedResource.GetString("surname", currentCulture.Name) </label>
-               <input type="text" class="form-control" id="lastName">
-              </div>
-             </div>
-            </div>
+												<div class="row">
+													<div class="col-md-6">
+														<div class="form-group mb-2">
+															<label for="firstName">  @SharedResource.GetString("name", currentCulture.Name) </label>
+															<input type="text" class="form-control" id="firstName">
+														</div>
+													</div>
+													<div class="col-md-6">
+														<div class="form-group mb-2">
+															<label for="lastName">  @SharedResource.GetString("surname", currentCulture.Name) </label>
+															<input type="text" class="form-control" id="lastName">
+														</div>
+													</div>
+												</div>
 
-            <div class="row">
-             <div class="col-md-6">
-              <div class="form-group mb-2">
-               <label for="email">  @SharedResource.GetString("email", currentCulture.Name) </label>
-               <input type="email" class="form-control" id="email">
-              </div>
-             </div>
-             <div class="col-md-6">
-              <div class="form-group mb-2">
-               <label for="phone"> @SharedResource.GetString("phone", currentCulture.Name)</label>
-               <input type="tel" class="form-control" id="phone">
-              </div>
-             </div>
-            </div>
+												<div class="row">
+													<div class="col-md-6">
+														<div class="form-group mb-2">
+															<label for="email">  @SharedResource.GetString("email", currentCulture.Name) </label>
+															<input type="email" class="form-control" id="email">
+														</div>
+													</div>
+													<div class="col-md-6">
+														<div class="form-group mb-2">
+															<label for="phone"> @SharedResource.GetString("phone", currentCulture.Name)</label>
+															<input type="tel" class="form-control" id="phone">
+														</div>
+													</div>
+												</div>
 
-            <!-- İl, İlçe, Mahalle - 3 Sütun Halinde -->
-            <div class="row">
-             <div class="col-md-4">
-              <div class="form-group mb-2">
-               <label for="city"> @SharedResource.GetString("city", currentCulture.Name)</label>
-               <select class="form-control" id="city">
-                <option value="">  @SharedResource.GetString("selectcity", currentCulture.Name) </option>
-                @foreach (var city in ViewBag.CityList as List<City>)
-                {
-                 <option value="@city.Id">@city.Name</option>
-                }
-               </select>
-              </div>
-             </div>
-             <div class="col-md-4">
-              <div class="form-group mb-2">
-               <label for="district">  @SharedResource.GetString("district", currentCulture.Name)  </label>
-               <select class="form-control" id="district">
-                <option value="">  @SharedResource.GetString("selectcityfirst", currentCulture.Name)  </option>
-               </select>
-              </div>
-             </div>
-             <div class="col-md-4">
-              <div class="form-group mb-2">
-               <label for="neighbourhood"> @SharedResource.GetString("neighbourhood", currentCulture.Name)  </label>
-               <select class="form-control" id="neighbourhood">
-                <option value=""> @SharedResource.GetString("selectdistrictfirst", currentCulture.Name)  </option>
-               </select>
-              </div>
-             </div>
-            </div>
+												<!-- İl, İlçe, Mahalle - 3 Sütun Halinde -->
+												<div class="row">
+													<div class="col-md-4">
+														<div class="form-group mb-2">
+															<label for="city"> @SharedResource.GetString("city", currentCulture.Name)</label>
+															<select class="form-control" id="city">
+																<option value="">  @SharedResource.GetString("selectcity", currentCulture.Name) </option>
+																@foreach (var city in ViewBag.CityList as List<City>)
+																{
+																	<option value="@city.Id">@city.Name</option>
+																}
+															</select>
+														</div>
+													</div>
+													<div class="col-md-4">
+														<div class="form-group mb-2">
+															<label for="district">  @SharedResource.GetString("district", currentCulture.Name)  </label>
+															<select class="form-control" id="district">
+																<option value="">  @SharedResource.GetString("selectcityfirst", currentCulture.Name)  </option>
+															</select>
+														</div>
+													</div>
+													<div class="col-md-4">
+														<div class="form-group mb-2">
+															<label for="neighbourhood"> @SharedResource.GetString("neighbourhood", currentCulture.Name)  </label>
+															<select class="form-control" id="neighbourhood">
+																<option value=""> @SharedResource.GetString("selectdistrictfirst", currentCulture.Name)  </option>
+															</select>
+														</div>
+													</div>
+												</div>
 
-            <div class="row">
-             <div class="col-md-6">
-              <div class="form-group mb-2">
-               <label for="postalCode"> @SharedResource.GetString("postalcode", currentCulture.Name)  </label>
-               <input type="number" class="form-control" id="postalCode" required />
-              </div>
-             </div>
-             <div class="col-md-6">
-              <div class="form-group mb-2">
-               <label for="addressLine1"> @SharedResource.GetString("addressdetail", currentCulture.Name)   </label>
-               <input type="text" class="form-control" id="addressLine1" placeholder="@SharedResource.GetString("streetandbuildingno", currentCulture.Name) ">
-              </div>
-             </div>
-            </div>
-           }
+												<div class="row">
+													<div class="col-md-6">
+														<div class="form-group mb-2">
+															<label for="postalCode"> @SharedResource.GetString("postalcode", currentCulture.Name)  </label>
+															<input type="number" class="form-control" id="postalCode" required />
+														</div>
+													</div>
+													<div class="col-md-6">
+														<div class="form-group mb-2">
+															<label for="addressLine1"> @SharedResource.GetString("addressdetail", currentCulture.Name)   </label>
+															<input type="text" class="form-control" id="addressLine1" placeholder="@SharedResource.GetString("streetandbuildingno", currentCulture.Name) ">
+														</div>
+													</div>
+												</div>
+											}
 
-          </div>
-         </div>
-        </div>
-       </li>
+										</div>
+									</div>
+								</div>
+							</li>
 
-      </ul>
-     </div>
-    </div>
-   </div>
-  </div>
- </div>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
 </section>
 
 <div id="basket-container"
-     data-basket-empty="@SharedResource.GetString("basketempty", currentCulture.Name)"
-     data-delete="@SharedResource.GetString("delete", currentCulture.Name)">
+		 data-basket-empty="@SharedResource.GetString("basketempty", currentCulture.Name)"
+		 data-delete="@SharedResource.GetString("delete", currentCulture.Name)">
 </div>
 
 @section Scripts {
- <script src="~/jsMarket/basket/index.js"></script>
+	<script src="~/jsMarket/basket/index.js"></script>
 }

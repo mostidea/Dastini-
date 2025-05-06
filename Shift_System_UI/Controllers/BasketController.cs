@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Shift_System.Application.Interfaces;
@@ -7,7 +8,6 @@ using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Persistence.Contexts;
 using Shift_System.Shared.Helpers;
-using System.Security.Claims;
 
 namespace Shift_System_UI.Controllers
 {
@@ -148,11 +148,14 @@ namespace Shift_System_UI.Controllers
     }
 
     [HttpGet]
-    public async Task<IActionResult> OrderConfirmation(Guid orderId)
+    public async Task<IActionResult> OrderConfirmation(string orderno)
     {
-      var order = await _DbContext.OrdersMarkets.Include(x => x.Neighbourhood).Include(o => o.OrderDetailMarkets).ThenInclude(od => od.Product)
-                  .ThenInclude(p => p.ProductImages).Include(o => o.OrderDetailMarkets).ThenInclude(od => od.Product).ThenInclude(p => p.SubCategory)
-          .Include(o => o.OrderDetailMarkets).ThenInclude(od => od.Product).ThenInclude(p => p.ProductVariants).FirstOrDefaultAsync(o => o.Id == orderId);
+      var order = await _DbContext.OrdersMarkets.Include(x => x.Neighbourhood).Include(o => o.OrderDetailMarkets).ThenInclude(od => od.Product).ThenInclude(p => p.ProductImages)
+          .Include(o => o.OrderDetailMarkets).ThenInclude(od => od.Product).ThenInclude(p => p.SubCategory).Include(o => o.OrderDetailMarkets).ThenInclude(od => od.Product).ThenInclude(p => p.ProductVariants)
+          .FirstOrDefaultAsync(o => o.OrderNumber == orderno);
+      if (order?.Status == true) return Forbid();
+      order.Status = true;
+      await _DbContext.SaveChangesAsync();
       return View(order);
     }
 
