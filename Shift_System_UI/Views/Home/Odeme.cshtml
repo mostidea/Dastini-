@@ -1,91 +1,40 @@
 ﻿@{
-    Layout = "~/Views/Shared/_Layout.cshtml";
+	Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
 <h2>Ödeme Yap</h2>
 
 <form id="paymentForm">
-    <label>Kart Numarası:</label>
-    <input type="text" id="cardNo" value="5521010140829928" /><br />
+	<label>Kart Numarası:</label>
+	<input type="text" id="cardNo" value="5521010140829928" /><br />
 
-    <label>Son Kullanma Tarihi (AA/YY):</label>
-    <input type="text" id="expireDate" value="12/29" /><br />
+	<label>Son Kullanma Tarihi (AA/YY):</label>
+	<input type="text" id="expireDate" value="12/29" /><br />
 
-    <label>CVV:</label>
-    <input type="text" id="cvv" value="691" /><br />
+	<label>CVV:</label>
+	<input type="text" id="cvv" value="691" /><br />
 
-    <label>Kart Sahibi:</label>
-    <input type="text" id="cardHolderName" value="Test Kullanıcısı" /><br />
+	<label>Kart Sahibi:</label>
+	<input type="text" id="cardHolderName" value="Test Kullanıcısı" /><br />
 
-    <button type="button" id="btnPay">Ödemeye Başla</button>
+	<button type="button" id="btnPay" >Ödemeye Başla</button>
 </form>
 
 <!-- Bootstrap Modal -->
 <div class="modal fade" id="otpModal" tabindex="-1" aria-labelledby="otpModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="otpModalLabel">3D Secure İşlemi</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
-            </div>
-            <div class="modal-body" id="otpModalBody" style="text-align: center; font-size: 18px;">
-                İşlem yapılıyor, lütfen bekleyin...
-            </div>
-        </div>
-    </div>
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="otpModalLabel">3D Secure İşlemi</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+			</div>
+			<div class="modal-body" id="otpModalBody" style="text-align: center; font-size: 18px;">
+				İşlem yapılıyor, lütfen bekleyin...
+			</div>
+		</div>
+	</div>
 </div>
 
 @section Scripts {
-
-
-    <script>
-
-    function toBase64(str) {
-        return window.btoa(unescape(encodeURIComponent(str)));
-    }
-
-    $(document).ready(function () {
-
-        $("#btnPay").click(function () {
-
-            // Modal aç ve loading yazısını göster
-            $("#otpModalBody").html("İşlem yapılıyor, lütfen bekleyin...");
-            var otpModal = new bootstrap.Modal(document.getElementById('otpModal'));
-            otpModal.show();
-
-            // Step 1: 3D Başlat
-            $.ajax({
-                url: "/Home/StartThreeD/",
-                type: "POST",
-                success: function (data) {
-
-                    var threeDSessionId = data.threeDSessionId;
-
-                    // Step 2: Kart Gönder
-                    $.ajax({
-                        url: "/Home/ProcessCard/",
-                        type: "POST",
-                        contentType: "application/json",
-                        data: JSON.stringify(threeDSessionId),
-                        success: function (htmlContent) {
-
-                            // HTML'i Base64 yap
-                            var base64Html = toBase64(htmlContent);
-
-                            // Iframe'e base64 src ver (KESİN ÇALIŞIR)
-                            $("#otpModalBody").html('<iframe style="width:100%; height:600px; border:none;" src="data:text/html;base64,' + base64Html + '"></iframe>');
-                        },
-                        error: function () {
-                            $("#otpModalBody").html("<span style='color:red;'>Kart gönderme işlemi sırasında hata oluştu.</span>");
-                        }
-                    });
-                },
-                error: function () {
-                    $("#otpModalBody").html("<span style='color:red;'>3D başlatılırken hata oluştu.</span>");
-                }
-            });
-        });
-
-    });
-    </script>
+	<script src="~/jsmarket/home/odeme.js"></script>
 }

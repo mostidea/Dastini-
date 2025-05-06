@@ -341,6 +341,79 @@
 								</div>
 							</li>
 
+							<li>
+								<div class="checkout-icon">
+									<lord-icon target=".nav-item" src="https://cdn.lordicon.com/qmcsqnle.json" trigger="loop-on-hover" colors="primary:#0baf9a,secondary:#0baf9a" class="lord-icon">
+									</lord-icon>
+								</div>
+								<div class="checkout-box">
+									<div class="checkout-title">
+										<h4>Ödeme Bilgileri</h4>
+									</div>
+									<div class="accordion-item">
+										<div class="accordion-header" id="flush-headingOne">
+											<div class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne">
+												<div class="custom-form-check form-check mb-0">
+													<label class="form-check-label" for="credit">
+														<input class="form-check-input mt-0" type="radio" name="flexRadioDefault" id="credit">
+														Kredi Kartı Bilgileri
+													</label>
+												</div>
+											</div>
+											<div id="flush-collapseOne" class="accordion-collapse collapse"
+													 data-bs-parent="#accordionFlushExample">
+												<div class="accordion-body">
+													<div class="row g-2">
+														<div class="col-12">
+															<div class="payment-method">
+																<div class="form-floating mb-lg-3 mb-2 theme-form-floating">
+																	<input type="text" class="form-control" id="cardNo" value="5521010140829928" placeholder="Enter Credit & Debit Card Number">
+																	<label for="credit2">
+																		Enter Credit & Debit Card Number
+																	</label>
+																</div>
+															</div>
+														</div>
+
+														<div class="col-xxl-4">
+															<div class="form-floating mb-lg-3 mb-2 theme-form-floating">
+																<input type="text" class="form-control" id="expireDate" value="12/29" placeholder="Enter Expiry Date">
+																<label for="expiry">Expiry Date</label>
+															</div>
+														</div>
+
+														<div class="col-xxl-4">
+															<div class="form-floating mb-lg-3 mb-2 theme-form-floating">
+																<input type="text" class="form-control" id="cvv" value="691" placeholder="Enter CVV Number">
+																<label for="cvv">CVV Number</label>
+															</div>
+														</div>
+
+														<div class="col-xxl-4">
+															<div class="form-floating mb-lg-3 mb-2 theme-form-floating">
+																<input type="password" class="form-control" id="cardHolderName" value="Test Kullanıcısı" placeholder="Enter Password">
+																<label for="password">Password</label>
+															</div>
+														</div>
+
+														<div class="button-group mt-0">
+															<ul>
+																<li>
+																	<button id="btnPay" class="btn btn-animation">
+																		Ödemeyi Tamamla
+																	</button>
+																</li>
+															</ul>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</li>
+
+
 						</ul>
 					</div>
 				</div>
@@ -348,6 +421,35 @@
 		</div>
 	</div>
 </section>
+
+
+<!-- Bootstrap Modal -->
+<div class="modal fade" id="otpModal" tabindex="-1" aria-labelledby="otpModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+	<div class="modal-dialog modal-dialog-centered">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="otpModalLabel">3D Secure İşlemi</h5>
+			</div>
+			<div class="modal-body otp-modal-body" id="otpModalBody" style="text-align: center; font-size: 18px;">
+				İşlem yapılıyor, lütfen bekleyin...
+			</div>
+		</div>
+	</div>
+</div>
+<style type="text/css">
+	body.modal-open {
+		overflow: hidden; /* Modal açıkken sayfa scroll kapanır */
+	}
+
+	.otp-modal-body {
+		min-height: 150px;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+	}
+
+</style>
+
 
 <div id="basket-container"
 		 data-basket-empty="@SharedResource.GetString("basketempty", currentCulture.Name)"
