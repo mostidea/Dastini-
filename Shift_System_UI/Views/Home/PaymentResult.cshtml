@@ -1,0 +1,14 @@
+﻿@{
+    ViewData["Title"] = "Ödeme Sonucu";
+}
+
+@if (ViewBag.Status == "success")
+{
+    <h2>Ödeme Başarılı</h2>
+    <p>Ödemeniz başarıyla tamamlandı. Teşekkür ederiz.</p>
+}
+else
+{
+    <h2>Ödeme Başarısız</h2>
+    <p>Üzgünüz, ödemeniz tamamlanamadı.</p>
+}

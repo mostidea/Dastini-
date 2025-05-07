@@ -17,9 +17,9 @@ namespace Shift_System_UI.Controllers
     {
         private readonly ApplicationDbContext _DbContext;
         private readonly SlugGenerator _SlugGenerator;
-        private readonly IPaymentService _paymentService;
+        private readonly PapelPaymentService _paymentService;
 
-        public HomeController(ApplicationDbContext dbContext, SlugGenerator slugGenerator, IPaymentService paymentService)
+        public HomeController(ApplicationDbContext dbContext, SlugGenerator slugGenerator, PapelPaymentService paymentService)
         {
             _DbContext = dbContext;
             _SlugGenerator = slugGenerator;
@@ -136,26 +136,64 @@ namespace Shift_System_UI.Controllers
 
 
 
-        [HttpPost]
-        public async Task<IActionResult> StartThreeD()
+        [HttpGet]
+        public IActionResult Odeme()
         {
-            var threeDSessionId = await _paymentService.InitThreeDAsync();
-            return Ok(new { ThreeDSessionId = threeDSessionId });
+            return View();
         }
 
         [HttpPost]
-        public async Task<IActionResult> ProcessCard([FromBody] string threeDSessionId)
+        public async Task<IActionResult> StartPayment(string amount)
         {
-            var result = await _paymentService.ProcessCardFormAsync(threeDSessionId);
-            return Content(result, "text/html");
+            var result = await _paymentService.StartThreeDPayment(Convert.ToDecimal(amount) * 100); // Kuruş
+
+            if (result.Code == 0)
+            {
+                var paymentUrl = $"https://pf-payment-external-uat.papel.com.tr/api/Payment/ThreeDSecure/{result.ThreeDSessionId}?amount={amount}&lang=tr";
+                return Json(new { success = true, redirectUrl = paymentUrl });
+            }
+
+            return Json(new { success = false, message = result.Message });
         }
 
+
+        [HttpGet]
         [HttpPost]
-        public async Task<IActionResult> CheckThreeDResult([FromBody] string threeDSessionId)
+        public IActionResult Callback([FromQuery] string orderId, [FromForm] PapelCallbackModel model)
         {
-            var result = await _paymentService.CheckThreeDSessionResultAsync(threeDSessionId);
-            return Content(result, "application/json");
+            // DEBUG MODE: Gelen veriyi gör
+            Console.WriteLine("Callback GELDİ");
+            Console.WriteLine($"OrderId: {orderId}");
+            Console.WriteLine($"Code: {model?.Code}");
+            Console.WriteLine($"BankResponseCode: {model?.BankResponseCode}");
+            Console.WriteLine($"BankResponseMessage: {model?.BankResponseMessage}");
+            Console.WriteLine($"TransactionId: {model?.TransactionId}");
+
+            if (model != null && model.Code == 0 && model.BankResponseCode == "00")
+            {
+                return RedirectToAction("PaymentResult", new { status = "success" });
+            }
+
+            return RedirectToAction("PaymentResult", new { status = "failed" });
         }
 
+
+
+        [HttpGet]
+        public IActionResult PaymentResult(string status)
+        {
+            ViewBag.Status = status;
+            return View();
+        }
+    }
+
+    public class PapelCallbackModel
+    {
+        public string OrderId { get; set; }
+        public string BankResponseCode { get; set; }
+        public string BankResponseMessage { get; set; }
+        public string TransactionId { get; set; }
+        public int Code { get; set; }
+        public string Message { get; set; }
     }
 }
