@@ -23,15 +23,15 @@ $(document).ready(function () {
       isValid = true;
     } else {
       isValid =
-        $('#city').val().trim() !== "" &&
-        $('#district').val().trim() !== "" &&
-        $('#neighbourhood').val().trim() !== "" &&
-        $('#addressLine1').val().trim() !== "" &&
-        $('#postalCode').val().trim() !== "" &&
-        $('#firstName').val().trim() !== "" &&
-        $('#lastName').val().trim() !== "" &&
-        $('#email').val().trim() !== "" &&
-        $('#phone').val().trim() !== "";
+        $('#city').val() !== "" &&
+        $('#district').val() !== "" &&
+        $('#neighbourhood').val() !== "" &&
+        $('#addressLine1').val() !== "" &&
+        $('#postalCode').val() !== "" &&
+        $('#firstName').val() !== "" &&
+        $('#lastName').val() !== "" &&
+        $('#email').val() !== "" &&
+        $('#phone').val() !== "";
     }
 
     $("#btnCheckout").prop("disabled", !isValid);
