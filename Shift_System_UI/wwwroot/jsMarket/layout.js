@@ -16,7 +16,7 @@ $(document).ready(function () {
           let html = "";
           response.data.forEach(product => {
             html += `
-                            <a href="/Products/Detail?productId=${product.id}"> <img width="45" height="45" src="/uploads/productimages/${product.imageUrl}" >
+                            <a href="/Products/Detail?id=${product.slug}"> <img width="45" height="45" src="/uploads/productimages/${product.imageUrl}" >
                                 <span>${product.name}</span> </a>`;
           });
           $("#searchResults").html(html).show();
