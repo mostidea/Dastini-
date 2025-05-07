@@ -735,4 +735,25 @@
   <data name="ticketsmarket" xml:space="preserve">
     <value>Market Talepleri</value>
   </data>
+  <data name="creditcardnumber" xml:space="preserve">
+    <value>Kredi Kartı Numarası</value>
+  </data>
+  <data name="expdate" xml:space="preserve">
+    <value>Son Kullanma Tarihi</value>
+  </data>
+  <data name="cvvnumber" xml:space="preserve">
+    <value>CVV Numarası</value>
+  </data>
+  <data name="cardowner" xml:space="preserve">
+    <value>Kart Sahibi</value>
+  </data>
+  <data name="creditcardinfo" xml:space="preserve">
+    <value>Kredi Kartı Bilgileri</value>
+  </data>
+  <data name="paymentinfo" xml:space="preserve">
+    <value>Ödeme Bilgileri</value>
+  </data>
+  <data name="makepay" xml:space="preserve">
+    <value>Ödeme Yap</value>
+  </data>
 </root>
