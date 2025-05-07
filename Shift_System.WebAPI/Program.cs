@@ -30,7 +30,6 @@ builder.Services.AddCors(options =>
 });
 
 builder.Services.AddTransient<IAuthService, AuthService>();
-builder.Services.AddHttpClient<IPaymentService, PaymentService>();
 
 // Uygulama servislerini ekleyin
 builder.Services.AddApplicationLayer();

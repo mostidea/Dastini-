@@ -5,7 +5,6 @@ using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Shift_System.Application.Extensions;
-using Shift_System.Application.Interfaces;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Persistence.Contexts;
@@ -17,13 +16,11 @@ namespace Shift_System_UI.Controllers
     {
         private readonly ApplicationDbContext _DbContext;
         private readonly SlugGenerator _SlugGenerator;
-        private readonly IPaymentService _paymentService;
 
-        public HomeController(ApplicationDbContext dbContext, SlugGenerator slugGenerator, IPaymentService paymentService)
+        public HomeController(ApplicationDbContext dbContext, SlugGenerator slugGenerator)
         {
             _DbContext = dbContext;
             _SlugGenerator = slugGenerator;
-            _paymentService = paymentService;
         }
 
         [HttpGet]
@@ -128,33 +125,6 @@ namespace Shift_System_UI.Controllers
             await _DbContext.AddAsync(_data);
             await _DbContext.SaveChangesAsync();
             return Json(true);
-        }
-
-
-
-
-
-
-
-        [HttpPost]
-        public async Task<IActionResult> StartThreeD()
-        {
-            var threeDSessionId = await _paymentService.InitThreeDAsync();
-            return Ok(new { ThreeDSessionId = threeDSessionId });
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> ProcessCard([FromBody] string threeDSessionId)
-        {
-            var result = await _paymentService.ProcessCardFormAsync(threeDSessionId);
-            return Content(result, "text/html");
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> CheckThreeDResult([FromBody] string threeDSessionId)
-        {
-            var result = await _paymentService.CheckThreeDSessionResultAsync(threeDSessionId);
-            return Content(result, "application/json");
         }
 
     }

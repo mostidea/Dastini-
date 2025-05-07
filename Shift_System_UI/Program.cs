@@ -6,15 +6,12 @@ using Microsoft.AspNetCore.Mvc.Authorization;
 using Microsoft.Extensions.Options;
 using Shift_System.Application;
 using Shift_System.Application.Extensions;
-using Shift_System.Application.Interfaces;
 using Shift_System.Infrastructure.Services;
 using Shift_System.Persistence.Contexts;
 using Shift_System.Persistence.Extensions;
 using Shift_System_UI.Data;
 
 var builder = WebApplication.CreateBuilder(args);
-
-builder.Services.AddHttpClient<IPaymentService, PaymentService>();
 
 // 🔹 Localization için servisleri ekle
 var supportedCultures = new[]
@@ -41,16 +38,6 @@ builder.Services.AddSignalR();
 
 // IHttpContextAccessor ekleyin
 builder.Services.AddHttpContextAccessor();
-
-// HttpClient servisini ekleyin
-builder.Services.AddHttpClient("ApiClient", client =>
-{
-    client.BaseAddress = new Uri(builder.Configuration["TokenOptions:BaseApiUrl"]);  // API'nin temel adresini buraya yazın
-    client.DefaultRequestHeaders.Add("Accept", "application/json");
-
-    // Örneğin, burada Bearer token'ı da ekleyebilirsiniz, ancak token dinamik olarak değişeceği için
-    // her bir istek öncesinde token'ı eklemek daha doğru olur
-});
 
 builder.Services.AddScoped<ApiService>();
 builder.Services.AddScoped<WebSiteSettingService>();
