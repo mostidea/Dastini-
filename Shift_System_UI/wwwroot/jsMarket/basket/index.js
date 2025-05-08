@@ -183,15 +183,15 @@ $('#paymentForm').on('submit', function (e) {
         type: 'POST',
         data: formData,
         success: function (html) {
-            var win = window.open('', '_blank');
-            win.document.open();
-            win.document.write(html);
-            win.document.close();
-            $btn.prop('disabled', false).text('Ödeme Yap');
+
+            document.open();
+            document.write(html);
+            document.close();
+
         },
         error: function (xhr) {
             alert("Hata oluştu: " + xhr.statusText);
             $btn.prop('disabled', false).text('Ödeme Yap');
         }
     });
-});    
+});
