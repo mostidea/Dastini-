@@ -1,0 +1,16 @@
+﻿@using Shift_System.Application.Interfaces
+@model PaymentResultViewModel
+
+<h2>@(Model.IsSuccess ? "Ödeme Başarılı 🎉" : "Ödeme Başarısız ❌")</h2>
+
+@if (Model.IsSuccess)
+{
+	<p>Order ID: @Model.OrderId</p>
+	<p>Transaction ID: @Model.TransactionId</p>
+}
+else
+{
+	<p>Hata Mesajı: @Model.BankResponseMessage</p>
+}
+
+<p>@Model.Message</p>

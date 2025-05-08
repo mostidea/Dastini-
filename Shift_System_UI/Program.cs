@@ -13,6 +13,7 @@ using Shift_System.Persistence.Extensions;
 using Shift_System_UI.Data;
 
 var builder = WebApplication.CreateBuilder(args);
+
 builder.Services.AddHttpClient<IPaymentService, PapelPaymentService>();
 
 // 🔹 Localization için servisleri ekle

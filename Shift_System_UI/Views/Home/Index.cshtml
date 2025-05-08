@@ -1,67 +1,10 @@
 ﻿@using Microsoft.AspNetCore.Localization
 @using System.Globalization
-@using Shift_System.Application.Interfaces
 
 @{
     var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
-
-@model PaymentFormModel
-
-<form id="paymentForm">
-    <label>Kart Sahibi</label>
-    <input name="CardHolderName" value="Test Kullanıcısı" required />
-
-    <label>Kart Numarası</label>
-    <input name="CardNo" value="5521010140829928" required />
-
-    <label>Son Kullanma Tarihi (AA/YY)</label>
-    <input name="ExpireDate" value="12/29" placeholder="12/29" required />
-
-    <label>CVV</label>
-    <input name="Cvv" value="691" required />
-
-    <label>Tutar (kuruş cinsinden)</label>
-    <input name="Amount" type="number" value="100" required />
-
-    <button type="submit">Ödeme Yap</button>
-</form>
-
-@section Scripts {
-    
-  <script> 
-       $('#paymentForm').on('submit', function (e) {
-              e.preventDefault();
-              var $btn = $(this).find('button[type="submit"]');
-              $btn.prop('disabled', true).text('Yönlendiriliyor...'); // <-- BUTON GÜNCELLENDİ
-
-              var formData = $(this).serialize();
-
-              $.ajax({
-                  url: '/Payment/Pay',
-                  type: 'POST',
-                  data: formData,
-                  success: function (html) {
-                      var win = window.open('', '_blank');
-                      win.document.open();
-                      win.document.write(html);
-                      win.document.close();
-                      $btn.prop('disabled', false).text('Ödeme Yap'); // geri alınabilir istersen
-                  },
-                  error: function (xhr) {
-                      alert("Hata oluştu: " + xhr.statusText);
-                      $btn.prop('disabled', false).text('Ödeme Yap');
-                  }
-              });
-          });    
-  </script>
-}
-
-
-
-
-
 
 <section class="home-section-2 home-section-small section-b-space">
     <div class="container-fluid-lg">
