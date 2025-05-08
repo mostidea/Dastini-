@@ -362,53 +362,51 @@
 											<div id="flush-collapseOne" class="accordion-collapse collapse"
 												 data-bs-parent="#accordionFlushExample">
 												<div class="accordion-body">
-													<form id="paymentForm">
-												<br />
-														<div class="row g-2">
-													
-															<div class="col-xxl-6">
-																<div class="form-floating mb-lg-3 mb-2 theme-form-floating">
-																	<input type="text" class="form-control" name="CardHolderName" value="Test Kullanıcısı" placeholder="Enter Password">
-																	<label for="password">Kart Sahibi</label>
-																</div>
-															</div>
+												 <form id="paymentForm">
+	<br />
+	<div class="row g-2">
 
-															<div class="col-xxl-6">
-																<div class="form-floating mb-lg-3 mb-2 theme-form-floating">
-																	<input type="text" class="form-control" name="CardNo" value="5521010140829928" placeholder="Enter Credit & Debit Card Number">
-																	<label for="password">  Kredi Kartı Numarası </label>
-																</div>
-															</div>
+		<div class="col-xxl-6">
+			<div class="form-floating mb-lg-3 mb-2 theme-form-floating">
+				<input type="text" class="form-control" name="CardHolderName" placeholder="Kart Sahibi" value="Test Kullanıcısı">
+				<label>Kart Sahibi</label>
+			</div>
+		</div>
 
-															<div class="col-xxl-6">
-																<div class="form-floating mb-lg-3 mb-2 theme-form-floating">
-																	<input type="text" class="form-control" name="ExpireDate" value="12/29" placeholder="Enter Expiry Date">
-																	<label for="expiry">Son Kullanma Tarihi</label>
-																</div>
-															</div>
+		<div class="col-xxl-6">
+			<div class="form-floating mb-lg-3 mb-2 theme-form-floating">
+				<input type="text" class="form-control" name="CardNo" id="CardNo" placeholder="Kredi Kartı Numarası" value="5521010140829928">
+				<label>Kredi Kartı Numarası</label>
+			</div>
+		</div>
 
-															<div class="col-xxl-6">
-																<div class="form-floating mb-lg-3 mb-2 theme-form-floating">
-																	<input type="text" class="form-control" name="Cvv" value="691" placeholder="Enter CVV Number">
-																	<label for="cvv">CVV  </label>
-																</div>
-															</div>
-															@* 	<br />
-															<br />
-															<label>Tutar (kuruş cinsinden)</label>
-															<input name="Amount" type="number" value="100" required /> *@
-															<div class="button-group mt-0">
-																<ul>
-																	<li>
-																		<button type="submit" id="btnPay" class="btn btn-animation">
-																			Ödemeyi Tamamla
-																		</button>
-																	</li>
-																</ul>
-															</div>
+		<div class="col-xxl-6">
+			<div class="form-floating mb-lg-3 mb-2 theme-form-floating">
+				<input type="text" class="form-control" name="ExpireDate" id="ExpireDate" placeholder="Son Kullanma Tarihi" value="12 / 29">
+				<label>Son Kullanma Tarihi</label>
+			</div>
+		</div>
 
-														</div>
-													</form>
+		<div class="col-xxl-6">
+			<div class="form-floating mb-lg-3 mb-2 theme-form-floating">
+				<input type="text" class="form-control" name="Cvv" id="Cvv" placeholder="CVV" value="691">
+				<label>CVV</label>
+			</div>
+		</div>
+
+		<div class="button-group mt-0">
+			<ul>
+				<li>
+					<button type="submit" id="btnPay" class="btn btn-animation">
+						Ödemeyi Tamamla
+					</button>
+				</li>
+			</ul>
+		</div>
+
+	</div>
+</form>
+
 												</div>
 											</div>
 										</div>
@@ -430,5 +428,7 @@
 </div>
 
 @section Scripts {
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.inputmask/5.0.8/jquery.inputmask.min.js"></script>
+
 	<script src="~/jsMarket/basket/index.js"></script>
 }

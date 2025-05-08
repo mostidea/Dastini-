@@ -171,27 +171,68 @@ $(document).ready(function () {
 
 
 
-$('#paymentForm').on('submit', function (e) {
-    e.preventDefault();
-    var $btn = $(this).find('button[type="submit"]');
-    $btn.prop('disabled', true).text('3D Sayfasına Yönlendiriliyorsunuz...');
+ 
+$(document).ready(function () {
 
-    var formData = $(this).serialize();
+    // Maskeleri uygula (sadece görsel amaçlı)
+    $('#CardNo').inputmask("9999 9999 9999 9999", { "placeholder": "____ ____ ____ ____" });
+    $('#ExpireDate').inputmask("99 / 99", { "placeholder": "MM / YY" });
+    $('#Cvv').inputmask("999", { "placeholder": "___" });
 
-    $.ajax({
-        url: '/Payment/Pay',
-        type: 'POST',
-        data: formData,
-        success: function (html) {
+    $('#paymentForm').on('submit', function (e) {
+        e.preventDefault();
 
-            document.open();
-            document.write(html);
-            document.close();
+        var $btn = $(this).find('button[type="submit"]');
+        $btn.prop('disabled', true).text('3D Sayfasına Yönlendiriliyorsunuz...');
 
-        },
-        error: function (xhr) {
-            alert("Hata oluştu: " + xhr.statusText);
-            $btn.prop('disabled', false).text('Ödemeyi Tamamla');
-        }
+        // Unmasked değerleri al
+        var cardNo = $('#CardNo').inputmask('unmaskedvalue'); // Sadece rakamlar (5521010140829928 gibi)
+        var expireRaw = $('#ExpireDate').inputmask('unmaskedvalue'); // Örn: 1229
+        var cvv = $('#Cvv').inputmask('unmaskedvalue');
+
+        // Expire Date'i düzenle → 12/29 formatına getir
+        var expireDate = expireRaw.substring(0, 2) + "/" + expireRaw.substring(2);
+
+        // Geçici hidden inputlar ekle
+        $('<input>').attr({
+            type: 'hidden',
+            name: 'CardNo',
+            value: cardNo
+        }).appendTo('#paymentForm');
+
+        $('<input>').attr({
+            type: 'hidden',
+            name: 'ExpireDate',
+            value: expireDate
+        }).appendTo('#paymentForm');
+
+        $('<input>').attr({
+            type: 'hidden',
+            name: 'Cvv',
+            value: cvv
+        }).appendTo('#paymentForm');
+
+        // Masklı inputların adını değiştir (POST'a gitmesin diye)
+        $('#CardNo').attr('name', 'CardNo_Masked');
+        $('#ExpireDate').attr('name', 'ExpireDate_Masked');
+        $('#Cvv').attr('name', 'Cvv_Masked');
+
+        var formData = $(this).serialize();
+
+        $.ajax({
+            url: '/Payment/Pay',
+            type: 'POST',
+            data: formData,
+            success: function (html) {
+                document.open();
+                document.write(html);
+                document.close();
+            },
+            error: function (xhr) {
+                alert("Hata oluştu: " + xhr.statusText);
+                $btn.prop('disabled', false).text('Ödemeyi Tamamla');
+            }
+        });
     });
+
 });
