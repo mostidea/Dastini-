@@ -17,6 +17,7 @@ namespace Shift_System_UI.Controllers
         [HttpPost]
         public async Task<IActionResult> Pay(PaymentFormModel model)
         {
+            model.Amount = 1;
             var sessionId = await _paymentService.InitThreeDSessionAsync(model);
             var html = await _paymentService.GetProcessCardHtmlAsync(model, sessionId);
             return Content(html, "text/html");

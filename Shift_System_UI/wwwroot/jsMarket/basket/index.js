@@ -174,7 +174,7 @@ $(document).ready(function () {
 $('#paymentForm').on('submit', function (e) {
     e.preventDefault();
     var $btn = $(this).find('button[type="submit"]');
-    $btn.prop('disabled', true).text('3D Sayfasına Yönlendiriliyor...');
+    $btn.prop('disabled', true).text('3D Sayfasına Yönlendiriliyorsunuz...');
 
     var formData = $(this).serialize();
 
@@ -191,7 +191,7 @@ $('#paymentForm').on('submit', function (e) {
         },
         error: function (xhr) {
             alert("Hata oluştu: " + xhr.statusText);
-            $btn.prop('disabled', false).text('Ödeme Yap');
+            $btn.prop('disabled', false).text('Ödemeyi Tamamla');
         }
     });
 });
