@@ -1,0 +1,29 @@
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Shift_System.Application.Interfaces;
+
+namespace Shift_System_UI.Controllers
+{
+  [AllowAnonymous]
+  public class PaymentController : Controller
+  {
+    private readonly IPaymentService _paymentService;
+    
+    public PaymentController(IPaymentService paymentService)
+    {
+      _paymentService = paymentService;
+    }
+
+    [HttpGet]
+    public IActionResult Index() => View();
+
+    [HttpPost]
+    public async Task<IActionResult> Pay(PaymentFormModel model)
+    {
+      var sessionId = await _paymentService.InitThreeDSessionAsync(model);
+      var html = await _paymentService.GetProcessCardHtmlAsync(model, sessionId);
+      return Content(html, "text/html");
+    }
+
+  }
+}
