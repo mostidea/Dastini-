@@ -19,8 +19,9 @@ namespace Shift_System_UI.Controllers
 
     [AllowAnonymous]
     [HttpGet]
-    public async Task<IActionResult> Index(Guid? mainCategoryId, Guid? categoryId, Guid? subCategoryId, Guid? campaignId)
+    public async Task<IActionResult> Index(Guid? mainCategoryId, Guid? categoryId, Guid? subCategoryId, Guid? campaignId, Guid? brandId)
     {
+
       ViewBag.CatList = await _DbContext.SubCategories.Where(x => x.Status == true).ToListAsync();
       ViewBag.BrandList = await _DbContext.Brands.Where(x => x.Status == true).ToListAsync();
       ViewBag.SelectedMainCategoryId = mainCategoryId;
@@ -28,6 +29,13 @@ namespace Shift_System_UI.Controllers
       ViewBag.SelectedSubCategoryId = subCategoryId;
       ViewBag.SelectedCampaignId = campaignId;
       var query = _DbContext.Products.Include(p => p.ProductImages).Include(p => p.ProductVariants).AsQueryable();
+
+      if (brandId.HasValue && brandId != Guid.Empty)
+      {
+        ViewBag.SelectedBrandId = brandId;
+        query = query.Where(p => p.BrandId == brandId.Value);
+      }
+
       Guid? campaignSubCategoryId = null;
       if (campaignId.HasValue && campaignId != Guid.Empty)
       {

@@ -52,15 +52,15 @@
 											{
 												var isChecked = ViewBag.SelectedCategoryId != null && ViewBag.SelectedCategoryId == cat.Id;
 												string inputId = $"cat_{cat.Id}";
-												<li>
-													<div class="form-check ps-0 m-0 category-list-box">
-														<input class="checkbox_animated" type="checkbox" name="categoryIds" value="@cat.Id" id="cat_@cat.Id" @(isChecked ? "checked" : "") />
-														<label class="form-check-label" for="@inputId">
-															<span class="name">@cat.Name</span>
-															<span class="number">(15)</span>
-														</label>
-													</div>
-												</li>
+													<li>
+														<div class="form-check ps-0 m-0 category-list-box">
+															<input class="checkbox_animated" type="checkbox" name="categoryIds" value="@cat.Id" id="cat_@cat.Id" @(isChecked ? "checked" : "") />
+															<label class="form-check-label" for="@inputId">
+																<span class="name">@cat.Name</span>
+																<span class="number">(15)</span>
+															</label>
+														</div>
+													</li>
 											}
 										</ul>
 
@@ -81,15 +81,15 @@
 
 											@foreach (var brand in ViewBag.BrandList)
 											{
-												<li>
-													<div class="form-check ps-0 m-0 category-list-box">
-														<input class="checkbox_animated" type="checkbox" value="@brand.Id" id="brand_@brand.Id">
-														<label class="form-check-label" for="veget">
-															<span class="name">@brand.Name</span>
-															<span class="number">(08)</span>
-														</label>
-													</div>
-												</li>
+													<li>
+														<div class="form-check ps-0 m-0 category-list-box">
+															<input class="checkbox_animated" type="checkbox" value="@brand.Id" id="brand_@brand.Id">
+															<label class="form-check-label" for="veget">
+																<span class="name">@brand.Name</span>
+																<span class="number">(08)</span>
+															</label>
+														</div>
+													</li>
 											}
 										</ul>
 									</div>
@@ -163,15 +163,15 @@
 										<ul class="category-list custom-padding">
 											@foreach (var size in Model.SelectMany(p => p.ProductVariants).Select(v => v.Size).Distinct())
 											{
-												<li>
-													<div class="form-check ps-0 m-0 category-list-box">
-														<input class="checkbox_animated" value="@size" type="checkbox" id="size_@size">
-														<label class="form-check-label" for="flexCheckDefault">
-															<span class="name"> @size </span>
-															<span class="number">(06)</span>
-														</label>
-													</div>
-												</li>
+													<li>
+														<div class="form-check ps-0 m-0 category-list-box">
+															<input class="checkbox_animated" value="@size" type="checkbox" id="size_@size">
+															<label class="form-check-label" for="flexCheckDefault">
+																<span class="name"> @size </span>
+																<span class="number">(06)</span>
+															</label>
+														</div>
+													</li>
 											}
 										</ul>
 									</div>
@@ -190,15 +190,15 @@
 										<ul class="category-list custom-padding custom-height">
 											@foreach (var color in Model.SelectMany(p => p.ProductVariants).Select(v => v.Color).Distinct())
 											{
-												<li>
-													<div class="form-check ps-0 m-0 category-list-box">
-														<input value="@color" class="checkbox_animated" type="checkbox" id="color_@color">
-														<label class="form-check-label" for="flexCheckDefault5">
-															<span class="name"> @color </span>
-															<span class="number">(05)</span>
-														</label>
-													</div>
-												</li>
+													<li>
+														<div class="form-check ps-0 m-0 category-list-box">
+															<input value="@color" class="checkbox_animated" type="checkbox" id="color_@color">
+															<label class="form-check-label" for="flexCheckDefault5">
+																<span class="name"> @color </span>
+																<span class="number">(05)</span>
+															</label>
+														</div>
+													</li>
 											}
 										</ul>
 									</div>
@@ -252,13 +252,13 @@
 
 				@if (ViewBag.SearchTerm != null)
 				{
-					<center>
-						<b>
-							<p style="font-size:large">
+						<center>
+							<b>
+								<p style="font-size:large">
 								@ViewBag.SearchTerm / @SharedResource.GetString("productsresults", currentCulture.Name)
-							</p>
-						</b>
-					</center>
+								</p>
+							</b>
+						</center>
 				}
 
 				<div id="productContainer" class="row row-cols-xxl-5 row-cols-xl-4 row-cols-md-3 row-cols-2 g-sm-4 g-3 no-arrow section-b-space">
@@ -288,6 +288,8 @@
 
 </section>
 
+
+
 @section Scripts {
 	<script src="~/fastkarttheme/assets/js/ion.rangeSlider.min.js"></script>
 	<script src="~/fastkarttheme/assets/js/filter-sidebar.js"></script>
@@ -295,41 +297,36 @@
 
 	<script type="text/javascript">
 
-				$(document).on("click", ".add-to-cart-btn", function () {
-				var variantId = $(this).attr("data-variantid");
+		$(document).on("click", ".add-to-cart-btn", function () {
+			var variantId = $(this).attr("data-variantid");
 
-				if (!variantId || variantId === "" || variantId === "undefined") {
-						Swal.fire("Uyarı!", "Bu ürün için varyant bulunamadı!", "warning");
-						return;
+			if (!variantId || variantId === "" || variantId === "undefined") {
+				Swal.fire("Uyarı!", "Bu ürün için varyant bulunamadı!", "warning");
+				return;
+			}
+
+			$.ajax({
+				url: "/Basket/AddToBasket",
+				type: "POST",
+				data: { productVariantId: variantId },
+				success: function (response) {
+					$.notify(
+						{ icon: 'fa ' + (response.success ? 'fa-check' : 'fa-times'), message: response.message },
+						{ type: response.success ? 'success' : 'danger' }
+					);
+					updateBasketCount();
+				},
+				error: function () {
+					Swal.fire("Hata!", "Bir hata oluştu!", "error");
 				}
-
-				$.ajax({
-						url: "/Basket/AddToBasket",
-						type: "POST",
-						data: {
-								productVariantId: variantId
-						},
-						success: function (response) {
-							$.notify(
-												{ icon: 'fa ' + (response.success ? 'fa-check' : 'fa-times'), message: response.message },
-												{ type: response.success ? 'success' : 'danger' }
-										);
-								updateBasketCount();
-						},
-						error: function () {
-								Swal.fire("Hata!", "Bir hata oluştu!", "error");
-						}
-				});
+			});
 		});
-
 
 		function updateSelectedFilters() {
 			$("#selectedvalues").empty();
-
 			$("input[type='checkbox']:checked").each(function () {
 				var label = $(this).closest(".category-list-box").find("label .name").text();
 				var inputId = $(this).attr("id");
-
 				if (label) {
 					$("#selectedvalues").append(`
 						<li>
@@ -343,18 +340,20 @@
 		}
 
 		$(function () {
-
 			var skip = @Model.Count();
 			var take = 20;
 			var selectedCategoryId = '@(ViewBag.SelectedCategoryId ?? "")';
 			var selectedSubCategoryId = '@(ViewBag.SelectedSubCategoryId ?? "")';
+			var selectedBrandId = '@(ViewBag.SelectedBrandId ?? "")';
 
 			if (selectedCategoryId) {
 				$("#cat_" + selectedCategoryId).prop("checked", true);
 			}
-
 			if (selectedSubCategoryId) {
 				$("#subcat_" + selectedSubCategoryId).prop("checked", true);
+			}
+			if (selectedBrandId && selectedBrandId !== "00000000-0000-0000-0000-000000000000") {
+				$("#brand_" + selectedBrandId).prop("checked", true);
 			}
 
 			$("input[id^='size_'], input[id^='color_'], input[id^='cat_'], input[id^='brand_']").on("change", function () {
@@ -368,7 +367,6 @@
 				e.preventDefault();
 				var checkboxId = $(this).data("id");
 				var $checkbox = $("#" + checkboxId);
-
 				if ($checkbox.length) {
 					$checkbox.prop("checked", false).trigger("change");
 				}
@@ -378,36 +376,41 @@
 				loadProducts(false);
 			});
 
-				 function loadProducts(resetFilters) {
-			var sizes = $("input[id^='size_']:checked").map(function () { return $(this).val(); }).get();
-			var colors = $("input[id^='color_']:checked").map(function () { return $(this).val(); }).get();
-			var categories = $("input[id^='cat_']:checked").map(function () { return $(this).val(); }).get();
-			var brands = $("input[id^='brand_']:checked").map(function () { return $(this).val(); }).get();
-			var campaignId = '@(ViewBag.SelectedCampaignId ?? Guid.Empty)';
+			function loadProducts(resetFilters) {
+				var sizes = $("input[id^='size_']:checked").map(function () { return $(this).val(); }).get();
+				var colors = $("input[id^='color_']:checked").map(function () { return $(this).val(); }).get();
+				var categories = $("input[id^='cat_']:checked").map(function () { return $(this).val(); }).get();
+				var brands = $("input[id^='brand_']:checked").map(function () { return $(this).val(); }).get();
+				var campaignId = '@(ViewBag.SelectedCampaignId ?? Guid.Empty)';
 
-			$.ajax({
+				// Marka sayfa URL'sinden geldiyse, filtreye zorla ekle
+				if (brands.length === 0 && selectedBrandId && selectedBrandId !== "00000000-0000-0000-0000-000000000000") {
+					brands.push(selectedBrandId);
+					$("#brand_" + selectedBrandId).prop("checked", true);
+				}
+
+				$.ajax({
 					url: '@Url.Action("FilterProducts", "Products")',
 					type: "GET",
 					traditional: true,
 					data: {
-							sizes: sizes,
-							colors: colors,
-							categoryIds: categories,
-							brandIds: brands,
-							campaignId: campaignId,
-							skip: skip,
-							take: take
+						sizes: sizes,
+						colors: colors,
+						categoryIds: categories,
+						brandIds: brands,
+						campaignId: campaignId,
+						skip: skip,
+						take: take
 					},
 					success: function (response) {
-							$("#productContainer").append(response);
-							skip += take;
+						$("#productContainer").append(response);
+						skip += take;
 					},
 					error: function (xhr, status, error) {
-							console.error(error);
+						console.error(error);
 					}
-			});
-	}
-
+				});
+			}
 
 			$("#btnClearFilters").on("click", function () {
 				$("input[type='checkbox']").prop("checked", false);
