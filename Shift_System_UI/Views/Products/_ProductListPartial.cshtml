@@ -107,7 +107,6 @@
 			white-space: nowrap;
 		}
 
-
 	.variant-line {
 		display: flex;
 		align-items: center;
@@ -133,7 +132,6 @@
 
 @foreach (var item in Model)
 {
-
 	var firstVariant = item.ProductVariants.OrderBy(x => x.Price).FirstOrDefault();
 	var priceProduct = firstVariant?.Price ?? 0;
 	var productImages = item.ProductImages.ToList();
@@ -145,126 +143,126 @@
 	var mainImage = item.ProductImages.FirstOrDefault(x => x.Showcase == true);
 	var hoverImage = item.ProductImages.FirstOrDefault(x => x.Showcase != true && x.ImageUrl != mainImage?.ImageUrl);
 
-		<div>
-			<div class="product-box-3 h-100 wow fadeInUp" data-wow-delay="0.05s">
-				<div class="product-header">
-					<div class="product-image">
-						<a href="/Products/Detail/@item.Slug">
-							<img src="/uploads/productimages/@mainImage?.ImageUrl" />
-						</a>
+	<div>
+		<div class="product-box-3 h-100 wow fadeInUp" data-wow-delay="0.05s">
+			<div class="product-header">
+				<div class="product-image">
+					<a href="/Products/Detail/@item.Slug">
+						<img src="/uploads/productimages/@mainImage?.ImageUrl" />
+					</a>
 
-						<ul class="product-option">
-							<li data-bs-toggle="tooltip" data-bs-placement="top" title="View">
-								<a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#view">
-									<i data-feather="eye"></i>
-								</a>
+					<ul class="product-option">
+						<li data-bs-toggle="tooltip" data-bs-placement="top" title="View">
+							<a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#view">
+								<i data-feather="eye"></i>
+							</a>
+						</li>
+
+						<li data-bs-toggle="tooltip" data-bs-placement="top" title="Compare">
+							<a href="#">
+								<i data-feather="refresh-cw"></i>
+							</a>
+						</li>
+
+						<li data-bs-toggle="tooltip" data-bs-placement="top" title="Wishlist">
+							<a href="#" class="notifi-wishlist">
+								<i data-feather="heart"></i>
+							</a>
+						</li>
+					</ul>
+
+				</div>
+			</div>
+
+			<div class="product-footer">
+				<div class="product-detail">
+
+					<a href=""> <span class="span-name"> @item.Brand?.Name </span>  </a>
+					<a href="/Products/Detail/@item.Slug">
+						<h5 class="name"> @item.Name </h5>
+					</a>
+					<p class="text-content mt-1 mb-2 product-content">
+						Lancashire hard cheese asfdssdskgjk ricotta edam.
+					</p>
+					<div class="product-rating mt-2">
+						<ul class="rating">
+							<li>
+								<i data-feather="star" class="fill"></i>
 							</li>
-
-							<li data-bs-toggle="tooltip" data-bs-placement="top" title="Compare">
-								<a href="#">
-									<i data-feather="refresh-cw"></i>
-								</a>
+							<li>
+								<i data-feather="star" class="fill"></i>
 							</li>
-
-							<li data-bs-toggle="tooltip" data-bs-placement="top" title="Wishlist">
-								<a href="#" class="notifi-wishlist">
-									<i data-feather="heart"></i>
-								</a>
+							<li>
+								<i data-feather="star" class="fill"></i>
+							</li>
+							<li>
+								<i data-feather="star" class="fill"></i>
+							</li>
+							<li>
+								<i data-feather="star" class="fill"></i>
 							</li>
 						</ul>
-
+						<span> (5.0) </span>
 					</div>
-				</div>
 
-				<div class="product-footer">
-					<div class="product-detail">
-
-						<a href=""> <span class="span-name"> @item.Brand?.Name </span>  </a>
-						<a href="/Products/Detail/@item.Slug">
-							<h5 class="name"> @item.Name </h5>
-						</a>
-						<p class="text-content mt-1 mb-2 product-content">
-							Lancashire hard cheese asfdssdskgjk ricotta edam.
-						</p>
-						<div class="product-rating mt-2">
-							<ul class="rating">
-								<li>
-									<i data-feather="star" class="fill"></i>
-								</li>
-								<li>
-									<i data-feather="star" class="fill"></i>
-								</li>
-								<li>
-									<i data-feather="star" class="fill"></i>
-								</li>
-								<li>
-									<i data-feather="star" class="fill"></i>
-								</li>
-								<li>
-									<i data-feather="star" class="fill"></i>
-								</li>
-							</ul>
-							<span> (5.0) </span>
-						</div>
-
-						<div class="variant-line">
-							Renkler:
+					<div class="variant-line">
+						Renkler:
 						@if (colorVariants.Any())
 						{
 							var displayedColors = colorVariants.Take(2).ToList();
 							var remainingColorCount = colorVariants.Count - displayedColors.Count;
 
-									<span class="badge-wrap">
+							<span class="badge-wrap">
 								@foreach (var color in displayedColors)
 								{
-												<span class="badge text-black bg-light">@color</span>
+									<span class="badge text-black bg-light">@color</span>
 								}
 								@if (remainingColorCount > 0)
 								{
-												<span class="badge text-black bg-light">+@remainingColorCount renk</span>
+									<span class="badge text-black bg-light">+@remainingColorCount renk</span>
 								}
-									</span>
+							</span>
 						}
-						</div>
+					</div>
 
-						<div class="variant-line">
-							Bedenler:
+					<div class="variant-line">
+						Bedenler:
 						@if (sizeVariants.Any())
 						{
 							var displayedSizes = sizeVariants.Take(2).ToList();
 							var remainingSizeCount = sizeVariants.Count - displayedSizes.Count;
 
-									<span class="badge-wrap">
+							<span class="badge-wrap">
 								@foreach (var size in displayedSizes)
 								{
-												<span class="badge text-black bg-light">@size</span>
+									<span class="badge text-black bg-light">@size</span>
 								}
 								@if (remainingSizeCount > 0)
 								{
-												<span class="badge text-black bg-light">+@remainingSizeCount beden</span>
+									<span class="badge text-black bg-light">+@remainingSizeCount beden</span>
 								}
-									</span>
+							</span>
 						}
-						</div>
+					</div>
 
-						<h5 class="price">
-							<span class="theme-color"> ₺@priceProduct.ToString("N2") </span> <del>$13.62</del>
-						</h5>
+					<h5 class="price">
+						<span class="theme-color"> ₺@priceProduct.ToString("N2") </span> <del>$13.62</del>
+					</h5>
 
 					@if (firstVariant != null)
 					{
-								<div class="add-to-cart-box">
-									<button id="btnAddToCart_@firstVariant.Id" class="btn btn-sm text-white theme-bg-color ms-3 add-to-cart-btn" data-variantid="@firstVariant.Id">
-										Sepete Ekle
-									</button>
-								</div>
+						<div class="add-to-cart-box">
+							<button id="btnAddToCart_@firstVariant.Id" class="btn btn-sm text-white theme-bg-color ms-3 add-to-cart-btn" data-variantid="@firstVariant.Id">
+								Sepete Ekle
+							</button>
+						</div>
 					}
 
-						<br />
-					</div>
+					<br />
 				</div>
 			</div>
 		</div>
+	</div>
 }
 
 <div class="modal fade theme-modal view-modal" id="view" tabindex="-1">
@@ -284,6 +282,5 @@
 	</div>
 </div>
 
-
-	<script src="~/FastKartTheme/assets/js/feather/feather.min.js"></script>
-	<script src="~/FastKartTheme/assets/js/feather/feather-icon.js"></script>
+<script src="~/FastKartTheme/assets/js/feather/feather.min.js"></script>
+<script src="~/FastKartTheme/assets/js/feather/feather-icon.js"></script>
