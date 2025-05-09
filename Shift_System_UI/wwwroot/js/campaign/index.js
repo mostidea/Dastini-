@@ -40,3 +40,33 @@
         }
     });
 });
+
+
+function confirmDeleteCampaign(button) {
+    const url = button.getAttribute("data-url");
+    Swal.fire({
+        title: "Onay",
+        text: "Bu kampanyayı kalıcı olarak silmek üzeresiniz. Devam etmek istiyor musunuz?",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Evet, Sil",
+        cancelButtonText: "Vazgeç"
+    }).then((result) => {
+        if (result.isConfirmed) {
+            $.ajax({
+                url: url,
+                type: 'GET',
+                success: function (data) {
+                    Swal.fire({
+                        title: data.success ? "Başarılı" : "Hata",
+                        text: data.message,
+                        icon: data.success ? "success" : "error",
+                        confirmButtonText: "Tamam"
+                    }).then(() => {
+                        if (data.success) window.location.reload();
+                    });
+                }
+            });
+        }
+    });
+}

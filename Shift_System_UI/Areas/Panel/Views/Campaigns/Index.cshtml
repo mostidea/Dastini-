@@ -26,7 +26,7 @@
 						@foreach (var item in Model)
 						{
 							<tr>
-								<td><img src="@item.ImageUrl" width="100" /></td>
+								<td><img src="@item.ImageUrl" height="50" width="50" /></td>
 								<td>@item.Name</td>
 								<td>%@item.DiscountRate</td>
 								<td>
@@ -36,8 +36,9 @@
 									}
 								</td>
 								<td>
-									<a href="/Panel/Campaigns/Details/@item.Id" class="btn btn-sm btn-info"> <i class="las la-eye-dropper"></i> Düzenle</a>
-									<a class="btn btn-sm btn-danger"> <i class="las la-times"></i> Sil</a>
+									<a href="#" onclick="confirmDeleteCampaign(this)" data-url="/Panel/Campaigns/Delete/@item.Id" class="btn btn-sm btn-danger">
+										<i class="las la-times"></i> Sil
+									</a>
 								</td>
 							</tr>
 						}
@@ -48,7 +49,6 @@
 		</div>
 	</div>
 </div>
-
 
 <div class="modal fade" id="campaignModal" tabindex="-1" aria-labelledby="campaignModalLabel" aria-hidden="true">
 	<div class="modal-dialog modal-lg modal-dialog-centered">
@@ -121,7 +121,6 @@
 		</div>
 	</div>
 </div>
-
 
 @section Scripts {
 	<script src="~/js/campaign/index.js"></script>
