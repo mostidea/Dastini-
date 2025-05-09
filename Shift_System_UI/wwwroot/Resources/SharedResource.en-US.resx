@@ -735,4 +735,7 @@
   <data name="ticketsmarket" xml:space="preserve">
     <value>Market Tickets</value>
   </data>
+  <data name="discount" xml:space="preserve">
+    <value>Discount</value>
+  </data>
 </root>

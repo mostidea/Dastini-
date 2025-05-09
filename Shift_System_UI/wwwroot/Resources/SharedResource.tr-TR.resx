@@ -756,4 +756,7 @@
   <data name="makepay" xml:space="preserve">
     <value>Ödeme Yap</value>
   </data>
+  <data name="discount" xml:space="preserve">
+    <value>İndirim</value>
+  </data>
 </root>

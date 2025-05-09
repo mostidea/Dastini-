@@ -1,6 +1,5 @@
 ﻿using System.Security.Claims;
 using System.Text;
-using Azure;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
@@ -9,7 +8,6 @@ using Shift_System.Application.Extensions;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Persistence.Contexts;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Shift_System_UI.Controllers
 {
@@ -23,28 +21,6 @@ namespace Shift_System_UI.Controllers
     {
       _DbContext = dbContext;
       _SlugGenerator = slugGenerator;
-    }
-
-    public class CampaignGroupedViewModel
-    {
-      public string Name { get; set; }
-      public string ImageUrl { get; set; }
-      public int DiscountRate { get; set; }
-      public List<string> SubCategoryNames { get; set; }
-    }
-
-    public class BestSellingProductViewModel
-    {
-      public Product Product { get; set; }
-      public int TotalSold { get; set; }
-    }
-
-    public class CampaignAndBestSellerViewModel
-    {
-      public List<CampaignGroupedViewModel> Campaigns { get; set; }
-      public List<BestSellingProductViewModel> BestSellingProducts { get; set; }
-      public List<Brand> Brands { get; set; }
-      public List<Product> RandomProducts { get; set; }
     }
 
     [HttpGet]
@@ -89,12 +65,6 @@ namespace Shift_System_UI.Controllers
       };
       return View(viewModel);
     }
-
-
-
-
-
-
 
     public IActionResult ChangeLanguage(string culture)
     {
@@ -193,7 +163,6 @@ namespace Shift_System_UI.Controllers
       await _DbContext.SaveChangesAsync();
       return Json(true);
     }
-
 
     [HttpGet]
     public IActionResult Deneme()

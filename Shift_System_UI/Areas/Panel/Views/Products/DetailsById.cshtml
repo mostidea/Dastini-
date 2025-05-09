@@ -35,44 +35,45 @@
 		@if (Model != null)
 		{
 
-				<form id="productUpdateForm" method="post" enctype="multipart/form-data" action="/Products/UpdateProduct/">
-					<input type="hidden" name="Id" id="Id" value="@Model.Id" />
+			<form id="productUpdateForm" method="post" enctype="multipart/form-data" action="/Products/UpdateProduct/">
+				<input type="hidden" name="Id" id="Id" value="@Model.Id" />
+
+				<div class="card shadow-lg rounded-4 p-3">
 					<div class="row">
 
 						<div class="col-12">
 							<div class="col-md-12 d-flex align-items-center flex-wrap">
-							@if (Model.ProductImages.Any())
-							{
-								@foreach (var image in Model.ProductImages)
+								@if (Model.ProductImages.Any())
 								{
-												<div class="position-relative d-inline-block" style="margin-right: 15px; margin-bottom: 15px;">
-													<div class="card hover-zoom" style="width: 125px; border: 4px solid @(image.ShowCase == true ? "green" : "#ddd");">
-														<div class="p-1" style="display: flex; flex-direction: column; align-items: center;">
-															<img src="@image.ImageUrl" width="60" height="60" />
-															<div style="display: flex; flex-direction: row; gap: 5px; margin-top: 5px;">
-																<button type="button" class="btn btn-sm btn-outline-danger"
-																				data-url="@Url.Action("DeleteProductImage", "Products", new
-														{
-															ProductImageId = image.Id
-														})"
-																				onclick="deleteImage(this)">
-																	<i class="las la-times"></i>
-																</button>
-																<button type="button" class="btn btn-sm btn-outline-info"
-																				data-url="@Url.Action("SetShowCaseCommand", "Products", new { ProductImageId = image.Id })"
-																				onclick="setShowCaseImage(this)">
-																	<i class="far fa-object-ungroup"></i>
-																</button>
-															</div>
-														</div>
+									@foreach (var image in Model.ProductImages)
+									{
+										<div class="position-relative d-inline-block" style="margin-right: 15px; margin-bottom: 15px;">
+											<div class="card hover-zoom" style="width: 125px; border: 4px solid @(image.ShowCase == true ? "green" : "#ddd");">
+												<div class="p-1" style="display: flex; flex-direction: column; align-items: center;">
+													<img src="@image.ImageUrl" width="60" height="60" />
+													<div style="display: flex; flex-direction: row; gap: 5px; margin-top: 5px;">
+														<button type="button" class="btn btn-sm btn-outline-danger" data-url="@Url.Action("DeleteProductImage", "Products", new
+															{
+																ProductImageId = image.Id
+															})"
+																		onclick="deleteImage(this)">
+															<i class="las la-times"></i>
+														</button>
+														<button type="button" class="btn btn-sm btn-outline-info"
+																		data-url="@Url.Action("SetShowCaseCommand", "Products", new { ProductImageId = image.Id })"
+																		onclick="setShowCaseImage(this)">
+															<i class="far fa-object-ungroup"></i>
+														</button>
 													</div>
 												</div>
+											</div>
+										</div>
+									}
 								}
-							}
-							else
-							{
-										<p> <span class="badge bg-danger">   @SharedResource.GetString("imagenotfound", currentCulture.Name)  </span>  </p>
-							}
+								else
+								{
+									<p> <span class="badge bg-danger">   @SharedResource.GetString("imagenotfound", currentCulture.Name)  </span>  </p>
+								}
 
 							</div>
 
@@ -93,6 +94,13 @@
 								</div>
 							</div>
 
+							<div class="row mb-3">
+								<div class="col-md-3  d-flex align-items-center">  @SharedResource.GetString("discount", currentCulture.Name) </div>
+								<div class="col-md-9">
+									<input type="number" min="0" max="100" class="form-control form-control-sm" value="@Model.Discount" name="discount" />
+								</div>
+							</div>
+
 						</div>
 
 						<div class="col-md-6">
@@ -101,24 +109,24 @@
 								<div class="col-md-3 d-flex align-items-center"> @SharedResource.GetString("subcategory", currentCulture.Name) </div>
 								<div class="col-md-3">
 									<select class="form-select form-select-sm" id="productSubCategory" name="SubCategoryId" required>
-									@foreach (var subCategory in ViewBag.SubCategoryList)
-									{
-												<option value="@subCategory.Id">
-											@subCategory.Name
-												</option>
-									}
+										@foreach (var subCategory in ViewBag.SubCategoryList)
+										{
+											<option value="@subCategory.Id">
+												@subCategory.Name
+											</option>
+										}
 									</select>
 								</div>
 
 								<div class="col-md-3 d-flex align-items-center">   @SharedResource.GetString("brand", currentCulture.Name) </div>
 								<div class="col-md-3">
 									<select class="form-select form-select-sm" id="productBrand" name="BrandId" required>
-									@foreach (var brand in ViewBag.BrandList)
-									{
-												<option value="@brand.Id">
-											@brand.Name
-												</option>
-									}
+										@foreach (var brand in ViewBag.BrandList)
+										{
+											<option value="@brand.Id">
+												@brand.Name
+											</option>
+										}
 									</select>
 								</div>
 
@@ -145,142 +153,143 @@
 						</div>
 
 					</div>
-				</form>
-
-				<hr />
-
-				<!-- Sol Tarafta Varyant Ekleme Formu -->
-				<div class="col-md-12">
-					<div class="card shadow-lg rounded-4 p-3">
-						<h6 class="fw-bold">  @SharedResource.GetString("addvariant", currentCulture.Name)  </h6>
-
-						<div class="row mt-3">
-							<div class="col-md-3 mb-3">
-								<label for="variantSize" class="form-label"> @SharedResource.GetString("size", currentCulture.Name)</label>
-								<input type="text" class="form-control form-control-sm" id="variantSize" placeholder="Beden">
-							</div>
-							<div class="col-md-3 mb-3">
-								<label for="variantColor" class="form-label"> @SharedResource.GetString("color", currentCulture.Name)</label>
-								<input type="text" class="form-control form-control-sm" id="variantColor" placeholder="Renk">
-							</div>
-							<div class="col-md-2 mb-3">
-								<label for="variantStock" class="form-label"> @SharedResource.GetString("stock", currentCulture.Name)</label>
-								<input type="number" min="0" class="form-control form-control-sm" id="variantStock" placeholder="Stok">
-							</div>
-							<div class="col-md-2 mb-3">
-								<label for="variantPrice" class="form-label"> @SharedResource.GetString("price", currentCulture.Name)</label>
-								<input type="number" min="0" class="form-control form-control-sm" id="variantPrice" placeholder="Fiyat" step="0.01">
-							</div>
-							<div class="col-md-2 mb-3 d-flex align-items-end">
-								<button class="btn btn-sm btn-info w-100" onclick="addVariant('@Model.Id')">
-									<i class="las la-plus"></i>  @SharedResource.GetString("add", currentCulture.Name)
-								</button>
-							</div>
-						</div>
-
-					</div>
 				</div>
 
-				<!-- Sağ Tarafta Varyant Listesi -->
-				<div class="col-md-12">
-					<div class="card shadow-lg rounded-4 p-3">
-						<h6 class="fw-bold">  @SharedResource.GetString("availableoptions", currentCulture.Name) </h6>
-						<div class="table-responsive">
-							<table class="table mb-0 table-bordered dataTable" id="datatable_2">
-								<thead class="table-light">
-									<tr>
-										<th> @SharedResource.GetString("qrcode", currentCulture.Name)</th>
-										<th> @SharedResource.GetString("barcode", currentCulture.Name)</th>
-										<th> @SharedResource.GetString("productcode", currentCulture.Name)</th>
-										<th> @SharedResource.GetString("size", currentCulture.Name)</th>
-										<th> @SharedResource.GetString("color", currentCulture.Name)</th>
-										<th> @SharedResource.GetString("status", currentCulture.Name)</th>
-										<th> @SharedResource.GetString("operations", currentCulture.Name)</th>
-										<th> @SharedResource.GetString("stock", currentCulture.Name)</th>
-										<th> @SharedResource.GetString("price", currentCulture.Name)</th>
-										<th> @SharedResource.GetString("save", currentCulture.Name)</th>
-									</tr>
-								</thead>
-								<tbody id="variantTableBody">
+			</form>
+
+			<hr />
+
+			<div class="col-md-12">
+				<div class="card shadow-lg rounded-4 p-3">
+					<h6 class="fw-bold">  @SharedResource.GetString("addvariant", currentCulture.Name)  </h6>
+
+					<div class="row mt-3">
+						<div class="col-md-3 mb-3">
+							<label for="variantSize" class="form-label"> @SharedResource.GetString("size", currentCulture.Name)</label>
+							<input type="text" class="form-control form-control-sm" id="variantSize" placeholder="Beden">
+						</div>
+						<div class="col-md-3 mb-3">
+							<label for="variantColor" class="form-label"> @SharedResource.GetString("color", currentCulture.Name)</label>
+							<input type="text" class="form-control form-control-sm" id="variantColor" placeholder="Renk">
+						</div>
+						<div class="col-md-2 mb-3">
+							<label for="variantStock" class="form-label"> @SharedResource.GetString("stock", currentCulture.Name)</label>
+							<input type="number" min="0" class="form-control form-control-sm" id="variantStock" placeholder="Stok">
+						</div>
+						<div class="col-md-2 mb-3">
+							<label for="variantPrice" class="form-label"> @SharedResource.GetString("price", currentCulture.Name)</label>
+							<input type="number" min="0" class="form-control form-control-sm" id="variantPrice" placeholder="Fiyat" step="0.01">
+						</div>
+						<div class="col-md-2 mb-3 d-flex align-items-end">
+							<button class="btn btn-sm btn-info w-100" onclick="addVariant('@Model.Id')">
+								<i class="las la-plus"></i>  @SharedResource.GetString("add", currentCulture.Name)
+							</button>
+						</div>
+					</div>
+
+				</div>
+			</div>
+
+			<div class="col-md-12">
+				<div class="card shadow-lg rounded-4 p-3">
+					<h6 class="fw-bold">  @SharedResource.GetString("availableoptions", currentCulture.Name) </h6>
+					<div class="table-responsive">
+						<table class="table mb-0 table-bordered dataTable" id="datatable_2">
+							<thead class="table-light">
+								<tr>
+									<th> @SharedResource.GetString("qrcode", currentCulture.Name)</th>
+									<th> @SharedResource.GetString("barcode", currentCulture.Name)</th>
+									<th> @SharedResource.GetString("productcode", currentCulture.Name)</th>
+									<th> @SharedResource.GetString("size", currentCulture.Name)</th>
+									<th> @SharedResource.GetString("color", currentCulture.Name)</th>
+									<th> @SharedResource.GetString("status", currentCulture.Name)</th>
+									<th> @SharedResource.GetString("operations", currentCulture.Name)</th>
+									<th> @SharedResource.GetString("stock", currentCulture.Name)</th>
+									<th> @SharedResource.GetString("price", currentCulture.Name)</th>
+									<th> @SharedResource.GetString("save", currentCulture.Name)</th>
+								</tr>
+							</thead>
+							<tbody id="variantTableBody">
 								@if (Model.ProductVariants.Any())
 								{
 									@foreach (var variant in Model.ProductVariants)
 									{
-													<tr id="variantRow_@variant.Id">
-														<td>
+										<tr id="variantRow_@variant.Id">
+											<td>
 												@if (!string.IsNullOrEmpty(variant.QRCodeImage))
 												{
-																	<button type="button" class="btn btn-link p-0 hover-zoom"
-																					data-bs-toggle="modal" data-bs-target="#qrBarCodeModal"
-																					onclick="showQRandBarcode('@variant.QRCodeImage')">
-																		<div style="width: 25px; height: 25px; background-size: cover; background-image: url('@variant.QRCodeImage');"></div>
-																	</button>
+													<button type="button" class="btn btn-link p-0 hover-zoom"
+																	data-bs-toggle="modal" data-bs-target="#qrBarCodeModal"
+																	onclick="showQRandBarcode('@variant.QRCodeImage')">
+														<div style="width: 25px; height: 25px; background-size: cover; background-image: url('@variant.QRCodeImage');"></div>
+													</button>
 												}
-														</td>
-														<td>
+											</td>
+											<td>
 												@if (!string.IsNullOrEmpty(variant.BarcodeImage))
 												{
-																	<button type="button" class="btn btn-link p-0 hover-zoom"
-																					data-bs-toggle="modal" data-bs-target="#qrBarCodeModal"
-																					onclick="showQRandBarcode('@variant.BarcodeImage')">
-																		<div style="width: 25px; height: 25px; background-size: cover; background-image: url('@variant.BarcodeImage');"></div>
-																	</button>
+													<button type="button" class="btn btn-link p-0 hover-zoom"
+																	data-bs-toggle="modal" data-bs-target="#qrBarCodeModal"
+																	onclick="showQRandBarcode('@variant.BarcodeImage')">
+														<div style="width: 25px; height: 25px; background-size: cover; background-image: url('@variant.BarcodeImage');"></div>
+													</button>
 												}
-														</td>
-														<td>@variant.Code</td>
-														<td>@variant.Size</td>
-														<td>@variant.Color</td>
-														<td>
-															<span style="font-size:smaller" class="badge @(variant.Status != true ? "bg-warning" : "bg-info")">
+											</td>
+											<td>@variant.Code</td>
+											<td>@variant.Size</td>
+											<td>@variant.Color</td>
+											<td>
+												<span style="font-size:smaller" class="badge @(variant.Status != true ? "bg-warning" : "bg-info")">
 													@(variant.Status != true ? @SharedResource.GetString("passive", currentCulture.Name) : @SharedResource.GetString("active", currentCulture.Name))
-															</span>
-														</td>
-														<td>
-															<button class="btn btn-sm @(variant.Status == true ? "btn-danger" : "btn-info")" onclick="deleteVariant('@variant.Id')">
-																<i class="fas @(variant.Status == true ? "fa-times" : "fa-check")"></i>
+												</span>
+											</td>
+											<td>
+												<button class="btn btn-sm @(variant.Status == true ? "btn-danger" : "btn-info")" onclick="deleteVariant('@variant.Id')">
+													<i class="fas @(variant.Status == true ? "fa-times" : "fa-check")"></i>
 													@(variant.Status == true ? "Pasif Yap" : "Aktif Yap")
-															</button>
-														</td>
-														<td>
-															<input type="number" min="0" value="@variant.Stock" class="form-control form-control-sm variant-stock" />
-														</td>
-														<td>
-															<input type="number" min="0" value="@variant.Price" class="form-control form-control-sm variant-price" />
-														</td>
-														<td>
-															<button class="btn btn-sm btn-success" onclick="updateVariant('@variant.Id')">
-																<i class="las la-save"></i>		@SharedResource.GetString("save", currentCulture.Name)
-															</button>
-														</td>
-													</tr>
+												</button>
+											</td>
+											<td>
+												<input type="number" min="0" value="@variant.Stock" class="form-control form-control-sm variant-stock" />
+											</td>
+											<td>
+												<input type="number" min="0" value="@variant.Price" class="form-control form-control-sm variant-price" />
+											</td>
+											<td>
+												<button class="btn btn-sm btn-success" onclick="updateVariant('@variant.Id')">
+													<i class="las la-save"></i>		@SharedResource.GetString("save", currentCulture.Name)
+												</button>
+											</td>
+										</tr>
 									}
 								}
 								else
 								{
-											<tr>
-												<td colspan="7" class="text-center">  @SharedResource.GetString("datanotfound", currentCulture.Name) </td>
-											</tr>
+									<tr>
+										<td colspan="7" class="text-center">  @SharedResource.GetString("datanotfound", currentCulture.Name) </td>
+									</tr>
 								}
-								</tbody>
-							</table>
-						</div>
-
+							</tbody>
+						</table>
 					</div>
+
 				</div>
+			</div>
+
 		}
 		else
 		{
-				<p> <span style="font-size:large;" class="badge bg-danger"> @SharedResource.GetString("datanotfound", currentCulture.Name) </span>  </p>
+			<p> <span style="font-size:large;" class="badge bg-danger"> @SharedResource.GetString("datanotfound", currentCulture.Name) </span>  </p>
 		}
 
 	</div>
 </div>
 
 @section Scripts {
-		<script type="text/javascript">
-			function showQRandBarcode(imageUrl) {
-				document.getElementById("modalQRBarCodeImage").src = imageUrl;
-			}
-		</script>
-		<script src="~/js/products/index.js"> </script>
+	<script type="text/javascript">
+		function showQRandBarcode(imageUrl) {
+			document.getElementById("modalQRBarCodeImage").src = imageUrl;
+		}
+	</script>
+	<script src="~/js/products/index.js"> </script>
 }

@@ -80,7 +80,7 @@
 						<tr>
 							<th>  @SharedResource.GetString("showcase", currentCulture.Name) </th>
 							<th>  @SharedResource.GetString("productname", currentCulture.Name) </th>
-							<th> @SharedResource.GetString("stock", currentCulture.Name) </th> <!-- ✅ Yeni sütun eklendi -->
+							<th> @SharedResource.GetString("stock", currentCulture.Name) </th>
 							<th>@SharedResource.GetString("operations", currentCulture.Name)</th>
 						</tr>
 					</thead>
@@ -89,46 +89,46 @@
 						{
 							@foreach (var product in Model)
 							{
-												<tr>
-													<td>
+								<tr>
+									<td>
 										@if (product.ProductImages.Any())
 										{
 											@foreach (var imageUrl in product.ProductImages.Where(x => x.ShowCase == true))
 											{
-																				<img src="@imageUrl.ImageUrl" width="45" height="45" />
+												<img src="@imageUrl.ImageUrl" width="45" height="45" />
 											}
 										}
 										else
 										{
-																	<span>  @SharedResource.GetString("imagenotfound", currentCulture.Name) </span>
+											<span>  @SharedResource.GetString("imagenotfound", currentCulture.Name) </span>
 										}
-													</td>
-													<td>@product.Name</td>
+									</td>
+									<td>@product.Name</td>
 
-													<td>
+									<td>
 										@{
 											int totalStock = product.ProductVariants.Sum(x => x.Stock ?? 0);
 										}
 
-														<span style="font-size:smaller" class="badge @(totalStock < 15 ? "bg-danger" : totalStock >= 15 &&
+										<span style="font-size:smaller" class="badge @(totalStock < 15 ? "bg-danger" : totalStock >= 15 &&
 totalStock <= 50 ? "bg-warning" :   "bg-success")">
 											@(totalStock < 15 ? "Kritik" : totalStock >= 15 && totalStock <= 50 ? "Normal" : "İyi")
-														</span>
-													</td>
+										</span>
+									</td>
 
-													<td>
-														<a type="button" class="btn btn-info btn-sm" href="/Panel/Products/DetailsById/@product.Id">
-															<i class="las la-edit"></i> @SharedResource.GetString("edit", currentCulture.Name)
-														</a>
-													</td>
-												</tr>
+									<td>
+										<a type="button" class="btn btn-info btn-sm" href="/Panel/Products/DetailsById/@product.Id">
+											<i class="las la-edit"></i> @SharedResource.GetString("edit", currentCulture.Name)
+										</a>
+									</td>
+								</tr>
 							}
 						}
 						else
 						{
-									<tr>
-										<td colspan="9" class="text-center">  @SharedResource.GetString("datanotfound", currentCulture.Name)  </td>
-									</tr>
+							<tr>
+								<td colspan="9" class="text-center">  @SharedResource.GetString("datanotfound", currentCulture.Name)  </td>
+							</tr>
 						}
 					</tbody>
 				</table>
@@ -141,5 +141,5 @@ totalStock <= 50 ? "bg-warning" :   "bg-success")">
 </div>
 
 @section Scripts {
-			<script src="~/js/products/index.js"></script>
+	<script src="~/js/products/index.js"></script>
 }

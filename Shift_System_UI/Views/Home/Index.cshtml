@@ -1,6 +1,6 @@
 ﻿@using Microsoft.AspNetCore.Localization
 @using System.Globalization
-@using static Shift_System_UI.Controllers.HomeController
+@using Shift_System.Domain.Entities.Models
 @model CampaignAndBestSellerViewModel
 
 @{
@@ -21,7 +21,9 @@
 						var image = string.IsNullOrEmpty(campaign.ImageUrl) ? "/fastkarttheme/assets/images/default.png" : campaign.ImageUrl;
 						<div>
 							<div class="offer-banner hover-effect">
-								<img src="@image" class="img-fluid w-100 blur-up lazyload object-fit-cover" style="aspect-ratio: 1/1; object-fit: cover;" alt="@campaign.Name">
+								<a href="/Products/">
+									<img src="@image" class="img-fluid w-100 blur-up lazyload object-fit-cover" style="aspect-ratio: 1/1; object-fit: cover;" alt="@campaign.Name">
+								</a>
 
 								<div class="banner-detail">
 									<h5 class="theme-color">@campaign.Name</h5>
@@ -42,10 +44,8 @@
 	</div>
 </section>
 
-
 <br />
 <br />
-
 
 <section class="category-section-2">
 	<div class="container-fluid-lg">
@@ -77,7 +77,6 @@
 <br />
 <br />
 
-
 <section class="deal-section">
 	<div class="container-fluid-lg">
 		<div class="title">
@@ -95,54 +94,54 @@
 						var oldPrice = price + 10;
 						var firstVariantId = product.ProductVariants?.FirstOrDefault()?.Id;
 
-		<div>
-			<div class="deal-box wow fadeInUp">
-				<a href="#" class="category-image order-sm-2">
-					<img src="/uploads/productimages/@image" class="img-fluid blur-up lazyload" alt="@product.Name">
-				</a>
+						<div>
+							<div class="deal-box wow fadeInUp">
+								<a href="#" class="category-image order-sm-2">
+									<img src="/uploads/productimages/@image" class="img-fluid blur-up lazyload" alt="@product.Name">
+								</a>
 
-				<div class="deal-detail order-sm-1">
-					<button class="buy-box btn theme-bg-color text-white btn-cart add-to-cart-btn"
-									data-variantid="@firstVariantId">
-						<i class="iconly-Buy icli m-0"></i>
-					</button>
+								<div class="deal-detail order-sm-1">
+									<button class="buy-box btn theme-bg-color text-white btn-cart add-to-cart-btn"
+													data-variantid="@firstVariantId">
+										<i class="iconly-Buy icli m-0"></i>
+									</button>
 
-					<div class="hot-deal">
-						<span>@item.TotalSold Adet Satıldı</span>
-					</div>
+									<div class="hot-deal">
+										<span>@item.TotalSold Adet Satıldı</span>
+									</div>
 
-					<ul class="rating">
-						<li><i data-feather="star" class="fill"></i></li>
-						<li><i data-feather="star" class="fill"></i></li>
-						<li><i data-feather="star" class="fill"></i></li>
-						<li><i data-feather="star"></i></li>
-						<li><i data-feather="star"></i></li>
-					</ul>
+									<ul class="rating">
+										<li><i data-feather="star" class="fill"></i></li>
+										<li><i data-feather="star" class="fill"></i></li>
+										<li><i data-feather="star" class="fill"></i></li>
+										<li><i data-feather="star"></i></li>
+										<li><i data-feather="star"></i></li>
+									</ul>
 
-					<a href="#" class="text-title">
-						<h5>@product.Name</h5>
-					</a>
+									<a href="#" class="text-title">
+										<h5>@product.Name</h5>
+									</a>
 
-					<h5 class="price">@price ₺ <span>@oldPrice ₺</span></h5>
+									<h5 class="price">@price ₺ <span>@oldPrice ₺</span></h5>
 
-					<div class="progress custom-progressbar">
-						<div class="progress-bar" style="width: 50%" role="progressbar"></div>
-					</div>
+									<div class="progress custom-progressbar">
+										<div class="progress-bar" style="width: 50%" role="progressbar"></div>
+									</div>
 
-					<h4 class="item">Sold: <span>@item.TotalSold adet</span></h4>
+									<h4 class="item">Sold: <span>@item.TotalSold adet</span></h4>
 
-					<h4 class="offer">Hurry up offer end in</h4>
-					<div class="timer" id="clockdiv-@product.Id" data-hours="1" data-minutes="2" data-seconds="3">
-						<ul>
-							<li><div class="counter"><div class="days"><h6>1</h6></div></div></li>
-							<li><div class="counter"><div class="hours"><h6>12</h6></div></div></li>
-							<li><div class="counter"><div class="minutes"><h6>30</h6></div></div></li>
-							<li><div class="counter"><div class="seconds"><h6>15</h6></div></div></li>
-						</ul>
-					</div>
-				</div>
-			</div>
-		</div>
+									<h4 class="offer">Hurry up offer end in</h4>
+									<div class="timer" id="clockdiv-@product.Id" data-hours="1" data-minutes="2" data-seconds="3">
+										<ul>
+											<li><div class="counter"><div class="days"><h6>1</h6></div></div></li>
+											<li><div class="counter"><div class="hours"><h6>12</h6></div></div></li>
+											<li><div class="counter"><div class="minutes"><h6>30</h6></div></div></li>
+											<li><div class="counter"><div class="seconds"><h6>15</h6></div></div></li>
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
 					}
 
 				</div>
@@ -155,7 +154,6 @@
 <br />
 <br />
 
-
 <section class="product-section">
 	<div class="container-fluid-lg">
 		<div class="title title-flex-2">
@@ -163,12 +161,14 @@
 		</div>
 
 		<div class="row g-8">
+
 			@foreach (var product in Model.RandomProducts)
 			{
 				var image = product.ProductImages?.FirstOrDefault()?.ImageUrl ?? "/fastkarttheme/assets/images/default.png";
-				var price = product.ProductVariants?.Select(v => v.Price).Min() ?? 0;
-				var oldPrice = price + 10;
+				var price = (decimal)(product.ProductVariants?.Select(v => v.Price).Min() ?? 0);
 				var firstVariant = product.ProductVariants?.FirstOrDefault();
+				var hasDiscount = product.Discount != null && product.Discount > 0;
+				var discountedPrice = hasDiscount ? Math.Round(price * (1 - (product.Discount.Value / 100m)), 2) : price;
 
 				<div class="col-xxl-2 col-lg-3 col-md-4 col-6 wow fadeInUp">
 					<div class="product-box-4">
@@ -210,10 +210,22 @@
 								<h5 class="name">@product.Name</h5>
 							</a>
 
-							<h5 class="price theme-color">@price ₺<del>@oldPrice ₺</del></h5>
+							@if (hasDiscount)
+							{
+								<h5 class="price theme-color">
+									@discountedPrice ₺
+									<del>@price ₺</del>
+								</h5>
+							}
+							else
+							{
+								<h5 class="price theme-color">
+									@price ₺
+								</h5>
+							}
 
 							<div class="price-qty">
-							 
+
 								<button class="buy-button buy-button-2 btn btn-cart add-to-cart-btn" data-variantid="@firstVariant?.Id">
 									<i class="iconly-Buy icli text-white m-0"></i>
 								</button>
@@ -229,41 +241,7 @@
 
 <br />
 <br />
- 
-
 
 @section Scripts {
-	<script>
-
-
-														$(document).on("click", ".add-to-cart-btn", function () {
-			var variantId = $(this).attr("data-variantid");
-
-			if (!variantId || variantId === "" || variantId === "undefined") {
-				Swal.fire("Uyarı!", "Bu ürün için varyant bulunamadı!", "warning");
-				return;
-			}
-
-			$.ajax({
-				url: "/Basket/AddToBasket",
-				type: "POST",
-				data: {
-					productVariantId: variantId
-				},
-				success: function (response) {
-					$.notify(
-						{ icon: 'fa ' + (response.success ? 'fa-check' : 'fa-times'), message: response.message },
-						{ type: response.success ? 'success' : 'danger' }
-					);
-					updateBasketCount();
-				},
-				error: function () {
-					Swal.fire("Hata!", "Bir hata oluştu!", "error");
-				}
-			});
-		});
-
-
-	</script>
-
+	<script src="~/jsmarket/home/index.js"></script>
 }
