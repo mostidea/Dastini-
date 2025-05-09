@@ -21,7 +21,7 @@
 						var image = string.IsNullOrEmpty(campaign.ImageUrl) ? "/fastkarttheme/assets/images/default.png" : campaign.ImageUrl;
 						<div>
 							<div class="offer-banner hover-effect">
-								<a href="/Products/">
+								<a href="/Products?campaignId=@campaign.Id">
 									<img src="@image" class="img-fluid w-100 blur-up lazyload object-fit-cover" style="aspect-ratio: 1/1; object-fit: cover;" alt="@campaign.Name">
 								</a>
 
@@ -31,7 +31,7 @@
 								</div>
 
 								<div class="offer-box">
-									<a href="/Products/" class="btn-category btn theme-bg-color text-white">
+									<a href="/Products?campaignId=@campaign.Id" class="btn-category btn theme-bg-color text-white">
 										Hemen Al
 									</a>
 								</div>

@@ -26,43 +26,66 @@ namespace Shift_System_UI.Controllers
     [HttpGet]
     public async Task<IActionResult> Index()
     {
-      var randomProducts = await _DbContext.Products.Include(p => p.ProductImages).Include(p => p.ProductVariants).OrderBy(r => Guid.NewGuid()).Take(12).ToListAsync();
-      var campaignGroups = await _DbContext.Campaigns.Include(c => c.SubCategory).ThenInclude(sc => sc.Category).GroupBy(c => new { c.Name, c.ImageUrl, c.DiscountRate })
-          .Select(g => new
+      // Rastgele ürünler
+      var randomProducts = await _DbContext.Products.Include(p => p.ProductImages).Include(p => p.ProductVariants).OrderBy(r => Guid.NewGuid()).Take(12)
+          .ToListAsync();
+
+      // Kampanyalar (Id'yi de içerecek şekilde gruplama)
+      var campaignEntities = await _DbContext.Campaigns
+          .Include(c => c.SubCategory)
+          .ThenInclude(sc => sc.Category)
+          .ToListAsync();
+
+      var campaignGroups = campaignEntities
+          .GroupBy(c => new { c.Name, c.ImageUrl, c.DiscountRate })
+          .Select(g => new CampaignGroupedViewModel
           {
+
+            Id = g.First().Id, // Her gruptan ilk kampanyanın Id’si
             Name = g.Key.Name,
             ImageUrl = g.Key.ImageUrl,
             DiscountRate = g.Key.DiscountRate,
-            Categories = g.Select(x => x.SubCategory.Name).Distinct().ToList()
-          }).ToListAsync();
+            SubCategoryNames = g.Select(x => x.SubCategory.Name).Distinct().ToList()
+          }).ToList();
 
-      var bestSellingData = await _DbContext.OrderDetailMarkets.GroupBy(odm => odm.ProductId).Select(g => new
-      {
-        ProductId = g.Key,
-        TotalSold = g.Sum(x => x.Quantity)
-      }).OrderByDescending(x => x.TotalSold).Take(10).ToListAsync();
+      // Çok satan ürünleri al
+      var bestSellingData = await _DbContext.OrderDetailMarkets
+          .GroupBy(odm => odm.ProductId)
+          .Select(g => new
+          {
+            ProductId = g.Key,
+            TotalSold = g.Sum(x => x.Quantity)
+          })
+          .OrderByDescending(x => x.TotalSold)
+          .Take(10)
+          .ToListAsync();
+
       var productIds = bestSellingData.Select(x => x.ProductId).ToList();
-      var products = await _DbContext.Products.Where(p => productIds.Contains(p.Id)).Include(p => p.ProductImages).Include(p => p.ProductVariants).ToListAsync();
+
+      var products = await _DbContext.Products
+          .Where(p => productIds.Contains(p.Id))
+          .Include(p => p.ProductImages)
+          .Include(p => p.ProductVariants)
+          .ToListAsync();
+
       var bestSellingProducts = products
-    .Select(p => new BestSellingProductViewModel
-    {
-      Product = p,
-      TotalSold = bestSellingData.First(x => x.ProductId == p.Id).TotalSold
-    }).ToList();
+          .Select(p => new BestSellingProductViewModel
+          {
+            Product = p,
+            TotalSold = bestSellingData.First(x => x.ProductId == p.Id).TotalSold
+          }).ToList();
+
       var brands = await _DbContext.Brands.ToListAsync();
+
+      // ViewModel oluştur
       var viewModel = new CampaignAndBestSellerViewModel
       {
-        Campaigns = campaignGroups.Select(c => new CampaignGroupedViewModel
-        {
-          Name = c.Name,
-          ImageUrl = c.ImageUrl,
-          DiscountRate = c.DiscountRate,
-          SubCategoryNames = c.Categories
-        }).ToList(),
+        Campaigns = campaignGroups,
         BestSellingProducts = bestSellingProducts,
         Brands = brands,
         RandomProducts = randomProducts
       };
+
       return View(viewModel);
     }
 

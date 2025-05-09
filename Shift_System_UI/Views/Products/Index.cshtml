@@ -378,33 +378,36 @@
 				loadProducts(false);
 			});
 
-			function loadProducts(resetFilters) {
-				var sizes = $("input[id^='size_']:checked").map(function () { return $(this).val(); }).get();
-				var colors = $("input[id^='color_']:checked").map(function () { return $(this).val(); }).get();
-				var categories = $("input[id^='cat_']:checked").map(function () { return $(this).val(); }).get();
-				var brands = $("input[id^='brand_']:checked").map(function () { return $(this).val(); }).get();
+				 function loadProducts(resetFilters) {
+			var sizes = $("input[id^='size_']:checked").map(function () { return $(this).val(); }).get();
+			var colors = $("input[id^='color_']:checked").map(function () { return $(this).val(); }).get();
+			var categories = $("input[id^='cat_']:checked").map(function () { return $(this).val(); }).get();
+			var brands = $("input[id^='brand_']:checked").map(function () { return $(this).val(); }).get();
+			var campaignId = '@(ViewBag.SelectedCampaignId ?? Guid.Empty)';
 
-				$.ajax({
+			$.ajax({
 					url: '@Url.Action("FilterProducts", "Products")',
 					type: "GET",
 					traditional: true,
 					data: {
-						sizes: sizes,
-						colors: colors,
-						categoryIds: categories,
-						brandIds: brands,
-						skip: skip,
-						take: take
+							sizes: sizes,
+							colors: colors,
+							categoryIds: categories,
+							brandIds: brands,
+							campaignId: campaignId,
+							skip: skip,
+							take: take
 					},
 					success: function (response) {
-						$("#productContainer").append(response);
-						skip += take;
+							$("#productContainer").append(response);
+							skip += take;
 					},
 					error: function (xhr, status, error) {
-						console.error(error);
+							console.error(error);
 					}
-				});
-			}
+			});
+	}
+
 
 			$("#btnClearFilters").on("click", function () {
 				$("input[type='checkbox']").prop("checked", false);

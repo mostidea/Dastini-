@@ -4,6 +4,7 @@ namespace Shift_System.Domain.Entities.Models
 {
   public class CampaignGroupedViewModel
   {
+    public Guid Id { get; set; }
     public string Name { get; set; }
     public string ImageUrl { get; set; }
     public int DiscountRate { get; set; }
