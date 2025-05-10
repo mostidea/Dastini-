@@ -11,5 +11,12 @@
         public string? ImageUrl { get; set; }
         public decimal Price { get; set; }
         public int Quantity { get; set; }
+        /// <summary>
+        /// 
+        /// </summary>
+        public decimal OriginalPrice { get; set; }
+        public decimal DiscountedPrice { get; set; }
+        public int TotalDiscountRate { get; set; }
+        public decimal DiscountAmount => OriginalPrice - DiscountedPrice;
     }
 }

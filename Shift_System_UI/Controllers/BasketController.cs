@@ -33,21 +33,37 @@ namespace Shift_System_UI.Controllers
         {
             var cityList = await _DbContext.Cities.ToListAsync();
             var districtList = await _DbContext.Districts.ToListAsync();
+
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             var coupons = new List<Coupon>();
             if (!string.IsNullOrEmpty(userId))
             {
                 coupons = await _DbContext.Coupons.Where(a => a.AppUserId == userId).ToListAsync();
             }
-            ViewBag.UserAddresses = await _DbContext.Addresses.Where(a => a.AppUserId == userId).Include(x => x.AppUser)
-                .Include(x => x.City).Include(x => x.District).Include(x => x.Neighbourhood).ToListAsync();
+            ViewBag.UserAddresses = await _DbContext.Addresses.Where(a => a.AppUserId == userId).Include(x => x.AppUser).Include(x => x.City).Include(x => x.District).Include(x => x.Neighbourhood).ToListAsync();
             ViewBag.UserCoupons = coupons;
-
             ViewBag.CityList = cityList;
             ViewBag.DistrictList = districtList;
-
             var _basket = HttpContext.Session.GetObjectFromJson<List<BasketItem>>(BasketMarketSessionKey) ?? new List<BasketItem>();
-            decimal basketTotal = _basket.Sum(item => item.Price * item.Quantity);
+            var campaignList = await _DbContext.Campaigns.ToListAsync();
+            foreach (var item in _basket)
+            {
+                var variant = await _DbContext.ProductVariants.Include(v => v.Product).FirstOrDefaultAsync(v => v.Id == item.ProductVariantId);
+                if (variant != null)
+                {
+                    var product = variant.Product;
+                    var productDiscount = product.Discount ?? 0;
+                    var campaignDiscount = campaignList.FirstOrDefault(c => c.SubCategoryId == product.SubCategoryId)?.DiscountRate ?? 0;
+                    var totalDiscount = productDiscount + campaignDiscount;
+                    var originalPrice = Convert.ToDecimal(variant.Price);
+                    var discountedPrice = originalPrice * (1 - (decimal)totalDiscount / 100);
+                    item.OriginalPrice = originalPrice;
+                    item.DiscountedPrice = Math.Round(discountedPrice, 2);
+                    item.TotalDiscountRate = totalDiscount;
+                    item.Price = item.DiscountedPrice;
+                }
+            }
+            decimal basketTotal = _basket.Sum(item => item.DiscountedPrice * item.Quantity);
             decimal basketTotalWithVAT = basketTotal * 1.20m;
             ViewBag.BasketTotal = basketTotal;
             ViewBag.BasketTotalWithVAT = basketTotalWithVAT;
@@ -57,8 +73,7 @@ namespace Shift_System_UI.Controllers
         [HttpPost]
         public async Task<IActionResult> AddToBasket(Guid productVariantId)
         {
-            var _findVariant = await _UnitOfWork.Repository<ProductVariant>().Entities.Include(x => x.Product)
-              .ThenInclude(x => x.ProductImages).FirstOrDefaultAsync(x => x.Id == productVariantId);
+            var _findVariant = await _UnitOfWork.Repository<ProductVariant>().Entities.Include(x => x.Product).ThenInclude(x => x.ProductImages).FirstOrDefaultAsync(x => x.Id == productVariantId);
             var basket = HttpContext.Session.GetObjectFromJson<List<BasketItem>>(BasketMarketSessionKey) ?? new List<BasketItem>();
             var existingItem = basket.FirstOrDefault(i => i.ProductVariantId == productVariantId);
             if (existingItem != null)
