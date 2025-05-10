@@ -24,9 +24,11 @@ $(document).on("click", ".add-to-cart-btn", function () {
 
 
 
-// Favorilere ekleme butonuna tıklama olayı
+
 $(document).on("click", ".add-to-favourite-btn", function () {
-  var variantId = $(this).data("variantid");
+  var $btn = $(this);
+  var $icon = $btn.find("i");
+  var variantId = $btn.data("variantid");
 
   if (!variantId) {
     Swal.fire({
@@ -38,20 +40,28 @@ $(document).on("click", ".add-to-favourite-btn", function () {
   }
 
   $.ajax({
-    url: "/Products/AddFavourite?ProductVariantId=" + variantId,
+    url: "/Products/AddFavourite", // İSİM DEĞİŞMEDİ
     type: "POST",
+    data: { ProductVariantId: variantId },
     success: function (response) {
       Swal.fire({
         icon: response.success ? "success" : "warning",
         text: response.message
       });
+
+      if (response.success) {
+        if (response.isFavourite) {
+          $icon.removeClass("far").addClass("fas").addClass("active");
+        } else {
+          $icon.removeClass("fas").addClass("far").removeClass("active");
+        }
+      }
     },
     error: function () {
       Swal.fire({
         icon: "error",
         title: "Bağlantı Hatası!",
-        text: "Lütfen tekrar deneyin.",
-        confirmButtonText: "Tamam"
+        text: "Lütfen tekrar deneyin."
       });
     }
   });

@@ -17,7 +17,7 @@
 						<tr>
 							<th>Görsel</th>
 							<th> Kampanya Adı </th>
-							<th>İndirim Oranı </th>
+							<th>İndirim Oranı  (%) </th>
 							<th> Kategorisi </th>
 							<th>İşlemler</th>
 						</tr>
@@ -25,22 +25,27 @@
 					<tbody>
 						@foreach (var item in Model)
 						{
-							<tr>
-								<td><img src="@item.ImageUrl" height="50" width="50" /></td>
-								<td>@item.Name</td>
-								<td>%@item.DiscountRate</td>
-								<td>
+								<tr>
+									<td><img src="@item.ImageUrl" height="50" width="50" /></td>
+									<td> <input type="text" class="form-control form-control-sm" value="@item.Name" />	</td>
+									<td>
+										<input type="number" class="form-control form-control-sm discount-input" value="@item.DiscountRate" min="0" max="100" step="0.01" />
+									</td>
+									<td>
 									@if (item.SubCategory != null)
 									{
 										@item.SubCategory.Name
 									}
-								</td>
-								<td>
-									<a href="#" onclick="confirmDeleteCampaign(this)" data-url="/Panel/Campaigns/Delete/@item.Id" class="btn btn-sm btn-danger">
-										<i class="las la-times"></i> Sil
-									</a>
-								</td>
-							</tr>
+									</td>
+									<td>
+										<button onclick="saveCampaign(this)" data-url="/Panel/Campaigns/Delete/@item.Id" class="btn btn-sm btn-info">
+											<i class="las la-save"></i> Kaydet
+										</button>
+										<button onclick="DeleteCampaign(this)" data-url="/Panel/Campaigns/Delete/@item.Id" class="btn btn-sm btn-danger">
+											<i class="las la-times"></i> Sil
+										</button>
+									</td>
+								</tr>
 						}
 					</tbody>
 				</table>
@@ -95,12 +100,12 @@
 										<tbody>
 											@foreach (var item in ViewBag.SubCategories)
 											{
-												<tr>
-													<td class="text-center">
-														<input type="checkbox" class="subCategoryCheckbox" name="SubCategoryIds[]" value="@item.Id" />
-													</td>
-													<td>@item.Name</td>
-												</tr>
+													<tr>
+														<td class="text-center">
+															<input type="checkbox" class="subCategoryCheckbox" name="SubCategoryIds[]" value="@item.Id" />
+														</td>
+														<td>@item.Name</td>
+													</tr>
 											}
 
 										</tbody>
@@ -123,5 +128,5 @@
 </div>
 
 @section Scripts {
-	<script src="~/js/campaign/index.js"></script>
+		<script src="~/js/campaign/index.js"></script>
 }

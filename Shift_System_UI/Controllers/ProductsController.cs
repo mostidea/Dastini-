@@ -21,6 +21,8 @@ namespace Shift_System_UI.Controllers
     [HttpGet]
     public async Task<IActionResult> Index(Guid? mainCategoryId, Guid? categoryId, Guid? subCategoryId, Guid? campaignId, Guid? brandId)
     {
+      var campaigns = await _DbContext.Campaigns.AsNoTracking().ToListAsync();
+      ViewBag.Campaigns = campaigns;
 
       ViewBag.CatList = await _DbContext.SubCategories.Where(x => x.Status == true).ToListAsync();
       ViewBag.BrandList = await _DbContext.Brands.Where(x => x.Status == true).ToListAsync();
@@ -69,6 +71,9 @@ namespace Shift_System_UI.Controllers
     [HttpGet]
     public async Task<IActionResult> FilterProducts(string[] sizes, string[] colors, Guid[] categoryIds, Guid[] brandIds, Guid? campaignId, int skip = 0, int take = 20)
     {
+      var campaigns = await _DbContext.Campaigns.AsNoTracking().ToListAsync();
+      ViewBag.Campaigns = campaigns;
+
       var query = _DbContext.Products.Include(p => p.Brand).Include(p => p.SubCategory).Include(p => p.ProductImages).Include(p => p.ProductVariants).AsQueryable();
       if (campaignId.HasValue && campaignId != Guid.Empty)
       {
@@ -98,6 +103,8 @@ namespace Shift_System_UI.Controllers
       var filteredProducts = await query.OrderByDescending(p => p.CreatedDate).Skip(skip).Take(take).ToListAsync();
       return PartialView("_ProductListPartial", filteredProducts);
     }
+
+
 
     [AllowAnonymous]
     [HttpGet]
@@ -178,20 +185,28 @@ namespace Shift_System_UI.Controllers
       {
         return Json(new { success = false, message = "Lütfen giriş yapınız!" });
       }
-      var existingFavourite = await _DbContext.Favourites.FirstOrDefaultAsync(f => f.ProductVariantId == ProductVariantId && f.UserId == userId);
-      if (existingFavourite != null)
+
+      var existing = await _DbContext.Favourites
+          .FirstOrDefaultAsync(f => f.ProductVariantId == ProductVariantId && f.UserId == userId);
+
+      if (existing != null)
       {
-        return Json(new { success = false, message = "Bu ürün zaten favorilere eklenmiş!" });
+        _DbContext.Favourites.Remove(existing);
+        await _DbContext.SaveChangesAsync();
+        return Json(new { success = true, message = "Favorilerden kaldırıldı", isFavourite = false });
       }
-      var favourite = new Favourite()
+
+      await _DbContext.Favourites.AddAsync(new Favourite
       {
         ProductVariantId = ProductVariantId,
         UserId = userId
-      };
-      await _DbContext.Favourites.AddAsync(favourite);
+      });
+
       await _DbContext.SaveChangesAsync();
-      return Json(new { success = true, message = "Ürün favorilere eklendi!" });
+      return Json(new { success = true, message = "Ürün favorilere eklendi", isFavourite = true });
     }
+
+
 
     [HttpGet]
     public async Task<IActionResult> DeleteFavourite(Guid id)
@@ -205,6 +220,7 @@ namespace Shift_System_UI.Controllers
       }
       return Redirect("/Products/Favourites/");
     }
+
 
   }
 }

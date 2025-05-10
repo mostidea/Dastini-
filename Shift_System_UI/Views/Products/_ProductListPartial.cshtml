@@ -143,126 +143,149 @@
 	var mainImage = item.ProductImages.FirstOrDefault(x => x.Showcase == true);
 	var hoverImage = item.ProductImages.FirstOrDefault(x => x.Showcase != true && x.ImageUrl != mainImage?.ImageUrl);
 
-	<div>
-		<div class="product-box-3 h-100 wow fadeInUp" data-wow-delay="0.05s">
-			<div class="product-header">
-				<div class="product-image">
-					<a href="/Products/Detail/@item.Slug">
-						<img src="/uploads/productimages/@mainImage?.ImageUrl" />
-					</a>
+	var campaigns = ViewBag.Campaigns as List<Campaign> ?? new();
+	var productDiscount = item.Discount ?? 0;
+	var campaignDiscount = campaigns.FirstOrDefault(c => c.SubCategoryId == item.SubCategoryId)?.DiscountRate ?? 0;
+	var totalDiscountRate = productDiscount + campaignDiscount;
+	var discountedPrice = totalDiscountRate > 0 ? Math.Round(Convert.ToDecimal(priceProduct) * (1 - (totalDiscountRate / 100m)), 2) : Convert.ToDecimal(priceProduct);
 
-					<ul class="product-option">
-						<li data-bs-toggle="tooltip" data-bs-placement="top" title="View">
-							<a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#view">
-								<i data-feather="eye"></i>
-							</a>
-						</li>
 
-						<li data-bs-toggle="tooltip" data-bs-placement="top" title="Compare">
-							<a href="#">
-								<i data-feather="refresh-cw"></i>
-							</a>
-						</li>
+		<div>
+			<div class="product-box-3 h-100 wow fadeInUp" data-wow-delay="0.05s">
+				<div class="product-header">
+				@if (totalDiscountRate > 0)
+						{
+					<span class="badge bg-success text-white position-absolute top-0 start-0 m-2" style="z-index:2;font-size:medium">
+						-%@totalDiscountRate
+					</span> <br />
+						}
+					<div class="product-image">
+						<a href="/Products/Detail/@item.Slug">
+																		<img src="/uploads/productimages/@mainImage?.ImageUrl" />
+						</a>
 
-						<li data-bs-toggle="tooltip" data-bs-placement="top" title="Wishlist">
-							<a href="#" class="notifi-wishlist">
-								<i data-feather="heart"></i>
-							</a>
-						</li>
-					</ul>
-
-				</div>
-			</div>
-
-			<div class="product-footer">
-				<div class="product-detail">
-
-					<a href=""> <span class="span-name"> @item.Brand?.Name </span>  </a>
-					<a href="/Products/Detail/@item.Slug">
-						<h5 class="name"> @item.Name </h5>
-					</a>
-					<p class="text-content mt-1 mb-2 product-content">
-						Lancashire hard cheese asfdssdskgjk ricotta edam.
-					</p>
-					<div class="product-rating mt-2">
-						<ul class="rating">
-							<li>
-								<i data-feather="star" class="fill"></i>
+						<ul class="product-option">
+							<li data-bs-toggle="tooltip" data-bs-placement="top" title="View">
+								<a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#view">
+									<i data-feather="eye"></i>
+								</a>
 							</li>
-							<li>
-								<i data-feather="star" class="fill"></i>
+
+							<li data-bs-toggle="tooltip" data-bs-placement="top" title="Compare">
+								<a href="#">
+									<i data-feather="refresh-cw"></i>
+								</a>
 							</li>
-							<li>
-								<i data-feather="star" class="fill"></i>
-							</li>
-							<li>
-								<i data-feather="star" class="fill"></i>
-							</li>
-							<li>
-								<i data-feather="star" class="fill"></i>
+
+							<li data-bs-toggle="tooltip" data-bs-placement="top" title="Wishlist">
+								<a href="#" class="notifi-wishlist">
+									<i data-feather="heart"></i>
+								</a>
 							</li>
 						</ul>
-						<span> (5.0) </span>
-					</div>
 
-					<div class="variant-line">
-						Renkler:
+					</div>
+				</div>
+
+				<div class="product-footer">
+					<div class="product-detail">
+
+						<a href=""> <span class="span-name"> @item.Brand?.Name </span>  </a>
+						<a href="/Products/Detail/@item.Slug">
+							<h5 class="name"> @item.Name </h5>
+						</a>
+						<p class="text-content mt-1 mb-2 product-content">
+							Lancashire hard cheese asfdssdskgjk ricotta edam.
+						</p>
+						<div class="product-rating mt-2">
+							<ul class="rating">
+								<li>
+									<i data-feather="star" class="fill"></i>
+								</li>
+								<li>
+									<i data-feather="star" class="fill"></i>
+								</li>
+								<li>
+									<i data-feather="star" class="fill"></i>
+								</li>
+								<li>
+									<i data-feather="star" class="fill"></i>
+								</li>
+								<li>
+									<i data-feather="star" class="fill"></i>
+								</li>
+							</ul>
+							<span> (5.0) </span>
+						</div>
+
+						<div class="variant-line">
+							Renkler:
 						@if (colorVariants.Any())
 						{
 							var displayedColors = colorVariants.Take(2).ToList();
 							var remainingColorCount = colorVariants.Count - displayedColors.Count;
 
-							<span class="badge-wrap">
+									<span class="badge-wrap">
 								@foreach (var color in displayedColors)
 								{
-									<span class="badge text-black bg-light">@color</span>
+												<span class="badge text-black bg-light">@color</span>
 								}
 								@if (remainingColorCount > 0)
 								{
-									<span class="badge text-black bg-light">+@remainingColorCount renk</span>
+												<span class="badge text-black bg-light">+@remainingColorCount renk</span>
 								}
-							</span>
+									</span>
 						}
-					</div>
+						</div>
 
-					<div class="variant-line">
-						Bedenler:
+						<div class="variant-line">
+							Bedenler:
 						@if (sizeVariants.Any())
 						{
 							var displayedSizes = sizeVariants.Take(2).ToList();
 							var remainingSizeCount = sizeVariants.Count - displayedSizes.Count;
 
-							<span class="badge-wrap">
+									<span class="badge-wrap">
 								@foreach (var size in displayedSizes)
 								{
-									<span class="badge text-black bg-light">@size</span>
+												<span class="badge text-black bg-light">@size</span>
 								}
 								@if (remainingSizeCount > 0)
 								{
-									<span class="badge text-black bg-light">+@remainingSizeCount beden</span>
+												<span class="badge text-black bg-light">+@remainingSizeCount beden</span>
 								}
-							</span>
+									</span>
 						}
-					</div>
+						</div>
 
+					@if (totalDiscountRate > 0)
+					{
+						 <h5 class="price d-flex align-items-center gap-2 flex-wrap">
+					<span class="theme-color">₺@discountedPrice.ToString("N2")</span>
+					<del class="text-muted">₺@priceProduct.ToString("N2")</del>
+				 				</h5>
+					}
+					else
+					{
 					<h5 class="price">
-						<span class="theme-color"> ₺@priceProduct.ToString("N2") </span> <del>$13.62</del>
+						<span class="theme-color">₺@priceProduct.ToString("N2")</span>
 					</h5>
+					}
 
 					@if (firstVariant != null)
 					{
-						<div class="add-to-cart-box">
-							<button id="btnAddToCart_@firstVariant.Id" class="btn btn-sm text-white theme-bg-color ms-3 add-to-cart-btn" data-variantid="@firstVariant.Id">
-								Sepete Ekle
-							</button>
-						</div>
+								<div class="add-to-cart-box">
+									<button id="btnAddToCart_@firstVariant.Id" class="btn btn-sm text-white theme-bg-color ms-3 add-to-cart-btn" data-variantid="@firstVariant.Id">
+										Sepete Ekle
+									</button>
+								</div>
 					}
 
-					<br />
+						<br />
+					</div>
 				</div>
 			</div>
 		</div>
-	</div>
 }
 
 <div class="modal fade theme-modal view-modal" id="view" tabindex="-1">
