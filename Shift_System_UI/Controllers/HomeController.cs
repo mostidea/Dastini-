@@ -23,7 +23,6 @@ namespace Shift_System_UI.Controllers
       _SlugGenerator = slugGenerator;
     }
 
-
     [HttpGet]
     public async Task<IActionResult> Index()
     {
@@ -58,10 +57,6 @@ namespace Shift_System_UI.Controllers
       var viewModel = new CampaignAndBestSellerViewModel { Campaigns = campaignGroups, BestSellingProducts = bestSellingViewModels, Brands = brands, RandomProducts = finalProducts };
       return View(viewModel);
     }
-
-
-
-
 
     public IActionResult ChangeLanguage(string culture)
     {
