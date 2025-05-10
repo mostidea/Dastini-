@@ -89,6 +89,7 @@ namespace Shift_System_UI.Controllers
                     Size = _findVariant.Size,
                     Code = _findVariant.Code,
                     ProductId = _findVariant.ProductId,
+                    Slug = _findVariant?.Product?.Slug,
                     ProductVariantId = productVariantId,
                     ProductName = _findVariant.Product.Name,
                     Price = (decimal)_findVariant.Price,

@@ -2,6 +2,7 @@
 {
     public class BasketItem
     {
+        public string Slug { get; set; }
         public Guid ProductId { get; set; }
         public Guid? ProductVariantId { get; set; }
         public string? ProductName { get; set; }
