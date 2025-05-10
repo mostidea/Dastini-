@@ -28,15 +28,52 @@
 		<div class="row">
 			<div class="col-12">
 				<div class="breadcrumb-contain">
-				<h2>Kampanyalar</h2>
+					<h2>Yeni Kampanyalar</h2>
 				</div>
 			</div>
 		</div>
 	</div>
 </section>
-<section>
+<!-- Blog Section Start -->
+<section class="blog-section">
 	<div class="container-fluid-lg">
-		 
+
+		<div class="slider-3 arrow-slider">
+			@foreach (var campaign in Model.Campaigns)
+			{
+				var image = string.IsNullOrEmpty(campaign.ImageUrl) ? "/fastkarttheme/assets/images/default.png" : campaign.ImageUrl;
+				<div>
+					<div class="blog-box ratio_50">
+						<div class="blog-box-image">
+							<a href="/Products?campaignId=@campaign.Id">
+								<img src="@image" class="img-fluid bg-img" alt="">
+							</a>
+						</div>
+
+						<div class="blog-detail">
+							<label>Conversion rate optimization</label>
+							<a href="blog-detail.html">
+								<h2> @campaign.Name </h2>
+							</a>
+							<div class="blog-list">
+								<span> campaign.CreatedDate  </span>
+								<span>  @string.Join(", ", campaign.SubCategoryNames)  </span>
+							</div>
+						</div>
+					</div>
+				</div>
+			}
+
+		</div>
+	</div>
+</section>
+<!-- Blog Section End -->
+<br />
+<br />
+
+@* <section>
+	<div class="container-fluid-lg">
+
 		<div class="row">
 			<div class="col-12">
 				<div class="three-slider arrow-slider ratio_65">
@@ -67,25 +104,24 @@
 		</div>
 	</div>
 </section>
+ *@
 
-<br />
-<br />
 
 <section class="breadcrumb-section pt-0">
 	<div class="container-fluid-lg">
 		<div class="row">
 			<div class="col-12">
 				<div class="breadcrumb-contain">
-				 <h2>Çok Satanlar </h2>
+					<h2>Çok Satanlar </h2>
 				</div>
 			</div>
 		</div>
 	</div>
 </section>
- <br />
+<br />
 <section class="deal-section">
 	<div class="container-fluid-lg">
-		 
+
 		<div class="row">
 			<div class="col-12">
 				<div class="three-slider-1 arrow-slider">
@@ -107,18 +143,19 @@
 							<div class="product-box-4">
 								<div class="product-image">
 									<div class="label-flex">
+										@if (totalDiscountRate > 0)
+										{
+											<div class="discount bg-info">
+												<label>- % @totalDiscountRate </label>
+											</div>
+										}
 										<a href="javascript:void(0);" class="btn p-0 wishlist add-to-favourite-btn" data-variantid="@firstVariant?.Id">
 											<i class="@(isFavourite ? "fas" : "far") fa-heart favourite-icon @(isFavourite ? "active" : "")"></i>
 										</a>
 									</div>
 									<br />
 									<div class="product-image position-relative">
-										@if (totalDiscountRate > 0)
-										{
-											<span class="badge bg-success position-absolute top-0 start-0 m-2" style="z-index: 2;font-size:large;">
-												-%@totalDiscountRate
-											</span>
-										}
+
 										<a href="/Products/Detail/@product.Slug">
 											<img src="/uploads/productimages/@image" class="img-fluid" />
 										</a>
@@ -178,7 +215,7 @@
 		<div class="row">
 			<div class="col-12">
 				<div class="breadcrumb-contain">
-				<h2>İlginizi Çekebilecek Ürünler</h2>
+					<h2>İlginizi Çekebilecek Ürünler</h2>
 				</div>
 			</div>
 		</div>
@@ -187,7 +224,7 @@
 
 <section class="product-section">
 	<div class="container-fluid-lg">
-		 
+
 		<div class="row g-8">
 
 			@foreach (var product in Model.RandomProducts)
@@ -205,6 +242,18 @@
 					<div class="product-box-4">
 						<div class="product-image">
 							<div class="label-flex">
+								@if (totalDiscountRate > 0)
+								{
+									<div class="discount bg-info">
+										<label>- % @totalDiscountRate </label>
+									</div>
+								}
+								@* @if (totalDiscountRate > 0)
+								{
+									<span class="badge bg-success position-absolute top-0 start-0 m-2" style="z-index: 2;font-size:large;">
+										-%
+									</span>
+								} *@
 								@{
 									var isFavourite = (ViewBag.UserFavourites as List<Guid>)?.Contains(firstVariant?.Id ?? Guid.Empty) ?? false;
 								}
@@ -215,12 +264,6 @@
 							</div>
 							<br />
 							<div class="product-image position-relative">
-								@if (totalDiscountRate > 0)
-								{
-									<span class="badge bg-success position-absolute top-0 start-0 m-2" style="z-index: 2;font-size:large;">
-										-%@totalDiscountRate
-									</span>
-								}
 
 								<a href="/Products/Detail/@product.Slug">
 									<img src="/uploads/productimages/@image" class="img-fluid" />
@@ -289,7 +332,7 @@
 
 <section class="category-section-2">
 	<div class="container-fluid-lg">
-		 
+
 		<div class="row">
 			<div class="col-12">
 				<div class="category-slider arrow-slider">
@@ -315,6 +358,50 @@
 <br />
 <br />
 
+
+<!-- Newsletter Section Start -->
+<section class="newsletter-section-2 section-b-space">
+	<div class="container-fluid-lg">
+		<div class="row">
+			<div class="col-12">
+				<div class="newsletter-box hover-effect">
+					<img src="~/fastkarttheme/assets/images/background.png" class="img-fluid bg-img" alt="">
+
+					<div class="row">
+						<div class="col-xxl-8 col-xl-7">
+							<div class="newsletter-detail p-center-left text-white">
+								<div>
+									<h2>Subscribe to the newsletter</h2>
+									<h4>
+										Join our subscribers list to get the latest news, updates and special offers
+										delivered directly in your inbox.
+									</h4>
+									<form class="row g-2">
+										<div class="col-sm-10 col-12">
+											<div class="newsletter-form">
+												<input type="email" class="form-control text-white" id="email" placeholder="Enter your email">
+												<button type="submit" class="btn bg-white theme-color btn-md fw-500 submit-button">
+													Subscribe
+												</button>
+											</div>
+										</div>
+									</form>
+								</div>
+							</div>
+						</div>
+
+						<div class="col-xxl-4 col-xl-5 d-xl-block d-none">
+							<div class="shape-box">
+								<img src="~/fastkarttheme/assets/images/basket.png" alt="" class="img-fluid image-1">
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- Newsletter Section End -->
 @section Scripts {
 	<script src="~/jsmarket/home/index.js"></script>
 }
