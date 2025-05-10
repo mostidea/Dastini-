@@ -9,7 +9,6 @@
 @inject UserManager<AppUser> UserManager
 
 @{
-	// Giriş yapan kullanıcının kimlik doğrulamasını kontrol edin
 	var user = await UserManager.GetUserAsync(User); // Kullanıcıyı al
 	string fullname = "";
 	string usermail = "";
@@ -27,27 +26,34 @@
 		isSuperAdmin = roles.Contains("SuperAdmin");
 	}
 }
+<br />
+<br />
+<center>
+	<div class="card shadow-lg rounded-4 col-3">
+		<div class="card-header text-white d-flex justify-content-between align-items-center">
+			<h5 class="card-title mb-0"> <i class="las la-info"></i> Uyarı  </h5>
+		</div>
+		<div class="card-body">
+			<div class="access-denied-container">
+				<h1>404</h1>
+				<p>Üzgünüz! Aradığınız sayfa bulunamadı.</p>
 
+				@if (isSuperAdmin)
+				{
+					<a href="/Panel/Home/" class="btn text-white theme-bg-color ms-3 fire-button">Ana Sayfaya Dön</a>
+				}
+				else if (isAdmin)
+				{
+					<a href="/Panel/Home/" class="btn text-white theme-bg-color ms-3 fire-button">Ana Sayfaya Dön</a>
+				}
+				else
+				{
+					<a href="/" class="btn text-white theme-bg-color ms-3 fire-button">Ana Sayfaya Dön</a>
+				}
 
-<div class="card shadow-lg rounded-4">
-	<div class="card-header text-white d-flex justify-content-between align-items-center">
-		<h5 class="card-title mb-0"> <i class="las la-info"></i> Uyarı  </h5>
-	</div>
-	<div class="card-body">
-		<div class="access-denied-container">
-			<h1>404</h1>
-			<p>Üzgünüz! Aradığınız sayfa bulunamadı.</p>
-
-			@if (isSuperAdmin)
-			{
-				<a href="/Panel/Store/AdminDashboard/" class="btn btn-info">Ana Sayfaya Dön</a>
-			}
-			@if (isAdmin)
-			{
-				<a href="/Panel/Store/Dashboard/" class="btn btn-info">Ana Sayfaya Dön</a>
-			}
-
+			</div>
 		</div>
 	</div>
-</div>
-
+</center>
+<br />
+<br />  

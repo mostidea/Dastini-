@@ -8,6 +8,8 @@
 @using Shift_System_UI.Resources
 
 @{
+	var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+	var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
 	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
 	var user = await UserManager.GetUserAsync(User);
 	string fullname = "";
@@ -58,6 +60,9 @@
 	<!-- Sweet Alert -->
 	<link href="~/rizztheme/assets/libs/sweetalert2/sweetalert2.min.css" rel="stylesheet" type="text/css">
 	<link href="~/rizztheme/assets/libs/animate.css/animate.min.css" rel="stylesheet" type="text/css">
+
+	<link href="~/css/layoutmarket.css" rel="stylesheet" />
+
 </head>
 
 <body>
@@ -124,7 +129,7 @@
 									}
 
 									<button class="btn dropdown-toggle" type="button" id="select-language"
-													data-bs-toggle="dropdown">
+											data-bs-toggle="dropdown">
 										<img src="@flagImage" class="img-fluid blur-up lazyload" alt="">
 										<span>@currentCulture.TwoLetterISOLanguageName.ToUpper()</span>
 									</button>
@@ -134,14 +139,14 @@
 										<li>
 											<a data-culture="tr-TR" class="dropdown-item language-change" href="javascript:void(0)" id="chinese">
 												<img src="~/fastkarttheme/assets/images/turkish.png"
-														 class="img-fluid blur-up lazyload" alt="">
+													 class="img-fluid blur-up lazyload" alt="">
 												<span>@SharedResource.GetString("tr", currentCulture.Name)</span>
 											</a>
 										</li>
 										<li>
 											<a data-culture="en-US" class="dropdown-item language-change" href="javascript:void(0)" id="english">
 												<img src="~/fastkarttheme/assets/images/united-kingdom.png"
-														 class="img-fluid blur-up lazyload" alt="">
+													 class="img-fluid blur-up lazyload" alt="">
 												<span>@SharedResource.GetString("en", currentCulture.Name)</span>
 											</a>
 										</li>
@@ -264,12 +269,12 @@
 											</a>
 										</li>
 
-										<li>
+										@* 	<li>
 											<a href="" class="header-icon">
-												@* <small class="badge-number">2</small> *@
+												<small class="badge-number">2</small>
 												<i class="iconly-Swap icli"></i>
 											</a>
-										</li>
+										</li> *@
 
 										<li class="onhover-dropdown">
 											<a href="/Products/Favourites/" class="header-icon swap-icon">
@@ -346,73 +351,6 @@
 								</div>
 
 								<ul class="category-list">
-									<li class="onhover-category-list">
-										<a href="javascript:void(0)" class="category-name">
-											<img src="https://themes.pixelstrap.com/fastkart/assets/svg/1/vegetable.svg" alt="">
-											<h6>Vegetables & Fruit</h6>
-											<i class="fa-solid fa-angle-right"></i>
-										</a>
-
-										<div class="onhover-category-box">
-											<div class="list-1">
-												<div class="category-title-box">
-													<h5>Organic Vegetables</h5>
-												</div>
-												<ul>
-													<li>
-														<a href="javascript:void(0)">Potato & Tomato</a>
-													</li>
-													<li>
-														<a href="javascript:void(0)">Cucumber & Capsicum</a>
-													</li>
-													<li>
-														<a href="javascript:void(0)">Leafy Vegetables</a>
-													</li>
-													<li>
-														<a href="javascript:void(0)">Root Vegetables</a>
-													</li>
-													<li>
-														<a href="javascript:void(0)">Beans & Okra</a>
-													</li>
-													<li>
-														<a href="javascript:void(0)">Cabbage & Cauliflower</a>
-													</li>
-													<li>
-														<a href="javascript:void(0)">Gourd & Drumstick</a>
-													</li>
-													<li>
-														<a href="javascript:void(0)">Specialty</a>
-													</li>
-												</ul>
-											</div>
-
-											<div class="list-2">
-												<div class="category-title-box">
-													<h5>Fresh Fruit</h5>
-												</div>
-												<ul>
-													<li>
-														<a href="javascript:void(0)">Banana & Papaya</a>
-													</li>
-													<li>
-														<a href="javascript:void(0)">Kiwi, Citrus Fruit</a>
-													</li>
-													<li>
-														<a href="javascript:void(0)">Apples & Pomegranate</a>
-													</li>
-													<li>
-														<a href="javascript:void(0)">Seasonal Fruits</a>
-													</li>
-													<li>
-														<a href="javascript:void(0)">Mangoes</a>
-													</li>
-													<li>
-														<a href="javascript:void(0)">Fruit Baskets</a>
-													</li>
-												</ul>
-											</div>
-										</div>
-									</li>
 								</ul>
 							</div>
 						</div>
@@ -423,27 +361,44 @@
 									<h5> Menu </h5>
 									<button class="btn-close lead" type="button" data-bs-dismiss="offcanvas"></button>
 								</div>
+
 								<div class="offcanvas-body">
-									<ul class="navbar-nav">
-
-										<li class="nav-item dropdown">
-											<a class="nav-link dropdown-toggle" href="/Products/"> Ürünler </a>
+									<ul class="custom-nav">
+										<li class="nav-item">
+											<a class="nav-link @(currentController == "Products" && currentAction == "Index" ? "active" : "")" href="/Products/">
+												<i class="fa-solid fa-box-open"></i> Ürünler
+											</a>
 										</li>
-
-										<li class="nav-item dropdown">
-											<a class="nav-link dropdown-toggle" href="/Home/Privacy/"> @* <i class="iconly-Lock icli"></i> *@  Gizlilik </a>
+										<li class="nav-item">
+											<a class="nav-link @(currentController == "Campaigns" && currentAction == "Index" ? "active" : "")" href="/Campaigns/">
+												<i class="fa-solid fa-tags"></i> Kampanyalar
+											</a>
 										</li>
-
-										<li class="nav-item dropdown">
-											<a class="nav-link dropdown-toggle" href="/Home/About/">  Hakkımızda </a>
+										<li class="nav-item">
+											<a class="nav-link @(currentController == "Home" && currentAction == "Privacy" ? "active" : "")" href="/Home/Privacy/">
+												<i class="fa-solid fa-user-shield"></i> Gizlilik
+											</a>
 										</li>
-
-										<li class="nav-item dropdown">
-											<a class="nav-link dropdown-toggle" href="/Home/Contact/">  İletişim </a>
+										<li class="nav-item">
+											<a class="nav-link @(currentController == "Home" && currentAction == "About" ? "active" : "")" href="/Home/About/">
+												<i class="fa-solid fa-circle-info"></i> Hakkımızda
+											</a>
 										</li>
-
+										<li class="nav-item">
+											<a class="nav-link @(currentController == "Home" && currentAction == "Contact" ? "active" : "")" href="/Home/Contact/">
+												<i class="fa-solid fa-envelope"></i> İletişim
+											</a>
+										</li>
+										<li class="nav-item">
+											<a class="nav-link @(currentController == "Home" && currentAction == "Help" ? "active" : "")" href="/Home/Help/">
+												<i class="fa-solid fa-circle-question"></i> Yardım
+											</a>
+										</li>
 									</ul>
+
 								</div>
+
+
 							</div>
 						</div>
 
@@ -677,7 +632,7 @@
 
 			<div class="sub-footer section-small-space">
 				<div class="reserve">
-					<h6 class="text-content">©2022 Fastkart All rights reserved</h6>
+					<h6 class="text-content">©2025 Dastini Bebe Market - Tüm Hakları Saklıdır! </h6>
 				</div>
 
 				<div class="payment">

@@ -213,7 +213,7 @@
 			</div>
 
 			<nav class="col-custom-">
-				<div class="banner-contain-2 hover-effect">
+				@* 	<div class="banner-contain-2 hover-effect">
 					<img src="~/fastkarttheme/assets/images/shop/1.jpg" class="bg-img rounded-3 blur-up lazyload" alt="">
 					<div class="banner-detail p-center-right position-relative shop-banner ms-auto banner-small">
 						<div>
@@ -221,7 +221,7 @@
 							<h3>Save upto 50%</h3>
 						</div>
 					</div>
-				</div>
+				</div> *@
 				<div class="show-button">
 					<div class="filter-button-group">
 						<div class="filter-button d-inline-block d-lg-none">
@@ -261,7 +261,8 @@
 					</center>
 				}
 
-				<div id="productContainer" class="row row-cols-xxl-5 row-cols-xl-4 row-cols-md-3 row-cols-2 g-sm-4 g-3 no-arrow section-b-space">
+
+				<div class="row g-8" id="productContainer">
 
 					@foreach (var item in Model)
 					{
@@ -269,6 +270,9 @@
 					}
 
 				</div>
+
+				@* 	<div id="productContainer" class="row row-cols-xxl-5 row-cols-xl-4 row-cols-md-3 row-cols-2 g-sm-4 g-3 no-arrow section-b-space">
+				</div> *@
 
 				<br />
 				<br />
@@ -290,12 +294,58 @@
 
 
 
+
+
+
 @section Scripts {
 	<script src="~/fastkarttheme/assets/js/ion.rangeSlider.min.js"></script>
 	<script src="~/fastkarttheme/assets/js/filter-sidebar.js"></script>
 	<script src="~/jsmarket/products/index.js"></script>
 
 	<script type="text/javascript">
+
+				$(document).on("click", ".add-to-favourite-btn", function () {
+		  var $btn = $(this);
+		  var $icon = $btn.find("i");
+		  var variantId = $btn.data("variantid");
+
+		  if (!variantId) {
+			Swal.fire({
+			  icon: "warning",
+			  text: "Varyant bulunamadı!",
+			  confirmButtonText: "Tamam"
+			});
+			return;
+		  }
+
+		  $.ajax({
+			url: "/Products/AddFavourite", // İSİM DEĞİŞMEDİ
+			type: "POST",
+			data: { ProductVariantId: variantId },
+			success: function (response) {
+			  Swal.fire({
+				icon: response.success ? "success" : "warning",
+				text: response.message
+			  });
+
+			  if (response.success) {
+				if (response.isFavourite) {
+				  $icon.removeClass("far").addClass("fas").addClass("active");
+				} else {
+				  $icon.removeClass("fas").addClass("far").removeClass("active");
+				}
+			  }
+			},
+			error: function () {
+			  Swal.fire({
+				icon: "error",
+				title: "Bağlantı Hatası!",
+				text: "Lütfen tekrar deneyin."
+			  });
+			}
+		  });
+		});
+
 
 		$(document).on("click", ".add-to-cart-btn", function () {
 			var variantId = $(this).attr("data-variantid");

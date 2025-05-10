@@ -110,7 +110,7 @@
 							<div class="mb-md-4 mb-3 custom-form">
 								<label for="exampleFormControlInput" class="form-label"> @SharedResource.GetString("name", currentCulture.Name)  </label>
 								<div class="custom-input">
-									<input type="text" class="form-control" id="exampleFormControlInput">
+									<input type="text" class="form-control" id="exampleFormControlInput" placeholder="@SharedResource.GetString("name", currentCulture.Name)" >
 									<i class="fa-solid fa-user"></i>
 								</div>
 							</div>
@@ -120,7 +120,7 @@
 							<div class="mb-md-4 mb-3 custom-form">
 								<label for="exampleFormControlInput1" class="form-label">  @SharedResource.GetString("surname", currentCulture.Name) </label>
 								<div class="custom-input">
-									<input type="text" class="form-control" id="exampleFormControlInput1">
+									<input type="text" class="form-control" id="exampleFormControlInput1" placeholder="@SharedResource.GetString("surname", currentCulture.Name)">
 									<i class="fa-solid fa-user"></i>
 								</div>
 							</div>
@@ -130,7 +130,7 @@
 							<div class="mb-md-4 mb-3 custom-form">
 								<label for="exampleFormControlInput2" class="form-label"> @SharedResource.GetString("email", currentCulture.Name)  </label>
 								<div class="custom-input">
-									<input type="email" class="form-control" required id="exampleFormControlInput2">
+									<input type="email" class="form-control" required id="exampleFormControlInput2" placeholder="@SharedResource.GetString("email", currentCulture.Name)">
 									<i class="fa-solid fa-envelope"></i>
 								</div>
 							</div>
@@ -140,7 +140,7 @@
 							<div class="mb-md-4 mb-3 custom-form">
 								<label for="exampleFormControlInput3" class="form-label">  @SharedResource.GetString("phone", currentCulture.Name) </label>
 								<div class="custom-input">
-									<input type="tel" class="form-control" id="exampleFormControlInput3" maxlength="10" oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);">
+									<input type="tel" class="form-control" id="exampleFormControlInput3" maxlength="10" placeholder="@SharedResource.GetString("phone", currentCulture.Name)" oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);">
 									<i class="fa-solid fa-mobile-screen-button"></i>
 								</div>
 							</div>
@@ -150,7 +150,7 @@
 							<div class="mb-md-4 mb-3 custom-form">
 								<label for="exampleFormControlTextarea" class="form-label"> @SharedResource.GetString("message", currentCulture.Name) </label>
 								<div class="custom-textarea">
-									<textarea class="form-control" id="exampleFormControlTextarea" rows="6"></textarea>
+									<textarea class="form-control" id="exampleFormControlTextarea" placeholder="@SharedResource.GetString("message", currentCulture.Name)" rows="6"></textarea>
 									<i class="fa-solid fa-message"></i>
 								</div>
 							</div>

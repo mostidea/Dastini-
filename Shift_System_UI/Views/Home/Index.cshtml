@@ -23,11 +23,20 @@
 
 </style>
 
+<section class="breadcrumb-section pt-0">
+	<div class="container-fluid-lg">
+		<div class="row">
+			<div class="col-12">
+				<div class="breadcrumb-contain">
+				<h2>Kampanyalar</h2>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
 <section>
 	<div class="container-fluid-lg">
-		<div class="title">
-			<h2>Kampanyalar</h2>
-		</div>
+		 
 		<div class="row">
 			<div class="col-12">
 				<div class="three-slider arrow-slider ratio_65">
@@ -62,84 +71,61 @@
 <br />
 <br />
 
-<section class="category-section-2">
+<section class="breadcrumb-section pt-0">
 	<div class="container-fluid-lg">
-		<div class="title">
-			<h2> Markalar </h2>
-		</div>
 		<div class="row">
 			<div class="col-12">
-				<div class="category-slider arrow-slider">
-					@foreach (var brand in Model.Brands)
-					{
-						<div>
-							<div class="shop-category-box border-0 wow fadeIn">
-								<a href="/Products?brandId=@brand.Id" class="circle-1">
-									<img src="/Uploads/Brands/@brand.LogoUrl" class="img-fluid blur-up lazyload" alt="@brand.Name">
-								</a>
-								<div class="category-name">
-									<h6>@brand.Name</h6>
-								</div>
-							</div>
-						</div>
-					}
+				<div class="breadcrumb-contain">
+				 <h2>Çok Satanlar </h2>
 				</div>
 			</div>
 		</div>
 	</div>
 </section>
-
-<br />
-<br />
-
+ <br />
 <section class="deal-section">
 	<div class="container-fluid-lg">
-		<div class="title">
-			<h2>Çok Satanlar </h2>
-		</div>
+		 
 		<div class="row">
 			<div class="col-12">
 				<div class="three-slider-1 arrow-slider">
-				
-	@foreach (var item in Model.BestSellingProducts)
+
+					@foreach (var item in Model.BestSellingProducts)
 					{
 						var product = item.Product;
 						var image = product.ProductImages?.FirstOrDefault()?.ImageUrl ?? "/fastkarttheme/assets/images/default.png";
-						var variantPrices = product.ProductVariants?.Select(v => v.Price).ToList() ?? new List<float>();
+						var price = (decimal)(product.ProductVariants?.Select(v => v.Price).Min() ?? 0);
 						var campaigns = ViewBag.Campaigns as List<Shift_System.Domain.Entities.Tables.Campaign>;
-						var price = variantPrices.Any() ? (decimal)variantPrices.Min() : 0;
 						var productDiscount = product.Discount ?? 0;
 						var campaignDiscount = campaigns?.FirstOrDefault(c => c.SubCategoryId == product.SubCategoryId)?.DiscountRate ?? 0;
 						var totalDiscountRate = productDiscount + campaignDiscount;
 						var discountedPrice = totalDiscountRate > 0 ? Math.Round(price * (1 - (totalDiscountRate / 100m)), 2) : price;
-						var firstVariantId = product.ProductVariants?.FirstOrDefault()?.Id;
+						var firstVariant = product.ProductVariants?.FirstOrDefault();
+						var isFavourite = (ViewBag.UserFavourites as List<Guid>)?.Contains(firstVariant?.Id ?? Guid.Empty) ?? false;
 
-						<div>
-							<div class="deal-box wow fadeInUp">
-								<a href="/Products/Detail/@product.Slug" class="category-image order-sm-2">
-								<br />
-								<br />
-								<br />
-									<img src="/uploads/productimages/@image" class="img-fluid blur-up lazyload" alt="@product.Name">
-								</a>
+						<div class="col-xxl-3 col-lg-4 col-md-5 col-7 wow fadeInUp">
+							<div class="product-box-4">
+								<div class="product-image">
+									<div class="label-flex">
+										<a href="javascript:void(0);" class="btn p-0 wishlist add-to-favourite-btn" data-variantid="@firstVariant?.Id">
+											<i class="@(isFavourite ? "fas" : "far") fa-heart favourite-icon @(isFavourite ? "active" : "")"></i>
+										</a>
+									</div>
+									<br />
+									<div class="product-image position-relative">
+										@if (totalDiscountRate > 0)
+										{
+											<span class="badge bg-success position-absolute top-0 start-0 m-2" style="z-index: 2;font-size:large;">
+												-%@totalDiscountRate
+											</span>
+										}
+										<a href="/Products/Detail/@product.Slug">
+											<img src="/uploads/productimages/@image" class="img-fluid" />
+										</a>
+									</div>
+								</div>
 
-								<div class="deal-detail order-sm-1">
-									<button class="buy-box btn theme-bg-color text-white btn-cart add-to-cart-btn" data-variantid="@firstVariantId">
-										<i class="iconly-Buy icli m-0"></i>
-									</button>
-							  <br />
-
-									@if (totalDiscountRate > 0)
-									{
-										@* <div class="hot-deal" style="font-size:small">
-											<h5> İndirim : %@totalDiscountRate</h5>
-										</div> *@
-										<span class="badge bg-success position-absolute top-0 start-0 m-2" style="z-index: 2;font-size:large;">
-											-%@totalDiscountRate
-										</span>
-										 
-									}
-
+								<div class="product-detail">
 									<ul class="rating">
 										<li><i data-feather="star" class="fill"></i></li>
 										<li><i data-feather="star" class="fill"></i></li>
@@ -148,27 +134,34 @@
 										<li><i data-feather="star"></i></li>
 									</ul>
 
-									<a href="/Products/Detail/@product.Slug" class="text-title">
-										<h5>@product.Name</h5>
+									<a href="/Products/Detail/@product.Slug">
+										<h5 class="name">@product.Name</h5>
 									</a>
 
 									@if (totalDiscountRate > 0)
 									{
 										<h5 class="price theme-color">
 											@discountedPrice ₺
-											<span class="text-muted ms-1"><del>@price ₺</del></span>
+											<del>@price ₺</del>
 										</h5>
 									}
 									else
 									{
 										<h5 class="price theme-color">@price ₺</h5>
 									}
-									<h5>@item.TotalSold Adet  Satıldı</h5>
 
+									<h6 class="text-muted">@item.TotalSold Adet Satıldı</h6>
+
+									<div class="price-qty">
+										<button class="buy-button buy-button-2 btn btn-cart add-to-cart-btn" data-variantid="@firstVariant?.Id">
+											<i class="iconly-Buy icli text-white m-0"></i>
+										</button>
+									</div>
 								</div>
 							</div>
 						</div>
 					}
+
 
 				</div>
 
@@ -180,12 +173,21 @@
 <br />
 <br />
 
+<section class="breadcrumb-section pt-0">
+	<div class="container-fluid-lg">
+		<div class="row">
+			<div class="col-12">
+				<div class="breadcrumb-contain">
+				<h2>İlginizi Çekebilecek Ürünler</h2>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
 <section class="product-section">
 	<div class="container-fluid-lg">
-		<div class="title title-flex-2">
-			<h2>İlginizi Çekebilecek Ürünler</h2>
-		</div>
-
+		 
 		<div class="row g-8">
 
 			@foreach (var product in Model.RandomProducts)
@@ -264,6 +266,48 @@
 				</div>
 			}
 
+		</div>
+	</div>
+</section>
+
+<br />
+<br />
+
+
+<section class="breadcrumb-section pt-0">
+	<div class="container-fluid-lg">
+		<div class="row">
+			<div class="col-12">
+				<div class="breadcrumb-contain">
+					<h2> Markalar </h2>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+<br />
+
+<section class="category-section-2">
+	<div class="container-fluid-lg">
+		 
+		<div class="row">
+			<div class="col-12">
+				<div class="category-slider arrow-slider">
+					@foreach (var brand in Model.Brands)
+					{
+						<div>
+							<div class="shop-category-box border-0 wow fadeIn">
+								<a href="/Products?brandId=@brand.Id" class="circle-1">
+									<img src="/Uploads/Brands/@brand.LogoUrl" class="img-fluid blur-up lazyload" alt="@brand.Name">
+								</a>
+								<div class="category-name">
+									<h6>@brand.Name</h6>
+								</div>
+							</div>
+						</div>
+					}
+				</div>
+			</div>
 		</div>
 	</div>
 </section>

@@ -1,53 +1,62 @@
-﻿/* 🔥 Üst banner kısmı (Seçili Ürünlerde Ücretsiz Kargo İmkanı) */
-.box-top-header {
-    position: relative;
-    z-index: 1; /* 🔥 Dropdown'ın arkasında kalmasını önler */
+﻿.custom-nav {
+    display: flex;
+    gap: 10px; /* azaltıldı */
+    list-style: none;
+    padding: 10px 20px;
+    background-color: #fff;
+    flex-wrap: wrap;
+    border-radius: 12px;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.3s ease;
 }
 
-/* 🔥 Arama kutusunun olduğu container */
-.header-search {
-    position: relative;
-    z-index: 1000 !important; /* 🔥 Üste çıkmasını sağlıyor */
-}
+    .custom-nav .nav-item {
+        position: relative;
+    }
 
-/* 🔥 Dropdown: Input'un genişliği kadar ve tam altına */
-.search-dropdown {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%; /* 🔥 Input kadar geniş olacak */
-    background: white;
-    border: 1px solid #ddd;
-    max-height: 350px; /* 🔥 Listeyi büyüttük */
-    overflow-y: auto;
-    display: none;
-    z-index: 9999 !important; /* 🔥 Kesin üste çıkar */
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
-    padding: 5px;
-    border-radius: 8px;
-}
-
-    /* 🔥 Dropdown içindeki öğeler */
-    .search-dropdown a {
+    .custom-nav .nav-link {
         display: flex;
         align-items: center;
-        padding: 12px;
-        text-decoration: none;
-        color: black;
+        gap: 8px;
+        padding: 10px 18px;
         font-size: 16px;
-        border-bottom: 1px solid #ddd;
+        font-weight: 500;
+        color: #444;
+        text-decoration: none;
+        border-radius: 8px;
+        background-color: #f7f7f7;
+        transition: all 0.3s ease;
+        transform: scale(1);
     }
 
-    /* 🔥 Ürün resimlerini büyüt ve düzgün hizala */
-    .search-dropdown img {
-        width: 50px;
-        height: 50px;
-        object-fit: cover;
-        margin-right: 10px;
-        border-radius: 5px;
+        .custom-nav .nav-link i {
+            color: #777;
+            transition: color 0.3s ease;
+        }
+
+        .custom-nav .nav-link:hover,
+        .custom-nav .nav-link.active {
+            background-color: #cd78a1;
+            color: #fff;
+            transform: scale(1.04);
+            box-shadow: 0 4px 10px rgba(205, 120, 161, 0.25);
+        }
+
+            .custom-nav .nav-link:hover i,
+            .custom-nav .nav-link.active i {
+                color: #fff;
+            }
+
+@media (max-width: 768px) {
+    .custom-nav {
+        flex-direction: column;
+        gap: 10px;
+        padding: 10px;
     }
 
-    /* 🔥 Üzerine gelince arka plan değişsin */
-    .search-dropdown a:hover {
-        background: #f5f5f5;
-    }
+        .custom-nav .nav-link {
+            padding: 10px 14px;
+            font-size: 17px;
+        }
+}

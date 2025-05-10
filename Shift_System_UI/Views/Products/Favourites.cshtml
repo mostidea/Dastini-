@@ -10,9 +10,6 @@
 	Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-@* href="/Products/DeleteFavourite?id=@item.Id" *@
-@* href="/Products/Detail?productId=@product.Id" *@
-
 <section class="breadcrumb-section pt-0">
 	<div class="container-fluid-lg">
 		<div class="row">
@@ -40,7 +37,7 @@
 						<div class="product-box-3 h-100">
 							<div class="product-header">
 								<div class="product-image">
-									<a href="/Products/Detail?productId=@product.Id">
+									<a href="/Products/Detail?id=@product.Slug">
 										<img src="~/Uploads/ProductImages/@showcaseImage?.ImageUrl" class="img-fluid blur-up lazyload" alt="">
 									</a>
 
@@ -54,7 +51,7 @@
 							<div class="product-footer">
 								<div class="product-detail">
 									<span class="span-name"> @product.SubCategory?.Name </span>
-									<a href="/Products/Detail?productId=@product.Id">
+									<a href="/Products/Detail?id=@product.Slug">
 										<h5 class="name"> @product.Name </h5>
 									</a>
 									<h5 class="price">
