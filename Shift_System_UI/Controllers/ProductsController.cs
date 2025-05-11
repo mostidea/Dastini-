@@ -124,6 +124,13 @@ namespace Shift_System_UI.Controllers
         [HttpGet]
         public async Task<IActionResult> SearchProducts(string searchTerm)
         {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var userFavouriteIds = new List<Guid>();
+            if (!string.IsNullOrEmpty(userId))
+            {
+                userFavouriteIds = await _DbContext.Favourites.Where(f => f.UserId == userId).Select(f => f.ProductVariantId).ToListAsync();
+            }
+            ViewBag.UserFavourites = userFavouriteIds;
             ViewBag.SearchTerm = searchTerm;
             ViewBag.CatList = await _DbContext.SubCategories.Where(x => x.Status == true).ToListAsync();
             ViewBag.BrandList = await _DbContext.Brands.Where(x => x.Status == true).ToListAsync();
