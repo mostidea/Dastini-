@@ -92,6 +92,7 @@
 				<table class="table table-bordered">
 					<thead class="table-light">
 						<tr>
+							<th> MAĞAZA </th>
 							<th>
 								<a style="color:blue" href="@Url.Action("OrdersMarket", new { searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize, page = ViewBag.CurrentPage, sortColumn = "OrderNumber", sortOrder = ViewBag.SortColumn == "OrderNumber" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
 									Sipariş No  @(ViewBag.SortColumn == "OrderNumber" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
@@ -123,6 +124,12 @@
 						@foreach (var item in Model)
 						{
 							<tr>
+								<td>
+									<span style="font-size:smaller" class="badge @(item.Store == null ? "bg-danger" : "bg-secondary")">
+										@(item.Store?.Name ?? "Mağaza Yok")
+									</span>
+								</td>
+
 								<td> <a style="color:blue" href="/Panel/OrdersMarket/Detail/@item.Id"> @item.OrderNumber  </a> </td>
 								<td>₺@item.TotalPrice.ToString("F2")</td>
 								<td>

@@ -37,7 +37,7 @@
 					@if (orderMarket?.AddressId != null && orderMarket?.Address != null)
 					{
 						<p> Ad Soyad : @orderMarket.Address?.AppUser.FullName  </p>
-						<p> Adres :   @orderMarket.Address?.AddressLine1 orderMarket.Address?.Neighbourhood?.Name  </p>
+						<p> Adres :   @orderMarket.Address?.AddressLine1 @orderMarket.Address?.Neighbourhood?.Name  </p>
 						<p>  İlçe :  @orderMarket.Address?.District?.Name </p>
 						<p>  İl :  @orderMarket.Address?.City?.Name </p>
 					}
