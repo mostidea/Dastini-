@@ -58,20 +58,32 @@
 						<p>Ad Soyad : @orderMarket?.Address?.AppUser?.FullName</p>
 						<p>T.C No : 3443656867897687 </p>
 						<p>Mail Adres : @orderMarket?.Address?.AppUser?.Email</p>
+						<hr />
 					}
 					else
 					{
 						<p>Ad Soyad : @orderMarket?.FullName</p>
 						<p>T.C No : 3443656867897687 </p>
 						<p>Mail Adres : @orderMarket?.Email</p>
+						<hr />
 					}
-					<br />
+				 
 					@if (orderMarket?.IsRejected == true)
 					{
 						<p>Red Cevabı: @orderMarket?.RejectedAnswer</p>
 					}
+
+					<div class="d-flex align-items-center gap-2">
+					 Kargo Firması: 
+						<select class="form-select form-select-sm" id="productBrand" name="BrandId" required style="width: 200px;">
+							<option value="1">DHL Kargo</option>
+							<option value="2">Yurt İçi Kargo</option>
+						</select>
+						<button type="button" class="btn btn-success btn-sm">Kargo Qr Oluştur</button>
+					</div>
+					<br />
+
 					<button type="button" class="btn btn-info btn-sm">Fatura Oluştur</button>
-					<button type="button" class="btn btn-success btn-sm">Kargo Qr Oluştur</button>
 
 					@if (isSuperAdmin)
 					{
@@ -80,7 +92,7 @@
 						</button>
 					}
 
-					<button type="button" class="btn btn-danger btn-sm">İptal Et</button>
+					<button type="button" class="btn btn-danger btn-sm">Siparişi İptal Et</button>
 					<br /> <br />
 				</div>
 			</div>
@@ -235,7 +247,7 @@
 									<td>@store.AppUser.FullName</td>
 									<td>
 										<button class="btn btn-sm btn-info assignStoreBtn"
-														data-store-id="@store.Id">
+												data-store-id="@store.Id">
 											<i class="las la-check-circle"></i> Ata
 										</button>
 									</td>

@@ -17,54 +17,53 @@
 
 			@if (Model != null && Model.Any())
 			{
-						<div class="table-responsive">
-							<table class="table table-bordered dataTable" id="datatable_2">
-								<thead>
-									<tr>
-										<th>@SharedResource.GetString("ticketno", currentCulture.Name)</th>
-										<th>@SharedResource.GetString("user", currentCulture.Name)</th>
-										<th>@SharedResource.GetString("subject", currentCulture.Name)</th>
-										<th>@SharedResource.GetString("fullname", currentCulture.Name)</th>
-										<th>@SharedResource.GetString("email", currentCulture.Name)</th>
-										<th>@SharedResource.GetString("phone", currentCulture.Name)</th>
-										<th>@SharedResource.GetString("date", currentCulture.Name)</th>
-										<th>@SharedResource.GetString("status", currentCulture.Name)</th>
-										<th>@SharedResource.GetString("detail", currentCulture.Name)</th>
-									</tr>
-								</thead>
-								<tbody id="ticketTableBody">
+				<div class="table-responsive">
+					<table class="table table-bordered dataTable" id="datatable_2">
+						<thead>
+							<tr>
+								<th>@SharedResource.GetString("ticketno", currentCulture.Name)</th>
+								<th>@SharedResource.GetString("user", currentCulture.Name)</th>
+								<th>@SharedResource.GetString("subject", currentCulture.Name)</th>
+								<th>@SharedResource.GetString("fullname", currentCulture.Name)</th>
+								<th>@SharedResource.GetString("email", currentCulture.Name)</th>
+								<th>@SharedResource.GetString("phone", currentCulture.Name)</th>
+								<th>@SharedResource.GetString("date", currentCulture.Name)</th>
+								<th>@SharedResource.GetString("status", currentCulture.Name)</th>
+								<th>@SharedResource.GetString("detail", currentCulture.Name)</th>
+							</tr>
+						</thead>
+						<tbody id="ticketTableBody">
 							@foreach (var ticket in Model)
 							{
-												<tr>
-													<td>@ticket.Slug</td>
-													<td>@ticket.User.UserName</td>
-													<td>@ticket.Subject</td>
-													<td>@ticket.NameSurname</td>
-													<td>@ticket.EMail</td>
-													<td>@ticket.Phone</td>
-													<td>@ticket.CreatedDate?.ToString("g")</td>
-														<td>
-							<span style="font-size:smaller" class="badge @(ticket.Status == true ? "bg-success" : "bg-warning")">
+								<tr>
+									<td>@ticket.Slug</td>
+									<td>@ticket.User?.UserName</td>
+									<td>@ticket.Subject</td>
+									<td>@ticket.NameSurname</td>
+									<td>@ticket.EMail</td>
+									<td>@ticket.Phone</td>
+									<td>@ticket.CreatedDate?.ToString("g")</td>
+									<td>
+										<span style="font-size:smaller" class="badge @(ticket.Status == true ? "bg-success" : "bg-warning")">
 											@SharedResource.GetString(ticket.Status == true ? "ticketclosed" : "open", currentCulture.Name)
-							</span>
-						</td>
-
-													<td>
-														<a href="javascript:void(0);" class="btn btn-sm btn-info" onclick="openTicketDetail(this)"
-															 data-id="@ticket.Id" data-slug="@ticket.Slug" data-subject="@ticket.Subject" data-name="@ticket.NameSurname" data-email="@ticket.EMail" data-phone="@ticket.Phone"
-															 data-date="@ticket.CreatedDate?.ToString("g")" data-status="@(ticket.Status == true ? "Closed" : "Open")" data-message="@ticket.Message">
-															<i class="las la-edit"></i>
-														</a>
-													</td>
-												</tr>
+										</span>
+									</td>
+									<td>
+										<a href="javascript:void(0);" class="btn btn-sm btn-info" onclick="openTicketDetail(this)"
+										   data-id="@ticket.Id" data-slug="@ticket.Slug" data-subject="@ticket.Subject" data-name="@ticket.NameSurname" data-email="@ticket.EMail" data-phone="@ticket.Phone"
+										   data-date="@ticket.CreatedDate?.ToString("g")" data-status="@(ticket.Status == true ? "Closed" : "Open")" data-message="@ticket.Message" data-description="@ticket.Description">
+											<i class="las la-edit"></i>
+										</a>
+									</td>
+								</tr>
 							}
-								</tbody>
-							</table>
-						</div>
+						</tbody>
+					</table>
+				</div>
 			}
 			else
 			{
-						<span class="badge bg-warning">@SharedResource.GetString("datanotfound", currentCulture.Name)</span>
+				<span class="badge bg-warning">@SharedResource.GetString("datanotfound", currentCulture.Name)</span>
 			}
 		</div>
 	</div>
@@ -78,59 +77,63 @@
 				<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
 			</div>
 
-	 <div class="modal-body" id="ticketDetailBody">
-	<div class="table-responsive mt-2">
-		<table class="table table-bordered">
-			<tr>
-				<th class="table-light" style="width: 20%;">Konu</th>
-				<td id="tdSubject" style="width: 30%"></td>
-				<th class="table-light" style="width: 20%;">Ticket No</th>
-				<td id="tdSlug" style="width: 30%"></td>
-			</tr>
-			<tr>
-				<th class="table-light">Ad Soyad</th>
-				<td id="tdName"></td>
-				<th class="table-light">Email</th>
-				<td id="tdEmail"></td>
-			</tr>
-			<tr>
-				<th class="table-light">Telefon</th>
-				<td id="tdPhone"></td>
-				<th class="table-light">Tarih</th>
-				<td id="tdDate"></td>
-			</tr>
-			<tr>
-				<th class="table-light">Durum</th>
-				<td colspan="3" id="tdStatus"></td>
-			</tr>
-			<tr>
-				<th class="table-light">Mesaj</th>
-				<td colspan="3" id="tdMessage" style="white-space: pre-line;"></td>
-			</tr>
-		</table>
-	</div>
+			<div class="modal-body" id="ticketDetailBody">
+				<div class="table-responsive mt-2">
+					<table class="table table-bordered">
+						<tr>
+							<th class="table-light" style="width: 20%;">Konu</th>
+							<td id="tdSubject" style="width: 30%"></td>
+							<th class="table-light" style="width: 20%;">Ticket No</th>
+							<td id="tdSlug" style="width: 30%"></td>
+						</tr>
+						<tr>
+							<th class="table-light">Ad Soyad</th>
+							<td id="tdName"></td>
+							<th class="table-light">Email</th>
+							<td id="tdEmail"></td>
+						</tr>
+						<tr>
+							<th class="table-light">Telefon</th>
+							<td id="tdPhone"></td>
+							<th class="table-light">Tarih</th>
+							<td id="tdDate"></td>
+						</tr>
+						<tr>
+							<th class="table-light">Durum</th>
+							<td colspan="3" id="tdStatus"></td>
+						</tr>
+						<tr>
+							<th class="table-light">Mesaj</th>
+							<td colspan="3" id="tdMessage" style="white-space: pre-line;"></td>
+						</tr>
+						<tr>
+							<th class="table-light">Yanıt</th>
+							<td colspan="3" id="tdAnswer" style="white-space: pre-line;"></td>
+						</tr>
+					</table>
+				</div>
 
-	<!-- Cevap Alanı -->
-	<div id="replyArea" class="mt-3">
-		<label><strong>Cevabınız:</strong></label>
-		<textarea id="closeNote" rows="4" class="form-control mb-3" placeholder="Cevabınızı yazınız..."></textarea>
-		<div class="d-flex justify-content-end">
-			<button id="submitClose" class="btn btn-info btn-sm w-50">
-				<i class="las la-lock"></i> Talebi Kapat & Mail Gönder
-			</button>
-		</div>
-	</div>
+				<!-- Cevap Alanı -->
+				<div id="replyArea" class="mt-1">
+					<b>  Cevabınız: </b>
+					<textarea id="closeNote" rows="4" class="form-control mb-3" placeholder="Cevabınızı yazınız..."></textarea>
+					<div class="d-flex justify-content-end">
+						<button id="submitClose" class="btn btn-info btn-sm w-50">
+							<i class="las la-lock"></i> Talebi Kapat & Mail Gönder
+						</button>
+					</div>
+				</div>
 
-	<!-- Kapatıldı Uyarısı -->
-	<div id="closedWarning" class="alert alert-danger mt-3 d-none" role="alert">
-		Bu talep zaten kapatılmıştır. Yanıt eklenemez.
-	</div>
-</div>
+				<!-- Kapatıldı Uyarısı -->
+				<div id="closedWarning" class="alert alert-danger mt-3 d-none" role="alert">
+					Bu talep zaten kapatılmıştır. Yanıt eklenemez.
+				</div>
+			</div>
 
 		</div>
 	</div>
 </div>
 
 @section Scripts {
-			<script src="~/js/ticket/market.js"></script>
+	<script src="~/js/ticket/market.js"></script>
 }

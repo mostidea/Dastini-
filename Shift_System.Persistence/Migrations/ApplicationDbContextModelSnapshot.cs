@@ -1117,6 +1117,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<string>("AppUserId")
                         .HasColumnType("nvarchar(450)");
 
+                    b.Property<int?>("CargoCompany")
+                        .HasColumnType("int");
+
                     b.Property<Guid?>("CityId")
                         .HasColumnType("uniqueidentifier");
 
@@ -1176,6 +1179,9 @@ namespace Shift_System.Persistence.Migrations
 
                     b.Property<string>("RejectedAnswer")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool?>("Shipped")
+                        .HasColumnType("bit");
 
                     b.Property<string>("Slug")
                         .HasColumnType("nvarchar(max)");

@@ -28,6 +28,8 @@ namespace Shift_System_UI.Controllers
         {
             var result = await _paymentService.CheckThreeDSessionResultAsync(threeDSessionId);
 
+            //sipariş kaydedilir veya onaylanır
+
             var viewModel = new PaymentResultViewModel
             {
                 IsSuccess = result.Code == 0,
