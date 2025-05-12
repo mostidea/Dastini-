@@ -25,7 +25,7 @@
 <section class="cart-section section-b-space">
 	<div class="container-fluid-lg">
 		<div class="row g-sm-5 g-3">
-			<div class="col-xxl-9">
+			<div class="col-xxl-12">
 				<div class="cart-table">
 					<div class="table-responsive-xl">
 
@@ -42,13 +42,13 @@
 												<tr class="product-box-contain">
 													<td class="product-detail">
 														<div class="product border-0">
-																	<a href="/Products/Detail/@item.Slug" class="product-image">
+															<a href="/Products/Detail/@item.Slug" class="product-image">
 																<img src="@item.ImageUrl" class="img-fluid blur-up lazyload" alt="">
 															</a>
 															<div class="product-detail">
 																<ul>
 																	<li class="name">
-																				<a href="/Products/Detail/@item.Slug" > @item.ProductName </a>
+																		<a href="/Products/Detail/@item.Slug"> @item.ProductName </a>
 																	</li>
 
 																	<li class="text-content">
@@ -61,7 +61,7 @@
 																	<li class="quantity-price-box">
 																		<div class="cart_qty">
 																			<div class="input-group">
-																				<button type="button" class="btn qty-left-minus"																				data-type="minus" data-field="">
+																				<button type="button" class="btn qty-left-minus" data-type="minus" data-field="">
 																					<i class="fa fa-minus ms-0"></i>
 																				</button>
 																				<input class="form-control input-number qty-input" type="text" name="quantity" value="0">
@@ -139,8 +139,11 @@
 					</div>
 				</div>
 			</div>
+			</div>
 
-			<div class="col-xxl-3">
+			<br />
+		<div class="row g-sm-5 g-3">
+			<div class="col-xxl-4 offset-xxl-8">
 				<div class="summery-box p-sticky">
 					<div class="summery-header">
 						<h3> Sipariş Özeti </h3>
@@ -149,7 +152,7 @@
 					<div class="summery-contain">
 						<div class="coupon-cart">
 							<div class="mb-3 coupon-box input-group">
-								<input type="email" class="form-control" id="exampleFormControlInput1" placeholder="Enter Coupon Code Here...">
+								<input type="email" class="form-control" id="exampleFormControlInput1" placeholder="Kupon Kodu">
 								<button class="btn-apply">Uygula</button>
 							</div>
 						</div>
@@ -162,7 +165,7 @@
 							<li>
 								<h4>Kupon İndirimi  </h4>
 								@* <h4 class="price"> @String.Format("{0:N2}", ViewBag.CouponDiscount) ₺ </h4> *@
-								<h4 class="price"> @String.Format("{0:N2}", 75) ₺ </h4>
+								<h4 class="price"> @String.Format("{0:N2}", 0) ₺ </h4>
 							</li>
 
 							<li class="align-items-start">
@@ -372,7 +375,7 @@
 												</div>
 											</div>
 											<div id="flush-collapseOne" class="accordion-collapse collapse"
-												 data-bs-parent="#accordionFlushExample">
+													 data-bs-parent="#accordionFlushExample">
 												<div class="accordion-body">
 													<form id="paymentForm">
 														<br />
@@ -435,8 +438,8 @@
 </section>
 
 <div id="basket-container"
-	 data-basket-empty="@SharedResource.GetString("basketempty", currentCulture.Name)"
-	 data-delete="@SharedResource.GetString("delete", currentCulture.Name)">
+		 data-basket-empty="@SharedResource.GetString("basketempty", currentCulture.Name)"
+		 data-delete="@SharedResource.GetString("delete", currentCulture.Name)">
 </div>
 
 @section Scripts {
