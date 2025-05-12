@@ -184,7 +184,7 @@ $(document).ready(function () {
 
         var $form = $(this);
         var $btn = $form.find('button[type="submit"]');
-        $btn.prop('disabled', true).text('3D Sayfasına Yönlendiriliyorsunuz...');
+        $btn.prop('disabled', true).text('Lütfen Bekleyin...');
 
         var data = {
             CardNo: $('#CardNo').inputmask('unmaskedvalue'),

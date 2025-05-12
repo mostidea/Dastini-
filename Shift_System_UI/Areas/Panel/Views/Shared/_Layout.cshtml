@@ -339,14 +339,8 @@
 		<!--start brand-->
 		<div class="brand">
 			<a href="/" class="logo">
-				<span>
-					@* @await Component.InvokeAsync("SiteLogo") *@
-					@* <img src="~/rizztheme/assets/images/logo-sm.png" alt="logo-small" class="logo-sm"> *@
-				</span>
-				<span>
-					@await Component.InvokeAsync("SiteLogo")
-					@* <img src="~/rizztheme/assets/images/logo-light.png" alt="logo-large" class="logo-lg logo-light"> *@
-					@* <img src="~/rizztheme/assets/images/logo-dark.png" alt="logo-large" class="logo-lg logo-dark"> *@
+				<span id="logo-container">
+					@await Component.InvokeAsync("SiteLogoMarket")
 				</span>
 			</a>
 		</div>
@@ -685,6 +679,39 @@
 	</script>
 
 	<script src="~/js/layout.js"> </script>
+
+	<script type="text/javascript">
+				 document.addEventListener("DOMContentLoaded", function () {
+			const logo = document.getElementById("main-logo");
+			if (!logo) return; // logo henüz yüklenmediyse çık
+
+			const toggleBtn = document.getElementById("togglemenu");
+			const menuTitle = document.getElementById("menu-title");
+			const startbar = document.querySelector(".startbar");
+
+			function setLogoBasedOnMenuWidth() {
+				const menuWidth = window.getComputedStyle(startbar).width;
+				const widthValue = parseInt(menuWidth, 10);
+
+				if (widthValue <= 100) {
+					logo.width = 45;
+					logo.height = 30;
+					if (menuTitle) menuTitle.style.display = "none";
+				} else {
+					logo.width = 205;
+					logo.height = 65;
+					if (menuTitle) menuTitle.style.display = "block";
+				}
+			}
+
+			setLogoBasedOnMenuWidth();
+			toggleBtn.addEventListener("click", function () {
+				setTimeout(setLogoBasedOnMenuWidth, 200);
+			});
+			window.addEventListener("resize", setLogoBasedOnMenuWidth);
+		});
+
+	</script>
 
 	@await RenderSectionAsync("Scripts", required: false)
 
