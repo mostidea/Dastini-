@@ -129,7 +129,7 @@
 									}
 
 									<button class="btn dropdown-toggle" type="button" id="select-language"
-											data-bs-toggle="dropdown">
+													data-bs-toggle="dropdown">
 										<img src="@flagImage" class="img-fluid blur-up lazyload" alt="">
 										<span>@currentCulture.TwoLetterISOLanguageName.ToUpper()</span>
 									</button>
@@ -145,7 +145,7 @@
 										<li>
 											<a data-culture="en-US" class="dropdown-item language-change" href="javascript:void(0)" id="english">
 												<img src="~/fastkarttheme/assets/images/united-kingdom.png"
-													 class="img-fluid blur-up lazyload" alt="">
+														 class="img-fluid blur-up lazyload" alt="">
 												<span>@SharedResource.GetString("en", currentCulture.Name)</span>
 											</a>
 										</li>
@@ -244,9 +244,9 @@
 
 								@if (isDealer || isSuperAdmin)
 								{
-									<a class="btn ms-3 bg-info text-white" href="/Panel/Home/">
+										<a class="btn ms-3 bg-info text-white" href="/Panel/Home/">
 										@SharedResource.GetString("paneloperations", currentCulture.Name)
-									</a>
+										</a>
 								}
 
 							</div>
@@ -366,34 +366,33 @@
 										<li class="nav-item">
 											<a class="nav-link @(currentController == "Products" && currentAction == "Index" ? "active" : "")" href="/Products/">
 												@* <i class="fa-solid fa-box-open"></i>   Ürünler *@
-													@* <i data-feather="box"></i>  Ürünler *@
-																	<i class="iconly-Heart icli"></i> Ürünler
+												@* <i data-feather="box"></i>  Ürünler *@
+												<i class="iconly-Discovery icli"></i> Ürünler
 											</a>
 										</li>
 										<li class="nav-item">
 											<a class="nav-link @(currentController == "Campaigns" && currentAction == "Index" ? "active" : "")" href="/Campaigns/">
-												@* <i data-feather="percent"></i>  Kampanyalar *@
-														<i class="iconly-Discount icli"></i>  Kampanyalar
+												<i class="iconly-Discount icli"></i>  Kampanyalar
 											</a>
 										</li>
 										<li class="nav-item">
 											<a class="nav-link @(currentController == "Home" && currentAction == "Privacy" ? "active" : "")" href="/Home/Privacy/">
-											 <i class="iconly-Shield-Done icli"></i>  Gizlilik
+												<i class="iconly-Shield-Done icli"></i>  Gizlilik
 											</a>
 										</li>
 										<li class="nav-item">
 											<a class="nav-link @(currentController == "Home" && currentAction == "About" ? "active" : "")" href="/Home/About/">
-												 <i class="iconly-Info-Square icli"></i> Hakkımızda
+												<i class="iconly-Info-Square icli"></i> Hakkımızda
 											</a>
 										</li>
 										<li class="nav-item">
 											<a class="nav-link @(currentController == "Home" && currentAction == "Contact" ? "active" : "")" href="/Home/Contact/">
-													 <i class="iconly-Call icli"></i> İletişim
+												<i class="iconly-Call icli"></i> İletişim
 											</a>
 										</li>
 										<li class="nav-item">
 											<a class="nav-link @(currentController == "Home" && currentAction == "Help" ? "active" : "")" href="/Home/Help/">
-														<i class="iconly-Info-Circle icli"></i> Yardım
+												<i class="iconly-Info-Circle icli"></i> Yardım
 											</a>
 										</li>
 									</ul>
