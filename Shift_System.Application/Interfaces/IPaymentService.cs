@@ -49,8 +49,8 @@ namespace Shift_System.Application.Interfaces
     private const string ClientId = "100425";
     private const string ApiUser = "apiUser425";
     private const string Rnd = "123456";
-    private const string CallbackUrl = "https://pf-merchant-papel-uat.papel.com.tr/payment-status/";
-    //private const string CallbackUrl = "http://104.247.163.183:7081/Payment/payment-status";
+    // private const string CallbackUrl = "https://pf-merchant-papel-uat.papel.com.tr/payment-status/";
+    private const string CallbackUrl = "http://104.247.163.183:7081/Payment/PaymentResult";
 
     public PapelPaymentService(HttpClient http)
     {
