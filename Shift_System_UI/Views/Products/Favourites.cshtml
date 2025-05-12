@@ -10,6 +10,20 @@
 	Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+
+<style>
+	.favourite-icon {
+		color: #999;
+		transition: color 0.3s ease;
+	}
+
+		.favourite-icon.active {
+			color: #cd78a1;
+		}
+</style>
+
 <section class="breadcrumb-section pt-0">
 	<div class="container-fluid-lg">
 		<div class="row">
@@ -22,6 +36,103 @@
 	</div>
 </section>
 
+<section class="product-section">
+	<div class="container-fluid-lg">
+
+		<div class="row g-8">
+			@if (Model != null && Model.Any())
+			{
+				@foreach (var product in Model)
+				{
+					var image = product.ProductVariant.Product.ProductImages?.FirstOrDefault()?.ImageUrl ?? "/fastkarttheme/assets/images/default.png";
+					var price = (decimal)(product.ProductVariant.Product.ProductVariants?.Select(v => v.Price).Min() ?? 0);
+					var firstVariant = product.ProductVariant.Product.ProductVariants?.FirstOrDefault();
+					var campaigns = ViewBag.Campaigns as List<Shift_System.Domain.Entities.Tables.Campaign>;
+					var productDiscount = product.ProductVariant.Product.Discount ?? 0;
+					var campaignDiscount = campaigns?.FirstOrDefault(c => c.SubCategoryId == product.ProductVariant.Product.SubCategoryId)?.DiscountRate ?? 0;
+					var totalDiscountRate = productDiscount + campaignDiscount;
+					var discountedPrice = totalDiscountRate > 0 ? Math.Round(price * (1 - (totalDiscountRate / 100m)), 2) : price;
+
+						<div class="col-xxl-3 col-lg-4 col-md-4 col-6 wow fadeInUp">
+							<div class="product-box-4">
+								<div class="product-image">
+									<div class="label-flex">
+									@if (totalDiscountRate > 0)
+									{
+												<div class="discount bg-info">
+													<label> 🔻 % @totalDiscountRate </label>
+												</div>
+									}
+									@{
+										var isFavourite = (ViewBag.UserFavourites as List<Guid>)?.Contains(firstVariant?.Id ?? Guid.Empty) ?? false;
+									}
+													<a href="/Products/DeleteFavourite?id=@product.Id" class="btn p-0 wishlist add-to-favourite-btn" data-variantid="@firstVariant?.Id">
+			<i class="fas fa-heart favourite-icon active"></i>
+		</a>
+
+
+									</div>
+									<br />
+									<div class="product-image position-relative">
+
+										<a href="/Products/Detail/@product.Slug">
+											<img src="/uploads/productimages/@image" class="img-fluid" />
+										</a>
+									</div>
+
+								</div>
+
+								<div class="product-detail">
+									<ul class="rating">
+										<li><i data-feather="star" class="fill"></i></li>
+										<li><i data-feather="star" class="fill"></i></li>
+										<li><i data-feather="star" class="fill"></i></li>
+										<li><i data-feather="star"></i></li>
+										<li><i data-feather="star"></i></li>
+									</ul>
+
+									<a href="/Products/Detail/@product.Slug">
+										<h5 class="name">@product.Name</h5>
+									</a>
+
+								@if (totalDiscountRate > 0)
+								{
+											<h5 class="price theme-color">
+										@discountedPrice ₺
+												<del>@price ₺</del>
+											</h5>
+								}
+								else
+								{
+											<h5 class="price theme-color">
+										@price ₺
+											</h5>
+								}
+
+									<div class="price-qty">
+										<button class="buy-button buy-button-2 btn btn-cart add-to-cart-btn" data-variantid="@firstVariant?.Id">
+											<i class="iconly-Buy icli text-white m-0"></i>
+										</button>
+									</div>
+								</div>
+							</div>
+						</div>
+				}
+			}
+			else
+			{
+						<div class="col-12 text-center">
+							<p class="text-muted mt-3">@SharedResource.GetString("nofavouritesfound", currentCulture.Name)</p>
+						</div>
+			}
+		</div>
+	</div>
+</section>
+<br />
+<br />
+
+
+@* 
 <section class="wishlist-section section-b-space">
 	<div class="container-fluid-lg">
 		<div class="row g-sm-3 g-2">
@@ -73,3 +184,4 @@
 		</div>
 	</div>
 </section>
+ *@
