@@ -40,69 +40,69 @@
 	var totalDiscountRate = productDiscount + campaignDiscount;
 	var discountedPrice = totalDiscountRate > 0 ? Math.Round(Convert.ToDecimal(priceProduct) * (1 - (totalDiscountRate / 100m)), 2) : Convert.ToDecimal(priceProduct);
 
-	<div class="col-xxl-2 col-lg-3 col-md-4 col-6 wow fadeInUp">
-		<div class="product-box-4">
-			<div class="product-image">
-				<div class="label-flex">
+		<div class="col-xxl-4 col-lg-4 col-md-4 col-6 wow fadeInUp">
+			<div class="product-box-4">
+				<div class="product-image">
+					<div class="label-flex">
 					@if (totalDiscountRate > 0)
 					{
-						<div class="discount bg-info">
-							<label>- % @totalDiscountRate </label>
-						</div>
+								<div class="discount bg-info">
+									<label>- % @totalDiscountRate </label>
+								</div>
 					}
 					@{
 						var isFavourite = (ViewBag.UserFavourites as List<Guid>)?.Contains(firstVariant?.Id ?? Guid.Empty) ?? false;
 					}
-					<a href="javascript:void(0);" class="btn p-0 wishlist add-to-favourite-btn" data-variantid="@firstVariant?.Id">
-						<i class="@(isFavourite ? "fas" : "far") fa-heart favourite-icon @(isFavourite ? "active" : "")"></i>
-					</a>
+						<a href="javascript:void(0);" class="btn p-0 wishlist add-to-favourite-btn" data-variantid="@firstVariant?.Id">
+							<i class="@(isFavourite ? "fas" : "far") fa-heart favourite-icon @(isFavourite ? "active" : "")"></i>
+						</a>
+
+					</div>
+					<br />
+					<div class="product-image position-relative">
+
+						<a href="/Products/Detail/@item.Slug">
+							<img src="/uploads/productimages/@mainImage?.ImageUrl" class="img-fluid" />
+						</a>
+					</div>
 
 				</div>
-				<br />
-				<div class="product-image position-relative">
+
+				<div class="product-detail">
+					<ul class="rating">
+						<li><i data-feather="star" class="fill"></i></li>
+						<li><i data-feather="star" class="fill"></i></li>
+						<li><i data-feather="star" class="fill"></i></li>
+						<li><i data-feather="star"></i></li>
+						<li><i data-feather="star"></i></li>
+					</ul>
 
 					<a href="/Products/Detail/@item.Slug">
-						<img src="/uploads/productimages/@mainImage?.ImageUrl" class="img-fluid" />
+						<h5 class="name">@item.Name</h5>
 					</a>
-				</div>
-
-			</div>
-
-			<div class="product-detail">
-				<ul class="rating">
-					<li><i data-feather="star" class="fill"></i></li>
-					<li><i data-feather="star" class="fill"></i></li>
-					<li><i data-feather="star" class="fill"></i></li>
-					<li><i data-feather="star"></i></li>
-					<li><i data-feather="star"></i></li>
-				</ul>
-
-				<a href="/Products/Detail/@item.Slug">
-					<h5 class="name">@item.Name</h5>
-				</a>
 
 				@if (totalDiscountRate > 0)
 				{
-					<h5 class="price theme-color">
-						₺@discountedPrice.ToString("N2")
-						<del class="text-muted">₺@priceProduct.ToString("N2")</del>
-					</h5>
+							<h5 class="price theme-color">
+								₺@discountedPrice.ToString("N2")
+								<del class="text-muted">₺@priceProduct.ToString("N2")</del>
+							</h5>
 				}
 				else
 				{
-					<h5 class="price theme-color">
-						₺@priceProduct.ToString("N2")
-					</h5>
+							<h5 class="price theme-color">
+								₺@priceProduct.ToString("N2")
+							</h5>
 				}
 
-				<div class="price-qty">
-					<button class="buy-button buy-button-2 btn btn-cart add-to-cart-btn" data-variantid="@firstVariant?.Id">
-						<i class="iconly-Buy icli text-white m-0"></i>
-					</button>
+					<div class="price-qty">
+						<button class="buy-button buy-button-2 btn btn-cart add-to-cart-btn" data-variantid="@firstVariant?.Id">
+							<i class="iconly-Buy icli text-white m-0"></i>
+						</button>
+					</div>
 				</div>
 			</div>
 		</div>
-	</div>
 }
 
 
