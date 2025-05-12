@@ -191,6 +191,9 @@ namespace Shift_System_UI.Controllers
         [HttpGet]
         public async Task<IActionResult> Favourites()
         {
+            var campaignGroups = await _DbContext.Campaigns.Include(c => c.SubCategory).ThenInclude(sc => sc.Category).GroupBy(c => new { c.Name, c.ImageUrl, c.DiscountRate }).Select(g => new CampaignGroupedViewModel { Id = g.First().Id, Name = g.Key.Name, ImageUrl = g.Key.ImageUrl, DiscountRate = g.Key.DiscountRate, SubCategoryNames = g.Select(x => x.SubCategory.Name).Distinct().ToList() }).ToListAsync();
+            var campaigns = await _DbContext.Campaigns.ToListAsync();
+            ViewBag.Campaigns = campaigns;
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             var favourites = await _DbContext.Favourites.Where(x => x.UserId == userId).Include(x => x.ProductVariant).ThenInclude(pv => pv.Product)
                   .ThenInclude(p => p.ProductImages).Include(x => x.ProductVariant).ThenInclude(pv => pv.Product).ThenInclude(p => p.SubCategory).ToListAsync();
