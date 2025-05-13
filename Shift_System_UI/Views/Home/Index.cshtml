@@ -42,20 +42,20 @@
 					@foreach (var campaign in Model.Campaigns)
 					{
 						var image = campaign.ImageUrl;
-							<div>
-								<div class="offer-banner hover-effect">
-									<img src="@image" class="img-fluid bg-img blur-up lazyload">
-									<div class="banner-detail">
-										<h5 class="theme-color"> @campaign.Name </h5>
-										<h6> @string.Join(", ", campaign.SubCategoryNames)  </h6>
-									</div>
-									<div class="offer-box">
-										<a href="/Products?campaignId=@campaign.Id" class="btn-category btn theme-bg-color text-white">
-											İncele
-										</a>
-									</div>
+						<div>
+							<div class="offer-banner hover-effect">
+								<img src="@image" class="img-fluid bg-img blur-up lazyload">
+								<div class="banner-detail">
+									<h5 class="theme-color"> @campaign.Name </h5>
+									<h6> @string.Join(", ", campaign.SubCategoryNames)  </h6>
+								</div>
+								<div class="offer-box">
+									<a href="/Products?campaignId=@campaign.Id" class="btn-category btn theme-bg-color text-white">
+										İncele
+									</a>
 								</div>
 							</div>
+						</div>
 					}
 				</div>
 			</div>
@@ -98,64 +98,61 @@
 						var firstVariant = product.ProductVariants?.FirstOrDefault();
 						var isFavourite = (ViewBag.UserFavourites as List<Guid>)?.Contains(firstVariant?.Id ?? Guid.Empty) ?? false;
 
-							<div class="col-xxl-3 col-lg-4 col-md-5 col-7 wow fadeInUp">
-								<div class="product-box-4">
-									<div class="product-image">
-										<div class="label-flex">
+						<div class="col-xxl-3 col-lg-4 col-md-5 col-7 wow fadeInUp">
+							<div class="product-box-4">
+								<div class="product-image">
+									<div class="label-flex">
 										@if (totalDiscountRate > 0)
 										{
-													<div class="discount bg-info">
-																<label> 🔻 % @totalDiscountRate </label>
-													</div>
+											<div class="discount bg-info">
+												<label> 🔻 % @totalDiscountRate </label>
+											</div>
 										}
-											<a href="javascript:void(0);" class="btn p-0 wishlist add-to-favourite-btn" data-variantid="@firstVariant?.Id">
-												<i class="@(isFavourite ? "fas" : "far") fa-heart favourite-icon @(isFavourite ? "active" : "")"></i>
-											</a>
-										</div>
-										<br />
-										<div class="product-image position-relative">
-
-											<a href="/Products/Detail/@product.Slug">
-												<img src="/uploads/productimages/@image" class="img-fluid" />
-											</a>
-										</div>
+										<a href="javascript:void(0);" class="btn p-0 wishlist add-to-favourite-btn" data-variantid="@firstVariant?.Id">
+											<i class="@(isFavourite ? "fas" : "far") fa-heart favourite-icon @(isFavourite ? "active" : "")"></i>
+										</a>
 									</div>
-
-									<div class="product-detail">
-										<ul class="rating">
-											<li><i data-feather="star" class="fill"></i></li>
-											<li><i data-feather="star" class="fill"></i></li>
-											<li><i data-feather="star" class="fill"></i></li>
-											<li><i data-feather="star"></i></li>
-											<li><i data-feather="star"></i></li>
-										</ul>
+									<br />
+									<div class="product-image position-relative">
 
 										<a href="/Products/Detail/@product.Slug">
-											<h5 class="name">@product.Name</h5>
+											<img src="/uploads/productimages/@image" class="img-fluid" />
 										</a>
+									</div>
+								</div>
+
+								<div class="product-detail">
+									<ul class="rating">
+										<li><i data-feather="star" class="fill"></i></li>
+										<li><i data-feather="star"></i></li>
+									</ul>
+
+									<a href="/Products/Detail/@product.Slug">
+										<h5 class="name">@product.Name</h5>
+									</a>
 
 									@if (totalDiscountRate > 0)
 									{
-												<h5 class="price theme-color">
+										<h5 class="price theme-color">
 											@discountedPrice ₺
-													<del>@price ₺</del>
-												</h5>
+											<del>@price ₺</del>
+										</h5>
 									}
 									else
 									{
-												<h5 class="price theme-color">@price ₺</h5>
+										<h5 class="price theme-color">@price ₺</h5>
 									}
 
-										<h6 class="text-muted">@item.TotalSold Adet Satıldı</h6>
+									<h6 class="text-muted">@item.TotalSold Adet Satıldı</h6>
 
-										<div class="price-qty">
-											<button class="buy-button buy-button-2 btn btn-cart add-to-cart-btn" data-variantid="@firstVariant?.Id">
-												<i class="iconly-Buy icli text-white m-0"></i>
-											</button>
-										</div>
+									<div class="price-qty">
+										<button class="buy-button buy-button-2 btn btn-cart add-to-cart-btn" data-variantid="@firstVariant?.Id">
+											<i class="iconly-Buy icli text-white m-0"></i>
+										</button>
 									</div>
 								</div>
 							</div>
+						</div>
 					}
 
 
@@ -197,15 +194,15 @@
 				var totalDiscountRate = productDiscount + campaignDiscount;
 				var discountedPrice = totalDiscountRate > 0 ? Math.Round(price * (1 - (totalDiscountRate / 100m)), 2) : price;
 
-							<div class="col-xxl-3 col-lg-4 col-md-4 col-6 wow fadeInUp">
-						<div class="product-box-4">
-							<div class="product-image">
-								<div class="label-flex">
+				<div class="col-xxl-4 col-lg-4 col-md-4 col-6 wow fadeInUp">
+					<div class="product-box-4">
+						<div class="product-image">
+							<div class="label-flex">
 								@if (totalDiscountRate > 0)
 								{
-											<div class="discount bg-info">
-														<label> 🔻 % @totalDiscountRate </label>
-											</div>
+									<div class="discount bg-info">
+										<label> 🔻 % @totalDiscountRate </label>
+									</div>
 								}
 								@* @if (totalDiscountRate > 0)
 								{
@@ -216,56 +213,53 @@
 								@{
 									var isFavourite = (ViewBag.UserFavourites as List<Guid>)?.Contains(firstVariant?.Id ?? Guid.Empty) ?? false;
 								}
-									<a href="javascript:void(0);" class="btn p-0 wishlist add-to-favourite-btn" data-variantid="@firstVariant?.Id">
-										<i class="@(isFavourite ? "fas" : "far") fa-heart favourite-icon @(isFavourite ? "active" : "")"></i>
-									</a>
-
-								</div>
-								<br />
-								<div class="product-image position-relative">
-
-									<a href="/Products/Detail/@product.Slug">
-										<img src="/uploads/productimages/@image" class="img-fluid" />
-									</a>
-								</div>
+								<a href="javascript:void(0);" class="btn p-0 wishlist add-to-favourite-btn" data-variantid="@firstVariant?.Id">
+									<i class="@(isFavourite ? "fas" : "far") fa-heart favourite-icon @(isFavourite ? "active" : "")"></i>
+								</a>
 
 							</div>
-
-							<div class="product-detail">
-								<ul class="rating">
-									<li><i data-feather="star" class="fill"></i></li>
-									<li><i data-feather="star" class="fill"></i></li>
-									<li><i data-feather="star" class="fill"></i></li>
-									<li><i data-feather="star"></i></li>
-									<li><i data-feather="star"></i></li>
-								</ul>
+							<br />
+							<div class="product-image position-relative">
 
 								<a href="/Products/Detail/@product.Slug">
-									<h5 class="name">@product.Name</h5>
+									<img src="/uploads/productimages/@image" class="img-fluid" />
 								</a>
+							</div>
+
+						</div>
+
+						<div class="product-detail">
+							<ul class="rating">
+								<li><i data-feather="star" class="fill"></i></li>
+								<li><i data-feather="star"></i></li>
+							</ul>
+
+							<a href="/Products/Detail/@product.Slug">
+								<h5 class="name">@product.Name</h5>
+							</a>
 
 							@if (totalDiscountRate > 0)
 							{
-										<h5 class="price theme-color">
+								<h5 class="price theme-color">
 									@discountedPrice ₺
-											<del>@price ₺</del>
-										</h5>
+									<del>@price ₺</del>
+								</h5>
 							}
 							else
 							{
-										<h5 class="price theme-color">
+								<h5 class="price theme-color">
 									@price ₺
-										</h5>
+								</h5>
 							}
 
-								<div class="price-qty">
-									<button class="buy-button buy-button-2 btn btn-cart add-to-cart-btn" data-variantid="@firstVariant?.Id">
-										<i class="iconly-Buy icli text-white m-0"></i>
-									</button>
-								</div>
+							<div class="price-qty">
+								<button class="buy-button buy-button-2 btn btn-cart add-to-cart-btn" data-variantid="@firstVariant?.Id">
+									<i class="iconly-Buy icli text-white m-0"></i>
+								</button>
 							</div>
 						</div>
 					</div>
+				</div>
 			}
 
 		</div>
@@ -297,16 +291,16 @@
 				<div class="category-slider arrow-slider">
 					@foreach (var brand in Model.Brands)
 					{
-							<div>
-								<div class="shop-category-box border-0 wow fadeIn">
-									<a href="/Products?brandId=@brand.Id" class="circle-1">
-										<img src="/Uploads/Brands/@brand.LogoUrl" class="img-fluid blur-up lazyload" alt="@brand.Name">
-									</a>
-									<div class="category-name">
-										<h6>@brand.Name</h6>
-									</div>
+						<div>
+							<div class="shop-category-box border-0 wow fadeIn">
+								<a href="/Products?brandId=@brand.Id" class="circle-1">
+									<img src="/Uploads/Brands/@brand.LogoUrl" class="img-fluid blur-up lazyload" alt="@brand.Name">
+								</a>
+								<div class="category-name">
+									<h6>@brand.Name</h6>
 								</div>
 							</div>
+						</div>
 					}
 				</div>
 			</div>
@@ -361,5 +355,5 @@
 </section>
 <!-- Newsletter Section End -->
 @section Scripts {
-		<script src="~/jsmarket/home/index.js"></script>
+	<script src="~/jsmarket/home/index.js"></script>
 }

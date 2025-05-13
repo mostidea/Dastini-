@@ -9,6 +9,7 @@
 }
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
 <style type="text/css">
+
 	.favourite-icon {
 		color: #999;
 		transition: color 0.3s ease;
@@ -19,7 +20,6 @@
 		}
 
 </style>
-
 
 @foreach (var item in Model)
 {
@@ -40,232 +40,67 @@
 	var totalDiscountRate = productDiscount + campaignDiscount;
 	var discountedPrice = totalDiscountRate > 0 ? Math.Round(Convert.ToDecimal(priceProduct) * (1 - (totalDiscountRate / 100m)), 2) : Convert.ToDecimal(priceProduct);
 
-		<div class="col-xxl-4 col-lg-4 col-md-4 col-6 wow fadeInUp">
-			<div class="product-box-4">
-				<div class="product-image">
-					<div class="label-flex">
+	<div class="col-xxl-4 col-lg-4 col-md-4 col-6 wow fadeInUp">
+		<div class="product-box-4">
+			<div class="product-image">
+				<div class="label-flex">
 					@if (totalDiscountRate > 0)
 					{
-								<div class="discount bg-info">
-									<label>- % @totalDiscountRate </label>
-								</div>
+						<div class="discount bg-info">
+							<label>- % @totalDiscountRate </label>
+						</div>
 					}
 					@{
 						var isFavourite = (ViewBag.UserFavourites as List<Guid>)?.Contains(firstVariant?.Id ?? Guid.Empty) ?? false;
 					}
-						<a href="javascript:void(0);" class="btn p-0 wishlist add-to-favourite-btn" data-variantid="@firstVariant?.Id">
-							<i class="@(isFavourite ? "fas" : "far") fa-heart favourite-icon @(isFavourite ? "active" : "")"></i>
-						</a>
-
-					</div>
-					<br />
-					<div class="product-image position-relative">
-
-						<a href="/Products/Detail/@item.Slug">
-							<img src="/uploads/productimages/@mainImage?.ImageUrl" class="img-fluid" />
-						</a>
-					</div>
-
-				</div>
-
-				<div class="product-detail">
-					<ul class="rating">
-						<li><i data-feather="star" class="fill"></i></li>
-						<li><i data-feather="star" class="fill"></i></li>
-						<li><i data-feather="star" class="fill"></i></li>
-						<li><i data-feather="star"></i></li>
-						<li><i data-feather="star"></i></li>
-					</ul>
-
-					<a href="/Products/Detail/@item.Slug">
-						<h5 class="name">@item.Name</h5>
+					<a href="javascript:void(0);" class="btn p-0 wishlist add-to-favourite-btn" data-variantid="@firstVariant?.Id">
+						<i class="@(isFavourite ? "fas" : "far") fa-heart favourite-icon @(isFavourite ? "active" : "")"></i>
 					</a>
 
-				@if (totalDiscountRate > 0)
-				{
-							<h5 class="price theme-color">
-								₺@discountedPrice.ToString("N2")
-								<del class="text-muted">₺@priceProduct.ToString("N2")</del>
-							</h5>
-				}
-				else
-				{
-							<h5 class="price theme-color">
-								₺@priceProduct.ToString("N2")
-							</h5>
-				}
-
-					<div class="price-qty">
-						<button class="buy-button buy-button-2 btn btn-cart add-to-cart-btn" data-variantid="@firstVariant?.Id">
-							<i class="iconly-Buy icli text-white m-0"></i>
-						</button>
-					</div>
 				</div>
-			</div>
-		</div>
-}
+				<br />
+				<div class="product-image position-relative">
 
-
-
-<div class="modal fade theme-modal view-modal" id="view" tabindex="-1">
-	<div class="modal-dialog modal-dialog-centered modal-xl modal-fullscreen-sm-down">
-		<div class="modal-content">
-			<div class="modal-header p-0">
-				<button type="button" class="btn-close" data-bs-dismiss="modal">
-					<i class="fa-solid fa-xmark"></i>
-				</button>
-			</div>
-			<div class="modal-body">
-
-				@* @Html.Partial("DetailPartial", new List<Product> { item }) *@
+					<a href="/Products/Detail/@item.Slug">
+						<img src="/uploads/productimages/@mainImage?.ImageUrl" class="img-fluid" />
+					</a>
+				</div>
 
 			</div>
-		</div>
-	</div>
-</div>
 
-<script src="~/FastKartTheme/assets/js/feather/feather.min.js"></script>
-<script src="~/FastKartTheme/assets/js/feather/feather-icon.js"></script>
-
-
-
-@* ESKİ *@
-
-@* <div>
-	<div class="product-box-3 h-100 wow fadeInUp" data-wow-delay="0.05s">
-		<div class="product-header">
-			@if (totalDiscountRate > 0)
-			{
-				<span class="badge bg-success text-white position-absolute top-0 start-0 m-2" style="z-index:2;font-size:medium">
-					-%@totalDiscountRate
-				</span> <br />
-			}
-			<div class="product-image">
-				<a href="/Products/Detail/@item.Slug">
-					<img src="/uploads/productimages/@mainImage?.ImageUrl" />
-				</a>
-
-				<ul class="product-option">
-					<li data-bs-toggle="tooltip" data-bs-placement="top" title="View">
-						<a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#view">
-							<i data-feather="eye"></i>
-						</a>
-					</li>
-
-					<li data-bs-toggle="tooltip" data-bs-placement="top" title="Compare">
-						<a href="#">
-							<i data-feather="refresh-cw"></i>
-						</a>
-					</li>
-
-					<li data-bs-toggle="tooltip" data-bs-placement="top" title="Wishlist">
-						<a href="#" class="notifi-wishlist">
-							<i data-feather="heart"></i>
-						</a>
-					</li>
+			<div class="product-detail">
+				<ul class="rating">
+					<li><i data-feather="star" class="fill"></i></li>
+					<li><i data-feather="star"></i></li>
 				</ul>
 
-			</div>
-		</div>
-
-		<div class="product-footer">
-			<div class="product-detail">
-
-				<a href=""> <span class="span-name"> @item.Brand?.Name </span>  </a>
 				<a href="/Products/Detail/@item.Slug">
-					<h5 class="name"> @item.Name </h5>
+					<h5 class="name">@item.Name</h5>
 				</a>
-				<p class="text-content mt-1 mb-2 product-content">
-					Lancashire hard cheese asfdssdskgjk ricotta edam.
-				</p>
-				<div class="product-rating mt-2">
-					<ul class="rating">
-						<li>
-							<i data-feather="star" class="fill"></i>
-						</li>
-						<li>
-							<i data-feather="star" class="fill"></i>
-						</li>
-						<li>
-							<i data-feather="star" class="fill"></i>
-						</li>
-						<li>
-							<i data-feather="star" class="fill"></i>
-						</li>
-						<li>
-							<i data-feather="star" class="fill"></i>
-						</li>
-					</ul>
-					<span> (5.0) </span>
-				</div>
-
-				<div class="variant-line">
-					Renkler:
-					@if (colorVariants.Any())
-					{
-						var displayedColors = colorVariants.Take(2).ToList();
-						var remainingColorCount = colorVariants.Count - displayedColors.Count;
-
-						<span class="badge-wrap">
-							@foreach (var color in displayedColors)
-							{
-								<span class="badge text-black bg-light">@color</span>
-							}
-							@if (remainingColorCount > 0)
-							{
-								<span class="badge text-black bg-light">+@remainingColorCount renk</span>
-							}
-						</span>
-					}
-				</div>
-
-				<div class="variant-line">
-					Bedenler:
-					@if (sizeVariants.Any())
-					{
-						var displayedSizes = sizeVariants.Take(2).ToList();
-						var remainingSizeCount = sizeVariants.Count - displayedSizes.Count;
-
-						<span class="badge-wrap">
-							@foreach (var size in displayedSizes)
-							{
-								<span class="badge text-black bg-light">@size</span>
-							}
-							@if (remainingSizeCount > 0)
-							{
-								<span class="badge text-black bg-light">+@remainingSizeCount beden</span>
-							}
-						</span>
-					}
-				</div>
 
 				@if (totalDiscountRate > 0)
 				{
-					<h5 class="price d-flex align-items-center gap-2 flex-wrap">
-						<span class="theme-color">₺@discountedPrice.ToString("N2")</span>
+					<h5 class="price theme-color">
+						₺@discountedPrice.ToString("N2")
 						<del class="text-muted">₺@priceProduct.ToString("N2")</del>
 					</h5>
 				}
 				else
 				{
-					<h5 class="price">
-						<span class="theme-color">₺@priceProduct.ToString("N2")</span>
+					<h5 class="price theme-color">
+						₺@priceProduct.ToString("N2")
 					</h5>
 				}
-
-				@if (firstVariant != null)
-				{
-					<div class="add-to-cart-box">
-						<button id="btnAddToCart_@firstVariant.Id" class="btn btn-sm text-white theme-bg-color ms-3 add-to-cart-btn" data-variantid="@firstVariant.Id">
-							Sepete Ekle
-						</button>
-					</div>
-				}
-
-				<br />
+				 
+				<div class="price-qty">
+					<button class="buy-button buy-button-2 btn btn-cart text-white add-to-cart-btn" data-variantid="@firstVariant?.Id">
+				 	<i class="iconly-Buy icli text-white m-0"></i>
+					</button>
+				</div>
 			</div>
 		</div>
 	</div>
-</div> *@
+}
 
-@* ESKİ *@
+<script src="~/FastKartTheme/assets/js/feather/feather.min.js"></script>
+<script src="~/FastKartTheme/assets/js/feather/feather-icon.js"></script>
