@@ -365,6 +365,9 @@ namespace Shift_System.Persistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid?>("BrandId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<Guid?>("CreatedBy")
                         .HasColumnType("uniqueidentifier");
 
@@ -405,6 +408,8 @@ namespace Shift_System.Persistence.Migrations
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("BrandId");
 
                     b.HasIndex("SubCategoryId");
 
@@ -2068,6 +2073,11 @@ namespace Shift_System.Persistence.Migrations
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Campaign", b =>
                 {
+                    b.HasOne("Shift_System.Domain.Entities.Tables.Brand", "Brand")
+                        .WithMany("Campaigns")
+                        .HasForeignKey("BrandId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("Shift_System.Domain.Entities.Tables.SubCategory", "SubCategory")
                         .WithMany()
                         .HasForeignKey("SubCategoryId")
@@ -2076,6 +2086,8 @@ namespace Shift_System.Persistence.Migrations
                     b.HasOne("Shift_System.Domain.Entities.Tables.SubCategory", null)
                         .WithMany("Campaigns")
                         .HasForeignKey("SubCategoryId1");
+
+                    b.Navigation("Brand");
 
                     b.Navigation("SubCategory");
                 });
@@ -2509,6 +2521,8 @@ namespace Shift_System.Persistence.Migrations
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Brand", b =>
                 {
+                    b.Navigation("Campaigns");
+
                     b.Navigation("Products");
                 });
 

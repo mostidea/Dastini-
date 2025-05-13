@@ -62,6 +62,8 @@ namespace Shift_System.Persistence.Contexts
     {
       modelBuilder.HasAnnotation("Relational:Collation", "Turkish_CI_AS");
       ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+      modelBuilder.Entity<Campaign>().HasOne(c => c.Brand).WithMany(b => b.Campaigns).HasForeignKey(c => c.BrandId).OnDelete(DeleteBehavior.Restrict);
+      ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
       modelBuilder.Entity<Campaign>().HasOne(x => x.SubCategory).WithMany().HasForeignKey(x => x.SubCategoryId).OnDelete(DeleteBehavior.Restrict);
       ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
       modelBuilder.Entity<TicketMarket>().HasOne(tm => tm.User).WithMany().HasForeignKey(tm => tm.UserId).OnDelete(DeleteBehavior.SetNull);
@@ -385,10 +387,7 @@ namespace Shift_System.Persistence.Contexts
       if (_dispatcher == null) return result;
 
       // dispatch events only if save was successful
-      var entitiesWithEvents = ChangeTracker.Entries<BaseEntity>()
-          .Select(e => e.Entity)
-          .Where(e => e.DomainEvents.Any())
-          .ToArray();
+      var entitiesWithEvents = ChangeTracker.Entries<BaseEntity>().Select(e => e.Entity).Where(e => e.DomainEvents.Any()).ToArray();
 
       await _dispatcher.DispatchAndClearEvents(entitiesWithEvents);
 

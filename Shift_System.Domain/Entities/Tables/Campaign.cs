@@ -10,5 +10,9 @@ namespace Shift_System.Domain.Entities.Tables
 
     public Guid? SubCategoryId { get; set; }
     public SubCategory? SubCategory { get; set; }
+
+
+    public Guid? BrandId { get; set; }
+    public Brand? Brand { get; set; }
   }
 }
