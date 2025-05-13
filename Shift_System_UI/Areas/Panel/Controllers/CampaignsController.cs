@@ -24,11 +24,12 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       ViewBag.MainCategories = await _UnitOfWork.Repository<MainCategory>().Entities.ToListAsync();
       ViewBag.Categories = await _UnitOfWork.Repository<Category>().Entities.ToListAsync();
       ViewBag.SubCategories = await _UnitOfWork.Repository<SubCategory>().Entities.ToListAsync();
+      ViewBag.Brands = await _UnitOfWork.Repository<Brand>().Entities.ToListAsync();
       return View(campaigns);
     }
 
     [HttpPost]
-    public async Task<IActionResult> Create(Campaign model, IFormFile? ImageFile, List<Guid> SubCategoryIds)
+    public async Task<IActionResult> Create(Campaign model, IFormFile? ImageFile, List<Guid> SubCategoryIds, List<Guid> BrandIds)
     {
       if (ImageFile != null)
       {
@@ -46,33 +47,38 @@ namespace Shift_System_UI.Areas.Panel.Controllers
         return Json(new { success = false, message = "Başlık zorunludur!" });
       }
 
-      if (!SubCategoryIds.Any())
+      if (!SubCategoryIds.Any() && (BrandIds == null || !BrandIds.Any()))
       {
-        return Json(new { success = false, message = "En az bir alt kategori seçmelisiniz!" });
+        return Json(new { success = false, message = "En az bir alt kategori veya marka seçmelisiniz!" });
       }
 
       foreach (var subId in SubCategoryIds)
       {
-        string slug;
-        bool exists;
-        do
+        foreach (var brandId in BrandIds)
         {
-          var random = new Random();
-          var randomCode = random.Next(10000, 99999);
-          slug = $"{model.Slug}-{randomCode}";
-          exists = await _UnitOfWork.Repository<Campaign>().Entities.AnyAsync(c => c.Slug == slug);
-        } while (exists);
-        var campaign = new Campaign
-        {
-          Slug = slug,
-          Name = model.Name,
-          DiscountRate = model.DiscountRate,
-          ImageUrl = model.ImageUrl,
-          SubCategoryId = subId
-        };
-        await _UnitOfWork.Repository<Campaign>().AddAsync(campaign);
-      }
+          string slug;
+          bool exists;
+          do
+          {
+            var random = new Random();
+            var randomCode = random.Next(10000, 99999);
+            slug = $"{model.Slug}-{randomCode}";
+            exists = await _UnitOfWork.Repository<Campaign>().Entities.AnyAsync(c => c.Slug == slug);
+          } while (exists);
 
+          var campaign = new Campaign
+          {
+            Slug = slug,
+            Name = model.Name,
+            DiscountRate = model.DiscountRate,
+            ImageUrl = model.ImageUrl,
+            SubCategoryId = subId,
+            BrandId = brandId
+          };
+
+          await _UnitOfWork.Repository<Campaign>().AddAsync(campaign);
+        }
+      }
 
       await _UnitOfWork.Save(new CancellationToken());
 

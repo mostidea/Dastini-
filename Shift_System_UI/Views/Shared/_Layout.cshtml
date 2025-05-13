@@ -129,7 +129,7 @@
 									}
 
 									<button class="btn dropdown-toggle" type="button" id="select-language"
-											data-bs-toggle="dropdown">
+													data-bs-toggle="dropdown">
 										<img src="@flagImage" class="img-fluid blur-up lazyload" alt="">
 										<span>@currentCulture.TwoLetterISOLanguageName.ToUpper()</span>
 									</button>
@@ -145,7 +145,7 @@
 										<li>
 											<a data-culture="en-US" class="dropdown-item language-change" href="javascript:void(0)" id="english">
 												<img src="~/fastkarttheme/assets/images/united-kingdom.png"
-													 class="img-fluid blur-up lazyload" alt="">
+														 class="img-fluid blur-up lazyload" alt="">
 												<span>@SharedResource.GetString("en", currentCulture.Name)</span>
 											</a>
 										</li>
@@ -171,8 +171,8 @@
 								</span>
 							</button>
 							<a href="/" class="web-logo nav-logo">
-								@* <img src="~/fastkarttheme/assets/images/logo/3.png" class="img-fluid blur-up lazyload" alt=""> *@
-								@await Component.InvokeAsync("SiteLogoMarket")
+								<img src="~/fastkarttheme/assets/images/logo/3.png" class="img-fluid blur-up lazyload" alt="">
+								@* @await Component.InvokeAsync("SiteLogoMarket") *@
 							</a>
 
 							<div class="search-full">
@@ -244,9 +244,9 @@
 
 								@if (isDealer || isSuperAdmin)
 								{
-									<a class="btn ms-3 bg-info text-white" href="/Panel/Home/">
+												<a class="btn ms-3 bg-info text-white" href="/Panel/Home/">
 										@SharedResource.GetString("paneloperations", currentCulture.Name)
-									</a>
+												</a>
 								}
 
 							</div>
@@ -519,7 +519,8 @@
 							<div class="theme-logo">
 								@* <a href="/"> @await Component.InvokeAsync("SiteLogoMarket") </a> *@
 								<a href="/" class="web-logo nav-logo">
-									@await Component.InvokeAsync("SiteLogoMarket")
+									@* @await Component.InvokeAsync("SiteLogoMarket") *@
+									<img src="~/FastKartTheme/assets/images/logo.png" class="blur-up lazyload"  alt="" >
 								</a>
 							</div>
 
@@ -639,17 +640,17 @@
 				<a href="https://papel.com.tr/" target="_blank">
 					<img src="https://papel.com.tr/_next/static/media/logo-symbol-with-text.17a044f4.svg" alt="Papel Logo" style="width: 100px; height: auto;" />
 				</a>
-				<a href="https://www.dhl.com/tr-tr/home.html" target="_blank">
-					<img src="https://www.dhl.com/content/dam/dhl/global/core/images/logos/dhl-logo.svg" alt="DHL Logo" style="width: 100px; height: auto;" />
+				<a href="https://www.mngkargo.com.tr/" target="_blank">
+					<img src="https://www.mngkargo.com.tr/assets/sprite/logoFooter.svg"  style="width: 180px; height: auto;" />
 				</a>
 				<a href="https://www.yurticikargo.com/tr" target="_blank">
-					<img src="https://www.yurticikargo.com/web_files/yurtici-kargo/assets/img/logo.svg" alt="Yurtiçi Kargo Logo" style="width: 100px; height: auto;" />
+					<img src="https://www.yurticikargo.com/web_files/yurtici-kargo/assets/img/logo.svg"  style="width: 100px; height: auto;" />
 				</a>
 				<a href="https://sovos.com/tr/" target="_blank">
-					<img src="https://cloud.fitbulut.com/assets/img/sovos-logo.png" alt="Sovos Logo" style="width: 100px; height: auto;" />
+					<img src="https://cloud.fitbulut.com/assets/img/sovos-logo.png"  style="width: 100px; height: auto;" />
 				</a>
 			</div>
- 
+
 			<div class="sub-footer section-small-space">
 				<div class="reserve">
 					<h6 class="text-content">©2025 Dastini Bebe Market - Tüm Hakları Saklıdır! </h6>

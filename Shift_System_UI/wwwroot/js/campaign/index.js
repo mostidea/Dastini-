@@ -7,6 +7,10 @@
     formData.append("SubCategoryIds", $(this).val());
   });
 
+  $(".brandCheckbox:checked").each(function () {
+    formData.append("BrandIds", $(this).val());
+  });
+
   $("#campaignForm button[type=submit]").prop("disabled", true);
 
   $.ajax({

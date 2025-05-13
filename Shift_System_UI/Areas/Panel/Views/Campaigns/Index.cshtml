@@ -7,45 +7,54 @@
 		</h5>
 	</div>
 	<div class="card-body">
+		<div class="card shadow-lg rounded-4 p-3">
 
-		<div class="card shadow-sm rounded-4 p-3">
 			<button type="button" class="btn btn-sm btn-info col-2" data-bs-toggle="modal" data-bs-target="#campaignModal"> 	<i class="las la-plus"></i>  Kampanya Tanımla </button>
 			<hr />
 			<div class="table-responsive">
-				<table class="table table-bordered dataTable" id="datatable_2">
+				<table class="table table-bordered dataTable" id="datatable_1">
 					<thead>
 						<tr>
 							<th>Görsel</th>
 							<th> Kampanya Adı </th>
 							<th>İndirim Oranı  (%) </th>
 							<th> Kategorisi </th>
+							<th> Marka </th>
+							<th> Oluşturma Tarihi </th>
 							<th>İşlemler</th>
 						</tr>
 					</thead>
 					<tbody>
 						@foreach (var item in Model)
 						{
-								<tr>
-									<td><img src="@item.ImageUrl" height="50" width="50" /></td>
-									<td> <input type="text" class="form-control form-control-sm" value="@item.Name" />	</td>
-									<td>
-										<input type="number" class="form-control form-control-sm discount-input" value="@item.DiscountRate" min="0" max="100" step="0.01" />
-									</td>
-									<td>
+							<tr>
+								<td><img src="@item.ImageUrl" height="50" width="50" /></td>
+								<td> <input type="text" class="form-control form-control-sm" value="@item.Name" />	</td>
+								<td>
+									<input type="number" class="form-control form-control-sm discount-input" value="@item.DiscountRate" min="0" max="100" step="0.01" />
+								</td>
+								<td>
 									@if (item.SubCategory != null)
 									{
 										@item.SubCategory.Name
 									}
-									</td>
-									<td>
-										<button onclick="saveCampaign(this)" data-url="/Panel/Campaigns/Delete/@item.Id" class="btn btn-sm btn-info">
-											<i class="las la-save"></i> Kaydet
-										</button>
-										<button onclick="DeleteCampaign(this)" data-url="/Panel/Campaigns/Delete/@item.Id" class="btn btn-sm btn-danger">
-											<i class="las la-times"></i> Sil
-										</button>
-									</td>
-								</tr>
+								</td>
+								<td>
+									@if (item.Brand != null)
+									{
+										@item.Brand.Name
+									}
+								</td>
+								<td> @item.CreatedDate </td>
+								<td>
+									<button onclick="saveCampaign(this)" data-url="/Panel/Campaigns/Delete/@item.Id" class="btn btn-sm btn-info">
+										<i class="las la-save"></i> Güncelle
+									</button>
+									<button onclick="DeleteCampaign(this)" data-url="/Panel/Campaigns/Delete/@item.Id" class="btn btn-sm btn-danger">
+										<i class="las la-times"></i> Sil
+									</button>
+								</td>
+							</tr>
 						}
 					</tbody>
 				</table>
@@ -56,7 +65,7 @@
 </div>
 
 <div class="modal fade" id="campaignModal" tabindex="-1" aria-labelledby="campaignModalLabel" aria-hidden="true">
-	<div class="modal-dialog modal-lg modal-dialog-centered">
+	<div class="modal-dialog modal-xl modal-dialog-centered">
 		<div class="modal-content">
 			<div class="modal-header bg-info">
 				<h5 class="modal-title text-white" id="campaignModalLabel">Yeni Kampanya Ekle</h5>
@@ -64,18 +73,17 @@
 			</div>
 			<div class="modal-body">
 				<form id="campaignForm" enctype="multipart/form-data">
-
 					<div class="card shadow-sm rounded-4 p-3">
-						<div class="row">
-
-							<div class="col-md-6">
+						<div class="row g-4">
+							<!-- 1. Kolon: Kampanya Bilgileri -->
+							<div class="col-lg-4">
 								<div class="mb-3">
 									<label for="campaignName" class="form-label text-black">Kampanya Başlığı</label>
 									<input type="text" id="campaignName" name="Name" class="form-control form-control-sm" required />
 								</div>
 								<div class="mb-3">
 									<label for="discountRate" class="form-label text-black">İndirim Oranı (%)</label>
-									<input type="number" id="discountRate" name="DiscountRate" class="form-control form-control-sm" required />
+									<input type="number" id="discountRate" name="DiscountRate" class="form-control form-control-sm discount-input" min="0" max="100" step="0.01" required />
 								</div>
 								<div class="mb-3">
 									<label for="description" class="form-label text-black">Açıklama</label>
@@ -87,11 +95,36 @@
 								</div>
 							</div>
 
-							<div class="col-md-6">
-								<label class="fw-bold mb-2 text-black">Alt Kategoriler</label>
+							<div class="col-lg-4">
+								<label class="fw-bold text-black mb-2">Markalar</label>
 								<div class="table-responsive">
-									<table class="table table-bordered dataTable" id="datatable_1">
-										<thead class="table-light">
+									<table class="table table-bordered dataTable" id="datatable_2">
+										<thead>
+											<tr>
+												<th style="width: 50px;">Seç</th>
+												<th>İsim</th>
+											</tr>
+										</thead>
+										<tbody>
+											@foreach (var brand in ViewBag.Brands)
+											{
+												<tr>
+													<td class="text-center">
+														<input type="checkbox" class="brandCheckbox" name="BrandIds[]" value="@brand.Id" />
+													</td>
+													<td>@brand.Name</td>
+												</tr>
+											}
+										</tbody>
+									</table>
+								</div>
+							</div>
+
+							<div class="col-lg-4">
+								<label class="fw-bold text-black mb-2">Alt Kategoriler</label>
+								<div class="table-responsive">
+									<table class="table table-bordered dataTable" id="datatable_3">
+										<thead>
 											<tr>
 												<th style="width: 50px;">Seç</th>
 												<th>İsim</th>
@@ -100,27 +133,25 @@
 										<tbody>
 											@foreach (var item in ViewBag.SubCategories)
 											{
-													<tr>
-														<td class="text-center">
-															<input type="checkbox" class="subCategoryCheckbox" name="SubCategoryIds[]" value="@item.Id" />
-														</td>
-														<td>@item.Name</td>
-													</tr>
+												<tr>
+													<td class="text-center">
+														<input type="checkbox" class="subCategoryCheckbox" name="SubCategoryIds[]" value="@item.Id" />
+													</td>
+													<td>@item.Name</td>
+												</tr>
 											}
-
 										</tbody>
 									</table>
 								</div>
 							</div>
-						</div>
+						</div> <!-- row -->
 
-						<div class="text-center mt-3">
-							<button type="submit" class="btn btn-sm btn-info">
+						<div class="text-center mt-4">
+							<button type="submit" class="btn btn-sm btn-info px-4 py-2">
 								<i class="las la-save"></i> Kaydet
 							</button>
 						</div>
 					</div>
-
 				</form>
 			</div>
 		</div>
@@ -128,5 +159,5 @@
 </div>
 
 @section Scripts {
-		<script src="~/js/campaign/index.js"></script>
+	<script src="~/js/campaign/index.js"></script>
 }
