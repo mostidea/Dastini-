@@ -72,7 +72,6 @@
 								</div>
 								<br />
 								<div class="product-image position-relative">
-
 									<a href="/Products/Detail/@product.ProductVariant.Product.Slug">
 										<img src="/uploads/productimages/@image" class="img-fluid" />
 									</a>
@@ -128,58 +127,3 @@
 </section>
 <br />
 <br />
-
-
-@* 
-<section class="wishlist-section section-b-space">
-	<div class="container-fluid-lg">
-		<div class="row g-sm-3 g-2">
-			@if (Model != null && Model.Any())
-			{
-				foreach (var item in Model)
-				{
-					var product = item.ProductVariant.Product;
-					var showcaseImage = product.ProductImages.FirstOrDefault(x => x.Showcase == true) ?? product.ProductImages.FirstOrDefault();
-					var hoverImage = product.ProductImages.FirstOrDefault(x => !x.Showcase == true) ?? showcaseImage;
-
-					<div class="col-xxl-2 col-lg-3 col-md-4 col-6 product-box-contain">
-						<div class="product-box-3 h-100">
-							<div class="product-header">
-								<div class="product-image">
-									<a href="/Products/Detail?id=@product.Slug">
-										<img src="~/Uploads/ProductImages/@showcaseImage?.ImageUrl" class="img-fluid blur-up lazyload" alt="">
-									</a>
-
-									<div class="product-header-top">
-										<a href="/Products/DeleteFavourite?id=@item.Id" class="btn wishlist-button close_button">
-											<i data-feather="x"></i>
-										</a>
-									</div>
-								</div>
-							</div>
-							<div class="product-footer">
-								<div class="product-detail">
-									<span class="span-name"> @product.SubCategory?.Name </span>
-									<a href="/Products/Detail?id=@product.Slug">
-										<h5 class="name"> @product.Name </h5>
-									</a>
-									<h5 class="price">
-										<span class="theme-color"> @item.ProductVariant?.Price.ToString("C") </span>
-									</h5>
-								</div>
-							</div>
-						</div>
-					</div>
-				}
-			}
-			else
-			{
-				<div class="col-12 text-center">
-					<p class="text-muted mt-3">@SharedResource.GetString("nofavouritesfound", currentCulture.Name)</p>
-				</div>
-			}
-
-		</div>
-	</div>
-</section>
- *@

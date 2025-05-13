@@ -184,7 +184,7 @@ $(document).ready(function () {
 
         var $form = $(this);
         var $btn = $form.find('button[type="submit"]');
-        $btn.prop('disabled', true).text('Lütfen Bekleyin...');
+        $btn.prop('disabled', true).text('Yönlendiriliyor...');
 
         var data = {
             CardNo: $('#CardNo').inputmask('unmaskedvalue'),
@@ -217,7 +217,7 @@ $(document).ready(function () {
             },
             error: function (xhr) {
                 alert("Hata oluştu: " + xhr.statusText);
-                $btn.prop('disabled', false).text('Ödemeyi Tamamla');
+              $btn.prop('disabled', false).text('3D Ödeme Yap');
             }
         });
     });
