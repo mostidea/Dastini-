@@ -28,9 +28,6 @@
 	var productImages = item.ProductImages.ToList();
 	var colorVariants = item.ProductVariants.Where(v => !string.IsNullOrEmpty(v.Color)).Select(v => v.Color).Distinct().ToList();
 	var sizeVariants = item.ProductVariants.Where(v => !string.IsNullOrEmpty(v.Size)).Select(v => v.Size).Distinct().ToList();
-	var id = item.Id.ToString("N");
-	var swiperId = "swiper_" + item.Id.ToString("N");
-	var paginationId = "pagination_" + item.Id.ToString("N");
 	var mainImage = item.ProductImages.FirstOrDefault(x => x.Showcase == true);
 	var hoverImage = item.ProductImages.FirstOrDefault(x => x.Showcase != true && x.ImageUrl != mainImage?.ImageUrl);
 
