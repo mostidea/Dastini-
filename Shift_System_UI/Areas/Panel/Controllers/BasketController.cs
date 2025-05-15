@@ -9,7 +9,7 @@ using Shift_System.Shared.Helpers;
 namespace Shift_System_UI.Areas.Panel.Controllers
 {
   [Area("Panel")] // Bu satır çok önemli!
-  [Authorize(Roles = "Dealer")]
+  [Authorize(Roles = "Dealer,SuperAdmin")]
   public class BasketController : Controller
   {
     private const string BasketSessionKey = "Basket";
