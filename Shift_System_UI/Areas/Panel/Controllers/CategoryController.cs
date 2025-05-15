@@ -22,30 +22,54 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     [HttpGet]
     public async Task<IActionResult> Index()
     {
-      var catlist = await _DbContext.Categories.ToListAsync();
-      var subcatlist = await _DbContext.SubCategories.Include(x => x.Category).ToListAsync();
+      var mainCategories = await _DbContext.MainCategories.ToListAsync();
+      var categories = await _DbContext.Categories.Include(c => c.MainCategory).ToListAsync();
+      var subCategories = await _DbContext.SubCategories.Include(sc => sc.Category).ToListAsync();
+
       var viewModel = new CategorySubCategoryViewModel
       {
-        Categories = catlist,
-        SubCategories = subcatlist
+        MainCategories = mainCategories,
+        Categories = categories,
+        SubCategories = subCategories
       };
+
       return View(viewModel);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> AddMainCategory([FromBody] MainCategory mainCategory)
+    {
+      if (string.IsNullOrWhiteSpace(mainCategory.Name))
+        return Json(new { success = false, message = Messages.Required_Field_Missing_TR });
+
+      var exists = await _DbContext.MainCategories.AnyAsync(x => x.Name == mainCategory.Name);
+      if (exists)
+        return Json(new { success = false, message = Messages.Data_Already_Exists });
+
+      mainCategory.Id = Guid.NewGuid();
+      mainCategory.Status = true;
+      _DbContext.MainCategories.Add(mainCategory);
+      await _DbContext.SaveChangesAsync();
+      return Json(new { success = true });
     }
 
     [HttpPost]
     public async Task<IActionResult> AddCategory([FromBody] Category category)
     {
-      if (string.IsNullOrWhiteSpace(category.Name))
+      if (string.IsNullOrWhiteSpace(category.Name) || category.MainCategoryId == null)
       {
         return Json(new { success = false, message = Messages.Required_Field_Missing_TR });
       }
-      var existingCategory = await _DbContext.Categories.FirstOrDefaultAsync(c => c.Name == category.Name);
+
+      var existingCategory = await _DbContext.Categories.FirstOrDefaultAsync(c => c.Name == category.Name && c.MainCategoryId == category.MainCategoryId);
+
       if (existingCategory != null)
       {
         return Json(new { success = false, message = Messages.Data_Already_Exists });
       }
+
       category.Id = Guid.NewGuid();
-      category.Status = true; 
+      category.Status = true;
       _DbContext.Categories.Add(category);
       await _DbContext.SaveChangesAsync();
       return Json(new { success = true, category });
@@ -58,17 +82,42 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       {
         return Json(new { success = false, message = Messages.Required_Field_Missing_TR });
       }
-      var existingSubCategory = await _DbContext.SubCategories
-.FirstOrDefaultAsync(sc => sc.Name == subCategory.Name && sc.CategoryId == subCategory.CategoryId);
+      var existingSubCategory = await _DbContext.SubCategories.FirstOrDefaultAsync(sc => sc.Name == subCategory.Name && sc.CategoryId == subCategory.CategoryId);
+
       if (existingSubCategory != null)
       {
         return Json(new { success = false, message = Messages.Data_Already_Exists });
       }
+
       subCategory.Id = Guid.NewGuid();
-      subCategory.Status = true; 
+      subCategory.Status = true;
       _DbContext.SubCategories.Add(subCategory);
       await _DbContext.SaveChangesAsync();
       return Json(new { success = true, subCategory });
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> ToggleMainCategoryStatus([FromBody] StatusUpdateModel model)
+    {
+      var mainCategory = await _DbContext.MainCategories.FindAsync(model.Id);
+      if (mainCategory == null)
+        return Json(new { success = false, message = "Ana kategori bulunamadı." });
+
+      mainCategory.Status = model.Status;
+
+      var categories = await _DbContext.Categories.Where(c => c.MainCategoryId == model.Id).ToListAsync();
+      foreach (var category in categories)
+      {
+        category.Status = model.Status;
+        var subCategories = await _DbContext.SubCategories.Where(sc => sc.CategoryId == category.Id).ToListAsync();
+        foreach (var sub in subCategories)
+        {
+          sub.Status = model.Status;
+        }
+      }
+
+      await _DbContext.SaveChangesAsync();
+      return Json(new { success = true });
     }
 
     [HttpPost]
@@ -98,6 +147,5 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       await _DbContext.SaveChangesAsync();
       return Json(new { success = true });
     }
-
   }
 }
