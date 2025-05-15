@@ -185,9 +185,9 @@ namespace Shift_System_UI.Areas.Panel.Controllers
 
     [HttpPost]
     [AllowAnonymous]
-    public async Task<IActionResult> Login(string username, string password)
+    public async Task<IActionResult> Login(string phoneno, string password)
     {
-      return await _AuthenticationService.Login(username, password);
+      return await _AuthenticationService.Login(phoneno, password);
     }
 
     [HttpGet]
@@ -335,49 +335,49 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       return BadRequest($"E-posta doğrulama başarısız oldu: {errors}");
     }
 
-    [HttpPost]
-    [Authorize]
-    public async Task<JsonResult> ApiLogin(string password)
-    {
-      if (string.IsNullOrEmpty(User.Identity?.Name))
-      {
-        return Json(new { success = false, message = Messages.Login_Failed_TR });
-      }
-      // Kimlik doğrulama başarılıysa, API'ye login isteği yap
-      var loginModel = new LoginModel(User.Identity.Name, password, "");
-      var content = new StringContent(JsonConvert.SerializeObject(loginModel), Encoding.UTF8, StaticValueHelpers.ContentType);
-      var response = await _httpClient.PostAsync(ApiEndPoints.LoginEnddpoint, content);
-      if (!response.IsSuccessStatusCode)
-      {
-        return Json(new { success = false, message = Messages.Login_Failed_TR });
-      }
-      // Yanıtı JSON olarak deserializ edelim
-      var responseContent = await response.Content.ReadAsStringAsync();
-      var loginResponse = JsonConvert.DeserializeObject<dynamic>(responseContent);
-      // Token'ı al
-      string _token = loginResponse?.token?.ToString();
-      if (string.IsNullOrEmpty(_token))
-      {
-        return Json(new { success = false, message = Messages.Token_Could_Not_Be_Received_TR });
-      }
-      // Token'ı session'a kaydet
-      _httpContextAccessor.HttpContext.Session.SetString(StaticValueHelpers.CookieTokenName, _token);
-      // Token'ı cookie'ye kaydet
-      _httpContextAccessor.HttpContext.Response.Cookies.Append(StaticValueHelpers.CookieTokenName, _token, new CookieOptions
-      {
-        HttpOnly = true,
-        Secure = true,
-        SameSite = SameSiteMode.Strict
-      });
-      // Token'ın başarıyla kaydedilip kaydedilmediğini kontrol et
-      var testToken = _httpContextAccessor.HttpContext.Session.GetString(StaticValueHelpers.CookieTokenName);
-      if (string.IsNullOrEmpty(testToken))
-      {
-        return Json(new { success = false, message = Messages.Jwt_Token_Storage_Failed_TR });
-      }
-      // Mesaj yoksa varsayılan başarı mesajı gönder
-      return Json(new { success = true, message = loginResponse?.message?.ToString() ?? Messages.Token_Created_Success_TR, token = _token });
-    }
+    //[HttpPost]
+    //[Authorize]
+    //public async Task<JsonResult> ApiLogin(string password)
+    //{
+    //  if (string.IsNullOrEmpty(User.Identity?.Name))
+    //  {
+    //    return Json(new { success = false, message = Messages.Login_Failed_TR });
+    //  }
+    //  // Kimlik doğrulama başarılıysa, API'ye login isteği yap
+    //  var loginModel = new LoginModel(User.Identity.Name, password, "");
+    //  var content = new StringContent(JsonConvert.SerializeObject(loginModel), Encoding.UTF8, StaticValueHelpers.ContentType);
+    //  var response = await _httpClient.PostAsync(ApiEndPoints.LoginEnddpoint, content);
+    //  if (!response.IsSuccessStatusCode)
+    //  {
+    //    return Json(new { success = false, message = Messages.Login_Failed_TR });
+    //  }
+    //  // Yanıtı JSON olarak deserializ edelim
+    //  var responseContent = await response.Content.ReadAsStringAsync();
+    //  var loginResponse = JsonConvert.DeserializeObject<dynamic>(responseContent);
+    //  // Token'ı al
+    //  string _token = loginResponse?.token?.ToString();
+    //  if (string.IsNullOrEmpty(_token))
+    //  {
+    //    return Json(new { success = false, message = Messages.Token_Could_Not_Be_Received_TR });
+    //  }
+    //  // Token'ı session'a kaydet
+    //  _httpContextAccessor.HttpContext.Session.SetString(StaticValueHelpers.CookieTokenName, _token);
+    //  // Token'ı cookie'ye kaydet
+    //  _httpContextAccessor.HttpContext.Response.Cookies.Append(StaticValueHelpers.CookieTokenName, _token, new CookieOptions
+    //  {
+    //    HttpOnly = true,
+    //    Secure = true,
+    //    SameSite = SameSiteMode.Strict
+    //  });
+    //  // Token'ın başarıyla kaydedilip kaydedilmediğini kontrol et
+    //  var testToken = _httpContextAccessor.HttpContext.Session.GetString(StaticValueHelpers.CookieTokenName);
+    //  if (string.IsNullOrEmpty(testToken))
+    //  {
+    //    return Json(new { success = false, message = Messages.Jwt_Token_Storage_Failed_TR });
+    //  }
+    //  // Mesaj yoksa varsayılan başarı mesajı gönder
+    //  return Json(new { success = true, message = loginResponse?.message?.ToString() ?? Messages.Token_Created_Success_TR, token = _token });
+    //}
 
     public JsonResult ApiConnectionStatus()
     {

@@ -6,7 +6,7 @@ $("#loginBtn").on("click", function (event) {
   document.getElementById("spinnerlogin").style.display = "block";
 
   let _data = {
-    username: $("#username").val(),
+    phoneno: $("#phoneno").val(),
     password: $("#password").val()
   };
 

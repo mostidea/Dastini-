@@ -2,6 +2,7 @@
 {
     public static class Messages
     {
+        public const string PasswordConfirmMismatch_TR = "Şifreler Eşleşmiyor!";
         public const string BasketCleared = "Sepet Temizlendi!";
         public const string BasketNull = "Sepetiniz Boş!";
         public const string OrderCreated = "Sipariş Başarıyla Oluşturuldu!";

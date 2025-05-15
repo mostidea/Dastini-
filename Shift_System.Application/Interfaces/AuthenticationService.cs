@@ -28,9 +28,9 @@ namespace Shift_System.Application.Interfaces
       _SmsService = smsService;
     }
 
-    public async Task<JsonResult> Login(string username, string password)
+    public async Task<JsonResult> Login(string phone, string password)
     {
-      var user = await _UserManager.FindByNameAsync(username);
+      var user = _UserManager.Users.FirstOrDefault(u => u.PhoneNumber == phone);
       if (user == null)
         return new JsonResult(new { success = false, message = Messages.User_Not_Found_TR });
 
@@ -41,7 +41,6 @@ namespace Shift_System.Application.Interfaces
         return new JsonResult(new { success = false, message = "Hesabınız kilitlenmiştir. Lütfen sonra tekrar deneyin." });
 
       var result = await _SignInManager.CheckPasswordSignInAsync(user, password, true);
-
       if (!result.Succeeded)
       {
         int failedAttempts = await _UserManager.GetAccessFailedCountAsync(user);
@@ -54,35 +53,43 @@ namespace Shift_System.Application.Interfaces
 
         return new JsonResult(new { success = false, message = $"{Messages.Password_Failed_TR} Kalan deneme hakkı: {remainingAttempts}" });
       }
+
       var roles = await _UserManager.GetRolesAsync(user);
       if (roles == null || !roles.Any())
       {
         var otpCode = new Random().Next(100000, 999999);
         user.OTPCode = otpCode;
         await _UserManager.UpdateAsync(user);
+
         SmsSendModel _smsSendModel = new SmsSendModel
         {
           PhoneNumber = user.PhoneNumber,
-          Message = $"{otpCode} Giris OTP Kodu"
+          Message = $"{otpCode} Giriş OTP Kodunuzdur"
         };
         await _SmsService.SendSmsAsync(_smsSendModel);
-        return new JsonResult(new { success = true, message = "OTP kodunuz gönderildi. Lütfen doğrulayın.", step = "verify", phone = user.PhoneNumber });
+
+        return new JsonResult(new
+        {
+          success = true,
+          message = "OTP kodunuz gönderildi. Lütfen doğrulayın.",
+          step = "verify",
+          phone = user.PhoneNumber
+        });
       }
       else
       {
         await _SignInManager.SignInAsync(user, true);
         bool isPanel = roles.Any(role => role == "SuperAdmin" || role == "Dealer" || role == "Admin");
-        return new JsonResult(new { success = true, redirectUrl = isPanel ? "/Panel/Home/" : "/Home/Index/" });
+        return new JsonResult(new
+        {
+          success = true,
+          redirectUrl = isPanel ? "/Panel/Home/" : "/Home/Index/"
+        });
       }
     }
 
     public async Task<JsonResult> Register(RegistrationModel model)
     {
-      var existingUserByUsername = await _UserManager.FindByNameAsync(model.Username);
-      if (existingUserByUsername != null)
-      {
-        return new JsonResult(new { success = false, message = Messages.User_Already_Exists_TR });
-      }
 
       var existingUserByEmail = await _UserManager.FindByEmailAsync(model.Email);
       if (existingUserByEmail != null)
@@ -95,10 +102,24 @@ namespace Shift_System.Application.Interfaces
       {
         return new JsonResult(new { success = false, message = Messages.Phone_Already_Exists_TR });
       }
+      // Benzersiz kullanıcı adı üret (MobileXXXX)
+      string generatedUsername;
+      int tryCount = 0;
+      do
+      {
+        generatedUsername = "Web" + new Random().Next(1000, 9999);
+        tryCount++;
+
+        if (tryCount > 10)
+        {
+          return new JsonResult(new { success = false, message = "Benzersiz kullanıcı adı oluşturulamadı." });
+        }
+
+      } while (await _UserManager.FindByNameAsync(generatedUsername) != null);
 
       var user = new AppUser
       {
-        UserName = model.Username,
+        UserName = generatedUsername,
         FullName = model.Name + " " + model.Surname,
         Email = model.Email,
         PhoneNumber = model.PhoneNumber,
@@ -110,12 +131,10 @@ namespace Shift_System.Application.Interfaces
       {
         var token = await _UserManager.GenerateEmailConfirmationTokenAsync(user);
 
-        // **Dinamik URL Oluşturma**
         var request = _HttpContextAccessor.HttpContext.Request;
         var baseUrl = $"{request.Scheme}://{request.Host}";
         var callbackUrl = $"{baseUrl}/Panel/Auth/ConfirmEmail?userId={user.Id}&token={Uri.EscapeDataString(token)}";
 
-        // **E-posta Gönderme**
         var emailRequest = new EmailRequestDto
         {
           To = user.Email,
