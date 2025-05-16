@@ -10,7 +10,12 @@
 	<div class="card-header d-flex justify-content-between align-items-center">
 		<h5 class="card-title mb-0">
 			<i class="las la-chart-bar"></i> Aylık Kar/Zarar Raporu
+			@if (!(User.IsInRole("Dealer")))
+			{
+				<span class="badge bg-info ms-2">@ViewBag.StoreName</span>
+			}
 		</h5>
+
 	</div>
 
 	<div class="card-body">
@@ -50,8 +55,31 @@
 				</div>
 			</form>
 			<div class="d-flex justify-content-end gap-2 mb-3">
-				<a class="btn btn-sm btn-danger" href="@Url.Action("SalesSummaryExport", new { type = "pdf", dateFilter = ViewBag.DateFilter, searchQuery = ViewBag.SearchQuery, statusFilter = ViewBag.StatusFilter })">PDF Çıktısı</a>
-				<a class="btn btn-sm btn-success" href="@Url.Action("SalesSummaryExport", new { type = "excel", dateFilter = ViewBag.DateFilter, searchQuery = ViewBag.SearchQuery, statusFilter = ViewBag.StatusFilter })">Excel Çıktısı</a>
+
+				<a class="btn btn-sm btn-danger"
+					 href="@Url.Action("SalesSummaryExport", new {
+       type = "pdf",
+       dateFilter = ViewBag.DateFilter,
+       searchQuery = ViewBag.SearchQuery,
+       statusFilter = ViewBag.StatusFilter,
+       sortColumn = ViewBag.SortColumn,
+       sortOrder = ViewBag.SortOrder
+   })">PDF Çıktısı</a>
+
+				<a class="btn btn-sm btn-success"
+					 href="@Url.Action("SalesSummaryExport", new {
+       type = "excel",
+       dateFilter = ViewBag.DateFilter,
+       searchQuery = ViewBag.SearchQuery,
+       statusFilter = ViewBag.StatusFilter,
+       sortColumn = ViewBag.SortColumn,
+       sortOrder = ViewBag.SortOrder
+   })">Excel Çıktısı</a>
+
+				<a class="btn btn-secondary btn-sm disabled" href="javascript:void(0);" tabindex="-1" aria-disabled="true">
+					<i class="las la-sync"></i> @SharedResource.GetString("clear", currentCulture.Name)
+				</a>
+
 			</div>
 
 		</div>
@@ -59,15 +87,36 @@
 		<div class="card shadow-lg rounded-4 p-3">
 			<div class="table-responsive mt-2">
 				<table class="table table-hover">
+					@functions {
+						string SortUrl(string col)
+						{
+							var isCurrent = ViewBag.SortColumn == col;
+							var direction = isCurrent && ViewBag.SortOrder == "asc" ? "desc" : "asc";
+							return Url.Action("SalesSummary", new
+							{
+								page = ViewBag.CurrentPage,
+								pageSize = ViewBag.PageSize,
+								searchQuery = ViewBag.SearchQuery,
+								dateFilter = ViewBag.DateFilter,
+								statusFilter = ViewBag.StatusFilter,
+								sortColumn = col,
+								sortOrder = direction
+							});
+						}
+					}
 					<thead class="table-light">
 						<tr>
-							<th>Ay</th>
-							<th>Toplam Sipariş</th>
-							<th>Toplam Ürün Sayısı</th>
-							<th>Toplam Tutar</th>
-							<th>Tamamlanan Tutar</th>
-							<th>İade Tutarı</th>
-							<th>Toplam Kar</th>
+							<th><a style="color:blue" href="@SortUrl("MonthName")">Ay</a></th>
+							<th><a style="color:blue" href="@SortUrl("TotalOrders")">Toplam Sipariş</a></th>
+							<th><a style="color:blue" href="@SortUrl("TotalProductCount")">Toplam Ürün Sayısı</a></th>
+							<th><a style="color:blue" href="@SortUrl("TotalRevenue")">Toplam Tutar</a></th>
+							<th><a style="color:blue" href="@SortUrl("CompletedAmount")">Tamamlanan Tutar</a></th>
+							<th><a style="color:blue" href="@SortUrl("RefundAmount")">İade Tutarı</a></th>
+							<th><a style="color:blue" href="@SortUrl("Profit")">Toplam Kar</a></th>
+							<th><a style="color:blue" href="@SortUrl("CompletedOrderCount")">Tamamlanan Sayısı</a></th>
+							<th><a style="color:blue" href="@SortUrl("RefundedOrderCount")">İade Sayısı</a></th>
+							<th><a style="color:blue" href="@SortUrl("OtherOrderCount")">Diğer Sayısı</a></th>
+
 						</tr>
 					</thead>
 					<tbody>
@@ -81,6 +130,10 @@
 								<td>₺@item.CompletedAmount.ToString("N2")</td>
 								<td>₺@item.RefundAmount.ToString("N2")</td>
 								<td>₺@item.Profit.ToString("N2")</td>
+								<td>@item.CompletedOrderCount</td>
+								<td>@item.RefundedOrderCount</td>
+								<td>@item.OtherOrderCount</td>
+
 							</tr>
 						}
 					</tbody>

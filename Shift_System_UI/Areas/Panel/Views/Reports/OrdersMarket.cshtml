@@ -7,8 +7,15 @@
 <div class="card shadow-lg rounded-4">
 	<div class="card-header d-flex justify-content-between align-items-center">
 		<h5 class="card-title mb-0">
-			<i style="font-size:large" class="las la-store-alt"></i>  @SharedResource.GetString("customerorders", currentCulture.Name)
+			<i style="font-size:large" class="las la-store-alt"></i>
+			@SharedResource.GetString("customerorders", currentCulture.Name)
+
+			@if (!User.IsInRole("Dealer") && !string.IsNullOrEmpty(ViewBag.StoreName as string))
+			{
+				<span class="badge bg-info ms-2">@ViewBag.StoreName</span>
+			}
 		</h5>
+
 	</div>
 
 	<div class="card-body">
@@ -76,9 +83,10 @@
 					</a>
 
 					<!-- Temizle Butonu (Diğerleriyle yan yana ve sağda) -->
-					<a href="@Url.Action("OrdersMarket", "Reports")" class="btn btn-secondary btn-sm">
+					<a class="btn btn-secondary btn-sm disabled" href="javascript:void(0);" tabindex="-1" aria-disabled="true">
 						<i class="las la-sync"></i> @SharedResource.GetString("clear", currentCulture.Name)
 					</a>
+
 				</div>
 
 			</div>
@@ -191,3 +199,4 @@
 		</div>
 
 	</div>
+</div>
