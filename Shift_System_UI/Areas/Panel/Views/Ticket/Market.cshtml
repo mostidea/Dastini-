@@ -18,7 +18,7 @@
 			@if (Model != null && Model.Any())
 			{
 				<div class="table-responsive">
-					<table class="table table-bordered dataTable" id="datatable_2">
+					<table class="table table-hover dataTable" id="datatable_2">
 						<thead>
 							<tr>
 								<th>@SharedResource.GetString("ticketno", currentCulture.Name)</th>
@@ -50,8 +50,8 @@
 									</td>
 									<td>
 										<a href="javascript:void(0);" class="btn btn-sm btn-info" onclick="openTicketDetail(this)"
-										   data-id="@ticket.Id" data-slug="@ticket.Slug" data-subject="@ticket.Subject" data-name="@ticket.NameSurname" data-email="@ticket.EMail" data-phone="@ticket.Phone"
-										   data-date="@ticket.CreatedDate?.ToString("g")" data-status="@(ticket.Status == true ? "Closed" : "Open")" data-message="@ticket.Message" data-description="@ticket.Description">
+											 data-id="@ticket.Id" data-slug="@ticket.Slug" data-subject="@ticket.Subject" data-name="@ticket.NameSurname" data-email="@ticket.EMail" data-phone="@ticket.Phone"
+											 data-date="@ticket.CreatedDate?.ToString("g")" data-status="@(ticket.Status == true ? "Closed" : "Open")" data-message="@ticket.Message" data-description="@ticket.Description">
 											<i class="las la-edit"></i>
 										</a>
 									</td>
@@ -79,7 +79,7 @@
 
 			<div class="modal-body" id="ticketDetailBody">
 				<div class="table-responsive mt-2">
-					<table class="table table-bordered">
+					<table class="table table-hover">
 						<tr>
 							<th class="table-light" style="width: 20%;">Konu</th>
 							<td id="tdSubject" style="width: 30%"></td>
