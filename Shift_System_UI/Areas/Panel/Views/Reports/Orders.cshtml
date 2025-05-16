@@ -12,7 +12,7 @@
 
 			@if (!User.IsInRole("Dealer") && !string.IsNullOrEmpty(ViewBag.StoreName as string))
 			{
-				<span class="badge bg-info ms-2">@ViewBag.StoreName</span>
+				<span> - [@ViewBag.StoreName]</span>
 			}
 		</h5>
 
@@ -37,7 +37,7 @@
 							{
 								<option value="@option" selected="@(ViewBag.DateFilter == option ? "selected" : null)">
 									@(option == "" ? SharedResource.GetString("all", currentCulture.Name)
-															: SharedResource.GetString(option, currentCulture.Name))
+																: SharedResource.GetString(option, currentCulture.Name))
 								</option>
 							}
 						</select>
@@ -82,20 +82,20 @@
 				<div class="d-flex justify-content-end gap-2">
 					<!-- PDF Çıktısı Butonu -->
 					<a href="@Url.Action("ExportToPdf", "Reports", new { searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter })"
-						 class="btn btn-info btn-sm report-btn">
+					   class="btn btn-info btn-sm report-btn">
 						<i class="las la-file-pdf"></i> <span>PDF Rapor Çıktısı</span>
 					</a>
 
 					<!-- Excel Çıktısı Butonu -->
 					<a href="@Url.Action("ExportToExcel", "Reports", new { searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter })"
-						 class="btn btn-success btn-sm report-btn">
+					   class="btn btn-success btn-sm report-btn">
 						<i class="las la-file-excel"></i> <span>Excel Rapor Çıktısı</span>
 					</a>
 
 					<!-- Temizle Butonu -->
-				 <a class="btn btn-secondary btn-sm disabled" href="javascript:void(0);" tabindex="-1" aria-disabled="true">
-	<i class="las la-sync"></i> @SharedResource.GetString("clear", currentCulture.Name)
-</a>
+					<a class="btn btn-secondary btn-sm disabled" href="javascript:void(0);" tabindex="-1" aria-disabled="true">
+						<i class="las la-sync"></i> @SharedResource.GetString("clear", currentCulture.Name)
+					</a>
 
 				</div>
 
@@ -165,7 +165,7 @@
 										@(item.IsPaid == true ? "Tamamlandı" : "Beklemede")
 									</span>
 								</td>
-							 
+
 							</tr>
 						}
 					</tbody>
@@ -180,7 +180,7 @@
 						{
 							<li class="page-item">
 								<a class="page-link"
-									 href="@Url.Action("Orders", new { page = ViewBag.CurrentPage - 1, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize })">«</a>
+								   href="@Url.Action("Orders", new { page = ViewBag.CurrentPage - 1, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize })">«</a>
 							</li>
 						}
 
@@ -188,7 +188,7 @@
 						{
 							<li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
 								<a class="page-link @(i == ViewBag.CurrentPage ? "bg-info text-white" : "")"
-									 href="@Url.Action("Orders", new { page = i, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize })">@i</a>
+								   href="@Url.Action("Orders", new { page = i, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize })">@i</a>
 							</li>
 						}
 
@@ -196,7 +196,7 @@
 						{
 							<li class="page-item">
 								<a class="page-link"
-									 href="@Url.Action("Orders", new { page = ViewBag.CurrentPage + 1, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize })">»</a>
+								   href="@Url.Action("Orders", new { page = ViewBag.CurrentPage + 1, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize })">»</a>
 							</li>
 						}
 

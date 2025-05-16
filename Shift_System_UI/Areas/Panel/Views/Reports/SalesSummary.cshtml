@@ -9,10 +9,10 @@
 <div class="card shadow-lg rounded-4">
 	<div class="card-header d-flex justify-content-between align-items-center">
 		<h5 class="card-title mb-0">
-			<i class="las la-chart-bar"></i> Aylık Kar/Zarar Raporu
+			<i class="las la-chart-bar"></i> Kar/Zarar Raporları
 			@if (!(User.IsInRole("Dealer")))
 			{
-				<span class="badge bg-info ms-2">@ViewBag.StoreName</span>
+				<span> - [@ViewBag.StoreName]   </span>
 			}
 		</h5>
 
@@ -25,7 +25,7 @@
 			<form method="get">
 				<div class="row mb-3">
 					<div class="col-md-3">
-						<label class="fw-bold text-dark"> Tarih Filtresi</label>
+						<label class="fw-bold text-dark"> Tarih  </label>
 						<select name="dateFilter" class="form-select form-select-sm" onchange="this.form.submit()">
 							<option value="" selected="@(ViewBag.DateFilter == null ? "selected" : null)">Son 12 Ay</option>
 							<option value="thisyear" selected="@(ViewBag.DateFilter == "thisyear" ? "selected" : null)">Bu Yıl</option>
@@ -57,7 +57,7 @@
 			<div class="d-flex justify-content-end gap-2 mb-3">
 
 				<a class="btn btn-sm btn-danger"
-					 href="@Url.Action("SalesSummaryExport", new {
+				   href="@Url.Action("SalesSummaryExport", new {
        type = "pdf",
        dateFilter = ViewBag.DateFilter,
        searchQuery = ViewBag.SearchQuery,
@@ -67,7 +67,7 @@
    })">PDF Çıktısı</a>
 
 				<a class="btn btn-sm btn-success"
-					 href="@Url.Action("SalesSummaryExport", new {
+				   href="@Url.Action("SalesSummaryExport", new {
        type = "excel",
        dateFilter = ViewBag.DateFilter,
        searchQuery = ViewBag.SearchQuery,
@@ -113,9 +113,9 @@
 							<th><a style="color:blue" href="@SortUrl("CompletedAmount")">Tamamlanan Tutar</a></th>
 							<th><a style="color:blue" href="@SortUrl("RefundAmount")">İade Tutarı</a></th>
 							<th><a style="color:blue" href="@SortUrl("Profit")">Toplam Kar</a></th>
-							<th><a style="color:blue" href="@SortUrl("CompletedOrderCount")">Tamamlanan Sayısı</a></th>
-							<th><a style="color:blue" href="@SortUrl("RefundedOrderCount")">İade Sayısı</a></th>
-							<th><a style="color:blue" href="@SortUrl("OtherOrderCount")">Diğer Sayısı</a></th>
+							<th><a style="color:blue" href="@SortUrl("CompletedOrderCount")">Tamamlanan  </a></th>
+							<th><a style="color:blue" href="@SortUrl("RefundedOrderCount")">İade  </a></th>
+							<th><a style="color:blue" href="@SortUrl("OtherOrderCount")">Diğer  </a></th>
 
 						</tr>
 					</thead>
@@ -154,7 +154,7 @@
 						{
 							<li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
 								<a class="page-link @(i == ViewBag.CurrentPage ? "bg-info text-white" : "")"
-									 href="@Url.Action("SalesSummary", new { page = i, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, pageSize = ViewBag.PageSize })">@i</a>
+								   href="@Url.Action("SalesSummary", new { page = i, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, pageSize = ViewBag.PageSize })">@i</a>
 							</li>
 						}
 						@if (ViewBag.CurrentPage < ViewBag.TotalPages)
