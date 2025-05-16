@@ -31,7 +31,7 @@
 
 						@if (Model == null || !Model.Any())
 						{
-							<p> Sepet Boş </p>
+							<p>  <h3>  Sepet Boş </h3> </p>
 						}
 						else
 						{
@@ -142,300 +142,306 @@
 		</div>
 
 		<br />
-		<div class="row g-sm-5 g-3">
-			<div class="col-xxl-4 offset-xxl-8">
-				<div class="summery-box p-sticky">
-					<div class="summery-header">
-						<h3> Sipariş Özeti </h3>
-					</div>
-
-					<div class="summery-contain">
-						<div class="coupon-cart">
-							<div class="mb-3 coupon-box input-group">
-								<input type="email" class="form-control" id="exampleFormControlInput1" placeholder="Kupon Kodu">
-								<button class="btn-apply">Uygula</button>
-							</div>
+		@if (Model != null && Model.Any())
+		{
+			<div class="row g-sm-5 g-3">
+				<div class="col-xxl-4 offset-xxl-8">
+					<div class="summery-box p-sticky">
+						<div class="summery-header">
+							<h3> Sipariş Özeti </h3>
 						</div>
-						<ul>
-							<li>
-								<h4> Toplam </h4>
-								<h4 class="price"> @String.Format("{0:N2}", ViewBag.BasketTotal) ₺ </h4>
-							</li>
 
-							<li>
-								<h4>Kupon İndirimi  </h4>
-								@* <h4 class="price"> @String.Format("{0:N2}", ViewBag.CouponDiscount) ₺ </h4> *@
-								<h4 class="price"> @String.Format("{0:N2}", 0) ₺ </h4>
-							</li>
+						<div class="summery-contain">
+							<div class="coupon-cart">
+								<div class="mb-3 coupon-box input-group">
+									<input type="email" class="form-control" id="exampleFormControlInput1" placeholder="Kupon Kodu">
+									<button class="btn-apply">Uygula</button>
+								</div>
+							</div>
+							<ul>
+								<li>
+									<h4> Toplam </h4>
+									<h4 class="price"> @String.Format("{0:N2}", ViewBag.BasketTotal) ₺ </h4>
+								</li>
 
-							<li class="align-items-start">
-								<h4>KDV</h4>
-								<h4 class="price text-end"> %20 </h4>
-							</li>
-						</ul>
-					</div>
+								<li>
+									<h4>Kupon İndirimi  </h4>
+									@* <h4 class="price"> @String.Format("{0:N2}", ViewBag.CouponDiscount) ₺ </h4> *@
+									<h4 class="price"> @String.Format("{0:N2}", 0) ₺ </h4>
+								</li>
 
-					<ul class="summery-total">
-						<li class="list-total border-top-0">
-							<h4>Genel Toplam  </h4>
-							<h4 class="price theme-color"> @String.Format("{0:N2}", ViewBag.BasketTotalWithVAT) ₺ </h4>
-						</li>
-					</ul>
+								<li class="align-items-start">
+									<h4>KDV</h4>
+									<h4 class="price text-end"> %20 </h4>
+								</li>
+							</ul>
+						</div>
 
-					<div class="button-group cart-button">
-						<ul>
-							@* 	<li>
-								<button id="btnCheckout" class="btn btn-animation proceed-btn fw-bold">
-									Siparişi Kaydet
-								</button>
-							</li> *@
-							<li>
-								<button onclick="location.href = '/';" class="btn btn-light shopping-button text-dark">
-									<i class="fa-solid fa-arrow-left-long"></i>Return To Shopping
-								</button>
+						<ul class="summery-total">
+							<li class="list-total border-top-0">
+								<h4>Genel Toplam  </h4>
+								<h4 class="price theme-color"> @String.Format("{0:N2}", ViewBag.BasketTotalWithVAT) ₺ </h4>
 							</li>
 						</ul>
-					</div>
 
+						<div class="button-group cart-button">
+							<ul>
+								<li>
+									<button id="btnCheckout" class="btn btn-animation proceed-btn fw-bold">
+										Siparişi Kaydet
+									</button>
+								</li>
+								<li>
+									<button onclick="location.href = '/';" class="btn btn-light shopping-button text-dark">
+										<i class="fa-solid fa-arrow-left-long"></i>Return To Shopping
+									</button>
+								</li>
+							</ul>
+						</div>
+
+					</div>
 				</div>
 			</div>
-		</div>
+		}
 	</div>
 </section>
 
-<section class="checkout-section-2 section-b-space">
-	<div class="container-fluid-lg">
-		<div class="row">
-			<div class="col-lg-12">
-				<div class="left-sidebar-checkout">
-					<div class="checkout-detail-box">
-						<ul>
-							<li>
-								<div class="checkout-icon">
-									<lord-icon target=".nav-item" src="https://cdn.lordicon.com/ggihhudh.json" trigger="loop-on-hover" colors="primary:#121331,secondary:#646e78,tertiary:#0baf9a" class="lord-icon">
-									</lord-icon>
-								</div>
-								<div class="checkout-box">
-									<div class="checkout-title">
-										<h4>Delivery Address</h4>
+@if (Model != null && Model.Any())
+{
+	<section class="checkout-section-2 section-b-space">
+		<div class="container-fluid-lg">
+			<div class="row">
+				<div class="col-lg-12">
+					<div class="left-sidebar-checkout">
+						<div class="checkout-detail-box">
+							<ul>
+								<li>
+									<div class="checkout-icon">
+										<lord-icon target=".nav-item" src="https://cdn.lordicon.com/ggihhudh.json" trigger="loop-on-hover" colors="primary:#121331,secondary:#646e78,tertiary:#0baf9a" class="lord-icon">
+										</lord-icon>
 									</div>
+									<div class="checkout-box">
+										<div class="checkout-title">
+											<h4>Delivery Address</h4>
+										</div>
 
-									<div class="checkout-detail">
-										<div class="row g-4">
-											@if (User.Identity.IsAuthenticated)
-											{
-												@foreach (var item in ViewBag.UserAddresses)
+										<div class="checkout-detail">
+											<div class="row g-4">
+												@if (User.Identity.IsAuthenticated)
 												{
-													<div class="col-xxl-4 col-lg-12 col-md-4">
-														<div class="delivery-address-box">
-															<div>
-																<div class="form-check">
-																	<input class="form-check-input" style="font-size:large" name="selectedAddress" value="@item.Id" type="radio" id="address_@item.Id">
+													@foreach (var item in ViewBag.UserAddresses)
+													{
+														<div class="col-xxl-4 col-lg-12 col-md-4">
+															<div class="delivery-address-box">
+																<div>
+																	<div class="form-check">
+																		<input class="form-check-input" style="font-size:large" name="selectedAddress" value="@item.Id" type="radio" id="address_@item.Id">
+																	</div>
+
+																	<div class="label">
+																		<label for="address_@item.Id"> @item.Name </label>
+																	</div>
+
+																	<ul class="delivery-address-detail">
+																		<li>
+																			<h4 class="fw-500">  @item.Name </h4>
+																		</li>
+
+																		<li>
+																			<p class="text-content">
+																				<span class="text-title">Address:</span>
+																				@item.AddressLine1, @item.Neighbourhood.Name
+																			</p>
+																		</li>
+
+																		<li>
+																			<h6 class="text-content">
+																				<span class="text-title"> İl İlçe :</span>  @item.District.Name / @item.City.Name
+																			</h6>
+																		</li>
+
+																		<li>
+																			<h6 class="text-content">
+																				<span class="text-title"> Posta Kodu :</span> @item.PostalCode
+																			</h6>
+																		</li>
+
+																	</ul>
 																</div>
-
-																<div class="label">
-																	<label for="address_@item.Id"> @item.Name </label>
-																</div>
-
-																<ul class="delivery-address-detail">
-																	<li>
-																		<h4 class="fw-500">  @item.Name </h4>
-																	</li>
-
-																	<li>
-																		<p class="text-content">
-																			<span class="text-title">Address:</span>
-																			@item.AddressLine1, @item.Neighbourhood.Name
-																		</p>
-																	</li>
-
-																	<li>
-																		<h6 class="text-content">
-																			<span class="text-title"> İl İlçe :</span>  @item.District.Name / @item.City.Name
-																		</h6>
-																	</li>
-
-																	<li>
-																		<h6 class="text-content">
-																			<span class="text-title"> Posta Kodu :</span> @item.PostalCode
-																		</h6>
-																	</li>
-
-																</ul>
 															</div>
 														</div>
-													</div>
 
+													}
 												}
-											}
-											else
-											{
-												<small class="d-block text-center mb-2">  @SharedResource.GetString("loginneedforaddress", currentCulture.Name)  </small>
+												else
+												{
+													<small class="d-block text-center mb-2">  @SharedResource.GetString("loginneedforaddress", currentCulture.Name)  </small>
 
-												<div class="row">
-													<div class="col-md-6">
-														<div class="form-group mb-2">
-															<label for="firstName">  @SharedResource.GetString("name", currentCulture.Name) </label>
-															<input type="text" class="form-control" id="firstName">
-														</div>
-													</div>
-													<div class="col-md-6">
-														<div class="form-group mb-2">
-															<label for="lastName">  @SharedResource.GetString("surname", currentCulture.Name) </label>
-															<input type="text" class="form-control" id="lastName">
-														</div>
-													</div>
-												</div>
-
-												<div class="row">
-													<div class="col-md-6">
-														<div class="form-group mb-2">
-															<label for="email">  @SharedResource.GetString("email", currentCulture.Name) </label>
-															<input type="email" class="form-control" id="email">
-														</div>
-													</div>
-													<div class="col-md-6">
-														<div class="form-group mb-2">
-															<label for="phone"> @SharedResource.GetString("phone", currentCulture.Name)</label>
-															<input type="tel" class="form-control" id="phone">
-														</div>
-													</div>
-												</div>
-
-												<!-- İl, İlçe, Mahalle - 3 Sütun Halinde -->
-												<div class="row">
-													<div class="col-md-4">
-														<div class="form-group mb-2">
-															<label for="city"> @SharedResource.GetString("city", currentCulture.Name)</label>
-															<select class="form-control" id="city">
-																<option value="">  @SharedResource.GetString("selectcity", currentCulture.Name) </option>
-																@foreach (var city in ViewBag.CityList as List<City>)
-																{
-																	<option value="@city.Id">@city.Name</option>
-																}
-															</select>
-														</div>
-													</div>
-													<div class="col-md-4">
-														<div class="form-group mb-2">
-															<label for="district">  @SharedResource.GetString("district", currentCulture.Name)  </label>
-															<select class="form-control" id="district">
-																<option value="">  @SharedResource.GetString("selectcityfirst", currentCulture.Name)  </option>
-															</select>
-														</div>
-													</div>
-													<div class="col-md-4">
-														<div class="form-group mb-2">
-															<label for="neighbourhood"> @SharedResource.GetString("neighbourhood", currentCulture.Name)  </label>
-															<select class="form-control" id="neighbourhood">
-																<option value=""> @SharedResource.GetString("selectdistrictfirst", currentCulture.Name)  </option>
-															</select>
-														</div>
-													</div>
-												</div>
-
-												<div class="row">
-													<div class="col-md-6">
-														<div class="form-group mb-2">
-															<label for="postalCode"> @SharedResource.GetString("postalcode", currentCulture.Name)  </label>
-															<input type="number" class="form-control" id="postalCode" required />
-														</div>
-													</div>
-													<div class="col-md-6">
-														<div class="form-group mb-2">
-															<label for="addressLine1"> @SharedResource.GetString("addressdetail", currentCulture.Name)   </label>
-															<input type="text" class="form-control" id="addressLine1" placeholder="@SharedResource.GetString("streetandbuildingno", currentCulture.Name) ">
-														</div>
-													</div>
-												</div>
-											}
-
-										</div>
-									</div>
-								</div>
-							</li>
-
-							<li>
-								<div class="checkout-icon">
-									<lord-icon target=".nav-item" src="https://cdn.lordicon.com/qmcsqnle.json" trigger="loop-on-hover" colors="primary:#0baf9a,secondary:#0baf9a" class="lord-icon">
-									</lord-icon>
-								</div>
-								<div class="checkout-box">
-									<div class="checkout-title">
-										<h4>
-											 <a href="https://papel.com.tr/" target="_blank">
-	<img src="https://papel.com.tr/_next/static/media/logo-symbol-with-text.17a044f4.svg" alt="Papel Logo" width="150" />
-</a>
-  &nbsp; ile Güvenle Öde  
-										</h4>
-									</div>
-									<div class="accordion-item">
-										<div class="accordion-header" id="flush-headingOne">
-											<div class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne">
-												<div class="custom-form-check form-check mb-0">
-													<label class="form-check-label" for="credit">
-														<input class="form-check-input mt-0" type="radio" name="flexRadioDefault" id="credit">
-														Kredi Kartı Bilgileri
-													</label>
-												</div>
-											</div>
-											<div id="flush-collapseOne" class="accordion-collapse collapse"
-												 data-bs-parent="#accordionFlushExample">
-												<div class="accordion-body">
-													<form id="paymentForm">
-														<br />
-														<div class="row g-2">
-															<div class="col-xxl-3">
-																<div class="form-floating mb-lg-3 mb-2 theme-form-floating">
-																	<input type="text" class="form-control" name="CardHolderName" placeholder="Kart Sahibi">
-																	<label>Kart Sahibi</label>
-																</div>
-															</div>
-
-															<div class="col-xxl-3">
-																<div class="form-floating mb-lg-3 mb-2 theme-form-floating">
-																	<input type="text" class="form-control" name="CardNo" id="CardNo" placeholder="Kredi Kartı Numarası">
-																	<label>Kredi Kartı Numarası</label>
-																</div>
-															</div>
-
-															<div class="col-xxl-3">
-																<div class="form-floating mb-lg-3 mb-2 theme-form-floating">
-																	<input type="text" class="form-control" name="ExpireDate" id="ExpireDate" placeholder="Son Kullanma Tarihi">
-																	<label>Son Kullanma Tarihi</label>
-																</div>
-															</div>
-
-															<div class="col-xxl-3">
-																<div class="form-floating mb-lg-3 mb-2 theme-form-floating">
-																	<input type="text" class="form-control" name="Cvv" id="Cvv" placeholder="CVV">
-																	<label>CVV</label>
-																</div>
-															</div>
-
-															<div class="col-12 col-md-3 offset-md-9 text-md-end text-center">
-																<button type="submit" id="btnPay" class="btn btn-animation w-100 w-md-auto">
-																	3D Ödeme Yap
-																</button>
+													<div class="row">
+														<div class="col-md-6">
+															<div class="form-group mb-2">
+																<label for="firstName">  @SharedResource.GetString("name", currentCulture.Name) </label>
+																<input type="text" class="form-control" id="firstName">
 															</div>
 														</div>
+														<div class="col-md-6">
+															<div class="form-group mb-2">
+																<label for="lastName">  @SharedResource.GetString("surname", currentCulture.Name) </label>
+																<input type="text" class="form-control" id="lastName">
+															</div>
+														</div>
+													</div>
 
-													</form>
+													<div class="row">
+														<div class="col-md-6">
+															<div class="form-group mb-2">
+																<label for="email">  @SharedResource.GetString("email", currentCulture.Name) </label>
+																<input type="email" class="form-control" id="email">
+															</div>
+														</div>
+														<div class="col-md-6">
+															<div class="form-group mb-2">
+																<label for="phone"> @SharedResource.GetString("phone", currentCulture.Name)</label>
+																<input type="tel" class="form-control" id="phone">
+															</div>
+														</div>
+													</div>
 
-												</div>
+													<!-- İl, İlçe, Mahalle - 3 Sütun Halinde -->
+													<div class="row">
+														<div class="col-md-4">
+															<div class="form-group mb-2">
+																<label for="city"> @SharedResource.GetString("city", currentCulture.Name)</label>
+																<select class="form-control" id="city">
+																	<option value="">  @SharedResource.GetString("selectcity", currentCulture.Name) </option>
+																	@foreach (var city in ViewBag.CityList as List<City>)
+																	{
+																		<option value="@city.Id">@city.Name</option>
+																	}
+																</select>
+															</div>
+														</div>
+														<div class="col-md-4">
+															<div class="form-group mb-2">
+																<label for="district">  @SharedResource.GetString("district", currentCulture.Name)  </label>
+																<select class="form-control" id="district">
+																	<option value="">  @SharedResource.GetString("selectcityfirst", currentCulture.Name)  </option>
+																</select>
+															</div>
+														</div>
+														<div class="col-md-4">
+															<div class="form-group mb-2">
+																<label for="neighbourhood"> @SharedResource.GetString("neighbourhood", currentCulture.Name)  </label>
+																<select class="form-control" id="neighbourhood">
+																	<option value=""> @SharedResource.GetString("selectdistrictfirst", currentCulture.Name)  </option>
+																</select>
+															</div>
+														</div>
+													</div>
+
+													<div class="row">
+														<div class="col-md-6">
+															<div class="form-group mb-2">
+																<label for="postalCode"> @SharedResource.GetString("postalcode", currentCulture.Name)  </label>
+																<input type="number" class="form-control" id="postalCode" required />
+															</div>
+														</div>
+														<div class="col-md-6">
+															<div class="form-group mb-2">
+																<label for="addressLine1"> @SharedResource.GetString("addressdetail", currentCulture.Name)   </label>
+																<input type="text" class="form-control" id="addressLine1" placeholder="@SharedResource.GetString("streetandbuildingno", currentCulture.Name) ">
+															</div>
+														</div>
+													</div>
+												}
+
 											</div>
 										</div>
 									</div>
-								</div>
-							</li>
+								</li>
 
-						</ul>
+								<li>
+									<div class="checkout-icon">
+										<lord-icon target=".nav-item" src="https://cdn.lordicon.com/qmcsqnle.json" trigger="loop-on-hover" colors="primary:#0baf9a,secondary:#0baf9a" class="lord-icon">
+										</lord-icon>
+									</div>
+									<div class="checkout-box">
+										<div class="checkout-title">
+											<h4>
+												<a href="https://papel.com.tr/" target="_blank">
+													<img src="https://papel.com.tr/_next/static/media/logo-symbol-with-text.17a044f4.svg" alt="Papel Logo" width="150" />
+												</a>
+												&nbsp; ile Güvenle Öde
+											</h4>
+										</div>
+										<div class="accordion-item">
+											<div class="accordion-header" id="flush-headingOne">
+												<div class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne">
+													<div class="custom-form-check form-check mb-0">
+														<label class="form-check-label" for="credit">
+															<input class="form-check-input mt-0" type="radio" name="flexRadioDefault" id="credit">
+															Kredi Kartı Bilgileri
+														</label>
+													</div>
+												</div>
+												<div id="flush-collapseOne" class="accordion-collapse collapse"
+													 data-bs-parent="#accordionFlushExample">
+													<div class="accordion-body">
+														<form id="paymentForm">
+															<br />
+															<div class="row g-2">
+																<div class="col-xxl-3">
+																	<div class="form-floating mb-lg-3 mb-2 theme-form-floating">
+																		<input type="text" class="form-control" name="CardHolderName" placeholder="Kart Sahibi">
+																		<label>Kart Sahibi</label>
+																	</div>
+																</div>
+
+																<div class="col-xxl-3">
+																	<div class="form-floating mb-lg-3 mb-2 theme-form-floating">
+																		<input type="text" class="form-control" name="CardNo" id="CardNo" placeholder="Kredi Kartı Numarası">
+																		<label>Kredi Kartı Numarası</label>
+																	</div>
+																</div>
+
+																<div class="col-xxl-3">
+																	<div class="form-floating mb-lg-3 mb-2 theme-form-floating">
+																		<input type="text" class="form-control" name="ExpireDate" id="ExpireDate" placeholder="Son Kullanma Tarihi">
+																		<label>Son Kullanma Tarihi</label>
+																	</div>
+																</div>
+
+																<div class="col-xxl-3">
+																	<div class="form-floating mb-lg-3 mb-2 theme-form-floating">
+																		<input type="text" class="form-control" name="Cvv" id="Cvv" placeholder="CVV">
+																		<label>CVV</label>
+																	</div>
+																</div>
+
+																<div class="col-12 col-md-3 offset-md-9 text-md-end text-center">
+																	<button type="submit" id="btnPay" class="btn btn-animation w-100 w-md-auto">
+																		3D Ödeme Yap
+																	</button>
+																</div>
+															</div>
+
+														</form>
+
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</li>
+
+							</ul>
+						</div>
 					</div>
 				</div>
 			</div>
 		</div>
-	</div>
-</section>
+	</section>
+}
 
 <div id="basket-container"
 	 data-basket-empty="@SharedResource.GetString("basketempty", currentCulture.Name)"
@@ -444,6 +450,5 @@
 
 @section Scripts {
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.inputmask/5.0.8/jquery.inputmask.min.js"></script>
-
 	<script src="~/jsMarket/basket/index.js"></script>
 }
