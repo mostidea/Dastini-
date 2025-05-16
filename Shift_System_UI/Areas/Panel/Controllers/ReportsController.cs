@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Shift_System.Application.Interfaces;
 using Shift_System.Application.Repositories;
+using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Shared.Helpers;
 
@@ -25,10 +26,8 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       _UserLogSaveService = userLogSaveService;
     }
 
-    //ana merkez stok siparişleri görülecek. Eğer admin ise tüm kayıtları, mağaza ise sadece kendi sipariş raporlarını görebilecek
     [HttpGet("Panel/Reports/Orders/{storeId?}")]
-    public async Task<IActionResult> Orders(string searchQuery, string dateFilter, string statusFilter, string paymentFilter,
-        int pageSize = 250, int page = 1, string sortColumn = "CreatedDate", string sortOrder = "desc", Guid? storeId = null)
+    public async Task<IActionResult> Orders(string searchQuery, string dateFilter, string statusFilter, string paymentFilter, int pageSize = 250, int page = 1, string sortColumn = "CreatedDate", string sortOrder = "desc", Guid? storeId = null)
     {
       var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
       var userRoles = User.FindAll(ClaimTypes.Role).Select(r => r.Value).ToList();
@@ -326,26 +325,21 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       await _UserLogSaveService.SaveLog(userId, Guid.Parse(StaticValueHelpers.CreateReportOperationTypeId));
       return File(stream.ToArray(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "SiparisRaporu.xlsx");
     }
+
     /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// ///
-    //mağaza e-ticaret siparişlerini görülecek. Eğer admin ise tüm kayıtları, mağaza ise sadece kendi sipariş raporlarını görebilecek.
     [HttpGet("Panel/Reports/OrdersMarket/{storeId?}")]
-    public async Task<IActionResult> OrdersMarket(string searchQuery, string dateFilter, string statusFilter,
-       int pageSize = 250, int page = 1, string sortColumn = "CreatedDate", string sortOrder = "desc", Guid? storeId = null)
+    public async Task<IActionResult> OrdersMarket(string searchQuery, string dateFilter, string statusFilter, int pageSize = 250, int page = 1, string sortColumn = "CreatedDate", string sortOrder = "desc", Guid? storeId = null)
     {
       var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
       var userRoles = User.FindAll(ClaimTypes.Role).Select(r => r.Value).ToList();
       var query = _UnitOfWork.Repository<OrderMarket>().Entities.Include(o => o.OperationType).Include(o => o.Store).AsQueryable();
-
       if (!userRoles.Contains("SuperAdmin"))
       {
         if (storeId.HasValue)
         {
-          var hasAccess = await _UnitOfWork.Repository<Store>().Entities
-              .AnyAsync(s => s.Id == storeId.Value && s.UserId == userId);
-
+          var hasAccess = await _UnitOfWork.Repository<Store>().Entities.AnyAsync(s => s.Id == storeId.Value && s.UserId == userId);
           if (!hasAccess)
             return Forbid();
-
           query = query.Where(o => o.StoreId == storeId.Value);
         }
         else
@@ -357,12 +351,10 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       {
         query = query.Where(o => o.StoreId == storeId.Value);
       }
-
       if (!string.IsNullOrEmpty(searchQuery))
       {
         query = query.Where(o => o.OrderNumber.Contains(searchQuery));
       }
-
       DateTime startDate = DateTime.MinValue;
       DateTime endDate = DateTime.MaxValue;
       switch (dateFilter)
@@ -383,14 +375,12 @@ namespace Shift_System_UI.Areas.Panel.Controllers
           startDate = DateTime.Today.AddMonths(-3);
           break;
       }
-
       query = query.Where(o => o.CreatedDate >= startDate && o.CreatedDate < endDate);
 
       if (!string.IsNullOrEmpty(statusFilter))
       {
         query = query.Where(o => o.OperationType.Name == statusFilter);
       }
-
       query = sortColumn switch
       {
         "OrderNumber" => sortOrder == "asc" ? query.OrderBy(o => o.OrderNumber) : query.OrderByDescending(o => o.OrderNumber),
@@ -398,10 +388,8 @@ namespace Shift_System_UI.Areas.Panel.Controllers
         "OperationType.Name" => sortOrder == "asc" ? query.OrderBy(o => o.OperationType.Name) : query.OrderByDescending(o => o.OperationType.Name),
         _ => sortOrder == "asc" ? query.OrderBy(o => o.CreatedDate) : query.OrderByDescending(o => o.CreatedDate)
       };
-
       var totalItems = await query.CountAsync();
       var orders = await query.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
-
       ViewBag.SearchQuery = searchQuery;
       ViewBag.DateFilter = dateFilter;
       ViewBag.StatusFilter = statusFilter;
@@ -591,6 +579,180 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       workbook.SaveAs(stream);
       await _UserLogSaveService.SaveLog(userId, Guid.Parse(StaticValueHelpers.CreateReportOperationTypeId));
       return File(stream.ToArray(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "SiparisRaporu_Market.xlsx");
+    }
+
+
+
+
+
+
+    [HttpGet("Panel/Reports/SalesSummary/{storeId?}")]
+    public async Task<IActionResult> SalesSummary(string dateFilter, string searchQuery, string statusFilter, int pageSize = 100, int page = 1, string sortColumn = "CreatedDate", string sortOrder = "desc", Guid? storeId = null)
+    {
+      var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+      var userRoles = User.FindAll(ClaimTypes.Role).Select(r => r.Value).ToList();
+      var query = _UnitOfWork.Repository<OrderMarket>().Entities.Include(o => o.Store).Include(o => o.OrderDetailMarkets).Include(o => o.OperationType).Where(o => o.CreatedDate.HasValue).AsQueryable();
+      if (!userRoles.Contains("SuperAdmin"))
+      {
+        if (storeId.HasValue)
+        {
+          var hasAccess = await _UnitOfWork.Repository<Store>().Entities.AnyAsync(s => s.Id == storeId.Value && s.UserId == userId);
+          if (!hasAccess)
+            return Forbid();
+          query = query.Where(o => o.StoreId == storeId.Value);
+        }
+        else
+        {
+          query = query.Where(o => o.Store != null && o.Store.UserId == userId);
+        }
+      }
+      else if (storeId.HasValue)
+      {
+        query = query.Where(o => o.StoreId == storeId.Value);
+      }
+      if (!string.IsNullOrEmpty(searchQuery))
+        query = query.Where(o => o.OrderNumber.Contains(searchQuery));
+      if (!string.IsNullOrEmpty(statusFilter))
+        query = query.Where(o => o.OperationType.Name == statusFilter);
+      // Tarih filtresi
+      DateTime startDate = DateTime.Today.AddYears(-1);
+      if (dateFilter == "thisyear")
+        startDate = new DateTime(DateTime.Today.Year, 1, 1);
+      query = query.Where(o => o.CreatedDate >= startDate);
+      Guid orderCompleted = new Guid(StaticValueHelpers.OrderCompletedOperationTypeId); // Buraya tamamlanan sipariş OperationTypeId'yi yaz
+      Guid orderReturned = new Guid(StaticValueHelpers.OrderReturnOperationTypeId); // Buraya iade edilen sipariş OperationTypeId'yi yaz
+      var grouped = await query
+    .GroupBy(o => new { o.CreatedDate.Value.Year, o.CreatedDate.Value.Month })
+    .Select(g => new SalesSummaryViewModel
+    {
+      Year = g.Key.Year,
+      Month = g.Key.Month,
+      TotalOrders = g.Count(),
+      TotalRevenue = g.Sum(x => x.TotalPrice),
+      TotalProductCount = g.SelectMany(x => x.OrderDetailMarkets).Sum(x => x.Quantity),
+      RefundAmount = g.Where(x => x.OperationTypeId == orderReturned).Sum(x => x.TotalPrice),
+      CompletedAmount = g.Where(x => x.OperationTypeId == orderCompleted).Sum(x => x.TotalPrice),
+      Profit = g.Where(x => x.OperationTypeId == orderCompleted).Sum(x => x.TotalPrice) -
+                 g.Where(x => x.OperationTypeId == orderReturned).Sum(x => x.TotalPrice)
+    }).OrderByDescending(g => g.Year).ThenByDescending(g => g.Month).ToListAsync();
+      var totalItems = grouped.Count;
+      var pagedData = grouped.Skip((page - 1) * pageSize).Take(pageSize).ToList();
+      ViewBag.DateFilter = dateFilter;
+      ViewBag.SearchQuery = searchQuery;
+      ViewBag.StatusFilter = statusFilter;
+      ViewBag.PageSize = pageSize;
+      ViewBag.CurrentPage = page;
+      ViewBag.TotalPages = (int)Math.Ceiling((double)totalItems / pageSize);
+      ViewBag.SortColumn = sortColumn;
+      ViewBag.SortOrder = sortOrder;
+      return View(pagedData);
+    }
+
+    [HttpGet("Panel/Reports/SalesSummaryExport/{type}/{storeId?}")]
+    public async Task<IActionResult> SalesSummaryExport(string type, string dateFilter, string searchQuery, string statusFilter, Guid? storeId = null)
+    {
+      var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+      var userRoles = User.FindAll(ClaimTypes.Role).Select(r => r.Value).ToList();
+      var query = _UnitOfWork.Repository<OrderMarket>().Entities.Include(o => o.Store).Include(o => o.OrderDetailMarkets).Include(o => o.OperationType).Where(o => o.CreatedDate.HasValue).AsQueryable();
+      if (!userRoles.Contains("SuperAdmin"))
+      {
+        if (storeId.HasValue)
+        {
+          var hasAccess = await _UnitOfWork.Repository<Store>().Entities.AnyAsync(s => s.Id == storeId.Value && s.UserId == userId);
+          if (!hasAccess)
+            return Forbid();
+          query = query.Where(o => o.StoreId == storeId.Value);
+        }
+        else
+        {
+          query = query.Where(o => o.Store != null && o.Store.UserId == userId);
+        }
+      }
+      else if (storeId.HasValue)
+      {
+        query = query.Where(o => o.StoreId == storeId.Value);
+      }
+      if (!string.IsNullOrEmpty(searchQuery))
+        query = query.Where(o => o.OrderNumber.Contains(searchQuery));
+      if (!string.IsNullOrEmpty(statusFilter))
+        query = query.Where(o => o.OperationType.Name == statusFilter);
+      DateTime startDate = DateTime.Today.AddYears(-1);
+      if (dateFilter == "thisyear")
+        startDate = new DateTime(DateTime.Today.Year, 1, 1);
+      query = query.Where(o => o.CreatedDate >= startDate);
+      Guid orderCompleted = new Guid(StaticValueHelpers.OrderCompletedOperationTypeId); // Buraya tamamlanan sipariş OperationTypeId'yi yaz
+      Guid orderReturned = new Guid(StaticValueHelpers.OrderReturnOperationTypeId); // Buraya iade edilen sipariş OperationTypeId'yi yaz
+      var grouped = await query.GroupBy(o => new { o.CreatedDate.Value.Year, o.CreatedDate.Value.Month }).Select(g => new SalesSummaryViewModel
+      {
+        Year = g.Key.Year,
+        Month = g.Key.Month,
+        TotalOrders = g.Count(),
+        TotalRevenue = g.Sum(x => x.TotalPrice),
+        TotalProductCount = g.SelectMany(x => x.OrderDetailMarkets).Sum(x => x.Quantity),
+        RefundAmount = g.Where(x => x.OperationTypeId == orderReturned).Sum(x => x.TotalPrice),
+        CompletedAmount = g.Where(x => x.OperationTypeId == orderCompleted).Sum(x => x.TotalPrice),
+        Profit = g.Where(x => x.OperationTypeId == orderCompleted).Sum(x => x.TotalPrice) -
+                 g.Where(x => x.OperationTypeId == orderReturned).Sum(x => x.TotalPrice)
+      }).OrderByDescending(g => g.Year).ThenByDescending(g => g.Month).ToListAsync();
+      if (type.ToLower() == "pdf")
+      {
+        using var stream = new MemoryStream();
+        var document = new Document(PageSize.A4.Rotate(), 25, 25, 30, 30);
+        PdfWriter.GetInstance(document, stream);
+        document.Open();
+        var font = FontFactory.GetFont(FontFactory.HELVETICA, 10);
+        var table = new PdfPTable(4) { WidthPercentage = 100 };
+        table = new PdfPTable(7) { WidthPercentage = 100 };
+        table.AddCell(new Phrase("Ay", font));
+        table.AddCell(new Phrase("Toplam Sipariş", font));
+        table.AddCell(new Phrase("Toplam Ürün Sayısı", font));
+        table.AddCell(new Phrase("Toplam Tutar (₺)", font));
+        table.AddCell(new Phrase("Tamamlanan (₺)", font));
+        table.AddCell(new Phrase("İade (₺)", font));
+        table.AddCell(new Phrase("Toplam Kar (₺)", font));
+        foreach (var item in grouped)
+        {
+          table.AddCell(item.MonthName);
+          table.AddCell(item.TotalOrders.ToString());
+          table.AddCell(item.TotalProductCount.ToString());
+          table.AddCell(item.TotalRevenue.ToString("N2"));
+          table.AddCell(item.CompletedAmount.ToString("N2"));
+          table.AddCell(item.RefundAmount.ToString("N2"));
+          table.AddCell(item.Profit.ToString("N2"));
+        }
+        document.Add(table);
+        document.Close();
+        return File(stream.ToArray(), "application/pdf", "KarZararRaporu.pdf");
+      }
+      else if (type.ToLower() == "excel")
+      {
+        using var workbook = new XLWorkbook();
+        var worksheet = workbook.Worksheets.Add("Kar-Zarar Raporu");
+        worksheet.Cell(1, 1).Value = "Ay";
+        worksheet.Cell(1, 2).Value = "Toplam Sipariş";
+        worksheet.Cell(1, 3).Value = "Toplam Ürün Sayısı";
+        worksheet.Cell(1, 4).Value = "Toplam Tutar (₺)";
+        worksheet.Cell(1, 5).Value = "Tamamlanan (₺)";
+        worksheet.Cell(1, 6).Value = "İade (₺)";
+        worksheet.Cell(1, 7).Value = "Toplam Kar (₺)";
+        int row = 2;
+        foreach (var item in grouped)
+        {
+          worksheet.Cell(row, 1).Value = item.MonthName;
+          worksheet.Cell(row, 2).Value = item.TotalOrders;
+          worksheet.Cell(row, 3).Value = item.TotalProductCount;
+          worksheet.Cell(row, 4).Value = item.TotalRevenue;
+          worksheet.Cell(row, 5).Value = item.CompletedAmount;
+          worksheet.Cell(row, 6).Value = item.RefundAmount;
+          worksheet.Cell(row, 7).Value = item.Profit;
+          row++;
+        }
+        worksheet.Columns().AdjustToContents();
+        using var stream = new MemoryStream();
+        workbook.SaveAs(stream);
+        return File(stream.ToArray(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "KarZararRaporu.xlsx");
+      }
+      return BadRequest("Geçersiz format türü");
     }
 
   }

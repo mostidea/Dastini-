@@ -1,0 +1,119 @@
+﻿@model IEnumerable<SalesSummaryViewModel>
+@using System.Globalization
+@using static Shift_System_UI.Areas.Panel.Controllers.ReportsController
+
+@{
+	var currentCulture = new CultureInfo("tr-TR");
+}
+
+<div class="card shadow-lg rounded-4">
+	<div class="card-header d-flex justify-content-between align-items-center">
+		<h5 class="card-title mb-0">
+			<i class="las la-chart-bar"></i> Aylık Kar/Zarar Raporu
+		</h5>
+	</div>
+
+	<div class="card-body">
+
+		<div class="card shadow-lg rounded-4 p-3">
+
+			<form method="get">
+				<div class="row mb-3">
+					<div class="col-md-3">
+						<label class="fw-bold text-dark"> Tarih Filtresi</label>
+						<select name="dateFilter" class="form-select form-select-sm" onchange="this.form.submit()">
+							<option value="" selected="@(ViewBag.DateFilter == null ? "selected" : null)">Son 12 Ay</option>
+							<option value="thisyear" selected="@(ViewBag.DateFilter == "thisyear" ? "selected" : null)">Bu Yıl</option>
+						</select>
+					</div>
+					<div class="col-md-3">
+						<label class="fw-bold text-dark">Sipariş No</label>
+						<input type="text" name="searchQuery" class="form-control form-control-sm" value="@ViewBag.SearchQuery" onchange="this.form.submit()" />
+					</div>
+					<div class="col-md-3">
+						<label class="fw-bold text-dark">Durum</label>
+						<select name="statusFilter" class="form-select form-select-sm" onchange="this.form.submit()">
+							<option value="">Tümü</option>
+							<option value="Sipariş Tamamlandı" selected="@(ViewBag.StatusFilter == "Sipariş Tamamlandı" ? "selected" : null)">Tamamlandı</option>
+							<option value="Beklemede" selected="@(ViewBag.StatusFilter == "Beklemede" ? "selected" : null)">Beklemede</option>
+						</select>
+					</div>
+					<div class="col-md-3">
+						<label class="fw-bold text-dark">Satır Sayısı</label>
+						<select name="pageSize" class="form-select form-select-sm" onchange="this.form.submit()">
+							@foreach (var size in new List<int> { 50, 100, 250, 500 })
+							{
+								<option value="@size" selected="@(ViewBag.PageSize == size ? "selected" : null)">@size</option>
+							}
+						</select>
+					</div>
+				</div>
+			</form>
+			<div class="d-flex justify-content-end gap-2 mb-3">
+				<a class="btn btn-sm btn-danger" href="@Url.Action("SalesSummaryExport", new { type = "pdf", dateFilter = ViewBag.DateFilter, searchQuery = ViewBag.SearchQuery, statusFilter = ViewBag.StatusFilter })">PDF Çıktısı</a>
+				<a class="btn btn-sm btn-success" href="@Url.Action("SalesSummaryExport", new { type = "excel", dateFilter = ViewBag.DateFilter, searchQuery = ViewBag.SearchQuery, statusFilter = ViewBag.StatusFilter })">Excel Çıktısı</a>
+			</div>
+
+		</div>
+
+		<div class="card shadow-lg rounded-4 p-3">
+			<div class="table-responsive mt-2">
+				<table class="table table-bordered table-hover">
+					<thead class="table-light">
+						<tr>
+							<th>Ay</th>
+							<th>Toplam Sipariş</th>
+							<th>Toplam Ürün Sayısı</th>
+							<th>Toplam Tutar</th>
+							<th>Tamamlanan Tutar</th>
+							<th>İade Tutarı</th>
+							<th>Toplam Kar</th>
+						</tr>
+					</thead>
+					<tbody>
+						@foreach (var item in Model)
+						{
+							<tr>
+								<td>@item.MonthName</td>
+								<td>@item.TotalOrders</td>
+								<td>@item.TotalProductCount</td>
+								<td>₺@item.TotalRevenue.ToString("N2")</td>
+								<td>₺@item.CompletedAmount.ToString("N2")</td>
+								<td>₺@item.RefundAmount.ToString("N2")</td>
+								<td>₺@item.Profit.ToString("N2")</td>
+							</tr>
+						}
+					</tbody>
+
+				</table>
+			</div>
+
+			<div class="text-center mt-3">
+				<nav>
+					<ul class="pagination justify-content-center flex-wrap">
+						@if (ViewBag.CurrentPage > 1)
+						{
+							<li class="page-item">
+								<a class="page-link" href="@Url.Action("SalesSummary", new { page = ViewBag.CurrentPage - 1, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, pageSize = ViewBag.PageSize })">«</a>
+							</li>
+						}
+						@for (int i = 1; i <= ViewBag.TotalPages; i++)
+						{
+							<li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+								<a class="page-link @(i == ViewBag.CurrentPage ? "bg-info text-white" : "")"
+									 href="@Url.Action("SalesSummary", new { page = i, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, pageSize = ViewBag.PageSize })">@i</a>
+							</li>
+						}
+						@if (ViewBag.CurrentPage < ViewBag.TotalPages)
+						{
+							<li class="page-item">
+								<a class="page-link" href="@Url.Action("SalesSummary", new { page = ViewBag.CurrentPage + 1, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, pageSize = ViewBag.PageSize })">»</a>
+							</li>
+						}
+					</ul>
+				</nav>
+			</div>
+		</div>
+
+	</div>
+</div>

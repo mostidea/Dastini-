@@ -19,17 +19,15 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       _UnitOfWork = unitOfWork;
       _OrderServiceMarket = orderServiceMarket;
     }
-     
+
     [HttpGet]
     public async Task<IActionResult> Detail(Guid id)
     {
       ViewBag.Stores = await _UnitOfWork.Repository<Store>().Entities.Include(x => x.AppUser).ToListAsync();
       var orderDetails = await _OrderServiceMarket.GetOrderDetailsByIdAsync(id);
       var orderMarket = orderDetails.First().OrderMarket;
-      var storeStockList = orderMarket.StoreId.HasValue ? await _UnitOfWork.Repository<ProductStockOfStore>().Entities
-              .Where(x => x.StoreId == orderMarket.StoreId).ToListAsync() : new List<ProductStockOfStore>();
-      var productVariantStockList = User.IsInRole("SuperAdmin") ? await _UnitOfWork.Repository<ProductVariant>().Entities
-  .Where(x => orderDetails.Select(d => d.ProductVariantId).Distinct().Contains(x.Id)).ToListAsync() : new List<ProductVariant>();
+      var storeStockList = orderMarket.StoreId.HasValue ? await _UnitOfWork.Repository<ProductStockOfStore>().Entities.Where(x => x.StoreId == orderMarket.StoreId).ToListAsync() : new List<ProductStockOfStore>();
+      var productVariantStockList = User.IsInRole("SuperAdmin") ? await _UnitOfWork.Repository<ProductVariant>().Entities.Where(x => orderDetails.Select(d => d.ProductVariantId).Distinct().Contains(x.Id)).ToListAsync() : new List<ProductVariant>();
       ViewBag.StoreStockList = storeStockList;
       ViewBag.MainStockList = User.IsInRole("SuperAdmin") ? productVariantStockList : null;
       return View(orderDetails);
