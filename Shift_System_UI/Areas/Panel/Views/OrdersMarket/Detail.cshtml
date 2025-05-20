@@ -16,6 +16,9 @@
 	}
 }
 
+<button class="btn btn-danger" onclick="createShipmentZincirli()"> MNG Gönderi Başlat </button>
+<pre id="result" class="mt-3 text-break"></pre>
+
 <div class="card shadow-lg rounded-4">
 	<div class="card-header d-flex justify-content-between align-items-center">
 		<h5 class="card-title mb-0">
@@ -31,7 +34,7 @@
 				</button>
 			</div>
 			<div class="row col-md-12">
-				<div class="col-md-6">
+				<div class="col-md-5">
 					<b class=""> Alıcı Bilgileri </b> <br />  <hr />
 
 					@if (orderMarket?.AddressId != null && orderMarket?.Address != null)
@@ -50,7 +53,7 @@
 					}
 				</div>
 
-				<div class="col-md-6">
+				<div class="col-md-7">
 
 					<b> Fatura Bilgileri </b> <br />  <hr />
 					@if (orderMarket?.AddressId != null)
@@ -67,20 +70,62 @@
 						<p>Mail Adres : @orderMarket?.Email</p>
 						<hr />
 					}
-				 
+
+					@if (orderMarket.Shipped == true && !string.IsNullOrEmpty(orderMarket.TrackingNumber))
+					{
+						<div class="alert alert-success mt-3">
+							<h5 class="mb-2">
+								<i class="las la-truck-moving"></i> Kargo Bilgileri
+							</h5>
+
+							<p>
+								<strong>Kargo Firması:</strong>
+								@(orderMarket.CargoCompany == 2 ? "Yurtiçi Kargo" : orderMarket.CargoCompany == 1 ? "MNG Kargo" : "Bilinmiyor")
+							</p>
+							<p><strong>Kargo Takip No:</strong> @orderMarket.TrackingNumber</p>
+
+							<div class="d-flex flex-wrap gap-2 justify-content-start">
+								<button class="btn btn-info btn-sm" onclick="getZpl('@orderMarket.Id')">
+									<i class="las la-barcode"></i> Etiketi Göster
+								</button>
+
+								@if (!string.IsNullOrEmpty(orderMarket.TrackingNumber))
+								{
+									var trackingUrl = $"https://www.yurticikargo.com/tr/online-servisler/gonderi-sorgula?code={orderMarket.TrackingNumber}";
+									<button onclick="window.open('@trackingUrl', '_blank')" class="btn btn-primary btn-sm">
+										<i class="las la-external-link-alt"></i> Firma Sitesinde Aç
+									</button>
+								}
+
+								<button class="btn btn-sm btn-dark" onclick="queryShipmentStatus('@orderMarket.TrackingNumber')">
+									<i class="las la-search-location"></i> Kargo Hareketlerini Sorgula
+								</button>
+							</div>
+
+							<div id="shipment-status" class="mt-3 text-dark small fw-semibold"></div>
+						</div>
+					}
+
+
 					@if (orderMarket?.IsRejected == true)
 					{
 						<p>Red Cevabı: @orderMarket?.RejectedAnswer</p>
 					}
 
-					<div class="d-flex align-items-center gap-2">
-					 Kargo Firması: 
-						<select class="form-select form-select-sm" id="productBrand" name="BrandId" required style="width: 200px;">
-							<option value="1">DHL Kargo</option>
-							<option value="2">Yurt İçi Kargo</option>
-						</select>
-						<button type="button" class="btn btn-success btn-sm">Kargo Qr Oluştur</button>
-					</div>
+					@if (orderMarket.Shipped == false || string.IsNullOrEmpty(orderMarket.TrackingNumber))
+					{
+						<div class="d-flex align-items-center gap-2">
+							Kargo Firması:
+							<select class="form-select form-select-sm" id="cargoCompanySelector" style="width: 200px;">
+								<option value="1" disabled selected="@(orderMarket?.CargoCompany == 1 ? "selected" : null)">MNG Kargo</option>
+								<option value="2"  selected="@(orderMarket?.CargoCompany == 2 ? "selected" : null)">Yurtiçi Kargo</option>
+							</select>
+							<button class="btn btn-sm btn-success" onclick="sendShipment('@orderMarket.Id')">
+								Kargo Sürecini Başlat
+							</button>
+
+						</div>
+					}
 					<br />
 
 					<button type="button" class="btn btn-info btn-sm">Fatura Oluştur</button>
@@ -92,7 +137,7 @@
 						</button>
 					}
 
-					<button type="button" class="btn btn-danger btn-sm">Siparişi İptal Et</button>
+					<button type="button" class="btn btn-danger btn-sm"> Siparişi İptal Et </button>
 					<br /> <br />
 				</div>
 			</div>
@@ -246,9 +291,8 @@
 									<td>@store.Address</td>
 									<td>@store.AppUser.FullName</td>
 									<td>
-										<button class="btn btn-sm btn-info assignStoreBtn"
-												data-store-id="@store.Id">
-											<i class="las la-check-circle"></i> Ata
+										<button class="btn btn-sm btn-info assignStoreBtn" data-store-id="@store.Id">
+											<i class="las la-check-circle"></i> Atama Yap
 										</button>
 									</td>
 								</tr>
@@ -264,3 +308,22 @@
 @section Scripts {
 	<script src="~/js/ordersmarket/detail.js"></script>
 }
+
+<div class="modal fade" id="zplModal" tabindex="-1" aria-labelledby="zplModalLabel" aria-hidden="true">
+	<div class="modal-dialog modal-xl">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="zplModalLabel">Yurtiçi Kargo Barkod</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+			</div>
+			<div class="modal-body">
+				<img id="zplPreviewImage" style="display: none; max-width: 100%;" class="mt-3 rounded shadow" />
+
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-dark" onclick="printZpl()">Yazdır</button>
+				<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+			</div>
+		</div>
+	</div>
+</div>
