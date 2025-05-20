@@ -15,6 +15,7 @@ using Shift_System_UI.Data;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddHttpClient<IPaymentService, PapelPaymentService>();
+builder.Services.AddScoped<ICargoService, CargoService>();
 
 // 🔹 Localization için servisleri ekle
 var supportedCultures = new[]
