@@ -95,12 +95,11 @@
 
 		<div class="card shadow-lg rounded-4 p-3">
 
-			<!-- Tablo -->
 			<div class="table-responsive mt-2">
 				<table class="table table-hover">
 					<thead class="table-light">
 						<tr>
-							<th> MAĞAZA </th>
+							<th> Atanan Mağaza </th>
 							<th>
 								<a style="color:blue" href="@Url.Action("OrdersMarket", new { searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize, page = ViewBag.CurrentPage, sortColumn = "OrderNumber", sortOrder = ViewBag.SortColumn == "OrderNumber" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
 									Sipariş No  @(ViewBag.SortColumn == "OrderNumber" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
@@ -140,7 +139,7 @@
 								</td>
 
 								<td> <a style="color:blue" href="/Panel/OrdersMarket/Detail/@item.Id"> @item.OrderNumber  </a> </td>
-								<td>₺@item.TotalPrice.ToString("F2")</td>
+								<td>₺ @item.TotalPrice.ToString("F2")</td>
 								<td>
 									<span style="font-size:smaller" class="badge @(item.OperationType?.Name switch {
         "Sipariş Reddedildi" => "bg-danger", "Sipariş Tamamlandı" => "bg-success",
@@ -158,7 +157,7 @@
 									</span>
 								</td>
 								<td>
-										<span style="font-size:smaller" class="badge @(item.Shipped == true ? "bg-success" : "bg-warning")">
+									<span style="font-size:smaller" class="badge @(item.Shipped == true ? "bg-success" : "bg-warning")">
 										@(item.Shipped == true ? "Kargoya Verildi" : "-")
 									</span>
 								</td>
@@ -170,7 +169,6 @@
 				</table>
 			</div>
 
-			<!-- Pagination -->
 			<div id="pagination" class="text-center mt-3">
 				<nav>
 					<ul class="pagination justify-content-center flex-wrap">

@@ -88,6 +88,9 @@ function queryShipmentStatus(cargoKey) {
   });
 }
 
+
+
+
 function sendShipment(orderId) {
   var cargoCompany = parseInt($("#cargoCompanySelector").val());
   let kargoAdi = cargoCompany === 1 ? "MNG Kargo" : "Yurtiçi Kargo";
@@ -101,22 +104,46 @@ function sendShipment(orderId) {
     cancelButtonText: "İptal"
   }).then((result) => {
     if (result.isConfirmed) {
+      const $btn = $(`[onclick="sendShipment('${orderId}')"]`);
+      const originalText = $btn.html();
+
+      $btn.prop("disabled", true).html('<i class="fas fa-spinner fa-spin"></i> İşleniyor. Lütfen bekleyin...');
+
       $.ajax({
         url: '/Panel/OrdersMarket/CreateShipment',
         type: 'POST',
         data: { orderId: orderId, cargoCompany: cargoCompany },
         success: function (res) {
-          Swal.fire("Başarılı", res.message || "Kargo oluşturuldu.", "success").then(() => {
+          Swal.fire({
+            title: "Bilgi",
+            text: res.message || "Kargo oluşturuldu.",
+            icon: "success"
+          }).then(() => {
             location.reload();
           });
         },
         error: function (xhr) {
-          Swal.fire("Hata", xhr.responseText || "İşlem sırasında bir hata oluştu.", "error");
+          let message = "İşlem sırasında bir hata oluştu.";
+          try {
+            message = xhr.responseText;
+          } catch (e) { }
+
+          // 🔥 JSON değilse hata yerine warning göstermek için kontrol
+          Swal.fire({
+            title: "Uyarı",
+            text: message,
+            icon: "warning"
+          });
+
+          $btn.prop("disabled", false).html(originalText);
         }
       });
     }
   });
 }
+
+
+
 
 function getZpl(orderId) {
   $.ajax({
