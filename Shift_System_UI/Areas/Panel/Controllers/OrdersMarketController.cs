@@ -39,7 +39,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
         if (!isOwner)
           return Forbid();
       }
-      ViewBag.Stores = await _UnitOfWork.Repository<Store>().Entities.Include(x => x.AppUser).ToListAsync();
+      ViewBag.Stores = await _UnitOfWork.Repository<Store>().Entities.Include(x => x.AppUser).Include(x => x.City).Include(x => x.District).ToListAsync();
       var storeStockList = orderMarket.StoreId.HasValue
           ? await _UnitOfWork.Repository<ProductStockOfStore>().Entities.Where(x => x.StoreId == orderMarket.StoreId).ToListAsync()
           : new List<ProductStockOfStore>();
