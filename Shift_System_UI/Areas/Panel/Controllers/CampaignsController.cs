@@ -33,55 +33,81 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     {
       if (ImageFile != null)
       {
-        var fileName = $"{Guid.NewGuid()}_{ImageFile.FileName}";
-        var path = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/uploads/", fileName);
-        using (var stream = new FileStream(path, FileMode.Create))
-        {
+        var fileName = $"{Guid.NewGuid()}_{Path.GetFileName(ImageFile.FileName)}";
+        var uploadPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/uploads/", fileName);
+        await using (var stream = new FileStream(uploadPath, FileMode.Create))
           await ImageFile.CopyToAsync(stream);
-        }
         model.ImageUrl = "/uploads/" + fileName;
       }
-
       if (string.IsNullOrWhiteSpace(model.Name))
-      {
         return Json(new { success = false, message = "Başlık zorunludur!" });
-      }
-
-      if (!SubCategoryIds.Any() && (BrandIds == null || !BrandIds.Any()))
-      {
+      if (!SubCategoryIds.Any() && !BrandIds.Any())
         return Json(new { success = false, message = "En az bir alt kategori veya marka seçmelisiniz!" });
-      }
-
-      foreach (var subId in SubCategoryIds)
+      static async Task<string> GenerateUniqueSlug(string baseSlug, IUnitOfWork uow)
       {
-        foreach (var brandId in BrandIds)
+        var slug = baseSlug;
+        var rnd = new Random();
+        while (await uow.Repository<Campaign>().Entities.AnyAsync(c => c.Slug == slug))
         {
-          string slug;
-          bool exists;
-          do
+          slug = $"{baseSlug}-{rnd.Next(10000, 99999)}";
+        }
+        return slug;
+      }
+      if (SubCategoryIds.Any() && BrandIds.Any())
+      {
+        foreach (var subId in SubCategoryIds)
+        {
+          foreach (var brandId in BrandIds)
           {
-            var random = new Random();
-            var randomCode = random.Next(10000, 99999);
-            slug = $"{model.Slug}-{randomCode}";
-            exists = await _UnitOfWork.Repository<Campaign>().Entities.AnyAsync(c => c.Slug == slug);
-          } while (exists);
-
-          var campaign = new Campaign
+            var slug = await GenerateUniqueSlug(model.Slug, _UnitOfWork);
+            var camp = new Campaign
+            {
+              Slug = slug,
+              Name = model.Name,
+              DiscountRate = model.DiscountRate,
+              ImageUrl = model.ImageUrl,
+              SubCategoryId = subId,
+              BrandId = brandId
+            };
+            await _UnitOfWork.Repository<Campaign>().AddAsync(camp);
+          }
+        }
+      }
+      else if (SubCategoryIds.Any())
+      {
+        foreach (var subId in SubCategoryIds)
+        {
+          var slug = await GenerateUniqueSlug(model.Slug, _UnitOfWork);
+          var camp = new Campaign
           {
             Slug = slug,
             Name = model.Name,
             DiscountRate = model.DiscountRate,
             ImageUrl = model.ImageUrl,
             SubCategoryId = subId,
-            BrandId = brandId
+            BrandId = null
           };
-
-          await _UnitOfWork.Repository<Campaign>().AddAsync(campaign);
+          await _UnitOfWork.Repository<Campaign>().AddAsync(camp);
         }
       }
-
+      else if (BrandIds.Any())
+      {
+        foreach (var brandId in BrandIds)
+        {
+          var slug = await GenerateUniqueSlug(model.Slug, _UnitOfWork);
+          var camp = new Campaign
+          {
+            Slug = slug,
+            Name = model.Name,
+            DiscountRate = model.DiscountRate,
+            ImageUrl = model.ImageUrl,
+            SubCategoryId = null,
+            BrandId = brandId
+          };
+          await _UnitOfWork.Repository<Campaign>().AddAsync(camp);
+        }
+      }
       await _UnitOfWork.Save(new CancellationToken());
-
       return Json(new { success = true, message = "Kampanya başarıyla eklendi." });
     }
 

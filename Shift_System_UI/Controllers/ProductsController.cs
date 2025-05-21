@@ -24,36 +24,42 @@ namespace Shift_System_UI.Controllers
       var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
       var userFavouriteIds = new List<Guid>();
       if (!string.IsNullOrEmpty(userId))
-      {
         userFavouriteIds = await _DbContext.Favourites.Where(f => f.UserId == userId).Select(f => f.ProductVariantId).ToListAsync();
-      }
       ViewBag.UserFavourites = userFavouriteIds;
-
-      var campaigns = await _DbContext.Campaigns.AsNoTracking().ToListAsync();
-      ViewBag.Campaigns = campaigns;
-
+      ViewBag.Campaigns = await _DbContext.Campaigns.AsNoTracking().ToListAsync();
       ViewBag.CatList = await _DbContext.SubCategories.Where(x => x.Status == true).ToListAsync();
       ViewBag.BrandList = await _DbContext.Brands.Where(x => x.Status == true).ToListAsync();
       ViewBag.SelectedMainCategoryId = mainCategoryId;
       ViewBag.SelectedCategoryId = categoryId;
       ViewBag.SelectedSubCategoryId = subCategoryId;
       ViewBag.SelectedCampaignId = campaignId;
+      ViewBag.SelectedBrandId = brandId;
       var query = _DbContext.Products.Include(p => p.ProductImages).Include(p => p.ProductVariants).AsQueryable();
-
       if (brandId.HasValue && brandId != Guid.Empty)
       {
-        ViewBag.SelectedBrandId = brandId;
         query = query.Where(p => p.BrandId == brandId.Value);
       }
-
-      Guid? campaignSubCategoryId = null;
       if (campaignId.HasValue && campaignId != Guid.Empty)
       {
-        var campaign = await _DbContext.Campaigns.Include(c => c.SubCategory).FirstOrDefaultAsync(c => c.Id == campaignId.Value);
-        if (campaign?.SubCategoryId != null)
+        var campaign = await _DbContext.Campaigns.AsNoTracking().FirstOrDefaultAsync(c => c.Id == campaignId.Value);
+        if (campaign != null)
         {
-          campaignSubCategoryId = campaign.SubCategoryId;
-          query = query.Where(p => p.SubCategoryId == campaign.SubCategoryId);
+          if (campaign.BrandId.HasValue && campaign.SubCategoryId.HasValue)
+          {
+            var bId = campaign.BrandId.Value;
+            var sId = campaign.SubCategoryId.Value;
+            query = query.Where(p => p.BrandId == bId || p.SubCategoryId == sId);
+          }
+          else if (campaign.BrandId.HasValue)
+          {
+            var bId = campaign.BrandId.Value;
+            query = query.Where(p => p.BrandId == bId);
+          }
+          else if (campaign.SubCategoryId.HasValue)
+          {
+            var sId = campaign.SubCategoryId.Value;
+            query = query.Where(p => p.SubCategoryId == sId);
+          }
         }
       }
       if (subCategoryId.HasValue && subCategoryId != Guid.Empty)
@@ -62,14 +68,14 @@ namespace Shift_System_UI.Controllers
       }
       else if (categoryId.HasValue && categoryId != Guid.Empty)
       {
-        var subCategoryIds = await _DbContext.SubCategories.Where(sc => sc.CategoryId == categoryId.Value).Select(sc => sc.Id).ToListAsync();
-        query = query.Where(p => subCategoryIds.Contains(p.SubCategoryId));
+        var subCats = await _DbContext.SubCategories.Where(sc => sc.CategoryId == categoryId.Value).Select(sc => sc.Id).ToListAsync();
+        query = query.Where(p => subCats.Contains(p.SubCategoryId));
       }
       else if (mainCategoryId.HasValue && mainCategoryId != Guid.Empty)
       {
-        var categoryIds = await _DbContext.Categories.Where(c => c.MainCategoryId == mainCategoryId.Value).Select(c => c.Id).ToListAsync();
-        var subCategoryIds = await _DbContext.SubCategories.Where(sc => categoryIds.Contains(sc.CategoryId)).Select(sc => sc.Id).ToListAsync();
-        query = query.Where(p => subCategoryIds.Contains(p.SubCategoryId));
+        var cats = await _DbContext.Categories.Where(c => c.MainCategoryId == mainCategoryId.Value).Select(c => c.Id).ToListAsync();
+        var subCats = await _DbContext.SubCategories.Where(sc => cats.Contains(sc.CategoryId)).Select(sc => sc.Id).ToListAsync();
+        query = query.Where(p => subCats.Contains(p.SubCategoryId));
       }
       var products = await query.OrderByDescending(x => x.CreatedDate).Take(50).ToListAsync();
       return View(products);
@@ -82,42 +88,39 @@ namespace Shift_System_UI.Controllers
       var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
       var userFavouriteIds = new List<Guid>();
       if (!string.IsNullOrEmpty(userId))
-      {
         userFavouriteIds = await _DbContext.Favourites.Where(f => f.UserId == userId).Select(f => f.ProductVariantId).ToListAsync();
-      }
       ViewBag.UserFavourites = userFavouriteIds;
-
-      var campaigns = await _DbContext.Campaigns.AsNoTracking().ToListAsync();
-      ViewBag.Campaigns = campaigns;
-
+      ViewBag.Campaigns = await _DbContext.Campaigns.AsNoTracking().ToListAsync();
       var query = _DbContext.Products.Include(p => p.Brand).Include(p => p.SubCategory).Include(p => p.ProductImages).Include(p => p.ProductVariants).AsQueryable();
       if (campaignId.HasValue && campaignId != Guid.Empty)
       {
         var campaign = await _DbContext.Campaigns.AsNoTracking().FirstOrDefaultAsync(c => c.Id == campaignId.Value);
-        if (campaign?.SubCategoryId != null)
+        if (campaign != null)
         {
-          query = query.Where(p => p.SubCategoryId == campaign.SubCategoryId);
+          if (campaign.BrandId.HasValue && campaign.SubCategoryId.HasValue)
+          {
+            var bId = campaign.BrandId.Value;
+            var sId = campaign.SubCategoryId.Value;
+            query = query.Where(p => p.BrandId == bId || p.SubCategoryId == sId);
+          }
+          else if (campaign.BrandId.HasValue)
+          {
+            var bId = campaign.BrandId.Value;
+            query = query.Where(p => p.BrandId == bId);
+          }
+          else if (campaign.SubCategoryId.HasValue)
+          {
+            var sId = campaign.SubCategoryId.Value;
+            query = query.Where(p => p.SubCategoryId == sId);
+          }
         }
       }
-      if (sizes != null && sizes.Any())
-      {
-        query = query.Where(p => p.ProductVariants.Any(v => sizes.Contains(v.Size)));
-      }
-      if (colors != null && colors.Any())
-      {
-        query = query.Where(p => p.ProductVariants.Any(v => colors.Contains(v.Color)));
-      }
-      if (brandIds != null && brandIds.Any())
-      {
-        query = query.Where(p => brandIds.Contains(p.BrandId));
-      }
-
-      if (categoryIds != null && categoryIds.Any())
-      {
-        query = query.Where(p => categoryIds.Contains(p.SubCategoryId));
-      }
-      var filteredProducts = await query.OrderByDescending(p => p.CreatedDate).Skip(skip).Take(take).ToListAsync();
-      return PartialView("_ProductListPartial", filteredProducts);
+      if (sizes?.Any() == true) query = query.Where(p => p.ProductVariants.Any(v => sizes.Contains(v.Size)));
+      if (colors?.Any() == true) query = query.Where(p => p.ProductVariants.Any(v => colors.Contains(v.Color)));
+      if (brandIds?.Any() == true) query = query.Where(p => brandIds.Contains(p.BrandId));
+      if (categoryIds?.Any() == true) query = query.Where(p => categoryIds.Contains(p.SubCategoryId));
+      var filtered = await query.OrderByDescending(p => p.CreatedDate).Skip(skip).Take(take).ToListAsync();
+      return PartialView("_ProductListPartial", filtered);
     }
 
     [AllowAnonymous]
