@@ -99,12 +99,12 @@
 				<table class="table table-hover">
 					<thead class="table-light">
 						<tr>
-							<th> Atanan Mağaza </th>
 							<th>
 								<a style="color:blue" href="@Url.Action("OrdersMarket", new { searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize, page = ViewBag.CurrentPage, sortColumn = "OrderNumber", sortOrder = ViewBag.SortColumn == "OrderNumber" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
 									Sipariş No  @(ViewBag.SortColumn == "OrderNumber" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
 								</a>
 							</th>
+							<th> Atanan Mağaza </th>
 							<th>
 								<a style="color:blue" href="@Url.Action("OrdersMarket", new { searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize, page = ViewBag.CurrentPage, sortColumn = "TotalPrice", sortOrder = ViewBag.SortColumn == "TotalPrice" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
 									Toplam @(ViewBag.SortColumn == "TotalPrice" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
@@ -132,17 +132,16 @@
 						@foreach (var item in Model)
 						{
 							<tr>
+								<td> <a style="color:blue" href="/Panel/OrdersMarket/Detail/@item.Id"> @item.OrderNumber  </a> </td>
 								<td>
 									<span style="font-size:smaller" class="badge @(item.Store == null ? "bg-danger" : "bg-secondary")">
 										@(item.Store?.Name ?? "Mağaza Yok")
 									</span>
 								</td>
-
-								<td> <a style="color:blue" href="/Panel/OrdersMarket/Detail/@item.Id"> @item.OrderNumber  </a> </td>
 								<td>₺ @item.TotalPrice.ToString("F2")</td>
 								<td>
 									<span style="font-size:smaller" class="badge @(item.OperationType?.Name switch {
-        "Sipariş Reddedildi" => "bg-danger", "Sipariş Tamamlandı" => "bg-success",
+        "Sipariş Reddedildi" => "bg-danger", "Sipariş Tamamlandı" => "bg-info",
         "Beklemede" => "bg-warning", "Aktif" => "bg-primary",
         "Stok Ürün Siparişi" => "bg-info", _ => "bg-secondary"    })">
 										@SharedResource.GetString(item.OperationType?.Name switch
@@ -157,7 +156,7 @@
 									</span>
 								</td>
 								<td>
-									<span style="font-size:smaller" class="badge @(item.Shipped == true ? "bg-success" : "bg-warning")">
+									<span style="font-size:smaller" class="badge @(item.Shipped == true ? "bg-info" : "bg-warning")">
 										@(item.Shipped == true ? "Kargoya Verildi" : "-")
 									</span>
 								</td>
