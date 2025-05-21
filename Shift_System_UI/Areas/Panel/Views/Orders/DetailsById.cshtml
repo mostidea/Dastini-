@@ -2,7 +2,6 @@
 
 @{
 	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
-	// Giriş yapan kullanıcının kimlik doğrulamasını kontrol edin
 	var user = await UserManager.GetUserAsync(User); // Kullanıcıyı al
 	string fullname = "";
 	string usermail = "";
@@ -10,7 +9,7 @@
 	List<string> roles = new List<string>();
 	bool isSuperAdmin = false;
 	bool isDealer = false;
-	if (user != null) // Eğer kullanıcı null değilse
+	if (user != null)
 	{
 		fullname = user.FullName;
 		usermail = user.Email;
@@ -49,7 +48,7 @@
 						}
 						if (Model.Select(x => x.Order?.IsPaid != true).FirstOrDefault())
 						{
-							<button onclick="confirmPay(this)" data-url="/Panel/Orders/ConfirmOrderPaid/@Model.Select(x => x.OrderId).FirstOrDefault()" class="btn btn-sm btn-info me-2">
+							<button onclick="confirmPay(this)" data-url="/Panel/Orders/ConfirmOrderPaid/@Model.Select(x => x.OrderId).FirstOrDefault()" class="btn btn-sm btn-primary me-2">
 								<i class="las la-money-bill-wave"></i> Ödeme Kaydı Tamamla
 							</button>
 						}
@@ -61,10 +60,10 @@
 				</div>
 			</div>
 
-			<div class="row g-4">
+			<div class="row g-3">
 
 				<div class="col-md-6">
-					<div class="alert alert-info">
+					<div class="alert alert-info h-100">
 						<h5 class="mb-3 text-dark">
 							<i class="las la-file-invoice"></i> Fatura ve Adres Bilgileri
 						</h5>
@@ -78,7 +77,7 @@
 				</div>
 
 				<div class="col-md-6">
-					<div class="alert alert-info">
+					<div class="alert alert-info h-100">
 						<h5 class="mb-3 text-dark">
 							<i class="las la-box-open"></i> Sipariş Bilgileri
 						</h5>

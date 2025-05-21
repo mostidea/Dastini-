@@ -66,9 +66,9 @@
 				</div>
 			</div>
 
-			<div class="row g-3">
+		 <div class="row g-3">
 				<div class="col-md-6">
-					<div class="alert alert-info">
+					<div class="alert alert-info h-100">
 						<h5 class="mb-3 text-dark">
 							<i class="las la-user-circle"></i> Alıcı Bilgileri
 						</h5>
@@ -77,21 +77,20 @@
 						{
 							<p><strong>Ad Soyad:</strong> @orderMarket.Address?.AppUser?.FullName</p>
 							<p><strong>Adres:</strong> @orderMarket.Address?.AddressLine1 @orderMarket.Address?.Neighbourhood?.Name</p>
-							<p><strong>İlçe:</strong> @orderMarket.Address?.District?.Name</p>
-							<p><strong>İl:</strong> @orderMarket.Address?.City?.Name</p>
+							<p><strong>İl / İlçe:</strong> @orderMarket.Address?.City?.Name / @orderMarket.Address?.District?.Name</p>
 						}
 						else
 						{
 							<p><strong>Ad Soyad:</strong> @orderMarket?.FullName</p>
-							<p><strong>Adres:</strong> @orderMarket?.AddressLine1 , @orderMarket?.Neighbourhood?.Name</p>
-							<p><strong>İlçe:</strong> @orderMarket?.District?.Name</p>
-							<p><strong>İl:</strong> @orderMarket?.City?.Name</p>
+							<p><strong>Adres:</strong> @orderMarket?.AddressLine1 @orderMarket?.Neighbourhood?.Name</p>
+							<p><strong>İl / İlçe:</strong> @orderMarket?.City?.Name / @orderMarket?.District?.Name</p>
 						}
+
 					</div>
 				</div>
 
 				<div class="col-md-6">
-					<div class="alert alert-info">
+					<div class="alert alert-info h-100">
 						<h5 class="mb-3 text-dark">
 							<i class="las la-file-invoice"></i> Fatura Bilgileri
 						</h5>
@@ -122,7 +121,7 @@
 
 			@if (orderMarket?.Shipped == false || string.IsNullOrEmpty(orderMarket.TrackingNumber))
 			{
-				<div class="alert alert-info">
+					<div class="alert alert-info mt-2">
 					<div class="d-flex align-items-center gap-2">
 						<strong>Kargo Firması:</strong>
 						<select class="form-select form-select-sm" id="cargoCompanySelector" style="width: 200px;">
@@ -140,7 +139,7 @@
 
 			@if (orderMarket?.Shipped == true && !string.IsNullOrEmpty(orderMarket.TrackingNumber))
 			{
-				<div class="alert alert-info">
+				<div class="alert alert-info mt-2">
 					<h5 class="mb-2">
 						<i class="las la-truck-moving"></i> Kargo Bilgileri
 					</h5>
