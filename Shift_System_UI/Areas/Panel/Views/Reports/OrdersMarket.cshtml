@@ -26,8 +26,7 @@
 					<!-- Sipariş No Arama -->
 					<div class="col-md-3">
 						<label class="fw-bold text-dark"> @SharedResource.GetString("ordernumber", currentCulture.Name) </label>
-						<input type="text" name="searchQuery" class="form-control form-control-sm"
-									 value="@ViewBag.SearchQuery" onchange="this.form.submit()">
+						<input type="text" name="searchQuery" class="form-control form-control-sm" value="@ViewBag.SearchQuery" onchange="this.form.submit()">
 					</div>
 
 					<!-- Tarih Filtresi -->
@@ -121,11 +120,6 @@
 									Tarih  @(ViewBag.SortColumn == "CreatedDate" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
 								</a>
 							</th>
-							@* 	<th>
-							<a href="@Url.Action("Orders", new { searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize, page = ViewBag.CurrentPage, sortColumn = "IsPaid", sortOrder = ViewBag.SortColumn == "IsPaid" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
-								Ödeme @(ViewBag.SortColumn == "IsPaid" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
-							</a>
-						</th> *@
 						</tr>
 					</thead>
 					<tbody>
@@ -156,12 +150,16 @@
 									</span>
 								</td>
 								<td>
-									<span style="font-size:smaller" class="badge @(item.Shipped == true ? "bg-info" : "bg-warning")">
-										@(item.Shipped == true ? "Kargoya Verildi" : "-")
-									</span>
+									@if (item.Shipped == true)
+									{
+										<span style="font-size:smaller" class="badge bg-info">Kargoya Verildi</span>
+									}
+									else
+									{
+										@:-
+									}
 								</td>
 								<td>@item.CreatedDate?.ToString("dd.MM.yyyy")</td>
-								@* <td> @(item.IsPaid == true ? "Tamamlandı" : "Beklemede") </td> *@
 							</tr>
 						}
 					</tbody>

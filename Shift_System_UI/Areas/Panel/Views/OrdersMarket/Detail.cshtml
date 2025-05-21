@@ -37,7 +37,7 @@
 <div class="card shadow-lg rounded-4">
 	<div class="card-header d-flex justify-content-between align-items-center">
 		<h5 class="card-title mb-0">
-			<i style="font-size:large" class="las la-boxes"></i>  Müşteri Sipariş Detayları - [@orderMarket.OrderNumber]
+			<i style="font-size:large" class="las la-boxes"></i>  Müşteri Sipariş Detayları - [@orderMarket?.OrderNumber]
 		</h5>
 	</div>
 	<div class="card-body">
@@ -53,7 +53,7 @@
 					@if (isSuperAdmin)
 					{
 						<button type="button" class="btn btn-primary btn-sm me-2" data-bs-toggle="modal" data-bs-target="#assignStoreModal">
-							<i class="las la-store"></i> Siparişi Mağazaya Ata
+							<i class="las la-store"></i> Siparişi Başka Mağazaya Ata
 						</button>
 					}
 
@@ -66,7 +66,7 @@
 				</div>
 			</div>
 
-		 <div class="row g-3">
+			<div class="row g-3">
 				<div class="col-md-6">
 					<div class="alert alert-info h-100">
 						<h5 class="mb-3 text-dark">
@@ -95,18 +95,14 @@
 							<i class="las la-file-invoice"></i> Fatura Bilgileri
 						</h5>
 
-						@if (orderMarket?.AddressId != null)
-						{
-							<p><strong>Ad Soyad:</strong> @orderMarket?.Address?.AppUser?.FullName</p>
-							<p><strong>T.C No:</strong> 3443656867897687</p>
-							<p><strong>Mail Adres:</strong> @orderMarket?.Address?.AppUser?.Email</p>
+						@{
+							var fullName = orderMarket?.AddressId != null ? orderMarket?.Address?.AppUser?.FullName : orderMarket?.FullName;
+							var email = orderMarket?.AddressId != null ? orderMarket?.Address?.AppUser?.Email : orderMarket?.Email;
 						}
-						else
-						{
-							<p><strong>Ad Soyad:</strong> @orderMarket?.FullName</p>
-							<p><strong>T.C No:</strong> 3443656867897687</p>
-							<p><strong>Mail Adres:</strong> @orderMarket?.Email</p>
-						}
+
+						<p><strong>Ad Soyad:</strong> @fullName</p>
+						<p><strong>T.C No:</strong> 3443656867897687</p>
+						<p><strong>Mail Adres:</strong> @email</p>
 
 						@if (orderMarket?.IsRejected == true)
 						{
@@ -121,7 +117,7 @@
 
 			@if (orderMarket?.Shipped == false || string.IsNullOrEmpty(orderMarket.TrackingNumber))
 			{
-					<div class="alert alert-info mt-2">
+				<div class="alert alert-info mt-2">
 					<div class="d-flex align-items-center gap-2">
 						<strong>Kargo Firması:</strong>
 						<select class="form-select form-select-sm" id="cargoCompanySelector" style="width: 200px;">
