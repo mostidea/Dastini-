@@ -19,6 +19,7 @@ namespace Shift_System.Persistence.Contexts
     }
 
     public DbSet<Campaign> Campaigns => Set<Campaign>();
+    public DbSet<TicketSubject> TicketSubjects => Set<TicketSubject>();
     public DbSet<MainCategory> MainCategories => Set<MainCategory>();
     public DbSet<Coupon> Coupons => Set<Coupon>();
     public DbSet<UserLog> UserLogs => Set<UserLog>();
@@ -62,6 +63,13 @@ namespace Shift_System.Persistence.Contexts
     {
       modelBuilder.HasAnnotation("Relational:Collation", "Turkish_CI_AS");
       ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+      modelBuilder.Entity<TicketMarket>()
+      .HasOne(tm => tm.Subject)
+      .WithMany(ts => ts.TicketMarkets)
+      .HasForeignKey(tm => tm.SubjectId)
+      .OnDelete(DeleteBehavior.Restrict);
+
       modelBuilder.Entity<Campaign>().HasOne(c => c.Brand).WithMany(b => b.Campaigns).HasForeignKey(c => c.BrandId).OnDelete(DeleteBehavior.Restrict);
       ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
       modelBuilder.Entity<Campaign>().HasOne(x => x.SubCategory).WithMany().HasForeignKey(x => x.SubCategoryId).OnDelete(DeleteBehavior.Restrict);

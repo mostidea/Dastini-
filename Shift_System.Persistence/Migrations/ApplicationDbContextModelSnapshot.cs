@@ -1879,8 +1879,8 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<bool?>("Status")
                         .HasColumnType("bit");
 
-                    b.Property<string>("Subject")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<Guid?>("SubjectId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid?>("UpdatedBy")
                         .HasColumnType("uniqueidentifier");
@@ -1895,9 +1895,49 @@ namespace Shift_System.Persistence.Migrations
 
                     b.HasIndex("AppUserId");
 
+                    b.HasIndex("SubjectId");
+
                     b.HasIndex("UserId");
 
                     b.ToTable("TicketMarkets");
+                });
+
+            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.TicketSubject", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool?>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Slug")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool?>("Status")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("TicketSubjects");
                 });
 
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.UserLog", b =>
@@ -2466,10 +2506,17 @@ namespace Shift_System.Persistence.Migrations
                         .WithMany("TicketMarkets")
                         .HasForeignKey("AppUserId");
 
+                    b.HasOne("Shift_System.Domain.Entities.Tables.TicketSubject", "Subject")
+                        .WithMany("TicketMarkets")
+                        .HasForeignKey("SubjectId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("Shift_System.Domain.Entities.Tables.AppUser", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Subject");
 
                     b.Navigation("User");
                 });
@@ -2647,6 +2694,11 @@ namespace Shift_System.Persistence.Migrations
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.Ticket", b =>
                 {
                     b.Navigation("TicketAnswers");
+                });
+
+            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.TicketSubject", b =>
+                {
+                    b.Navigation("TicketMarkets");
                 });
 #pragma warning restore 612, 618
         }

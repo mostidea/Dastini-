@@ -1,5 +1,6 @@
 ﻿@using Microsoft.AspNetCore.Localization
 @using System.Globalization
+@using Shift_System.Domain.Entities.Tables
 @using Shift_System_UI.Resources
 
 @{
@@ -110,7 +111,7 @@
 							<div class="mb-md-4 mb-3 custom-form">
 								<label for="exampleFormControlInput" class="form-label"> @SharedResource.GetString("name", currentCulture.Name)  </label>
 								<div class="custom-input">
-									<input type="text" class="form-control" id="exampleFormControlInput" placeholder="@SharedResource.GetString("name", currentCulture.Name)" >
+									<input type="text" class="form-control" id="exampleFormControlInput" placeholder="@SharedResource.GetString("name", currentCulture.Name)">
 									<i class="fa-solid fa-user"></i>
 								</div>
 							</div>
@@ -148,6 +149,21 @@
 
 						<div class="col-12">
 							<div class="mb-md-4 mb-3 custom-form">
+								<label for="exampleFormControlSubject" class="form-label"> @SharedResource.GetString("subject", currentCulture.Name) </label>
+								<div class="custom-input">
+									<select id="exampleFormControlSubject" class="form-select form-control">
+										<option value="">@SharedResource.GetString("subject", currentCulture.Name)</option>
+										@foreach (var subject in ViewBag.Subjects as List<TicketSubject>)
+										{
+											<option value="@subject.Id">@subject.Name</option>
+										}
+									</select> 	<i class="fa-solid fa-project-diagram"></i>
+								</div>
+							</div>
+						</div>
+
+						<div class="col-12">
+							<div class="mb-md-4 mb-3 custom-form">
 								<label for="exampleFormControlTextarea" class="form-label"> @SharedResource.GetString("message", currentCulture.Name) </label>
 								<div class="custom-textarea">
 									<textarea class="form-control" id="exampleFormControlTextarea" placeholder="@SharedResource.GetString("message", currentCulture.Name)" rows="6"></textarea>
@@ -168,5 +184,5 @@
 <br />
 
 @section Scripts {
-		<script src="~/jsmarket/home/contact.js"></script>
+	<script src="~/jsmarket/home/contact.js"></script>
 }

@@ -145,9 +145,9 @@
 								@* <td>@item.OperationType?.Name</td> *@
 								<td>
 									<span style="font-size:smaller" class="badge @(item.OperationType?.Name switch {
-        "Sipariş Reddedildi" => "bg-danger", "Sipariş Tamamlandı" => "bg-info",
-        "Beklemede" => "bg-warning", "Aktif" => "bg-primary",
-        "Stok Ürün Siparişi" => "bg-info", _ => "bg-secondary"    })">
+        "Sipariş Reddedildi" => "bg-danger", "Sipariş Tamamlandı" => "bg-transparent border border-info text-info",
+        "Beklemede" => "bg-transparent border border-warning text-warning", "Aktif" => "bg-transparent border border-primary text-primary",
+        "Stok Ürün Siparişi" => "bg-transparent border border-info text-info", _ => "bg-transparent border border-secondary text-secondary"    })">
 										@SharedResource.GetString(item.OperationType?.Name switch
 											{
 												"Sipariş Reddedildi" => "orderrejected",
@@ -161,7 +161,7 @@
 								</td>
 								<td>@item.CreatedDate?.ToString("dd.MM.yyyy")</td>
 								<td>
-									<span style="font-size:smaller" class="badge @(item.IsPaid == true ? "bg-info" : "bg-warning")">
+									<span style="font-size:smaller" class="badge @(item.IsPaid == true ? "bg-transparent border border-info text-info" : "bg-transparent border border-warning text-warning")">
 										@(item.IsPaid == true ? "Tamamlandı" : "Beklemede")
 									</span>
 								</td>

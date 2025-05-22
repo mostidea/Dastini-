@@ -121,7 +121,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
 
     [HttpGet]
     [Authorize(Roles = "SuperAdmin")]
-    public async Task<IActionResult> Market() => View(await _DbContext.TicketMarkets.Include(x => x.User).OrderByDescending(x => x.CreatedDate).ToListAsync());
+    public async Task<IActionResult> Market() => View(await _DbContext.TicketMarkets.Include(x => x.Subject).Include(x => x.User).OrderByDescending(x => x.CreatedDate).ToListAsync());
 
     [HttpPost]
     [Authorize(Roles = "SuperAdmin")]
@@ -135,7 +135,6 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       ticket.Status = true;
       ticket.Description = dto.Note;
       await _DbContext.SaveChangesAsync();
-
       if (!string.IsNullOrWhiteSpace(ticket.EMail))
       {
         var mailDto = new EmailRequestDto
@@ -147,18 +146,10 @@ namespace Shift_System_UI.Areas.Panel.Controllers
                 <blockquote>{dto.Note}</blockquote>
                 <br/>İyi günler."
         };
-                await _EmailService.SendAsync(mailDto);
+        await _EmailService.SendAsync(mailDto);
       }
-
       return Json(new { success = true, message = "Ticket başarıyla kapatıldı ve kullanıcıya e-posta gönderildi." });
     }
-
-    public class CloseTicketDto
-    {
-      public Guid Id { get; set; }
-      public string Note { get; set; }
-    }
-
 
   }
 }

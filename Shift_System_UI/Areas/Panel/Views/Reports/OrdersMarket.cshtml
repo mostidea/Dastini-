@@ -128,16 +128,16 @@
 							<tr>
 								<td> <a style="color:blue" href="/Panel/OrdersMarket/Detail/@item.Id"> @item.OrderNumber  </a> </td>
 								<td>
-									<span style="font-size:smaller" class="badge @(item.Store == null ? "bg-danger" : "bg-secondary")">
+									<span style="font-size:smaller" class="badge @(item.Store == null ? "bg-transparent border border-danger text-danger" : "bg-transparent border border-primary text-primary")">
 										@(item.Store?.Name ?? "Mağaza Yok")
 									</span>
 								</td>
 								<td>₺ @item.TotalPrice.ToString("F2")</td>
 								<td>
 									<span style="font-size:smaller" class="badge @(item.OperationType?.Name switch {
-        "Sipariş Reddedildi" => "bg-danger", "Sipariş Tamamlandı" => "bg-info",
-        "Beklemede" => "bg-warning", "Aktif" => "bg-primary",
-        "Stok Ürün Siparişi" => "bg-info", _ => "bg-secondary"    })">
+        "Sipariş Reddedildi" => "bg-danger", "Sipariş Tamamlandı" => "bg-transparent border border-info text-info",
+        "Beklemede" => "bg-transparent border border-warning text-warning", "Aktif" => "bg-transparent border border-primary text-primary",
+        "Stok Ürün Siparişi" => "bg-transparent border border-info text-info", _ => "bg-transparent border border-secondary text-secondary" })">
 										@SharedResource.GetString(item.OperationType?.Name switch
 											{
 												"Sipariş Reddedildi" => "orderrejected",
@@ -152,7 +152,7 @@
 								<td>
 									@if (item.Shipped == true)
 									{
-										<span style="font-size:smaller" class="badge bg-info">Kargoya Verildi</span>
+										<span style="font-size:smaller" class="badge bg-transparent border border-info text-info">Kargoya Verildi</span>
 									}
 									else
 									{

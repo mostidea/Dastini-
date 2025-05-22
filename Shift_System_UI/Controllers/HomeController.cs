@@ -131,23 +131,26 @@ namespace Shift_System_UI.Controllers
     }
 
     [HttpGet]
-    public IActionResult Contact()
+    public async Task<IActionResult> Contact()
     {
+      ViewBag.Subjects = await _DbContext.TicketSubjects.ToListAsync();
       return View();
     }
 
     [HttpPost]
     public async Task<IActionResult> AddContact([FromBody] AddTicketMarketDto dto)
     {
-      if (new[] { dto.NameSurname, dto.EMail, dto.Phone, dto.Message }.Any(string.IsNullOrWhiteSpace))
+      if (string.IsNullOrWhiteSpace(dto.NameSurname) || string.IsNullOrWhiteSpace(dto.EMail) || string.IsNullOrWhiteSpace(dto.Phone) || string.IsNullOrWhiteSpace(dto.Message) || dto.SubjectId == Guid.Empty)
+      {
         return Json(false);
+      }
       var _data = new TicketMarket
       {
         Slug = await _SlugGenerator.GenerateUniqueSlugAsync<TicketMarket>(p => p.Slug),
         NameSurname = dto.NameSurname,
         EMail = dto.EMail,
         Phone = dto.Phone,
-        Subject = dto.Subject,
+        SubjectId = dto.SubjectId,
         Message = dto.Message,
         UserId = User.Identity.IsAuthenticated ? User.FindFirstValue(ClaimTypes.NameIdentifier) : null
       };
