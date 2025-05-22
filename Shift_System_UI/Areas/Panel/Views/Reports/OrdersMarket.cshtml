@@ -128,16 +128,16 @@
 							<tr>
 								<td> <a style="color:blue" href="/Panel/OrdersMarket/Detail/@item.Id"> @item.OrderNumber  </a> </td>
 								<td>
-									<span style="font-size:smaller" class="badge @(item.Store == null ? "bg-transparent border border-danger text-danger" : "bg-transparent border border-primary text-primary")">
+									<span style="font-size:smaller" class="badge @(item.Store == null ? "text-danger" : "text-primary")">
 										@(item.Store?.Name ?? "Mağaza Yok")
 									</span>
 								</td>
 								<td>₺ @item.TotalPrice.ToString("F2")</td>
 								<td>
 									<span style="font-size:smaller" class="badge @(item.OperationType?.Name switch {
-        "Sipariş Reddedildi" => "bg-danger", "Sipariş Tamamlandı" => "bg-transparent border border-info text-info",
-        "Beklemede" => "bg-transparent border border-warning text-warning", "Aktif" => "bg-transparent border border-primary text-primary",
-        "Stok Ürün Siparişi" => "bg-transparent border border-info text-info", _ => "bg-transparent border border-secondary text-secondary" })">
+        "Sipariş Reddedildi" => "bg-danger", "Sipariş Tamamlandı" => "text-info",
+        "Beklemede" => "text-warning", "Aktif" => "text-primary",
+        "Stok Ürün Siparişi" => "text-info", _ => "text-secondary" })">
 										@SharedResource.GetString(item.OperationType?.Name switch
 											{
 												"Sipariş Reddedildi" => "orderrejected",
