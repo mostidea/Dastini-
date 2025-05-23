@@ -25,54 +25,54 @@
 		<div class="card shadow-lg rounded-4 p-3">
 			@if (isDealer)
 			{
-					<div class="col-md-6">
-						<button class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#addTicketModal">
-							<i class="las la-plus"></i> @SharedResource.GetString("ticketcreate", currentCulture.Name)
-						</button>
-					</div> <br />
+				<div class="col-md-6">
+					<button class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#addTicketModal">
+						<i class="las la-plus"></i> @SharedResource.GetString("ticketcreate", currentCulture.Name)
+					</button>
+				</div> <br />
 			}
 
 			@if (Model != null && Model.Any())
 			{
-					<div class="table-responsive">
-						<table class="table table-hover dataTable" id="datatable_2">
-							<thead> 
-								<tr>
-									<th> @SharedResource.GetString("ticketno", currentCulture.Name) </th>
-									<th> @SharedResource.GetString("subject", currentCulture.Name) </th>
-									<th> @SharedResource.GetString("date", currentCulture.Name) </th>
-									<th> @SharedResource.GetString("status", currentCulture.Name) </th>
-								</tr>
-							</thead>
-							<tbody id="ticketTableBody">
+				<div class="table-responsive">
+					<table class="table dataTable" id="datatable_2">
+						<thead>
+							<tr>
+								<th> @SharedResource.GetString("ticketno", currentCulture.Name) </th>
+								<th> @SharedResource.GetString("subject", currentCulture.Name) </th>
+								<th> @SharedResource.GetString("date", currentCulture.Name) </th>
+								<th> @SharedResource.GetString("status", currentCulture.Name) </th>
+							</tr>
+						</thead>
+						<tbody id="ticketTableBody">
 							@foreach (var ticket in Model)
 							{
-										<tr>
-											<td>
-												<a href="/Panel/Ticket/Details?id=@ticket.Id"> @ticket.TicketNumber </a>
-											</td>
-											<td>@ticket.Subject</td>
-											<td>@ticket.CreatedDate </td>
-											<td>
+								<tr>
+									<td class="text-primary">
+										<a href="/Panel/Ticket/Details?id=@ticket.Id"> @ticket.TicketNumber </a>
+									</td>
+									<td>@ticket.Subject</td>
+									<td>@ticket.CreatedDate </td>
+									<td>
 										@if (ticket.UserApproved == true)
 										{
-														<div class="text-success">  @SharedResource.GetString("ticketclosed", currentCulture.Name) </div>
+											<div class="text-primary">  @SharedResource.GetString("ticketclosed", currentCulture.Name) </div>
 										}
 										else
 										{
-														<div class="text-warning">@SharedResource.GetString("open", currentCulture.Name)</div>
+											<div class="text-warning">@SharedResource.GetString("open", currentCulture.Name)</div>
 										}
-											</td>
+									</td>
 
-										</tr>
+								</tr>
 							}
-							</tbody>
-						</table>
-					</div>
+						</tbody>
+					</table>
+				</div>
 			}
 			else
 			{
-					<div class="text-warning"> @SharedResource.GetString("datanotfound", currentCulture.Name) </div>
+				<div class="text-warning"> @SharedResource.GetString("datanotfound", currentCulture.Name) </div>
 			}
 		</div>
 	</div>
@@ -120,6 +120,6 @@
 </div>
 
 @section Scripts {
-		<script src="~/js/ticket/index.js"></script>
+	<script src="~/js/ticket/index.js"></script>
 }
 

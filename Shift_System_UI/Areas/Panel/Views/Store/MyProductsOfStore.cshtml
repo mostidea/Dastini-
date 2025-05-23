@@ -89,7 +89,7 @@
 			@if (Model != null && Model.Any())
 			{
 				<div class="table-responsive mt-2">
-					<table class="table table-hover">
+					<table class="table">
 						<thead class="table-light">
 							<tr>
 								<th>@SharedResource.GetString("image", currentCulture.Name)</th>
@@ -150,7 +150,7 @@
 									<td>@(variant?.Color ?? "Bilinmiyor")</td>
 									<td>@(variant?.Size ?? "Bilinmiyor")</td>
 									<td style="font-size:medium">
-										<div class="@(item.Quantity < 15 ? "text-danger" : item.Quantity > 50 ? "text-info" : "text-warning")">
+										<div class="@(item.Quantity < 15 ? "text-danger" : item.Quantity > 50 ? "text-primary" : "text-warning")">
 											@item.Quantity
 										</div>
 									</td>

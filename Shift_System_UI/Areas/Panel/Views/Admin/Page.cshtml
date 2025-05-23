@@ -71,7 +71,7 @@
 						<div class="mb-3">
 							<label for="roleName" class="form-label">Rol İsmi:</label>
 							<input type="text" min="3" name="roleName" id="roleName"
-										 class="form-control form-control-sm" placeholder="Rol İsmi" required />
+								   class="form-control form-control-sm" placeholder="Rol İsmi" required />
 						</div>
 						<button type="submit" class="btn btn-sm btn-info w-100">
 							<i class="las la-plus"></i>  Rol Oluştur
@@ -102,7 +102,7 @@
 
 			<hr />
 			<div class="table-responsive mt-2">
-				<table class="table table-hover dataTable" id="datatable_2">
+				<table class="table dataTable" id="datatable_2">
 					<thead>
 						<tr>
 							@* <th>Görsel</th> *@
@@ -115,7 +115,7 @@
 							<th>Durum</th>
 							<th>İşlemler</th>
 						</tr>
-					</thea>
+					</thead>
 					<tbody>
 						@foreach (var userRole in Model.UserRoles)
 						{
