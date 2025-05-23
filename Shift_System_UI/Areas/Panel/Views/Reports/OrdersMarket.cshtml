@@ -12,7 +12,7 @@
 
 			@if (!User.IsInRole("Dealer") && !string.IsNullOrEmpty(ViewBag.StoreName as string))
 			{
-					<span>  - [@ViewBag.StoreName]   </span>
+				<span>  - [@ViewBag.StoreName]   </span>
 			}
 		</h5>
 
@@ -35,9 +35,9 @@
 						<select name="dateFilter" class="form-select form-select-sm" onchange="this.form.submit()">
 							@foreach (var option in new List<string> { "", "daily", "weekly", "monthly", "3months" })
 							{
-									<option value="@option" selected="@(ViewBag.DateFilter == option ? "selected" : null)">
+								<option value="@option" selected="@(ViewBag.DateFilter == option ? "selected" : null)">
 									@(option == "" ? SharedResource.GetString("all", currentCulture.Name) : SharedResource.GetString(option, currentCulture.Name))
-									</option>
+								</option>
 							}
 						</select>
 					</div>
@@ -48,9 +48,9 @@
 						<select name="statusFilter" class="form-select form-select-sm" onchange="this.form.submit()">
 							@foreach (var option in new List<string> { "", "Beklemede", "Sipariş Tamamlandı", "Sipariş Reddedildi" })
 							{
-									<option value="@option" selected="@(ViewBag.StatusFilter == option ? "selected" : null)">
+								<option value="@option" selected="@(ViewBag.StatusFilter == option ? "selected" : null)">
 									@(option == "" ? "Tümü" : option)
-									</option>
+								</option>
 							}
 						</select>
 					</div>
@@ -61,7 +61,7 @@
 						<select name="pageSize" class="form-select form-select-sm" onchange="this.form.submit()">
 							@foreach (var size in new List<int> { 250, 500, 750, 1000 })
 							{
-									<option value="@size" selected="@(ViewBag.PageSize == size ? "selected" : null)">@size</option>
+								<option value="@size" selected="@(ViewBag.PageSize == size ? "selected" : null)">@size</option>
 							}
 						</select>
 					</div>
@@ -125,13 +125,13 @@
 					<tbody>
 						@foreach (var item in Model)
 						{
-								<tr>
-									<td> <a style="color:blue" href="/Panel/OrdersMarket/Detail/@item.Id"> @item.OrderNumber  </a> </td>
-									<td class="@(item.Store == null ? "text-danger" : "text-primary")">
+							<tr>
+								<td> <a style="color:blue" href="/Panel/OrdersMarket/Detail/@item.Id"> @item.OrderNumber  </a> </td>
+								<td class="@(item.Store == null ? "text-danger" : "text-primary")">
 									@(item.Store?.Name ?? "Mağaza Yok")
-									</td>
-									<td>₺ @item.TotalPrice.ToString("F2")</td>
-									<td class="@(item.OperationType?.Name switch {
+								</td>
+								<td>₺ @item.TotalPrice.ToString("N2", new CultureInfo("tr-TR"))</td>
+								<td class="@(item.OperationType?.Name switch {
         "Sipariş Reddedildi" => "text-danger", "Sipariş Tamamlandı" => "text-info",
         "Beklemede" => "text-warning", "Aktif" => "text-primary",
         "Stok Ürün Siparişi" => "text-info", _ => "text-secondary" })">
@@ -144,19 +144,19 @@
 											"Stok Ürün Siparişi" => "stockproductorder",
 											_ => "unknown"
 										}, currentCulture.Name)
-									</td>
-									<td>
+								</td>
+								<td>
 									@if (item.Shipped == true)
 									{
-												<span class="text-info">Kargoya Verildi</span>
+										<span class="text-info">Kargoya Verildi</span>
 									}
 									else
 									{
-												<span class="text-danger">-</span>
+										<span class="text-danger">-</span>
 									}
-									</td>
-									<td> @item.CreatedDate?.ToString("dd.MM.yyyy") </td>
-								</tr>
+								</td>
+								<td> @item.CreatedDate?.ToString("dd.MM.yyyy") </td>
+							</tr>
 						}
 					</tbody>
 				</table>
@@ -167,26 +167,26 @@
 					<ul class="pagination justify-content-center flex-wrap">
 						@if (ViewBag.CurrentPage > 1)
 						{
-								<li class="page-item">
-									<a class="page-link"
-										 href="@Url.Action("Orders", new { page = ViewBag.CurrentPage - 1, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize })">«</a>
-								</li>
+							<li class="page-item">
+								<a class="page-link"
+									 href="@Url.Action("Orders", new { page = ViewBag.CurrentPage - 1, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize })">«</a>
+							</li>
 						}
 
 						@for (int i = 1; i <= ViewBag.TotalPages; i++)
 						{
-								<li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
-									<a class="page-link @(i == ViewBag.CurrentPage ? "bg-info text-white" : "")"
-										 href="@Url.Action("Orders", new { page = i, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize })">@i</a>
-								</li>
+							<li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+								<a class="page-link @(i == ViewBag.CurrentPage ? "bg-info text-white" : "")"
+									 href="@Url.Action("Orders", new { page = i, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize })">@i</a>
+							</li>
 						}
 
 						@if (ViewBag.CurrentPage < ViewBag.TotalPages)
 						{
-								<li class="page-item">
-									<a class="page-link"
-										 href="@Url.Action("Orders", new { page = ViewBag.CurrentPage + 1, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize })">»</a>
-								</li>
+							<li class="page-item">
+								<a class="page-link"
+									 href="@Url.Action("Orders", new { page = ViewBag.CurrentPage + 1, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize })">»</a>
+							</li>
 						}
 
 					</ul>

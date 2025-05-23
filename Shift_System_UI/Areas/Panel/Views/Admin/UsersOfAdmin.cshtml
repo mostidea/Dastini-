@@ -45,7 +45,7 @@
 								<td>@userRole.FullName</td>
 								<td>@userRole.Email</td>
 								<td>@userRole.PhoneNumber</td>
-								<td class="text-info"> @string.Join(", ", userRole.Roles)  </td>
+								<td class="text-primary"> @string.Join(", ", userRole.Roles)  </td>
 								@if (user.EmailConfirmed)
 								{
 									<td>
@@ -62,7 +62,7 @@
 										</div>
 									</td>
 								}
-								<td class="text-@(user.EmailConfirmed ? "info" : "danger")">
+								<td class="text-@(user.EmailConfirmed ? "primary" : "danger")">
 									@(user.EmailConfirmed ? "Aktif" : "Pasif")
 								</td>
 								@* 	<td> <a class="btn btn-info btn-sm">

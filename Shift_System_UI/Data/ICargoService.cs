@@ -37,8 +37,12 @@ namespace Shift_System_UI.Data
 
       using var httpClient = new HttpClient();
 
-      httpClient.DefaultRequestHeaders.Add("x-ibm-client-id", "34b28f3c2ff2");
-      httpClient.DefaultRequestHeaders.Add("x-ibm-client-secret", "U1wO1bE3dJ8hM8qR6aU6mS6jB5");
+      //httpClient.DefaultRequestHeaders.Add("x-ibm-client-id", "cdcfded0c17a2ac3a967bc77c7b1aca5");
+      //httpClient.DefaultRequestHeaders.Add("x-ibm-client-secret", "7431e3034693fd8118654c9506b5ee19");
+      httpClient.DefaultRequestHeaders.Clear();
+      httpClient.DefaultRequestHeaders.Add("X-IBM-Client-Id", "cdcfded0c17a2ac3a967bc77c7b1aca5");
+      httpClient.DefaultRequestHeaders.Add("X-IBM-Client-Secret", "7431e3034693fd8118654c9506b5ee19");
+      httpClient.DefaultRequestHeaders.Add("X-Api-Version", "1.0.0");
 
       var tokenRequest = new
       {
@@ -48,19 +52,24 @@ namespace Shift_System_UI.Data
       };
 
       var tokenContent = new StringContent(JsonSerializer.Serialize(tokenRequest), Encoding.UTF8, "application/json");
-      var tokenResponse = await httpClient.PostAsync("https://sandbox.mngkargo.com.tr/mngapi/api/token", tokenContent);
+      //  var tokenResponse = await httpClient.PostAsync("https://sandbox.mngkargo.com.tr/mngapi/api/token", tokenContent);
+      //var tokenResponse = await httpClient.PostAsync("https://api.mngkargo.com.tr/mngapi/api/token", tokenContent);
+      var tokenResponse = await httpClient.PostAsync("https://testapi.mngkargo.com.tr/mngapi/api/token", tokenContent);
       var tokenJson = await tokenResponse.Content.ReadAsStringAsync();
 
       var tokenData = JsonSerializer.Deserialize<MngTokenResponse>(tokenJson);
-      var token = tokenData?.data?.token;
+      var token = tokenData?.jwt;
 
       if (string.IsNullOrEmpty(token))
-        return (false, "Token alınamadı", null);
+      {
+        return (false, "Token alınamadı - gelen cevap: " + tokenJson, null);
+      }
 
       httpClient.DefaultRequestHeaders.Clear();
       httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
-      httpClient.DefaultRequestHeaders.Add("x-ibm-client-id", "34b28f3c2ff2");
-      httpClient.DefaultRequestHeaders.Add("x-ibm-client-secret", "U1wO1bE3dJ8hM8qR6aU6mS6jB5");
+      httpClient.DefaultRequestHeaders.Add("X-IBM-Client-Id", "cdcfded0c17a2ac3a967bc77c7b1aca5");
+      httpClient.DefaultRequestHeaders.Add("X-IBM-Client-Secret", "7431e3034693fd8118654c9506b5ee19");
+      httpClient.DefaultRequestHeaders.Add("x-api-version", "1.0.0");
 
       var shipmentRequest = new
       {
@@ -92,26 +101,23 @@ namespace Shift_System_UI.Data
       order.CargoCompany = 1;
       await _unitOfWork.Save(new CancellationToken());
 
-      return (true, "MNG gönderi oluşturuldu", shipmentRaw);
+      return (true, "MNG Kargo gönderisi oluşturuldu", shipmentRaw);
     }
 
     public async Task<(bool Success, string Message, object Result)> CreateYurticiShipmentAsync(Guid orderId)
     {
       var order = await _unitOfWork.Repository<OrderMarket>().Entities.Include(o => o.Address).ThenInclude(a => a.City).Include(o => o.Address).ThenInclude(a => a.District)
           .Include(o => o.Address).ThenInclude(a => a.Neighbourhood).Include(o => o.Address).ThenInclude(a => a.AppUser).FirstOrDefaultAsync(o => o.Id == orderId);
-
       if (order == null)
         return (false, "Sipariş bulunamadı", null);
-
       var cargoKey = $"{DateTimeOffset.Now.ToUnixTimeMilliseconds()}";
-
       var request = new createShipment
       {
         wsUserName = "4452G1183115706",
-        wsPassword = "ZGY54pi0bB49G97K",
+        wsPassword = "ZGY54pi0b849G97K",
         userLanguage = "TR",
         ShippingOrderVO = new[]
-          {
+    {
                     new ShippingOrderVO
                     {
                         cargoKey = cargoKey,
@@ -129,11 +135,9 @@ namespace Shift_System_UI.Data
                     }
                 }
       };
-
       var client = new ShippingOrderDispatcherServicesClient(ShippingOrderDispatcherServicesClient.EndpointConfiguration.ShippingOrderDispatcherServicesPort);
       var response = await client.createShipmentAsync(request);
       var result = response.createShipmentResponse.ShippingOrderResultVO;
-
       if (result.outFlag == "0")
       {
         order.TrackingNumber = cargoKey;
@@ -141,10 +145,8 @@ namespace Shift_System_UI.Data
         order.CargoCompany = 2;
         await _unitOfWork.Save(new CancellationToken());
       }
-
       return (result.outFlag == "0", result.outResult, result.shippingOrderDetailVO);
     }
-
     public async Task<(bool Success, string Zpl)> GetYurticiZplAsync(Guid orderId)
     {
       var order = await _unitOfWork.Repository<OrderMarket>().Entities
@@ -160,7 +162,7 @@ namespace Shift_System_UI.Data
       var request = new createShipmentWithDelivery
       {
         wsUserName = "4452G1183115706",
-        wsPassword = "ZGY54pi0bB49G97K",
+        wsPassword = "ZGY54pi0b849G97K",
         wsUserLanguage = "TR",
         XEDocument = new XEDocument
         {
@@ -204,7 +206,7 @@ namespace Shift_System_UI.Data
       var request = new queryShipmentDetail
       {
         wsUserName = "4452G1183115706",
-        wsPassword = "ZGY54pi0bB49G97K",
+        wsPassword = "ZGY54pi0b849G97K",
         wsLanguage = "TR",
         keys = new[] { cargoKey },
         keyType = 0,
@@ -219,13 +221,8 @@ namespace Shift_System_UI.Data
 
     private class MngTokenResponse
     {
-      public TokenData data { get; set; }
-
-      public class TokenData
-      {
-        public string token { get; set; }
-        public string expires_in { get; set; }
-      }
+      public string jwt { get; set; }
     }
+
   }
 }

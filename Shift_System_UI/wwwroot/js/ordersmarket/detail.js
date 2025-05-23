@@ -42,18 +42,6 @@ function printOrder() {
 }
 
 
-function createShipmentZincirli() {
-  $.ajax({
-    type: "POST",
-    url: "/Panel/OrdersMarket/CreateShipmentZincirli",
-    success: function (data) {
-      $("#result").text(JSON.stringify(data, null, 2));
-    },
-    error: function (xhr) {
-      $("#result").text("Hata: " + xhr.responseText);
-    }
-  });
-}
 
 function queryShipmentStatus(cargoKey) {
   $.ajax({
@@ -106,9 +94,7 @@ function sendShipment(orderId) {
     if (result.isConfirmed) {
       const $btn = $(`[onclick="sendShipment('${orderId}')"]`);
       const originalText = $btn.html();
-
       $btn.prop("disabled", true).html('<i class="fas fa-spinner fa-spin"></i> İşleniyor. Lütfen bekleyin...');
-
       $.ajax({
         url: '/Panel/OrdersMarket/CreateShipment',
         type: 'POST',
@@ -127,14 +113,16 @@ function sendShipment(orderId) {
           try {
             message = xhr.responseText;
           } catch (e) { }
-
-          // 🔥 JSON değilse hata yerine warning göstermek için kontrol
+          console.error("🚨 Kargo API Hatası:", message);
           Swal.fire({
-            title: "Uyarı",
+            title: "Token Alınamadı veya Diğer Hata",
             text: message,
-            icon: "warning"
+            //html: `<pre class="text-start">${message}</pre>`,
+            icon: "error",
+            customClass: {
+              popup: 'text-wrap'
+            }
           });
-
           $btn.prop("disabled", false).html(originalText);
         }
       });

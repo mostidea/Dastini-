@@ -1,7 +1,4 @@
-﻿using System.Net.Http.Headers;
-using System.Text;
-using System.Text.Json;
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Shift_System.Application.Interfaces;
@@ -62,7 +59,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     }
 
     [HttpPost]
-    public async Task<IActionResult> CreateShipment(Guid orderId, int cargoCompany)
+    public async Task<IActionResult> CreateShipment([FromForm] Guid orderId, [FromForm] int cargoCompany)
     {
       var order = await _UnitOfWork.Repository<OrderMarket>().Entities.FirstOrDefaultAsync(x => x.Id == orderId);
       if (!User.IsInRole("SuperAdmin"))
@@ -110,67 +107,6 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     private IActionResult HandleResult((bool Success, string Message, object Result) result)
     {
       return result.Success ? Ok(new { result.Message, result.Result }) : BadRequest(result.Message);
-    }
-
-    [HttpPost]
-    public async Task<IActionResult> CreateShipmentZincirli()
-    {
-      using var httpClient = new HttpClient();
-
-      httpClient.DefaultRequestHeaders.Add("x-ibm-client-id", "SENIN_CLIENT_ID");
-      httpClient.DefaultRequestHeaders.Add("x-ibm-client-secret", "SENIN_SECRET_KEY");
-
-      var tokenRequest = new
-      {
-        customerNumber = "3095135131",
-        password = "123Mng.123",
-        identityType = 1
-      };
-
-      var tokenContent = new StringContent(JsonSerializer.Serialize(tokenRequest), Encoding.UTF8, "application/json");
-      var tokenResponse = await httpClient.PostAsync("https://api.mngkargo.com.tr/mngapi/api/token", tokenContent);
-      var tokenJson = await tokenResponse.Content.ReadAsStringAsync();
-
-      var tokenData = JsonSerializer.Deserialize<MngTokenResponse>(tokenJson);
-      var token = tokenData?.data?.token;
-
-      if (string.IsNullOrEmpty(token))
-        return Json(new { success = false, message = "Token alınamadı!" });
-
-      httpClient.DefaultRequestHeaders.Clear();
-      httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
-      httpClient.DefaultRequestHeaders.Add("x-ibm-client-id", "SENIN_CLIENT_ID");
-      httpClient.DefaultRequestHeaders.Add("x-ibm-client-secret", "SENIN_SECRET_KEY");
-
-      var shipmentPayload = new
-      {
-        referenceId = Guid.NewGuid().ToString("N"),
-        senderCustName = "Firma A",
-        senderAddress = "Test Mah. Cad. No:1, İstanbul",
-        senderPhone1 = "02123456789",
-        receiverName = "Ahmet Alıcı",
-        receiverAddress = "Alıcı Mah. Cad. No:2, Ankara",
-        receiverPhone1 = "05321234567",
-        description = "Test gönderi açıklaması",
-        cargoCount = 1,
-        cargoType = 1
-      };
-
-      var shipmentContent = new StringContent(JsonSerializer.Serialize(shipmentPayload), Encoding.UTF8, "application/json");
-      var shipmentResponse = await httpClient.PostAsync("https://api.mngkargo.com.tr/mngapi/api/Shipment/CreateShipment", shipmentContent);
-      var shipmentResult = await shipmentResponse.Content.ReadAsStringAsync();
-
-      return Json(JsonSerializer.Deserialize<object>(shipmentResult));
-    }
-    private class MngTokenResponse
-    {
-      public TokenData data { get; set; }
-
-      public class TokenData
-      {
-        public string token { get; set; }
-        public string expires_in { get; set; }
-      }
     }
 
   }
