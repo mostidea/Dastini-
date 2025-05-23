@@ -88,10 +88,8 @@
 										<img src="/Uploads/Brands/@item.LogoUrl" alt="@item.Name" width="80">
 									</td>
 									<td>@item.Name</td>
-									<td>
-										<span class="badge @(item.Status == true ? "bg-info" : "bg-warning")">
-											@SharedResource.GetString(item.Status == true ? "active" : "passive", currentCulture.Name)
-										</span>
+									<td class="@(item.Status == true ? "text-info" : "text-warning")">
+										@SharedResource.GetString(item.Status == true ? "active" : "passive", currentCulture.Name)
 									</td>
 									<td>
 										<a class="btn btn-secondary btn-sm">

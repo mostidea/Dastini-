@@ -4,7 +4,7 @@
 @{
 	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
 	var user = Model?.User;
-	var roles = Model?.Roles ?? new List<string>(); 
+	var roles = Model?.Roles ?? new List<string>();
 }
 
 <div class="card shadow-lg rounded-4">
@@ -30,20 +30,20 @@
 					<tbody>
 						<tr>
 							<td>
-								<span style="font-size:smaller" class="badge @(user?.EmailConfirmed == true ? "bg-info" : "bg-warning")">
+								<div class="@(user?.EmailConfirmed == true ? "text-info" : "text-warning")">
 									@(user?.EmailConfirmed == true ? "Aktif" : "Pasif")
-								</span>
+								</div>
 							</td>
 							<td>
-								<span style="font-size:smaller" class="badge @(user?.TwoFactorEnabled == true ? "bg-info" : "bg-danger")">
+								<div class="@(user?.TwoFactorEnabled == true ? "text-info" : "text-danger")">
 									@(user?.TwoFactorEnabled == true ? "Açık" : "Kapalı")
-								</span>
+								</div>
 							</td>
 							<td>@(user?.CreatedDate?.ToString("dd.MM.yyyy HH:mm") ?? "Bilinmiyor")</td>
 							<td>
 								@foreach (var role in roles)
 								{
-									<span style="font-size:smaller" class="badge bg-secondary">@role</span>
+									<div class="text-secondary">@role</div>
 								}
 							</td>
 						</tr>

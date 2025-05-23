@@ -65,8 +65,8 @@
 
 		<div class="card shadow-lg rounded-4 p-3">
 			<div class="table-responsive mt-2">
-				<table class="table table-hover">
-					<thead class="table-light">
+				<table class="table table-hover dataTable" id="datatable_2">
+					<thead >
 						<tr>
 							<th class="border-top-0"> @SharedResource.GetString("user", currentCulture.Name)  </th>
 							<th class="border-top-0"> @SharedResource.GetString("fullname", currentCulture.Name)  </th>
@@ -90,21 +90,21 @@
 									<td>
 										@if (item.Status != true)
 										{
-											<span style="font-size:smaller" class="badge bg-warning">  Kullanılmadı </span>
+											<div class="text-warning">Kullanılmadı</div>
 										}
 										else
 										{
-											<span style="font-size:smaller" class="badge bg-secondary"> Kullanıldı </span>
+											<div class="text-secondary">Kullanıldı</div>
 										}
 									</td>
 									<td>
 										@if (item.IsDeleted != true)
 										{
-											<span style="font-size:smaller" class="badge bg-info">  Aktif </span>
+											<div class="text-info">Aktif</div>
 										}
 										else
 										{
-											<span style="font-size:smaller" class="badge bg-danger"> Pasif </span>
+											<div class="text-danger">Pasif</div>
 										}
 									</td>
 									<td>

@@ -124,17 +124,17 @@
 							};
 
 							<tr>
-								<td>@item.ModulePackage.Name</td>
+								<td>@item.ModulePackage?.Name</td>
 								<td>@item.StartDate.ToString("dd.MM.yyyy HH:mm")</td>
 								<td>@item.EndDate.ToString("dd.MM.yyyy HH:mm")</td>
 								<td>
-									<span style="font-size:smaller" class="badge  @(remainingTime.TotalSeconds > 0 ? "bg-warning" : "bg-danger")">
+									<div class=" @(remainingTime.TotalSeconds > 0 ? "text-warning" : "text-danger")">
 										@formattedRemainingTime
-									</span>
+									</div>
 								</td>
 								<td>@item.LicenceKey</td>
 								<td>
-									<span style="font-size:smaller" class="badge @statusClass">@item.OperationType?.Name</span>
+									<div class="@statusClass">@item.OperationType?.Name</div>
 								</td>
 								<td>
 									<button class="btn btn-sm btn-primary" onclick="extendModule('@item.Id')">

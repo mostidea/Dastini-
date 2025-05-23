@@ -13,65 +13,65 @@
 	<div class="card-body">
 
 		<div class="card shadow-lg rounded-4 p-3">
-		<!-- SOL TARAF: Talep Bilgileri -->
-		<div class="row col-md-12">
-			<div class="table-responsive mt-2">
+			<!-- SOL TARAF: Talep Bilgileri -->
+			<div class="row col-md-12">
+				<div class="table-responsive mt-2">
 					<table class="table">
-					<tr>
-						<th class="table-light" style="width: 15%;">  @SharedResource.GetString("subject", currentCulture.Name)  </th>
-						<td style="width: 30%;">@Model.Subject</td>
-						<th class="table-light" style="width: 15%;">  @SharedResource.GetString("ticketno", currentCulture.Name) </th>
-						<td style="width: 30%;">@Model.TicketNumber</td>
-					</tr>
-					<tr>
-						<th class="table-light" style="width: 15%;">  Ad Soyad </th>
-						<td>@Model.AppUser.FullName</td>
-						<th class="table-light" style="width: 15%;">  @SharedResource.GetString("date", currentCulture.Name)  </th>
-						<td>@Model.CreatedDate</td>
-					</tr>
-					<tr>
-						<th class="table-light" style="width: 15%;">  @SharedResource.GetString("status", currentCulture.Name) </th>
-						<td>
-							<span style="font-size:smaller" class="badge @(Model.UserApproved ? "bg-info" : "bg-warning")">
-								@(Model.UserApproved ? "Kapandı" : "Açık")
-							</span>
-						</td>
-						@if (Model.UserApproved)
-						{
-							<th class="table-light" style="width: 15%;"> Yanıtlanabilir </th>
-							<td colspan="3">
-								<span style="font-size:smaller" class="badge bg-danger"> Hayır </span>
+						<tr>
+							<th class="table-light" style="width: 15%;">  @SharedResource.GetString("subject", currentCulture.Name)  </th>
+							<td style="width: 30%;">@Model.Subject</td>
+							<th class="table-light" style="width: 15%;">  @SharedResource.GetString("ticketno", currentCulture.Name) </th>
+							<td style="width: 30%;">@Model.TicketNumber</td>
+						</tr>
+						<tr>
+							<th class="table-light" style="width: 15%;">  Ad Soyad </th>
+							<td>@Model.AppUser?.FullName</td>
+							<th class="table-light" style="width: 15%;">  @SharedResource.GetString("date", currentCulture.Name)  </th>
+							<td>@Model.CreatedDate</td>
+						</tr>
+						<tr>
+							<th class="table-light" style="width: 15%;">  @SharedResource.GetString("status", currentCulture.Name) </th>
+							<td>
+								<div class="@(Model.UserApproved ? "text-info" : "text-warning")">
+									@(Model.UserApproved ? "Kapandı" : "Açık")
+								</div>
 							</td>
-						}
-					</tr>
-					<tr>
-						<th class="table-light" style="width: 15%;">   Mesaj  </th>
-						<td colspan="3"> @Model.Description </td>
-					</tr>
-				</table>
+							@if (Model.UserApproved)
+							{
+								<th class="table-light" style="width: 15%;"> Yanıtlanabilir </th>
+								<td colspan="3">
+									<div class="text-danger"> Hayır </div>
+								</td>
+							}
+						</tr>
+						<tr>
+							<th class="table-light" style="width: 15%;">   Mesaj  </th>
+							<td colspan="3"> @Model.Description </td>
+						</tr>
+					</table>
 
+				</div>
 			</div>
-		</div>
 
-		<!-- SAĞ TARAF: İşlemler -->
-		<div class="row col-md-12 text-end">
-			@if (!string.IsNullOrEmpty(Model.FilePath))
-			{
-				<p>
-					<button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#fileModal">
-						<i class="las la-file-alt"></i> Dosyayı Görüntüle
-					</button>
-				</p>
-			}
-			<p>
-				@if (!Model.UserApproved)
+			<!-- SAĞ TARAF: İşlemler -->
+			<div class="row col-md-12 text-end">
+				@if (!string.IsNullOrEmpty(Model.FilePath))
 				{
-					<button class="btn btn-warning btn-sm" id="closeTicketBtn" data-ticket-id="@Model.Id">
-						<i class="las la-times"></i> Talebi Kapat
-					</button>
+					<p>
+						<button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#fileModal">
+							<i class="las la-file-alt"></i> Dosyayı Görüntüle
+						</button>
+					</p>
 				}
-			</p>
-		</div>
+				<p>
+					@if (!Model.UserApproved)
+					{
+						<button class="btn btn-warning btn-sm" id="closeTicketBtn" data-ticket-id="@Model.Id">
+							<i class="las la-times"></i> Talebi Kapat
+						</button>
+					}
+				</p>
+			</div>
 		</div>
 
 		<div class="card shadow-lg rounded-4 p-3">

@@ -13,61 +13,61 @@
 	<div class="card-body">
 
 		<div class="card shadow-lg rounded-4 p-3">
-		@if (Model != null && Model.Any())
-		{
-			<div class="card-sub">
-				AEFSDSVNREGNRJKNFJKVNJNREJTHRERTH :
-			</div>
-			<br />
+			@if (Model != null && Model.Any())
+			{
+				<div class="card-sub">
+					AEFSDSVNREGNRJKNFJKVNJNREJTHRERTH :
+				</div>
+				<br />
 
-			<div class="table-responsive mt-2">
+				<div class="table-responsive mt-2">
 					<table class="table table-hover ">
-					<thead class="table-light">
-						<tr>
-							<th> @SharedResource.GetString("subscriptionname", currentCulture.Name) </th>
-							<th> @SharedResource.GetString("startdate", currentCulture.Name)   </th>
-							<th> @SharedResource.GetString("enddate", currentCulture.Name)  </th>
-							<th> @SharedResource.GetString("remainingtime", currentCulture.Name)  </th>
-							<th> @SharedResource.GetString("period", currentCulture.Name) </th>
-							<th> @SharedResource.GetString("createddate", currentCulture.Name)  </th>
-							<th> @SharedResource.GetString("updateddate", currentCulture.Name) </th>
-							<th> @SharedResource.GetString("status", currentCulture.Name) </th>
-						</tr>
-					</thead>
-					<tbody>
-						@foreach (var item in Model)
-						{
+						<thead class="table-light">
 							<tr>
-								<td>@item.ModulePackage.Name</td>
-								<td>@item.StartDate.ToShortDateString() - @item.StartDate.ToShortTimeString()</td>
-								<td>@item.EndDate.ToShortDateString() - @item.EndDate.ToShortTimeString()</td>
-								<td>
-									@{
-										var duration = item.EndDate - item.StartDate;
-										var formattedDuration = $"{duration.Days} gün, {duration.Hours} saat, {duration.Minutes} dakika";
-									}
-									@formattedDuration
-								</td>
-								<td> @item.ModulePackage.Period  </td>
-								<td>   @item.CreatedDate    </td>
-								<td>   @item.UpdatedDate   </td>
-								<td>
-									<span style="font-size:smaller" class="badge @(item.OperationType?.Name == "Pasif" ? "bg-danger" : "bg-info")">
-										@item.OperationType.Name
-									</span>
-								</td>
+								<th> @SharedResource.GetString("subscriptionname", currentCulture.Name) </th>
+								<th> @SharedResource.GetString("startdate", currentCulture.Name)   </th>
+								<th> @SharedResource.GetString("enddate", currentCulture.Name)  </th>
+								<th> @SharedResource.GetString("remainingtime", currentCulture.Name)  </th>
+								<th> @SharedResource.GetString("period", currentCulture.Name) </th>
+								<th> @SharedResource.GetString("createddate", currentCulture.Name)  </th>
+								<th> @SharedResource.GetString("updateddate", currentCulture.Name) </th>
+								<th> @SharedResource.GetString("status", currentCulture.Name) </th>
 							</tr>
-						}
-					</tbody>
-				</table>
-			</div>
-		}
-		else
-		{
-			<span style="font-size:smaller" class="badge bg-warning">  @SharedResource.GetString("datanotfound", currentCulture.Name) </span>
-		}
-		
-	</div>
+						</thead>
+						<tbody>
+							@foreach (var item in Model)
+							{
+								<tr>
+									<td>@item.ModulePackage.Name</td>
+									<td>@item.StartDate.ToShortDateString() - @item.StartDate.ToShortTimeString()</td>
+									<td>@item.EndDate.ToShortDateString() - @item.EndDate.ToShortTimeString()</td>
+									<td>
+										@{
+											var duration = item.EndDate - item.StartDate;
+											var formattedDuration = $"{duration.Days} gün, {duration.Hours} saat, {duration.Minutes} dakika";
+										}
+										@formattedDuration
+									</td>
+									<td> @item.ModulePackage.Period  </td>
+									<td>   @item.CreatedDate    </td>
+									<td>   @item.UpdatedDate   </td>
+									<td>
+										<div class="@(item.OperationType?.Name == "Pasif" ? "text-danger" : "text-info")">
+											@item.OperationType?.Name
+										</div>
+									</td>
+								</tr>
+							}
+						</tbody>
+					</table>
+				</div>
+			}
+			else
+			{
+				<div class="text-warning">  @SharedResource.GetString("datanotfound", currentCulture.Name) </div>
+			}
+
+		</div>
 	</div>
 
 </div>

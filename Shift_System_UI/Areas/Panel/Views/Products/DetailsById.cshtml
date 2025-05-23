@@ -72,7 +72,7 @@
 								}
 								else
 								{
-									<p> <span class="badge bg-danger">   @SharedResource.GetString("imagenotfound", currentCulture.Name)  </span>  </p>
+									<p> <div class="text-danger">   @SharedResource.GetString("imagenotfound", currentCulture.Name)  </div>  </p>
 								}
 
 							</div>
@@ -239,9 +239,9 @@
 											<td>@variant.Size</td>
 											<td>@variant.Color</td>
 											<td>
-												<span style="font-size:smaller" class="badge @(variant.Status != true ? "bg-warning" : "bg-info")">
+												<div class="@(variant.Status != true ? "text-warning" : "text-info")">
 													@(variant.Status != true ? @SharedResource.GetString("passive", currentCulture.Name) : @SharedResource.GetString("active", currentCulture.Name))
-												</span>
+												</div>
 											</td>
 											<td>
 												<button class="btn btn-sm @(variant.Status == true ? "btn-danger" : "btn-info")" onclick="deleteVariant('@variant.Id')">
@@ -279,7 +279,7 @@
 		}
 		else
 		{
-			<p> <span style="font-size:large;" class="badge bg-danger"> @SharedResource.GetString("datanotfound", currentCulture.Name) </span>  </p>
+			<p> <div class="text-danger"> @SharedResource.GetString("datanotfound", currentCulture.Name) </div>  </p>
 		}
 
 	</div>

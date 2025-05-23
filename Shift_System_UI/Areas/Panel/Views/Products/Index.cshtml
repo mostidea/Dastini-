@@ -75,8 +75,8 @@
 		<div class="card shadow-lg rounded-4 p-3">
 
 			<div class="table-responsive">
-				<table class="table table-hover">
-					<thead class="table-light">
+				<table class="table table-hover dataTable" id="datatable_2">
+					<thead>
 						<tr>
 							<th>  @SharedResource.GetString("showcase", currentCulture.Name) </th>
 							<th>  @SharedResource.GetString("productname", currentCulture.Name) </th>
@@ -110,10 +110,10 @@
 											int totalStock = product.ProductVariants.Sum(x => x.Stock ?? 0);
 										}
 
-										<span style="font-size:smaller" class="badge @(totalStock < 15 ? "bg-danger" : totalStock >= 15 &&
-totalStock <= 50 ? "bg-warning" :   "bg-success")">
+										<div class="@(totalStock < 15 ? "text-danger" : totalStock >= 15 &&
+totalStock <= 50 ? "text-warning" :   "text-success")">
 											@(totalStock < 15 ? "Kritik" : totalStock >= 15 && totalStock <= 50 ? "Normal" : "İyi")
-										</span>
+										</div>
 									</td>
 
 									<td>

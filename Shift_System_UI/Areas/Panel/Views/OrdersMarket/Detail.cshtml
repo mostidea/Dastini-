@@ -234,7 +234,7 @@
 									<td>@item.Product.Name</td>
 									<td>@item.Size</td>
 									<td>@item.Color</td>
-									<td> <span style="font-size:smaller" class="badge bg-info"> @item.Stock </span> </td>
+									<td> <div class="text-info"> @item.Stock </div> </td>
 								</tr>
 							}
 						</tbody>
@@ -273,11 +273,11 @@
 									<td>
 										@if (stockQuantity >= item.Quantity)
 										{
-											<span style="font-size:smaller" class="badge bg-info">Stokta Var</span>
+											<div class="text-info">Stokta Var</div>
 										}
 										else
 										{
-											<span style="font-size:smaller" class="badge bg-danger">Yetersiz Stok</span>
+											<div class="text-danger">Yetersiz Stok</div>
 										}
 									</td>
 								</tr>

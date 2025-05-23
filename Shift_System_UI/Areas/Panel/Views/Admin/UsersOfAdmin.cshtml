@@ -13,106 +13,102 @@
 
 	<div class="card-body">
 		<div class="card shadow-lg rounded-4 p-3">
-		<div class="table-responsive">
+			<div class="table-responsive">
 				<table class="table table-hover dataTable" id="datatable_2">
-				<thead>
-					<tr>
-						@* <th>Görsel</th> *@
-						<th> @SharedResource.GetString("user", currentCulture.Name)   </th>
-						<th> @SharedResource.GetString("fullname", currentCulture.Name)   </th>
-						<th>@SharedResource.GetString("email", currentCulture.Name) </th>
-						<th> @SharedResource.GetString("phone", currentCulture.Name)  </th>
-						<th>Roller</th>
-						<th>@SharedResource.GetString("change", currentCulture.Name) </th>
-						<th>@SharedResource.GetString("status", currentCulture.Name) </th>
-						@* 			<th>Siparİşler</th>
+					<thead>
+						<tr>
+							@* <th>Görsel</th> *@
+							<th> @SharedResource.GetString("user", currentCulture.Name)   </th>
+							<th> @SharedResource.GetString("fullname", currentCulture.Name)   </th>
+							<th>@SharedResource.GetString("email", currentCulture.Name) </th>
+							<th> @SharedResource.GetString("phone", currentCulture.Name)  </th>
+							<th>Roller</th>
+							<th>@SharedResource.GetString("change", currentCulture.Name) </th>
+							<th>@SharedResource.GetString("status", currentCulture.Name) </th>
+							@* <th>Siparİşler</th>
 						<th>Ödemeler</th> 
 						<th>Hareketler</th> *@
-						<th>Yasak</th>
-						<th>   </th>
-					</tr>
-				</thead>
-				<tbody>
-					@foreach (var userRole in Model.UserRoles)
-					{
-						var user = Model.Users.FirstOrDefault(u => u.UserName == userRole.Username);
-						<tr>
-							@* 	<td class="align-middle text-center">
+							<th>Yasak</th>
+							<th>   </th>
+						</tr>
+					</thead>
+					<tbody>
+						@foreach (var userRole in Model.UserRoles)
+						{
+							var user = Model.Users.FirstOrDefault(u => u.UserName == userRole.Username);
+							<tr>
+								@* 	<td class="align-middle text-center">
                         <input type="checkbox" class="form-check-input" style="font-size:x-large" />
                         </td> *@
-							@* <td>  <img src="@user.Picture" width="35" height="35" />  </td> *@
-							<td>@userRole.Username</td>
-							<td>@userRole.FullName</td>
-							<td>@userRole.Email</td>
-							<td>@userRole.PhoneNumber</td>
-							<td>  <span style="font-size:smaller" class="badge bg-info"> @string.Join(", ", userRole.Roles) </span>  </td>
-							@if (user.EmailConfirmed)
-							{
-								<td>
-									<div class="form-check form-switch">
-										<input class="form-check-input" type="checkbox" id="statusToggle_@user.Id" checked onchange="toggleStatus('@user.Id', this.checked)" />
-									</div>
-								</td>
-							}
-							else
-							{
-								<td>
-									<div class="form-check form-switch">
-										<input class="form-check-input" type="checkbox" id="statusToggle_@user.Id" onchange="toggleStatus('@user.Id', this.checked)" />
-									</div>
-								</td>
-							}
-							<td>
-								<span style="font-size:smaller" class="badge bg-@(user.EmailConfirmed ? "info" : "danger")">
+								@* <td>  <img src="@user.Picture" width="35" height="35" />  </td> *@
+								<td>@userRole.Username</td>
+								<td>@userRole.FullName</td>
+								<td>@userRole.Email</td>
+								<td>@userRole.PhoneNumber</td>
+								<td class="text-info"> @string.Join(", ", userRole.Roles)  </td>
+								@if (user.EmailConfirmed)
+								{
+									<td>
+										<div class="form-check form-switch">
+											<input class="form-check-input" type="checkbox" id="statusToggle_@user.Id" checked onchange="toggleStatus('@user.Id', this.checked)" />
+										</div>
+									</td>
+								}
+								else
+								{
+									<td>
+										<div class="form-check form-switch">
+											<input class="form-check-input" type="checkbox" id="statusToggle_@user.Id" onchange="toggleStatus('@user.Id', this.checked)" />
+										</div>
+									</td>
+								}
+								<td class="text-@(user.EmailConfirmed ? "info" : "danger")">
 									@(user.EmailConfirmed ? "Aktif" : "Pasif")
-								</span>
-							</td>
-
-							@* 	<td> <a class="btn btn-info btn-sm">
+								</td>
+								@* 	<td> <a class="btn btn-info btn-sm">
 									<i class="las la-box-open"></i>
 								</a> </td> <td> <a class="btn btn-info btn-sm">
 									<i class="las la-money-bill-wave"></i>
 								</a> </td> <td>  <a href="#" type="button" class="btn btn-sm btn-info">
 									<i class="las la-walking"></i> </a>  </td> *@
-							@*   <td>  <button type="button" class="btn btn-info" data-bs-toggle="modal" data-bs-target="#userEditRolesModal" onclick="loadUserEditRolesModal('@user?.Id')">
+								@*   <td>  <button type="button" class="btn btn-info" data-bs-toggle="modal" data-bs-target="#userEditRolesModal" onclick="loadUserEditRolesModal('@user?.Id')">
                         <i class="las la-user-shield"></i>  </button> </td> *@
-
-							@if (user.LockoutEnd.HasValue && user.LockoutEnd.Value > DateTime.UtcNow)
-							{
-								<td>
-									<button type="button" class="btn btn-sm btn-danger" onclick="unlockUser('@user.Id')">
-										<i class="las la-unlock"></i> Kaldır
-									</button>
-								</td>
-							}
-							else
-							{
-								<td> <span class="badge bg-info"><i class="las la-check"></i></span> </td>
-							}
-							<td class="text-center">
-								<div class="dropdown d-inline-block">
-									<a class="dropdown-toggle arrow-none" id="userActionsDropdown" data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
-										<i class="las la-ellipsis-v fs-20 text-muted"></i>
-									</a>
-									<div class="dropdown-menu dropdown-menu-end" aria-labelledby="userActionsDropdown">
-										<a class="dropdown-item" href="/Panel/Admin/GetUserInfoByUserId/@user.Id" target="_blank"> <i class="las la-user"></i> Hesap Bilgileri  </a>
-										<a class="dropdown-item" href="/Panel/Admin/GetUserInfoByUserId/@user.Id" target="_blank"> <i class="las la-save"></i> İşlem Kayıtları </a>
-										<a class="dropdown-item" href="/Panel/Admin/GetUserInfoByUserId/@user.Id" target="_blank"> <i class="las la-ring"></i> Bildirimler </a>
-										<a class="dropdown-item" href="/Panel/Admin/GetUserInfoByUserId/@user.Id" target="_blank"> <i class="las la-wallet"></i> Cüzdan </a>
-										<a class="dropdown-item" href="/Panel/Admin/GetUserInfoByUserId/@user.Id" target="_blank"> <i class="las la-newspaper"></i> Kuponlar </a>
-										<a class="dropdown-item" href="/Panel/Admin/GetUserInfoByUserId/@user.Id" target="_blank"> <i class="las la-box"></i> Mağaza Siparişler </a>
-										<a class="dropdown-item" href="/Panel/Admin/GetUserInfoByUserId/@user.Id" target="_blank"> <i class="las la-boxes"></i> Stok Siparişler </a>
-										<a class="dropdown-item" href="/Panel/Admin/GetUserInfoByUserId/@user.Id" target="_blank"> <i class="las la-map"></i> Adresler </a>
+								@if (user.LockoutEnd.HasValue && user.LockoutEnd.Value > DateTime.UtcNow)
+								{
+									<td>
+										<button type="button" class="btn btn-sm btn-danger" onclick="unlockUser('@user.Id')">
+											<i class="las la-unlock"></i> Kaldır
+										</button>
+									</td>
+								}
+								else
+								{
+									<td class="text-info"><i class="las la-check"></i> </td>
+								}
+								<td class="text-center">
+									<div class="dropdown d-inline-block">
+										<a class="dropdown-toggle arrow-none" id="userActionsDropdown" data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
+											<i class="las la-ellipsis-v fs-20 text-muted"></i>
+										</a>
+										<div class="dropdown-menu dropdown-menu-end" aria-labelledby="userActionsDropdown">
+											<a class="dropdown-item" href="/Panel/Admin/GetUserInfoByUserId/@user.Id" target="_blank"> <i class="las la-user"></i> Hesap Bilgileri  </a>
+											<a class="dropdown-item" href="/Panel/Admin/GetUserInfoByUserId/@user.Id" target="_blank"> <i class="las la-save"></i> İşlem Kayıtları </a>
+											<a class="dropdown-item" href="/Panel/Admin/GetUserInfoByUserId/@user.Id" target="_blank"> <i class="las la-ring"></i> Bildirimler </a>
+											<a class="dropdown-item" href="/Panel/Admin/GetUserInfoByUserId/@user.Id" target="_blank"> <i class="las la-wallet"></i> Cüzdan </a>
+											<a class="dropdown-item" href="/Panel/Admin/GetUserInfoByUserId/@user.Id" target="_blank"> <i class="las la-newspaper"></i> Kuponlar </a>
+											<a class="dropdown-item" href="/Panel/Admin/GetUserInfoByUserId/@user.Id" target="_blank"> <i class="las la-box"></i> Mağaza Siparişler </a>
+											<a class="dropdown-item" href="/Panel/Admin/GetUserInfoByUserId/@user.Id" target="_blank"> <i class="las la-boxes"></i> Stok Siparişler </a>
+											<a class="dropdown-item" href="/Panel/Admin/GetUserInfoByUserId/@user.Id" target="_blank"> <i class="las la-map"></i> Adresler </a>
+										</div>
 									</div>
-								</div>
-							</td>
-						</tr>
-					}
-				</tbody>
-			</table>
-		</div>
+								</td>
+							</tr>
+						}
+					</tbody>
+				</table>
+			</div>
 
-	</div>
+		</div>
 	</div>
 
 </div>

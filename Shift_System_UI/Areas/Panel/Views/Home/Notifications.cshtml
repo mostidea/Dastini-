@@ -20,8 +20,8 @@
 			@if (Model != null && Model.Any())
 			{
 				<div class="table-responsive mt-2">
-					<table class="table table-hover">
-						<thead class="table-light">
+					<table class="table table-hover dataTable" id="datatable_2">
+						<thead>
 							<tr>
 								<th> @SharedResource.GetString("notificationtype", currentCulture.Name)   </th>
 								<th>@SharedResource.GetString("description", currentCulture.Name) </th>
@@ -59,7 +59,7 @@
 			}
 			else
 			{
-				<span style="font-size:medium" class="badge bg-warning">  @SharedResource.GetString("datanotfound", currentCulture.Name)  </span>
+				<div class="text-warning">  @SharedResource.GetString("datanotfound", currentCulture.Name)  </div>
 			}
 		</div>
 	</div>
