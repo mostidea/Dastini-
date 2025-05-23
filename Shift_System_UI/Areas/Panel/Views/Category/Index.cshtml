@@ -17,6 +17,7 @@
 	</div>
 
 	<div class="card-body">
+		
 		<div class="row mb-3">
 			<div class="col-md-6">
 				<div class="card shadow rounded p-3">
@@ -104,7 +105,7 @@
 											@foreach (var sub in Model.SubCategories.Where(s => s.CategoryId == category.Id))
 											{
 												<li class="list-group-item d-flex justify-content-between align-items-center">
-													&nbsp;&nbsp;&nbsp;&nbsp;@sub.Name
+													&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;@sub.Name
 													<div class="form-check form-switch">
 														<input class="form-check-input subcategory-status-toggle" type="checkbox" data-subcategory-id="@sub.Id" @(sub.Status ?? false ? "checked" : "") />
 													</div>
