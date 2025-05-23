@@ -132,7 +132,7 @@
 								</td>
 								<td>₺ @item.TotalPrice.ToString("N2", new CultureInfo("tr-TR"))</td>
 								<td class="@(item.OperationType?.Name switch {
-        "Sipariş Reddedildi" => "text-danger", "Sipariş Tamamlandı" => "text-info",
+        "Sipariş Reddedildi" => "text-danger", "Sipariş Tamamlandı" => "text-primary",
         "Beklemede" => "text-warning", "Aktif" => "text-primary",
         "Stok Ürün Siparişi" => "text-info", _ => "text-secondary" })">
 									@SharedResource.GetString(item.OperationType?.Name switch
@@ -148,7 +148,7 @@
 								<td>
 									@if (item.Shipped == true)
 									{
-										<span class="text-info">Kargoya Verildi</span>
+										<span class="text-primary">Kargoya Verildi</span>
 									}
 									else
 									{

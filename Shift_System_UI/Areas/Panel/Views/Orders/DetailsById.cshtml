@@ -87,7 +87,7 @@
 						<p><b>Toplam Tutar (%18 KDV'li):</b> @Model.Select(x => x.Order?.TotalPrice.ToString("C")).FirstOrDefault()</p>
 						<p>
 							<b>Ödeme Durumu:</b>
-							<div class="@(Model.Select(x => x.Order.IsPaid == true).FirstOrDefault() ? "text-info" : "text-secondary")">
+							<div class="@(Model.Select(x => x.Order.IsPaid == true).FirstOrDefault() ? "text-primary" : "text-secondary")">
 								@(Model.Select(x => x.Order?.IsPaid == true).FirstOrDefault() ? "Tamamlandı" : "Beklemede")
 							</div>
 						</p>

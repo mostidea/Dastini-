@@ -16,7 +16,7 @@
 			<!-- SOL TARAF: Talep Bilgileri -->
 			<div class="row col-md-12">
 				<div class="table-responsive mt-2">
-					<table class="table">
+					<table class="table table-bordered">
 						<tr>
 							<th class="table-light" style="width: 15%;">  @SharedResource.GetString("subject", currentCulture.Name)  </th>
 							<td style="width: 30%;">@Model.Subject</td>
@@ -32,7 +32,7 @@
 						<tr>
 							<th class="table-light" style="width: 15%;">  @SharedResource.GetString("status", currentCulture.Name) </th>
 							<td>
-								<div class="@(Model.UserApproved ? "text-info" : "text-warning")">
+								<div class="@(Model.UserApproved ? "text-primary" : "text-warning")">
 									@(Model.UserApproved ? "Kapandı" : "Açık")
 								</div>
 							</td>

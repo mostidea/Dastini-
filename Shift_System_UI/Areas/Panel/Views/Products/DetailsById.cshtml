@@ -239,12 +239,12 @@
 											<td>@variant.Size</td>
 											<td>@variant.Color</td>
 											<td>
-												<div class="@(variant.Status != true ? "text-warning" : "text-info")">
+												<div class="@(variant.Status != true ? "text-warning" : "text-primary")">
 													@(variant.Status != true ? @SharedResource.GetString("passive", currentCulture.Name) : @SharedResource.GetString("active", currentCulture.Name))
 												</div>
 											</td>
 											<td>
-												<button class="btn btn-sm @(variant.Status == true ? "btn-danger" : "btn-info")" onclick="deleteVariant('@variant.Id')">
+												<button class="btn btn-sm @(variant.Status == true ? "btn-danger" : "btn-primary")" onclick="deleteVariant('@variant.Id')">
 													<i class="fas @(variant.Status == true ? "fa-times" : "fa-check")"></i>
 													@(variant.Status == true ? "Pasif Yap" : "Aktif Yap")
 												</button>
@@ -257,7 +257,7 @@
 											</td>
 											<td>
 												<button class="btn btn-sm btn-success" onclick="updateVariant('@variant.Id')">
-													<i class="las la-save"></i>		@SharedResource.GetString("save", currentCulture.Name)
+													<i class="las la-save"></i> @SharedResource.GetString("save", currentCulture.Name)
 												</button>
 											</td>
 										</tr>

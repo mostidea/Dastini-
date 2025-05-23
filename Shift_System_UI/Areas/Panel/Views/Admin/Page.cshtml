@@ -126,7 +126,7 @@
 								<td>@userRole.FullName</td>
 								<td>@userRole.Email</td>
 								<td>@userRole.PhoneNumber</td>
-								<td>@string.Join(", ", userRole.Roles)</td>
+								<td class="text-primary">@string.Join(", ", userRole.Roles)</td>
 								@if (user.EmailConfirmed)
 								{
 									<td>
@@ -145,7 +145,7 @@
 								}
 								@if (@user.EmailConfirmed)
 								{
-									<td class="text-info">Aktif </td>
+									<td class="text-primary">Aktif </td>
 								}
 								else
 								{

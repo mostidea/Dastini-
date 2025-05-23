@@ -37,14 +37,14 @@
 							{
 								<tr>
 									<td>@ticket.Slug</td>
-									<td> <div class="text-success"> @ticket.Subject?.Name </div> </td>
+									<td class="text-primary"> @ticket.Subject?.Name </td>
 									<td>@ticket.User?.UserName</td>
 									<td>@ticket.NameSurname</td>
 									<td>@ticket.EMail</td>
 									<td>@ticket.Phone</td>
 									<td>@ticket.CreatedDate?.ToString("g")</td>
 									<td>
-										<div class="@(ticket.Status == true ? "text-success" : "text-warning")">
+										<div class="@(ticket.Status == true ? "text-primary" : "text-warning")">
 											@SharedResource.GetString(ticket.Status == true ? "ticketclosed" : "open", currentCulture.Name)
 										</div>
 									</td>
