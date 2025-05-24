@@ -222,7 +222,7 @@
 									</div>
 									<div class="checkout-box">
 										<div class="checkout-title">
-											<h4>Delivery Address</h4>
+											<h4>Teslimat Bilgileri </h4>
 										</div>
 
 										<div class="checkout-detail">
@@ -275,19 +275,25 @@
 												}
 												else
 												{
-													<small class="d-block text-center mb-2">  @SharedResource.GetString("loginneedforaddress", currentCulture.Name)  </small>
-
+													<div class="d-block text-center mb-2">  @SharedResource.GetString("loginneedforaddress", currentCulture.Name)  </div>
+													<br />
 													<div class="row">
-														<div class="col-md-6">
+														<div class="col-md-4">
 															<div class="form-group mb-2">
 																<label for="firstName">  @SharedResource.GetString("name", currentCulture.Name) </label>
 																<input type="text" class="form-control" id="firstName">
 															</div>
 														</div>
-														<div class="col-md-6">
+														<div class="col-md-4">
 															<div class="form-group mb-2">
 																<label for="lastName">  @SharedResource.GetString("surname", currentCulture.Name) </label>
 																<input type="text" class="form-control" id="lastName">
+															</div>
+														</div>
+														<div class="col-md-4">
+															<div class="form-group mb-2">
+																<label for="tcno">  @SharedResource.GetString("tcno", currentCulture.Name) </label>
+																<input type="text" class="form-control" id="tcno">
 															</div>
 														</div>
 													</div>
@@ -385,7 +391,7 @@
 													</div>
 												</div>
 												<div id="flush-collapseOne" class="accordion-collapse collapse"
-													 data-bs-parent="#accordionFlushExample">
+														 data-bs-parent="#accordionFlushExample">
 													<div class="accordion-body">
 														<form id="paymentForm">
 															<br />
@@ -444,8 +450,8 @@
 }
 
 <div id="basket-container"
-	 data-basket-empty="@SharedResource.GetString("basketempty", currentCulture.Name)"
-	 data-delete="@SharedResource.GetString("delete", currentCulture.Name)">
+		 data-basket-empty="@SharedResource.GetString("basketempty", currentCulture.Name)"
+		 data-delete="@SharedResource.GetString("delete", currentCulture.Name)">
 </div>
 
 @section Scripts {

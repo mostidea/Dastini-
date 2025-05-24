@@ -115,9 +115,12 @@
 				</div>
 			</div>
 
-			@if (orderMarket?.Shipped == false || string.IsNullOrEmpty(orderMarket.TrackingNumber))
+			@if (orderMarket?.Shipped == false || string.IsNullOrEmpty(orderMarket?.TrackingNumber))
 			{
-				<div class="alert alert-info mt-2 col-12">
+				<div class="alert alert-info mt-2 col-md-12">
+					<h5 class="mb-3 text-dark">
+						<i class="las la-truck"></i> Kargo İşlemleri
+					</h5>
 					<div class="row align-items-center g-2">
 						<div class="col-md-auto">
 							<strong>Kargo Firması:</strong>
@@ -129,21 +132,20 @@
 							</select>
 						</div>
 						<div class="col-md-auto col-12">
-							<button class="btn btn-sm btn-info w-100 w-md-auto" onclick="sendShipment('@orderMarket.Id')">
-								<i class="las la-truck"></i> Gönderi Etiketi Oluştur
+							<button class="btn btn-sm btn-info w-100 w-md-auto" onclick="sendShipment('@orderMarket?.Id')">
+								<i class="las la-barcode"></i> Gönderi Etiketi Oluştur
 							</button>
 						</div>
 					</div>
 				</div>
 			}
-
-			@if (orderMarket?.Shipped == true && !string.IsNullOrEmpty(orderMarket.TrackingNumber))
+			else
+			@* @if (orderMarket?.Shipped == true && !string.IsNullOrEmpty(orderMarket.TrackingNumber)) *@
 			{
-				<div class="alert alert-info mt-2">
+				<div class="alert alert-info mt-2 col-md-12">
 					<h5 class="mb-2">
-						<i class="las la-truck-moving"></i> Kargo Bilgileri
+						<i class="las la-truck-moving"></i> Kargo İşlemleri
 					</h5>
-
 					<p>
 						<strong>Kargo Firması:</strong>
 						@(orderMarket.CargoCompany == 2 ? "Yurtiçi Kargo" : orderMarket.CargoCompany == 1 ? "MNG Kargo" : "Bilinmiyor")

@@ -644,41 +644,59 @@
 			</div>
 			<div class="modal-body">
 				<form>
-					<div class="form-floating mb-3">
-						<input type="text" class="form-control" id="name" placeholder="Adres Adı" />
-						<label for="name">Adres Adı</label>
-					</div>
-					<div class="form-floating mb-3">
-						<textarea class="form-control" id="addressLine1" placeholder="Adres Detayı" style="height:100px"></textarea>
-						<label for="addressLine1">Adres Detayı</label>
-					</div>
-					<div class="form-floating mb-3">
-						<input type="text" class="form-control" id="postalCode" placeholder="Posta Kodu" />
-						<label for="postalCode">Posta Kodu</label>
-					</div>
-					<div class="form-floating mb-3">
-						<select class="form-select" id="cityId" onchange="getDistrictsForAdd(this.value)">
-							<option selected disabled>Şehir seçiniz</option>
-							@foreach (var city in Model.Cities)
-							{
-								<option value="@city.Id">@city.Name</option>
-							}
-						</select>
-						<label for="cityId">Şehir</label>
-					</div>
-					<div class="form-floating mb-3">
-						<select class="form-select" id="districtId" onchange="getNeighbourhoodsForAdd(this.value)">
-							<option selected disabled>İlçe seçiniz</option>
-						</select>
-						<label for="districtId">İlçe</label>
-					</div>
-					<div class="form-floating mb-3">
-						<select class="form-select" id="neighbourhoodId">
-							<option selected disabled>Mahalle seçiniz</option>
-						</select>
-						<label for="neighbourhoodId">Mahalle</label>
+					<div class="row">
+						<div class="col-md-6">
+							<div class="form-floating mb-3">
+								<input type="text" class="form-control" id="name" placeholder="Adres Adı" />
+								<label for="name">Adres Adı</label>
+							</div>
+						</div>
+						<div class="col-md-6">
+							<div class="form-floating mb-3">
+								<input type="text" class="form-control" id="postalCode" placeholder="Posta Kodu" />
+								<label for="postalCode">Posta Kodu</label>
+							</div>
+						</div>
+
+						<div class="col-md-6">
+							<div class="form-floating mb-3">
+								<select class="form-select" id="cityId" onchange="getDistrictsForAdd(this.value)">
+									<option selected disabled>Şehir seçiniz</option>
+									@foreach (var city in Model.Cities)
+									{
+										<option value="@city.Id">@city.Name</option>
+									}
+								</select>
+								<label for="cityId">Şehir</label>
+							</div>
+						</div>
+						<div class="col-md-6">
+							<div class="form-floating mb-3">
+								<select class="form-select" id="districtId" onchange="getNeighbourhoodsForAdd(this.value)">
+									<option selected disabled>İlçe seçiniz</option>
+								</select>
+								<label for="districtId">İlçe</label>
+							</div>
+						</div>
+
+						<div class="col-md-6">
+							<div class="form-floating mb-3">
+								<select class="form-select" id="neighbourhoodId">
+									<option selected disabled>Mahalle seçiniz</option>
+								</select>
+								<label for="neighbourhoodId">Mahalle</label>
+							</div>
+						</div>
+
+						<div class="col-md-6">
+							<div class="form-floating mb-3 h-100">
+								<textarea class="form-control h-100" id="addressLine1" placeholder="Adres Detayı" style="min-height:100px"></textarea>
+								<label for="addressLine1">Adres Detayı</label>
+							</div>
+						</div>
 					</div>
 				</form>
+
 			</div>
 			<div class="modal-footer">
 				<button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">
@@ -693,7 +711,6 @@
 	</div>
 </div>
 
-<!-- Edit Address Modal -->
 <div class="modal fade theme-modal" id="edit-address-modal" tabindex="-1">
 	<div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down">
 		<div class="modal-content">
@@ -706,41 +723,59 @@
 			<div class="modal-body">
 				<form>
 					<input type="hidden" id="edit-id" />
-					<div class="form-floating mb-3">
-						<input type="text" class="form-control" id="edit-name" placeholder="Adres Adı" />
-						<label for="edit-name">Adres Adı</label>
-					</div>
-					<div class="form-floating mb-3">
-						<textarea class="form-control" id="edit-addressLine1" placeholder="Adres Detayı" style="height:100px"></textarea>
-						<label for="edit-addressLine1">Adres Detayı</label>
-					</div>
-					<div class="form-floating mb-3">
-						<input type="text" class="form-control" id="edit-postalCode" placeholder="Posta Kodu" />
-						<label for="edit-postalCode">Posta Kodu</label>
-					</div>
-					<div class="form-floating mb-3">
-						<select class="form-select" id="edit-cityId" onchange="getDistrictsForEdit(this.value)">
-							<option selected disabled>Şehir seçiniz</option>
-							@foreach (var city in Model.Cities)
-							{
-								<option value="@city.Id">@city.Name</option>
-							}
-						</select>
-						<label for="edit-cityId">Şehir</label>
-					</div>
-					<div class="form-floating mb-3">
-						<select class="form-select" id="edit-districtId" onchange="getNeighbourhoodsForEdit(this.value)">
-							<option selected disabled>İlçe seçiniz</option>
-						</select>
-						<label for="edit-districtId">İlçe</label>
-					</div>
-					<div class="form-floating mb-3">
-						<select class="form-select" id="edit-neighbourhoodId">
-							<option selected disabled>Mahalle seçiniz</option>
-						</select>
-						<label for="edit-neighbourhoodId">Mahalle</label>
+					<div class="row">
+						<div class="col-md-6">
+							<div class="form-floating mb-3">
+								<input type="text" class="form-control" id="edit-name" placeholder="Adres Adı" />
+								<label for="edit-name">Adres Adı</label>
+							</div>
+						</div>
+						<div class="col-md-6">
+							<div class="form-floating mb-3">
+								<input type="text" class="form-control" id="edit-postalCode" placeholder="Posta Kodu" />
+								<label for="edit-postalCode">Posta Kodu</label>
+							</div>
+						</div>
+
+						<div class="col-md-6">
+							<div class="form-floating mb-3">
+								<select class="form-select" id="edit-cityId" onchange="getDistrictsForEdit(this.value)">
+									<option selected disabled>Şehir seçiniz</option>
+									@foreach (var city in Model.Cities)
+									{
+										<option value="@city.Id">@city.Name</option>
+									}
+								</select>
+								<label for="edit-cityId">Şehir</label>
+							</div>
+						</div>
+						<div class="col-md-6">
+							<div class="form-floating mb-3">
+								<select class="form-select" id="edit-districtId" onchange="getNeighbourhoodsForEdit(this.value)">
+									<option selected disabled>İlçe seçiniz</option>
+								</select>
+								<label for="edit-districtId">İlçe</label>
+							</div>
+						</div>
+
+						<div class="col-md-6">
+							<div class="form-floating mb-3">
+								<select class="form-select" id="edit-neighbourhoodId">
+									<option selected disabled>Mahalle seçiniz</option>
+								</select>
+								<label for="edit-neighbourhoodId">Mahalle</label>
+							</div>
+						</div>
+
+						<div class="col-md-6">
+							<div class="form-floating mb-3 h-100">
+								<textarea class="form-control h-100" id="edit-addressLine1" placeholder="Adres Detayı" style="min-height:100px"></textarea>
+								<label for="edit-addressLine1">Adres Detayı</label>
+							</div>
+						</div>
 					</div>
 				</form>
+
 			</div>
 			<div class="modal-footer">
 				<button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">
@@ -754,8 +789,6 @@
 		</div>
 	</div>
 </div>
-
-
 
 @section Scripts {
 	<script src="~/jsmarket/user/index.js"></script>

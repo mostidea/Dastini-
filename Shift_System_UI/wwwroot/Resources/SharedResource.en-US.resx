@@ -738,4 +738,10 @@
   <data name="discount" xml:space="preserve">
     <value>Discount</value>
   </data>
+  <data name="tcno" xml:space="preserve">
+    <value>Identity Number</value>
+  </data>
+  <data name="message" xml:space="preserve">
+    <value>Message</value>
+  </data>
 </root>

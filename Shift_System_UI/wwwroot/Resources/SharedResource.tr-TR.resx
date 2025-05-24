@@ -759,4 +759,10 @@
   <data name="discount" xml:space="preserve">
     <value>İndirim</value>
   </data>
+  <data name="tcno" xml:space="preserve">
+    <value>T.C. Kimlik No</value>
+  </data>
+  <data name="message" xml:space="preserve">
+    <value>Mesaj</value>
+  </data>
 </root>

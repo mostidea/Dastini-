@@ -15,13 +15,13 @@ namespace Shift_System_UI.Areas.Panel.Controllers
   {
     private readonly IUnitOfWork _UnitOfWork;
     private readonly IOrderServiceMarket _OrderServiceMarket;
-    private readonly ICargoService _cargoService;
+    private readonly ICargoService _CargoService;
 
     public OrdersMarketController(IUnitOfWork unitOfWork, IOrderServiceMarket orderServiceMarket, ICargoService cargoService)
     {
       _UnitOfWork = unitOfWork;
       _OrderServiceMarket = orderServiceMarket;
-      _cargoService = cargoService;
+      _CargoService = cargoService;
     }
 
     [HttpGet]
@@ -71,8 +71,8 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       }
       var result = cargoCompany switch
       {
-        1 => await _cargoService.CreateMNGShipmentAsync(orderId),
-        2 => await _cargoService.CreateYurticiShipmentAsync(orderId),
+        1 => await _CargoService.CreateMNGShipmentAsync(orderId),
+        2 => await _CargoService.CreateYurticiShipmentAsync(orderId),
         _ => (false, "Desteklenmeyen kargo firması", null)
       };
       if (!result.Success)
@@ -93,14 +93,14 @@ namespace Shift_System_UI.Areas.Panel.Controllers
         if (!isOwner)
           return Forbid();
       }
-      var result = await _cargoService.GetYurticiZplAsync(orderId);
+      var result = await _CargoService.GetYurticiZplAsync(orderId);
       return result.Success ? Ok(new { zpl = result.Zpl }) : BadRequest("ZPL çıktısı alınamadı.");
     }
 
     [HttpPost]
     public async Task<IActionResult> QueryShipment(string cargoKey)
     {
-      var result = await _cargoService.QueryShipmentAsync(cargoKey);
+      var result = await _CargoService.QueryShipmentAsync(cargoKey);
       return Ok(result);
     }
 
