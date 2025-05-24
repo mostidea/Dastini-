@@ -58,19 +58,17 @@
 				</div>
 			</div>
 
-			<br />
+		</div>
+
+		<div class="card shadow-lg rounded-4 p-3">
+
 			<div class="row g-3 mb-4">
 				<div class="col-md-6">
 					<a href="/Panel/Products/New/" class="btn btn-sm btn-info">
 						<i class="las la-plus"></i> @SharedResource.GetString("addproduct", currentCulture.Name)
 					</a>
 				</div>
-
 			</div>
-
-		</div>
-
-		<div class="card shadow-lg rounded-4 p-3">
 
 			<div class="table-responsive">
 				<table class="table dataTable" id="datatable_2">
@@ -108,8 +106,7 @@
 											int totalStock = product.ProductVariants.Sum(x => x.Stock ?? 0);
 										}
 
-										<div class="@(totalStock < 15 ? "text-danger" : totalStock >= 15 &&
-totalStock <= 50 ? "text-warning" :   "text-success")">
+										<div class="@(totalStock < 15 ? "text-danger" : totalStock >= 15 && totalStock <= 50 ? "text-warning" :   "text-success")">
 											@(totalStock < 15 ? "Kritik" : totalStock >= 15 && totalStock <= 50 ? "Normal" : "İyi")
 										</div>
 									</td>

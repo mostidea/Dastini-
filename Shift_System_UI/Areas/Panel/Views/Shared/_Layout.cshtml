@@ -337,13 +337,11 @@
 				</span>
 			</a>
 		</div>
-		<!--end brand-->
-		<!--start startbar-menu-->
 		<div class="startbar-menu">
 			<div class="startbar-collapse" id="startbarCollapse" data-simplebar>
 				<div class="d-flex align-items-start flex-column w-100">
 
-					@if (user != null) // Eğer kullanıcı null değilse
+					@if (user != null) 
 					{
 						<!-- Navigation -->
 						@if (user.FirstLogin != true)
@@ -692,14 +690,14 @@
 			function setLogoBasedOnMenuWidth() {
 				const menuWidth = window.getComputedStyle(startbar).width;
 				const widthValue = parseInt(menuWidth, 10);
-
+				                      
 				if (widthValue <= 100) {
 					logo.width = 45;
 					logo.height = 30;
 					if (menuTitle) menuTitle.style.display = "none";
 				} else {
-					logo.width = 205;
-					logo.height = 65;
+					logo.width = 180;
+					logo.height = 55;
 					if (menuTitle) menuTitle.style.display = "block";
 				}
 			}
