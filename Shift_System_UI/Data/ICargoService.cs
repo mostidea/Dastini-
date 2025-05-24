@@ -27,8 +27,7 @@ namespace Shift_System_UI.Data
 
     public async Task<(bool Success, string Message, object Result)> CreateMNGShipmentAsync(Guid orderId)
     {
-      var order = await _unitOfWork.Repository<OrderMarket>().Entities.Include(o => o.Address).ThenInclude(a => a.City).Include(o => o.Address).ThenInclude(a => a.District)
-          .Include(o => o.Address).ThenInclude(a => a.Neighbourhood).Include(o => o.Address).ThenInclude(a => a.AppUser).FirstOrDefaultAsync(o => o.Id == orderId);
+      var order = await _unitOfWork.Repository<OrderMarket>().Entities.Include(o => o.Address).ThenInclude(a => a.City).Include(o => o.Address).ThenInclude(a => a.District).Include(o => o.Address).ThenInclude(a => a.Neighbourhood).Include(o => o.Address).ThenInclude(a => a.AppUser).FirstOrDefaultAsync(o => o.Id == orderId);
 
       if (order == null)
         return (false, "Sipariş bulunamadı", null);
@@ -37,6 +36,7 @@ namespace Shift_System_UI.Data
 
       using var httpClient = new HttpClient();
 
+      // Token alma
       httpClient.DefaultRequestHeaders.Clear();
       httpClient.DefaultRequestHeaders.Add("X-IBM-Client-Id", "cdcfded0c17a2ac3a967bc77c7b1aca5");
       httpClient.DefaultRequestHeaders.Add("X-IBM-Client-Secret", "7431e3034693fd8118654c9506b5ee19");
@@ -50,49 +50,40 @@ namespace Shift_System_UI.Data
       };
 
       var tokenContent = new StringContent(JsonSerializer.Serialize(tokenRequest), Encoding.UTF8, "application/json");
-      //  var tokenResponse = await httpClient.PostAsync("https://sandbox.mngkargo.com.tr/mngapi/api/token", tokenContent);
-      //var tokenResponse = await httpClient.PostAsync("https://api.mngkargo.com.tr/mngapi/api/token", tokenContent);
       var tokenResponse = await httpClient.PostAsync("https://testapi.mngkargo.com.tr/mngapi/api/token", tokenContent);
       var tokenJson = await tokenResponse.Content.ReadAsStringAsync();
 
       var tokenData = JsonSerializer.Deserialize<MngTokenResponse>(tokenJson);
       var token = tokenData?.jwt;
 
-      if (string.IsNullOrEmpty(token))
-      {
-        return (false, "Token alınamadı - gelen cevap: " + tokenJson, null);
-      }
+      if (string.IsNullOrEmpty(token)) return (false, "Token alınamadı - gelen cevap: " + tokenJson, null);
 
       httpClient.DefaultRequestHeaders.Clear();
       httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
       httpClient.DefaultRequestHeaders.Add("X-IBM-Client-Id", "cdcfded0c17a2ac3a967bc77c7b1aca5");
       httpClient.DefaultRequestHeaders.Add("X-IBM-Client-Secret", "7431e3034693fd8118654c9506b5ee19");
-      httpClient.DefaultRequestHeaders.Add("x-api-version", "1.0.0");
+      httpClient.DefaultRequestHeaders.Add("X-Api-Version", "1.0.0");
 
       var shipmentRequest = new
       {
         ReferenceNo = cargoKey,
+        Barcode = cargoKey,
         CargoReceiverName = order.FullName ?? order.Address?.AppUser?.FullName,
         CargoReceiverAddress = $"{order.AddressLine1 ?? order.Address?.AddressLine1}, {order.Neighbourhood?.Name}",
         CargoReceiverCity = order.City?.Name,
         CargoReceiverTown = order.District?.Name,
         CargoReceiverPhoneNumber = order.PhoneNumber ?? order.Address?.AppUser?.PhoneNumber,
-        Description = "Test Gönderisi",
-        Barcode = cargoKey,
+        Description = "Online Sipariş",
         ReturnDay = 1
       };
 
       var shipmentContent = new StringContent(JsonSerializer.Serialize(shipmentRequest), Encoding.UTF8, "application/json");
-      var shipmentResponse = await httpClient.PostAsync("https://sandbox.mngkargo.com.tr/mngapi/api/Shipment/CreateShipment", shipmentContent);
+      var shipmentResponse = await httpClient.PostAsync("https://sandbox.mngkargo.com.tr/mngapi/api/createbarcode", shipmentContent);
       var shipmentRaw = await shipmentResponse.Content.ReadAsStringAsync();
 
-      if (shipmentRaw.TrimStart().StartsWith("<"))
-      {
-        return (false, "MNG servisinden geçersiz cevap alındı", shipmentRaw);
-      }
+      if (shipmentRaw.TrimStart().StartsWith("<")) return (false, "MNG servisinden geçersiz cevap alındı", shipmentRaw);
 
-      if (!shipmentResponse.IsSuccessStatusCode)
-        return (false, "Gönderi oluşturulamadı", shipmentRaw);
+      if (!shipmentResponse.IsSuccessStatusCode) return (false, "Gönderi oluşturulamadı", shipmentRaw);
 
       order.TrackingNumber = cargoKey;
       order.Shipped = true;
