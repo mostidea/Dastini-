@@ -13,6 +13,8 @@ namespace Shift_System_UI.Data
     Task<(bool Success, string Message, object Result)> CreateMNGShipmentAsync(Guid orderId);
     Task<(bool Success, string Message, object Result)> CreateYurticiShipmentAsync(Guid orderId);
     Task<(bool Success, string Zpl)> GetYurticiZplAsync(Guid orderId);
+    Task<(bool Success, string Zpl)> GetMNGZplAsync(string barcode); // 👈 BURAYI EKLE
+
     Task<object> QueryShipmentAsync(string cargoKey);
   }
 
@@ -92,6 +94,138 @@ namespace Shift_System_UI.Data
 
       return (true, "MNG Kargo gönderisi oluşturuldu", shipmentRaw);
     }
+    public async Task<(bool Success, string Zpl)> GetMNGZplAsync1(string barcode)
+    {
+      using var httpClient = new HttpClient();
+
+      httpClient.DefaultRequestHeaders.Clear();
+      httpClient.DefaultRequestHeaders.Add("X-IBM-Client-Id", "cdcfded0c17a2ac3a967bc77c7b1aca5");
+      httpClient.DefaultRequestHeaders.Add("X-IBM-Client-Secret", "7431e3034693fd8118654c9506b5ee19");
+      httpClient.DefaultRequestHeaders.Add("X-Api-Version", "1.0.0");
+
+      // Eğer gerekiyorsa Bearer Token da burada alınabilir
+
+      var content = new StringContent(JsonSerializer.Serialize(new { Barcode = barcode }), Encoding.UTF8, "application/json");
+      var response = await httpClient.PostAsync("https://testapi.mngkargo.com.tr/mngapi/api/barcodecmdapi/createbarcode", content); // endpoint örnek
+      var responseString = await response.Content.ReadAsStringAsync();
+
+      if (!response.IsSuccessStatusCode)
+        return (false, null);
+
+      // Geri dönen ZPL label
+      return (true, responseString);
+    }
+
+    public class MngBarcodeResponse
+    {
+      public string ReferenceId { get; set; }
+      public string InvoiceId { get; set; }
+      public string ShipmentId { get; set; }
+      public List<BarcodeItem> Barcodes { get; set; }
+
+      public class BarcodeItem
+      {
+        public int PieceNumber { get; set; }
+        public string Value { get; set; }
+      }
+    }
+
+
+
+
+
+    //YENİ MNG ETİKET
+    public async Task<(bool Success, string Message, MngBarcodeResponse Response)> CreateMNGBarcodeAsync(Guid orderId)
+    {
+      var order = await _unitOfWork.Repository<OrderMarket>().Entities.Include(o => o.Address).ThenInclude(a => a.City).Include(o => o.Address).ThenInclude(a => a.District)
+          .Include(o => o.Address).ThenInclude(a => a.Neighbourhood).Include(o => o.Address).ThenInclude(a => a.AppUser).FirstOrDefaultAsync(o => o.Id == orderId);
+
+      if (order == null) return (false, "Sipariş bulunamadı", null);
+
+      var cargoKey = $"{DateTimeOffset.Now.ToUnixTimeMilliseconds()}";
+
+      using var httpClient = new HttpClient();
+
+      httpClient.DefaultRequestHeaders.Clear();
+      httpClient.DefaultRequestHeaders.Add("X-IBM-Client-Id", "cdcfded0c17a2ac3a967bc77c7b1aca5");
+      httpClient.DefaultRequestHeaders.Add("X-IBM-Client-Secret", "7431e3034693fd8118654c9506b5ee19");
+      httpClient.DefaultRequestHeaders.Add("X-Api-Version", "1.0.0");
+
+      var tokenRequest = new
+      {
+        customerNumber = "3095135131",
+        password = "123Mng.123",
+        identityType = 1
+      };
+
+      var tokenContent = new StringContent(JsonSerializer.Serialize(tokenRequest), Encoding.UTF8, "application/json");
+      var tokenResponse = await httpClient.PostAsync("https://testapi.mngkargo.com.tr/mngapi/api/token", tokenContent);
+      var tokenJson = await tokenResponse.Content.ReadAsStringAsync();
+
+      var tokenData = JsonSerializer.Deserialize<MngTokenResponse>(tokenJson);
+      var token = tokenData?.jwt;
+
+      if (string.IsNullOrEmpty(token)) return (false, "Token alınamadı - gelen cevap: " + tokenJson, null);
+
+      httpClient.DefaultRequestHeaders.Clear();
+      httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+      httpClient.DefaultRequestHeaders.Add("X-IBM-Client-Id", "cdcfded0c17a2ac3a967bc77c7b1aca5");
+      httpClient.DefaultRequestHeaders.Add("X-IBM-Client-Secret", "7431e3034693fd8118654c9506b5ee19");
+      httpClient.DefaultRequestHeaders.Add("X-Api-Version", "1.0.0");
+
+      var shipmentRequest = new
+      {
+        ReferenceNo = cargoKey,
+        Barcode = cargoKey,
+        CargoReceiverName = order.FullName ?? order.Address?.AppUser?.FullName,
+        CargoReceiverAddress = $"{order.AddressLine1 ?? order.Address?.AddressLine1}, {order.Neighbourhood?.Name}",
+        CargoReceiverCity = order.City?.Name,
+        CargoReceiverTown = order.District?.Name,
+        CargoReceiverPhoneNumber = order.PhoneNumber ?? order.Address?.AppUser?.PhoneNumber,
+        Description = "Online Sipariş",
+        ReturnDay = 1
+      };
+
+      var shipmentContent = new StringContent(JsonSerializer.Serialize(shipmentRequest), Encoding.UTF8, "application/json");
+      var shipmentResponse = await httpClient.PostAsync("https://sandbox.mngkargo.com.tr/mngapi/api/createbarcode", shipmentContent);
+      var shipmentRaw = await shipmentResponse.Content.ReadAsStringAsync();
+
+      if (!shipmentResponse.IsSuccessStatusCode) return (false, "Gönderi oluşturulamadı", null);
+
+      var barcodeResponse = JsonSerializer.Deserialize<MngBarcodeResponse>(shipmentRaw);
+
+      order.TrackingNumber = cargoKey;
+      order.Shipped = true;
+      order.CargoCompany = 1;
+      await _unitOfWork.Save(new CancellationToken());
+
+      return (true, "MNG Barkod oluşturuldu", barcodeResponse);
+    }
+
+    public async Task<(bool Success, string Zpl)> GetMNGZplAsync(string barcode)
+    {
+      using var httpClient = new HttpClient();
+
+      httpClient.DefaultRequestHeaders.Clear();
+      httpClient.DefaultRequestHeaders.Add("X-IBM-Client-Id", "cdcfded0c17a2ac3a967bc77c7b1aca5");
+      httpClient.DefaultRequestHeaders.Add("X-IBM-Client-Secret", "7431e3034693fd8118654c9506b5ee19");
+      httpClient.DefaultRequestHeaders.Add("X-Api-Version", "1.0.0");
+
+      var content = new StringContent(JsonSerializer.Serialize(new { Barcode = barcode }), Encoding.UTF8, "application/json");
+      var response = await httpClient.PostAsync("https://testapi.mngkargo.com.tr/mngapi/api/barcodecmdapi/createbarcode", content);
+      var responseString = await response.Content.ReadAsStringAsync();
+
+      if (!response.IsSuccessStatusCode)
+        return (false, null);
+
+      return (true, responseString);
+    }
+    //YENİ MNG ETİKET
+
+
+
+
+
 
     public async Task<(bool Success, string Message, object Result)> CreateYurticiShipmentAsync(Guid orderId)
     {
@@ -104,6 +238,8 @@ namespace Shift_System_UI.Data
       {
         wsUserName = "4452G1183115706",
         wsPassword = "ZGY54pi0b849G97K",
+        //wsUserName = "YKTEST",
+        //wsPassword = "YK",
         userLanguage = "TR",
         ShippingOrderVO = new[]
     {
@@ -138,12 +274,8 @@ namespace Shift_System_UI.Data
     }
     public async Task<(bool Success, string Zpl)> GetYurticiZplAsync(Guid orderId)
     {
-      var order = await _unitOfWork.Repository<OrderMarket>().Entities
-          .Include(o => o.Address).ThenInclude(a => a.City)
-          .Include(o => o.Address).ThenInclude(a => a.District)
-          .Include(o => o.Address).ThenInclude(a => a.Neighbourhood)
-          .Include(o => o.Address).ThenInclude(a => a.AppUser)
-          .FirstOrDefaultAsync(o => o.Id == orderId);
+      var order = await _unitOfWork.Repository<OrderMarket>().Entities.Include(o => o.Address).ThenInclude(a => a.City).Include(o => o.Address).ThenInclude(a => a.District).Include(o => o.Address).ThenInclude(a => a.Neighbourhood)
+          .Include(o => o.Address).ThenInclude(a => a.AppUser).FirstOrDefaultAsync(o => o.Id == orderId);
 
       if (order == null || !order.Shipped == true || string.IsNullOrEmpty(order.TrackingNumber))
         return (false, null);
@@ -152,6 +284,8 @@ namespace Shift_System_UI.Data
       {
         wsUserName = "4452G1183115706",
         wsPassword = "ZGY54pi0b849G97K",
+        //wsUserName = "YKTEST",
+        //wsPassword = "YK",
         wsUserLanguage = "TR",
         XEDocument = new XEDocument
         {
