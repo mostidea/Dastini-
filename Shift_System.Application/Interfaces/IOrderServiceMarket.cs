@@ -79,7 +79,6 @@ namespace Shift_System.Application.Interfaces
         longitude = coordinates?.Longitude;
       }
 
-      // 📌 **Mağaza Kontrolü ve Stok Durumu**
       var nearestStoreId = await FindNearestStore(latitude, longitude);
 
       bool isStockAvailable = true;
@@ -120,7 +119,6 @@ namespace Shift_System.Application.Interfaces
 
       await _UnitOfWork.Repository<OrderMarket>().AddAsync(order);
 
-      // 📌 **Sipariş Detaylarını (OrderDetailMarket) Kaydet**
       foreach (var item in basket)
       {
         var orderDetail = new OrderDetailMarket
@@ -132,6 +130,20 @@ namespace Shift_System.Application.Interfaces
           UnitPrice = item.Price
         };
         await _UnitOfWork.Repository<OrderDetailMarket>().AddAsync(orderDetail);
+      }
+
+      if (isStockAvailable && nearestStoreId != null)
+      {
+        foreach (var item in basket)
+        {
+          var stockEntity = await _UnitOfWork.Repository<ProductStockOfStore>().Entities.FirstOrDefaultAsync(ps => ps.StoreId == nearestStoreId && ps.ProductId == item.ProductId && ps.ProductVariantId == item.ProductVariantId);
+
+          if (stockEntity != null)
+          {
+            stockEntity.Quantity = Math.Max(stockEntity.Quantity - item.Quantity, 0);
+            await _UnitOfWork.Repository<ProductStockOfStore>().UpdateAsync(stockEntity);
+          }
+        }
       }
 
       try
