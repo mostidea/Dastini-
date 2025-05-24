@@ -31,8 +31,8 @@ namespace Shift_System_UI.Controllers
     [HttpGet]
     public async Task<IActionResult> Index()
     {
-      var cityList = await _DbContext.Cities.ToListAsync();
-      var districtList = await _DbContext.Districts.ToListAsync();
+      var cityList = await _DbContext.Cities.OrderBy(x => x.Name).ToListAsync();
+      var districtList = await _DbContext.Districts.OrderBy(x => x.Name).ToListAsync();
       var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
       var coupons = new List<Coupon>();
       if (!string.IsNullOrEmpty(userId))
@@ -151,14 +151,14 @@ namespace Shift_System_UI.Controllers
     [HttpGet]
     public async Task<IActionResult> GetNeighbourhoodsByDistrictId(Guid districtId)
     {
-      var neighbourhoods = await _UnitOfWork.Repository<Neighbourhood>().Entities.Where(n => n.DistrictId == districtId).ToListAsync();
+      var neighbourhoods = await _UnitOfWork.Repository<Neighbourhood>().Entities.Where(n => n.DistrictId == districtId).OrderBy(x => x.Name).ToListAsync();
       return Json(new { success = true, data = neighbourhoods });
     }
 
     [HttpGet]
     public async Task<IActionResult> GetDistrictsByCityId(Guid cityId)
     {
-      var districts = await _UnitOfWork.Repository<District>().Entities.Where(d => d.CityId == cityId).ToListAsync();
+      var districts = await _UnitOfWork.Repository<District>().Entities.Where(d => d.CityId == cityId).OrderBy(x => x.Name).ToListAsync();
       return Json(districts);
     }
 
