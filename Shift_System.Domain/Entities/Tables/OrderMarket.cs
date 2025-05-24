@@ -9,7 +9,7 @@ namespace Shift_System.Domain.Entities.Tables
         public bool? Shipped { get; set; }
         public int? CargoCompany { get; set; }
         public string? TrackingNumber { get; set; }
-
+        public string? MngBarcode { get; set; } // örn: SIPARIS34567_PARCA1
         //public Guid? InvoiceId { get; set; }
         //public Invoice? Invoice { get; set; }
 
@@ -44,7 +44,6 @@ namespace Shift_System.Domain.Entities.Tables
 
         public Guid? NeighbourhoodId { get; set; }
         public Neighbourhood? Neighbourhood { get; set; }
-
 
 
         public string? FullName { get; set; }
