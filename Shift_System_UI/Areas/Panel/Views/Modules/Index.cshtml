@@ -17,6 +17,7 @@
 							<th class="border-top-0">Güncel Fiyat</th>
 							<th class="border-top-0"> Yenileme Periyodu  </th>
 							<th class="border-top-0">Açıklama</th>
+							<th class="border-top-0">Son Güncelleme</th>
 							<th class="border-top-0">İşlemler</th>
 						</tr>
 					</thead>
@@ -30,7 +31,7 @@
 									<td>
 										<div class="input-group input-group-sm">
 											<span class="input-group-text">₺</span>
-											<input class="form-control" value="@item.Price.ToString("N2", new CultureInfo("tr-TR"))" />
+											<input type="text" class="form-control" value="@item.Price.ToString("N2", new CultureInfo("tr-TR"))" />
 										</div>
 									</td>
 									@* <td> <input class="form-control-sm form-control" value=" @item.Price.ToString("C", new CultureInfo("tr-TR"))" />  </td> *@
@@ -48,15 +49,10 @@
 											}
 										}
 									</td>
+									<td>@item.UpdatedDate</td>
 									<td> <button type="button" class="btn btn-sm  btn-info"> <i class="las la-save"> </i> Kaydet </button> </td>
 								</tr>
 							}
-						}
-						else
-						{
-							<tr>
-								<td colspan="4" class="text-center">@Messages.Data_Not_Found_TR</td>
-							</tr>
 						}
 					</tbody>
 				</table>
