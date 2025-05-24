@@ -37,8 +37,6 @@ namespace Shift_System_UI.Data
 
       using var httpClient = new HttpClient();
 
-      //httpClient.DefaultRequestHeaders.Add("x-ibm-client-id", "cdcfded0c17a2ac3a967bc77c7b1aca5");
-      //httpClient.DefaultRequestHeaders.Add("x-ibm-client-secret", "7431e3034693fd8118654c9506b5ee19");
       httpClient.DefaultRequestHeaders.Clear();
       httpClient.DefaultRequestHeaders.Add("X-IBM-Client-Id", "cdcfded0c17a2ac3a967bc77c7b1aca5");
       httpClient.DefaultRequestHeaders.Add("X-IBM-Client-Secret", "7431e3034693fd8118654c9506b5ee19");

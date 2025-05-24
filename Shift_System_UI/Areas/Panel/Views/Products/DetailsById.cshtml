@@ -81,7 +81,7 @@
 
 						<div class="col-md-6">
 							<div class="row mb-3">
-									<div class="col-md-3 d-flex align-items-center text-black">  @SharedResource.GetString("productname", currentCulture.Name) </div>
+								<div class="col-md-3 d-flex align-items-center text-black">  @SharedResource.GetString("productname", currentCulture.Name) </div>
 								<div class="col-md-9">
 									<input type="text" class="form-control form-control-sm" id="productName" name="Name" value="@Model.Name" required />
 								</div>
@@ -118,7 +118,7 @@
 									</select>
 								</div>
 
-									<div class="col-md-3 d-flex align-items-center text-black" >   @SharedResource.GetString("brand", currentCulture.Name) </div>
+								<div class="col-md-3 d-flex align-items-center text-black">   @SharedResource.GetString("brand", currentCulture.Name) </div>
 								<div class="col-md-3">
 									<select class="form-select form-select-sm" id="productBrand" name="BrandId" required>
 										@foreach (var brand in ViewBag.BrandList)
@@ -133,7 +133,7 @@
 							</div>
 
 							<div class="row mb-3">
-									<div class="col-md-3 d-flex align-items-center text-black"> @SharedResource.GetString("description", currentCulture.Name)</div>
+								<div class="col-md-3 d-flex align-items-center text-black"> @SharedResource.GetString("description", currentCulture.Name)</div>
 								<div class="col-md-9">
 									<textarea class="form-control" id="productDescription" name="Description" rows="3">@Model.Description</textarea>
 								</div>
@@ -156,8 +156,6 @@
 				</div>
 
 			</form>
-
-			<hr />
 
 			<div class="col-md-12">
 				<div class="card shadow-lg rounded-4 p-3">
@@ -195,7 +193,7 @@
 					<h6 class="fw-bold">  @SharedResource.GetString("availableoptions", currentCulture.Name) </h6>
 					<div class="table-responsive">
 						<table class="table dataTable" id="datatable_2">
-							<thead class="table-light">
+							<thead>
 								<tr>
 									<th> @SharedResource.GetString("qrcode", currentCulture.Name)</th>
 									<th> @SharedResource.GetString("barcode", currentCulture.Name)</th>
@@ -203,7 +201,7 @@
 									<th> @SharedResource.GetString("size", currentCulture.Name)</th>
 									<th> @SharedResource.GetString("color", currentCulture.Name)</th>
 									<th> @SharedResource.GetString("status", currentCulture.Name)</th>
-									<th> @SharedResource.GetString("operations", currentCulture.Name)</th>
+									<th> @SharedResource.GetString("operations", currentCulture.Name) </th>
 									<th> @SharedResource.GetString("stock", currentCulture.Name)</th>
 									<th> @SharedResource.GetString("price", currentCulture.Name)</th>
 									<th> @SharedResource.GetString("save", currentCulture.Name)</th>
@@ -240,13 +238,13 @@
 											<td>@variant.Color</td>
 											<td>
 												<div class="@(variant.Status != true ? "text-warning" : "text-primary")">
-													@(variant.Status != true ? @SharedResource.GetString("passive", currentCulture.Name) : @SharedResource.GetString("active", currentCulture.Name))
+													@(variant.Status != true ? @SharedResource.GetString("passive", currentCulture.Name) : @SharedResource.GetString("active", currentCulture.Name)  )
 												</div>
 											</td>
 											<td>
 												<button class="btn btn-sm @(variant.Status == true ? "btn-danger" : "btn-primary")" onclick="deleteVariant('@variant.Id')">
-													<i class="fas @(variant.Status == true ? "fa-times" : "fa-check")"></i>
-													@(variant.Status == true ? "Pasif Yap" : "Aktif Yap")
+													<i class="las @(variant.Status == true ? "la-times" : "la-check")"></i>
+													@* @(variant.Status == true ? "Pasif" : "Aktif") *@
 												</button>
 											</td>
 											<td>
@@ -257,8 +255,7 @@
 											</td>
 											<td>
 												<button class="btn btn-sm btn-success" onclick="updateVariant('@variant.Id')">
-													<i class="las la-save"></i> @SharedResource.GetString("save", currentCulture.Name)
-												</button>
+													<i class="las la-save"></i> 		</button>
 											</td>
 										</tr>
 									}

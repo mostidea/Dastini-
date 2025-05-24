@@ -179,8 +179,8 @@
 
 		<div class="card shadow-lg rounded-4 p-3">
 			<div class="table-responsive mt-2">
-				<table class="table">
-					<thead class="table-light">
+				<table class="table dataTable" id="datatable_3">
+					<thead>
 						<tr>
 							<th>@SharedResource.GetString("image", currentCulture.Name)</th>
 							<th>@SharedResource.GetString("productname", currentCulture.Name)</th>
@@ -222,8 +222,8 @@
 			{
 				<center>	<h5> Ana Stok Durumu</h5>  </center>
 				<div class="table-responsive mt-2">
-					<table class="table">
-						<thead class="table-light">
+					<table class="table dataTable" id="datatable_2">
+						<thead>
 							<tr>
 								<th>@SharedResource.GetString("productname", currentCulture.Name)</th>
 								<th>@SharedResource.GetString("size", currentCulture.Name)</th>
@@ -252,8 +252,8 @@
 			{
 				<center>  <h5>  @orderMarket?.Store?.Name Mağazası Stok Durumu</h5>  </center>
 				<div class="table-responsive mt-2">
-					<table class="table">
-						<thead class="table-light">
+					<table class="table dataTable" id="datatable_1">
+						<thead>
 							<tr>
 								<th>@SharedResource.GetString("productname", currentCulture.Name)</th>
 								<th>@SharedResource.GetString("size", currentCulture.Name)</th>
