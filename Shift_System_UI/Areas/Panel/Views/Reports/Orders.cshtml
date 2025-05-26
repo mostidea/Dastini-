@@ -8,7 +8,7 @@
 	<div class="card-header d-flex justify-content-between align-items-center">
 		<h5 class="card-title mb-0">
 			<i style="font-size:large" class="las la-boxes"></i>
-			@SharedResource.GetString("headquartersorders", currentCulture.Name)
+			@SharedResource.GetString("stockorders", currentCulture.Name)
 
 			@if (!User.IsInRole("Dealer") && !string.IsNullOrEmpty(ViewBag.StoreName as string))
 			{
@@ -84,11 +84,7 @@
 					   class="btn btn-success btn-sm report-btn">
 						<i class="las la-file-excel"></i> <span>Excel Rapor Çıktısı</span>
 					</a>
-
-					<a class="btn btn-secondary btn-sm disabled" href="javascript:void(0);" tabindex="-1" aria-disabled="true">
-						<i class="las la-sync"></i> @SharedResource.GetString("clear", currentCulture.Name)
-					</a>
-
+									 
 				</div>
 
 			</div>

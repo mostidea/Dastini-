@@ -744,4 +744,16 @@
   <data name="message" xml:space="preserve">
     <value>Message</value>
   </data>
+  <data name="ordershipped" xml:space="preserve">
+    <value>Order Shipped</value>
+  </data>
+  <data name="orderprepearing" xml:space="preserve">
+    <value>Order is being prepared</value>
+  </data>
+  <data name="stockorders" xml:space="preserve">
+    <value>Stock Orders</value>
+  </data>
+  <data name="marketorders" xml:space="preserve">
+    <value>Market Orders</value>
+  </data>
 </root>

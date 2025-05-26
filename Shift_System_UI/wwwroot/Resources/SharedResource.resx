@@ -721,4 +721,61 @@
   <data name="openall" xml:space="preserve">
     <value>Tümünü Aç</value>
   </data>
+  <data name="tr" xml:space="preserve">
+    <value />
+  </data>
+  <data name="en" xml:space="preserve">
+    <value />
+  </data>
+  <data name="language" xml:space="preserve">
+    <value />
+  </data>
+  <data name="favourites" xml:space="preserve">
+    <value />
+  </data>
+  <data name="ticketsmarket" xml:space="preserve">
+    <value />
+  </data>
+  <data name="discount" xml:space="preserve">
+    <value />
+  </data>
+  <data name="tcno" xml:space="preserve">
+    <value />
+  </data>
+  <data name="message" xml:space="preserve">
+    <value />
+  </data>
+  <data name="creditcardnumber" xml:space="preserve">
+    <value />
+  </data>
+  <data name="expdate" xml:space="preserve">
+    <value />
+  </data>
+  <data name="cvvnumber" xml:space="preserve">
+    <value />
+  </data>
+  <data name="cardowner" xml:space="preserve">
+    <value />
+  </data>
+  <data name="creditcardinfo" xml:space="preserve">
+    <value />
+  </data>
+  <data name="paymentinfo" xml:space="preserve">
+    <value />
+  </data>
+  <data name="makepay" xml:space="preserve">
+    <value />
+  </data>
+  <data name="ordershipped" xml:space="preserve">
+    <value />
+  </data>
+  <data name="orderprepearing" xml:space="preserve">
+    <value>Sipariş Hazırlanıyor</value>
+  </data>
+  <data name="stockorders" xml:space="preserve">
+    <value>Stok Siparişleri</value>
+  </data>
+  <data name="marketorders" xml:space="preserve">
+    <value>Market Siparişleri</value>
+  </data>
 </root>

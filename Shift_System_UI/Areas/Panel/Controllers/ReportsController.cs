@@ -325,6 +325,10 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       return File(stream.ToArray(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "SiparisRaporu.xlsx");
     }
 
+
+
+
+
     /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// ///
     [HttpGet("Panel/Reports/OrdersMarket/{storeId?}")]
     public async Task<IActionResult> OrdersMarket(string searchQuery, string dateFilter, string statusFilter, int pageSize = 250, int page = 1, string sortColumn = "CreatedDate", string sortOrder = "desc", Guid? storeId = null)
@@ -385,8 +389,10 @@ namespace Shift_System_UI.Areas.Panel.Controllers
         "OrderNumber" => sortOrder == "asc" ? query.OrderBy(o => o.OrderNumber) : query.OrderByDescending(o => o.OrderNumber),
         "TotalPrice" => sortOrder == "asc" ? query.OrderBy(o => o.TotalPrice) : query.OrderByDescending(o => o.TotalPrice),
         "OperationType.Name" => sortOrder == "asc" ? query.OrderBy(o => o.OperationType.Name) : query.OrderByDescending(o => o.OperationType.Name),
+        "Store.Name" => sortOrder == "asc" ? query.OrderBy(o => o.Store.Name) : query.OrderByDescending(o => o.Store.Name),
         _ => sortOrder == "asc" ? query.OrderBy(o => o.CreatedDate) : query.OrderByDescending(o => o.CreatedDate)
       };
+
       var totalItems = await query.CountAsync();
       var orders = await query.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
       ViewBag.SearchQuery = searchQuery;
@@ -502,8 +508,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       {
         if (storeId.HasValue)
         {
-          var hasAccess = await _UnitOfWork.Repository<Store>().Entities
-              .AnyAsync(s => s.Id == storeId.Value && s.UserId == userId);
+          var hasAccess = await _UnitOfWork.Repository<Store>().Entities.AnyAsync(s => s.Id == storeId.Value && s.UserId == userId);
 
           if (!hasAccess)
             return Forbid();
@@ -579,6 +584,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       await _UserLogSaveService.SaveLog(userId, Guid.Parse(StaticValueHelpers.CreateReportOperationTypeId));
       return File(stream.ToArray(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "SiparisRaporu_Market.xlsx");
     }
+
 
 
 
@@ -854,3 +860,4 @@ namespace Shift_System_UI.Areas.Panel.Controllers
 
   }
 }
+

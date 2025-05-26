@@ -735,6 +735,15 @@
   <data name="ticketsmarket" xml:space="preserve">
     <value>Market Talepleri</value>
   </data>
+  <data name="discount" xml:space="preserve">
+    <value>İndirim</value>
+  </data>
+  <data name="tcno" xml:space="preserve">
+    <value>T.C. Kimlik No</value>
+  </data>
+  <data name="message" xml:space="preserve">
+    <value>Mesaj</value>
+  </data>
   <data name="creditcardnumber" xml:space="preserve">
     <value>Kredi Kartı Numarası</value>
   </data>
@@ -756,13 +765,16 @@
   <data name="makepay" xml:space="preserve">
     <value>Ödeme Yap</value>
   </data>
-  <data name="discount" xml:space="preserve">
-    <value>İndirim</value>
+  <data name="ordershipped" xml:space="preserve">
+    <value>Sipariş Kargoya Verildi</value>
   </data>
-  <data name="tcno" xml:space="preserve">
-    <value>T.C. Kimlik No</value>
+  <data name="orderprepearing" xml:space="preserve">
+    <value>Sipariş Hazırlanıyor</value>
   </data>
-  <data name="message" xml:space="preserve">
-    <value>Mesaj</value>
+  <data name="stockorders" xml:space="preserve">
+    <value>Stok Siparişleri</value>
+  </data>
+  <data name="marketorders" xml:space="preserve">
+    <value>Market Siparişleri</value>
   </data>
 </root>

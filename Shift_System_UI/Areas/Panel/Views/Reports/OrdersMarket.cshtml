@@ -8,7 +8,7 @@
 	<div class="card-header d-flex justify-content-between align-items-center">
 		<h5 class="card-title mb-0">
 			<i style="font-size:large" class="las la-store-alt"></i>
-			@SharedResource.GetString("customerorders", currentCulture.Name)
+			@SharedResource.GetString("marketorders", currentCulture.Name)
 
 			@if (!User.IsInRole("Dealer") && !string.IsNullOrEmpty(ViewBag.StoreName as string))
 			{
@@ -81,11 +81,6 @@
 						<i class="las la-file-excel"></i> <span>Excel Rapor Çıktısı</span>
 					</a>
 
-					<!-- Temizle Butonu (Diğerleriyle yan yana ve sağda) -->
-					<a class="btn btn-secondary btn-sm disabled" href="javascript:void(0);" tabindex="-1" aria-disabled="true">
-						<i class="las la-sync"></i> @SharedResource.GetString("clear", currentCulture.Name)
-					</a>
-
 				</div>
 
 			</div>
@@ -103,7 +98,13 @@
 									Sipariş No  @(ViewBag.SortColumn == "OrderNumber" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
 								</a>
 							</th>
-							<th> Atanan Mağaza </th>
+							<th>
+								<a style="color:blue" href="@Url.Action("OrdersMarket", new {        searchQuery = ViewBag.SearchQuery,        dateFilter = ViewBag.DateFilter,        statusFilter = ViewBag.StatusFilter,        paymentFilter = ViewBag.PaymentFilter,
+        pageSize = ViewBag.PageSize,        page = ViewBag.CurrentPage,        sortColumn = "Store.Name",        sortOrder = ViewBag.SortColumn == "Store.Name" && ViewBag.SortOrder == "asc" ? "desc" : "asc"
+    })">
+									Atanan Mağaza @(ViewBag.SortColumn == "Store.Name" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
+								</a>
+							</th>
 							<th>
 								<a style="color:blue" href="@Url.Action("OrdersMarket", new { searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize, page = ViewBag.CurrentPage, sortColumn = "TotalPrice", sortOrder = ViewBag.SortColumn == "TotalPrice" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
 									Toplam @(ViewBag.SortColumn == "TotalPrice" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
@@ -132,12 +133,17 @@
 								</td>
 								<td>₺ @item.TotalPrice.ToString("N2", new CultureInfo("tr-TR"))</td>
 								<td class="@(item.OperationType?.Name switch {
-        "Sipariş Reddedildi" => "text-danger", "Sipariş Tamamlandı" => "text-primary",
+        "Sipariş Reddedildi" => "text-danger",
+        "Sipariş Tamamlandı" => "text-primary",
+        "Sipariş Kargoya Verildi" => "text-primary",
+        "Sipariş Hazırlanıyor" => "text-primary",
         "Beklemede" => "text-warning", "Aktif" => "text-primary",
         "Stok Ürün Siparişi" => "text-info", _ => "text-secondary" })">
 									@SharedResource.GetString(item.OperationType?.Name switch
 										{
 											"Sipariş Reddedildi" => "orderrejected",
+											"Sipariş Kargoya Verildi" => "ordershipped",
+											"Sipariş Hazırlanıyor" => "orderprepearing",
 											"Sipariş Tamamlandı" => "ordercompleted",
 											"Beklemede" => "pended",
 											"Aktif" => "active",
@@ -169,7 +175,7 @@
 						{
 							<li class="page-item">
 								<a class="page-link"
-									 href="@Url.Action("Orders", new { page = ViewBag.CurrentPage - 1, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize })">«</a>
+									 href="@Url.Action("OrdersMarket", new { page = ViewBag.CurrentPage - 1, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize })">«</a>
 							</li>
 						}
 
@@ -177,7 +183,7 @@
 						{
 							<li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
 								<a class="page-link @(i == ViewBag.CurrentPage ? "bg-info text-white" : "")"
-									 href="@Url.Action("Orders", new { page = i, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize })">@i</a>
+									 href="@Url.Action("OrdersMarket", new { page = i, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize })">@i</a>
 							</li>
 						}
 
@@ -185,7 +191,7 @@
 						{
 							<li class="page-item">
 								<a class="page-link"
-									 href="@Url.Action("Orders", new { page = ViewBag.CurrentPage + 1, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize })">»</a>
+									 href="@Url.Action("OrdersMarket", new { page = ViewBag.CurrentPage + 1, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize })">»</a>
 							</li>
 						}
 
