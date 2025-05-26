@@ -589,6 +589,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
 
 
 
+
     [HttpGet("Panel/Reports/SalesSummary/{storeId?}")]
     public async Task<IActionResult> SalesSummary(string dateFilter, string searchQuery, string statusFilter, int pageSize = 100, int page = 1, string sortColumn = "CreatedDate", string sortOrder = "desc", Guid? storeId = null)
     {
