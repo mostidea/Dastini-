@@ -324,11 +324,6 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       await _UserLogSaveService.SaveLog(userId, Guid.Parse(StaticValueHelpers.CreateReportOperationTypeId));
       return File(stream.ToArray(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "SiparisRaporu.xlsx");
     }
-
-
-
-
-
     /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// ///
     [HttpGet("Panel/Reports/OrdersMarket/{storeId?}")]
     public async Task<IActionResult> OrdersMarket(string searchQuery, string dateFilter, string statusFilter, int pageSize = 250, int page = 1, string sortColumn = "CreatedDate", string sortOrder = "desc", Guid? storeId = null)
@@ -584,11 +579,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       await _UserLogSaveService.SaveLog(userId, Guid.Parse(StaticValueHelpers.CreateReportOperationTypeId));
       return File(stream.ToArray(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "SiparisRaporu_Market.xlsx");
     }
-
-
-
-
-
+    /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// /// ///
 
     [HttpGet("Panel/Reports/SalesSummary/{storeId?}")]
     public async Task<IActionResult> SalesSummary(string dateFilter, string searchQuery, string statusFilter, int pageSize = 100, int page = 1, string sortColumn = "CreatedDate", string sortOrder = "desc", Guid? storeId = null)
@@ -861,4 +852,3 @@ namespace Shift_System_UI.Areas.Panel.Controllers
 
   }
 }
-
