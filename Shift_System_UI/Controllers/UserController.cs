@@ -27,7 +27,7 @@ namespace Shift_System_UI.Controllers
     {
       var _UserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
       var _addresses = await _UnitOfWork.Repository<Address>().Entities.Include(x => x.City).Include(x => x.District).Include(x => x.Neighbourhood).Where(x => x.AppUserId == _UserId).ToListAsync();
-      var _cities = await _UnitOfWork.Repository<City>().Entities.OrderBy(x=>x.Name).ToListAsync();
+      var _cities = await _UnitOfWork.Repository<City>().Entities.OrderBy(x => x.Name).ToListAsync();
       var _marketOrders = await _UnitOfWork.Repository<OrderMarket>().Entities.Where(x => x.AppUserId == _UserId).Include(x => x.OperationType).Include(x => x.OrderDetailMarkets).ThenInclude(odm => odm.ProductVariant).ThenInclude(pv => pv.Product).ThenInclude(p => p.ProductImages).OrderByDescending(x => x.CreatedDate).ToListAsync();
       var _loggedInUser = await _UserManager.FindByIdAsync(_UserId);
       var _coupons = await _UnitOfWork.Repository<Coupon>().Entities.Where(x => x.AppUserId == _UserId && x.Status != false).ToListAsync();
@@ -160,6 +160,45 @@ namespace Shift_System_UI.Controllers
         neighbourhoodId = address.NeighbourhoodId,
         postalCode = address.PostalCode
       });
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> SubmitRating([FromBody] RatingDto model)
+    {
+      if (!ModelState.IsValid || model.ProductId == Guid.Empty || model.Rating < 1 || model.Rating > 5)
+        return Json(new { success = false, message = "Geçerli bir puan ve yorum giriniz." });
+      var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+      // Ürünü sipariş etmiş mi?
+      var hasOrderedProduct = await _UnitOfWork.Repository<OrderDetailMarket>().Entities.Include(od => od.OrderMarket).AnyAsync(od => od.ProductId == model.ProductId && od.OrderMarket.AppUserId == userId);
+      if (!hasOrderedProduct)
+        return Json(new { success = false, message = "Bu ürünü sipariş etmediğiniz için yorum yapamazsınız." });
+      // Aynı kullanıcı bu ürüne daha önce yorum yapmış mı?
+      var hasAlreadyCommented = await _UnitOfWork.Repository<ProductFeedback>().Entities.Join(_UnitOfWork.Repository<OrderDetailMarket>().Entities.Include(od => od.OrderMarket),
+              feedback => feedback.ProductId,
+              odm => odm.ProductId,
+              (feedback, odm) => new { feedback, odm }
+          ).AnyAsync(x => x.feedback.ProductId == model.ProductId && x.odm.OrderMarket.AppUserId == userId);
+      if (hasAlreadyCommented)
+        return Json(new { success = false, message = "Bu ürüne zaten yorum yaptınız." });
+      // Yeni kayıt
+      var feedback = new ProductFeedback
+      {
+        Id = Guid.NewGuid(),
+        ProductId = model.ProductId,
+        Rating = model.Rating,
+        Description = model.Comment,
+        CreatedDate = DateTime.Now
+      };
+      await _UnitOfWork.Repository<ProductFeedback>().AddAsync(feedback);
+      await _UnitOfWork.Save(new CancellationToken());
+      return Json(new { success = true, message = "Puan ve yorum başarıyla kaydedildi!" });
+    }
+
+    public class RatingDto
+    {
+      public Guid ProductId { get; set; }
+      public int Rating { get; set; }
+      public string? Comment { get; set; }
     }
 
   }

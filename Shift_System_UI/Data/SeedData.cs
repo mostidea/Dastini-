@@ -61,7 +61,8 @@ namespace Shift_System_UI.Data
             new OperationType { Id = Guid.Parse("c68be210-d2a0-4c0c-9b59-243ceab471a1"), Name = "Şifremi Unuttum Talebi" },
             new OperationType { Id = Guid.Parse("9d4e4ae8-dfc6-4337-8f50-e337f697a642"), Name = "Sipariş Kargoya Verildi" },
             new OperationType { Id = Guid.Parse("12b387ed-5a9d-41cf-a544-76e724b0f869"), Name = "İade" },
-            new OperationType { Id = Guid.Parse("7fb4376e-f855-428c-821e-792df14b0f8c"), Name = "Teslim Edildi" }
+            new OperationType { Id = Guid.Parse("7fb4376e-f855-428c-821e-792df14b0f8c"), Name = "Teslim Edildi" },
+            new OperationType { Id = Guid.Parse("da6ff73b-34a2-4ab3-bc75-7770db15d4e4"), Name = "Sipariş Hazırlanıyor" }
         });
 
         await dbContext.SaveChangesAsync();

@@ -18,6 +18,7 @@ namespace Shift_System.Persistence.Contexts
       _dispatcher = dispatcher;
     }
 
+    public DbSet<ProductFeedback> ProductFeedbacks => Set<ProductFeedback>();
     public DbSet<Campaign> Campaigns => Set<Campaign>();
     public DbSet<TicketSubject> TicketSubjects => Set<TicketSubject>();
     public DbSet<MainCategory> MainCategories => Set<MainCategory>();
@@ -63,13 +64,19 @@ namespace Shift_System.Persistence.Contexts
     {
       modelBuilder.HasAnnotation("Relational:Collation", "Turkish_CI_AS");
       ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
+      // Product -> ProductRating (ürün silinince ProductId null olsun)
+      modelBuilder.Entity<ProductFeedback>()
+      .HasOne(pf => pf.Product)
+      .WithMany(p => p.ProductFeedbacks)
+      .HasForeignKey(pf => pf.ProductId)
+      .OnDelete(DeleteBehavior.SetNull);
+      ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
       modelBuilder.Entity<TicketMarket>()
-      .HasOne(tm => tm.Subject)
-      .WithMany(ts => ts.TicketMarkets)
-      .HasForeignKey(tm => tm.SubjectId)
-      .OnDelete(DeleteBehavior.Restrict);
-
+.HasOne(tm => tm.Subject)
+.WithMany(ts => ts.TicketMarkets)
+.HasForeignKey(tm => tm.SubjectId)
+.OnDelete(DeleteBehavior.Restrict);
+      ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
       modelBuilder.Entity<Campaign>().HasOne(c => c.Brand).WithMany(b => b.Campaigns).HasForeignKey(c => c.BrandId).OnDelete(DeleteBehavior.Restrict);
       ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
       modelBuilder.Entity<Campaign>().HasOne(x => x.SubCategory).WithMany().HasForeignKey(x => x.SubCategoryId).OnDelete(DeleteBehavior.Restrict);
@@ -89,9 +96,9 @@ namespace Shift_System.Persistence.Contexts
     .WithMany(c => c.OrderMarkets)
     .HasForeignKey(om => om.CouponId)
     .OnDelete(DeleteBehavior.Restrict); // Çakışmayı engeller
-                                        // Kupon silinirse, siparişten null olarak kalsın
-                                        ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-                                        // User - Coupon One-to-Many Relationship
+ // Kupon silinirse, siparişten null olarak kalsın
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ // User - Coupon One-to-Many Relationship
       modelBuilder.Entity<Coupon>()
           .HasOne(c => c.AppUser) // Coupon'un bir AppUser'ı olacak
           .WithMany(u => u.Coupons) // AppUser'ın birden fazla Coupon'u olabilir

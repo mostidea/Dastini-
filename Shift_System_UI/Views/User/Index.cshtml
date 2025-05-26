@@ -1,11 +1,77 @@
 ﻿@using Shift_System.Domain.Entities.Models
 @using Shift_System.Domain.Entities.Tables
+@using Shift_System.Shared.Helpers
 @model AddressViewModel
 
 @{
 	Layout = "~/Views/Shared/_Layout.cshtml";
 	var cities = ViewBag.Cities as List<City>;
 }
+
+
+<div class="modal fade theme-modal" id="trackingModal" tabindex="-1">
+	<div class="modal-dialog modal-dialog-centered modal-lg">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">Kargo Takip Bilgisi</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal">
+					<i class="fa-solid fa-xmark"></i>
+				</button>
+			</div>
+			<div class="modal-body">
+				<div id="trackingContent" class="text-center">
+					<i class="fa-solid fa-truck fs-1 mb-3 d-block"></i>
+					<p class="text-muted">Kargo takip bilgisi yükleniyor...</p>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Kapat</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+
+<div class="modal fade theme-modal" id="ratingCommentModal" tabindex="-1">
+	<div class="modal-dialog modal-dialog-centered modal-lg">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="ratingModalTitle">Ürünü Puanla ve Yorumla</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal">
+					<i class="fa-solid fa-xmark"></i>
+				</button>
+			</div>
+			<div class="modal-body">
+				<form id="ratingCommentForm">
+					<input type="hidden" id="productId" />
+
+					<div class="mb-3">
+						<label class="form-label">Puanınız:</label>
+						<div class="d-flex gap-1" id="rating-stars">
+							@for (int i = 1; i <= 5; i++)
+							{
+								<i class="fa fa-star star-icon fs-4 text-secondary" data-value="@i" style="cursor:pointer;"></i>
+							}
+						</div>
+						<input type="hidden" id="ratingValue" name="rating" />
+					</div>
+
+					<div class="mb-3">
+						<label for="comment" class="form-label">Yorumunuz:</label>
+						<textarea class="form-control" id="comment" rows="4" placeholder="Yorumunuzu buraya yazın..."></textarea>
+					</div>
+				</form>
+			</div>
+			<div class="modal-footer">
+				<button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Kapat</button>
+				<button class="btn theme-bg-color text-white btn-sm" onclick="submitRating()">Gönder</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+
 
 <!-- User Dashboard Section Start -->
 <section class="user-dashboard-section section-b-space">
@@ -183,7 +249,7 @@
 														<i data-feather="box"></i>
 													</div>
 													<div class="order-detail">
-														<h4> @item.OrderNumber <span>@item.OperationType.Name</span></h4>
+														<h4> @item.OrderNumber <span>@item.OperationType?.Name</span></h4>
 														<h6 class="text-content">
 															<b> Sipariş Tarihi : </b> @item.CreatedDate  <br />
 															Toplam Tutar : <b> @item.TotalPrice.ToString("C") </b>
@@ -195,46 +261,75 @@
 													<button style="color:white" class="btn btn-sm theme-bg-color ms-3 fire-button toggle-detail" type="button">
 														Detay
 													</button>
-													<button class="btn btn-sm btn-animation w-100 justify-content-center">
-														Kargom Nerede?
-													</button>
+													@if (item.OperationTypeId == Guid.Parse(StaticValueHelpers.OrderShippedOperationTypeId))
+													{
+														<button class="btn btn-sm btn-animation w-100 justify-content-center btn-tracking" data-orderid="@item.Id" type="button">
+															Kargom Nerede?
+														</button>
+													}
+
 												</div>
 											</div>
 
 											<div class="order-details-content mt-3 d-none">
 												@foreach (var item2 in item.OrderDetailMarkets)
 												{
-													var showimage = @item2.Product.ProductImages.FirstOrDefault(x => x.ProductId == item2.ProductId).ImageUrl;
+													var showimage = @item2.Product?.ProductImages?.FirstOrDefault(x => x.ProductId == item2.ProductId)?.ImageUrl;
 													<div class="product-order-detail">
-														<a href="product-left-thumbnail.html" class="order-image">
+														<a href="/Products/Detail/@item2.Slug" class="order-image">
 															<img src="~/uploads/ProductImages/@showimage" width="45" height="45" class="blur-up lazyload" alt="">
 														</a>
 
-														<div class="order-wrap">
-															<a href="product-left-thumbnail.html">
-																<h3> @item2.Product?.Name </h3>
-															</a>
+														<div class="order-wrap w-100">
+															<div class="d-flex justify-content-between align-items-start flex-wrap">
+																<div>
+																	<a href="product-left-thumbnail.html">
+																		<h3> @item2.Product?.Name </h3>
+																	</a>
 
-															<ul class="product-size">
-																<li>
-																	<div class="size-box">
-																		<h6 class="text-content"> Fiyat : </h6>
-																		<h5> @item2.UnitPrice.Value.ToString("C") </h5>
-																		<h6 class="text-content"> Adet : </h6>
-																		<h5> @item2.Quantity </h5>
-																		<h6 class="text-content">Puan : </h6>
-																		<div class="product-rating ms-2">
-																			<ul class="rating">
-																				<li> <i data-feather="star" class="fill"> </i> </li>
-																				<li> <i data-feather="star" class="fill"></i></li>
-																				<li> <i data-feather="star" class="fill"></i></li>
-																				<li> <i data-feather="star" class="fill"></i></li>
-																				<li> <i data-feather="star"></i> </li>
-																			</ul>
-																		</div>
+																	<ul class="product-size">
+																		<li>
+
+																			<div class="size-box">
+																				<h6 class="text-content">Fiyat :</h6>
+																				<h5 class="me-3">@item2.UnitPrice.Value.ToString("C")</h5>
+
+																				<div class="d-flex align-items-center gap-3 mt-2">
+																					<div class="d-flex align-items-center">
+																						<h6 class="text-content me-2">Adet :</h6>
+																						<h5 class="me-3">@item2.Quantity</h5>
+																					</div>
+
+																					<div class="d-flex align-items-center">
+																						<h6 class="text-content me-2">Puan :</h6>
+																						<div class="product-rating ms-1">
+																							<ul class="rating mb-0">
+																								<li><i data-feather="star" class="fill"></i></li>
+																								<li><i data-feather="star" class="fill"></i></li>
+																								<li><i data-feather="star" class="fill"></i></li>
+																								<li><i data-feather="star" class="fill"></i></li>
+																								<li><i data-feather="star"></i></li>
+																							</ul>
+																						</div>
+																					</div>
+																				</div>
+																			</div>
+
+																		</li>
+																	</ul>
+																</div>
+
+																@if (item.OperationTypeId == Guid.Parse(StaticValueHelpers.OrderCompletedOperationTypeId))
+																{
+																	<div>
+																		<button id="btn-rate-@item2.ProductId" type="button" class="btn btn-sm theme-bg-color ms-3 fire-button" style="color:white"
+																						data-productid="@item2.ProductId" data-productname="@item2.Product?.Name">
+																			Puanla & Yorumla
+																		</button>
 																	</div>
-																</li>
-															</ul>
+																}
+
+															</div>
 														</div>
 													</div>
 												}

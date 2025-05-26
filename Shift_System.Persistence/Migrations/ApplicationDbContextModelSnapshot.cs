@@ -1340,6 +1340,52 @@ namespace Shift_System.Persistence.Migrations
                     b.ToTable("Products");
                 });
 
+            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.ProductFeedback", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool?>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid?>("ProductId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("Rating")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Slug")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool?>("Status")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("ProductFeedbacks");
+                });
+
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.ProductImage", b =>
                 {
                     b.Property<Guid>("Id")
@@ -2377,6 +2423,16 @@ namespace Shift_System.Persistence.Migrations
                     b.Navigation("SubCategory");
                 });
 
+            modelBuilder.Entity("Shift_System.Domain.Entities.Tables.ProductFeedback", b =>
+                {
+                    b.HasOne("Shift_System.Domain.Entities.Tables.Product", "Product")
+                        .WithMany("ProductFeedbacks")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Product");
+                });
+
             modelBuilder.Entity("Shift_System.Domain.Entities.Tables.ProductImage", b =>
                 {
                     b.HasOne("Shift_System.Domain.Entities.Tables.Product", "Product")
@@ -2657,6 +2713,8 @@ namespace Shift_System.Persistence.Migrations
                     b.Navigation("OrderDetailMarkets");
 
                     b.Navigation("OrderDetails");
+
+                    b.Navigation("ProductFeedbacks");
 
                     b.Navigation("ProductImages");
 

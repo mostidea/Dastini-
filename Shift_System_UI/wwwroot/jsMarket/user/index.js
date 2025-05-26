@@ -170,3 +170,139 @@ function submitEditAddress() {
     }
   });
 }
+
+
+
+//---------------------------------------------------------------------------------------------------
+
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll("button[id^='btn-rate-']").forEach(button => {
+    button.addEventListener("click", function () {
+      const productId = this.getAttribute("data-productid");
+      const productName = this.getAttribute("data-productname");
+
+      // Form resetle
+      document.getElementById("productId").value = productId;
+      document.getElementById("comment").value = "";
+      document.getElementById("ratingValue").value = "";
+
+      // Yıldızları temizle
+      document.querySelectorAll(".star-icon").forEach(star => {
+        star.classList.remove("text-warning");
+      });
+
+      // Modal başlığını güncelle
+      document.getElementById("ratingModalTitle").innerText = productName + " için puan ver & yorum yap";
+
+      // Modalı aç
+      const modal = new bootstrap.Modal(document.getElementById("ratingCommentModal"));
+      modal.show();
+    });
+  });
+
+  // Yıldız puanlama işlemi
+  document.querySelectorAll(".star-icon").forEach(star => {
+    star.addEventListener("click", function () {
+      const value = this.getAttribute("data-value");
+      document.getElementById("ratingValue").value = value;
+
+      document.querySelectorAll(".star-icon").forEach(s => {
+        s.classList.remove("text-warning");
+        if (s.getAttribute("data-value") <= value) {
+          s.classList.add("text-warning");
+        }
+      });
+    });
+  });
+});
+document.addEventListener("DOMContentLoaded", function () {
+  // Kargom Nerede butonlarına tıklanınca modal aç
+  document.querySelectorAll(".btn-tracking").forEach(button => {
+    button.addEventListener("click", function () {
+      const orderId = this.getAttribute("data-orderid");
+      const trackingContent = document.getElementById("trackingContent");
+
+      // Yükleniyor mesajı
+      trackingContent.innerHTML = `
+          <i class="fa-solid fa-truck fs-1 mb-3 d-block"></i>
+          <p class="text-muted">Kargo takip bilgisi yükleniyor...</p>
+        `;
+
+      // Modalı göster
+      const modal = new bootstrap.Modal(document.getElementById("trackingModal"));
+      modal.show();
+
+      // AJAX ile takip bilgisi getir
+      fetch(`/User/GetTrackingInfo?id=${orderId}`)
+        .then(response => response.json())
+        .then(data => {
+          if (data.success) {
+            trackingContent.innerHTML = `
+                <h5 class="mb-3">Takip No: ${data.trackingNumber}</h5>
+                <p>Kargo Firması: ${data.cargoCompany}</p>
+                <a href="${data.trackingUrl}" target="_blank" class="btn btn-sm btn-info mt-3">
+                  Takip Sayfasına Git
+                </a>
+              `;
+          } else {
+            trackingContent.innerHTML = `<p class="text-danger">${data.message}</p>`;
+          }
+        })
+        .catch(() => {
+          trackingContent.innerHTML = `<p class="text-danger">Takip bilgisi alınamadı.</p>`;
+        });
+    });
+  });
+});
+
+
+function submitRating() {
+  const productId = document.getElementById("productId").value;
+  const rating = document.getElementById("ratingValue").value;
+  const comment = document.getElementById("comment").value;
+
+  if (!productId || !rating) {
+    Swal.fire({
+      icon: "warning",
+      title: "Eksik Bilgi",
+      text: "Lütfen puan veriniz.",
+      confirmButtonText: "Tamam"
+    });
+    return;
+  }
+
+  fetch('/User/SubmitRating', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      productId: productId,
+      rating: parseInt(rating),
+      comment: comment
+    })
+  })
+    .then(response => response.json())
+    .then(data => {
+      Swal.fire({
+        icon: data.success ? "success" : "warning",
+        title: data.success ? "Teşekkürler!" : "Uyarı",
+        text: data.message,
+        confirmButtonText: "Tamam"
+      }).then(() => {
+        if (data.success) {
+          const modal = bootstrap.Modal.getInstance(document.getElementById("ratingCommentModal"));
+          modal.hide();
+          // istersen burada location.reload() da atabilirim
+        }
+      });
+    })
+    .catch(() => {
+      Swal.fire({
+        icon: "error",
+        title: "Hata Oluştu",
+        text: "Yorum kaydedilirken beklenmeyen bir hata oluştu.",
+        confirmButtonText: "Tamam"
+      });
+    });
+}

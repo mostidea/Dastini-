@@ -151,7 +151,7 @@
     public const string OrderShippedOperationTypeId = "9d4e4ae8-dfc6-4337-8f50-e337f697a642";
     public const string OrderDeliveredOperationTypeId = "7fb4376e-f855-428c-821e-792df14b0f8c";
     public const string OrderReturnOperationTypeId = "12b387ed-5a9d-41cf-a544-76e724b0f869";
-
+    public const string OrderPrepearingOperationTypeId = "da6ff73b-34a2-4ab3-bc75-7770db15d4e4";
 
 
   }
