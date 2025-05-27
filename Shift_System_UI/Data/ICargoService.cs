@@ -37,13 +37,6 @@ namespace Shift_System_UI.Data
     public string referenceBarcodeOnError { get; set; }
   }
 
-  public class DHLCreateOrderResponse
-  {
-    public string referenceId { get; set; }
-    public string shipmentId { get; set; }
-    public string invoiceId { get; set; }
-  }
-
   public interface ICargoService
   {
     Task<string> GetAccessTokenAsync();
@@ -51,7 +44,6 @@ namespace Shift_System_UI.Data
     Task<List<DHLBarcodeResponse>?> CreateDHLBarcodeZplAsync(Guid orderId);
     Task<bool> CancelDHLOrderAsync(string referenceId);
     Task<string?> TrackDHLShipmentAsync(string referenceId);
-
   }
 
   public class CargoService : ICargoService
@@ -153,17 +145,17 @@ namespace Shift_System_UI.Data
           customerId = 58513278,
           refCustomerId = "",
           cityCode = 0,
-          cityName = "",
-          districtName = "",
+          cityName = order.Address != null ? order.Address.City?.Name ?? "" : order.City?.Name ?? "",
+          districtName = order.Address != null ? order.Address.District?.Name ?? "" : order.District?.Name ?? "",
           districtCode = 0,
-          address = "",
-          bussinessPhoneNumber = "",
-          email = "",
+          address = order.Address != null ? order.Address.AddressLine1 ?? "" : order.AddressLine1 ?? "",
+          bussinessPhoneNumber = order.Address != null ? order.AppUser?.PhoneNumber ?? "" : order.PhoneNumber ?? "",
+          email = order.Address != null ? order.AppUser?.Email ?? "" : order.Email ?? "",
           taxOffice = "",
-          taxNumber = "",
-          fullName = "",
+          taxNumber = order.Address != null ? order.AppUser?.TaxNumber?.ToString() ?? "" : order.TaxNumber?.ToString() ?? "",
+          fullName = order.Address != null ? order.AppUser?.FullName ?? "" : order.FullName ?? "",
           homePhoneNumber = "",
-          mobilePhoneNumber = ""
+          mobilePhoneNumber = order.Address != null ? order.AppUser?.PhoneNumber ?? "" : order.PhoneNumber ?? ""
         }
       };
 
