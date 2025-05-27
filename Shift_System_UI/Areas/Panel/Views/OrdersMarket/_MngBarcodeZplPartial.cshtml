@@ -1,0 +1,12 @@
+﻿@model List<Shift_System_UI.Data.MngBarcodeResponse>
+
+@foreach (var item in Model)
+{
+  foreach (var barcode in item.barcodes)
+  {
+    <div class="mb-4">
+      <h6><strong>Parça @barcode.pieceNumber</strong> - Barkod: <code>@barcode.barcode</code></h6>
+      <pre class="bg-light p-3 rounded">@barcode.value</pre>
+    </div>
+  }
+}

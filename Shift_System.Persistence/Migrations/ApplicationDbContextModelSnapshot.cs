@@ -1164,7 +1164,16 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<double?>("Longitude")
                         .HasColumnType("float");
 
-                    b.Property<string>("MngBarcode")
+                    b.Property<bool?>("MNGBarcoded")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("MNGOrderInvoiceId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("MNGReferenceId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("MNGShipperBranchCode")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Name")

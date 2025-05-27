@@ -5,7 +5,7 @@ using Shift_System.Application.Interfaces;
 using Shift_System.Application.Repositories;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
-using Shift_System.Shared.Helpers;
+using Shift_System.Persistence.Repositories;
 using Shift_System_UI.Data;
 
 namespace Shift_System_UI.Areas.Panel.Controllers
@@ -62,20 +62,44 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     [HttpPost]
     public async Task<IActionResult> CreateMNGBarcode([FromBody] Guid orderId)
     {
-      var response = await _CargoService.CreateMNGBarcodeAsync(orderId);
-      if (response is not CargoService.MngBarcodeResponse barcodeResponse)
-        return Ok(response); 
-      var order = await _UnitOfWork.Repository<OrderMarket>().Entities.FirstOrDefaultAsync(x => x.Id == orderId);
+      var result = await _CargoService.CreateMNGOrderAsync(orderId);
+
+      if (result == null)
+      {
+        return Ok(new { success = false, message = "Sipariş oluşturulamadı veya zaten kargoya verildi." });
+      }
+
+      var order = await _UnitOfWork.Repository<OrderMarket>().GetByIdAsync(orderId);
       if (order != null)
       {
-        order.OperationTypeId = Guid.Parse(StaticValueHelpers.OrderShippedOperationTypeId);
-        order.TrackingNumber = barcodeResponse.shipmentId;
-        order.CargoCompany = 1; 
         order.Shipped = true;
-        await _UnitOfWork.Save(CancellationToken.None);
+        order.CargoCompany = 1;
+        order.MNGBarcoded = true;
+        order.MNGReferenceId = result.referenceId;
+        order.MNGOrderInvoiceId = result.orderInvoiceId;
+        order.MNGShipperBranchCode = result.shipperBranchCode;
+        await _UnitOfWork.Save(new CancellationToken());
       }
-      return Ok(barcodeResponse);
+
+      return Ok(new
+      {
+        success = true,
+        referenceId = result.referenceId,
+        invoiceId = result.orderInvoiceId,
+        branch = result.shipperBranchCode
+      });
     }
+
+    [HttpGet]
+    public async Task<IActionResult> GetMNGBarcodes(Guid orderId)
+    {
+      var result = await _CargoService.CreateMNGBarcodeZplAsync(orderId);
+      if (result == null || !result.Any())
+        return BadRequest("Etiket alınamadı");
+
+      return Json(result); // 🔴 PartialView yerine artık JSON dönüyoruz
+    }
+
 
   }
 }
