@@ -177,7 +177,7 @@
 						<div class="d-flex flex-wrap gap-2 justify-content-start">
 
 							<button class="btn btn-info btn-sm" onclick="dhlBarcode('@orderMarket.Id')">
-								<i class="las la-barcode"></i> DHL Barkod Oluştur
+								<i class="las la-barcode"></i> @(orderMarket.MNGBarcoded == true ? "MNG Barkodu Göster" : "MNG Barkodu Oluştur")
 							</button>
 
 							<button class="btn btn-primary btn-sm" onclick="showTracking('@orderMarket.MNGReferenceId')">
