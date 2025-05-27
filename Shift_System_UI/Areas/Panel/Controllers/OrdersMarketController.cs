@@ -7,7 +7,6 @@ using Shift_System.Application.Interfaces;
 using Shift_System.Application.Repositories;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
-using Shift_System.Persistence.Repositories;
 using Shift_System.Shared.Helpers;
 using Shift_System_UI.Data;
 
@@ -80,7 +79,6 @@ namespace Shift_System_UI.Areas.Panel.Controllers
         order.Shipped = true;
         order.OperationTypeId = Guid.Parse(StaticValueHelpers.OrderPrepearingOperationTypeId);
         order.CargoCompany = 1;
-        order.MNGBarcoded = true;
         order.MNGReferenceId = result.referenceId;
         order.MNGOrderInvoiceId = result.orderInvoiceId;
         order.MNGShipperBranchCode = result.shipperBranchCode;
@@ -101,9 +99,13 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     {
       var result = await _CargoService.CreateMNGBarcodeZplAsync(orderId);
       if (result == null || !result.Any())
+      {
         return BadRequest("Etiket alınamadı");
-
-      return Json(result); // zaten cache'lenmişse buradan dönecek
+      }
+      else
+      {
+        return Json(result);
+      }
     }
 
     [HttpGet]
@@ -145,12 +147,13 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       if (!result)
         return BadRequest("İptal işlemi başarısız oldu.");
 
-      // İstersen durumları resetleyebilirsin:
       order.Shipped = false;
       order.MNGBarcoded = false;
       order.MNGReferenceId = null;
-      await _UnitOfWork.Save(CancellationToken.None);
-
+      order.MNGZplContentJson = null;
+      order.MNGOrderInvoiceId = null;
+      order.MNGShipperBranchCode = null;
+      await _UnitOfWork.Save(new CancellationToken());
       return Ok(new { success = true, message = "Kargo gönderimi başarıyla iptal edildi." });
     }
 

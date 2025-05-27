@@ -49,49 +49,61 @@ function printOrder() {
 
 
 
-function mngBarcode(orderId) {
+function dhlBarcode(orderId) {
   Swal.fire({
-    title: "Etiket Alınıyor...",
-    text: "Barkod görseli hazırlanıyor, lütfen bekleyin.",
-    allowOutsideClick: false,
-    didOpen: () => Swal.showLoading()
-  });
+    title: "Onay",
+    text: "Bu gönderi için barkod oluşturulacak. Barkod oluşturulan gönderiler iptal edilemez. Devam etmek istiyor musunuz?",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonText: "Evet, Oluştur",
+    cancelButtonText: "Vazgeç"
+  }).then((result) => {
+    if (!result.isConfirmed) return;
 
-  $.ajax({
-    url: '/Panel/OrdersMarket/GetMNGBarcodes?orderId=' + orderId,
-    type: 'GET',
-    success: function (data) {
-      Swal.close();
-      if (data && Array.isArray(data)) {
-        $(".modal-body").empty();
-        data.forEach((item, i) => {
-          item.barcodes.forEach((b, j) => {
-            const encodedZpl = encodeURIComponent(b.value);
-            const imgUrl = `https://api.labelary.com/v1/printers/8dpmm/labels/4x6/0/${encodedZpl}`;
-            $(".modal-body").append(`
-              <div class="mb-4">
-                <strong>Parça ${b.pieceNumber}</strong> - Barkod: <code>${b.barcode}</code><br/>
-                <img src="${imgUrl}" style="max-width:100%; border:1px solid #ccc;" class="mt-2 rounded shadow" />
-                <br/>
-                <a href="${imgUrl}" target="_blank" download="etiket-${b.barcode}.png" class="btn btn-sm btn-outline-primary mt-2">
-                  <i class="las la-download"></i> İndir
-                </a>
-              </div>
-            `);
+    Swal.fire({
+      title: "Etiket Alınıyor...",
+      text: "Barkod görseli hazırlanıyor, lütfen bekleyin.",
+      allowOutsideClick: false,
+      didOpen: () => Swal.showLoading()
+    });
+
+    $.ajax({
+      url: '/Panel/OrdersMarket/GetMNGBarcodes?orderId=' + orderId,
+      type: 'GET',
+      success: function (data) {
+        Swal.close();
+        if (data && Array.isArray(data)) {
+          $(".modal-body").empty();
+          data.forEach((item, i) => {
+            item.barcodes.forEach((b, j) => {
+              const encodedZpl = encodeURIComponent(b.value);
+              const imgUrl = `https://api.labelary.com/v1/printers/8dpmm/labels/4x6/0/${encodedZpl}`;
+              $(".modal-body").append(`
+                <div class="mb-4">
+                  <strong>Parça ${b.pieceNumber}</strong> - Barkod: <code>${b.barcode}</code><br/>
+                  <img src="${imgUrl}" style="max-width:100%; border:1px solid #ccc;" class="mt-2 rounded shadow" />
+                  <br/>
+                  <a href="${imgUrl}" target="_blank" download="etiket-${b.barcode}.png" class="btn btn-sm btn-outline-primary mt-2">
+                    <i class="las la-download"></i> İndir
+                  </a>
+                </div>
+              `);
+            });
           });
-        });
-        $("#zplModalLabel").text("MNG Kargo Barkodları");
-        $("#zplModal").modal("show");
-      } else {
-        Swal.fire("Hata", "Etiket verisi alınamadı.", "error");
+          $("#zplModalLabel").text("MNG Kargo Barkodları");
+          $("#zplModal").modal("show");
+        } else {
+          Swal.fire("Hata", "Etiket verisi alınamadı.", "error");
+        }
+      },
+      error: function (xhr) {
+        Swal.close();
+        Swal.fire("Hata", xhr.responseText || "Etiket görüntülenemedi.", "error");
       }
-    },
-    error: function (xhr) {
-      Swal.close();
-      Swal.fire("Hata", xhr.responseText || "Etiket görüntülenemedi.", "error");
-    }
+    });
   });
 }
+
 function createShipmentMNG(orderId) {
   Swal.fire({
     title: "Onay",

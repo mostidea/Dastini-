@@ -181,14 +181,11 @@ namespace Shift_System_UI.Data
 
     public async Task<List<MngBarcodeResponse>?> CreateMNGBarcodeZplAsync(Guid orderId)
     {
-      var order = await _unitOfWork.Repository<OrderMarket>().Entities
-          .Include(x => x.OrderDetailMarkets)
-          .FirstOrDefaultAsync(x => x.Id == orderId);
+      var order = await _unitOfWork.Repository<OrderMarket>().Entities.Include(x => x.OrderDetailMarkets).FirstOrDefaultAsync(x => x.Id == orderId);
 
       if (order == null || string.IsNullOrEmpty(order.MNGReferenceId))
         return null;
 
-      // 🔒 Eğer ZPL daha önce üretildiyse doğrudan dön
       if (!string.IsNullOrEmpty(order.MNGZplContentJson))
       {
         try
@@ -197,7 +194,6 @@ namespace Shift_System_UI.Data
         }
         catch
         {
-          // Bozuksa devam et, yeniden oluştur
         }
       }
 
@@ -252,7 +248,8 @@ namespace Shift_System_UI.Data
 
       // ✅ Barkod verisini JSON olarak OrderMarket'a kaydet
       order.MNGZplContentJson = json;
-      await _unitOfWork.Save(CancellationToken.None);
+      order.MNGBarcoded = true;
+      await _unitOfWork.Save(new CancellationToken());
 
       return result;
     }

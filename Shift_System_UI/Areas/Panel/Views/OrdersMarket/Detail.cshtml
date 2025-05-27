@@ -167,7 +167,7 @@
 							<i class="las la-truck-moving"></i> Kargo Bilgileri
 						</h5>
 						<p>
-							<small> Not : Faturalandırılan kargo iptal edilemez! </small>
+							<small> Not : Faturalandırılan barkod üretilen kargo iptal edilemez! </small>
 							<br />
 							<strong>Kargo Firması:</strong>
 							@(orderMarket.CargoCompany == 2 ? "Yurtiçi Kargo" : orderMarket.CargoCompany == 1 ? "DHL Kargo" : "Bilinmiyor")
@@ -175,15 +175,16 @@
 						<p><strong>Kargo Takip No:</strong> @orderMarket.MNGReferenceId</p>
 						<div class="d-flex flex-wrap gap-2 justify-content-start">
 
-							<button class="btn btn-info btn-sm" onclick="mngBarcode('@orderMarket.Id')">
-								<i class="las la-barcode"></i> MNG Etiketi Göster
+							<button class="btn btn-info btn-sm" onclick="dhlBarcode('@orderMarket.Id')">
+								<i class="las la-barcode"></i> DHL Barkod Oluştur
 							</button>
 
 							<button class="btn btn-primary btn-sm" onclick="showTracking('@orderMarket.MNGReferenceId')">
 								<i class="las la-external-link-alt"></i> Kargo Takip
 							</button>
 
-							<button class="btn btn-sm btn-danger" onclick="cancelMNGShipment('@orderMarket.Id')">
+							<button class="btn btn-sm btn-danger" onclick="cancelMNGShipment('@orderMarket.Id')"
+							@(orderMarket.MNGBarcoded == true ? "disabled" : "")>
 								<i class="las la-times"></i> Kargo İptal
 							</button>
 
@@ -193,11 +194,11 @@
 					<div class="ms-auto mt-2">
 						@if (orderMarket.CargoCompany == 1)
 						{
-							<img src="https://www.dhlecommerce.com.tr/assets/sprite/dhl_logo_red.svg" alt="MNG Kargo" style="height: 45px;">
+							<img src="https://www.dhlecommerce.com.tr/assets/sprite/dhl_logo_red.svg" style="height: 45px;">
 						}
 						else if (orderMarket.CargoCompany == 2)
 						{
-							<img src="https://www.yurticikargo.com/web_files/yurtici-kargo/assets/img/logo.svg" alt="Yurtiçi Kargo" style="height: 45px;">
+							<img src="https://www.yurticikargo.com/web_files/yurtici-kargo/assets/img/logo.svg" style="height: 45px;">
 						}
 					</div>
 				</div>
