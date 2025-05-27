@@ -141,3 +141,34 @@ function createShipmentMNG(orderId) {
     }
   });
 }
+
+function showTracking(referenceId) {
+  $("#trackingInfoContainer").html(`<div class="text-center text-muted">Takip bilgileri yükleniyor...</div>`);
+  $("#mngTrackingModal").modal("show");
+
+  $.ajax({
+    url: "/Panel/OrdersMarket/TrackMNGShipment?referenceId=" + referenceId,
+    method: "GET",
+    success: function (res) {
+      if (res && Array.isArray(res) && res.length > 0) {
+        let html = "<ul class='list-group'>";
+        res.forEach(item => {
+          html += `
+            <li class="list-group-item">
+              <strong>${item.eventDateTime}:</strong>
+              ${item.eventStatus} (${item.location})<br/>
+              <small class="text-muted">${item.locationAddress} - Tel: ${item.locationPhone}</small>
+            </li>
+          `;
+        });
+        html += "</ul>";
+        $("#trackingInfoContainer").html(html);
+      } else {
+        $("#trackingInfoContainer").html(`<div class="alert alert-warning">Takip bilgisi bulunamadı.</div>`);
+      }
+    },
+    error: function () {
+      $("#trackingInfoContainer").html(`<div class="alert alert-danger">Takip bilgisi alınırken hata oluştu.</div>`);
+    }
+  });
+}
