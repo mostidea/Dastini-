@@ -1,4 +1,7 @@
-﻿using System.Security.Claims;
+﻿using System.Net.Http.Headers;
+using System.Security.Claims;
+using System.Text.Json;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -6,6 +9,7 @@ using Shift_System.Application.Repositories;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Shared.Helpers;
+using Shift_System_UI.Data;
 
 namespace Shift_System_UI.Controllers
 {
@@ -14,12 +18,16 @@ namespace Shift_System_UI.Controllers
     private readonly IUnitOfWork _UnitOfWork;
     private readonly UserManager<AppUser> _UserManager;
     private readonly GeoLocationService _GeoLocationService;
+    private readonly ICargoService _CargoService;
+    private readonly IHttpClientFactory _httpClientFactory;
 
-    public UserController(IUnitOfWork unitOfWork, UserManager<AppUser> userManager, GeoLocationService geoLocationService)
+    public UserController(IUnitOfWork unitOfWork, UserManager<AppUser> userManager, GeoLocationService geoLocationService, ICargoService cargoService, IHttpClientFactory httpClientFactory)
     {
       _UnitOfWork = unitOfWork;
       _UserManager = userManager;
       _GeoLocationService = geoLocationService;
+      _CargoService = cargoService;
+      _httpClientFactory = httpClientFactory;
     }
 
     [HttpGet]
@@ -199,6 +207,42 @@ namespace Shift_System_UI.Controllers
       public Guid ProductId { get; set; }
       public int Rating { get; set; }
       public string? Comment { get; set; }
+    }
+
+    [HttpGet]
+    [Authorize]
+    public async Task<IActionResult> TrackUserMNGShipment(string referenceId)
+    {
+      var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+      var order = await _UnitOfWork.Repository<OrderMarket>().Entities.FirstOrDefaultAsync(x => x.MNGReferenceId == referenceId && x.AppUserId == userId);
+
+      if (order == null)
+        return Forbid();
+
+      var token = await _CargoService.GetAccessTokenAsync();
+      var tokenResponse = JsonSerializer.Deserialize<MngTokenResponse>(token);
+
+      if (tokenResponse == null || string.IsNullOrEmpty(tokenResponse.jwt))
+        return BadRequest("Token alınamadı");
+
+      var client = _httpClientFactory.CreateClient();
+      var url = $"https://testapi.mngkargo.com.tr/mngapi/api/standardqueryapi/trackshipment/{referenceId}";
+
+      var request = new HttpRequestMessage(HttpMethod.Get, url);
+      request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", tokenResponse.jwt);
+      request.Headers.Add("X-IBM-Client-Id", "cdcfded0c17a2ac3a967bc77c7b1aca5");
+      request.Headers.Add("X-IBM-Client-Secret", "7431e3034693fd8118654c9506b5ee19");
+      request.Headers.Add("x-api-version", "1.0.0");
+      request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+
+      var response = await client.SendAsync(request);
+      var json = await response.Content.ReadAsStringAsync();
+
+      if (!response.IsSuccessStatusCode)
+        return BadRequest("Takip isteği başarısız: " + json);
+
+      return Content(json, "application/json");
     }
 
   }

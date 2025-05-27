@@ -8,6 +8,28 @@
 	var cities = ViewBag.Cities as List<City>;
 }
 
+<!-- Kargo Takip Modal -->
+<div class="modal fade theme-modal" id="trackingModal" tabindex="-1">
+	<div class="modal-dialog modal-dialog-centered modal-lg">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">Kargo Takip Bilgisi</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal">
+					<i class="fa-solid fa-xmark"></i>
+				</button>
+			</div>
+			<div class="modal-body">
+				<div id="trackingContent" class="text-center">
+					<p class="text-muted">Kargo takip bilgisi yükleniyor...</p>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Kapat</button>
+			</div>
+		</div>
+	</div>
+</div>
+
 
 <div class="modal fade theme-modal" id="trackingModal" tabindex="-1">
 	<div class="modal-dialog modal-dialog-centered modal-lg">
@@ -261,9 +283,12 @@
 													<button style="color:white" class="btn btn-sm theme-bg-color ms-3 fire-button toggle-detail" type="button">
 														Detay
 													</button>
-													@if (item.OperationTypeId == Guid.Parse(StaticValueHelpers.OrderShippedOperationTypeId))
+													@if (item.OperationTypeId == Guid.Parse(StaticValueHelpers.OrderPrepearingOperationTypeId))
 													{
-														<button class="btn btn-sm btn-animation w-100 justify-content-center btn-tracking" data-orderid="@item.Id" type="button">
+														<button id="btn-tracking-@item.Id"
+																		class="btn btn-sm btn-animation w-100 justify-content-center"
+																		data-referenceid="@item.MNGReferenceId"
+																		type="button">
 															Kargom Nerede?
 														</button>
 													}

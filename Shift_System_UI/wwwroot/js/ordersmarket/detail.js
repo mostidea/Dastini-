@@ -73,12 +73,12 @@ function dhlBarcode(orderId) {
       success: function (data) {
         Swal.close();
         if (data && Array.isArray(data)) {
-          $(".modal-body").empty();
-          data.forEach((item, i) => {
-            item.barcodes.forEach((b, j) => {
+          $("#zplModalBody").empty(); // ✅ sadece barkod modalı temizlenir
+          data.forEach((item) => {
+            item.barcodes.forEach((b) => {
               const encodedZpl = encodeURIComponent(b.value);
               const imgUrl = `https://api.labelary.com/v1/printers/8dpmm/labels/4x6/0/${encodedZpl}`;
-              $(".modal-body").append(`
+              $("#zplModalBody").append(`
                 <div class="mb-4">
                   <strong>Parça ${b.pieceNumber}</strong> - Barkod: <code>${b.barcode}</code><br/>
                   <img src="${imgUrl}" style="max-width:100%; border:1px solid #ccc;" class="mt-2 rounded shadow" />

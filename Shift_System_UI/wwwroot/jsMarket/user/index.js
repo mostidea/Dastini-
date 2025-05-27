@@ -306,3 +306,49 @@ function submitRating() {
       });
     });
 }
+
+
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
+  const allTrackingButtons = document.querySelectorAll("button[id^='btn-tracking-']");
+  allTrackingButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const referenceId = btn.getAttribute("data-referenceid");
+      showTrackingModal(referenceId);
+    });
+  });
+});
+
+function showTrackingModal(referenceId) {
+  const container = document.getElementById("trackingContent");
+  const modal = new bootstrap.Modal(document.getElementById("trackingModal"));
+
+  container.innerHTML = `<div class="text-muted text-center">Yükleniyor...</div>`;
+  modal.show();
+
+  $.ajax({
+    url: "/User/TrackUserMNGShipment?referenceId=" + referenceId,
+    type: "GET",
+    success: function (res) {
+      if (res && Array.isArray(res)) {
+        let html = "<ul class='list-group'>";
+        res.forEach(item => {
+          html += `
+            <li class="list-group-item">
+              <strong>${item.eventDateTime}</strong> - ${item.eventStatus} (${item.location})<br>
+              <small class="text-muted">${item.locationAddress} - ${item.locationPhone}</small>
+            </li>`;
+        });
+        html += "</ul>";
+        container.innerHTML = html;
+      } else {
+        container.innerHTML = `<div class="alert alert-warning">Takip bilgisi bulunamadı.</div>`;
+      }
+    },
+    error: function () {
+      container.innerHTML = `<div class="alert alert-danger">Takip bilgisi alınamadı.</div>`;
+    }
+  });
+}

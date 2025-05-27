@@ -63,11 +63,26 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       return Ok(new { success = true, message = "Sipariş mağazaya başarıyla atandı." });
     }
 
+    private async Task<bool> IsOrderAccessibleByUser(Guid orderId)
+    {
+      if (User.IsInRole("SuperAdmin"))
+        return true;
+
+      var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+      var store = await _UnitOfWork.Repository<Store>().Entities.FirstOrDefaultAsync(s => s.UserId == userId);
+
+      var order = await _UnitOfWork.Repository<OrderMarket>().Entities.FirstOrDefaultAsync(x => x.Id == orderId && x.StoreId == store.Id);
+
+      return order != null;
+    }
+
     [HttpPost]
     public async Task<IActionResult> CreateMNGBarcode([FromBody] Guid orderId)
     {
-      var result = await _CargoService.CreateMNGOrderAsync(orderId);
+      if (!await IsOrderAccessibleByUser(orderId))
+        return Forbid();
 
+      var result = await _CargoService.CreateMNGOrderAsync(orderId);
       if (result == null)
       {
         return Ok(new { success = false, message = "Sipariş oluşturulamadı veya zaten kargoya verildi." });
@@ -97,20 +112,24 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     [HttpGet]
     public async Task<IActionResult> GetMNGBarcodes(Guid orderId)
     {
+      if (!await IsOrderAccessibleByUser(orderId))
+        return Forbid();
+
       var result = await _CargoService.CreateMNGBarcodeZplAsync(orderId);
       if (result == null || !result.Any())
-      {
         return BadRequest("Etiket alınamadı");
-      }
-      else
-      {
-        return Json(result);
-      }
+
+      return Json(result);
     }
 
     [HttpGet]
     public async Task<IActionResult> TrackMNGShipment(string referenceId)
     {
+      var order = await _UnitOfWork.Repository<OrderMarket>().Entities.FirstOrDefaultAsync(x => x.MNGReferenceId == referenceId);
+
+      if (order == null || !await IsOrderAccessibleByUser(order.Id))
+        return Forbid();
+
       var token = await _CargoService.GetAccessTokenAsync();
       var tokenResponse = JsonSerializer.Deserialize<MngTokenResponse>(token);
 
@@ -139,6 +158,9 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     [HttpPost]
     public async Task<IActionResult> CancelMNGShipment([FromBody] Guid orderId)
     {
+      if (!await IsOrderAccessibleByUser(orderId))
+        return Forbid();
+
       var order = await _UnitOfWork.Repository<OrderMarket>().GetByIdAsync(orderId);
       if (order == null || string.IsNullOrEmpty(order.MNGReferenceId))
         return BadRequest("Geçerli bir sipariş bulunamadı.");
