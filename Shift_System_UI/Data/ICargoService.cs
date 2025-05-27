@@ -185,10 +185,7 @@ namespace Shift_System_UI.Data
       if (tokenResponse == null || string.IsNullOrEmpty(tokenResponse.jwt))
         return null;
 
-      var order = await _unitOfWork.Repository<OrderMarket>().Entities
-    .Include(x => x.OrderDetailMarkets)
-    .FirstOrDefaultAsync(x => x.Id == orderId);
-
+      var order = await _unitOfWork.Repository<OrderMarket>().Entities.Include(x => x.OrderDetailMarkets).FirstOrDefaultAsync(x => x.Id == orderId);
 
       if (order == null || string.IsNullOrEmpty(order.MNGReferenceId))
         return null;
@@ -206,13 +203,8 @@ namespace Shift_System_UI.Data
         additionalContent2 = "",
         additionalContent3 = "",
         additionalContent4 = "",
-        orderPieceList = order.OrderDetailMarkets.Select((item, index) => new
-        {
-          barcode = $"{order.MNGReferenceId}_PARCA{index + 1}",
-          desi = 2,
-          kg = 1,
-          content = "Parça açıklama"
-        })
+        //orderPieceList = order.OrderDetailMarkets.Select((item, index) => new { barcode = $"{order.MNGReferenceId}_PARCA{index + 1}", desi = 2, kg = 1, content = "Parça açıklama" })
+        orderPieceList = new[] { new { barcode = $"{order.MNGReferenceId}_PARCA1", desi = 2, kg = 1, content = "Toplu gönderi açıklaması" } }
       };
 
       var client = _httpClientFactory.CreateClient();
@@ -228,7 +220,6 @@ namespace Shift_System_UI.Data
 
       if (!response.IsSuccessStatusCode)
       {
-        // Detaylı hata göstermek için throw
         throw new Exception($"MNG Barkod API Hatası: {json}");
       }
 

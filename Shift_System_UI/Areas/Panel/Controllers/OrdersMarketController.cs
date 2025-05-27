@@ -6,6 +6,7 @@ using Shift_System.Application.Repositories;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
 using Shift_System.Persistence.Repositories;
+using Shift_System.Shared.Helpers;
 using Shift_System_UI.Data;
 
 namespace Shift_System_UI.Areas.Panel.Controllers
@@ -73,6 +74,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       if (order != null)
       {
         order.Shipped = true;
+        order.OperationTypeId = Guid.Parse(StaticValueHelpers.OrderPrepearingOperationTypeId);
         order.CargoCompany = 1;
         order.MNGBarcoded = true;
         order.MNGReferenceId = result.referenceId;

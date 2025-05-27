@@ -45,6 +45,53 @@ function printOrder() {
 
 
 
+
+
+
+
+function mngBarcode(orderId) {
+  Swal.fire({
+    title: "Etiket Alınıyor...",
+    text: "Barkod görseli hazırlanıyor, lütfen bekleyin.",
+    allowOutsideClick: false,
+    didOpen: () => Swal.showLoading()
+  });
+
+  $.ajax({
+    url: '/Panel/OrdersMarket/GetMNGBarcodes?orderId=' + orderId,
+    type: 'GET',
+    success: function (data) {
+      Swal.close();
+      if (data && Array.isArray(data)) {
+        $(".modal-body").empty();
+        data.forEach((item, i) => {
+          item.barcodes.forEach((b, j) => {
+            const encodedZpl = encodeURIComponent(b.value);
+            const imgUrl = `https://api.labelary.com/v1/printers/8dpmm/labels/4x6/0/${encodedZpl}`;
+            $(".modal-body").append(`
+              <div class="mb-4">
+                <strong>Parça ${b.pieceNumber}</strong> - Barkod: <code>${b.barcode}</code><br/>
+                <img src="${imgUrl}" style="max-width:100%; border:1px solid #ccc;" class="mt-2 rounded shadow" />
+                <br/>
+                <a href="${imgUrl}" target="_blank" download="etiket-${b.barcode}.png" class="btn btn-sm btn-outline-primary mt-2">
+                  <i class="las la-download"></i> İndir
+                </a>
+              </div>
+            `);
+          });
+        });
+        $("#zplModalLabel").text("MNG Kargo Barkodları");
+        $("#zplModal").modal("show");
+      } else {
+        Swal.fire("Hata", "Etiket verisi alınamadı.", "error");
+      }
+    },
+    error: function (xhr) {
+      Swal.close();
+      Swal.fire("Hata", xhr.responseText || "Etiket görüntülenemedi.", "error");
+    }
+  });
+}
 function createShipmentMNG(orderId) {
   Swal.fire({
     title: "Onay",
@@ -55,12 +102,21 @@ function createShipmentMNG(orderId) {
     cancelButtonText: "Vazgeç"
   }).then((result) => {
     if (result.isConfirmed) {
+
+      Swal.fire({
+        title: "İşleniyor...",
+        text: "Sipariş kargoya iletiliyor, lütfen bekleyin.",
+        allowOutsideClick: false,
+        didOpen: () => Swal.showLoading()
+      });
+
       $.ajax({
         url: "/Panel/OrdersMarket/CreateMNGBarcode",
         type: "POST",
         contentType: "application/json",
         data: JSON.stringify(orderId),
         success: function (res) {
+          Swal.close();
           if (res.success) {
             Swal.fire({
               icon: "success",
@@ -71,72 +127,17 @@ function createShipmentMNG(orderId) {
                 Şube Kodu: <b>${res.branch}</b>
               `
             }).then(() => {
-              location.reload(); // ✅ OK'e basınca sayfa yenilenir
+              location.reload();
             });
           } else {
             Swal.fire("Hata", res.message || "Gönderi başlatılamadı.", "error");
           }
         },
         error: function () {
+          Swal.close();
           Swal.fire("Hata", "Sunucu hatası oluştu.", "error");
         }
       });
     }
   });
-}
-
-
-
-
-function mngBarcode(orderId) {
-  $.ajax({
-    url: '/Panel/OrdersMarket/GetMNGBarcodes?orderId=' + orderId,
-    type: 'GET',
-    success: function (data) {
-      if (data && Array.isArray(data)) {
-        $(".modal-body").empty(); // önceki içerikleri temizle
-        data.forEach((item, i) => {
-          item.barcodes.forEach((b, j) => {
-            const encodedZpl = encodeURIComponent(b.value); // ZPL metnini encode et
-            const imgUrl = `https://api.labelary.com/v1/printers/8dpmm/labels/4x6/0/${encodedZpl}`;
-
-            $(".modal-body").append(`
-  <div class="mb-4">
-    <strong>Parça ${b.pieceNumber}</strong> - Barkod: <code>${b.barcode}</code><br/>
-    <img src="${imgUrl}" style="max-width:100%; border:1px solid #ccc;" class="mt-2 rounded shadow" />
-    <br/>
-    <a href="${imgUrl}" target="_blank" download="etiket-${b.barcode}.png" class="btn btn-sm btn-outline-primary mt-2">
-      <i class="las la-download"></i> İndir
-    </a>
-  </div>
-`);
-
-          });
-        });
-
-        $("#zplModalLabel").text("MNG Kargo Barkodları");
-        $("#zplModal").modal("show");
-      } else {
-        Swal.fire("Hata", "Etiket verisi alınamadı.", "error");
-      }
-    },
-    error: function (xhr) {
-      Swal.fire("Hata", xhr.responseText || "Etiket görüntülenemedi.", "error");
-    }
-  });
-}
-
-
-
-function printZpl() {
-  var content = $(".modal-body").html();
-  var printWindow = window.open('', '', 'height=700,width=1000');
-  printWindow.document.write(`
-    <html>
-      <head><title>Barkod Yazdır</title></head>
-      <body onload="window.print();window.close()">
-        ${content}
-      </body>
-    </html>
-  `);
 }
