@@ -50,6 +50,8 @@ namespace Shift_System_UI.Data
     Task<MngCreateOrderItem?> CreateMNGOrderAsync(Guid orderId);
     Task<List<MngBarcodeResponse>?> CreateMNGBarcodeZplAsync(Guid orderId);
     Task<bool> CancelMNGOrderAsync(string referenceId);
+    Task<string?> TrackMNGShipmentAsync(string referenceId);
+
   }
 
   public class CargoService : ICargoService
@@ -270,6 +272,33 @@ namespace Shift_System_UI.Data
 
       var response = await client.SendAsync(request);
       return response.IsSuccessStatusCode;
+    }
+
+    public async Task<string?> TrackMNGShipmentAsync(string referenceId)
+    {
+      var order = await _unitOfWork.Repository<OrderMarket>().Entities.FirstOrDefaultAsync(x => x.MNGReferenceId == referenceId);
+      if (order == null)
+        return null;
+
+      var token = await GetAccessTokenAsync();
+      var tokenResponse = JsonSerializer.Deserialize<MngTokenResponse>(token);
+      if (tokenResponse == null || string.IsNullOrEmpty(tokenResponse.jwt))
+        return null;
+
+      var client = _httpClientFactory.CreateClient();
+      var url = $"https://testapi.mngkargo.com.tr/mngapi/api/standardqueryapi/trackshipment/{referenceId}";
+
+      var request = new HttpRequestMessage(HttpMethod.Get, url);
+      request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", tokenResponse.jwt);
+      request.Headers.Add("X-IBM-Client-Id", "cdcfded0c17a2ac3a967bc77c7b1aca5");
+      request.Headers.Add("X-IBM-Client-Secret", "7431e3034693fd8118654c9506b5ee19");
+      request.Headers.Add("x-api-version", "1.0.0");
+      request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+
+      var response = await client.SendAsync(request);
+      var json = await response.Content.ReadAsStringAsync();
+
+      return response.IsSuccessStatusCode ? json : null;
     }
 
   }

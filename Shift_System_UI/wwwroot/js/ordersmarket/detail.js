@@ -154,6 +154,7 @@ function createShipmentMNG(orderId) {
   });
 }
 
+
 function showTracking(referenceId) {
   $("#trackingInfoContainer").html(`<div class="text-center text-muted">Takip bilgileri yükleniyor...</div>`);
   $("#mngTrackingModal").modal("show");
@@ -163,17 +164,39 @@ function showTracking(referenceId) {
     method: "GET",
     success: function (res) {
       if (res && Array.isArray(res) && res.length > 0) {
-        let html = "<ul class='list-group'>";
+        let html = `
+          <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+              <thead class="table-light">
+                <tr>
+                  <th scope="col">Tarih / Saat</th>
+                  <th scope="col">Durum</th>
+                  <th scope="col">Lokasyon</th>
+                  <th scope="col">Adres</th>
+                  <th scope="col">Telefon</th>
+                </tr>
+              </thead>
+              <tbody>
+        `;
+
         res.forEach(item => {
           html += `
-            <li class="list-group-item">
-              <strong>${item.eventDateTime}:</strong>
-              ${item.eventStatus} (${item.location})<br/>
-              <small class="text-muted">${item.locationAddress} - Tel: ${item.locationPhone}</small>
-            </li>
+            <tr>
+              <td>${item.eventDateTime}</td>
+              <td>${item.eventStatus}</td>
+              <td>${item.location}</td>
+              <td>${item.locationAddress}</td>
+              <td>${item.locationPhone}</td>
+            </tr>
           `;
         });
-        html += "</ul>";
+
+        html += `
+              </tbody>
+            </table>
+          </div>
+        `;
+
         $("#trackingInfoContainer").html(html);
       } else {
         $("#trackingInfoContainer").html(`<div class="alert alert-warning">Takip bilgisi bulunamadı.</div>`);
@@ -184,6 +207,8 @@ function showTracking(referenceId) {
     }
   });
 }
+
+
 
 function cancelMNGShipment(orderId) {
   Swal.fire({

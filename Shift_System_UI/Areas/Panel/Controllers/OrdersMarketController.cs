@@ -1,6 +1,4 @@
-﻿using System.Net.Http.Headers;
-using System.Text.Json;
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Shift_System.Application.Interfaces;
@@ -67,12 +65,9 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     {
       if (User.IsInRole("SuperAdmin"))
         return true;
-
       var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
       var store = await _UnitOfWork.Repository<Store>().Entities.FirstOrDefaultAsync(s => s.UserId == userId);
-
       var order = await _UnitOfWork.Repository<OrderMarket>().Entities.FirstOrDefaultAsync(x => x.Id == orderId && x.StoreId == store.Id);
-
       return order != null;
     }
 
@@ -126,33 +121,14 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     public async Task<IActionResult> TrackMNGShipment(string referenceId)
     {
       var order = await _UnitOfWork.Repository<OrderMarket>().Entities.FirstOrDefaultAsync(x => x.MNGReferenceId == referenceId);
-
       if (order == null || !await IsOrderAccessibleByUser(order.Id))
         return Forbid();
 
-      var token = await _CargoService.GetAccessTokenAsync();
-      var tokenResponse = JsonSerializer.Deserialize<MngTokenResponse>(token);
+      var result = await _CargoService.TrackMNGShipmentAsync(referenceId);
+      if (string.IsNullOrEmpty(result))
+        return BadRequest("Takip isteği başarısız.");
 
-      if (tokenResponse == null || string.IsNullOrEmpty(tokenResponse.jwt))
-        return BadRequest("Token alınamadı");
-
-      var client = _httpClientFactory.CreateClient();
-      var url = $"https://testapi.mngkargo.com.tr/mngapi/api/standardqueryapi/trackshipment/{referenceId}";
-
-      var request = new HttpRequestMessage(HttpMethod.Get, url);
-      request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", tokenResponse.jwt);
-      request.Headers.Add("X-IBM-Client-Id", "cdcfded0c17a2ac3a967bc77c7b1aca5");
-      request.Headers.Add("X-IBM-Client-Secret", "7431e3034693fd8118654c9506b5ee19");
-      request.Headers.Add("x-api-version", "1.0.0");
-      request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-
-      var response = await client.SendAsync(request);
-      var json = await response.Content.ReadAsStringAsync();
-
-      if (!response.IsSuccessStatusCode)
-        return BadRequest("Takip isteği başarısız: " + json);
-
-      return Content(json, "application/json");
+      return Content(result, "application/json");
     }
 
     [HttpPost]
