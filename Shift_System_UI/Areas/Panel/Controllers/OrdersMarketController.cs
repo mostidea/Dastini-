@@ -154,6 +154,5 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       return Ok(new { success = true, message = "Kargo gönderimi başarıyla iptal edildi." });
     }
 
-
   }
 }
