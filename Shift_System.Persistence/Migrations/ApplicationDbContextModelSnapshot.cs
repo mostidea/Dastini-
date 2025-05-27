@@ -1176,6 +1176,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<string>("MNGShipperBranchCode")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("MNGZplContentJson")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Name")
                         .HasColumnType("nvarchar(max)");
 
