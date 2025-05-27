@@ -172,3 +172,37 @@ function showTracking(referenceId) {
     }
   });
 }
+
+function cancelMNGShipment(orderId) {
+  Swal.fire({
+    title: "Kargo İptali",
+    text: "Bu gönderiyi MNG Kargo sisteminden iptal etmek istiyor musunuz?",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonText: "Evet, İptal Et",
+    cancelButtonText: "Vazgeç"
+  }).then((result) => {
+    if (result.isConfirmed) {
+      Swal.fire({
+        title: "İptal ediliyor...",
+        allowOutsideClick: false,
+        didOpen: () => Swal.showLoading()
+      });
+
+      $.ajax({
+        url: "/Panel/OrdersMarket/CancelMNGShipment",
+        type: "POST",
+        contentType: "application/json",
+        data: JSON.stringify(orderId),
+        success: function (res) {
+          Swal.close();
+          Swal.fire("Başarılı", res.message, "success").then(() => location.reload());
+        },
+        error: function (xhr) {
+          Swal.close();
+          Swal.fire("Hata", xhr.responseText || "İptal işlemi başarısız oldu.", "error");
+        }
+      });
+    }
+  });
+}

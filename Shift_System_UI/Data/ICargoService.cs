@@ -49,6 +49,7 @@ namespace Shift_System_UI.Data
     Task<string> GetAccessTokenAsync();
     Task<MngCreateOrderItem?> CreateMNGOrderAsync(Guid orderId);
     Task<List<MngBarcodeResponse>?> CreateMNGBarcodeZplAsync(Guid orderId);
+    Task<bool> CancelMNGOrderAsync(string referenceId);
   }
 
   public class CargoService : ICargoService
@@ -180,16 +181,33 @@ namespace Shift_System_UI.Data
 
     public async Task<List<MngBarcodeResponse>?> CreateMNGBarcodeZplAsync(Guid orderId)
     {
+      var order = await _unitOfWork.Repository<OrderMarket>().Entities
+          .Include(x => x.OrderDetailMarkets)
+          .FirstOrDefaultAsync(x => x.Id == orderId);
+
+      if (order == null || string.IsNullOrEmpty(order.MNGReferenceId))
+        return null;
+
+      // 🔒 Eğer ZPL daha önce üretildiyse doğrudan dön
+      if (!string.IsNullOrEmpty(order.MNGZplContentJson))
+      {
+        try
+        {
+          return JsonSerializer.Deserialize<List<MngBarcodeResponse>>(order.MNGZplContentJson);
+        }
+        catch
+        {
+          // Bozuksa devam et, yeniden oluştur
+        }
+      }
+
+      // 🔐 Token al
       var token = await GetAccessTokenAsync();
       var tokenResponse = JsonSerializer.Deserialize<MngTokenResponse>(token);
       if (tokenResponse == null || string.IsNullOrEmpty(tokenResponse.jwt))
         return null;
 
-      var order = await _unitOfWork.Repository<OrderMarket>().Entities.Include(x => x.OrderDetailMarkets).FirstOrDefaultAsync(x => x.Id == orderId);
-
-      if (order == null || string.IsNullOrEmpty(order.MNGReferenceId))
-        return null;
-
+      // 🔧 Barkod talep verisi
       var payload = new
       {
         referenceId = order.MNGReferenceId,
@@ -203,10 +221,19 @@ namespace Shift_System_UI.Data
         additionalContent2 = "",
         additionalContent3 = "",
         additionalContent4 = "",
-        //orderPieceList = order.OrderDetailMarkets.Select((item, index) => new { barcode = $"{order.MNGReferenceId}_PARCA{index + 1}", desi = 2, kg = 1, content = "Parça açıklama" })
-        orderPieceList = new[] { new { barcode = $"{order.MNGReferenceId}_PARCA1", desi = 2, kg = 1, content = "Toplu gönderi açıklaması" } }
+        orderPieceList = new[]
+        {
+      new
+      {
+        barcode = $"{order.MNGReferenceId}_PARCA1",
+        desi = 2,
+        kg = 1,
+        content = "Toplu gönderi açıklaması"
+      }
+    }
       };
 
+      // 🔌 API isteği
       var client = _httpClientFactory.CreateClient();
       var request = new HttpRequestMessage(HttpMethod.Post, "https://testapi.mngkargo.com.tr/mngapi/api/barcodecmdapi/createbarcode");
       request.Headers.Add("X-IBM-Client-Id", "cdcfded0c17a2ac3a967bc77c7b1aca5");
@@ -219,13 +246,34 @@ namespace Shift_System_UI.Data
       var json = await response.Content.ReadAsStringAsync();
 
       if (!response.IsSuccessStatusCode)
-      {
         throw new Exception($"MNG Barkod API Hatası: {json}");
-      }
 
-      return JsonSerializer.Deserialize<List<MngBarcodeResponse>>(json);
+      var result = JsonSerializer.Deserialize<List<MngBarcodeResponse>>(json);
+
+      // ✅ Barkod verisini JSON olarak OrderMarket'a kaydet
+      order.MNGZplContentJson = json;
+      await _unitOfWork.Save(CancellationToken.None);
+
+      return result;
     }
 
+    public async Task<bool> CancelMNGOrderAsync(string referenceId)
+    {
+      var token = await GetAccessTokenAsync();
+      var tokenResponse = JsonSerializer.Deserialize<MngTokenResponse>(token);
+      if (tokenResponse == null || string.IsNullOrEmpty(tokenResponse.jwt))
+        return false;
+
+      var client = _httpClientFactory.CreateClient();
+      var request = new HttpRequestMessage(HttpMethod.Put, $"https://testapi.mngkargo.com.tr/mngapi/api/standardcmdapi/cancelorder/{referenceId}");
+      request.Headers.Add("X-IBM-Client-Id", "cdcfded0c17a2ac3a967bc77c7b1aca5");
+      request.Headers.Add("X-IBM-Client-Secret", "7431e3034693fd8118654c9506b5ee19");
+      request.Headers.Add("x-api-version", "1.0.0");
+      request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", tokenResponse.jwt);
+
+      var response = await client.SendAsync(request);
+      return response.IsSuccessStatusCode;
+    }
 
   }
 }

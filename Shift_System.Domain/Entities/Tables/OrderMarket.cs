@@ -16,6 +16,7 @@ namespace Shift_System.Domain.Entities.Tables
     //public string? MngBarcode { get; set; } // örn: SIPARIS34567_PARCA1
 
 
+    public string? MNGZplContentJson { get; set; } // JSON string olarak barcodlar
 
 
 

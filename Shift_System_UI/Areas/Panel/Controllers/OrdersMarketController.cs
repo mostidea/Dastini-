@@ -103,7 +103,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       if (result == null || !result.Any())
         return BadRequest("Etiket alınamadı");
 
-      return Json(result); // 🔴 PartialView yerine artık JSON dönüyoruz
+      return Json(result); // zaten cache'lenmişse buradan dönecek
     }
 
     [HttpGet]
@@ -132,6 +132,26 @@ namespace Shift_System_UI.Areas.Panel.Controllers
         return BadRequest("Takip isteği başarısız: " + json);
 
       return Content(json, "application/json");
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> CancelMNGShipment([FromBody] Guid orderId)
+    {
+      var order = await _UnitOfWork.Repository<OrderMarket>().GetByIdAsync(orderId);
+      if (order == null || string.IsNullOrEmpty(order.MNGReferenceId))
+        return BadRequest("Geçerli bir sipariş bulunamadı.");
+
+      var result = await _CargoService.CancelMNGOrderAsync(order.MNGReferenceId);
+      if (!result)
+        return BadRequest("İptal işlemi başarısız oldu.");
+
+      // İstersen durumları resetleyebilirsin:
+      order.Shipped = false;
+      order.MNGBarcoded = false;
+      order.MNGReferenceId = null;
+      await _UnitOfWork.Save(CancellationToken.None);
+
+      return Ok(new { success = true, message = "Kargo gönderimi başarıyla iptal edildi." });
     }
 
 

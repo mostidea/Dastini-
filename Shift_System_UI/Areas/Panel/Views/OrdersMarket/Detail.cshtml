@@ -36,7 +36,6 @@
 </div>
 
 
-
 <div class="modal fade" id="zplModal" tabindex="-1" aria-labelledby="zplModalLabel" aria-hidden="true">
 	<div class="modal-dialog modal-md">
 		<div class="modal-content">
@@ -168,6 +167,7 @@
 							<i class="las la-truck-moving"></i> Kargo Bilgileri
 						</h5>
 						<p>
+							<small> Not : Faturalandırılan kargo iptal edilemez! </small>
 							<strong>Kargo Firması:</strong>
 							@(orderMarket.CargoCompany == 2 ? "Yurtiçi Kargo" : orderMarket.CargoCompany == 1 ? "DHL Kargo" : "Bilinmiyor")
 						</p>
@@ -181,10 +181,11 @@
 							<button class="btn btn-primary btn-sm" onclick="showTracking('@orderMarket.MNGReferenceId')">
 								<i class="las la-external-link-alt"></i> Kargo Takip
 							</button>
-							
-							<button class="btn btn-sm btn-danger">
+
+							<button class="btn btn-sm btn-danger" onclick="cancelMNGShipment('@orderMarket.Id')">
 								<i class="las la-times"></i> Kargo İptal
 							</button>
+
 						</div>
 						<div id="shipment-status" class="text-dark small fw-semibold"></div>
 					</div>
