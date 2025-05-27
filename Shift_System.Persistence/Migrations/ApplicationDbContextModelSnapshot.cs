@@ -1137,6 +1137,21 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<DateTime?>("CreatedDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<bool?>("DHLBarcoded")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("DHLOrderInvoiceId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("DHLReferenceId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("DHLShipperBranchCode")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("DHLZplContentJson")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Description")
                         .HasColumnType("nvarchar(max)");
 
@@ -1163,21 +1178,6 @@ namespace Shift_System.Persistence.Migrations
 
                     b.Property<double?>("Longitude")
                         .HasColumnType("float");
-
-                    b.Property<bool?>("MNGBarcoded")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("MNGOrderInvoiceId")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("MNGReferenceId")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("MNGShipperBranchCode")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("MNGZplContentJson")
-                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Name")
                         .HasColumnType("nvarchar(max)");

@@ -17,11 +17,11 @@
 }
 
 
-<div class="modal fade" id="mngTrackingModal" tabindex="-1" aria-labelledby="mngTrackingModalLabel" aria-hidden="true">
+<div class="modal fade" id="DHLTrackingModal" tabindex="-1" aria-labelledby="DHLTrackingModalLabel" aria-hidden="true">
 	<div class="modal-dialog modal-lg">
 		<div class="modal-content">
 			<div class="modal-header bg-primary text-white">
-				<h5 class="modal-title" id="mngTrackingModalLabel">Kargo Takip Bilgileri</h5>
+				<h5 class="modal-title" id="DHLTrackingModalLabel">Kargo Takip Bilgileri</h5>
 				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
 			</div>
 			<div class="modal-body">
@@ -147,13 +147,13 @@
 					<div class="row">
 						<p> -Sürece devam etmek istediğiniz firmayı seçin </p>
 						<div class="col-auto">
-							<button class="btn btn-sm btn-warning" onclick="createShipmentMNG('@orderMarket?.Id')">
-								<img src="https://www.dhlecommerce.com.tr/assets/sprite/dhl_logo_red.svg" alt="MNG (DHL)" style="height: 35px; margin-right: 5px;">
+							<button class="btn btn-sm btn-warning" onclick="createShipmentDHL('@orderMarket?.Id')">
+								<img src="https://www.dhlecommerce.com.tr/assets/sprite/dhl_logo_red.svg" style="height: 35px; margin-right: 5px;">
 							</button>
 						</div>
 						<div class="col-auto">
 							<button class="btn btn-sm btn-warning">
-								<img src="https://www.yurticikargo.com/web_files/yurtici-kargo/assets/img/logo.svg" alt="MNG (DHL)" style="height: 35px; margin-right: 5px;">
+								<img src="https://www.yurticikargo.com/web_files/yurtici-kargo/assets/img/logo.svg" style="height: 35px; margin-right: 5px;">
 							</button>
 						</div>
 					</div>
@@ -173,19 +173,19 @@
 							<strong>Kargo Firması:</strong>
 							@(orderMarket.CargoCompany == 2 ? "Yurtiçi Kargo" : orderMarket.CargoCompany == 1 ? "DHL Kargo" : "Bilinmiyor")
 						</p>
-						<p><strong>Kargo Takip No:</strong> @orderMarket.MNGReferenceId</p>
+						<p><strong>Kargo Takip No:</strong> @orderMarket.DHLReferenceId</p>
 						<div class="d-flex flex-wrap gap-2 justify-content-start">
 
-							<button class="btn btn-info btn-sm" onclick="dhlBarcode('@orderMarket.Id')">
-								<i class="las la-barcode"></i> @(orderMarket.MNGBarcoded == true ? "MNG Barkodu Göster" : "MNG Barkodu Oluştur")
+							<button class="btn btn-info btn-sm" onclick='dhlBarcode("@orderMarket.Id", @Html.Raw(Json.Serialize(orderMarket.DHLZplContentJson)))'>
+								<i class="las la-barcode"></i> @(orderMarket.DHLBarcoded == true ? "DHL Barkodu Göster" : "DHL Barkodu Oluştur")
 							</button>
 
-							<button class="btn btn-primary btn-sm" onclick="showTracking('@orderMarket.MNGReferenceId')">
+							<button class="btn btn-primary btn-sm" onclick="showTracking('@orderMarket.DHLReferenceId')">
 								<i class="las la-external-link-alt"></i> Kargo Takip
 							</button>
 
-							<button class="btn btn-sm btn-danger" onclick="cancelMNGShipment('@orderMarket.Id')"
-							@(orderMarket.MNGBarcoded == true ? "disabled" : "")>
+							<button class="btn btn-sm btn-danger" onclick="cancelDHLShipment('@orderMarket.Id')"
+							@(orderMarket.DHLBarcoded == true ? "disabled" : "")>
 								<i class="las la-times"></i> Kargo İptal
 							</button>
 
@@ -209,7 +209,7 @@
 
 		<div class="card shadow-lg rounded-4 p-3">
 			<div class="table-responsive mt-2">
-				<table class="table dataTable" id="datatable_3" >
+				<table class="table dataTable" id="datatable_3">
 					<thead>
 						<tr>
 							<th>@SharedResource.GetString("image", currentCulture.Name)</th>

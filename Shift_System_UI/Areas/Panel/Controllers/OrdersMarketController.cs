@@ -17,14 +17,12 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     private readonly IUnitOfWork _UnitOfWork;
     private readonly IOrderServiceMarket _OrderServiceMarket;
     private readonly ICargoService _CargoService;
-    private readonly IHttpClientFactory _httpClientFactory;
 
-    public OrdersMarketController(IUnitOfWork unitOfWork, IOrderServiceMarket orderServiceMarket, ICargoService cargoService, IHttpClientFactory httpClientFactory)
+    public OrdersMarketController(IUnitOfWork unitOfWork, IOrderServiceMarket orderServiceMarket, ICargoService cargoService)
     {
       _UnitOfWork = unitOfWork;
       _OrderServiceMarket = orderServiceMarket;
       _CargoService = cargoService;
-      _httpClientFactory = httpClientFactory;
     }
 
     [HttpGet]
@@ -72,12 +70,12 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     }
 
     [HttpPost]
-    public async Task<IActionResult> CreateMNGBarcode([FromBody] Guid orderId)
+    public async Task<IActionResult> CreateDHLBarcode([FromBody] Guid orderId)
     {
       if (!await IsOrderAccessibleByUser(orderId))
         return Forbid();
 
-      var result = await _CargoService.CreateMNGOrderAsync(orderId);
+      var result = await _CargoService.CreateDHLOrderAsync(orderId);
       if (result == null)
       {
         return Ok(new { success = false, message = "Sipariş oluşturulamadı veya zaten kargoya verildi." });
@@ -89,9 +87,9 @@ namespace Shift_System_UI.Areas.Panel.Controllers
         order.Shipped = true;
         order.OperationTypeId = Guid.Parse(StaticValueHelpers.OrderPrepearingOperationTypeId);
         order.CargoCompany = 1;
-        order.MNGReferenceId = result.referenceId;
-        order.MNGOrderInvoiceId = result.orderInvoiceId;
-        order.MNGShipperBranchCode = result.shipperBranchCode;
+        order.DHLReferenceId = result.referenceId;
+        order.DHLOrderInvoiceId = result.orderInvoiceId;
+        order.DHLShipperBranchCode = result.shipperBranchCode;
         await _UnitOfWork.Save(new CancellationToken());
       }
 
@@ -105,12 +103,12 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     }
 
     [HttpGet]
-    public async Task<IActionResult> GetMNGBarcodes(Guid orderId)
+    public async Task<IActionResult> GetDHLBarcodes(Guid orderId)
     {
       if (!await IsOrderAccessibleByUser(orderId))
         return Forbid();
 
-      var result = await _CargoService.CreateMNGBarcodeZplAsync(orderId);
+      var result = await _CargoService.CreateDHLBarcodeZplAsync(orderId);
       if (result == null || !result.Any())
         return BadRequest("Etiket alınamadı");
 
@@ -118,13 +116,13 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     }
 
     [HttpGet]
-    public async Task<IActionResult> TrackMNGShipment(string referenceId)
+    public async Task<IActionResult> TrackDHLShipment(string referenceId)
     {
-      var order = await _UnitOfWork.Repository<OrderMarket>().Entities.FirstOrDefaultAsync(x => x.MNGReferenceId == referenceId);
+      var order = await _UnitOfWork.Repository<OrderMarket>().Entities.FirstOrDefaultAsync(x => x.DHLReferenceId == referenceId);
       if (order == null || !await IsOrderAccessibleByUser(order.Id))
         return Forbid();
 
-      var result = await _CargoService.TrackMNGShipmentAsync(referenceId);
+      var result = await _CargoService.TrackDHLShipmentAsync(referenceId);
       if (string.IsNullOrEmpty(result))
         return BadRequest("Takip isteği başarısız.");
 
@@ -132,25 +130,25 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     }
 
     [HttpPost]
-    public async Task<IActionResult> CancelMNGShipment([FromBody] Guid orderId)
+    public async Task<IActionResult> CancelDHLShipment([FromBody] Guid orderId)
     {
       if (!await IsOrderAccessibleByUser(orderId))
         return Forbid();
 
       var order = await _UnitOfWork.Repository<OrderMarket>().GetByIdAsync(orderId);
-      if (order == null || string.IsNullOrEmpty(order.MNGReferenceId))
+      if (order == null || string.IsNullOrEmpty(order.DHLReferenceId))
         return BadRequest("Geçerli bir sipariş bulunamadı.");
 
-      var result = await _CargoService.CancelMNGOrderAsync(order.MNGReferenceId);
+      var result = await _CargoService.CancelDHLOrderAsync(order.DHLReferenceId);
       if (!result)
         return BadRequest("İptal işlemi başarısız oldu.");
 
       order.Shipped = false;
-      order.MNGBarcoded = false;
-      order.MNGReferenceId = null;
-      order.MNGZplContentJson = null;
-      order.MNGOrderInvoiceId = null;
-      order.MNGShipperBranchCode = null;
+      order.DHLBarcoded = false;
+      order.DHLReferenceId = null;
+      order.DHLZplContentJson = null;
+      order.DHLOrderInvoiceId = null;
+      order.DHLShipperBranchCode = null;
       await _UnitOfWork.Save(new CancellationToken());
       return Ok(new { success = true, message = "Kargo gönderimi başarıyla iptal edildi." });
     }

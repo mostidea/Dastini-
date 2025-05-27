@@ -215,13 +215,13 @@ namespace Shift_System_UI.Controllers
     {
       var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
-      var order = await _UnitOfWork.Repository<OrderMarket>().Entities.FirstOrDefaultAsync(x => x.MNGReferenceId == referenceId && x.AppUserId == userId);
+      var order = await _UnitOfWork.Repository<OrderMarket>().Entities.FirstOrDefaultAsync(x => x.DHLReferenceId == referenceId && x.AppUserId == userId);
 
       if (order == null)
         return Forbid();
 
       var token = await _CargoService.GetAccessTokenAsync();
-      var tokenResponse = JsonSerializer.Deserialize<MngTokenResponse>(token);
+      var tokenResponse = JsonSerializer.Deserialize<DHLTokenResponse>(token);
 
       if (tokenResponse == null || string.IsNullOrEmpty(tokenResponse.jwt))
         return BadRequest("Token alınamadı");

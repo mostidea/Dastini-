@@ -49,10 +49,23 @@ function printOrder() {
 
 
 
-function dhlBarcode(orderId) {
+
+function dhlBarcode(orderId, existingZplJson) {
+  if (existingZplJson && existingZplJson.length > 10) {
+    // ✅ ZPL zaten varsa modal göster (parse et)
+    try {
+      const data = JSON.parse(existingZplJson);
+      showBarcodeModal(data);
+    } catch (e) {
+      Swal.fire("Hata", "Barkod verisi çözümlenemedi.", "error");
+    }
+    return;
+  }
+
+  // 🔁 İlk defa oluşturulacaksa onay al
   Swal.fire({
     title: "Onay",
-    text: "Bu gönderi için barkod oluşturulacak. Barkod oluşturulan gönderiler iptal edilemez. Devam etmek istiyor musunuz?",
+    text: "Bu gönderi için barkod oluşturulacak. Devam etmek istiyor musunuz?",
     icon: "warning",
     showCancelButton: true,
     confirmButtonText: "Evet, Oluştur",
@@ -68,46 +81,51 @@ function dhlBarcode(orderId) {
     });
 
     $.ajax({
-      url: '/Panel/OrdersMarket/GetMNGBarcodes?orderId=' + orderId,
+      url: '/Panel/OrdersMarket/GetDHLBarcodes?orderId=' + orderId,
       type: 'GET',
       success: function (data) {
         Swal.close();
         if (data && Array.isArray(data)) {
-          $("#zplModalBody").empty(); // ✅ sadece barkod modalı temizlenir
-          data.forEach((item) => {
-            item.barcodes.forEach((b) => {
-              const encodedZpl = encodeURIComponent(b.value);
-              const imgUrl = `https://api.labelary.com/v1/printers/8dpmm/labels/4x6/0/${encodedZpl}`;
-              $("#zplModalBody").append(`
-                <div class="mb-4">
-                  <strong>Parça ${b.pieceNumber}</strong> - Barkod: <code>${b.barcode}</code><br/>
-                  <img src="${imgUrl}" style="max-width:100%; border:1px solid #ccc;" class="mt-2 rounded shadow" />
-                  <br/>
-                  <a href="${imgUrl}" target="_blank" download="etiket-${b.barcode}.png" class="btn btn-sm btn-outline-primary mt-2">
-                    <i class="las la-download"></i> İndir
-                  </a>
-                </div>
-              `);
-            });
-          });
-          $("#zplModalLabel").text("MNG Kargo Barkodları");
-          $("#zplModal").modal("show");
+          Swal.fire("Başarılı", "Barkod başarıyla oluşturuldu.", "success")
+            .then(() => location.reload());
         } else {
-          Swal.fire("Hata", "Etiket verisi alınamadı.", "error");
+          Swal.fire("Hata", "Barkod oluşturulamadı.", "error");
         }
       },
-      error: function (xhr) {
+      error: function () {
         Swal.close();
-        Swal.fire("Hata", xhr.responseText || "Etiket görüntülenemedi.", "error");
+        Swal.fire("Hata", "Sunucu hatası oluştu.", "error");
       }
     });
   });
 }
 
-function createShipmentMNG(orderId) {
+function showBarcodeModal(data) {
+  $("#zplModalBody").empty();
+  data.forEach((item) => {
+    item.barcodes.forEach((b) => {
+      const encodedZpl = encodeURIComponent(b.value);
+      const imgUrl = `https://api.labelary.com/v1/printers/8dpmm/labels/4x6/0/${encodedZpl}`;
+      $("#zplModalBody").append(`
+        <div class="mb-4">
+          <strong>Parça ${b.pieceNumber}</strong> - Barkod: <code>${b.barcode}</code><br/>
+          <img src="${imgUrl}" style="max-width:100%; border:1px solid #ccc;" class="mt-2 rounded shadow" />
+          <br/>
+          <a href="${imgUrl}" target="_blank" download="etiket-${b.barcode}.png" class="btn btn-sm btn-outline-primary mt-2">
+            <i class="las la-download"></i> İndir
+          </a>
+        </div>
+      `);
+    });
+  });
+  $("#zplModalLabel").text("DHL Kargo Barkodları");
+  $("#zplModal").modal("show");
+}
+
+function createShipmentDHL(orderId) {
   Swal.fire({
     title: "Onay",
-    text: "MNG Kargo gönderisi başlatılacaktır. Barkod oluşturulsun mu?",
+    text: "DHL Kargo gönderisi başlatılacaktır. Barkod oluşturulsun mu?",
     icon: "question",
     showCancelButton: true,
     confirmButtonText: "Evet, Oluştur",
@@ -117,13 +135,13 @@ function createShipmentMNG(orderId) {
 
       Swal.fire({
         title: "İşleniyor...",
-        text: "Sipariş kargoya iletiliyor, lütfen bekleyin.",
+        text: "Sipariş DHL kargoya iletiliyor, lütfen bekleyin.",
         allowOutsideClick: false,
         didOpen: () => Swal.showLoading()
       });
 
       $.ajax({
-        url: "/Panel/OrdersMarket/CreateMNGBarcode",
+        url: "/Panel/OrdersMarket/CreateDHLBarcode",
         type: "POST",
         contentType: "application/json",
         data: JSON.stringify(orderId),
@@ -154,13 +172,12 @@ function createShipmentMNG(orderId) {
   });
 }
 
-
 function showTracking(referenceId) {
   $("#trackingInfoContainer").html(`<div class="text-center text-muted">Takip bilgileri yükleniyor...</div>`);
-  $("#mngTrackingModal").modal("show");
+  $("#DHLTrackingModal").modal("show");
 
   $.ajax({
-    url: "/Panel/OrdersMarket/TrackMNGShipment?referenceId=" + referenceId,
+    url: "/Panel/OrdersMarket/TrackDHLShipment?referenceId=" + referenceId,
     method: "GET",
     success: function (res) {
       if (res && Array.isArray(res) && res.length > 0) {
@@ -208,12 +225,10 @@ function showTracking(referenceId) {
   });
 }
 
-
-
-function cancelMNGShipment(orderId) {
+function cancelDHLShipment(orderId) {
   Swal.fire({
     title: "Kargo İptali",
-    text: "Bu gönderiyi MNG Kargo sisteminden iptal etmek istiyor musunuz?",
+    text: "Bu gönderiyi DHL Kargo sisteminden iptal etmek istiyor musunuz?",
     icon: "warning",
     showCancelButton: true,
     confirmButtonText: "Evet, İptal Et",
@@ -227,7 +242,7 @@ function cancelMNGShipment(orderId) {
       });
 
       $.ajax({
-        url: "/Panel/OrdersMarket/CancelMNGShipment",
+        url: "/Panel/OrdersMarket/CancelDHLShipment",
         type: "POST",
         contentType: "application/json",
         data: JSON.stringify(orderId),

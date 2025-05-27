@@ -7,37 +7,37 @@ using Shift_System.Domain.Entities.Tables;
 
 namespace Shift_System_UI.Data
 {
-  public class MngTokenResponse
+  public class DHLTokenResponse
   {
     public string jwt { get; set; }
     public string refreshToken { get; set; }
     public string jwtExpireDate { get; set; }
     public string refreshTokenExpireDate { get; set; }
   }
-  public class MngCreateOrderItem
+  public class DHLCreateOrderItem
   {
     public string orderInvoiceId { get; set; }
     public string orderInvoiceDetailId { get; set; }
     public string shipperBranchCode { get; set; }
     public string referenceId { get; set; }
   }
-  public class MngBarcodePiece
+  public class DHLBarcodePiece
   {
     public int pieceNumber { get; set; }
     public string value { get; set; } // ZPL
     public string barcode { get; set; }
   }
 
-  public class MngBarcodeResponse
+  public class DHLBarcodeResponse
   {
     public string referenceId { get; set; }
     public string invoiceId { get; set; }
     public string shipmentId { get; set; }
-    public List<MngBarcodePiece> barcodes { get; set; }
+    public List<DHLBarcodePiece> barcodes { get; set; }
     public string referenceBarcodeOnError { get; set; }
   }
 
-  public class MngCreateOrderResponse
+  public class DHLCreateOrderResponse
   {
     public string referenceId { get; set; }
     public string shipmentId { get; set; }
@@ -47,10 +47,10 @@ namespace Shift_System_UI.Data
   public interface ICargoService
   {
     Task<string> GetAccessTokenAsync();
-    Task<MngCreateOrderItem?> CreateMNGOrderAsync(Guid orderId);
-    Task<List<MngBarcodeResponse>?> CreateMNGBarcodeZplAsync(Guid orderId);
-    Task<bool> CancelMNGOrderAsync(string referenceId);
-    Task<string?> TrackMNGShipmentAsync(string referenceId);
+    Task<DHLCreateOrderItem?> CreateDHLOrderAsync(Guid orderId);
+    Task<List<DHLBarcodeResponse>?> CreateDHLBarcodeZplAsync(Guid orderId);
+    Task<bool> CancelDHLOrderAsync(string referenceId);
+    Task<string?> TrackDHLShipmentAsync(string referenceId);
 
   }
 
@@ -88,10 +88,10 @@ namespace Shift_System_UI.Data
       return await response.Content.ReadAsStringAsync();
     }
 
-    public async Task<MngCreateOrderItem?> CreateMNGOrderAsync(Guid orderId)
+    public async Task<DHLCreateOrderItem?> CreateDHLOrderAsync(Guid orderId)
     {
       var token = await GetAccessTokenAsync();
-      var tokenResponse = JsonSerializer.Deserialize<MngTokenResponse>(token);
+      var tokenResponse = JsonSerializer.Deserialize<DHLTokenResponse>(token);
       if (tokenResponse == null || string.IsNullOrEmpty(tokenResponse.jwt))
         return null;
 
@@ -177,22 +177,22 @@ namespace Shift_System_UI.Data
       var response = await client.SendAsync(request);
       var responseContent = await response.Content.ReadAsStringAsync();
 
-      var resultList = JsonSerializer.Deserialize<List<MngCreateOrderItem>>(responseContent);
+      var resultList = JsonSerializer.Deserialize<List<DHLCreateOrderItem>>(responseContent);
       return resultList?.FirstOrDefault();
     }
 
-    public async Task<List<MngBarcodeResponse>?> CreateMNGBarcodeZplAsync(Guid orderId)
+    public async Task<List<DHLBarcodeResponse>?> CreateDHLBarcodeZplAsync(Guid orderId)
     {
       var order = await _unitOfWork.Repository<OrderMarket>().Entities.Include(x => x.OrderDetailMarkets).FirstOrDefaultAsync(x => x.Id == orderId);
 
-      if (order == null || string.IsNullOrEmpty(order.MNGReferenceId))
+      if (order == null || string.IsNullOrEmpty(order.DHLReferenceId))
         return null;
 
-      if (!string.IsNullOrEmpty(order.MNGZplContentJson))
+      if (!string.IsNullOrEmpty(order.DHLZplContentJson))
       {
         try
         {
-          return JsonSerializer.Deserialize<List<MngBarcodeResponse>>(order.MNGZplContentJson);
+          return JsonSerializer.Deserialize<List<DHLBarcodeResponse>>(order.DHLZplContentJson);
         }
         catch
         {
@@ -201,14 +201,14 @@ namespace Shift_System_UI.Data
 
       // 🔐 Token al
       var token = await GetAccessTokenAsync();
-      var tokenResponse = JsonSerializer.Deserialize<MngTokenResponse>(token);
+      var tokenResponse = JsonSerializer.Deserialize<DHLTokenResponse>(token);
       if (tokenResponse == null || string.IsNullOrEmpty(tokenResponse.jwt))
         return null;
 
       // 🔧 Barkod talep verisi
       var payload = new
       {
-        referenceId = order.MNGReferenceId,
+        referenceId = order.DHLReferenceId,
         billOfLandingId = order.OrderNumber ?? "İrsaliye 1",
         isCOD = 0,
         codAmount = 0,
@@ -223,7 +223,7 @@ namespace Shift_System_UI.Data
         {
       new
       {
-        barcode = $"{order.MNGReferenceId}_PARCA1",
+        barcode = $"{order.DHLReferenceId}_PARCA1",
         desi = 2,
         kg = 1,
         content = "Toplu gönderi açıklaması"
@@ -246,20 +246,20 @@ namespace Shift_System_UI.Data
       if (!response.IsSuccessStatusCode)
         throw new Exception($"MNG Barkod API Hatası: {json}");
 
-      var result = JsonSerializer.Deserialize<List<MngBarcodeResponse>>(json);
+      var result = JsonSerializer.Deserialize<List<DHLBarcodeResponse>>(json);
 
       // ✅ Barkod verisini JSON olarak OrderMarket'a kaydet
-      order.MNGZplContentJson = json;
-      order.MNGBarcoded = true;
+      order.DHLZplContentJson = json;
+      order.DHLBarcoded = true;
       await _unitOfWork.Save(new CancellationToken());
 
       return result;
     }
 
-    public async Task<bool> CancelMNGOrderAsync(string referenceId)
+    public async Task<bool> CancelDHLOrderAsync(string referenceId)
     {
       var token = await GetAccessTokenAsync();
-      var tokenResponse = JsonSerializer.Deserialize<MngTokenResponse>(token);
+      var tokenResponse = JsonSerializer.Deserialize<DHLTokenResponse>(token);
       if (tokenResponse == null || string.IsNullOrEmpty(tokenResponse.jwt))
         return false;
 
@@ -274,14 +274,14 @@ namespace Shift_System_UI.Data
       return response.IsSuccessStatusCode;
     }
 
-    public async Task<string?> TrackMNGShipmentAsync(string referenceId)
+    public async Task<string?> TrackDHLShipmentAsync(string referenceId)
     {
-      var order = await _unitOfWork.Repository<OrderMarket>().Entities.FirstOrDefaultAsync(x => x.MNGReferenceId == referenceId);
+      var order = await _unitOfWork.Repository<OrderMarket>().Entities.FirstOrDefaultAsync(x => x.DHLReferenceId == referenceId);
       if (order == null)
         return null;
 
       var token = await GetAccessTokenAsync();
-      var tokenResponse = JsonSerializer.Deserialize<MngTokenResponse>(token);
+      var tokenResponse = JsonSerializer.Deserialize<DHLTokenResponse>(token);
       if (tokenResponse == null || string.IsNullOrEmpty(tokenResponse.jwt))
         return null;
 

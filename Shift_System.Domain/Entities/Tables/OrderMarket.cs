@@ -13,18 +13,17 @@ namespace Shift_System.Domain.Entities.Tables
 
     public int? CargoCompany { get; set; }
     public string? TrackingNumber { get; set; }
-    //public string? MngBarcode { get; set; } // örn: SIPARIS34567_PARCA1
 
 
-    public string? MNGZplContentJson { get; set; } // JSON string olarak barcodlar
+    public string? DHLZplContentJson { get; set; } // JSON string olarak barcodlar
 
 
 
     //for MNG
-    public bool? MNGBarcoded { get; set; }
-    public string? MNGReferenceId { get; set; }
-    public string? MNGOrderInvoiceId { get; set; }
-    public string? MNGShipperBranchCode { get; set; }
+    public bool? DHLBarcoded { get; set; }
+    public string? DHLReferenceId { get; set; }
+    public string? DHLOrderInvoiceId { get; set; }
+    public string? DHLShipperBranchCode { get; set; }
     //for MNG
 
 
