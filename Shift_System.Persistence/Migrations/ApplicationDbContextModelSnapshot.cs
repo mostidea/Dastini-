@@ -1146,6 +1146,9 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<string>("DHLReferenceId")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("DHLShipmentId")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("DHLShipperBranchCode")
                         .HasColumnType("nvarchar(max)");
 

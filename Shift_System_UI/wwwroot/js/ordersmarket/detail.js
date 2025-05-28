@@ -4,14 +4,7 @@ $(document).ready(function () {
     var orderMarketId = $("#orderMarketId").val();
     var storeId = $(this).data("store-id");
 
-    Swal.fire({
-      title: "Onay",
-      text: "Bu siparişi seçilen mağazaya atamak istiyor musunuz?",
-      icon: "question",
-      showCancelButton: true,
-      confirmButtonText: "Evet!",
-      cancelButtonText: "İptal"
-    }).then((result) => {
+    Swal.fire({ title: "Onay", text: "Bu siparişi seçilen mağazaya atamak istiyor musunuz?", icon: "question", showCancelButton: true, confirmButtonText: "Evet!", cancelButtonText: "İptal" }).then((result) => {
       if (result.isConfirmed) {
         $.ajax({
           url: "/Panel/OrdersMarket/AssignStoreToOrderMarket",
@@ -100,6 +93,7 @@ function dhlBarcode(orderId, existingZplJson) {
   });
 }
 
+
 function showBarcodeModal(data) {
   $("#zplModalBody").empty();
   data.forEach((item) => {
@@ -107,20 +101,40 @@ function showBarcodeModal(data) {
       const encodedZpl = encodeURIComponent(b.value);
       const imgUrl = `https://api.labelary.com/v1/printers/8dpmm/labels/4x6/0/${encodedZpl}`;
       $("#zplModalBody").append(`
-        <div class="mb-4">
+         <button onclick="printSingleLabel('${imgUrl}')" class="btn btn-primary w-100 mt-2">
+            <i class="las la-print"></i> Yazdır
+          </button>      
+      <div class="mb-4">
           <strong>Parça ${b.pieceNumber}</strong> - Barkod: <code>${b.barcode}</code><br/>
           <img src="${imgUrl}" style="max-width:100%; border:1px solid #ccc;" class="mt-2 rounded shadow" />
           <br/>
-          <a href="${imgUrl}" target="_blank" download="etiket-${b.barcode}.png" class="btn btn-sm btn-outline-primary mt-2">
-            <i class="las la-download"></i> İndir
-          </a>
-        </div>
+            </div>
       `);
     });
   });
   $("#zplModalLabel").text("DHL Kargo Barkodları");
   $("#zplModal").modal("show");
 }
+
+function printSingleLabel(imgUrl) {
+  const printWindow = window.open('', '_blank');
+  printWindow.document.write(`
+    <html>
+      <head><title>Yazdır</title></head>
+      <body style="margin:0; padding:0;">
+        <img src="${imgUrl}" style="width:100%;"/>
+        <script>
+          window.onload = function() {
+            window.print();
+            window.onafterprint = window.close;
+          };
+        </script>
+      </body>
+    </html>
+  `);
+  printWindow.document.close();
+}
+
 
 function createShipmentDHL(orderId) {
   Swal.fire({
@@ -132,9 +146,8 @@ function createShipmentDHL(orderId) {
     cancelButtonText: "Vazgeç"
   }).then((result) => {
     if (result.isConfirmed) {
-
       Swal.fire({
-        title: "İşleniyor...",
+        title: "Lütfen bekleyin...",
         text: "Sipariş DHL kargoya iletiliyor, lütfen bekleyin.",
         allowOutsideClick: false,
         didOpen: () => Swal.showLoading()
@@ -227,19 +240,12 @@ function showTracking(referenceId) {
 
 function cancelDHLShipment(orderId) {
   Swal.fire({
-    title: "Kargo İptali",
-    text: "Bu gönderiyi DHL Kargo sisteminden iptal etmek istiyor musunuz?",
-    icon: "warning",
-    showCancelButton: true,
+    title: "Kargo İptali", text: "Bu gönderiyi DHL Kargo sisteminden iptal etmek istiyor musunuz?", icon: "warning", showCancelButton: true,
     confirmButtonText: "Evet, İptal Et",
     cancelButtonText: "Vazgeç"
   }).then((result) => {
     if (result.isConfirmed) {
-      Swal.fire({
-        title: "İptal ediliyor...",
-        allowOutsideClick: false,
-        didOpen: () => Swal.showLoading()
-      });
+      Swal.fire({ title: "İptal ediliyor...", allowOutsideClick: false, didOpen: () => Swal.showLoading() });
 
       $.ajax({
         url: "/Panel/OrdersMarket/CancelDHLShipment",
@@ -256,5 +262,33 @@ function cancelDHLShipment(orderId) {
         }
       });
     }
+  });
+}
+
+function cancelDHLBarcode(orderId) {
+  Swal.fire({
+    title: "Barkod İptali",
+    text: "Bu gönderiye ait DHL barkodu iptal edilecek. Devam edilsin mi?",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonText: "Evet, İptal Et",
+    cancelButtonText: "Vazgeç"
+  }).then((result) => {
+    if (!result.isConfirmed) return;
+    Swal.fire({ title: "İşlem Yapılıyor...", text: "Barkod iptal ediliyor, lütfen bekleyin.", allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+    $.ajax({
+      url: "/Panel/OrdersMarket/CancelDHLBarcode",
+      type: "POST",
+      contentType: "application/json",
+      data: JSON.stringify(orderId),
+      success: function (res) {
+        Swal.close();
+        Swal.fire("Başarılı", res.message, "success").then(() => location.reload());
+      },
+      error: function () {
+        Swal.close();
+        Swal.fire("Hata", "Barkod iptal işlemi başarısız oldu.", "error");
+      }
+    });
   });
 }

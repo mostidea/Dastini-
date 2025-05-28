@@ -44,6 +44,7 @@ namespace Shift_System_UI.Data
     Task<List<DHLBarcodeResponse>?> CreateDHLBarcodeZplAsync(Guid orderId);
     Task<bool> CancelDHLOrderAsync(string referenceId);
     Task<string?> TrackDHLShipmentAsync(string referenceId);
+    Task<bool> CancelDHLBarcodeAsync(string referenceId, string shipmentId);
   }
 
   public class CargoService : ICargoService
@@ -243,6 +244,7 @@ namespace Shift_System_UI.Data
       // ✅ Barkod verisini JSON olarak OrderMarket'a kaydet
       order.DHLZplContentJson = json;
       order.DHLBarcoded = true;
+      order.DHLShipmentId = result?.FirstOrDefault()?.shipmentId;
       await _unitOfWork.Save(new CancellationToken());
 
       return result;
@@ -291,6 +293,37 @@ namespace Shift_System_UI.Data
       var json = await response.Content.ReadAsStringAsync();
 
       return response.IsSuccessStatusCode ? json : null;
+    }
+
+    public async Task<bool> CancelDHLBarcodeAsync(string referenceId, string shipmentId)
+    {
+      var token = await GetAccessTokenAsync();
+      var tokenResponse = JsonSerializer.Deserialize<DHLTokenResponse>(token);
+      if (tokenResponse == null || string.IsNullOrEmpty(tokenResponse.jwt))
+        return false;
+
+      var client = _httpClientFactory.CreateClient();
+
+      var payload = new
+      {
+        referenceId = referenceId,
+        shipmentId = shipmentId
+      };
+
+      var request = new HttpRequestMessage(HttpMethod.Put, $"https://testapi.mngkargo.com.tr/mngapi/api/barcodecmdapi/cancelshipment/{referenceId}");
+      request.Headers.Add("X-IBM-Client-Id", "cdcfded0c17a2ac3a967bc77c7b1aca5");
+      request.Headers.Add("X-IBM-Client-Secret", "7431e3034693fd8118654c9506b5ee19");
+      request.Headers.Add("x-api-version", "1.0.0");
+      request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", tokenResponse.jwt);
+      request.Content = new StringContent(JsonSerializer.Serialize(payload), Encoding.UTF8, "application/json");
+
+      var response = await client.SendAsync(request);
+      var responseContent = await response.Content.ReadAsStringAsync();
+
+      if (!response.IsSuccessStatusCode)
+        throw new Exception($"Barkod iptali başarısız: {response.StatusCode}\n{responseContent}");
+
+      return true;
     }
 
   }

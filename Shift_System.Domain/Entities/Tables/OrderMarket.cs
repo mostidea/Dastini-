@@ -24,6 +24,7 @@ namespace Shift_System.Domain.Entities.Tables
     public string? DHLReferenceId { get; set; }
     public string? DHLOrderInvoiceId { get; set; }
     public string? DHLShipperBranchCode { get; set; }
+    public string? DHLShipmentId { get; set; }
     //for MNG
 
 
