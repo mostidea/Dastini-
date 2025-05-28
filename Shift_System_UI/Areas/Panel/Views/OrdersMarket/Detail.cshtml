@@ -82,7 +82,7 @@
 						<i class="las la-print"></i> Siparişi Yazdır
 					</button>
 
-					<button type="button" class="btn btn-danger btn-sm me-2"> <i class="las la-times"></i> Siparişi İptal Et </button>
+					<button type="button" class="btn btn-danger btn-sm me-2"> <i class="las la-times"></i> Siparişi İptal Et (Stok Durumu Güncellenecek) </button>
 
 				</div>
 			</div>
@@ -112,8 +112,9 @@
 							var email = orderMarket?.AddressId != null ? orderMarket?.Address?.AppUser?.Email : orderMarket?.Email;
 						}
 
+						<p><strong>Toplam Tutar  :</strong> @orderMarket?.TotalPrice.ToString("C") </p>
 						<p><strong>Ad Soyad:</strong> @fullName</p>
-						<p><strong>T.C No:</strong> 999999999  </p>
+						<p><strong>T.C / VKN :</strong> 999999999  </p>
 						<p><strong>Mail Adres:</strong> @email</p>
 
 						@if (orderMarket?.IsRejected == true)
