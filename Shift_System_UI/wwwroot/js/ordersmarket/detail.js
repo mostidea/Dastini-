@@ -138,7 +138,7 @@ function printSingleLabel(imgUrl) {
 function createShipmentDHL(orderId) {
   Swal.fire({
     title: "Onay",
-    text: "DHL Kargo gönderisi başlatılacaktır. Barkod oluşturulsun mu?",
+    text: "DHL Kargo gönderisi başlatılacaktır. Devam etmek istiyor musunuz?",
     icon: "question",
     showCancelButton: true,
     confirmButtonText: "Evet, Oluştur",
@@ -147,7 +147,7 @@ function createShipmentDHL(orderId) {
     if (result.isConfirmed) {
       Swal.fire({
         title: "Lütfen bekleyin...",
-        text: "Sipariş DHL kargoya iletiliyor, lütfen bekleyin.",
+        text: "Talebiniz DHL kargoya iletiliyor, lütfen bekleyin.",
         allowOutsideClick: false,
         didOpen: () => Swal.showLoading()
       });
