@@ -1,4 +1,5 @@
-﻿@model IEnumerable<Order>
+﻿@using static Shift_System_UI.Areas.Panel.Controllers.ReportsController
+@model IEnumerable<OrderListDto>
 
 @{
 	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
@@ -84,7 +85,7 @@
 					   class="btn btn-success btn-sm report-btn">
 						<i class="las la-file-excel"></i> <span>Excel Rapor Çıktısı</span>
 					</a>
-									 
+
 				</div>
 
 			</div>
@@ -102,6 +103,7 @@
 									Sipariş No @(ViewBag.SortColumn == "OrderNumber" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
 								</a>
 							</th>
+							<th>Mağaza</th>
 							<th>
 								<a style="color:blue" href="@Url.Action("Orders", new { searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize, page = ViewBag.CurrentPage, sortColumn = "TotalPrice", sortOrder = ViewBag.SortColumn == "TotalPrice" && ViewBag.SortOrder == "asc" ? "desc" : "asc" })">
 									Toplam @(ViewBag.SortColumn == "TotalPrice" ? (ViewBag.SortOrder == "asc" ? "▲" : "▼") : "")
@@ -129,12 +131,13 @@
 						{
 							<tr>
 								<td>  <a style="color:blue" href="/Panel/Orders/DetailsById/@item.Id">  @item.OrderNumber </a> </td>
+								<td> @item.StoreName </td>
 								<td> ₺ @item.TotalPrice.ToString("N2", new CultureInfo("tr-TR"))</td>
-								<td class="@(item.OperationType?.Name switch {
+								<td class="@(item.OperationTypeName switch {
         "Sipariş Reddedildi" => "text-danger", "Sipariş Tamamlandı" => "text-primary",
         "Beklemede" => "text-warning", "Aktif" => "text-primary",
         "Stok Ürün Siparişi" => "text-info", _ => "text-secondary"    })">
-									@SharedResource.GetString(item.OperationType?.Name switch
+									@SharedResource.GetString(item.OperationTypeName switch
 										{
 											"Sipariş Reddedildi" => "orderrejected",
 											"Sipariş Tamamlandı" => "ordercompleted",

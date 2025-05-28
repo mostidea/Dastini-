@@ -30,7 +30,7 @@
 
 		<div class="card shadow-lg rounded-4 p-3">
 
-			<div class="alert alert-info">
+			<div class="alert alert-secondary">
 				<h5 class="mb-3 text-dark">
 					<i class="las la-cog"></i> İşlemler
 				</h5>
@@ -63,11 +63,11 @@
 			<div class="row g-3">
 
 				<div class="col-md-6">
-					<div class="alert alert-info h-100">
+					<div class="alert alert-secondary h-100">
 						<h5 class="mb-3 text-dark">
-							<i class="las la-file-invoice"></i> Fatura ve Adres Bilgileri
+							<i class="las la-file-invoice"></i> Mağaza Bilgileri
 						</h5>
-						<p><b>Bayi Adı:</b> @Model.Select(x => x.Order?.Store?.Name).FirstOrDefault()</p>
+						<p><b>Mağaza Adı:</b> @Model.Select(x => x.Order?.Store?.Name).FirstOrDefault()</p>
 						<p><b>Ad Soyad:</b> @Model.Select(x => x.Order?.Store?.AppUser.FullName).FirstOrDefault()</p>
 						<p><b>Adres:</b> @Model.Select(x => x.Order?.Store?.Address).FirstOrDefault() @Model.Select(x => x.Order?.Store?.District?.Name).FirstOrDefault(), @Model.Select(x => x.Order?.Store?.City?.Name).FirstOrDefault()</p>
 						<p><b>Mahalle:</b> @Model.Select(x => x.Order?.Store?.Neighbourhood?.Name).FirstOrDefault()</p>
@@ -77,7 +77,7 @@
 				</div>
 
 				<div class="col-md-6">
-					<div class="alert alert-info h-100">
+					<div class="alert alert-secondary h-100">
 						<h5 class="mb-3 text-dark">
 							<i class="las la-box-open"></i> Sipariş Bilgileri
 						</h5>
@@ -87,13 +87,15 @@
 						<p><b>Toplam Tutar (%18 KDV'li):</b> @Model.Select(x => x.Order?.TotalPrice.ToString("C")).FirstOrDefault()</p>
 						<p>
 							<b>Ödeme Durumu:</b>
-							<div class="@(Model.Select(x => x.Order.IsPaid == true).FirstOrDefault() ? "text-primary" : "text-secondary")">
+							<span class="@(Model.Select(x => x.Order.IsPaid == true).FirstOrDefault() ? "text-primary" : "text-warning")">
 								@(Model.Select(x => x.Order?.IsPaid == true).FirstOrDefault() ? "Tamamlandı" : "Beklemede")
-							</div>
+							</span>
 						</p>
 						<p>
 							<b>Sipariş Durumu:</b>
-							<div class="text-warning">@Model.Select(x => x.Order?.OperationType?.Name).FirstOrDefault()</div>
+							<span class="text-warning">
+								@Model.Select(x => x.Order?.OperationType?.Name).FirstOrDefault()
+							</span>
 						</p>
 
 						@if (Model.Select(x => x.Order?.OperationTypeId == Guid.Parse(StaticValueHelpers.OrderRejectedOperationTypeId)).FirstOrDefault())

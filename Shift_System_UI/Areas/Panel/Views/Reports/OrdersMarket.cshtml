@@ -1,8 +1,8 @@
-﻿@{
+﻿@using static Shift_System_UI.Areas.Panel.Controllers.ReportsController
+@{
 	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
 }
-
-@model IEnumerable<OrderMarket>
+@model IEnumerable<OrderMarketListDto>
 
 <div class="card shadow-lg rounded-4">
 	<div class="card-header d-flex justify-content-between align-items-center">
@@ -71,13 +71,13 @@
 				<div class="d-flex justify-content-end gap-2">
 					<!-- PDF Çıktısı Butonu -->
 					<a href="@Url.Action("ExportToPdfMarket", "Reports", new { searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter })"
-						 class="btn btn-info btn-sm report-btn">
+					   class="btn btn-info btn-sm report-btn">
 						<i class="las la-file-pdf"></i> <span>PDF Rapor Çıktısı</span>
 					</a>
 
 					<!-- Excel Çıktısı Butonu -->
 					<a href="@Url.Action("ExportToExcelMarket", "Reports", new { searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter })"
-						 class="btn btn-success btn-sm report-btn">
+					   class="btn btn-success btn-sm report-btn">
 						<i class="las la-file-excel"></i> <span>Excel Rapor Çıktısı</span>
 					</a>
 
@@ -127,19 +127,16 @@
 						@foreach (var item in Model)
 						{
 							<tr>
-								<td> <a style="color:blue" href="/Panel/OrdersMarket/Detail/@item.Id"> @item.OrderNumber  </a> </td>
-								<td class="@(item.Store == null ? "text-danger" : "text-primary")">
-									@(item.Store?.Name ?? "Mağaza Yok")
+								<td> <a href="/Panel/OrdersMarket/Detail/@item.Id"> @item.OrderNumber </a> </td>
+								<td class="@(item.StoreName == null ? "text-danger" : "text-primary")">
+									@(item.StoreName ?? "Mağaza Yok")
 								</td>
 								<td>₺ @item.TotalPrice.ToString("N2", new CultureInfo("tr-TR"))</td>
-								<td class="@(item.OperationType?.Name switch {
-        "Sipariş Reddedildi" => "text-danger",
-        "Sipariş Tamamlandı" => "text-primary",
-        "Sipariş Kargoya Verildi" => "text-primary",
-        "Sipariş Hazırlanıyor" => "text-primary",
-        "Beklemede" => "text-warning", "Aktif" => "text-primary",
-        "Stok Ürün Siparişi" => "text-info", _ => "text-secondary" })">
-									@SharedResource.GetString(item.OperationType?.Name switch
+								<td class="@(item.OperationTypeName switch {
+    "Sipariş Reddedildi" => "text-danger",    "Sipariş Tamamlandı" => "text-primary",    "Sipariş Kargoya Verildi" => "text-primary",
+"Sipariş Hazırlanıyor" => "text-primary",    "Beklemede" => "text-warning", "Aktif" => "text-primary",
+"Stok Ürün Siparişi" => "text-info", _ => "text-secondary"})">
+									@SharedResource.GetString(item.OperationTypeName switch
 										{
 											"Sipariş Reddedildi" => "orderrejected",
 											"Sipariş Kargoya Verildi" => "ordershipped",
@@ -152,14 +149,7 @@
 										}, currentCulture.Name)
 								</td>
 								<td>
-									@if (item.Shipped == true)
-									{
-										<span class="text-primary">İşleme Alındı</span>
-									}
-									else
-									{
-										<span class="text-danger">-</span>
-									}
+									@Html.Raw(item.Shipped == true ? "<span class='text-primary'>İşleme Alındı</span>" : "<span class='text-danger'>-</span>")
 								</td>
 								<td> @item.CreatedDate?.ToString("dd.MM.yyyy") </td>
 							</tr>
@@ -175,7 +165,7 @@
 						{
 							<li class="page-item">
 								<a class="page-link"
-									 href="@Url.Action("OrdersMarket", new { page = ViewBag.CurrentPage - 1, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize })">«</a>
+								   href="@Url.Action("OrdersMarket", new { page = ViewBag.CurrentPage - 1, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize })">«</a>
 							</li>
 						}
 
@@ -183,7 +173,7 @@
 						{
 							<li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
 								<a class="page-link @(i == ViewBag.CurrentPage ? "bg-info text-white" : "")"
-									 href="@Url.Action("OrdersMarket", new { page = i, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize })">@i</a>
+								   href="@Url.Action("OrdersMarket", new { page = i, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize })">@i</a>
 							</li>
 						}
 
@@ -191,7 +181,7 @@
 						{
 							<li class="page-item">
 								<a class="page-link"
-									 href="@Url.Action("OrdersMarket", new { page = ViewBag.CurrentPage + 1, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize })">»</a>
+								   href="@Url.Action("OrdersMarket", new { page = ViewBag.CurrentPage + 1, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize })">»</a>
 							</li>
 						}
 
