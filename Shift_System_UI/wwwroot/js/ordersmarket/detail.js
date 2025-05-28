@@ -29,7 +29,6 @@ $(document).ready(function () {
   });
 });
 
-
 function printOrder() {
   window.print();
 }
@@ -267,7 +266,7 @@ function cancelDHLShipment(orderId) {
 
 function cancelDHLBarcode(orderId) {
   Swal.fire({
-    title: "Barkod İptali",
+    title: "Onay",
     text: "Bu gönderiye ait DHL barkodu iptal edilecek. Devam edilsin mi?",
     icon: "warning",
     showCancelButton: true,
@@ -292,3 +291,4 @@ function cancelDHLBarcode(orderId) {
     });
   });
 }
+

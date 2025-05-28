@@ -38,19 +38,15 @@ namespace Shift_System_UI.Areas.Panel.Controllers
           return Forbid();
       }
       ViewBag.Stores = await _UnitOfWork.Repository<Store>().Entities.Include(x => x.AppUser).Include(x => x.City).Include(x => x.District).ToListAsync();
-      var storeStockList = orderMarket.StoreId.HasValue
-          ? await _UnitOfWork.Repository<ProductStockOfStore>().Entities.Where(x => x.StoreId == orderMarket.StoreId).ToListAsync()
-          : new List<ProductStockOfStore>();
-      var productVariantStockList = User.IsInRole("SuperAdmin")
-          ? await _UnitOfWork.Repository<ProductVariant>().Entities.Where(x => orderDetails.Select(d => d.ProductVariantId).Distinct().Contains(x.Id)).ToListAsync()
-          : new List<ProductVariant>();
+      var storeStockList = orderMarket.StoreId.HasValue ? await _UnitOfWork.Repository<ProductStockOfStore>().Entities.Where(x => x.StoreId == orderMarket.StoreId).ToListAsync() : new List<ProductStockOfStore>();
+      var productVariantStockList = User.IsInRole("SuperAdmin") ? await _UnitOfWork.Repository<ProductVariant>().Entities.Where(x => orderDetails.Select(d => d.ProductVariantId).Distinct().Contains(x.Id)).ToListAsync() : new List<ProductVariant>();
       ViewBag.StoreStockList = storeStockList;
       ViewBag.MainStockList = User.IsInRole("SuperAdmin") ? productVariantStockList : null;
       return View(orderDetails);
     }
 
-    [Authorize(Roles = "SuperAdmin")]
     [HttpPost]
+    [Authorize(Roles = "SuperAdmin")]
     public async Task<IActionResult> AssignStoreToOrderMarket([FromBody] AssignStoreModel model)
     {
       var orderMarket = await _UnitOfWork.Repository<OrderMarket>().Entities.FirstOrDefaultAsync(x => x.Id == model.OrderMarketId);
@@ -92,14 +88,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
         order.DHLShipperBranchCode = result.shipperBranchCode;
         await _UnitOfWork.Save(new CancellationToken());
       }
-
-      return Ok(new
-      {
-        success = true,
-        referenceId = result.referenceId,
-        invoiceId = result.orderInvoiceId,
-        branch = result.shipperBranchCode
-      });
+      return Ok(new { success = true, referenceId = result.referenceId, invoiceId = result.orderInvoiceId, branch = result.shipperBranchCode });
     }
 
     [HttpGet]
@@ -165,8 +154,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
         return BadRequest("Referans ID veya gönderi ID eksik.");
 
       var success = await _CargoService.CancelDHLBarcodeAsync(order.DHLReferenceId, order.DHLShipmentId);
-      if (!success)
-        return BadRequest("Barkod iptal edilemedi.");
+      if (!success) return BadRequest("Barkod iptal edilemedi.");
 
       order.DHLBarcoded = false;
       order.DHLZplContentJson = null;

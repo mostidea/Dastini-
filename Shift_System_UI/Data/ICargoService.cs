@@ -14,6 +14,7 @@ namespace Shift_System_UI.Data
     public string jwtExpireDate { get; set; }
     public string refreshTokenExpireDate { get; set; }
   }
+
   public class DHLCreateOrderItem
   {
     public string orderInvoiceId { get; set; }
@@ -21,10 +22,11 @@ namespace Shift_System_UI.Data
     public string shipperBranchCode { get; set; }
     public string referenceId { get; set; }
   }
+
   public class DHLBarcodePiece
   {
     public int pieceNumber { get; set; }
-    public string value { get; set; } // ZPL
+    public string value { get; set; }
     public string barcode { get; set; }
   }
 
@@ -88,19 +90,14 @@ namespace Shift_System_UI.Data
       if (tokenResponse == null || string.IsNullOrEmpty(tokenResponse.jwt))
         return null;
 
-      // ✅ Eksik olan satırlar:
       var url = "https://testapi.mngkargo.com.tr/mngapi/api/standardcmdapi/createOrder";
       var client = _httpClientFactory.CreateClient(); // <-- eksikti
 
-      var order = await _unitOfWork.Repository<OrderMarket>().Entities
-          .Include(x => x.OrderDetailMarkets)
-          .Include(x => x.AppUser)
-          .FirstOrDefaultAsync(x => x.Id == orderId);
+      var order = await _unitOfWork.Repository<OrderMarket>().Entities.Include(x => x.OrderDetailMarkets).Include(x => x.AppUser).FirstOrDefaultAsync(x => x.Id == orderId);
 
       if (order == null)
         return null;
 
-      // 🔄 Dinamik değerler üretelim
       var referenceId = $"ORD-{DateTime.Now:yyyyMMddHHmmss}-{order.Id.ToString().Substring(0, 4)}";
       var barcode = referenceId;
 
@@ -128,18 +125,8 @@ namespace Shift_System_UI.Data
         },
         orderPieceList = new[]
           {
-            new {
-                barcode = "SIPARIS34567_PARCA1",
-                desi = 2,
-                kg = 1,
-                content = "Parça açıklama 1"
-            },
-            new {
-                barcode = "SIPARIS34567_PARCA2",
-                desi = 2,
-                kg = 3,
-                content = "Parça açıklama 2"
-            }
+            new { barcode = "SIPARIS34567_PARCA1", desi = 2, kg = 1, content = "Parça açıklama 1" },
+            new { barcode = "SIPARIS34567_PARCA2", desi = 2, kg = 3, content = "Parça açıklama 2" }
         },
         recipient = new
         {
@@ -192,13 +179,11 @@ namespace Shift_System_UI.Data
         }
       }
 
-      // 🔐 Token al
       var token = await GetAccessTokenAsync();
       var tokenResponse = JsonSerializer.Deserialize<DHLTokenResponse>(token);
       if (tokenResponse == null || string.IsNullOrEmpty(tokenResponse.jwt))
         return null;
 
-      // 🔧 Barkod talep verisi
       var payload = new
       {
         referenceId = order.DHLReferenceId,
@@ -214,17 +199,9 @@ namespace Shift_System_UI.Data
         additionalContent4 = "",
         orderPieceList = new[]
         {
-      new
-      {
-        barcode = $"{order.DHLReferenceId}_PARCA1",
-        desi = 2,
-        kg = 1,
-        content = "Toplu gönderi açıklaması"
-      }
-    }
+      new      {        barcode = $"{order.DHLReferenceId}_PARCA1",        desi = 2,        kg = 1,        content = "Toplu gönderi açıklaması"      }    }
       };
 
-      // 🔌 API isteği
       var client = _httpClientFactory.CreateClient();
       var request = new HttpRequestMessage(HttpMethod.Post, "https://testapi.mngkargo.com.tr/mngapi/api/barcodecmdapi/createbarcode");
       request.Headers.Add("X-IBM-Client-Id", "cdcfded0c17a2ac3a967bc77c7b1aca5");
@@ -241,7 +218,6 @@ namespace Shift_System_UI.Data
 
       var result = JsonSerializer.Deserialize<List<DHLBarcodeResponse>>(json);
 
-      // ✅ Barkod verisini JSON olarak OrderMarket'a kaydet
       order.DHLZplContentJson = json;
       order.DHLBarcoded = true;
       order.DHLShipmentId = result?.FirstOrDefault()?.shipmentId;
