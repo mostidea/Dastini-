@@ -167,37 +167,79 @@ namespace Shift_System_UI.Controllers
 
     [HttpGet]
     [AllowAnonymous]
-    public IActionResult Detail(string id)
+    public async Task<IActionResult> Detail(string id)
     {
-      var product = _DbContext.Products.Where(p => p.Slug == id).Select(p => new ProductDetailViewModel
+      var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+      // Ürünü getir
+      var productEntity = await _DbContext.Products.FirstOrDefaultAsync(p => p.Slug == id);
+      if (productEntity == null)
+        return NotFound();
+
+      // Kampanya indirimi
+      var campaignDiscount = await _DbContext.Campaigns
+          .Where(c => c.SubCategoryId == productEntity.SubCategoryId)
+          .Select(c => c.DiscountRate)
+          .FirstOrDefaultAsync();
+
+      var totalDiscount = (productEntity.Discount ?? 0) + campaignDiscount;
+
+      // ViewModel oluştur
+      var product = new ProductDetailViewModel
       {
-        Id = p.Id,
-        Name = p.Name,
-        Description = p.Description,
-        Images = _DbContext.ProductImages.Where(pi => pi.ProductId == p.Id).Select(pi => pi.ImageUrl).ToList(),
-        Variants = _DbContext.ProductVariants.Where(v => v.Status == true && v.ProductId == p.Id).Select(v => new ProductVariantViewModel
-        {
-          Id = v.Id,
-          Name = v.Name,
-          QRCodeImage = v.QRCodeImage,
-          BarcodeImage = v.BarcodeImage,
-          Code = v.Code,
-          Stock = v.Stock ?? 0,
-          Price = (decimal)v.Price,
-          Size = v.Size,
-          Color = v.Color
-        }).ToList(),
-        Ratings = _DbContext.ProductFeedbacks.Where(f => f.ProductId == p.Id && f.Rating.HasValue).Select(f => f.Rating).ToList(),
-        Feedbacks = _DbContext.ProductFeedbacks.Where(f => f.ProductId == p.Id && f.Rating.HasValue).Select(f => new ProductFeedbackViewModel
-        {
-          FullName = f.Name,
-          Comment = f.Description,
-          Rating = f.Rating.Value,
-          CreatedDate = f.CreatedDate.Value
-        }).ToList(),
-        TotalDiscountRate = (p.Discount ?? 0) + (_DbContext.Campaigns.FirstOrDefault(c => c.SubCategoryId == p.SubCategoryId) != null ? _DbContext.Campaigns.FirstOrDefault(c => c.SubCategoryId == p.SubCategoryId).DiscountRate
-                      : 0)
-      }).FirstOrDefault();
+        Id = productEntity.Id,
+        Name = productEntity.Name,
+        Description = productEntity.Description,
+        Images = await _DbContext.ProductImages
+              .Where(pi => pi.ProductId == productEntity.Id)
+              .Select(pi => pi.ImageUrl)
+              .ToListAsync(),
+
+        Variants = await _DbContext.ProductVariants
+              .Where(v => v.Status == true && v.ProductId == productEntity.Id)
+              .Select(v => new ProductVariantViewModel
+              {
+                Id = v.Id,
+                Name = v.Name,
+                QRCodeImage = v.QRCodeImage,
+                BarcodeImage = v.BarcodeImage,
+                Code = v.Code,
+                Stock = v.Stock ?? 0,
+                Price = (decimal)v.Price,
+                Size = v.Size,
+                Color = v.Color
+              }).ToListAsync(),
+
+        Ratings = await _DbContext.ProductFeedbacks
+              .Where(f => f.ProductId == productEntity.Id && f.Rating.HasValue)
+              .Select(f => f.Rating)
+              .ToListAsync(),
+
+        Feedbacks = await _DbContext.ProductFeedbacks
+              .Where(f => f.ProductId == productEntity.Id && f.Rating.HasValue)
+              .Select(f => new ProductFeedbackViewModel
+              {
+                FullName = f.Name,
+                Comment = f.Description,
+                Rating = f.Rating.Value,
+                CreatedDate = f.CreatedDate.Value
+              }).ToListAsync(),
+
+        TotalDiscountRate = totalDiscount
+      };
+
+      // Favoriler
+      var favouriteVariantIds = new List<Guid>();
+      if (!string.IsNullOrEmpty(userId))
+      {
+        favouriteVariantIds = await _DbContext.Favourites
+            .Where(f => f.UserId == userId)
+            .Select(f => f.ProductVariantId)
+            .ToListAsync();
+      }
+
+      ViewBag.UserFavourites = favouriteVariantIds;
+
       return View(product);
     }
 

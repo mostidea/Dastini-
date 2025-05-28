@@ -125,8 +125,30 @@
 								</button>
 							</div>
 
+							@{
+								var firstVariant = Model.Variants.FirstOrDefault();
+								var isFavourite = (ViewBag.UserFavourites as List<Guid>)?.Contains(firstVariant?.Id ?? Guid.Empty) ?? false;
+							}
+							<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+
+							<style>
+								.favourite-icon {
+									color: #999;
+									transition: color 0.3s ease;
+								}
+
+									.favourite-icon.active {
+										color: #cd78a1;
+									}
+							</style>
+
 							<div class="buy-box">
-								<a href="#" id="btnFavouriteDetail"> <i data-feather="heart"></i> <span>  @SharedResource.GetString("addtofavourites", currentCulture.Name)  </span> </a>
+								<a href="javascript:void(0);" class="btn p-0 wishlist" id="btnFavouriteDetail" data-variantid="@firstVariant?.Id">
+									<i id="favIcon" class="@(isFavourite ? "fas" : "far") fa-heart favourite-icon @(isFavourite ? "active" : "")"></i>
+									<span id="favText">
+										@(isFavourite ? "Favorilerden Kaldır" : "Favorilere Ekle")
+									</span>
+								</a>
 							</div>
 
 							<div class="pickup-box">
@@ -449,105 +471,116 @@
 		</div>
 	</div>
 </section>
-<!-- Product Left Sidebar End -->
 <br />
 <br />
 
 @section Scripts {
 	<script type="text/javascript">
-
 		let selectedVariant = null;
 
 		$(document).ready(function () {
 
-				// 🔹 Sepet sayısını güncelleyen fonksiyon
-				function updateBasketCount() {
-						$.ajax({
-								url: "/Basket/GetBasketItemCount",
-								type: "GET",
-								success: function (response) {
-										if (response.success) {
-												let basketCount = response.count;
-												let basketBadge = $("#basketItemCount");
+			// Sepet sayısını güncelleyen fonksiyon
+			function updateBasketCount() {
+				$.ajax({
+					url: "/Basket/GetBasketItemCount",
+					type: "GET",
+					success: function (response) {
+						if (response.success) {
+							let basketCount = response.count;
+							let basketBadge = $("#basketItemCount");
 
-												if (basketCount > 0) {
-														basketBadge.text(basketCount).show();
-												} else {
-														basketBadge.hide();
-												}
-										}
-								},
-								error: function () {
-										console.error("Sepet sayısını alırken hata oluştu.");
-								}
-						});
+							if (basketCount > 0) {
+								basketBadge.text(basketCount).show();
+							} else {
+								basketBadge.hide();
+							}
+						}
+					},
+					error: function () {
+						console.error("Sepet sayısını alırken hata oluştu.");
+					}
+				});
+			}
+
+			// Varyant seçimi
+			$(".variant-option").on("click", function () {
+				$(".variant-option").removeClass("active");
+				$(this).addClass("active");
+
+				selectedVariant = {
+					id: $(this).data("id")
+				};
+			});
+
+			// Favorilere ekle/kaldır
+			$("#btnFavouriteDetail").on("click", function () {
+				const $btn = $(this);
+				const $icon = $("#favIcon");
+				const $text = $("#favText");
+				const variantId = $btn.data("variantid");
+
+				if (!variantId) {
+					Swal.fire({
+						icon: "warning",
+						text: "Lütfen bir beden ve renk seçiniz!",
+						confirmButtonText: "Tamam"
+					});
+					return;
 				}
 
-				// Varyant seçimlerini yönet
-				$(".variant-option").on("click", function () {
-						$(".variant-option").removeClass("active");
-						$(this).addClass("active");
-
-						// Seçili varyantın bilgilerini al
-						selectedVariant = {
-								id: $(this).data("id"),
-													};
-				});
-
-				// Favorilere ekleme butonuna tıklama olayı (AJAX ile)
-				$("#btnFavouriteDetail").on("click", function () {
-						if (!selectedVariant) {
-								Swal.fire({
-										icon: "warning",
-										text: "Lütfen bir beden ve renk seçiniz!",
-										confirmButtonText: "Tamam"
-								});
-								return;
-						}
-
-						$.ajax({
-								url: "/Products/AddFavourite?ProductVariantId=" + selectedVariant.id,
-								type: "POST",
-								success: function (response) {
-										Swal.fire({
-												icon: response.success ? "success" : "warning",
-												// title: response.success ? "Başarılı!" : "Uyarı!",
-												text: response.message
-										});
-								},
-								error: function () {
-										Swal.fire({
-												icon: "error",
-												title: "Bağlantı Hatası!",
-												text: "Lütfen tekrar deneyin.",
-												confirmButtonText: "Tamam"
-										});
-								}
+				$.ajax({
+					url: "/Products/AddFavourite",
+					type: "POST",
+					data: { ProductVariantId: variantId },
+					success: function (response) {
+						Swal.fire({
+							icon: response.success ? "success" : "warning",
+							text: response.message
 						});
-				});
 
-				// Sepete ekleme butonu (AJAX ile)
-				$("#btnCartAddDetail").on("click", function () {
-						if (!selectedVariant) {
-									 Swal.fire("", "Lütfen bir beden ve renk seçiniz!", "warning");
-								return;
+						if (response.success) {
+							if (response.isFavourite) {
+								$icon.removeClass("far").addClass("fas active");
+								$text.text("Favorilerden Kaldır");
+							} else {
+								$icon.removeClass("fas active").addClass("far");
+								$text.text("Favorilere Ekle");
+							}
 						}
-
-						$.ajax({
-								url: "/Basket/AddToBasket",
-								type: "POST",
-								data: {
-										productVariantId: selectedVariant.id,
-								},
-								success: function (response) {
-											 Swal.fire({			icon: response.success ? 'success' : 'error',			text: response.message		});
-
-										updateBasketCount();
-								}
-
+					},
+					error: function () {
+						Swal.fire({
+							icon: "error",
+							title: "Hata",
+							text: "Bağlantı hatası, tekrar deneyin!"
 						});
+					}
 				});
+			});
+
+			// Sepete ekleme işlemi
+			$("#btnCartAddDetail").on("click", function () {
+				if (!selectedVariant) {
+					Swal.fire("", "Lütfen bir beden ve renk seçiniz!", "warning");
+					return;
+				}
+
+				$.ajax({
+					url: "/Basket/AddToBasket",
+					type: "POST",
+					data: { productVariantId: selectedVariant.id },
+					success: function (response) {
+						Swal.fire({
+							icon: response.success ? "success" : "error",
+							text: response.message
+						});
+
+						updateBasketCount();
+					}
+				});
+			});
+
 		});
-
 	</script>
 }
