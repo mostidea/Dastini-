@@ -52,7 +52,7 @@
 					var totalDiscountRate = productDiscount + campaignDiscount;
 					var discountedPrice = totalDiscountRate > 0 ? Math.Round(price * (1 - (totalDiscountRate / 100m)), 2) : price;
 
-					<div class="col-xxl-4 col-lg-4 col-md-4 col-6 wow fadeInUp">
+					<div class="col-xxl-3 col-lg-3 col-md-3 col-6 wow fadeInUp">
 						<div class="product-box-4">
 							<div class="product-image">
 								<div class="label-flex">
@@ -81,8 +81,24 @@
 
 							<div class="product-detail">
 								<ul class="rating">
-									<li><i data-feather="star" class="fill"></i></li>
-									<li><i data-feather="star"></i></li>
+									@{
+										var avgRatings = ViewBag.ProductAverageRatings as Dictionary<Guid, double>;
+										var avgRating = avgRatings != null && avgRatings.ContainsKey(product.ProductVariant.Product.Id)
+										? Math.Round(avgRatings[product.ProductVariant.Product.Id], 0)
+										: 0;
+
+										for (int i = 1; i <= 5; i++)
+										{
+											if (i <= avgRating)
+											{
+												<li><i data-feather="star" class="fill"></i></li>
+											}
+											else
+											{
+												<li><i data-feather="star"></i></li>
+											}
+										}
+									}
 								</ul>
 
 								<a href="/Products/Detail/@product.ProductVariant.Product.Slug">

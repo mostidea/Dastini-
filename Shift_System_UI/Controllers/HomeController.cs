@@ -35,21 +35,27 @@ namespace Shift_System_UI.Controllers
       ViewBag.UserFavourites = userFavouriteIds;
       var purchasedProductIds = await _DbContext.OrderDetailMarkets.Select(od => od.ProductId).Distinct().ToListAsync();
       var purchasedSubCategoryIds = await _DbContext.Products.Where(p => purchasedProductIds.Contains(p.Id)).Select(p => p.SubCategoryId).Distinct().ToListAsync();
-      var relatedProducts = await _DbContext.Products.Where(p => purchasedSubCategoryIds.Contains(p.SubCategoryId) && !purchasedProductIds.Contains(p.Id)).Include(p => p.ProductImages).Include(p => p.ProductVariants).ToListAsync();
-      var otherProducts = await _DbContext.Products.Where(p => !purchasedProductIds.Contains(p.Id)).Include(p => p.ProductImages).Include(p => p.ProductVariants).ToListAsync();
+
+      var relatedProducts = await _DbContext.Products.Where(p => purchasedSubCategoryIds.Contains(p.SubCategoryId) && !purchasedProductIds.Contains(p.Id)).Include(p => p.ProductImages).Include(p => p.ProductVariants)
+    .Include(p => p.ProductFeedbacks).ToListAsync();
+
+      var otherProducts = await _DbContext.Products.Where(p => !purchasedProductIds.Contains(p.Id)).Include(p => p.ProductImages).Include(p => p.ProductVariants).Include(p => p.ProductFeedbacks).ToListAsync();
+
       var rng = new Random();
       var finalProducts = relatedProducts.OrderBy(x => rng.Next()).Take(6).ToList();
       finalProducts.AddRange(otherProducts.Where(p => !finalProducts.Any(fp => fp.Id == p.Id)).OrderBy(x => rng.Next()).Take(12 - finalProducts.Count));
       if (finalProducts.Count < 12)
       {
-        var allProducts = await _DbContext.Products.Include(p => p.ProductImages).Include(p => p.ProductVariants).ToListAsync();
+        var allProducts = await _DbContext.Products.Include(p => p.ProductImages).Include(p => p.ProductVariants).Include(p => p.ProductFeedbacks).ToListAsync();
         finalProducts.AddRange(allProducts.Where(p => !finalProducts.Any(fp => fp.Id == p.Id)).OrderBy(x => rng.Next()).Take(12 - finalProducts.Count));
       }
       finalProducts = finalProducts.OrderBy(x => rng.Next()).ToList();
       var campaignGroups = await _DbContext.Campaigns.Include(c => c.SubCategory).ThenInclude(sc => sc.Category).GroupBy(c => new { c.Name, c.ImageUrl, c.DiscountRate }).Select(g => new CampaignGroupedViewModel { Id = g.First().Id, Name = g.Key.Name, ImageUrl = g.Key.ImageUrl, DiscountRate = g.Key.DiscountRate, SubCategoryNames = g.Select(x => x.SubCategory.Name).Distinct().ToList() }).ToListAsync();
       var bestSellingData = await _DbContext.OrderDetailMarkets.GroupBy(od => od.ProductId).Select(g => new { ProductId = g.Key, TotalSold = g.Sum(x => x.Quantity) }).OrderByDescending(x => x.TotalSold).Take(10).ToListAsync();
       var bestSellingIds = bestSellingData.Select(x => x.ProductId).ToList();
-      var bestSellingProducts = await _DbContext.Products.Where(p => bestSellingIds.Contains(p.Id)).Include(p => p.ProductImages).Include(p => p.ProductVariants).ToListAsync();
+
+      var bestSellingProducts = await _DbContext.Products.Where(p => bestSellingIds.Contains(p.Id)).Include(p => p.ProductImages).Include(p => p.ProductVariants).Include(p => p.ProductFeedbacks).ToListAsync();
+
       var bestSellingViewModels = bestSellingProducts.Select(p => new BestSellingProductViewModel { Product = p, TotalSold = bestSellingData.First(x => x.ProductId == p.Id).TotalSold }).ToList();
       var brands = await _DbContext.Brands.ToListAsync();
       var campaigns = await _DbContext.Campaigns.ToListAsync();

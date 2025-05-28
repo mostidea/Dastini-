@@ -299,14 +299,14 @@
 												{
 													var showimage = @item2.Product?.ProductImages?.FirstOrDefault(x => x.ProductId == item2.ProductId)?.ImageUrl;
 													<div class="product-order-detail">
-														<a href="/Products/Detail/@item2.Slug" class="order-image">
+														<a href="/Products/Detail/@item2.Product?.Slug" class="order-image">
 															<img src="~/uploads/ProductImages/@showimage" width="45" height="45" class="blur-up lazyload" alt="">
 														</a>
 
 														<div class="order-wrap w-100">
 															<div class="d-flex justify-content-between align-items-start flex-wrap">
 																<div>
-																	<a href="product-left-thumbnail.html">
+																	<a href="/Products/Detail/@item2.Product?.Slug">
 																		<h3> @item2.Product?.Name </h3>
 																	</a>
 
@@ -326,13 +326,26 @@
 																					<div class="d-flex align-items-center">
 																						<h6 class="text-content me-2">Puan :</h6>
 																						<div class="product-rating ms-1">
+																							@{
+																								var feedbacks = item2.Product?.ProductFeedbacks?.Where(f => f.Rating.HasValue).ToList() ?? new();
+																								var ratingCount = feedbacks.Count;
+																								var averageRating = ratingCount > 0 ? feedbacks.Average(f => f.Rating.Value) : 0;
+																								var roundedRating = (int)Math.Round(averageRating);
+																							}
 																							<ul class="rating mb-0">
-																								<li><i data-feather="star" class="fill"></i></li>
-																								<li><i data-feather="star" class="fill"></i></li>
-																								<li><i data-feather="star" class="fill"></i></li>
-																								<li><i data-feather="star" class="fill"></i></li>
-																								<li><i data-feather="star"></i></li>
+																								@for (int i = 1; i <= 5; i++)
+																								{
+																									if (i <= roundedRating)
+																									{
+																										<li><i data-feather="star" class="fill"></i></li>
+																									}
+																									else
+																									{
+																										<li><i data-feather="star"></i></li>
+																									}
+																								}
 																							</ul>
+
 																						</div>
 																					</div>
 																				</div>

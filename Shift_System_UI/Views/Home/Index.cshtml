@@ -97,7 +97,7 @@
 						var firstVariant = product.ProductVariants?.FirstOrDefault();
 						var isFavourite = (ViewBag.UserFavourites as List<Guid>)?.Contains(firstVariant?.Id ?? Guid.Empty) ?? false;
 
-						<div class="col-xxl-3 col-lg-4 col-md-5 col-7 wow fadeInUp">
+						<div class="col-xxl-3 col-lg-3 col-md-3 col-7 wow fadeInUp">
 							<div class="product-box-4">
 								<div class="product-image">
 									<div class="label-flex">
@@ -121,9 +121,24 @@
 								</div>
 
 								<div class="product-detail">
+									@{
+										var feedbacks = product.ProductFeedbacks?.Where(f => f.Rating.HasValue).ToList() ?? new();
+										var ratingCount = feedbacks.Count;
+										var averageRating = ratingCount > 0 ? feedbacks.Average(f => f.Rating.Value) : 0;
+										var roundedRating = (int)Math.Round(averageRating);
+									}
 									<ul class="rating">
-										<li><i data-feather="star" class="fill"></i></li>
-										<li><i data-feather="star"></i></li>
+										@for (int i = 1; i <= 5; i++)
+										{
+											if (i <= roundedRating)
+											{
+												<li><i data-feather="star" class="fill"></i></li>
+											}
+											else
+											{
+												<li><i data-feather="star"></i></li>
+											}
+										}
 									</ul>
 
 									<a href="/Products/Detail/@product.Slug">
@@ -193,7 +208,7 @@
 				var totalDiscountRate = productDiscount + campaignDiscount;
 				var discountedPrice = totalDiscountRate > 0 ? Math.Round(price * (1 - (totalDiscountRate / 100m)), 2) : price;
 
-				<div class="col-xxl-4 col-lg-4 col-md-4 col-6 wow fadeInUp">
+				<div class="col-xxl-3 col-lg-3 col-md-3 col-6 wow fadeInUp">
 					<div class="product-box-4">
 						<div class="product-image">
 							<div class="label-flex">
@@ -228,9 +243,25 @@
 						</div>
 
 						<div class="product-detail">
+
+							@{
+								var feedbacks = product.ProductFeedbacks?.Where(f => f.Rating.HasValue).ToList() ?? new();
+								var ratingCount = feedbacks.Count;
+								var averageRating = ratingCount > 0 ? feedbacks.Average(f => f.Rating.Value) : 0;
+								var roundedRating = (int)Math.Round(averageRating);
+							}
 							<ul class="rating">
-								<li><i data-feather="star" class="fill"></i></li>
-								<li><i data-feather="star"></i></li>
+								@for (int i = 1; i <= 5; i++)
+								{
+									if (i <= roundedRating)
+									{
+										<li><i data-feather="star" class="fill"></i></li>
+									}
+									else
+									{
+										<li><i data-feather="star"></i></li>
+									}
+								}
 							</ul>
 
 							<a href="/Products/Detail/@product.Slug">

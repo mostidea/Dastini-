@@ -77,7 +77,7 @@ namespace Shift_System_UI.Controllers
         var subCats = await _DbContext.SubCategories.Where(sc => cats.Contains(sc.CategoryId)).Select(sc => sc.Id).ToListAsync();
         query = query.Where(p => subCats.Contains(p.SubCategoryId));
       }
-      var products = await query.OrderByDescending(x => x.CreatedDate).Take(50).ToListAsync();
+      var products = await query.Include(p => p.ProductFeedbacks).OrderByDescending(x => x.CreatedDate).Take(50).ToListAsync();
       return View(products);
     }
 
@@ -119,7 +119,7 @@ namespace Shift_System_UI.Controllers
       if (colors?.Any() == true) query = query.Where(p => p.ProductVariants.Any(v => colors.Contains(v.Color)));
       if (brandIds?.Any() == true) query = query.Where(p => brandIds.Contains(p.BrandId));
       if (categoryIds?.Any() == true) query = query.Where(p => categoryIds.Contains(p.SubCategoryId));
-      var filtered = await query.OrderByDescending(p => p.CreatedDate).Skip(skip).Take(take).ToListAsync();
+      var filtered = await query.Include(x => x.ProductFeedbacks).OrderByDescending(p => p.CreatedDate).Skip(skip).Take(take).ToListAsync();
       return PartialView("_ProductListPartial", filtered);
     }
 
@@ -186,6 +186,14 @@ namespace Shift_System_UI.Controllers
           Price = (decimal)v.Price,
           Size = v.Size,
           Color = v.Color
+        }).ToList(),
+        Ratings = _DbContext.ProductFeedbacks.Where(f => f.ProductId == p.Id && f.Rating.HasValue).Select(f => f.Rating).ToList(),
+        Feedbacks = _DbContext.ProductFeedbacks.Where(f => f.ProductId == p.Id && f.Rating.HasValue).Select(f => new ProductFeedbackViewModel
+        {
+          FullName = f.Name,
+          Comment = f.Description,
+          Rating = f.Rating.Value,
+          CreatedDate = f.CreatedDate.Value
         }).ToList()
       }).FirstOrDefault();
       return View(product);
@@ -196,7 +204,9 @@ namespace Shift_System_UI.Controllers
     {
       var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
-      var campaignGroups = await _DbContext.Campaigns.Include(c => c.SubCategory).ThenInclude(sc => sc.Category).GroupBy(c => new { c.Name, c.ImageUrl, c.DiscountRate })
+      var campaignGroups = await _DbContext.Campaigns
+        .Include(c => c.SubCategory).ThenInclude(sc => sc.Category)
+        .GroupBy(c => new { c.Name, c.ImageUrl, c.DiscountRate })
         .Select(g => new CampaignGroupedViewModel
         {
           Id = g.First().Id,
@@ -205,11 +215,35 @@ namespace Shift_System_UI.Controllers
           DiscountRate = g.Key.DiscountRate,
           SubCategoryNames = g.Select(x => x.SubCategory.Name).Distinct().ToList()
         }).ToListAsync();
+
       var campaigns = await _DbContext.Campaigns.ToListAsync();
       ViewBag.Campaigns = campaigns;
-      var userFavouriteIds = await _DbContext.Favourites.Where(f => f.UserId == userId).Select(f => f.ProductVariantId).ToListAsync();
+
+      var userFavouriteIds = await _DbContext.Favourites
+        .Where(f => f.UserId == userId)
+        .Select(f => f.ProductVariantId)
+        .ToListAsync();
       ViewBag.UserFavourites = userFavouriteIds;
-      var favourites = await _DbContext.Favourites.Where(x => x.UserId == userId).Include(x => x.ProductVariant).ThenInclude(pv => pv.Product).ThenInclude(p => p.ProductImages).Include(x => x.ProductVariant).ThenInclude(pv => pv.Product).ThenInclude(p => p.SubCategory).ToListAsync();
+
+      var favourites = await _DbContext.Favourites
+        .Where(x => x.UserId == userId)
+        .Include(x => x.ProductVariant)
+          .ThenInclude(pv => pv.Product)
+            .ThenInclude(p => p.ProductImages)
+        .Include(x => x.ProductVariant)
+          .ThenInclude(pv => pv.Product)
+            .ThenInclude(p => p.SubCategory)
+        .ToListAsync();
+
+      var productIds = favourites.Select(f => f.ProductVariant.Product.Id).Distinct().ToList();
+
+      var ratings = await _DbContext.ProductFeedbacks
+          .Where(f => f.ProductId.HasValue && productIds.Contains(f.ProductId.Value) && f.Rating.HasValue)
+          .GroupBy(f => f.ProductId.Value)
+          .ToDictionaryAsync(g => g.Key, g => g.Average(f => f.Rating.Value));
+
+      ViewBag.ProductAverageRatings = ratings;
+
       return View(favourites);
     }
 

@@ -56,26 +56,29 @@
 									@(Model.Variants.Any() ? Model.Variants.First().Price.ToString("C") : "Fiyat Bilgisi Yok")
 									<del class="text-content">$58.46</del> <span class="offer theme-color">(8% off)</span>
 								</h3>
+								@{
+									var feedbacks = Model.Ratings?.Where(r => r.HasValue).Select(r => r.Value).ToList() ?? new List<int>();
+									var ratingCount = feedbacks.Count;
+									var averageRating = ratingCount > 0 ? feedbacks.Average() : 0;
+									var roundedRating = (int)Math.Round(averageRating);
+								}
 								<div class="product-rating custom-rate">
 									<ul class="rating">
-										<li>
-											<i data-feather="star" class="fill"></i>
-										</li>
-										<li>
-											<i data-feather="star" class="fill"></i>
-										</li>
-										<li>
-											<i data-feather="star" class="fill"></i>
-										</li>
-										<li>
-											<i data-feather="star" class="fill"></i>
-										</li>
-										<li>
-											<i data-feather="star"></i>
-										</li>
+										@for (int i = 1; i <= 5; i++)
+										{
+											if (i <= roundedRating)
+											{
+												<li><i data-feather="star" class="fill"></i></li>
+											}
+											else
+											{
+												<li><i data-feather="star"></i></li>
+											}
+										}
 									</ul>
-									<span class="review">23 Customer Review</span>
+									<span class="review">(@ratingCount Değerlendirme)</span>
 								</div>
+
 							</div>
 
 							<div class="product-contain">
@@ -94,9 +97,9 @@
 									{
 										<li>
 											<a href="javascript:void(0)" class="variant-option"
-											   data-id="@variant.Id" data-size="@variant.Size"
-											   data-color="@variant.Color" data-code="@variant.Code"
-											   data-stock="@variant.Stock" data-price="@variant.Price">
+												 data-id="@variant.Id" data-size="@variant.Size"
+												 data-color="@variant.Color" data-code="@variant.Code"
+												 data-stock="@variant.Stock" data-price="@variant.Price">
 												@variant.Color / @variant.Size
 											</a>
 										</li>
@@ -114,10 +117,6 @@
 
 							<div class="buy-box">
 								<a href="#" id="btnFavouriteDetail"> <i data-feather="heart"></i> <span>  @SharedResource.GetString("addtofavourites", currentCulture.Name)  </span> </a>
-								<a href="#">
-									<i data-feather="shuffle"></i>
-									<span> Karşılaştırma </span>
-								</a>
 							</div>
 
 							<div class="pickup-box">
@@ -151,31 +150,31 @@
 									<li>
 										<a href="javascript:void(0)">
 											<img src="https://themes.pixelstrap.com/fastkart/assets/images/product/payment/1.svg"
-												 class="blur-up lazyload" alt="">
+													 class="blur-up lazyload" alt="">
 										</a>
 									</li>
 									<li>
 										<a href="javascript:void(0)">
 											<img src="https://themes.pixelstrap.com/fastkart/assets/images/product/payment/2.svg"
-												 class="blur-up lazyload" alt="">
+													 class="blur-up lazyload" alt="">
 										</a>
 									</li>
 									<li>
 										<a href="javascript:void(0)">
 											<img src="https://themes.pixelstrap.com/fastkart/assets/images/product/payment/3.svg"
-												 class="blur-up lazyload" alt="">
+													 class="blur-up lazyload" alt="">
 										</a>
 									</li>
 									<li>
 										<a href="javascript:void(0)">
 											<img src="https://themes.pixelstrap.com/fastkart/assets/images/product/payment/4.svg"
-												 class="blur-up lazyload" alt="">
+													 class="blur-up lazyload" alt="">
 										</a>
 									</li>
 									<li>
 										<a href="javascript:void(0)">
 											<img src="https://themes.pixelstrap.com/fastkart/assets/images/product/payment/5.svg"
-												 class="blur-up lazyload" alt="">
+													 class="blur-up lazyload" alt="">
 										</a>
 									</li>
 								</ul>
@@ -187,36 +186,33 @@
 						<div class="product-section-box">
 							<ul class="nav nav-tabs custom-nav" id="myTab" role="tablist">
 								<li class="nav-item" role="presentation">
-									<button class="nav-link active" id="description-tab" data-bs-toggle="tab"
-											data-bs-target="#description" type="button" role="tab">
+									<button class="nav-link active" id="description-tab" data-bs-toggle="tab" data-bs-target="#description" type="button" role="tab">
 										Açıklama
 									</button>
 								</li>
 
 								<li class="nav-item" role="presentation">
-									<button class="nav-link" id="info-tab" data-bs-toggle="tab"
-											data-bs-target="#info" type="button" role="tab">
+									<button class="nav-link" id="info-tab" data-bs-toggle="tab" data-bs-target="#info" type="button" role="tab">
 										Additional info
 									</button>
 								</li>
 
 								<li class="nav-item" role="presentation">
-									<button class="nav-link" id="care-tab" data-bs-toggle="tab"
-											data-bs-target="#care" type="button" role="tab">
+									<button class="nav-link" id="care-tab" data-bs-toggle="tab" data-bs-target="#care" type="button" role="tab">
 										Care
 										Instructions
 									</button>
 								</li>
 
 								<li class="nav-item" role="presentation">
-									<button class="nav-link" id="review-tab" data-bs-toggle="tab"
-											data-bs-target="#review" type="button" role="tab">
+									<button class="nav-link" id="review-tab" data-bs-toggle="tab" data-bs-target="#review" type="button" role="tab">
 										Yorumlar
 									</button>
 								</li>
 							</ul>
 
 							<div class="tab-content custom-tab" id="myTabContent">
+
 								<div class="tab-pane fade show active" id="description" role="tabpanel">
 									<div class="product-description">
 
@@ -231,8 +227,7 @@
 										</div>
 
 										<div class="banner-contain nav-desh">
-											<img src="../assets/images/vegetable/banner/14.jpg"
-												 class="bg-img blur-up lazyload" alt="">
+											<img src="../assets/images/vegetable/banner/14.jpg" class="bg-img blur-up lazyload" alt="">
 											<div class="banner-details p-center banner-b-space w-100 text-center">
 												<div>
 													<h6 class="ls-expanded theme-color mb-sm-3 mb-1">SUMMER</h6>
@@ -248,7 +243,6 @@
 											</div>
 											<p>
 												Jelly beans shortbread chupa chups carrot cake jelly-o halvah apple
-
 											</p>
 
 										</div>
@@ -277,90 +271,51 @@
 									</div>
 								</div>
 
+								@{
+									var ratings = Model.Feedbacks.Select(f => f.Rating).ToList();
+									var totalCount = ratings.Count;
+									var avgRating = totalCount > 0 ? ratings.Average() : 0;
+									var rounded = (int)Math.Round(avgRating);
+
+									var ratingGroups = ratings
+									.GroupBy(r => r)
+									.ToDictionary(g => g.Key, g => g.Count());
+
+									int GetRatingCount(int star) => ratingGroups.ContainsKey(star) ? ratingGroups[star] : 0;
+									int GetRatingPercent(int star) => totalCount > 0 ? (int)(GetRatingCount(star) * 100.0 / totalCount) : 0;
+								}
+
 								<div class="tab-pane fade" id="review" role="tabpanel">
 									<div class="review-box">
 										<div class="row">
 											<div class="col-xl-5">
 												<div class="product-rating-box">
-													<div class="row">
-														<div class="col-xl-12">
-															<div class="product-main-rating">
-																<h2> 3.40 <i data-feather="star"></i> </h2>
-																<h5>5 Overall Rating</h5>
-															</div>
-														</div>
+													<div class="product-main-rating">
+														<h2>@avgRating.ToString("0.0") <i data-feather="star"></i></h2>
+														<h5>@totalCount Overall Rating</h5>
+													</div>
+													<ul class="product-rating-list">
+														@for (int i = 5; i >= 1; i--)
+														{
+															<li>
+																<div class="rating-product">
+																	<h5>@i<i data-feather="star"></i></h5>
+																	<div class="progress">
+																		<div class="progress-bar" style="width: @GetRatingPercent(i)%;">
+																		</div>
+																	</div>
+																	<h5 class="total">@GetRatingCount(i)</h5>
+																</div>
+															</li>
+														}
+													</ul>
 
-														<div class="col-xl-12">
-															<ul class="product-rating-list">
-																<li>
-																	<div class="rating-product">
-																		<h5>5<i data-feather="star"></i></h5>
-																		<div class="progress">
-																			<div class="progress-bar"
-																				 style="width: 40%;">
-																			</div>
-																		</div>
-																		<h5 class="total">2</h5>
-																	</div>
-																</li>
-																<li>
-																	<div class="rating-product">
-																		<h5>4<i data-feather="star"></i></h5>
-																		<div class="progress">
-																			<div class="progress-bar"
-																				 style="width: 20%;">
-																			</div>
-																		</div>
-																		<h5 class="total">1</h5>
-																	</div>
-																</li>
-																<li>
-																	<div class="rating-product">
-																		<h5>3<i data-feather="star"></i></h5>
-																		<div class="progress">
-																			<div class="progress-bar"
-																				 style="width: 0%;">
-																			</div>
-																		</div>
-																		<h5 class="total">0</h5>
-																	</div>
-																</li>
-																<li>
-																	<div class="rating-product">
-																		<h5>2<i data-feather="star"></i></h5>
-																		<div class="progress">
-																			<div class="progress-bar"
-																				 style="width: 20%;">
-																			</div>
-																		</div>
-																		<h5 class="total">1</h5>
-																	</div>
-																</li>
-																<li>
-																	<div class="rating-product">
-																		<h5>1<i data-feather="star"></i></h5>
-																		<div class="progress">
-																			<div class="progress-bar"
-																				 style="width: 20%;">
-																			</div>
-																		</div>
-																		<h5 class="total">1</h5>
-																	</div>
-																</li>
-
-															</ul>
-
-															<div class="review-title-2">
-																<h4 class="fw-bold">Review this product</h4>
-																<p>Let other customers know what you think</p>
-																<button class="btn" type="button"
-																		data-bs-toggle="modal"
-																		data-bs-target="#writereview">
-																	Write a
-																	review
-																</button>
-															</div>
-														</div>
+													<div class="review-title-2">
+														<h4 class="fw-bold">Review this product</h4>
+														<p>Let other customers know what you think</p>
+														<button class="btn" type="button" data-bs-toggle="modal" data-bs-target="#writereview">
+															Write a review
+														</button>
 													</div>
 												</div>
 											</div>
@@ -368,63 +323,44 @@
 											<div class="col-xl-7">
 												<div class="review-people">
 													<ul class="review-list">
-
-														<li>
-															<div class="people-box">
-																<div>
+														@foreach (var feedback in Model.Feedbacks)
+														{
+															<li>
+																<div class="people-box">
 																	<div class="people-image people-text">
-																		<img alt="user" class="img-fluid "
-																			 src="~/fastkarttheme/assets/images/review/1.jpg">
+																		<img alt="user" class="img-fluid" src="~/fastkarttheme/assets/images/review/1.jpg">
 																	</div>
-																</div>
-																<div class="people-comment">
-																	<div class="people-name">
-																		<a href="javascript:void(0)"
-																		   class="name">Jack Doe</a>
-																		<div class="date-time">
-																			<h6 class="text-content">
-																				yorum tarihi
-																			</h6>
-																			<div class="product-rating">
-																				<ul class="rating">
-																					<li>
-																						<i data-feather="star"
-																						   class="fill"></i>
-																					</li>
-																					<li>
-																						<i data-feather="star"
-																						   class="fill"></i>
-																					</li>
-																					<li>
-																						<i data-feather="star"
-																						   class="fill"></i>
-																					</li>
-																					<li>
-																						<i data-feather="star"
-																						   class="fill"></i>
-																					</li>
-																					<li>
-																						<i data-feather="star"></i>
-																					</li>
-																				</ul>
+																	<div class="people-comment">
+																		<div class="people-name">
+																			<a href="javascript:void(0)" class="name">@feedback.FullName</a>
+																			<div class="date-time">
+																				<h6 class="text-content">@feedback.CreatedDate.ToString("dd.MM.yyyy")</h6>
+																				<div class="product-rating">
+																					<ul class="rating">
+																						@for (int i = 1; i <= 5; i++)
+																						{
+																							<li>
+																								<i data-feather="star" class="@(i <= feedback.Rating ? "fill" : "")"></i>
+																							</li>
+																						}
+																					</ul>
+																				</div>
 																			</div>
 																		</div>
-																	</div>
-																	<div class="reply">
-																		<p>
-																			Avoid sdgfhgdhg
-																		</p>
+																		<div class="reply">
+																			<p>@feedback.Comment</p>
+																		</div>
 																	</div>
 																</div>
-															</div>
-														</li>
-
+															</li>
+														}
 													</ul>
 												</div>
 											</div>
 										</div>
 									</div>
 								</div>
+
 							</div>
 						</div>
 					</div>
