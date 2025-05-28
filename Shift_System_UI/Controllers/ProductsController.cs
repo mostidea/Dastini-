@@ -194,7 +194,9 @@ namespace Shift_System_UI.Controllers
           Comment = f.Description,
           Rating = f.Rating.Value,
           CreatedDate = f.CreatedDate.Value
-        }).ToList()
+        }).ToList(),
+        TotalDiscountRate = (p.Discount ?? 0) + (_DbContext.Campaigns.FirstOrDefault(c => c.SubCategoryId == p.SubCategoryId) != null ? _DbContext.Campaigns.FirstOrDefault(c => c.SubCategoryId == p.SubCategoryId).DiscountRate
+                      : 0)
       }).FirstOrDefault();
       return View(product);
     }

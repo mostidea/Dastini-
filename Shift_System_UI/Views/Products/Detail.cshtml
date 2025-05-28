@@ -49,12 +49,22 @@
 
 					<div class="col-xl-6 wow fadeInUp" data-wow-delay="0.1s">
 						<div class="right-box-contain">
-							<h6 class="offer-top">30% Off</h6>
+							<h6 class="offer-top">
+								@(Model.TotalDiscountRate > 0 ? $"{Model.TotalDiscountRate}% İndirim" : "")
+							</h6>
 							<h3 class="name"> @Model.Name </h3>
 							<div class="price-rating">
+								@{
+									var basePrice = Model.Variants.FirstOrDefault()?.Price ?? 0;
+									var discountedPrice = Model.TotalDiscountRate > 0 ? Math.Round(basePrice * (1 - (Model.TotalDiscountRate / 100m)), 2) : basePrice;
+								}
 								<h3 class="theme-color price">
-									@(Model.Variants.Any() ? Model.Variants.First().Price.ToString("C") : "Fiyat Bilgisi Yok")
-									<del class="text-content">$58.46</del> <span class="offer theme-color">(8% off)</span>
+									@discountedPrice.ToString("C")
+									@if (Model.TotalDiscountRate > 0)
+									{
+										<del class="text-content">@basePrice.ToString("C")</del>
+										<span class="offer theme-color">(%@Model.TotalDiscountRate indirim)</span>
+									}
 								</h3>
 								@{
 									var feedbacks = Model.Ratings?.Where(r => r.HasValue).Select(r => r.Value).ToList() ?? new List<int>();

@@ -9,6 +9,8 @@
     public List<ProductVariantViewModel> Variants { get; set; }
     public List<int?> Ratings { get; set; } = new(); // mevcut
     public List<ProductFeedbackViewModel> Feedbacks { get; set; } = new(); // yeni ekle
+    public decimal TotalDiscountRate { get; set; }
+
   }
 
   public class ProductFeedbackViewModel
