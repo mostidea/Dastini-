@@ -17,7 +17,6 @@
 				<table class="table dataTable" id="datatable_2">
 					<thead>
 						<tr>
-							@* <th>Görsel</th> *@
 							<th> @SharedResource.GetString("user", currentCulture.Name)   </th>
 							<th> @SharedResource.GetString("fullname", currentCulture.Name)   </th>
 							<th>@SharedResource.GetString("email", currentCulture.Name) </th>
@@ -25,9 +24,6 @@
 							<th>Roller</th>
 							<th>@SharedResource.GetString("change", currentCulture.Name) </th>
 							<th>@SharedResource.GetString("status", currentCulture.Name) </th>
-							@* <th>Siparİşler</th>
-						<th>Ödemeler</th> 
-						<th>Hareketler</th> *@
 							<th>Yasak</th>
 							<th>   </th>
 						</tr>
@@ -37,10 +33,6 @@
 						{
 							var user = Model.Users.FirstOrDefault(u => u.UserName == userRole.Username);
 							<tr>
-								@* 	<td class="align-middle text-center">
-                        <input type="checkbox" class="form-check-input" style="font-size:x-large" />
-                        </td> *@
-								@* <td>  <img src="@user.Picture" width="35" height="35" />  </td> *@
 								<td>@userRole.Username</td>
 								<td>@userRole.FullName</td>
 								<td>@userRole.Email</td>
@@ -65,14 +57,6 @@
 								<td class="text-@(user.EmailConfirmed ? "primary" : "danger")">
 									@(user.EmailConfirmed ? "Aktif" : "Pasif")
 								</td>
-								@* 	<td> <a class="btn btn-info btn-sm">
-									<i class="las la-box-open"></i>
-								</a> </td> <td> <a class="btn btn-info btn-sm">
-									<i class="las la-money-bill-wave"></i>
-								</a> </td> <td>  <a href="#" type="button" class="btn btn-sm btn-info">
-									<i class="las la-walking"></i> </a>  </td> *@
-								@*   <td>  <button type="button" class="btn btn-info" data-bs-toggle="modal" data-bs-target="#userEditRolesModal" onclick="loadUserEditRolesModal('@user?.Id')">
-                        <i class="las la-user-shield"></i>  </button> </td> *@
 								@if (user.LockoutEnd.HasValue && user.LockoutEnd.Value > DateTime.UtcNow)
 								{
 									<td>
@@ -92,13 +76,6 @@
 										</a>
 										<div class="dropdown-menu dropdown-menu-end" aria-labelledby="userActionsDropdown">
 											<a class="dropdown-item" href="/Panel/Admin/GetUserInfoByUserId/@user.Id" target="_blank"> <i class="las la-user"></i> Hesap Bilgileri  </a>
-											<a class="dropdown-item" href="/Panel/Admin/GetUserInfoByUserId/@user.Id" target="_blank"> <i class="las la-save"></i> İşlem Kayıtları </a>
-											<a class="dropdown-item" href="/Panel/Admin/GetUserInfoByUserId/@user.Id" target="_blank"> <i class="las la-ring"></i> Bildirimler </a>
-											<a class="dropdown-item" href="/Panel/Admin/GetUserInfoByUserId/@user.Id" target="_blank"> <i class="las la-wallet"></i> Cüzdan </a>
-											<a class="dropdown-item" href="/Panel/Admin/GetUserInfoByUserId/@user.Id" target="_blank"> <i class="las la-newspaper"></i> Kuponlar </a>
-											<a class="dropdown-item" href="/Panel/Admin/GetUserInfoByUserId/@user.Id" target="_blank"> <i class="las la-box"></i> Mağaza Siparişler </a>
-											<a class="dropdown-item" href="/Panel/Admin/GetUserInfoByUserId/@user.Id" target="_blank"> <i class="las la-boxes"></i> Stok Siparişler </a>
-											<a class="dropdown-item" href="/Panel/Admin/GetUserInfoByUserId/@user.Id" target="_blank"> <i class="las la-map"></i> Adresler </a>
 										</div>
 									</div>
 								</td>
