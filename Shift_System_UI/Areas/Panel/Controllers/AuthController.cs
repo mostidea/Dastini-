@@ -17,7 +17,7 @@ using Shift_System.Shared.Helpers;
 
 namespace Shift_System_UI.Areas.Panel.Controllers
 {
-  [Area("Panel")] // Bu satır çok önemli!
+  [Area("Panel")]
   public class AuthController : Controller
   {
     private readonly SignInManager<AppUser> _signInManager;

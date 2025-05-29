@@ -5,7 +5,7 @@ using Shift_System.Persistence.Contexts;
 
 namespace Shift_System_UI.Areas.Panel.Controllers
 {
-  [Area("Panel")] // Bu satır çok önemli!
+  [Area("Panel")]
   [Authorize(Roles = "SuperAdmin")]
   public class ModulesController : Controller
   {

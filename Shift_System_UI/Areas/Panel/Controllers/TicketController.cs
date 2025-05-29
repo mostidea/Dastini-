@@ -39,8 +39,14 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       {
         query = query.Where(x => x.UserId == _UserId);
       }
-      query = query.Include(x => x.AppUser).Include(x => x.OperationType).Include(x => x.TicketAnswers);
-      var _result = await query.OrderByDescending(x => x.CreatedDate).ToListAsync();
+      var _result = await query.OrderByDescending(x => x.CreatedDate).Select(x => new TicketListDto
+      {
+        Id = x.Id,
+        TicketNumber = x.TicketNumber,
+        Subject = x.Subject,
+        CreatedDate = x.CreatedDate.Value,
+        UserApproved = x.UserApproved
+      }).ToListAsync();
       return View(_result);
     }
 
@@ -58,8 +64,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     {
       string _UserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
       bool isSuperAdmin = User.IsInRole("SuperAdmin");
-      var ticket = await _DbContext.Tickets.Include(t => t.AppUser).Include(t => t.OperationType).Include(t => t.TicketAnswers)
-              .ThenInclude(a => a.User).FirstOrDefaultAsync(t => t.Id == id);
+      var ticket = await _DbContext.Tickets.Include(t => t.AppUser).Include(t => t.OperationType).Include(t => t.TicketAnswers).ThenInclude(a => a.User).FirstOrDefaultAsync(t => t.Id == id);
       if (!isSuperAdmin && ticket.UserId != _UserId)
       {
         return View();
@@ -73,8 +78,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     {
       string _UserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
       bool isSuperAdmin = User.IsInRole("SuperAdmin");
-      var ticket = await _DbContext.Tickets
-.Include(t => t.TicketAnswers).FirstOrDefaultAsync(t => t.Id == answerDto.TicketId);
+      var ticket = await _DbContext.Tickets.Include(t => t.TicketAnswers).FirstOrDefaultAsync(t => t.Id == answerDto.TicketId);
       var newAnswer = new TicketAnswer
       {
         TicketId = answerDto.TicketId,
@@ -83,9 +87,8 @@ namespace Shift_System_UI.Areas.Panel.Controllers
         CreatedDate = DateTime.Now
       };
       await _DbContext.TicketAnswers.AddAsync(newAnswer);
-      string notificationUserId = isSuperAdmin ? ticket.UserId : await _DbContext.Users
-.Where(u => _DbContext.UserRoles.Any(ur => ur.UserId == u.Id && ur.RoleId == _DbContext.Roles.FirstOrDefault(r => r.Name == "SuperAdmin").Id))
-.Select(u => u.Id).FirstOrDefaultAsync(); // 🔥 Eğer SuperAdmin ise ticket sahibine, değilse SuperAdmin'e gönder
+      string notificationUserId = isSuperAdmin ? ticket.UserId : await _DbContext.Users.Where(u => _DbContext.UserRoles.Any(ur => ur.UserId == u.Id && ur.RoleId == _DbContext.Roles.FirstOrDefault(r => r.Name == "SuperAdmin").Id))
+.Select(u => u.Id).FirstOrDefaultAsync();
       var _MessageCompare = ticket.TicketNumber + " numaralı ticket yanıtlandı.";
       var _notifiDto = new Notification
       {
@@ -121,7 +124,24 @@ namespace Shift_System_UI.Areas.Panel.Controllers
 
     [HttpGet]
     [Authorize(Roles = "SuperAdmin")]
-    public async Task<IActionResult> Market() => View(await _DbContext.TicketMarkets.Include(x => x.Subject).Include(x => x.User).OrderByDescending(x => x.CreatedDate).ToListAsync());
+    public async Task<IActionResult> Market()
+    {
+      var tickets = await _DbContext.TicketMarkets.Include(x => x.Subject).Include(x => x.User).OrderByDescending(x => x.CreatedDate).Select(x => new TicketMarketListDto
+      {
+        Id = x.Id,
+        Slug = x.Slug,
+        SubjectName = x.Subject.Name,
+        UserName = x.User.UserName,
+        NameSurname = x.NameSurname,
+        EMail = x.EMail,
+        Phone = x.Phone,
+        CreatedDate = x.CreatedDate,
+        Status = x.Status.Value,
+        Message = x.Message,
+        Description = x.Description
+      }).ToListAsync();
+      return View(tickets);
+    }
 
     [HttpPost]
     [Authorize(Roles = "SuperAdmin")]

@@ -9,48 +9,40 @@ using Shift_System.Shared.Helpers;
 
 namespace Shift_System.Application.Features.Products.Queries
 {
-    public record GetAllProductsQuery : IRequest<Result<List<GetAllProductsDto>>>;
+  public record GetAllProductsQuery : IRequest<Result<List<GetAllProductsDto>>>;
 
-    internal class GetAllProductsQueryHandler : IRequestHandler<GetAllProductsQuery, Result<List<GetAllProductsDto>>>
+  internal class GetAllProductsQueryHandler : IRequestHandler<GetAllProductsQuery, Result<List<GetAllProductsDto>>>
+  {
+    private readonly IUnitOfWork _unitOfWork;
+    private readonly IMapper _mapper;
+    private readonly string _baseUrl;
+
+    public GetAllProductsQueryHandler(IUnitOfWork unitOfWork, IMapper mapper, IConfiguration configuration)
     {
-        private readonly IUnitOfWork _unitOfWork;
-        private readonly IMapper _mapper;
-        private readonly string _baseUrl;
-
-        public GetAllProductsQueryHandler(IUnitOfWork unitOfWork, IMapper mapper, IConfiguration configuration)
-        {
-            _unitOfWork = unitOfWork;
-            _mapper = mapper;
-            _baseUrl = configuration["BaseUIUrl"];
-        }
-
-        public async Task<Result<List<GetAllProductsDto>>> Handle(GetAllProductsQuery query, CancellationToken cancellationToken)
-        {
-            var productsQuery = _unitOfWork.Repository<Product>().Entities
-                                               .Include(p => p.ProductImages).AsQueryable();
-            var products = await productsQuery
-    .ProjectTo<GetAllProductsDto>(_mapper.ConfigurationProvider)
-    .ToListAsync(cancellationToken);
-
-            if (products == null || !products.Any())
-            {
-                return await Result<List<GetAllProductsDto>>.FailureAsync(Messages.Data_Not_Found_TR);
-            }
-
-            foreach (var product in products)
-            {
-                product.ProductImages = product.ProductImages
-                    .Select(image => new ProductImageDto
-                    {
-                        ShowCase = image.ShowCase,
-                        Id = image.Id,
-                        ImageUrl = $"{_baseUrl}{image.ImageUrl}"
-                    })
-                    .ToList();
-            }
-
-            return await Result<List<GetAllProductsDto>>.SuccessAsync(products, Messages.Data_Listed);
-        }
-
+      _unitOfWork = unitOfWork;
+      _mapper = mapper;
+      _baseUrl = configuration["BaseUIUrl"];
     }
+
+    public async Task<Result<List<GetAllProductsDto>>> Handle(GetAllProductsQuery query, CancellationToken cancellationToken)
+    {
+      var productsQuery = _unitOfWork.Repository<Product>().Entities.Include(p => p.ProductImages).AsQueryable();
+      var products = await productsQuery.ProjectTo<GetAllProductsDto>(_mapper.ConfigurationProvider).ToListAsync(cancellationToken);
+      if (products == null || !products.Any())
+      {
+        return await Result<List<GetAllProductsDto>>.FailureAsync(Messages.Data_Not_Found_TR);
+      }
+      foreach (var product in products)
+      {
+        product.ProductImages = product.ProductImages.Select(image => new ProductImageDto
+        {
+          ShowCase = image.ShowCase,
+          Id = image.Id,
+          ImageUrl = $"{_baseUrl}{image.ImageUrl}"
+        }).ToList();
+      }
+      return await Result<List<GetAllProductsDto>>.SuccessAsync(products, Messages.Data_Listed);
+    }
+
+  }
 }

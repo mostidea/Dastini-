@@ -1,4 +1,5 @@
-﻿@model IEnumerable<Ticket>
+﻿@using static Shift_System_UI.Areas.Panel.Controllers.TicketController
+@model IEnumerable<TicketListDto>
 
 @{
 	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
@@ -52,7 +53,7 @@
 										<a href="/Panel/Ticket/Details?id=@ticket.Id"> @ticket.TicketNumber </a>
 									</td>
 									<td>@ticket.Subject</td>
-									<td>@ticket.CreatedDate </td>
+									<td>@ticket.CreatedDate.ToString("dd.MM.yyyy HH:mm")</td>
 									<td>
 										@if (ticket.UserApproved == true)
 										{
@@ -63,7 +64,6 @@
 											<div class="text-warning">@SharedResource.GetString("open", currentCulture.Name)</div>
 										}
 									</td>
-
 								</tr>
 							}
 						</tbody>

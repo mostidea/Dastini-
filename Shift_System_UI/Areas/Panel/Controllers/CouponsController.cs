@@ -7,7 +7,7 @@ using Shift_System.Domain.Entities.Tables;
 
 namespace Shift_System_UI.Areas.Panel.Controllers
 {
-  [Area("Panel")] // Bu satır çok önemli!
+  [Area("Panel")]
   [Authorize(Roles = "SuperAdmin,CouponAdmin")]
   public class CouponsController : Controller
   {

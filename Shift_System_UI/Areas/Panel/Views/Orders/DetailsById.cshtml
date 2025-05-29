@@ -1,4 +1,6 @@
-﻿@model IEnumerable<OrderDetail>
+﻿@using Shift_System.Application.Interfaces
+@* @model IEnumerable<OrderDetail> *@
+@model OrderDetailViewModel
 
 @{
 	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
@@ -23,7 +25,7 @@
 <div class="card shadow-lg rounded-4">
 	<div class="card-header d-flex justify-content-between align-items-center">
 		<h5 class="card-title mb-0">
-			<i style="font-size:large" class="las la-boxes"></i>  Stok Sipariş Detayları - [@Model.Select(x => x.Order.OrderNumber).FirstOrDefault()]
+			<i style="font-size:large" class="las la-boxes"></i>  Stok Sipariş Detayları - [@Model.Header.OrderNumber]
 		</h5>
 	</div>
 	<div class="card-body">
@@ -37,18 +39,19 @@
 				<div class="d-flex justify-content-start">
 					@if (isSuperAdmin)
 					{
-						if (Model.Select(x => x.Order?.OperationTypeId == Guid.Parse(StaticValueHelpers.OrderWaitingOperationTypeId)).FirstOrDefault())
+						if (Model.Header.OperationTypeId == Guid.Parse(StaticValueHelpers.OrderWaitingOperationTypeId))
 						{
-							<button onclick="confirmOrder(this)" data-url="/Panel/Orders/ConfirmOrder/@Model.Select(x => x.OrderId).FirstOrDefault()" class="btn btn-sm btn-info me-2">
+							<button onclick="confirmOrder(this)" data-url="/Panel/Orders/ConfirmOrder/@Model.Header.OrderId" class="btn btn-sm btn-info me-2">
 								<i class="las la-check"></i> Siparişi Tamamla
 							</button>
-							<button onclick="rejectOrder(this)" data-url="/Panel/Orders/RejectOrder/@Model.Select(x => x.OrderId).FirstOrDefault()" class="btn btn-sm btn-danger me-2">
+							<button onclick="rejectOrder(this)" data-url="/Panel/Orders/RejectOrder/@Model.Header.OrderId" class="btn btn-sm btn-danger me-2">
 								<i class="las la-times"></i> Reddet
 							</button>
 						}
-						if (Model.Select(x => x.Order?.IsPaid != true).FirstOrDefault())
+
+						if (!Model.Header.IsPaid.GetValueOrDefault())
 						{
-							<button onclick="confirmPay(this)" data-url="/Panel/Orders/ConfirmOrderPaid/@Model.Select(x => x.OrderId).FirstOrDefault()" class="btn btn-sm btn-primary me-2">
+							<button onclick="confirmPay(this)" data-url="/Panel/Orders/ConfirmOrderPaid/@Model.Header.OrderId" class="btn btn-sm btn-primary me-2">
 								<i class="las la-money-bill-wave"></i> Ödeme Kaydı Tamamla
 							</button>
 						}
@@ -67,12 +70,12 @@
 						<h5 class="mb-3 text-dark">
 							<i class="las la-file-invoice"></i> Mağaza Bilgileri
 						</h5>
-						<p><b>Mağaza Adı:</b> @Model.Select(x => x.Order?.Store?.Name).FirstOrDefault()</p>
-						<p><b>Ad Soyad:</b> @Model.Select(x => x.Order?.Store?.AppUser.FullName).FirstOrDefault()</p>
-						<p><b>Adres:</b> @Model.Select(x => x.Order?.Store?.Address).FirstOrDefault() @Model.Select(x => x.Order?.Store?.District?.Name).FirstOrDefault(), @Model.Select(x => x.Order?.Store?.City?.Name).FirstOrDefault()</p>
-						<p><b>Mahalle:</b> @Model.Select(x => x.Order?.Store?.Neighbourhood?.Name).FirstOrDefault()</p>
-						<p><b>@SharedResource.GetString("taxnumber", currentCulture.Name):</b> @Model.Select(x => x.Order?.Store?.TaxNumber).FirstOrDefault()</p>
-						<p><b>@SharedResource.GetString("taxoffice", currentCulture.Name):</b> @Model.Select(x => x.Order?.Store?.TaxOffice).FirstOrDefault()</p>
+						<p><b>Mağaza Adı:</b> @Model.Header.StoreName</p>
+						<p><b>Ad Soyad:</b> @Model.Header.FullName</p>
+						<p><b>Adres:</b> @Model.Header.Address @Model.Header.DistrictName, @Model.Header.CityName</p>
+						<p><b>Mahalle:</b> @Model.Header.NeighbourhoodName</p>
+						<p><b>@SharedResource.GetString("taxnumber", currentCulture.Name):</b> @Model.Header.TaxNumber</p>
+						<p><b>@SharedResource.GetString("taxoffice", currentCulture.Name):</b> @Model.Header.TaxOffice</p>
 					</div>
 				</div>
 
@@ -81,44 +84,48 @@
 						<h5 class="mb-3 text-dark">
 							<i class="las la-box-open"></i> Sipariş Bilgileri
 						</h5>
-						<p><b>Sipariş Tarihi:</b> @Model.Select(x => x.Order?.CreatedDate.Value.ToShortDateString()).FirstOrDefault()</p>
-						<p><b>Sipariş Notu:</b> @Model.Select(x => x.Order?.Description).FirstOrDefault()</p>
-						<p><b>Toplam Tutar (KDV'siz):</b> @Model.Select(x => x.Order?.TotalPriceVatFree.ToString("C")).FirstOrDefault()</p>
-						<p><b>Toplam Tutar (%18 KDV'li):</b> @Model.Select(x => x.Order?.TotalPrice.ToString("C")).FirstOrDefault()</p>
+						<p><b>Sipariş Tarihi:</b> @Model.Header.CreatedDate?.ToShortDateString()</p>
+						<p><b>Toplam Tutar (KDV'siz):</b> @Model.Header.TotalPriceVatFree?.ToString("C")</p>
+						<p><b>Toplam Tutar (%18 KDV'li):</b> @Model.Header.TotalPrice?.ToString("C")</p>
+						@if (!string.IsNullOrWhiteSpace(Model.Header.Description))
+						{
+							<p><b>Sipariş Notu:</b> @Model.Header.Description</p>
+						}
 						<p>
 							<b>Ödeme Durumu:</b>
-							<span class="@(Model.Select(x => x.Order.IsPaid == true).FirstOrDefault() ? "text-primary" : "text-warning")">
-								@(Model.Select(x => x.Order?.IsPaid == true).FirstOrDefault() ? "Tamamlandı" : "Beklemede")
+							<span class="@(Model.Header.IsPaid == true ? "text-primary" : "text-warning")">
+								@(Model.Header.IsPaid == true ? "Tamamlandı" : "Beklemede")
 							</span>
 						</p>
 						<p>
 							<b>Sipariş Durumu:</b>
 							<span class="text-warning">
-								@Model.Select(x => x.Order?.OperationType?.Name).FirstOrDefault()
+								@Model.Header.OperationTypeName
 							</span>
 						</p>
 
-						@if (Model.Select(x => x.Order?.OperationTypeId == Guid.Parse(StaticValueHelpers.OrderRejectedOperationTypeId)).FirstOrDefault())
+						@if (Model.Header.OperationTypeId == Guid.Parse(StaticValueHelpers.OrderRejectedOperationTypeId))
 						{
-							<p><b>Red Cevabı:</b> @Model.Select(x => x.Order?.RejectedAnswer).FirstOrDefault()</p>
+							<p><b>Red Cevabı:</b> @Model.Header.RejectedAnswer</p>
 						}
 
 						@if (isDealer)
 						{
-							if (Model.Select(x => x.Order?.OperationTypeId == Guid.Parse(StaticValueHelpers.OrderCompletedOperationTypeId)).FirstOrDefault())
+							if (Model.Header.OperationTypeId == Guid.Parse(StaticValueHelpers.OrderCompletedOperationTypeId))
 							{
 								<button class="btn btn-sm btn-warning">
 									<i class="las la-redo"></i> Tekrarla
 								</button>
 							}
-							if (Model.Select(x => x.Order?.IsPaid != true && x.Order?.OperationTypeId == Guid.Parse(StaticValueHelpers.OrderWaitingOperationTypeId)).FirstOrDefault())
+							if (Model.Header.IsPaid != true && Model.Header.OperationTypeId == Guid.Parse(StaticValueHelpers.OrderWaitingOperationTypeId))
 							{
 								<button class="btn btn-sm btn-danger">
 									<i class="las la-times"></i> İptal Et
 								</button>
 							}
-							if (Model.Select(x => x.Order?.IsPaid != true && x.Order.OperationTypeId != Guid.Parse(StaticValueHelpers.OrderCompletedOperationTypeId)
-							&& x.Order.OperationTypeId != Guid.Parse(StaticValueHelpers.OrderRejectedOperationTypeId)).FirstOrDefault())
+							if (Model.Header.IsPaid != true &&
+							Model.Header.OperationTypeId != Guid.Parse(StaticValueHelpers.OrderCompletedOperationTypeId) &&
+							Model.Header.OperationTypeId != Guid.Parse(StaticValueHelpers.OrderRejectedOperationTypeId))
 							{
 								<button class="btn btn-sm btn-info">
 									<i class="las la-money-bill-wave"></i> Ödeme Yap
@@ -149,23 +156,22 @@
 						</tr>
 					</thead>
 					<tbody>
-						@foreach (var item in Model)
+						@foreach (var item in Model.Items)
 						{
-							var firstImage = item.Product?.ProductImages.Where(x => x.Showcase != false && x.ProductId == item.ProductId).FirstOrDefault();
 							<tr>
 								<td>
-									@if (firstImage != null)
+									@if (!string.IsNullOrEmpty(item.ImageUrl))
 									{
-										<img src="~/uploads/productimages/@firstImage.ImageUrl" width="45" height="45">
+										<img src="~/uploads/productimages/@item.ImageUrl" width="45" height="45" />
 									}
 								</td>
-								<td> @item.Product?.Name  </td>
-								<td> @item.ProductVariant?.Code </td>
-								<td> @item.ProductVariant?.Color </td>
-								<td> @item.ProductVariant?.Size </td>
-								<td> @item.Quantity </td>
-								<td>@(item.UnitPrice.HasValue ? item.UnitPrice.Value.ToString("C") : "0.00 ₺")</td>
-								<td>@(item.UnitPrice.HasValue ? (item.UnitPrice.Value * item.Quantity).ToString("C") : "0.00 ₺")</td>
+								<td>@item.ProductName</td>
+								<td>@item.ProductCode</td>
+								<td>@item.Color</td>
+								<td>@item.Size</td>
+								<td>@item.Quantity</td>
+								<td>@(item.UnitPrice.HasValue ? item.UnitPrice.Value.ToString("C") : "₺0,00")</td>
+								<td>@(item.Subtotal.HasValue ? item.Subtotal.Value.ToString("C") : "₺0,00")</td>
 							</tr>
 						}
 					</tbody>

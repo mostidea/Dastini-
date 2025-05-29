@@ -10,7 +10,7 @@ using Shift_System.Shared.Helpers;
 
 namespace Shift_System_UI.Areas.Panel.Controllers
 {
-  [Area("Panel")] // Bu satır çok önemli!
+  [Area("Panel")] 
   public class OrdersController : Controller
   {
     private readonly IOrderService _OrderService;
@@ -26,8 +26,8 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     [Authorize(Roles = "SuperAdmin,OrdersAdmin,Dealer")]
     public async Task<IActionResult> DetailsById(Guid id)
     {
-      var orderDetails = await _OrderService.GetOrderDetailsByIdAsync(id);
-      return View(orderDetails);
+      var viewModel = await _OrderService.GetOrderDetailsByIdDtoAsync(id);
+      return View(viewModel);
     }
 
     [HttpGet]

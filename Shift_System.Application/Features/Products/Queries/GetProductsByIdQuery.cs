@@ -9,46 +9,42 @@ using Shift_System.Shared.Helpers;
 
 namespace Shift_System.Application.Features.Products.Queries
 {
-    public record GetProductsByIdQuery : IRequest<Result<List<GetAllProductsDto>>>
+  public record GetProductsByIdQuery : IRequest<Result<List<GetAllProductsDto>>>
+  {
+    public Guid Id { get; set; }
+  }
+
+  internal class GetProductsByIdQueryHandler : IRequestHandler<GetProductsByIdQuery, Result<List<GetAllProductsDto>>>
+  {
+    private readonly IUnitOfWork _unitOfWork;
+    private readonly IMapper _mapper;
+    private readonly string _baseUrl;
+
+    public GetProductsByIdQueryHandler(IUnitOfWork unitOfWork, IMapper mapper, IConfiguration configuration)
     {
-        public Guid Id { get; set; }
+      _unitOfWork = unitOfWork;
+      _mapper = mapper;
+      _baseUrl = configuration["BaseUIUrl"];
     }
 
-    internal class GetProductsByIdQueryHandler : IRequestHandler<GetProductsByIdQuery, Result<List<GetAllProductsDto>>>
+    public async Task<Result<List<GetAllProductsDto>>> Handle(GetProductsByIdQuery query, CancellationToken cancellationToken)
     {
-        private readonly IUnitOfWork _unitOfWork;
-        private readonly IMapper _mapper;
-        private readonly string _baseUrl;
-
-        public GetProductsByIdQueryHandler(IUnitOfWork unitOfWork, IMapper mapper, IConfiguration configuration)
+      var productsQuery = _unitOfWork.Repository<Product>().Entities.Where(p => p.Id == query.Id).Include(x => x.Brand);
+      var _products = await productsQuery.ProjectTo<GetAllProductsDto>(_mapper.ConfigurationProvider).ToListAsync(cancellationToken);
+      if (_products == null || !_products.Any())
+      {
+        return await Result<List<GetAllProductsDto>>.FailureAsync(Messages.Data_Not_Found_TR);
+      }
+      foreach (var product in _products)
+      {
+        product.ProductImages = product.ProductImages.Select(image => new ProductImageDto
         {
-            _unitOfWork = unitOfWork;
-            _mapper = mapper;
-            _baseUrl = configuration["BaseUIUrl"];
-        }
-
-        public async Task<Result<List<GetAllProductsDto>>> Handle(GetProductsByIdQuery query, CancellationToken cancellationToken)
-        {
-            var productsQuery = _unitOfWork.Repository<Product>().Entities.Where(p => p.Id == query.Id).Include(x=>x.Brand);
-            var _products = await productsQuery
-                .ProjectTo<GetAllProductsDto>(_mapper.ConfigurationProvider)
-                .ToListAsync(cancellationToken);
-            if (_products == null || !_products.Any())
-            {
-                return await Result<List<GetAllProductsDto>>.FailureAsync(Messages.Data_Not_Found_TR);
-            }
-            foreach (var product in _products)
-            {
-                product.ProductImages = product.ProductImages
-                    .Select(image => new ProductImageDto
-                    {
-                        ShowCase = image.ShowCase,
-                        Id = image.Id,
-                        ImageUrl = $"{_baseUrl}{image.ImageUrl}"
-                    })
-                    .ToList();
-            }
-            return await Result<List<GetAllProductsDto>>.SuccessAsync(_products, Messages.Data_Fetched);
-        }
+          ShowCase = image.ShowCase,
+          Id = image.Id,
+          ImageUrl = $"{_baseUrl}{image.ImageUrl}"
+        }).ToList();
+      }
+      return await Result<List<GetAllProductsDto>>.SuccessAsync(_products, Messages.Data_Fetched);
     }
+  }
 }
