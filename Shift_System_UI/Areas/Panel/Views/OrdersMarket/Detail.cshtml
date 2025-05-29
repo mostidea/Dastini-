@@ -325,13 +325,13 @@
 	<div class="modal-dialog modal-lg">
 		<div class="modal-content">
 			<div class="modal-header bg-info text-white">
-				<h5 class="modal-title" id="assignStoreModalLabel">Siparişi Mağazaya Ata</h5>
+				<h5 class="modal-title" id="assignStoreModalLabel"> Siparişi Başka Mağazaya Ata </h5>
 				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			</div>
 			<div class="modal-body">
 				<input type="hidden" id="orderMarketId" value="@orderMarket?.Id" />
 				<div class="table-responsive">
-					<table class="table">
+						<table class="table dataTable" id="datatable_4">
 						<thead class="table-light">
 							<tr>
 								<th>@SharedResource.GetString("storename", currentCulture.Name)</th>
