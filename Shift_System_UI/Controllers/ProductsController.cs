@@ -141,8 +141,7 @@ namespace Shift_System_UI.Controllers
       {
         return RedirectToAction("Index");
       }
-      var products = await _DbContext.Products.Include(x => x.Brand).Include(x => x.SubCategory).Include(x => x.ProductImages)
-        .Include(x => x.ProductVariants).Where(p => p.Name.Contains(searchTerm) || p.ProductVariants.Any(v => v.Code.Contains(searchTerm))).ToListAsync();
+      var products = await _DbContext.Products.Include(p => p.ProductFeedbacks).Include(x => x.Brand).Include(x => x.SubCategory).Include(x => x.ProductImages).Include(x => x.ProductVariants).Where(p => p.Name.Contains(searchTerm) || p.ProductVariants.Any(v => v.Code.Contains(searchTerm))).ToListAsync();
       return View("Index", products);
     }
 
