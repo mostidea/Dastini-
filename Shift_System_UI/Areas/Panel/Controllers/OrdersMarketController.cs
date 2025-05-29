@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using ServiceReference1;
 using Shift_System.Application.Interfaces;
 using Shift_System.Application.Repositories;
 using Shift_System.Domain.Entities.Models;
@@ -17,14 +18,12 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     private readonly IUnitOfWork _UnitOfWork;
     private readonly IOrderServiceMarket _OrderServiceMarket;
     private readonly IDHLCargoService _DHLCargoService;
-    private readonly IYurticiCargoService _IYurticiCargoService;
 
-    public OrdersMarketController(IUnitOfWork unitOfWork, IOrderServiceMarket orderServiceMarket, IDHLCargoService dHLCargoService, IYurticiCargoService ıYurticiCargoService)
+    public OrdersMarketController(IUnitOfWork unitOfWork, IOrderServiceMarket orderServiceMarket, IDHLCargoService dHLCargoService)
     {
       _UnitOfWork = unitOfWork;
       _OrderServiceMarket = orderServiceMarket;
       _DHLCargoService = dHLCargoService;
-      _IYurticiCargoService = ıYurticiCargoService;
     }
 
     [HttpGet]
@@ -168,29 +167,128 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       return Ok(new { success = true, message = "Barkod başarıyla iptal edildi." });
     }
     //DHL KARGO
-    //////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    //YURTİÇİ KARGO
+
+
+
+
+
+
+
+
+
+
+
     [HttpPost]
-    public async Task<IActionResult> YurticiCreateShipment()
+    public async Task<IActionResult> YurticiCreateShipmentRaw()
     {
-      var result = await _IYurticiCargoService.CreateShipmentAsync();
-      return Json(result);
+      try
+      {
+        var client = new ShippingOrderDispatcherServicesClient(ShippingOrderDispatcherServicesClient.EndpointConfiguration.ShippingOrderDispatcherServicesPort);
+
+        var request = new createShipment
+        {
+          wsUserName = "4452G1183115706",
+          wsPassword = "ZGY54pi0bB49G97K",
+          userLanguage = "TR",
+          ShippingOrderVO = new[]
+            {
+                new ShippingOrderVO
+                {
+                    cargoKey = "TESTCARGO20250529",
+                    invoiceKey = "TESTINV20250529",
+                    receiverCustName = "TEST MÜŞTERİ",
+                    receiverAddress = "Maslak Mah. Büyükdere Cad. No:1",
+                    cityName = "İstanbul",
+                    townName = "Sarıyer",
+                    receiverPhone1 = "2121234567",
+                    cargoCount = 1,
+                    desi = 1,
+                    desiSpecified = true,
+                    kg = 1,
+                    kgSpecified = true,
+                    specialField1 = "1$123456#",
+                    orgReceiverCustId = "123456",
+                    emailAddress = "emrah@example.com"
+                }
+            }
+        };
+
+        var response = await client.createShipmentAsync(request);
+        return Json(new
+        {
+          result = response?.createShipmentResponse,
+          raw = response
+        });
+
+      }
+      catch (Exception ex)
+      {
+        return Json(new { error = true, message = ex.ToString() });
+      }
+    }
+    // OrdersMarketController.cs
+    [HttpPost]
+    public async Task<IActionResult> YurticiCancelShipmentRaw()
+    {
+      try
+      {
+        var client = new ShippingOrderDispatcherServicesClient(
+            ShippingOrderDispatcherServicesClient.EndpointConfiguration.ShippingOrderDispatcherServicesPort);
+
+        var request = new cancelShipment
+        {
+          wsUserName = "4452G1183115706",
+          wsPassword = "ZGY54pi0bB49G97K",
+          userLanguage = "TR",
+          cargoKeys = new[] { "TESTCARGO20250529" } // Aynı cargoKey ile deniyorsak burası güncel olmalı
+        };
+
+        var response = await client.cancelShipmentAsync(request);
+        return Json(new
+        {
+          result = response?.cancelShipmentResponse,
+          raw = response
+        });
+      }
+      catch (Exception ex)
+      {
+        return Json(new { error = true, message = ex.ToString() });
+      }
     }
 
     [HttpPost]
-    public async Task<IActionResult> YurticiCancelShipment(string cargoKey)
+    public async Task<IActionResult> YurticiQueryShipmentRaw()
     {
-      var result = await _IYurticiCargoService.CancelShipmentAsync(cargoKey);
-      return Json(result);
+      try
+      {
+        var client = new ShippingOrderDispatcherServicesClient(
+            ShippingOrderDispatcherServicesClient.EndpointConfiguration.ShippingOrderDispatcherServicesPort);
+
+        var request = new queryShipment
+        {
+          wsUserName = "4452G1183115706",
+          wsPassword = "ZGY54pi0bB49G97K",
+          wsLanguage = "TR",
+          keys = new[] { "TESTCARGO20250529" },
+          keyType = 0, // 0: cargoKey
+          addHistoricalData = true,
+          onlyTracking = false
+        };
+
+        var response = await client.queryShipmentAsync(request);
+        return Json(new
+        {
+          result = response?.queryShipmentResponse,
+          raw = response
+        });
+      }
+      catch (Exception ex)
+      {
+        return Json(new { error = true, message = ex.ToString() });
+      }
     }
 
-    [HttpPost]
-    public async Task<IActionResult> YurticiQueryShipment(string cargoKey)
-    {
-      var result = await _IYurticiCargoService.QueryShipmentAsync(cargoKey);
-      return Json(result);
-    }
-    //YURTİÇİ KARGO
+
 
   }
 }
