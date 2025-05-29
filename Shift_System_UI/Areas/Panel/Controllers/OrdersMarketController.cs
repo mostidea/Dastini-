@@ -173,10 +173,13 @@ namespace Shift_System_UI.Areas.Panel.Controllers
 
 
 
-
+        //YURTİÇİ KARGO
         [HttpPost]
         public async Task<IActionResult> YurticiCancelShipmentRaw(Guid orderid)
         {
+            if (!await IsOrderAccessibleByUser(orderid))
+                return Forbid();
+
             try
             {
                 var order = await _UnitOfWork.Repository<OrderMarket>().GetByIdAsync(orderid);
@@ -184,6 +187,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
                 {
                     return Json(new { success = false, message = "Sipariş ya da CargoKey bulunamadı." });
                 }
+
                 var client = new ShippingOrderDispatcherServicesClient(ShippingOrderDispatcherServicesClient.EndpointConfiguration.ShippingOrderDispatcherServicesPort);
                 var request = new cancelShipment
                 {
@@ -194,10 +198,11 @@ namespace Shift_System_UI.Areas.Panel.Controllers
                 };
                 var response = await client.cancelShipmentAsync(request);
                 var result = response.cancelShipmentResponse.ShippingOrderResultVO;
+
                 if (result.outFlag == "0" &&
-    result.outResult == "Başarılı" &&
-    result.shippingCancelDetailVO != null &&
-    result.shippingCancelDetailVO.Any(x => x.operationStatus == "CNL"))
+                    result.outResult == "Başarılı" &&
+                    result.shippingCancelDetailVO != null &&
+                    result.shippingCancelDetailVO.Any(x => x.operationStatus == "CNL"))
                 {
                     order.Shipped = false;
                     order.YurticiJobId = null;
@@ -206,6 +211,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
                     order.CargoCompany = null;
                     order.OperationTypeId = Guid.Parse(StaticValueHelpers.OrderWaitingOperationTypeId);
                     await _UnitOfWork.Save(new CancellationToken());
+
                     return Json(new { success = true, message = "Gönderi başarıyla iptal edildi." });
                 }
                 else
@@ -226,6 +232,9 @@ namespace Shift_System_UI.Areas.Panel.Controllers
         [HttpPost]
         public async Task<IActionResult> YurticiCreateShipmentRaw(Guid orderid)
         {
+            if (!await IsOrderAccessibleByUser(orderid))
+                return Forbid();
+
             try
             {
                 var order = await _UnitOfWork.Repository<OrderMarket>().GetByIdAsync(orderid);
@@ -233,6 +242,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
                 {
                     return Json(new { success = false, message = "Sipariş Bulunamadı" });
                 }
+
                 var client = new ShippingOrderDispatcherServicesClient(ShippingOrderDispatcherServicesClient.EndpointConfiguration.ShippingOrderDispatcherServicesPort);
                 var request = new createShipment
                 {
@@ -240,7 +250,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
                     wsPassword = "ZGY54pi0bB49G97K",
                     userLanguage = "TR",
                     ShippingOrderVO = new[]
-    {
+                    {
                 new ShippingOrderVO
                 {
                     cargoKey = "TESTCARGO20250529",
@@ -263,6 +273,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
                 };
                 var response = await client.createShipmentAsync(request);
                 var result = response.createShipmentResponse.ShippingOrderResultVO;
+
                 if (result.outFlag == "0" && result.outResult == "Başarılı")
                 {
                     order.Shipped = true;
@@ -272,15 +283,12 @@ namespace Shift_System_UI.Areas.Panel.Controllers
                     order.YurticiInvoiceKey = result.shippingOrderDetailVO.Select(x => x.invoiceKey).FirstOrDefault();
                     order.YurticiJobId = result.jobId.ToString();
                     await _UnitOfWork.Save(new CancellationToken());
+
                     return Json(new { success = true, message = "Yurtiçi gönderi başarıyla oluşturuldu." });
                 }
                 else
                 {
-                    return Json(new
-                    {
-                        success = false,
-                        message = $"Gönderi oluşturulamadı: {result.outResult}"
-                    });
+                    return Json(new { success = false, message = $"Gönderi oluşturulamadı: {result.outResult}" });
                 }
             }
             catch (Exception ex)
@@ -292,6 +300,9 @@ namespace Shift_System_UI.Areas.Panel.Controllers
         [HttpPost]
         public async Task<IActionResult> YurticiQueryShipmentRaw(Guid orderid)
         {
+            if (!await IsOrderAccessibleByUser(orderid))
+                return Forbid();
+
             try
             {
                 var order = await _UnitOfWork.Repository<OrderMarket>().GetByIdAsync(orderid);
@@ -328,7 +339,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
                         OperationMessage = detail.operationMessage,
                         OperationStatus = detail.operationStatus,
                         JobId = detail.jobId,
-                        ItemDetails = detail.shippingDeliveryItemDetailVO // Liste gelebilir!
+                        ItemDetails = detail.shippingDeliveryItemDetailVO
                     }
                 });
             }
@@ -337,9 +348,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
                 return Json(new { success = false, message = ex.Message });
             }
         }
-
-
-
+        //YURTİÇİ KARGO
 
 
 
@@ -454,8 +463,6 @@ namespace Shift_System_UI.Areas.Panel.Controllers
         //    return Json(new { error = true, message = ex.ToString() });
         //  }
         //}
-
-
 
     }
 }

@@ -54,10 +54,20 @@ $("#createYurticiBtn").click(function () {
         cancelButtonText: 'İptal'
     }).then((result) => {
         if (result.isConfirmed) {
+            Swal.fire({
+                title: 'Gönderi Oluşturuluyor...',
+                text: 'Lütfen bekleyiniz...',
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+
             $.ajax({
                 url: `/Panel/OrdersMarket/YurticiCreateShipmentRaw?orderid=${orderId}`,
                 type: "POST",
                 success: function (res) {
+                    Swal.close();
                     console.log("Gönderi Oluşturma:", res);
                     if (res.success === true) {
                         Swal.fire("Başarılı", res.message, "success").then(() => location.reload());
@@ -66,6 +76,7 @@ $("#createYurticiBtn").click(function () {
                     }
                 },
                 error: function (xhr) {
+                    Swal.close();
                     console.error("Gönderi Oluşturma Hatası:", xhr.responseText);
                     Swal.fire("Hata", "Bir hata oluştu.", "error");
                 }
@@ -73,6 +84,7 @@ $("#createYurticiBtn").click(function () {
         }
     });
 });
+
 
 $("#cancelYurticiBtn").click(function () {
     const orderId = getOrderId();
@@ -87,10 +99,20 @@ $("#cancelYurticiBtn").click(function () {
         cancelButtonText: 'İptal'
     }).then((result) => {
         if (result.isConfirmed) {
+            Swal.fire({
+                title: 'Gönderi İptal Ediliyor...',
+                text: 'Lütfen bekleyiniz...',
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+
             $.ajax({
                 url: `/Panel/OrdersMarket/YurticiCancelShipmentRaw?orderid=${orderId}`,
                 type: "POST",
                 success: function (res) {
+                    Swal.close();
                     console.log("Gönderi İptal:", res);
                     if (res.success === true) {
                         Swal.fire("Başarılı", res.message, "success").then(() => location.reload());
@@ -99,6 +121,7 @@ $("#cancelYurticiBtn").click(function () {
                     }
                 },
                 error: function (xhr) {
+                    Swal.close();
                     console.error("İptal Hatası:", xhr.responseText);
                     Swal.fire("Hata", "Sunucu hatası oluştu.", "error");
                 }
@@ -107,11 +130,12 @@ $("#cancelYurticiBtn").click(function () {
     });
 });
 
+
 $("#queryYurticiBtn").click(function () {
     const orderId = $("#orderMarketId").val();
     if (!orderId) return;
 
-    $("#yurticiQueryModalBody").html('<div class="text-muted text-center">Veriler yükleniyor...</div>');
+    $("#yurticiQueryModalBody").html('<div class="text-muted text-center">Veriler yükleniyor, lütfen bekleyiniz...</div>');
     $("#yurticiQueryModal").modal("show");
 
     $.ajax({
@@ -120,49 +144,49 @@ $("#queryYurticiBtn").click(function () {
         success: function (res) {
             if (res.success === true && res.data) {
                 let html = `
-					<div class="table-responsive">
-				  <table class="table table-bordered table-striped">
-						<thead class="table-light">
-							<tr>
-								<th>CargoKey</th>
-								<th>InvoiceKey</th>
-								<th>Durum</th>
-								<th>Mesaj</th>
-								<th>JobId</th>
-							</tr>
-						</thead>
-						<tbody>
-							<tr>
-								<td>${res.data.cargoKey || "-"}</td>
-								<td>${res.data.invoiceKey || "-"}</td>
-								<td>${res.data.operationStatus || "-"}</td>
-								<td>${res.data.operationMessage || "-"}</td>
-								<td>${res.data.jobId || "-"}</td>
-							</tr>
-						</tbody>
-					</table>
-					</div>`;
+                <div class="table-responsive">
+                  <table class="table table-bordered table-striped">
+                    <thead class="table-light">
+                      <tr>
+                        <th>CargoKey</th>
+                        <th>InvoiceKey</th>
+                        <th>Durum</th>
+                        <th>Mesaj</th>
+                        <th>JobId</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>${res.data.cargoKey || "-"}</td>
+                        <td>${res.data.invoiceKey || "-"}</td>
+                        <td>${res.data.operationStatus || "-"}</td>
+                        <td>${res.data.operationMessage || "-"}</td>
+                        <td>${res.data.jobId || "-"}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>`;
 
                 if (res.data.itemDetails && res.data.itemDetails.length > 0) {
                     html += `
-						<h6 class="mb-2 text-dark">Gönderi İşlem Geçmişi</h6>
-						<div class="table-responsive">
-							  <table class="table table-bordered table-striped">
-								<thead class="table-light">
-									<tr>
-										<th>Tarih</th>
-										<th>Durum</th>
-										<th>Açıklama</th>
-									</tr>
-								</thead>
-								<tbody>`;
+                    <h6 class="mb-2 text-dark">Gönderi İşlem Geçmişi</h6>
+                    <div class="table-responsive">
+                      <table class="table table-bordered table-striped">
+                        <thead class="table-light">
+                          <tr>
+                            <th>Tarih</th>
+                            <th>Durum</th>
+                            <th>Açıklama</th>
+                          </tr>
+                        </thead>
+                        <tbody>`;
                     res.data.itemDetails.forEach(function (item) {
                         html += `
-							<tr>
-								<td>${item.operationDate || "-"}</td>
-								<td>${item.operationStatus || "-"}</td>
-								<td>${item.operationMessage || "-"}</td>
-							</tr>`;
+                        <tr>
+                          <td>${item.operationDate || "-"}</td>
+                          <td>${item.operationStatus || "-"}</td>
+                          <td>${item.operationMessage || "-"}</td>
+                        </tr>`;
                     });
                     html += `</tbody></table></div>`;
                 }
@@ -177,7 +201,6 @@ $("#queryYurticiBtn").click(function () {
         }
     });
 });
-
 
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
