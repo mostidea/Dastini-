@@ -1,7 +1,7 @@
-﻿@model IEnumerable<Notification>
+﻿@using static Shift_System_UI.Areas.Panel.Controllers.HomeController
+@model IEnumerable<NotificationListItemDto>
 
 @{
-	// Kullanıcının seçtiği dili al (RequestCulture'dan çekiyoruz)
 	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
 }
 
@@ -19,55 +19,52 @@
 		<div class="card shadow-lg rounded-4 p-3">
 			@if (Model != null && Model.Any())
 			{
-					<div class="table-responsive mt-2">
-						<table class="table dataTable" id="datatable_2">
-							<thead>
-								<tr>
-									<th> @SharedResource.GetString("notificationtype", currentCulture.Name)   </th>
-									<th>@SharedResource.GetString("description", currentCulture.Name) </th>
-									<th>@SharedResource.GetString("date", currentCulture.Name) </th>
-									<th>@SharedResource.GetString("unreadinfo", currentCulture.Name)</th>
-									<th>@SharedResource.GetString("detail", currentCulture.Name) </th>
-									<th>@SharedResource.GetString("operations", currentCulture.Name) </th>
-								</tr>
-							</thead>
-							<tbody>
+				<div class="table-responsive mt-2">
+					<table class="table dataTable" id="datatable_2">
+						<thead>
+							<tr>
+								<th> @SharedResource.GetString("notificationtype", currentCulture.Name)   </th>
+								<th>@SharedResource.GetString("description", currentCulture.Name) </th>
+								<th>@SharedResource.GetString("date", currentCulture.Name) </th>
+								<th>@SharedResource.GetString("unreadinfo", currentCulture.Name)</th>
+								<th>@SharedResource.GetString("detail", currentCulture.Name) </th>
+								<th>@SharedResource.GetString("operations", currentCulture.Name) </th>
+							</tr>
+						</thead>
+						<tbody>
 							@foreach (var item in Model)
 							{
-										<tr>
-											<td >@item.OperationType?.Name</td>
-											<td>@item.Description</td>
-											<td>@item.CreatedDate</td>
-											<td class="text-center">
-												<i style="font-size:large" class="fas @(item.Status.HasValue && item.Status.Value ? "fa-check text-info" : "fa-times text-danger")"></i>
-											</td>
-											<td>
-												<a href="/Panel/Home/ViewDetail?operationTypeId=@item.OperationTypeId&dataId=@item.DataId&notifId=@item.Id" class="btn btn-sm btn-info">
-													<i class="las la-eye-dropper"></i> @SharedResource.GetString("detail", currentCulture.Name)
-												</a>
-											</td>
-											<td>
-												<button onclick="deleteNotification('@item.Id')" class="btn btn-sm btn-danger">
-													<i class="las la-times"></i> @SharedResource.GetString("delete", currentCulture.Name)
-												</button>
-											</td>
-										</tr>
+								<tr>
+									<td>@item.OperationTypeName</td>
+									<td>@item.Description</td>
+									<td>@item.CreatedDate.ToString("g")</td>
+									<td class="text-center">
+										<i style="font-size:large" class="fas @(item.Status ? "fa-check text-info" : "fa-times text-danger")"></i>
+									</td>
+									<td>
+										<a href="/Panel/Home/ViewDetail?operationTypeId=@item.OperationTypeId&dataId=@item.DataId&notifId=@item.Id" class="btn btn-sm btn-info">
+											<i class="las la-eye-dropper"></i> @SharedResource.GetString("detail", currentCulture.Name)
+										</a>
+									</td>
+									<td>
+										<button onclick="deleteNotification('@item.Id')" class="btn btn-sm btn-danger">
+											<i class="las la-times"></i> @SharedResource.GetString("delete", currentCulture.Name)
+										</button>
+									</td>
+								</tr>
 							}
-							</tbody>
-						</table>
-					</div>
+						</tbody>
+					</table>
+				</div>
 			}
 			else
 			{
-					<div class="text-warning">  @SharedResource.GetString("datanotfound", currentCulture.Name)  </div>
+				<div class="text-warning">  @SharedResource.GetString("datanotfound", currentCulture.Name)  </div>
 			}
 		</div>
 	</div>
 </div>
 
 @section Scripts {
-		<script src="~/js/home/notifications.js"></script>
-		<script type="text/javascript">
-
-		</script>
+	<script src="~/js/home/notifications.js"></script>
 }

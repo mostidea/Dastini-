@@ -1,10 +1,8 @@
 ﻿@using static Shift_System_UI.Areas.Panel.Controllers.HomeController
-@model UserViewModel
+@model UserAccountInfoDto
 
 @{
 	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
-	var user = Model?.User;
-	var roles = Model?.Roles ?? new List<string>();
 }
 
 <div class="card shadow-lg rounded-4">
@@ -30,18 +28,18 @@
 					<tbody>
 						<tr>
 							<td>
-								<div class="@(user?.EmailConfirmed == true ? "text-info" : "text-warning")">
-									@(user?.EmailConfirmed == true ? "Aktif" : "Pasif")
+								<div class="@(Model.EmailConfirmed ? "text-info" : "text-warning")">
+									@(Model.EmailConfirmed ? "Aktif" : "Pasif")
 								</div>
 							</td>
 							<td>
-								<div class="@(user?.TwoFactorEnabled == true ? "text-info" : "text-danger")">
-									@(user?.TwoFactorEnabled == true ? "Açık" : "Kapalı")
+								<div class="@(Model.TwoFactorEnabled ? "text-info" : "text-danger")">
+									@(Model.TwoFactorEnabled ? "Açık" : "Kapalı")
 								</div>
 							</td>
-							<td>@(user?.CreatedDate?.ToString("dd.MM.yyyy HH:mm") ?? "Bilinmiyor")</td>
+							<td>@(Model.CreatedDate?.ToString("dd.MM.yyyy HH:mm") ?? "Bilinmiyor")</td>
 							<td>
-								@foreach (var role in roles)
+								@foreach (var role in Model.Roles)
 								{
 									<div class="text-success">@role</div>
 								}
@@ -67,13 +65,13 @@
 						</tr>
 					</thead>
 					<tbody>
-						@if (user?.UserLogs?.Any() == true)
+						@if (Model.Logs.Any())
 						{
-							@foreach (var log in user.UserLogs)
+							@foreach (var log in Model.Logs)
 							{
 								<tr>
-									<td>@log.OperationType?.Name</td>
-									<td>@log.CreatedDate</td>
+									<td>@log.OperationTypeName</td>
+									<td>@log.CreatedDate.ToString("dd.MM.yyyy HH:mm")</td>
 									<td>
 										<a href="/Panel/Home/DeleteUserLogInfo?id=@log.Id" class="btn btn-sm btn-danger">
 											<i class="las la-times"></i> @SharedResource.GetString("delete", currentCulture.Name)
@@ -85,7 +83,7 @@
 						else
 						{
 							<tr>
-								<td colspan="3" class="text-center"> @SharedResource.GetString("datanotfound", currentCulture.Name) </td>
+								<td colspan="3" class="text-center">@SharedResource.GetString("datanotfound", currentCulture.Name)</td>
 							</tr>
 						}
 					</tbody>

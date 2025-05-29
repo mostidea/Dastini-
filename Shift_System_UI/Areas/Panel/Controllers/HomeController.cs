@@ -54,32 +54,29 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       return View();
     }
 
-
-    public class UserViewModel
-    {
-      public AppUser User { get; set; }
-      public List<string> Roles { get; set; }
-    }
-
     [HttpGet]
     public async Task<IActionResult> MyAccountInfo()
     {
       var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-      var user = await _DbContext.Users
-          .Include(x => x.UserLogs.OrderByDescending(log => log.CreatedDate))
-          .ThenInclude(x => x.OperationType)
-          .FirstOrDefaultAsync(x => x.Id == userId);
+      var user = await _DbContext.Users.Include(x => x.UserLogs.OrderByDescending(log => log.CreatedDate)).ThenInclude(x => x.OperationType).FirstOrDefaultAsync(x => x.Id == userId);
+      if (user == null)
+        return NotFound();
       var roles = await _UserManager.GetRolesAsync(user);
-      var model = new UserViewModel
+      var model = new UserAccountInfoDto
       {
-        User = user,
-        Roles = roles.ToList()
+        EmailConfirmed = user.EmailConfirmed,
+        TwoFactorEnabled = user.TwoFactorEnabled,
+        CreatedDate = user.CreatedDate,
+        Roles = roles.ToList(),
+        Logs = user.UserLogs.Select(log => new UserLogItemDto
+        {
+          Id = log.Id,
+          OperationTypeName = log.OperationType?.Name ?? "-",
+          CreatedDate = log.CreatedDate ?? DateTime.MinValue
+        }).ToList()
       };
       return View(model);
     }
-
-
-
 
     [HttpGet]
     public async Task<IActionResult> DeleteUserLogInfo(Guid id)
@@ -90,8 +87,6 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       _DbContext.SaveChangesAsync();
       return RedirectToAction("MyAccountInfo");
     }
-
-
 
     [HttpGet]
     public async Task<JsonResult> CheckFirstLogin()
@@ -117,9 +112,18 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     [HttpGet]
     public async Task<IActionResult> Notifications()
     {
-      var _Userid = User.FindFirstValue(ClaimTypes.NameIdentifier);
-      var _result = await _DbContext.Notifications.Include(x => x.AppUser).Include(x => x.OperationType).Where(x => x.AppUserId == _Userid).OrderByDescending(x => x.CreatedDate).ToListAsync();
-      return View(_result);
+      var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+      var result = await _DbContext.Notifications.Where(x => x.AppUserId == userId).OrderByDescending(x => x.CreatedDate).Select(x => new NotificationListItemDto
+      {
+        Id = x.Id,
+        OperationTypeName = x.OperationType.Name,
+        Description = x.Description,
+        CreatedDate = x.CreatedDate ?? DateTime.MinValue,
+        Status = x.Status ?? false,
+        OperationTypeId = x.OperationTypeId,
+        DataId = x.DataId
+      }).ToListAsync();
+      return View(result);
     }
 
     [HttpGet]
@@ -198,10 +202,6 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     {
       return View();
     }
-
-
-
-
 
 
 
