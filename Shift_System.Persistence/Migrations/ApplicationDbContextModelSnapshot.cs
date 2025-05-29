@@ -1233,6 +1233,15 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<DateTime?>("UpdatedDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("YurticiCargoKey")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("YurticiInvoiceKey")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("YurticiJobId")
+                        .HasColumnType("nvarchar(max)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("AddressId");
