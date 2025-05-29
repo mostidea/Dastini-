@@ -39,7 +39,7 @@ namespace Shift_System_UI.Data
     public string referenceBarcodeOnError { get; set; }
   }
 
-  public interface ICargoService
+  public interface IDHLCargoService
   {
     Task<string> GetAccessTokenAsync();
     Task<DHLCreateOrderItem?> CreateDHLOrderAsync(Guid orderId);
@@ -49,12 +49,12 @@ namespace Shift_System_UI.Data
     Task<bool> CancelDHLBarcodeAsync(string referenceId, string shipmentId);
   }
 
-  public class CargoService : ICargoService
+  public class DHLCargoService : IDHLCargoService
   {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IHttpClientFactory _httpClientFactory;
 
-    public CargoService(IUnitOfWork unitOfWork, IHttpClientFactory httpClientFactory)
+    public DHLCargoService(IUnitOfWork unitOfWork, IHttpClientFactory httpClientFactory)
     {
       _unitOfWork = unitOfWork;
       _httpClientFactory = httpClientFactory;

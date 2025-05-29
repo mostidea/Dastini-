@@ -73,9 +73,9 @@
 
 					@if (isSuperAdmin)
 					{
-							<button type="button" class="btn btn-primary btn-sm me-2" data-bs-toggle="modal" data-bs-target="#assignStoreModal">
-								<i class="las la-store"></i> Siparişi Başka Mağazaya Ata
-							</button>
+						<button type="button" class="btn btn-primary btn-sm me-2" data-bs-toggle="modal" data-bs-target="#assignStoreModal">
+							<i class="las la-store"></i> Siparişi Başka Mağazaya Ata
+						</button>
 					}
 
 					<button class="btn btn-sm btn-secondary me-2" onclick="printOrder()">
@@ -119,8 +119,8 @@
 
 						@if (orderMarket?.IsRejected == true)
 						{
-								<hr />
-								<p><strong>Red Cevabı:</strong> @orderMarket?.RejectedAnswer</p>
+							<hr />
+							<p><strong>Red Cevabı:</strong> @orderMarket?.RejectedAnswer</p>
 						}
 
 						<button type="button" class="btn btn-info btn-sm"> <i class="las la-file"></i> Fatura Oluştur</button>
@@ -128,77 +128,94 @@
 				</div>
 			</div>
 
+
+
+			<input type="text" id="cargoKeyInput" placeholder="Kargo Barkodu" class="form-control mb-2" />
+			<button id="cancelBtn" class="btn btn-danger">Gönderiyi İptal Et</button>
+			<button id="queryBtn" class="btn btn-info">Gönderiyi Sorgula</button>
+
+			<div id="resultMsg" class="mt-3"></div>
+
+			<hr />
+
+			<div class="container mt-5">
+				<h4>Kargo Gönderimi</h4>
+				<button id="createShipmentBtn" class="btn btn-primary">Gönderi Oluştur</button>
+				<div id="resultMsg" class="mt-3"></div>
+			</div>
+
+
 			@if (orderMarket?.Shipped != true)
 			{
 				<div class="alert alert-secondary mt-2 col-md-12">
-						<h5 class="mb-3 text-dark">
-							<i class="las la-truck"></i> Kargo İşlemleri
-						</h5>
-						<div class="row">
-							<p> -Sürece devam etmek istediğiniz firmayı seçin </p>
-							<div class="col-auto">
-								<button class="btn btn-sm btn-warning" onclick="createShipmentDHL('@orderMarket?.Id')">
-									<img src="https://www.dhlecommerce.com.tr/assets/sprite/dhl_logo_red.svg" style="height: 35px; margin-right: 5px;">
-								</button>
-							</div>
-							<div class="col-auto">
-								<button class="btn btn-sm btn-warning">
-									<img src="https://www.yurticikargo.com/web_files/yurtici-kargo/assets/img/logo.svg" style="height: 35px; margin-right: 5px;">
-								</button>
-							</div>
+					<h5 class="mb-3 text-dark">
+						<i class="las la-truck"></i> Kargo İşlemleri
+					</h5>
+					<div class="row">
+						<p> -Sürece devam etmek istediğiniz firmayı seçin </p>
+						<div class="col-auto">
+							<button class="btn btn-sm btn-warning" onclick="createShipmentDHL('@orderMarket?.Id')">
+								<img src="https://www.dhlecommerce.com.tr/assets/sprite/dhl_logo_red.svg" style="height: 35px; margin-right: 5px;">
+							</button>
+						</div>
+						<div class="col-auto">
+							<button class="btn btn-sm btn-warning">
+								<img src="https://www.yurticikargo.com/web_files/yurtici-kargo/assets/img/logo.svg" style="height: 35px; margin-right: 5px;">
+							</button>
 						</div>
 					</div>
+				</div>
 			}
 			else
 			@* @if (orderMarket?.Shipped == true && !string.IsNullOrEmpty(orderMarket.TrackingNumber)) *@
 			{
 				<div class="alert alert-secondary mt-2 col-md-12 d-flex justify-content-between align-items-start flex-wrap">
-						<div>
-							<h5 class="mb-3 text-dark">
-								<i class="las la-truck-moving"></i> Kargo Bilgileri
-							</h5>
-							<p>
-								<small> Not : Barkodu üretilen gönderi iptal edilemez! Barkodun İptal Edilmesi gerekir! </small>
-								<br />
-								<strong>Kargo Firması:</strong>
+					<div>
+						<h5 class="mb-3 text-dark">
+							<i class="las la-truck-moving"></i> Kargo Bilgileri
+						</h5>
+						<p>
+							<small> Not : Barkodu üretilen gönderi iptal edilemez! Barkodun İptal Edilmesi gerekir! </small>
+							<br />
+							<strong>Kargo Firması:</strong>
 							@(orderMarket.CargoCompany == 2 ? "Yurtiçi Kargo" : orderMarket.CargoCompany == 1 ? "DHL Kargo" : "Bilinmiyor")
-							</p>
-							<p><strong>Kargo Takip No:</strong> @orderMarket.DHLReferenceId</p>
-							<div class="d-flex flex-wrap gap-2 justify-content-start">
+						</p>
+						<p><strong>Kargo Takip No:</strong> @orderMarket.DHLReferenceId</p>
+						<div class="d-flex flex-wrap gap-2 justify-content-start">
 
-								<button class="btn btn-info btn-sm" onclick='dhlBarcode("@orderMarket.Id", @Html.Raw(Json.Serialize(orderMarket.DHLZplContentJson)))'>
-									<i class="las la-barcode"></i> @(orderMarket.DHLBarcoded == true ? "DHL Barkodu Göster" : "DHL Barkodu Oluştur")
-								</button>
+							<button class="btn btn-info btn-sm" onclick='dhlBarcode("@orderMarket.Id", @Html.Raw(Json.Serialize(orderMarket.DHLZplContentJson)))'>
+								<i class="las la-barcode"></i> @(orderMarket.DHLBarcoded == true ? "DHL Barkodu Göster" : "DHL Barkodu Oluştur")
+							</button>
 
-								<button class="btn btn-primary btn-sm" onclick="showTracking('@orderMarket.DHLReferenceId')">
-									<i class="las la-external-link-alt"></i> Kargo Takip
-								</button>
+							<button class="btn btn-primary btn-sm" onclick="showTracking('@orderMarket.DHLReferenceId')">
+								<i class="las la-external-link-alt"></i> Kargo Takip
+							</button>
 
-								<button class="btn btn-sm btn-danger" onclick="cancelDHLShipment('@orderMarket.Id')"
+							<button class="btn btn-sm btn-danger" onclick="cancelDHLShipment('@orderMarket.Id')"
 							@(orderMarket.DHLBarcoded == true ? "disabled" : "")>
-									<i class="las la-times"></i> Kargo İptal
-								</button>
+								<i class="las la-times"></i> Kargo İptal
+							</button>
 							@if (orderMarket.DHLBarcoded == true)
 							{
-										<button class="btn btn-sm btn-danger" onclick="cancelDHLBarcode('@orderMarket.Id')">
-											<i class="las la-ban"></i> Barkodu İptal Et
-										</button>
+								<button class="btn btn-sm btn-danger" onclick="cancelDHLBarcode('@orderMarket.Id')">
+									<i class="las la-ban"></i> Barkodu İptal Et
+								</button>
 							}
 
-							</div>
-							<div id="shipment-status" class="text-dark small fw-semibold"></div>
 						</div>
-						<div class="ms-auto mt-2">
+						<div id="shipment-status" class="text-dark small fw-semibold"></div>
+					</div>
+					<div class="ms-auto mt-2">
 						@if (orderMarket.CargoCompany == 1)
 						{
-									<img src="https://www.dhlecommerce.com.tr/assets/sprite/dhl_logo_red.svg" style="height: 45px;">
+							<img src="https://www.dhlecommerce.com.tr/assets/sprite/dhl_logo_red.svg" style="height: 45px;">
 						}
 						else if (orderMarket.CargoCompany == 2)
 						{
-									<img src="https://www.yurticikargo.com/web_files/yurtici-kargo/assets/img/logo.svg" style="height: 45px;">
+							<img src="https://www.yurticikargo.com/web_files/yurtici-kargo/assets/img/logo.svg" style="height: 45px;">
 						}
-						</div>
 					</div>
+				</div>
 			}
 
 		</div>
@@ -222,21 +239,21 @@
 						@foreach (var item in Model)
 						{
 							var firstImage = item.Product?.ProductImages.FirstOrDefault(x => x.Showcase == true && x.ProductId == item.ProductId);
-								<tr>
-									<td>
+							<tr>
+								<td>
 									@if (firstImage != null)
 									{
-												<img src="/uploads/productimages/@firstImage.ImageUrl" width="55" height="55">
+										<img src="/uploads/productimages/@firstImage.ImageUrl" width="55" height="55">
 									}
-									</td>
-									<td> @item.Product?.Name  </td>
-									<td> @item.ProductVariant?.Code </td>
-									<td> @item.ProductVariant?.Color </td>
-									<td> @item.ProductVariant?.Size </td>
-									<td> @item.Quantity </td>
-									<td>@(item.UnitPrice.HasValue ? item.UnitPrice.Value.ToString("C") : "0.00 ₺")</td>
-									<td>@(item.UnitPrice.HasValue ? (item.UnitPrice.Value * item.Quantity).ToString("C") : "0.00 ₺")</td>
-								</tr>
+								</td>
+								<td> @item.Product?.Name  </td>
+								<td> @item.ProductVariant?.Code </td>
+								<td> @item.ProductVariant?.Color </td>
+								<td> @item.ProductVariant?.Size </td>
+								<td> @item.Quantity </td>
+								<td>@(item.UnitPrice.HasValue ? item.UnitPrice.Value.ToString("C") : "0.00 ₺")</td>
+								<td>@(item.UnitPrice.HasValue ? (item.UnitPrice.Value * item.Quantity).ToString("C") : "0.00 ₺")</td>
+							</tr>
 						}
 					</tbody>
 				</table>
@@ -246,75 +263,75 @@
 		<div class="card shadow-lg rounded-4 p-3">
 			@if (User.IsInRole("SuperAdmin") && ViewBag.MainStockList != null)
 			{
-					<center>	<h5> Ana Stok Durumu</h5>  </center>
-					<div class="table-responsive mt-2">
-						<table class="table dataTable" id="datatable_2">
-							<thead>
-								<tr>
-									<th>@SharedResource.GetString("productname", currentCulture.Name)</th>
-									<th>@SharedResource.GetString("size", currentCulture.Name)</th>
-									<th>@SharedResource.GetString("color", currentCulture.Name)</th>
-									<th>@SharedResource.GetString("stock", currentCulture.Name)</th>
-								</tr>
-							</thead>
-							<tbody>
+				<center>	<h5> Ana Stok Durumu</h5>  </center>
+				<div class="table-responsive mt-2">
+					<table class="table dataTable" id="datatable_2">
+						<thead>
+							<tr>
+								<th>@SharedResource.GetString("productname", currentCulture.Name)</th>
+								<th>@SharedResource.GetString("size", currentCulture.Name)</th>
+								<th>@SharedResource.GetString("color", currentCulture.Name)</th>
+								<th>@SharedResource.GetString("stock", currentCulture.Name)</th>
+							</tr>
+						</thead>
+						<tbody>
 							@foreach (var item in ViewBag.MainStockList as List<ProductVariant>)
 							{
-										<tr>
-											<td>@item.Product.Name</td>
-											<td>@item.Size</td>
-											<td>@item.Color</td>
-											<td> <div class="text-primary"> @item.Stock </div> </td>
-										</tr>
+								<tr>
+									<td>@item.Product.Name</td>
+									<td>@item.Size</td>
+									<td>@item.Color</td>
+									<td> <div class="text-primary"> @item.Stock </div> </td>
+								</tr>
 							}
-							</tbody>
-						</table>
-					</div>
+						</tbody>
+					</table>
+				</div>
 			}
 		</div>
 
 		<div class="card shadow-lg rounded-4 p-3">
 			@if (orderMarket?.StoreId != null)
 			{
-					<center>  <h5>  @orderMarket?.Store?.Name Mağazası Stok Durumu</h5>  </center>
-					<div class="table-responsive mt-2">
-						<table class="table dataTable" id="datatable_1">
-							<thead>
-								<tr>
-									<th>@SharedResource.GetString("productname", currentCulture.Name)</th>
-									<th>@SharedResource.GetString("size", currentCulture.Name)</th>
-									<th>@SharedResource.GetString("color", currentCulture.Name)</th>
-									<th>Sipariş Edilen</th>
-									<th>@SharedResource.GetString("stock", currentCulture.Name)</th>
-									<th>@SharedResource.GetString("status", currentCulture.Name)</th>
-								</tr>
-							</thead>
-							<tbody>
+				<center>  <h5>  @orderMarket?.Store?.Name Mağazası Stok Durumu</h5>  </center>
+				<div class="table-responsive mt-2">
+					<table class="table dataTable" id="datatable_1">
+						<thead>
+							<tr>
+								<th>@SharedResource.GetString("productname", currentCulture.Name)</th>
+								<th>@SharedResource.GetString("size", currentCulture.Name)</th>
+								<th>@SharedResource.GetString("color", currentCulture.Name)</th>
+								<th>Sipariş Edilen</th>
+								<th>@SharedResource.GetString("stock", currentCulture.Name)</th>
+								<th>@SharedResource.GetString("status", currentCulture.Name)</th>
+							</tr>
+						</thead>
+						<tbody>
 							@foreach (var item in Model)
 							{
 								var stock = storeStockList?.FirstOrDefault(s => s.ProductId == item.ProductId && s.ProductVariantId == item.ProductVariantId);
 								int stockQuantity = stock?.Quantity ?? 0;
-										<tr>
-											<td>@item.Product?.Name</td>
-											<td>@item.ProductVariant?.Size </td>
-											<td>@item.ProductVariant?.Color </td>
-											<td>@item.Quantity</td>
-											<td>@stockQuantity</td>
-											<td>
+								<tr>
+									<td>@item.Product?.Name</td>
+									<td>@item.ProductVariant?.Size </td>
+									<td>@item.ProductVariant?.Color </td>
+									<td>@item.Quantity</td>
+									<td>@stockQuantity</td>
+									<td>
 										@if (stockQuantity >= item.Quantity)
 										{
-														<div class="text-primary">Stokta Var</div>
+											<div class="text-primary">Stokta Var</div>
 										}
 										else
 										{
-														<div class="text-danger">Yetersiz Stok</div>
+											<div class="text-danger">Yetersiz Stok</div>
 										}
-											</td>
-										</tr>
+									</td>
+								</tr>
 							}
-							</tbody>
-						</table>
-					</div>
+						</tbody>
+					</table>
+				</div>
 			}
 		</div>
 
@@ -331,7 +348,7 @@
 			<div class="modal-body">
 				<input type="hidden" id="orderMarketId" value="@orderMarket?.Id" />
 				<div class="table-responsive">
-						<table class="table dataTable" id="datatable_4">
+					<table class="table dataTable" id="datatable_4">
 						<thead class="table-light">
 							<tr>
 								<th>@SharedResource.GetString("storename", currentCulture.Name)</th>
@@ -344,17 +361,17 @@
 						<tbody>
 							@foreach (var store in ViewBag.Stores as List<Store>)
 							{
-									<tr>
-										<td>@store.Name</td>
-										<td>@store.AppUser.FullName</td>
-										<td>@store.AppUser.PhoneNumber</td>
-										<td>@store.District?.Name / @store.City?.Name </td>
-										<td>
-											<button class="btn btn-sm btn-info assignStoreBtn" data-store-id="@store.Id">
-												<i class="las la-check-circle"></i> Atama Yap
-											</button>
-										</td>
-									</tr>
+								<tr>
+									<td>@store.Name</td>
+									<td>@store.AppUser.FullName</td>
+									<td>@store.AppUser.PhoneNumber</td>
+									<td>@store.District?.Name / @store.City?.Name </td>
+									<td>
+										<button class="btn btn-sm btn-info assignStoreBtn" data-store-id="@store.Id">
+											<i class="las la-check-circle"></i> Atama Yap
+										</button>
+									</td>
+								</tr>
 							}
 						</tbody>
 					</table>
@@ -364,6 +381,42 @@
 	</div>
 </div>
 
+
 @section Scripts {
-		<script src="~/js/ordersmarket/detail.js"></script>
+	<script src="~/js/ordersmarket/detail.js"></script>
+
+	<script>
+
+				$("#cancelBtn").click(function () {
+				const cargoKey = $("#cargoKeyInput").val();
+				$.post("/Panel/OrdersMarket/CancelShipment", { cargoKey }, function (res) {
+						$("#resultMsg").html(`<div class="alert ${res.success ? 'alert-success' : 'alert-danger'}">${res.success ? res.data : res.message}</div>`);
+				});
+		});
+
+		$("#queryBtn").click(function () {
+				const cargoKey = $("#cargoKeyInput").val();
+				$.post("/Panel/OrdersMarket/QueryShipment", { cargoKey }, function (res) {
+						$("#resultMsg").html(`<div class="alert ${res.success ? 'alert-success' : 'alert-danger'}">${res.success ? res.data : res.message}</div>`);
+				});
+		});
+
+
+			$("#createShipmentBtn").click(function () {
+					$.ajax({
+							url: "/Panel/OrdersMarket/CreateShipment",
+							type: "POST",
+							success: function (res) {
+									if (res.success)
+											$("#resultMsg").html(`<div class="alert alert-success">${res.data}</div>`);
+									else
+											$("#resultMsg").html(`<div class="alert alert-danger">${res.message}</div>`);
+							},
+							error: function () {
+									$("#resultMsg").html(`<div class="alert alert-danger">İşlem başarısız oldu.</div>`);
+							}
+					});
+			});
+	</script>
+
 }

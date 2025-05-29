@@ -18,15 +18,15 @@ namespace Shift_System_UI.Controllers
     private readonly IUnitOfWork _UnitOfWork;
     private readonly UserManager<AppUser> _UserManager;
     private readonly GeoLocationService _GeoLocationService;
-    private readonly ICargoService _CargoService;
+    private readonly IDHLCargoService _DHLCargoService;
     private readonly IHttpClientFactory _httpClientFactory;
 
-    public UserController(IUnitOfWork unitOfWork, UserManager<AppUser> userManager, GeoLocationService geoLocationService, ICargoService cargoService, IHttpClientFactory httpClientFactory)
+    public UserController(IUnitOfWork unitOfWork, UserManager<AppUser> userManager, GeoLocationService geoLocationService, IDHLCargoService dHLCargoService, IHttpClientFactory httpClientFactory)
     {
       _UnitOfWork = unitOfWork;
       _UserManager = userManager;
       _GeoLocationService = geoLocationService;
-      _CargoService = cargoService;
+      _DHLCargoService = dHLCargoService;
       _httpClientFactory = httpClientFactory;
     }
 
@@ -201,13 +201,6 @@ namespace Shift_System_UI.Controllers
       return Json(new { success = true, message = "Puan ve yorum başarıyla kaydedildi!" });
     }
 
-    public class RatingDto
-    {
-      public Guid ProductId { get; set; }
-      public int Rating { get; set; }
-      public string? Comment { get; set; }
-    }
-
     [HttpGet]
     [Authorize]
     public async Task<IActionResult> TrackUserMNGShipment(string referenceId)
@@ -219,7 +212,7 @@ namespace Shift_System_UI.Controllers
       if (order == null)
         return Forbid();
 
-      var token = await _CargoService.GetAccessTokenAsync();
+      var token = await _DHLCargoService.GetAccessTokenAsync();
       var tokenResponse = JsonSerializer.Deserialize<DHLTokenResponse>(token);
 
       if (tokenResponse == null || string.IsNullOrEmpty(tokenResponse.jwt))

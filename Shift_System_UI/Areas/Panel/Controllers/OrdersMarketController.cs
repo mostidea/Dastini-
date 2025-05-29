@@ -16,13 +16,15 @@ namespace Shift_System_UI.Areas.Panel.Controllers
   {
     private readonly IUnitOfWork _UnitOfWork;
     private readonly IOrderServiceMarket _OrderServiceMarket;
-    private readonly ICargoService _CargoService;
+    private readonly IDHLCargoService _DHLCargoService;
+    private readonly IYurticiCargoService _IYurticiCargoService;
 
-    public OrdersMarketController(IUnitOfWork unitOfWork, IOrderServiceMarket orderServiceMarket, ICargoService cargoService)
+    public OrdersMarketController(IUnitOfWork unitOfWork, IOrderServiceMarket orderServiceMarket, IDHLCargoService dHLCargoService, IYurticiCargoService ıYurticiCargoService)
     {
       _UnitOfWork = unitOfWork;
       _OrderServiceMarket = orderServiceMarket;
-      _CargoService = cargoService;
+      _DHLCargoService = dHLCargoService;
+      _IYurticiCargoService = ıYurticiCargoService;
     }
 
     [HttpGet]
@@ -65,13 +67,14 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       return order != null;
     }
 
+    //DHL KARGO
     [HttpPost]
     public async Task<IActionResult> CreateDHLBarcode([FromBody] Guid orderId)
     {
       if (!await IsOrderAccessibleByUser(orderId))
         return Forbid();
 
-      var result = await _CargoService.CreateDHLOrderAsync(orderId);
+      var result = await _DHLCargoService.CreateDHLOrderAsync(orderId);
       if (result == null)
       {
         return Ok(new { success = false, message = "Sipariş oluşturulamadı veya zaten kargoya verildi." });
@@ -97,7 +100,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       if (!await IsOrderAccessibleByUser(orderId))
         return Forbid();
 
-      var result = await _CargoService.CreateDHLBarcodeZplAsync(orderId);
+      var result = await _DHLCargoService.CreateDHLBarcodeZplAsync(orderId);
       if (result == null || !result.Any())
         return BadRequest("Etiket alınamadı");
 
@@ -111,7 +114,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       if (order == null || !await IsOrderAccessibleByUser(order.Id))
         return Forbid();
 
-      var result = await _CargoService.TrackDHLShipmentAsync(referenceId);
+      var result = await _DHLCargoService.TrackDHLShipmentAsync(referenceId);
       if (string.IsNullOrEmpty(result))
         return BadRequest("Takip isteği başarısız.");
 
@@ -128,7 +131,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       if (order == null || string.IsNullOrEmpty(order.DHLReferenceId))
         return BadRequest("Geçerli bir sipariş bulunamadı.");
 
-      var result = await _CargoService.CancelDHLOrderAsync(order.DHLReferenceId);
+      var result = await _DHLCargoService.CancelDHLOrderAsync(order.DHLReferenceId);
       if (!result)
         return BadRequest("İptal işlemi başarısız oldu.");
 
@@ -153,7 +156,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       if (order == null || string.IsNullOrEmpty(order.DHLReferenceId) || string.IsNullOrEmpty(order.DHLShipmentId))
         return BadRequest("Referans ID veya gönderi ID eksik.");
 
-      var success = await _CargoService.CancelDHLBarcodeAsync(order.DHLReferenceId, order.DHLShipmentId);
+      var success = await _DHLCargoService.CancelDHLBarcodeAsync(order.DHLReferenceId, order.DHLShipmentId);
       if (!success) return BadRequest("Barkod iptal edilemedi.");
 
       order.DHLBarcoded = false;
@@ -164,6 +167,30 @@ namespace Shift_System_UI.Areas.Panel.Controllers
 
       return Ok(new { success = true, message = "Barkod başarıyla iptal edildi." });
     }
+    //DHL KARGO
+    //////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    //YURTİÇİ KARGO
+    [HttpPost]
+    public async Task<IActionResult> YurticiCreateShipment()
+    {
+      var result = await _IYurticiCargoService.CreateShipmentAsync();
+      return Json(result);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> YurticiCancelShipment(string cargoKey)
+    {
+      var result = await _IYurticiCargoService.CancelShipmentAsync(cargoKey);
+      return Json(result);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> YurticiQueryShipment(string cargoKey)
+    {
+      var result = await _IYurticiCargoService.QueryShipmentAsync(cargoKey);
+      return Json(result);
+    }
+    //YURTİÇİ KARGO
 
   }
 }
