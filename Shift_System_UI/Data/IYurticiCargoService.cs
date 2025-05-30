@@ -47,7 +47,7 @@ namespace Shift_System_UI.Data
         order.CargoCompany = null;
         order.OperationTypeId = Guid.Parse(StaticValueHelpers.OrderWaitingOperationTypeId);
 
-        await _unitOfWork.Save(CancellationToken.None);
+        await _unitOfWork.Save(new CancellationToken());
         return (true, "Gönderi başarıyla iptal edildi.");
       }
 
@@ -58,7 +58,6 @@ namespace Shift_System_UI.Data
     {
       var cargoKey = $"ORD-{order.OrderNumber}-{DateTime.Now:yyyyMMddHHmmss}";
       var invoiceKey = $"INV-{order.OrderNumber}-{DateTime.Now:yyyyMMddHHmmss}";
-
       var client = new ShippingOrderDispatcherServicesClient(ShippingOrderDispatcherServicesClient.EndpointConfiguration.ShippingOrderDispatcherServicesPort);
       var request = new createShipment
       {
@@ -84,8 +83,7 @@ namespace Shift_System_UI.Data
     kgSpecified = true,
     specialField1 = "1$123456#",
     orgReceiverCustId = "123456"
-                    }
-                }
+                    }                }
       };
 
       var response = await client.createShipmentAsync(request);
@@ -100,7 +98,7 @@ namespace Shift_System_UI.Data
         order.YurticiInvoiceKey = result.shippingOrderDetailVO.Select(x => x.invoiceKey).FirstOrDefault();
         order.YurticiJobId = result.jobId.ToString();
 
-        await _unitOfWork.Save(CancellationToken.None);
+        await _unitOfWork.Save(new CancellationToken());
         return (true, "Yurtiçi gönderi başarıyla oluşturuldu.", order.YurticiCargoKey, order.YurticiInvoiceKey, order.YurticiJobId);
       }
 
