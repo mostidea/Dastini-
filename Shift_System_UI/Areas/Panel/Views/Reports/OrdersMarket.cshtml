@@ -149,7 +149,7 @@
 										}, currentCulture.Name)
 								</td>
 								<td>
-									@Html.Raw(item.Shipped == true ? "<span class='text-primary'>İşleme Alındı</span>" : "<span class='text-danger'>-</span>")
+									@Html.Raw(item.Shipped == true ? (item.CargoCompany == 2 ? "<span class='text-primary'>Yurtiçi Kargo</span>" : item.CargoCompany == 1 ? "<span class='text-primary'>DHL Kargo</span>" : "<span class='text-primary'>İşleme Alındı</span>") : "<span class='text-danger'>-</span>")
 								</td>
 								<td> @item.CreatedDate?.ToString("dd.MM.yyyy") </td>
 							</tr>

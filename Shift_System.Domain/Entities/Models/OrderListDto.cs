@@ -13,6 +13,7 @@
   public class OrderMarketListDto
   {
     public Guid Id { get; set; }
+    public int? CargoCompany { get; set; }
     public string OrderNumber { get; set; }
     public string StoreName { get; set; }
     public decimal TotalPrice { get; set; }

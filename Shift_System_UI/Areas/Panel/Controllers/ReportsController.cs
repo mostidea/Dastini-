@@ -367,24 +367,12 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       DateTime endDate = DateTime.MaxValue;
       switch (dateFilter)
       {
-        case "daily":
-          startDate = DateTime.Today;
-          endDate = startDate.AddDays(1);
-          break;
-        case "weekly":
-          startDate = DateTime.Today.AddDays(-(int)DateTime.Today.DayOfWeek);
-          endDate = startDate.AddDays(7);
-          break;
-        case "monthly":
-          startDate = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
-          endDate = startDate.AddMonths(1);
-          break;
-        case "3months":
-          startDate = DateTime.Today.AddMonths(-3);
-          break;
+        case "daily": startDate = DateTime.Today; endDate = startDate.AddDays(1); break;
+        case "weekly": startDate = DateTime.Today.AddDays(-(int)DateTime.Today.DayOfWeek); endDate = startDate.AddDays(7); break;
+        case "monthly": startDate = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1); endDate = startDate.AddMonths(1); break;
+        case "3months": startDate = DateTime.Today.AddMonths(-3); break;
       }
       query = query.Where(o => o.CreatedDate >= startDate && o.CreatedDate < endDate);
-
       if (!string.IsNullOrEmpty(statusFilter))
       {
         query = query.Where(o => o.OperationType.Name == statusFilter);
@@ -399,8 +387,16 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       };
       var totalItems = await query.CountAsync();
       var orders = await query.Select(o => new OrderMarketListDto
-      { Id = o.Id, OrderNumber = o.OrderNumber, StoreName = o.Store != null ? o.Store.Name : null, TotalPrice = o.TotalPrice, OperationTypeName = o.OperationType.Name, Shipped = o.Shipped, CreatedDate = o.CreatedDate })
-.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
+      {
+        Id = o.Id,
+        OrderNumber = o.OrderNumber,
+        StoreName = o.Store != null ? o.Store.Name : null,
+        TotalPrice = o.TotalPrice,
+        OperationTypeName = o.OperationType.Name,
+        Shipped = o.Shipped,
+        CargoCompany = o.CargoCompany,
+        CreatedDate = o.CreatedDate
+      }).Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
       ViewBag.SearchQuery = searchQuery;
       ViewBag.DateFilter = dateFilter;
       ViewBag.StatusFilter = statusFilter;
