@@ -309,8 +309,6 @@ function submitRating() {
 
 
 
-
-
 document.addEventListener("DOMContentLoaded", function () {
   const allTrackingButtons = document.querySelectorAll("button[id^='btn-tracking-']");
   allTrackingButtons.forEach(function (btn) {
@@ -329,7 +327,7 @@ function showTrackingModal(referenceId) {
   modal.show();
 
   $.ajax({
-    url: "/User/TrackUserMNGShipment?referenceId=" + referenceId,
+    url: "/User/DHLQueryShipment?referenceId=" + referenceId,
     type: "GET",
     success: function (res) {
       if (res && Array.isArray(res)) {
@@ -352,3 +350,78 @@ function showTrackingModal(referenceId) {
     }
   });
 }
+
+
+
+
+$("#yurticiTrackBtn").click(function () {
+  const orderId = $(this).data("orderid");
+  if (!orderId) return;
+
+  $("#yurticiTrackingModalBody").html('<div class="text-muted text-center">Veriler yükleniyor...</div>');
+  $("#yurticiTrackingModal").modal("show");
+
+  $.ajax({
+    url: `/User/YurticiQueryShipment?orderid=${orderId}`,
+    type: "GET",
+    success: function (res) {
+      if (res.success === true && res.data) {
+        let html = `
+          <div class="table-responsive mb-3">
+            <table class="table table-bordered table-striped">
+              <thead class="table-light">
+                <tr>
+                  <th>CargoKey</th>
+                  <th>InvoiceKey</th>
+                  <th>Durum</th>
+                  <th>Mesaj</th>
+                  <th>JobId</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>${res.data.cargoKey || "-"}</td>
+                  <td>${res.data.invoiceKey || "-"}</td>
+                  <td>${res.data.operationStatus || "-"}</td>
+                  <td>${res.data.operationMessage || "-"}</td>
+                  <td>${res.data.jobId || "-"}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>`;
+
+        if (res.data.itemDetails && res.data.itemDetails.length > 0) {
+          html += `
+            <h6 class="mb-2 text-dark">Gönderi İşlem Geçmişi</h6>
+            <div class="table-responsive">
+              <table class="table table-bordered table-striped">
+                <thead class="table-light">
+                  <tr>
+                    <th>Tarih</th>
+                    <th>Durum</th>
+                    <th>Açıklama</th>
+                  </tr>
+                </thead>
+                <tbody>`;
+          res.data.itemDetails.forEach(function (item) {
+            html += `
+              <tr>
+                <td>${item.operationDate || "-"}</td>
+                <td>${item.operationStatus || "-"}</td>
+                <td>${item.operationMessage || "-"}</td>
+              </tr>`;
+          });
+          html += `</tbody></table></div>`;
+        }
+
+        $("#yurticiTrackingModalBody").html(html);
+      } else {
+        $("#yurticiTrackingModalBody").html(`<div class="alert alert-warning">${res.message || "Sorgulama sonucu alınamadı."}</div>`);
+      }
+    },
+    error: function (xhr) {
+      $("#yurticiTrackingModalBody").html(`<div class="alert alert-danger">Hata oluştu: ${xhr.responseText}</div>`);
+    }
+  });
+});
+

@@ -8,6 +8,22 @@
 	var cities = ViewBag.Cities as List<City>;
 }
 
+
+<div class="modal fade theme-modal" id="yurticiTrackingModal" tabindex="-1">
+	<div class="modal-dialog modal-dialog-centered modal-lg">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="yurticiTrackingModalLabel">Yurtiçi Kargo Takip</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+			</div>
+			<div class="modal-body" id="yurticiTrackingModalBody">
+				<div class="text-muted text-center">Kargo bilgisi yükleniyor...</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+
 <!-- Kargo Takip Modal -->
 <div class="modal fade theme-modal" id="trackingModal" tabindex="-1">
 	<div class="modal-dialog modal-dialog-centered modal-lg">
@@ -285,10 +301,18 @@
 													</button>
 													@if (item.OperationTypeId == Guid.Parse(StaticValueHelpers.OrderPrepearingOperationTypeId))
 													{
-														<button id="btn-tracking-@item.Id" class="btn btn-sm btn-animation w-100 justify-content-center" data-referenceid="@item.DHLReferenceId"
-																		type="button">
-															Kargom Nerede?
-														</button>
+														@if (item.CargoCompany == 2)
+														{
+															<button id="yurticiTrackBtn" class="btn btn-sm btn-animation w-100 justify-content-center" data-orderid="@item.Id" type="button">
+																Yurt İçi Kargom Nerede?
+															</button>
+														}
+														if (item.CargoCompany == 1)
+														{
+															<button id="btn-tracking-@item.Id" class="btn btn-sm btn-animation w-100 justify-content-center" data-referenceid="@item.DHLReferenceId" type="button">
+																DHL	Kargom Nerede?
+															</button>
+														}
 													}
 
 												</div>

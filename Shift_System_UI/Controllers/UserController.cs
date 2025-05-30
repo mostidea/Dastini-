@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using ServiceReference1;
 using Shift_System.Application.Repositories;
 using Shift_System.Domain.Entities.Models;
 using Shift_System.Domain.Entities.Tables;
@@ -201,9 +202,10 @@ namespace Shift_System_UI.Controllers
       return Json(new { success = true, message = "Puan ve yorum başarıyla kaydedildi!" });
     }
 
+
     [HttpGet]
     [Authorize]
-    public async Task<IActionResult> TrackUserMNGShipment(string referenceId)
+    public async Task<IActionResult> DHLQueryShipment(string referenceId)
     {
       var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
@@ -236,6 +238,59 @@ namespace Shift_System_UI.Controllers
 
       return Content(json, "application/json");
     }
+
+    [HttpGet]
+    [Authorize]
+    public async Task<IActionResult> YurticiQueryShipment(Guid orderid)
+    {
+      try
+      {
+        var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        var order = await _UnitOfWork.Repository<OrderMarket>().Entities.FirstOrDefaultAsync(x => x.Id == orderid && x.AppUserId == userId);
+
+        if (order == null)
+          return Forbid();
+
+        if (order == null || string.IsNullOrEmpty(order.YurticiCargoKey)) return Json(new { success = false, message = "Sipariş veya CargoKey bulunamadı." });
+
+        var client = new ShippingOrderDispatcherServicesClient(ShippingOrderDispatcherServicesClient.EndpointConfiguration.ShippingOrderDispatcherServicesPort);
+
+        var request = new queryShipment
+        {
+          wsUserName = "4452G1183115706",
+          wsPassword = "ZGY54pi0bB49G97K",
+          wsLanguage = "TR",
+          keys = new[] { order.YurticiCargoKey },
+          keyType = 0,
+          addHistoricalData = true,
+          onlyTracking = false
+        };
+
+        var response = await client.queryShipmentAsync(request);
+        var detail = response.queryShipmentResponse.ShippingDeliveryVO.shippingDeliveryDetailVO?.FirstOrDefault();
+
+        if (detail == null) return Json(new { success = false, message = "Kargo sorgu detayı bulunamadı." });
+
+        return Json(new
+        {
+          success = true,
+          data = new
+          {
+            CargoKey = detail.cargoKey,
+            InvoiceKey = detail.invoiceKey,
+            OperationMessage = detail.operationMessage,
+            OperationStatus = detail.operationStatus,
+            JobId = detail.jobId,
+            ItemDetails = detail.shippingDeliveryItemDetailVO
+          }
+        });
+      }
+      catch (Exception ex)
+      {
+        return Json(new { success = false, message = ex.Message });
+      }
+    }
+
 
   }
 }
