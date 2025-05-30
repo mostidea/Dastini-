@@ -56,6 +56,9 @@ namespace Shift_System_UI.Data
 
     public async Task<(bool Success, string Message, string? CargoKey, string? InvoiceKey, string? JobId)> CreateShipmentAsync(OrderMarket order)
     {
+      var cargoKey = $"ORD-{order.OrderNumber}-{DateTime.Now:yyyyMMddHHmmss}";
+      var invoiceKey = $"INV-{order.OrderNumber}-{DateTime.Now:yyyyMMddHHmmss}";
+
       var client = new ShippingOrderDispatcherServicesClient(ShippingOrderDispatcherServicesClient.EndpointConfiguration.ShippingOrderDispatcherServicesPort);
       var request = new createShipment
       {
@@ -66,21 +69,21 @@ namespace Shift_System_UI.Data
           {
                     new ShippingOrderVO
                     {
-                        cargoKey = "TESTCARGO20250529",
-                        invoiceKey = "TESTINV20250529",
-                        receiverCustName = "TEST MÜŞTERİ",
-                        receiverAddress = "Maslak Mah. Büyükdere Cad. No:1",
-                        cityName = "İstanbul",
-                        townName = "Sarıyer",
-                        receiverPhone1 = "2121234567",
-                        cargoCount = 1,
-                        desi = 1,
-                        desiSpecified = true,
-                        kg = 1,
-                        kgSpecified = true,
-                        specialField1 = "1$123456#",
-                        orgReceiverCustId = "123456",
-                        emailAddress = "emrah@example.com"
+                      cargoKey = cargoKey,
+    invoiceKey = invoiceKey,
+    receiverCustName = order.AddressId != null ? order.Address!.AppUser?.FullName ?? order.FullName : order.FullName,
+    receiverAddress = order.AddressId != null ? order.Address!.AddressLine1 : order.AddressLine1,
+    cityName = order.AddressId != null ? order.Address!.City?.Name : order.City?.Name,
+    townName = order.AddressId != null ? order.Address!.District?.Name : order.District?.Name,
+    receiverPhone1 = order.AddressId != null ? order.Address!.AppUser?.PhoneNumber ?? order.PhoneNumber : order.PhoneNumber,
+    emailAddress = order.AddressId != null ? order.Address!.AppUser?.Email ?? order.Email : order.Email,
+    cargoCount = 1,
+    desi = 1,
+    desiSpecified = true,
+    kg = 1,
+    kgSpecified = true,
+    specialField1 = "1$123456#",
+    orgReceiverCustId = "123456"
                     }
                 }
       };
