@@ -1,5 +1,6 @@
 ﻿using System.Security.Claims;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;
 using Shift_System.Application.Repositories;
 using Shift_System.Domain.Entities.Models;
@@ -21,12 +22,13 @@ namespace Shift_System.Application.Interfaces
     private readonly IUnitOfWork _UnitOfWork;
     private readonly GeoLocationService _GeoLocationService;
     private readonly IHttpContextAccessor _HttpContextAccessor;
-
-    public OrderServiceMarket(GeoLocationService geoLocationService, IHttpContextAccessor httpContextAccessor, IUnitOfWork unitOfWork)
+    private readonly IHubContext<NotificationHub> _HubContext;
+    public OrderServiceMarket(IHubContext<NotificationHub> hubContext, GeoLocationService geoLocationService, IHttpContextAccessor httpContextAccessor, IUnitOfWork unitOfWork)
     {
       _GeoLocationService = geoLocationService;
       _HttpContextAccessor = httpContextAccessor;
       _UnitOfWork = unitOfWork;
+      _HubContext = hubContext;
     }
 
     public async Task<(bool Success, string Message, string? OrderId)> AddOrder(Guid? addressId, Guid? cityId, Guid? districtId, Guid? neighbourhoodId, string? addressLine1, string? postalCode, string? fullname, string? email, string? phone)
@@ -84,10 +86,7 @@ namespace Shift_System.Application.Interfaces
       bool isStockAvailable = true;
       foreach (var item in basket)
       {
-        var stock = await _UnitOfWork.Repository<ProductStockOfStore>().Entities
-            .Where(ps => ps.StoreId == nearestStoreId && ps.ProductId == item.ProductId && ps.ProductVariantId == item.ProductVariantId)
-            .Select(ps => ps.Quantity)
-            .FirstOrDefaultAsync();
+        var stock = await _UnitOfWork.Repository<ProductStockOfStore>().Entities.Where(ps => ps.StoreId == nearestStoreId && ps.ProductId == item.ProductId && ps.ProductVariantId == item.ProductVariantId).Select(ps => ps.Quantity).FirstOrDefaultAsync();
 
         if (stock < item.Quantity)
         {
@@ -145,6 +144,20 @@ namespace Shift_System.Application.Interfaces
           }
         }
       }
+
+      var _findOrder = await _UnitOfWork.Repository<Order>().Entities.FirstOrDefaultAsync(o => o.Id == order.Id);
+      var storeOwnerId = await _UnitOfWork.Repository<Store>().Entities.Where(x => x.Id == _findOrder.StoreId).Select(x => x.UserId).FirstOrDefaultAsync();
+      string _MessageCompare = _findOrder?.OrderNumber + " Numaralı Market Siparişi Geldi!";
+
+      var _notifiDto = new Notification
+      {
+        Description = _MessageCompare,
+        AppUserId = Guid.Parse(storeOwnerId).ToString(),
+        DataId = _findOrder.Id,
+        OperationTypeId = Guid.Parse(StaticValueHelpers.NewMarketOrderOperationTypeId),
+      };
+      await _UnitOfWork.Repository<Notification>().AddAsync(_notifiDto);
+      await _HubContext.Clients.User(storeOwnerId).SendAsync("ReceiveNotification", _MessageCompare);
 
       try
       {
@@ -320,5 +333,6 @@ namespace Shift_System.Application.Interfaces
 
       return orderDetails;
     }
+
   }
 }
