@@ -9,65 +9,33 @@
 }
 
 
-<div class="modal fade theme-modal" id="yurticiTrackingModal" tabindex="-1">
-	<div class="modal-dialog modal-dialog-centered modal-lg">
+<!-- Kargo Takip Modalı (Hem DHL hem Yurtiçi için ortak) -->
+<div class="modal fade" id="trackingModal" tabindex="-1" aria-labelledby="trackingModalLabel" aria-hidden="true">
+	<div class="modal-dialog modal-lg modal-dialog-scrollable">
 		<div class="modal-content">
-			<div class="modal-header">
-				<h5 class="modal-title" id="yurticiTrackingModalLabel">Yurtiçi Kargo Takip</h5>
-				<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+			<div class="modal-header bg-info text-white">
+				<h5 class="modal-title" id="trackingModalLabel">
+					<i class="fa-solid fa-truck me-2"></i>Kargo Takip Bilgileri
+				</h5>
+				<button type="button" class="btn-close text-white" data-bs-dismiss="modal" aria-label="Kapat"></button>
 			</div>
-			<div class="modal-body" id="yurticiTrackingModalBody">
-				<div class="text-muted text-center">Kargo bilgisi yükleniyor...</div>
-			</div>
-		</div>
-	</div>
-</div>
-
-
-<!-- Kargo Takip Modal -->
-<div class="modal fade theme-modal" id="trackingModal" tabindex="-1">
-	<div class="modal-dialog modal-dialog-centered modal-lg">
-		<div class="modal-content">
-			<div class="modal-header">
-				<h5 class="modal-title">Kargo Takip Bilgisi</h5>
-				<button type="button" class="btn-close" data-bs-dismiss="modal">
-					<i class="fa-solid fa-xmark"></i>
-				</button>
-			</div>
-			<div class="modal-body">
-				<div id="trackingContent" class="text-center">
-					<p class="text-muted">Kargo takip bilgisi yükleniyor...</p>
-				</div>
+			<div class="modal-body" id="trackingContent">
+				<!-- JS ile dolacak -->
 			</div>
 			<div class="modal-footer">
-				<button class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Kapat</button>
+				<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
 			</div>
 		</div>
 	</div>
 </div>
 
 
-<div class="modal fade theme-modal" id="trackingModal" tabindex="-1">
-	<div class="modal-dialog modal-dialog-centered modal-lg">
-		<div class="modal-content">
-			<div class="modal-header">
-				<h5 class="modal-title">Kargo Takip Bilgisi</h5>
-				<button type="button" class="btn-close" data-bs-dismiss="modal">
-					<i class="fa-solid fa-xmark"></i>
-				</button>
-			</div>
-			<div class="modal-body">
-				<div id="trackingContent" class="text-center">
-					<i class="fa-solid fa-truck fs-1 mb-3 d-block"></i>
-					<p class="text-muted">Kargo takip bilgisi yükleniyor...</p>
-				</div>
-			</div>
-			<div class="modal-footer">
-				<button class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Kapat</button>
-			</div>
-		</div>
-	</div>
-</div>
+
+
+ 
+
+
+ 
 
 
 
@@ -299,19 +267,24 @@
 													<button style="color:white" class="btn btn-sm theme-bg-color ms-3 fire-button toggle-detail" type="button">
 														Detay
 													</button>
+												
 													@if (item.OperationTypeId == Guid.Parse(StaticValueHelpers.OrderPrepearingOperationTypeId))
 													{
-														@if (item.CargoCompany == 2)
+														if (item.CargoCompany == 2)
 														{
-															<button id="yurticiTrackBtn" class="btn btn-sm btn-animation w-100 justify-content-center" data-orderid="@item.Id" type="button">
-																Yurt İçi Kargom Nerede?
-															</button>
+					<button class="btn btn-sm btn-animation w-100 justify-content-center track-btn"
+									data-type="yurtici"
+									data-id="@item.Id">
+						Yurt İçi Kargom Nerede?
+					</button>
 														}
-														if (item.CargoCompany == 1)
+														else if (item.CargoCompany == 1)
 														{
-															<button id="btn-tracking-@item.Id" class="btn btn-sm btn-animation w-100 justify-content-center" data-referenceid="@item.DHLReferenceId" type="button">
-																DHL	Kargom Nerede?
-															</button>
+					<button class="btn btn-sm btn-animation w-100 justify-content-center track-btn"
+									data-type="dhl"
+									data-id="@item.DHLReferenceId">
+						DHL Kargom Nerede?
+					</button>
 														}
 													}
 

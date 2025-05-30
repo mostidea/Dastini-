@@ -6,7 +6,6 @@ document.querySelectorAll(".toggle-detail").forEach(function (btn) {
   });
 });
 
-
 // --- Ekleme için şehir -> ilçe -> mahalle ---
 function getDistrictsForAdd(cityId) {
   if (!cityId) return;
@@ -47,8 +46,6 @@ function getNeighbourhoodsForEdit(districtId) {
   });
 }
 
-
-
 // --- Güncelleme modalı aç ---
 function openEditModal(id) {
   $.get(`/User/GetById?id=${id}`, function (res) {
@@ -73,7 +70,6 @@ function openEditModal(id) {
     }, 300);
   });
 }
-
 
 function submitAddress() {
   const data = {
@@ -122,7 +118,6 @@ function submitAddress() {
   });
 }
 
-
 function submitEditAddress() {
   const data = {
     Id: $('#edit-id').val(),
@@ -170,91 +165,6 @@ function submitEditAddress() {
     }
   });
 }
-
-
-
-//---------------------------------------------------------------------------------------------------
-
-document.addEventListener("DOMContentLoaded", function () {
-  document.querySelectorAll("button[id^='btn-rate-']").forEach(button => {
-    button.addEventListener("click", function () {
-      const productId = this.getAttribute("data-productid");
-      const productName = this.getAttribute("data-productname");
-
-      // Form resetle
-      document.getElementById("productId").value = productId;
-      document.getElementById("comment").value = "";
-      document.getElementById("ratingValue").value = "";
-
-      // Yıldızları temizle
-      document.querySelectorAll(".star-icon").forEach(star => {
-        star.classList.remove("text-warning");
-      });
-
-      // Modal başlığını güncelle
-      document.getElementById("ratingModalTitle").innerText = productName + " için puan ver & yorum yap";
-
-      // Modalı aç
-      const modal = new bootstrap.Modal(document.getElementById("ratingCommentModal"));
-      modal.show();
-    });
-  });
-
-  // Yıldız puanlama işlemi
-  document.querySelectorAll(".star-icon").forEach(star => {
-    star.addEventListener("click", function () {
-      const value = this.getAttribute("data-value");
-      document.getElementById("ratingValue").value = value;
-
-      document.querySelectorAll(".star-icon").forEach(s => {
-        s.classList.remove("text-warning");
-        if (s.getAttribute("data-value") <= value) {
-          s.classList.add("text-warning");
-        }
-      });
-    });
-  });
-});
-document.addEventListener("DOMContentLoaded", function () {
-  // Kargom Nerede butonlarına tıklanınca modal aç
-  document.querySelectorAll(".btn-tracking").forEach(button => {
-    button.addEventListener("click", function () {
-      const orderId = this.getAttribute("data-orderid");
-      const trackingContent = document.getElementById("trackingContent");
-
-      // Yükleniyor mesajı
-      trackingContent.innerHTML = `
-          <i class="fa-solid fa-truck fs-1 mb-3 d-block"></i>
-          <p class="text-muted">Kargo takip bilgisi yükleniyor...</p>
-        `;
-
-      // Modalı göster
-      const modal = new bootstrap.Modal(document.getElementById("trackingModal"));
-      modal.show();
-
-      // AJAX ile takip bilgisi getir
-      fetch(`/User/GetTrackingInfo?id=${orderId}`)
-        .then(response => response.json())
-        .then(data => {
-          if (data.success) {
-            trackingContent.innerHTML = `
-                <h5 class="mb-3">Takip No: ${data.trackingNumber}</h5>
-                <p>Kargo Firması: ${data.cargoCompany}</p>
-                <a href="${data.trackingUrl}" target="_blank" class="btn btn-sm btn-info mt-3">
-                  Takip Sayfasına Git
-                </a>
-              `;
-          } else {
-            trackingContent.innerHTML = `<p class="text-danger">${data.message}</p>`;
-          }
-        })
-        .catch(() => {
-          trackingContent.innerHTML = `<p class="text-danger">Takip bilgisi alınamadı.</p>`;
-        });
-    });
-  });
-});
-
 
 function submitRating() {
   const productId = document.getElementById("productId").value;
@@ -308,90 +218,131 @@ function submitRating() {
 }
 
 
+//---------------------------------------------------------------------------------------------------
 
 document.addEventListener("DOMContentLoaded", function () {
-  const allTrackingButtons = document.querySelectorAll("button[id^='btn-tracking-']");
-  allTrackingButtons.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      const referenceId = btn.getAttribute("data-referenceid");
-      showTrackingModal(referenceId);
+  document.querySelectorAll("button[id^='btn-rate-']").forEach(button => {
+    button.addEventListener("click", function () {
+      const productId = this.getAttribute("data-productid");
+      const productName = this.getAttribute("data-productname");
+
+      // Form resetle
+      document.getElementById("productId").value = productId;
+      document.getElementById("comment").value = "";
+      document.getElementById("ratingValue").value = "";
+
+      // Yıldızları temizle
+      document.querySelectorAll(".star-icon").forEach(star => {
+        star.classList.remove("text-warning");
+      });
+
+      // Modal başlığını güncelle
+      document.getElementById("ratingModalTitle").innerText = productName + " için puan ver & yorum yap";
+
+      // Modalı aç
+      const modal = new bootstrap.Modal(document.getElementById("ratingCommentModal"));
+      modal.show();
+    });
+  });
+
+  // Yıldız puanlama işlemi
+  document.querySelectorAll(".star-icon").forEach(star => {
+    star.addEventListener("click", function () {
+      const value = this.getAttribute("data-value");
+      document.getElementById("ratingValue").value = value;
+
+      document.querySelectorAll(".star-icon").forEach(s => {
+        s.classList.remove("text-warning");
+        if (s.getAttribute("data-value") <= value) {
+          s.classList.add("text-warning");
+        }
+      });
     });
   });
 });
 
-function showTrackingModal(referenceId) {
-  const container = document.getElementById("trackingContent");
-  const modal = new bootstrap.Modal(document.getElementById("trackingModal"));
 
-  container.innerHTML = `<div class="text-muted text-center">Yükleniyor...</div>`;
-  modal.show();
 
-  $.ajax({
-    url: "/User/DHLQueryShipment?referenceId=" + referenceId,
-    type: "GET",
-    success: function (res) {
-      if (res && Array.isArray(res)) {
-        let html = "<ul class='list-group'>";
-        res.forEach(item => {
-          html += `
-            <li class="list-group-item">
-              <strong>${item.eventDateTime}</strong> - ${item.eventStatus} (${item.location})<br>
-              <small class="text-muted">${item.locationAddress} - ${item.locationPhone}</small>
-            </li>`;
+//---------------------------------------------------------------------------------------------------
+
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".track-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const type = this.getAttribute("data-type");
+      const id = this.getAttribute("data-id");
+      const container = document.getElementById("trackingContent");
+
+      container.innerHTML = `
+        <div class="text-center py-4">
+          <i class="fa-solid fa-truck fs-1 mb-3 d-block"></i>
+          <p class="text-muted">Kargo takip bilgisi yükleniyor...</p>
+        </div>`;
+
+      const modal = new bootstrap.Modal(document.getElementById("trackingModal"));
+      modal.show();
+
+      if (type === "yurtici") {
+        $.post(`/Panel/OrdersMarket/YurticiQueryShipmentRaw?orderid=${id}`, function (res) {
+          let html = `
+            <h6 class="mb-2 text-dark">Gönderi Bilgileri</h6>
+            <div class="table-responsive">
+              <table class="table table-bordered table-striped">
+                <thead class="table-light">
+                  <tr>
+                    <th>CargoKey</th>
+                    <th>InvoiceKey</th>
+                    <th>Durum</th>
+                    <th>Mesaj</th>
+                    <th>JobId</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>${res.data.cargoKey || "-"}</td>
+                    <td>${res.data.invoiceKey || "-"}</td>
+                    <td>${res.data.operationStatus || "-"}</td>
+                    <td>${res.data.operationMessage || "-"}</td>
+                    <td>${res.data.jobId || "-"}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>`;
+
+          if (res.data.itemDetails && res.data.itemDetails.length > 0) {
+            html += `
+              <h6 class="mb-2 text-dark">Gönderi İşlem Geçmişi</h6>
+              <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                  <thead class="table-light">
+                    <tr>
+                      <th>Tarih</th>
+                      <th>Durum</th>
+                      <th>Açıklama</th>
+                    </tr>
+                  </thead>
+                  <tbody>`;
+
+            res.data.itemDetails.forEach(item => {
+              html += `
+                    <tr>
+                      <td>${item.operationDate || "-"}</td>
+                      <td>${item.operationStatus || "-"}</td>
+                      <td>${item.operationMessage || "-"}</td>
+                    </tr>`;
+            });
+
+            html += `</tbody></table></div>`;
+          }
+
+          container.innerHTML = html;
+        }).fail(xhr => {
+          container.innerHTML = `<div class="alert alert-danger">Hata oluştu: ${xhr.responseText}</div>`;
         });
-        html += "</ul>";
-        container.innerHTML = html;
-      } else {
-        container.innerHTML = `<div class="alert alert-warning">Takip bilgisi bulunamadı.</div>`;
       }
-    },
-    error: function () {
-      container.innerHTML = `<div class="alert alert-danger">Takip bilgisi alınamadı.</div>`;
-    }
-  });
-}
 
-
-
-
-$("#yurticiTrackBtn").click(function () {
-  const orderId = $(this).data("orderid");
-  if (!orderId) return;
-
-  $("#yurticiTrackingModalBody").html('<div class="text-muted text-center">Veriler yükleniyor...</div>');
-  $("#yurticiTrackingModal").modal("show");
-
-  $.ajax({
-    url: `/User/YurticiQueryShipment?orderid=${orderId}`,
-    type: "GET",
-    success: function (res) {
-      if (res.success === true && res.data) {
-        let html = `
-          <div class="table-responsive mb-3">
-            <table class="table table-bordered table-striped">
-              <thead class="table-light">
-                <tr>
-                  <th>CargoKey</th>
-                  <th>InvoiceKey</th>
-                  <th>Durum</th>
-                  <th>Mesaj</th>
-                  <th>JobId</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>${res.data.cargoKey || "-"}</td>
-                  <td>${res.data.invoiceKey || "-"}</td>
-                  <td>${res.data.operationStatus || "-"}</td>
-                  <td>${res.data.operationMessage || "-"}</td>
-                  <td>${res.data.jobId || "-"}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>`;
-
-        if (res.data.itemDetails && res.data.itemDetails.length > 0) {
-          html += `
+      else if (type === "dhl") {
+        $.get(`/User/DHLQueryShipment?referenceId=${id}`, function (res) {
+          let html = `
             <h6 class="mb-2 text-dark">Gönderi İşlem Geçmişi</h6>
             <div class="table-responsive">
               <table class="table table-bordered table-striped">
@@ -399,29 +350,29 @@ $("#yurticiTrackBtn").click(function () {
                   <tr>
                     <th>Tarih</th>
                     <th>Durum</th>
-                    <th>Açıklama</th>
+                    <th>Lokasyon</th>
                   </tr>
                 </thead>
                 <tbody>`;
-          res.data.itemDetails.forEach(function (item) {
+
+          res.forEach(item => {
             html += `
               <tr>
-                <td>${item.operationDate || "-"}</td>
-                <td>${item.operationStatus || "-"}</td>
-                <td>${item.operationMessage || "-"}</td>
+                <td>${item.eventDateTime || "-"}</td>
+                <td>${item.eventStatus || "-"}</td>
+                <td>
+                  ${item.location || "-"}<br/>
+                  <small class="text-muted">${item.locationAddress || ""} - ${item.locationPhone || ""}</small>
+                </td>
               </tr>`;
           });
-          html += `</tbody></table></div>`;
-        }
 
-        $("#yurticiTrackingModalBody").html(html);
-      } else {
-        $("#yurticiTrackingModalBody").html(`<div class="alert alert-warning">${res.message || "Sorgulama sonucu alınamadı."}</div>`);
+          html += `</tbody></table></div>`;
+          container.innerHTML = html;
+        }).fail(() => {
+          container.innerHTML = `<div class="alert alert-danger">DHL sorgusu başarısız oldu.</div>`;
+        });
       }
-    },
-    error: function (xhr) {
-      $("#yurticiTrackingModalBody").html(`<div class="alert alert-danger">Hata oluştu: ${xhr.responseText}</div>`);
-    }
+    });
   });
 });
-
