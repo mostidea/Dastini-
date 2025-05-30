@@ -38,17 +38,12 @@ namespace Shift_System.Application.Interfaces
 
       var basket = _HttpContextAccessor.HttpContext?.Session.GetObjectFromJson<List<BasketItem>>(BasketMarketSessionKey);
       if (basket == null || !basket.Any())
-      {
         return (false, "Sepetiniz Boş!", null);
-      }
 
       if (isUserLoggedIn && addressId == null)
-      {
         return (false, "Lütfen Adres Seçiniz!", null);
-      }
 
-      double? latitude = null;
-      double? longitude = null;
+      double? latitude = null, longitude = null;
 
       if (isUserLoggedIn)
       {
@@ -62,18 +57,14 @@ namespace Shift_System.Application.Interfaces
       else
       {
         if (cityId == null || districtId == null || neighbourhoodId == null || string.IsNullOrEmpty(addressLine1) || string.IsNullOrEmpty(postalCode))
-        {
           return (false, "Lütfen tüm adres bilgilerini doldurunuz!", null);
-        }
 
         var cityName = await _UnitOfWork.Repository<City>().Entities.Where(c => c.Id == cityId).Select(c => c.Name).FirstOrDefaultAsync();
         var districtName = await _UnitOfWork.Repository<District>().Entities.Where(d => d.Id == districtId).Select(d => d.Name).FirstOrDefaultAsync();
         var neighbourhoodName = await _UnitOfWork.Repository<Neighbourhood>().Entities.Where(n => n.Id == neighbourhoodId).Select(n => n.Name).FirstOrDefaultAsync();
 
         if (string.IsNullOrEmpty(cityName) || string.IsNullOrEmpty(districtName) || string.IsNullOrEmpty(neighbourhoodName))
-        {
           return (false, "Adres bilgileri eksik veya hatalı!", null);
-        }
 
         var fullAddress = $"{addressLine1}, {neighbourhoodName}, {districtName}, {cityName}, Türkiye";
         var coordinates = await _GeoLocationService.GetCoordinatesAsync(fullAddress);
@@ -111,7 +102,7 @@ namespace Shift_System.Application.Interfaces
         Latitude = latitude,
         Longitude = longitude,
         TotalPrice = basket.Sum(item => item.Price * item.Quantity),
-        StoreId = isStockAvailable ? nearestStoreId : null, // 📌 **Eğer stok yetersizse, StoreId null olacak**
+        StoreId = isStockAvailable ? nearestStoreId : null,
         Description = isStockAvailable ? null : "Yetersiz stoktan dolayı iptal edildi",
         OperationTypeId = Guid.Parse(StaticValueHelpers.OrderWaitingOperationTypeId)
       };
@@ -120,7 +111,7 @@ namespace Shift_System.Application.Interfaces
 
       foreach (var item in basket)
       {
-        var orderDetail = new OrderDetailMarket
+        var detail = new OrderDetailMarket
         {
           OrderMarketId = order.Id,
           ProductId = item.ProductId,
@@ -128,7 +119,7 @@ namespace Shift_System.Application.Interfaces
           Quantity = item.Quantity,
           UnitPrice = item.Price
         };
-        await _UnitOfWork.Repository<OrderDetailMarket>().AddAsync(orderDetail);
+        await _UnitOfWork.Repository<OrderDetailMarket>().AddAsync(detail);
       }
 
       if (isStockAvailable && nearestStoreId != null)
@@ -145,19 +136,25 @@ namespace Shift_System.Application.Interfaces
         }
       }
 
-      var _findOrder = await _UnitOfWork.Repository<Order>().Entities.FirstOrDefaultAsync(o => o.Id == order.Id);
-      var storeOwnerId = await _UnitOfWork.Repository<Store>().Entities.Where(x => x.Id == _findOrder.StoreId).Select(x => x.UserId).FirstOrDefaultAsync();
-      string _MessageCompare = _findOrder?.OrderNumber + " Numaralı Market Siparişi Geldi!";
-
-      var _notifiDto = new Notification
+      // 📢 Bildirim: Mağaza atanmışsa ve kullanıcı varsa
+      if (order.StoreId != null)
       {
-        Description = _MessageCompare,
-        AppUserId = Guid.Parse(storeOwnerId).ToString(),
-        DataId = _findOrder.Id,
-        OperationTypeId = Guid.Parse(StaticValueHelpers.NewMarketOrderOperationTypeId),
-      };
-      await _UnitOfWork.Repository<Notification>().AddAsync(_notifiDto);
-      await _HubContext.Clients.User(storeOwnerId).SendAsync("ReceiveNotification", _MessageCompare);
+        var storeOwnerId = await _UnitOfWork.Repository<Store>().Entities.Where(x => x.Id == order.StoreId).Select(x => x.UserId).FirstOrDefaultAsync();
+
+        if (!string.IsNullOrEmpty(storeOwnerId))
+        {
+          var _message = $"{order.OrderNumber} Numaralı Market Siparişi Geldi!";
+          var notifi = new Notification
+          {
+            Description = _message,
+            AppUserId = storeOwnerId,
+            DataId = order.Id,
+            OperationTypeId = Guid.Parse(StaticValueHelpers.NewMarketOrderOperationTypeId),
+          };
+          await _UnitOfWork.Repository<Notification>().AddAsync(notifi);
+          await _HubContext.Clients.User(storeOwnerId).SendAsync("ReceiveNotification", _message);
+        }
+      }
 
       try
       {
@@ -169,7 +166,8 @@ namespace Shift_System.Application.Interfaces
       }
 
       _HttpContextAccessor.HttpContext.Session.Remove(BasketMarketSessionKey);
-      return (true, isStockAvailable ? "Siparişiniz başarıyla oluşturuldu!" : "Siparişiniz yetersiz stok nedeniyle iptal edildi!", order.OrderNumber);
+      return (true, isStockAvailable ? "Siparişiniz başarıyla oluşturuldu!" : "Siparişiniz yetersiz stok nedeniyle iptal edildi!", order.OrderNumber
+      );
     }
 
     private async Task<Guid?> FindNearestStore(double? latitude, double? longitude)
