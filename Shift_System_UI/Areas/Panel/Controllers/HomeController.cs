@@ -197,15 +197,6 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       return View();
     }
 
-    [HttpGet]
-    public IActionResult Deneme()
-    {
-      return View();
-    }
-
-
-
-
     //DİL İŞLEMLERİ İLERDE TEMİZE ÇEKİLEBİLİR
     [HttpGet]
     public IActionResult ResourceKeys()
