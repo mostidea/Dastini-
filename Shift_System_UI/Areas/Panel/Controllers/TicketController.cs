@@ -84,8 +84,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
         TicketId = answerDto.TicketId,
         UserId = _UserId,
         Message = answerDto.Message,
-        CreatedDate = DateTime.Now
-      };
+              };
       await _DbContext.TicketAnswers.AddAsync(newAnswer);
       string notificationUserId = isSuperAdmin ? ticket.UserId : await _DbContext.Users.Where(u => _DbContext.UserRoles.Any(ur => ur.UserId == u.Id && ur.RoleId == _DbContext.Roles.FirstOrDefault(r => r.Name == "SuperAdmin").Id))
 .Select(u => u.Id).FirstOrDefaultAsync();
