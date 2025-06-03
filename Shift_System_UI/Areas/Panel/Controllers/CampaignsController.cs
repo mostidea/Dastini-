@@ -33,7 +33,9 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     {
       if (ImageFile != null)
       {
-        var fileName = $"{Guid.NewGuid()}_{Path.GetFileName(ImageFile.FileName)}";
+        var originalFileName = Path.GetFileName(ImageFile.FileName);
+        var cleanedFileName = CleanFileName(originalFileName);
+        var fileName = $"{Guid.NewGuid()}_{cleanedFileName}";
         var uploadPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/uploads/", fileName);
         await using (var stream = new FileStream(uploadPath, FileMode.Create))
           await ImageFile.CopyToAsync(stream);
@@ -138,6 +140,14 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       entity.DiscountRate = DiscountRate;
       await _UnitOfWork.Save(new CancellationToken());
       return Json(new { success = true, message = "Kampanya başarıyla güncellendi." });
+    }
+
+    private string CleanFileName(string fileName)
+    {
+      var invalidChars = Path.GetInvalidFileNameChars();
+      string cleaned = string.Concat(fileName.Where(ch => !invalidChars.Contains(ch)));
+      cleaned = cleaned.ToLowerInvariant().Replace("ç", "c").Replace("ğ", "g").Replace("ı", "i").Replace("ö", "o").Replace("ş", "s").Replace("ü", "u").Replace(" ", "-");
+      return cleaned;
     }
 
   }

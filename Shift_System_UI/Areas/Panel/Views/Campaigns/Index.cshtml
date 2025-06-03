@@ -1,5 +1,44 @@
 ﻿@model IEnumerable<Campaign>
 
+ <style>
+		.campaign-thumbnail {
+				transition: transform 0.2s ease, box-shadow 0.2s ease;
+				cursor: pointer;
+				border-radius: 4px;
+		}
+
+		.campaign-thumbnail:hover {
+				transform: scale(1.05);
+				box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+		}
+
+		.popup-image-overlay {
+				display: none;
+				position: fixed;
+				z-index: 1055; /* Bootstrap modal'ın üstünde */
+				top: 0;
+				left: 0;
+				width: 100%;
+				height: 100%;
+				background: rgba(0, 0, 0, 0.6);
+				justify-content: center;
+				align-items: center;
+		}
+
+		.popup-image-overlay img {
+				max-width: 400px;
+				max-height: 400px;
+				width: auto;
+				height: auto;
+				border-radius: 8px;
+				box-shadow: 0 0 12px rgba(0, 0, 0, 0.25);
+		}
+
+		.popup-image-overlay.show {
+				display: flex;
+		}
+</style>
+
 <div class="card shadow-lg rounded-4">
 	<div class="card-header d-flex justify-content-between align-items-center">
 		<h5 class="card-title mb-0">
@@ -27,34 +66,34 @@
 					<tbody>
 						@foreach (var item in Model)
 						{
-							<tr>
-								<td><img src="@item.ImageUrl" height="50" width="50" /></td>
-								<td> <input type="text" class="form-control form-control-sm" value="@item.Name" />	</td>
-								<td>
-									<input type="number" class="form-control form-control-sm discount-input" value="@item.DiscountRate" min="0" max="100" step="0.01" />
-								</td>
-								<td>
+								<tr>
+										<td><img src="@item.ImageUrl" class="campaign-thumbnail" height="50" width="50" /></td>
+									<td> <input type="text" class="form-control form-control-sm" value="@item.Name" />	</td>
+									<td>
+										<input type="number" class="form-control form-control-sm discount-input" value="@item.DiscountRate" min="0" max="100" step="0.01" />
+									</td>
+									<td>
 									@if (item.SubCategory != null)
 									{
 										@item.SubCategory.Name
 									}
-								</td>
-								<td>
+									</td>
+									<td>
 									@if (item.Brand != null)
 									{
 										@item.Brand.Name
 									}
-								</td>
-								<td> @item.CreatedDate </td>
-								<td>
-									<button onclick="saveCampaign(this)" data-url="/Panel/Campaigns/Delete/@item.Id" class="btn btn-sm btn-info">
-										<i class="las la-save"></i> Güncelle
-									</button>
-									<button onclick="DeleteCampaign(this)" data-url="/Panel/Campaigns/Delete/@item.Id" class="btn btn-sm btn-danger">
-										<i class="las la-times"></i> Sil
-									</button>
-								</td>
-							</tr>
+									</td>
+									<td> @item.CreatedDate </td>
+									<td>
+										<button onclick="saveCampaign(this)" data-url="/Panel/Campaigns/Delete/@item.Id" class="btn btn-sm btn-info">
+											<i class="las la-save"></i> Güncelle
+										</button>
+										<button onclick="DeleteCampaign(this)" data-url="/Panel/Campaigns/Delete/@item.Id" class="btn btn-sm btn-danger">
+											<i class="las la-times"></i> Sil
+										</button>
+									</td>
+								</tr>
 						}
 					</tbody>
 				</table>
@@ -107,12 +146,12 @@
 										<tbody>
 											@foreach (var brand in ViewBag.Brands)
 											{
-												<tr>
-													<td class="text-center">
-														<input type="checkbox" class="brandCheckbox" name="BrandIds[]" value="@brand.Id" />
-													</td>
-													<td>@brand.Name</td>
-												</tr>
+													<tr>
+														<td class="text-center">
+															<input type="checkbox" class="brandCheckbox" name="BrandIds[]" value="@brand.Id" />
+														</td>
+														<td>@brand.Name</td>
+													</tr>
 											}
 										</tbody>
 									</table>
@@ -132,12 +171,12 @@
 										<tbody>
 											@foreach (var item in ViewBag.SubCategories)
 											{
-												<tr>
-													<td class="text-center">
-														<input type="checkbox" class="subCategoryCheckbox" name="SubCategoryIds[]" value="@item.Id" />
-													</td>
-													<td>@item.Name</td>
-												</tr>
+													<tr>
+														<td class="text-center">
+															<input type="checkbox" class="subCategoryCheckbox" name="SubCategoryIds[]" value="@item.Id" />
+														</td>
+														<td>@item.Name</td>
+													</tr>
 											}
 										</tbody>
 									</table>
@@ -158,5 +197,28 @@
 </div>
 
 @section Scripts {
-	<script src="~/js/campaign/index.js"></script>
+		<script src="~/js/campaign/index.js"></script>
+		<script>
+			document.addEventListener("DOMContentLoaded", function () {
+					const thumbnails = document.querySelectorAll(".campaign-thumbnail");
+					const overlay = document.createElement("div");
+					overlay.classList.add("popup-image-overlay");
+
+					const popupImg = document.createElement("img");
+					overlay.appendChild(popupImg);
+					document.body.appendChild(overlay);
+
+					thumbnails.forEach(img => {
+							img.addEventListener("click", function () {
+									popupImg.src = this.src;
+									overlay.classList.add("show");
+							});
+					});
+
+					overlay.addEventListener("click", function () {
+							overlay.classList.remove("show");
+					});
+			});
+		</script>
+
 }
