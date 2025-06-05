@@ -7,7 +7,22 @@
 @{
 	Layout = "~/Views/Shared/_Layout.cshtml";
 	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
+	var firstVariant = Model.Variants.FirstOrDefault();
+	var isFavourite = (ViewBag.UserFavourites as List<Guid>)?.Contains(firstVariant?.Id ?? Guid.Empty) ?? false;
 }
+
+<style>
+	.favourite-icon {
+		color: #999;
+		transition: color 0.3s ease;
+	}
+
+		.favourite-icon.active {
+			color: #cd78a1;
+		}
+</style>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
 
 <!-- Product Left Sidebar Start -->
 <section class="product-section">
@@ -91,11 +106,11 @@
 
 							</div>
 
-							<div class="product-contain">
+							@* 	<div class="product-contain">
 								<p class="w-100">
 									@Model.Description
 								</p>
-							</div>
+							</div> *@
 
 							<div class="product-package">
 								<div class="product-title">
@@ -120,95 +135,73 @@
 
 							<br />
 							<div class="dynamic-checkout">
-								<button id="btnCartAddDetail" class="bg-theme btn btn-md" type="submit">
+								<button id="btnCartAddDetail" class="bg-theme w-50 btn btn-md" type="submit">
 									<i class="ri-shopping-cart-line me-1"></i> @SharedResource.GetString("addtocart", currentCulture.Name)
 								</button>
-							</div>
-
-							@{
-								var firstVariant = Model.Variants.FirstOrDefault();
-								var isFavourite = (ViewBag.UserFavourites as List<Guid>)?.Contains(firstVariant?.Id ?? Guid.Empty) ?? false;
-							}
-							<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
-
-							<style>
-								.favourite-icon {
-									color: #999;
-									transition: color 0.3s ease;
-								}
-
-									.favourite-icon.active {
-										color: #cd78a1;
-									}
-							</style>
-
-							<div class="buy-box">
-								<a href="javascript:void(0);" class="btn p-0 wishlist" id="btnFavouriteDetail" data-variantid="@firstVariant?.Id">
-									<i id="favIcon" class="@(isFavourite ? "fas" : "far") fa-heart favourite-icon @(isFavourite ? "active" : "")"></i>
-									<span id="favText">
-										@(isFavourite ? "Favorilerden Kaldır" : "Favorilere Ekle")
-									</span>
-								</a>
+								<div class="buy-box" style="margin-left:20px;">
+									<a href="javascript:void(0);" class="btn p-0 wishlist" id="btnFavouriteDetail" data-variantid="@firstVariant?.Id">
+										<i id="favIcon" class="@(isFavourite ? "fas" : "far") fa-heart favourite-icon @(isFavourite ? "active" : "")"></i>
+										<span id="favText">
+											@(isFavourite ? "Favorilerden Kaldır" : "Favorilere Ekle")
+										</span>
+									</a>
+								</div>
 							</div>
 
 							<div class="pickup-box">
-								<div class="product-title">
-									<h4>Store Information</h4>
-								</div>
 
-								<div class="pickup-detail">
-									<h4 class="text-content w-100">
-										I would like the people that buy my clothes to
-										understand that for me it's one small piece of art. I love the 2000s because
-										everyone started to love haute couture. The only way to do something in
-										depth is to work hard.
-									</h4>
-								</div>
+								@* 		<ul class="select-package">
+									@foreach (var variant in Model.Variants)
+									{
+										<li>
+											<a href="javascript:void(0)" class="variant-option"
+											data-id="@variant.Id" data-size="@variant.Size"
+											data-color="@variant.Color" data-code="@variant.Code"
+											data-stock="@variant.Stock" data-price="@variant.Price">
+												@variant.Color / @variant.Size
+											</a>
+										</li>
+									}
+								</ul> *@
 
 								<div class="product-info">
-									<ul class="product-info-list product-info-list-2">
-										<li>Type : <a href="javascript:void(0)">Long Sleeve</a></li>
-										<li>MFG : <a href="javascript:void(0)">Jun 4, 2022</a></li>
-										<li>Stock : <a href="javascript:void(0)">5 Items Left</a></li>
-									</ul>
+									<table class="table table-bordered product-variant-table">
+										<thead>
+											<tr>
+												<th>Renk</th>
+												<th>Beden</th>
+												<th>Merkez Stok </th>
+												<th>Fiyat</th>
+											</tr>
+										</thead>
+										<tbody>
+											@foreach (var variant in Model.Variants)
+											{
+												<tr>
+													<td>@variant.Color</td>
+													<td>@variant.Size</td>
+													<td>@variant.Stock</td>
+													<td>@variant.Price.ToString("C")</td>
+												</tr>
+											}
+										</tbody>
+									</table>
+
 								</div>
 							</div>
 
 							<div class="payment-option">
 								<div class="product-title">
-									<h4>Guaranteed Safe Checkout</h4>
+									<h4>Ödeme Seçenekleri </h4>
 								</div>
 								<ul>
+
 									<li>
 										<a href="javascript:void(0)">
-											<img src="https://themes.pixelstrap.com/fastkart/assets/images/product/payment/1.svg"
-													 class="blur-up lazyload" alt="">
+											<img src="https://papel.com.tr/_next/static/media/logo-symbol-with-text.17a044f4.svg" class="blur-up lazyload" alt="">
 										</a>
 									</li>
-									<li>
-										<a href="javascript:void(0)">
-											<img src="https://themes.pixelstrap.com/fastkart/assets/images/product/payment/2.svg"
-													 class="blur-up lazyload" alt="">
-										</a>
-									</li>
-									<li>
-										<a href="javascript:void(0)">
-											<img src="https://themes.pixelstrap.com/fastkart/assets/images/product/payment/3.svg"
-													 class="blur-up lazyload" alt="">
-										</a>
-									</li>
-									<li>
-										<a href="javascript:void(0)">
-											<img src="https://themes.pixelstrap.com/fastkart/assets/images/product/payment/4.svg"
-													 class="blur-up lazyload" alt="">
-										</a>
-									</li>
-									<li>
-										<a href="javascript:void(0)">
-											<img src="https://themes.pixelstrap.com/fastkart/assets/images/product/payment/5.svg"
-													 class="blur-up lazyload" alt="">
-										</a>
-									</li>
+
 								</ul>
 							</div>
 						</div>
@@ -220,19 +213,6 @@
 								<li class="nav-item" role="presentation">
 									<button class="nav-link active" id="description-tab" data-bs-toggle="tab" data-bs-target="#description" type="button" role="tab">
 										Açıklama
-									</button>
-								</li>
-
-								<li class="nav-item" role="presentation">
-									<button class="nav-link" id="info-tab" data-bs-toggle="tab" data-bs-target="#info" type="button" role="tab">
-										Additional info
-									</button>
-								</li>
-
-								<li class="nav-item" role="presentation">
-									<button class="nav-link" id="care-tab" data-bs-toggle="tab" data-bs-target="#care" type="button" role="tab">
-										Care
-										Instructions
 									</button>
 								</li>
 
@@ -250,56 +230,13 @@
 
 										<div class="nav-desh">
 											<div class="desh-title">
-												<h5>Organic:</h5>
+												<h5></h5>
 											</div>
 											<p>
-												vitae et leo duis ut diam quam nulla porttitor massa id neque aliquam
-
+												@Model.Description
 											</p>
 										</div>
 
-										<div class="banner-contain nav-desh">
-											<img src="../assets/images/vegetable/banner/14.jpg" class="bg-img blur-up lazyload" alt="">
-											<div class="banner-details p-center banner-b-space w-100 text-center">
-												<div>
-													<h6 class="ls-expanded theme-color mb-sm-3 mb-1">SUMMER</h6>
-													<h2>VEGETABLE</h2>
-													<p class="mx-auto mt-1">Save up to 5% OFF</p>
-												</div>
-											</div>
-										</div>
-
-										<div class="nav-desh">
-											<div class="desh-title">
-												<h5>From The Manufacturer:</h5>
-											</div>
-											<p>
-												Jelly beans shortbread chupa chups carrot cake jelly-o halvah apple
-											</p>
-
-										</div>
-									</div>
-								</div>
-
-								<div class="tab-pane fade" id="info" role="tabpanel">
-									<div class="table-responsive">
-										<table class="table info-table">
-											<tbody>
-												<tr>
-													<td>Specialty</td>
-													<td>Vegetarian</td>
-												</tr>
-
-											</tbody>
-										</table>
-									</div>
-								</div>
-
-								<div class="tab-pane fade" id="care" role="tabpanel">
-									<div class="information-box">
-										<ul>
-											<li> Store cream cakes in a refrigerator.  </li>
-										</ul>
 									</div>
 								</div>
 
@@ -309,9 +246,7 @@
 									var avgRating = totalCount > 0 ? ratings.Average() : 0;
 									var rounded = (int)Math.Round(avgRating);
 
-									var ratingGroups = ratings
-									.GroupBy(r => r)
-									.ToDictionary(g => g.Key, g => g.Count());
+									var ratingGroups = ratings.GroupBy(r => r).ToDictionary(g => g.Key, g => g.Count());
 
 									int GetRatingCount(int star) => ratingGroups.ContainsKey(star) ? ratingGroups[star] : 0;
 									int GetRatingPercent(int star) => totalCount > 0 ? (int)(GetRatingCount(star) * 100.0 / totalCount) : 0;
@@ -359,9 +294,9 @@
 														{
 															<li>
 																<div class="people-box">
-																	<div class="people-image people-text">
-																		<img alt="user" class="img-fluid" src="~/fastkarttheme/assets/images/review/1.jpg">
-																	</div>
+																	@* <div class="people-image people-text"> *@
+																	@* <img alt="user" class="img-fluid" src="~/fastkarttheme/assets/images/review/1.jpg"> *@
+																	@* </div> *@
 																	<div class="people-comment">
 																		<div class="people-name">
 																			<a href="javascript:void(0)" class="name">@feedback.FullName</a>

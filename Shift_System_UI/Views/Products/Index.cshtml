@@ -71,7 +71,7 @@
 							<div class="accordion-item">
 								<h2 class="accordion-header" id="headingTwo">
 									<button class="accordion-button collapsed" type="button"
-											data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+													data-bs-toggle="collapse" data-bs-target="#collapseTwo">
 										<span>   @SharedResource.GetString("brands", currentCulture.Name) </span>
 									</button>
 								</h2>
@@ -113,48 +113,41 @@
 
 							<div class="accordion-item">
 								<h2 class="accordion-header" id="headingSix">
-									<button class="accordion-button collapsed" type="button"
-											data-bs-toggle="collapse" data-bs-target="#collapseSix">
+									<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSix">
 										<span>Rating</span>
 									</button>
 								</h2>
 								<div id="collapseSix" class="accordion-collapse collapse show">
 									<div class="accordion-body">
 										<ul class="category-list custom-padding">
-											<li>
-												<div class="form-check ps-0 m-0 category-list-box">
-													<input class="checkbox_animated" type="checkbox">
-													<div class="form-check-label">
-														<ul class="rating">
-															<li>
-																<i data-feather="star" class="fill"></i>
-															</li>
-															<li>
-																<i data-feather="star" class="fill"></i>
-															</li>
-															<li>
-																<i data-feather="star"></i>
-															</li>
-															<li>
-																<i data-feather="star" class="fill"></i>
-															</li>
-															<li>
-																<i data-feather="star" class="fill"></i>
-															</li>
-														</ul>
-														<span class="text-content"> (5 Star) </span>
+											@for (int i = 5; i >= 1; i--)
+											{
+												<li id="rating-@i">
+													<div class="form-check ps-0 m-0 category-list-box">
+														<input class="checkbox_animated" type="checkbox" id="check-@i" />
+														<div class="form-check-label">
+															<ul class="rating">
+																@for (int j = 1; j <= 5; j++)
+																{
+																	<li>
+																		<i data-feather="star" class="@(j <= i ? "fill" : "")"></i>
+																	</li>
+																}
+															</ul>
+															<span class="text-content">(@i Yıldız)</span>
+														</div>
 													</div>
-												</div>
-											</li>
+												</li>
+											}
 										</ul>
+
 									</div>
 								</div>
 							</div>
 
 							<div class="accordion-item">
 								<h2 class="accordion-header" id="headingFour">
-									<button class="accordion-button collapsed" type="button"
-											data-bs-toggle="collapse" data-bs-target="#collapseFour">
+									<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour">
 										<span>@SharedResource.GetString("sizes", currentCulture.Name)</span>
 									</button>
 								</h2>
@@ -180,8 +173,7 @@
 
 							<div class="accordion-item">
 								<h2 class="accordion-header" id="headingFive">
-									<button class="accordion-button collapsed" type="button"
-											data-bs-toggle="collapse" data-bs-target="#collapseFive">
+									<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive">
 										<span>  @SharedResource.GetString("colors", currentCulture.Name) </span>
 									</button>
 								</h2>
@@ -204,7 +196,6 @@
 									</div>
 								</div>
 							</div>
-
 
 						</div>
 						<hr />
@@ -234,7 +225,7 @@
 							<h5 class="text-content">Sort By :</h5>
 							<div class="dropdown">
 								<button class="dropdown-toggle" type="button" id="dropdownMenuButton1"
-										data-bs-toggle="dropdown">
+												data-bs-toggle="dropdown">
 									<span>Most Popular</span> <i class="fa-solid fa-angle-down"></i>
 								</button>
 								<ul class="dropdown-menu">
@@ -275,7 +266,7 @@
 
 				<br />
 				<br />
-			 
+
 				<nav class="custom-pagination">
 					<div class="pagination justify-content-center">
 						<!-- Daha Fazla Yükle Butonu -->
@@ -304,45 +295,45 @@
 	<script type="text/javascript">
 
 				$(document).on("click", ".add-to-favourite-btn", function () {
-		  var $btn = $(this);
-		  var $icon = $btn.find("i");
-		  var variantId = $btn.data("variantid");
+			var $btn = $(this);
+			var $icon = $btn.find("i");
+			var variantId = $btn.data("variantid");
 
-		  if (!variantId) {
+			if (!variantId) {
 			Swal.fire({
-			  icon: "warning",
-			  text: "Varyant bulunamadı!",
-			  confirmButtonText: "Tamam"
+				icon: "warning",
+				text: "Varyant bulunamadı!",
+				confirmButtonText: "Tamam"
 			});
 			return;
-		  }
+			}
 
-		  $.ajax({
+			$.ajax({
 			url: "/Products/AddFavourite", // İSİM DEĞİŞMEDİ
 			type: "POST",
 			data: { ProductVariantId: variantId },
 			success: function (response) {
-			  Swal.fire({
+				Swal.fire({
 				icon: response.success ? "success" : "warning",
 				text: response.message
-			  });
+				});
 
-			  if (response.success) {
+				if (response.success) {
 				if (response.isFavourite) {
-				  $icon.removeClass("far").addClass("fas").addClass("active");
+					$icon.removeClass("far").addClass("fas").addClass("active");
 				} else {
-				  $icon.removeClass("fas").addClass("far").removeClass("active");
+					$icon.removeClass("fas").addClass("far").removeClass("active");
 				}
-			  }
+				}
 			},
 			error: function () {
-			  Swal.fire({
+				Swal.fire({
 				icon: "error",
 				title: "Bağlantı Hatası!",
 				text: "Lütfen tekrar deneyin."
-			  });
+				});
 			}
-		  });
+			});
 		});
 
 
