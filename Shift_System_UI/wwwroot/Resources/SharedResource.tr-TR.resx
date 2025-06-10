@@ -810,4 +810,13 @@
   <data name="help" xml:space="preserve">
     <value>Yardım</value>
   </data>
+  <data name="answers" xml:space="preserve">
+    <value>Cevaplar</value>
+  </data>
+  <data name="addanswer" xml:space="preserve">
+    <value>Cevap Ekle</value>
+  </data>
+  <data name="ticketdetail" xml:space="preserve">
+    <value>Talep Detay</value>
+  </data>
 </root>

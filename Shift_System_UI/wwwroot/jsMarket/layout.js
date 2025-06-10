@@ -122,7 +122,7 @@ $(document).ready(function () {
       if (area.hasClass('slick-initialized')) {
         area.slick('unslick');
       }
-      area.slick({ autoplay: true, autoplaySpeed: 3500, speed: 750, infinite: true, arrows: false, dots: false, slidesToShow: 1 });
+      area.slick({ autoplay: true, autoplaySpeed: 2500, speed: 750, infinite: true, arrows: false, dots: false, slidesToShow: 1 });
     },
     error: function () {
       console.error("Duyurular alınırken hata oluştu.");

@@ -28,12 +28,12 @@
 					<tbody>
 						<tr>
 							<td>
-								<div class="@(Model.EmailConfirmed ? "text-info" : "text-warning")">
+								<div class="@(Model.EmailConfirmed ? "text-primary" : "text-warning")">
 									@(Model.EmailConfirmed ? "Aktif" : "Pasif")
 								</div>
 							</td>
 							<td>
-								<div class="@(Model.TwoFactorEnabled ? "text-info" : "text-danger")">
+								<div class="@(Model.TwoFactorEnabled ? "text-primary" : "text-danger")">
 									@(Model.TwoFactorEnabled ? "Açık" : "Kapalı")
 								</div>
 							</td>
@@ -41,7 +41,7 @@
 							<td>
 								@foreach (var role in Model.Roles)
 								{
-									<div class="text-success">@role</div>
+										<div class="text-primary">@role</div>
 								}
 							</td>
 						</tr>
