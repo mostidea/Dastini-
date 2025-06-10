@@ -4,16 +4,15 @@ namespace Shift_System.Domain.Entities.Tables
 {
     public class Ticket : BaseAuditableEntity
     {
-        // İşlem Tipi ile ilişki
-        public Guid OperationTypeId { get; set; } // Nullable Foreign Key
-        public OperationType OperationType { get; set; } // Navigation Property
+        
+        public Guid OperationTypeId { get; set; } 
+        public OperationType OperationType { get; set; } 
 
 
         public string? UserId { get; set; }
         public AppUser? AppUser { get; set; }
 
-
-        
+            
 
         public bool UserApproved { get; set; }
         public string? FilePath { get; set; }

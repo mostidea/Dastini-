@@ -72,13 +72,13 @@
 					<!-- PDF Çıktısı Butonu -->
 					<a href="@Url.Action("ExportToPdfMarket", "Reports", new { searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter })"
 						 class="btn btn-info btn-sm report-btn">
-						<i class="las la-file-pdf"></i> <span>PDF Rapor Çıktısı</span>
+						<i class="las la-file-pdf"></i> <span>  @SharedResource.GetString("exporttopdf", currentCulture.Name) </span>
 					</a>
 
 					<!-- Excel Çıktısı Butonu -->
 					<a href="@Url.Action("ExportToExcelMarket", "Reports", new { searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter })"
 						 class="btn btn-success btn-sm report-btn">
-						<i class="las la-file-excel"></i> <span>Excel Rapor Çıktısı</span>
+						<i class="las la-file-excel"></i> <span> @SharedResource.GetString("exporttoexcel", currentCulture.Name) </span>
 					</a>
 
 				</div>

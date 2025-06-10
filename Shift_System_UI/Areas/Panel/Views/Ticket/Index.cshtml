@@ -1,5 +1,4 @@
-﻿@using static Shift_System_UI.Areas.Panel.Controllers.TicketController
-@model IEnumerable<TicketListDto>
+﻿@model IEnumerable<TicketListDto>
 
 @{
 	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
@@ -48,9 +47,21 @@
 							{
 								<tr>
 									<td>
-										<a style="color:blue" href="/Panel/Ticket/Details?id=@ticket.Id"> @ticket.TicketNumber </a>
+												<a style="color:blue" href="/Panel/Ticket/Details?id=@ticket.TicketNumber"> @ticket.TicketNumber </a>
 									</td>
-									<td>@ticket.Subject</td>
+									<td>
+										@{
+											var subj = (TicketSubjectType)(ticket.Subject ?? 0);
+											@SharedResource.GetString(subj switch
+												{
+													TicketSubjectType.Order => "order",
+													TicketSubjectType.Payment => "payment",
+													TicketSubjectType.ProductIssues => "productissues",
+													TicketSubjectType.GeneralSupport => "generalsupport",
+													_ => "unknown"
+												}, currentCulture.Name)
+										}
+									</td>
 									<td>@ticket.CreatedDate.ToString("dd.MM.yyyy HH:mm")</td>
 									<td>
 										@if (ticket.UserApproved == true)
@@ -90,10 +101,10 @@
 					<div class="mb-3">
 						<label for="operationTypeId" class="form-label"> @SharedResource.GetString("subject", currentCulture.Name) </label>
 						<select class="form-control form-control-sm" id="subject" name="subject">
-							<option value="Sipariş"> @SharedResource.GetString("order", currentCulture.Name) </option>
-							<option value="Ödeme">  @SharedResource.GetString("payment", currentCulture.Name) </option>
-							<option value="Ürün Sorunları"> @SharedResource.GetString("productissues", currentCulture.Name)</option>
-							<option value="Genel Destek"> @SharedResource.GetString("generalsupport", currentCulture.Name)  </option>
+							<option value="1"> @SharedResource.GetString("order", currentCulture.Name) </option>
+							<option value="2">  @SharedResource.GetString("payment", currentCulture.Name) </option>
+							<option value="3"> @SharedResource.GetString("productissues", currentCulture.Name)</option>
+							<option value="4"> @SharedResource.GetString("generalsupport", currentCulture.Name)  </option>
 						</select>
 					</div>
 
@@ -120,4 +131,3 @@
 @section Scripts {
 	<script src="~/js/ticket/index.js"></script>
 }
-

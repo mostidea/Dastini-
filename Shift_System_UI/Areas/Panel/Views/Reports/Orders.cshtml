@@ -77,13 +77,13 @@
 
 				<div class="d-flex justify-content-end gap-2">
 					<a href="@Url.Action("ExportToPdf", "Reports", new { searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter })"
-					   class="btn btn-info btn-sm report-btn">
-						<i class="las la-file-pdf"></i> <span>PDF Rapor Çıktısı</span>
+						 class="btn btn-info btn-sm report-btn">
+						<i class="las la-file-pdf"></i> <span>  @SharedResource.GetString("exporttopdf", currentCulture.Name)   </span>
 					</a>
 
 					<a href="@Url.Action("ExportToExcel", "Reports", new { searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter })"
-					   class="btn btn-success btn-sm report-btn">
-						<i class="las la-file-excel"></i> <span>Excel Rapor Çıktısı</span>
+						 class="btn btn-success btn-sm report-btn">
+						<i class="las la-file-excel"></i> <span>  @SharedResource.GetString("exporttoexcel", currentCulture.Name)   </span>
 					</a>
 
 				</div>
@@ -165,7 +165,7 @@
 						{
 							<li class="page-item">
 								<a class="page-link"
-								   href="@Url.Action("Orders", new { page = ViewBag.CurrentPage - 1, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize })">«</a>
+									 href="@Url.Action("Orders", new { page = ViewBag.CurrentPage - 1, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize })">«</a>
 							</li>
 						}
 
@@ -173,7 +173,7 @@
 						{
 							<li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
 								<a class="page-link @(i == ViewBag.CurrentPage ? "bg-info text-white" : "")"
-								   href="@Url.Action("Orders", new { page = i, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize })">@i</a>
+									 href="@Url.Action("Orders", new { page = i, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize })">@i</a>
 							</li>
 						}
 
@@ -181,7 +181,7 @@
 						{
 							<li class="page-item">
 								<a class="page-link"
-								   href="@Url.Action("Orders", new { page = ViewBag.CurrentPage + 1, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize })">»</a>
+									 href="@Url.Action("Orders", new { page = ViewBag.CurrentPage + 1, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, paymentFilter = ViewBag.PaymentFilter, pageSize = ViewBag.PageSize })">»</a>
 							</li>
 						}
 

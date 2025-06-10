@@ -7,7 +7,7 @@
 <div class="card shadow-lg rounded-4">
 	<div class="card-header">
 		<h5 class="card-title">
-			<i style="font-size:large" class="las la-ticket-alt"></i> @SharedResource.GetString("ticketdetail", currentCulture.Name)
+			<i style="font-size:large" class="las la-ticket-alt"></i> @SharedResource.GetString("ticketdetail", currentCulture.Name) - [@Model.TicketNumber]
 		</h5>
 	</div>
 	<div class="card-body">
@@ -19,7 +19,32 @@
 					<table class="table table-bordered">
 						<tr>
 							<th class="table-light" style="width: 15%;">  @SharedResource.GetString("subject", currentCulture.Name)  </th>
-							<td style="width: 30%;">@Model.Subject</td>
+							@* enum ve SharedResource kullanarak konu adını yazdır *@
+							<td style="width:30%;">
+								@{
+									@switch ((TicketSubjectType)Model.Subject)
+									{
+										case TicketSubjectType.Order:
+											@SharedResource.GetString("order", currentCulture.Name)
+											; break;
+										case TicketSubjectType.Payment:
+											@SharedResource.GetString("payment", currentCulture.Name)
+											;
+											break;
+										case TicketSubjectType.ProductIssues:
+											@SharedResource.GetString("productissues", currentCulture.Name)
+											;
+											break;
+										case TicketSubjectType.GeneralSupport:
+											@SharedResource.GetString("generalsupport", currentCulture.Name)
+											;
+											break;
+										default:
+											@("-")
+											break;
+									}
+								}
+							</td>
 							<th class="table-light" style="width: 15%;">  @SharedResource.GetString("ticketno", currentCulture.Name) </th>
 							<td style="width: 30%;">@Model.TicketNumber</td>
 						</tr>
@@ -53,7 +78,6 @@
 				</div>
 			</div>
 
-			<!-- SAĞ TARAF: İşlemler -->
 			<div class="row col-md-12 text-end">
 				@if (!string.IsNullOrEmpty(Model.FilePath))
 				{
@@ -75,7 +99,6 @@
 		</div>
 
 		<div class="card shadow-lg rounded-4 p-3">
-			<!-- YANIT EKLEME FORMU -->
 			@if (!Model.UserApproved)
 			{
 				@if (User.IsInRole("Dealer") || User.IsInRole("SuperAdmin"))
@@ -86,7 +109,7 @@
 						<div class="mb-3">
 							<textarea class="form-control" id="answerMessage" required></textarea>
 						</div>
-						<button type="submit" class="btn btn-sm btn-primary">
+						<button type="submit" class="btn btn-sm btn-info">
 							<i class="las la-paper-plane"></i>
 							@SharedResource.GetString("send", currentCulture.Name)
 						</button>
@@ -94,7 +117,6 @@
 				}
 			}
 			<br />
-			<!-- TALAP YANITLARI -->
 			<div class="row">
 				<div class="col-md-12">
 					<h5>@SharedResource.GetString("answers", currentCulture.Name)</h5>

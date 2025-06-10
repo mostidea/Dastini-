@@ -777,10 +777,16 @@
   <data name="campaigns" xml:space="preserve">
     <value>Campaigns</value>
   </data>
+  <data name="profitlossreports" xml:space="preserve">
+    <value>Profit/Loss Reports</value>
+  </data>
+  <data name="exporttoexcel" xml:space="preserve">
+    <value>Excel Report</value>
+  </data>
+  <data name="exporttopdf" xml:space="preserve">
+    <value>Pdf Report</value>
+  </data>
   <data name="help" xml:space="preserve">
     <value>Help</value>
-  </data>
-  <data name="announcement" xml:space="preserve">
-    <value>Announcement</value>
   </data>
 </root>

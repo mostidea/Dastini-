@@ -41,6 +41,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       }
       var _result = await query.OrderByDescending(x => x.CreatedDate).Select(x => new TicketListDto
       {
+
         Id = x.Id,
         TicketNumber = x.TicketNumber,
         Subject = x.Subject,
@@ -60,11 +61,11 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     }
 
     [HttpGet]
-    public async Task<IActionResult> Details(Guid id)
+    public async Task<IActionResult> Details(string id)
     {
       string _UserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
       bool isSuperAdmin = User.IsInRole("SuperAdmin");
-      var ticket = await _DbContext.Tickets.Include(t => t.AppUser).Include(t => t.OperationType).Include(t => t.TicketAnswers).ThenInclude(a => a.User).FirstOrDefaultAsync(t => t.Id == id);
+      var ticket = await _DbContext.Tickets.Include(t => t.AppUser).Include(t => t.OperationType).Include(t => t.TicketAnswers).ThenInclude(a => a.User).FirstOrDefaultAsync(t => t.TicketNumber == id);
       if (!isSuperAdmin && ticket.UserId != _UserId)
       {
         return View();
@@ -84,7 +85,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
         TicketId = answerDto.TicketId,
         UserId = _UserId,
         Message = answerDto.Message,
-              };
+      };
       await _DbContext.TicketAnswers.AddAsync(newAnswer);
       string notificationUserId = isSuperAdmin ? ticket.UserId : await _DbContext.Users.Where(u => _DbContext.UserRoles.Any(ur => ur.UserId == u.Id && ur.RoleId == _DbContext.Roles.FirstOrDefault(r => r.Name == "SuperAdmin").Id))
 .Select(u => u.Id).FirstOrDefaultAsync();
@@ -169,6 +170,8 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       }
       return Json(new { success = true, message = "Ticket başarıyla kapatıldı ve kullanıcıya e-posta gönderildi." });
     }
+
+
 
   }
 }

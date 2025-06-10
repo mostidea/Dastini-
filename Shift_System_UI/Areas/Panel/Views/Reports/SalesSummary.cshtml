@@ -9,7 +9,7 @@
 <div class="card shadow-lg rounded-4">
 	<div class="card-header d-flex justify-content-between align-items-center">
 		<h5 class="card-title mb-0">
-			<i class="las la-chart-bar"></i> Kar/Zarar Raporları
+			<i class="las la-chart-bar"></i> @SharedResource.GetString("profitlossreports", currentCulture.Name)
 			@if (!(User.IsInRole("Dealer")))
 			{
 				<span> - [@ViewBag.StoreName]   </span>
@@ -57,24 +57,24 @@
 			<div class="d-flex justify-content-end gap-2 mb-3">
 
 				<a class="btn btn-sm btn-danger"
-				   href="@Url.Action("SalesSummaryExport", new {
+					 href="@Url.Action("SalesSummaryExport", new {
        type = "pdf",
        dateFilter = ViewBag.DateFilter,
        searchQuery = ViewBag.SearchQuery,
        statusFilter = ViewBag.StatusFilter,
        sortColumn = ViewBag.SortColumn,
        sortOrder = ViewBag.SortOrder
-   })">PDF Çıktısı</a>
+   })">  @SharedResource.GetString("exporttopdf", currentCulture.Name)  </a>
 
 				<a class="btn btn-sm btn-success"
-				   href="@Url.Action("SalesSummaryExport", new {
+					 href="@Url.Action("SalesSummaryExport", new {
        type = "excel",
        dateFilter = ViewBag.DateFilter,
        searchQuery = ViewBag.SearchQuery,
        statusFilter = ViewBag.StatusFilter,
        sortColumn = ViewBag.SortColumn,
        sortOrder = ViewBag.SortOrder
-   })">Excel Çıktısı</a>
+   })"> @SharedResource.GetString("exporttoexcel", currentCulture.Name) </a>
 
 				<a class="btn btn-secondary btn-sm disabled" href="javascript:void(0);" tabindex="-1" aria-disabled="true">
 					<i class="las la-sync"></i> @SharedResource.GetString("clear", currentCulture.Name)
@@ -154,7 +154,7 @@
 						{
 							<li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
 								<a class="page-link @(i == ViewBag.CurrentPage ? "bg-info text-white" : "")"
-								   href="@Url.Action("SalesSummary", new { page = i, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, pageSize = ViewBag.PageSize })">@i</a>
+									 href="@Url.Action("SalesSummary", new { page = i, searchQuery = ViewBag.SearchQuery, dateFilter = ViewBag.DateFilter, statusFilter = ViewBag.StatusFilter, pageSize = ViewBag.PageSize })">@i</a>
 							</li>
 						}
 						@if (ViewBag.CurrentPage < ViewBag.TotalPages)

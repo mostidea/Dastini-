@@ -799,4 +799,13 @@
   <data name="campaigns" xml:space="preserve">
     <value>Kampanyalar</value>
   </data>
+  <data name="profitlossreports" xml:space="preserve">
+    <value>Kar &amp; Zarar Raporları</value>
+  </data>
+  <data name="exporttoexcel" xml:space="preserve">
+    <value>Excel Rapor</value>
+  </data>
+  <data name="exporttopdf" xml:space="preserve">
+    <value>Pdf Rapor</value>
+  </data>
 </root>
