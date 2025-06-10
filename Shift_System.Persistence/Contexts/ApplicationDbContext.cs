@@ -18,6 +18,7 @@ namespace Shift_System.Persistence.Contexts
       _dispatcher = dispatcher;
     }
 
+    public DbSet<Announcement> Announcements => Set<Announcement>();
     public DbSet<ProductFeedback> ProductFeedbacks => Set<ProductFeedback>();
     public DbSet<Campaign> Campaigns => Set<Campaign>();
     public DbSet<TicketSubject> TicketSubjects => Set<TicketSubject>();
@@ -96,9 +97,9 @@ namespace Shift_System.Persistence.Contexts
     .WithMany(c => c.OrderMarkets)
     .HasForeignKey(om => om.CouponId)
     .OnDelete(DeleteBehavior.Restrict); // Çakışmayı engeller
- // Kupon silinirse, siparişten null olarak kalsın
- ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
- // User - Coupon One-to-Many Relationship
+                                        // Kupon silinirse, siparişten null olarak kalsın
+                                        ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+                                        // User - Coupon One-to-Many Relationship
       modelBuilder.Entity<Coupon>()
           .HasOne(c => c.AppUser) // Coupon'un bir AppUser'ı olacak
           .WithMany(u => u.Coupons) // AppUser'ın birden fazla Coupon'u olabilir

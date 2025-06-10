@@ -165,5 +165,13 @@ namespace Shift_System_UI.Controllers
       return Json(true);
     }
 
+    [HttpGet]
+    public async Task<IActionResult> Announcements()
+    {
+      var descriptions = await _DbContext.Announcements.OrderByDescending(x => x.CreatedDate).Select(x => x.Description).ToListAsync();
+      return Json(descriptions);
+    }
+
+
   }
 }

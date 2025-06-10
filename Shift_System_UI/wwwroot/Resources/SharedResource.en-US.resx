@@ -756,4 +756,28 @@
   <data name="marketorders" xml:space="preserve">
     <value>Market Orders</value>
   </data>
+  <data name="newcampaigns" xml:space="preserve">
+    <value>New Campaigns</value>
+  </data>
+  <data name="bestsellers" xml:space="preserve">
+    <value>Best Sellers</value>
+  </data>
+  <data name="interestyou" xml:space="preserve">
+    <value>Products That May Interest You</value>
+  </data>
+  <data name="address" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="examine" xml:space="preserve">
+    <value>Examine</value>
+  </data>
+  <data name="announcements" xml:space="preserve">
+    <value>Announcements</value>
+  </data>
+  <data name="campaigns" xml:space="preserve">
+    <value>Campaigns</value>
+  </data>
+  <data name="help" xml:space="preserve">
+    <value>Help</value>
+  </data>
 </root>

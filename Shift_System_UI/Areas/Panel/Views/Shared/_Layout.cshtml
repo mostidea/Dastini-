@@ -341,196 +341,205 @@
 			<div class="startbar-collapse" id="startbarCollapse" data-simplebar>
 				<div class="d-flex align-items-start flex-column w-100">
 
-					@if (user != null) 
+					@if (user != null)
 					{
-						<!-- Navigation -->
+							<!-- Navigation -->
 						@if (user.FirstLogin != true)
 						{
-							<ul class="navbar-nav mb-auto w-100">
-								<li class="menu-label pt-0 mt-0">
-									<!-- <small class="label-border">
-									<div class="border_left hidden-xs"> </div>
-									<div class="border_right"> </div>
-									</small> -->
+									<ul class="navbar-nav mb-auto w-100">
+										<li class="menu-label pt-0 mt-0">
+											<!-- <small class="label-border">
+											<div class="border_left hidden-xs"> </div>
+											<div class="border_right"> </div>
+											</small> -->
 									@if (isSuperAdmin)
 									{
-										<center>
-											<span class="text-black">
+													<center>
+														<span class="text-black">
 												@SharedResource.GetString("adminmenu", currentCulture.Name)
-											</span>
-										</center>
+														</span>
+													</center>
 									}
 									else
 									{
-										<center>
-											<span class="text-black">
+													<center>
+														<span class="text-black">
 												@SharedResource.GetString("storemenu", currentCulture.Name)
-											</span>
-										</center>
+														</span>
+													</center>
 									}
-									<hr />
-								</li>
+											<hr />
+										</li>
 
-								<li class="nav-item">
-									<a class="nav-link" href="/Panel/Home/" role="button">
-										<i class="las la-home menu-icon"></i>
-										<span>  @SharedResource.GetString("home", currentCulture.Name) </span>
-									</a>
-								</li>
+										<li class="nav-item">
+											<a class="nav-link" href="/Panel/Home/" role="button">
+												<i class="las la-home menu-icon"></i>
+												<span>  @SharedResource.GetString("home", currentCulture.Name) </span>
+											</a>
+										</li>
 
-								<li class="nav-item">
-									<a class="nav-link" href="/Panel/Home/Notifications/" role="button">
+										<li class="nav-item">
+											<a class="nav-link" href="/Panel/Home/Notifications/" role="button">
 										@* <i class="iconoir-home-simple menu-icon"></i> *@
-										<i class="las la-bell menu-icon"></i>
-										<span> @SharedResource.GetString("notifications", currentCulture.Name) </span>
-										<span id="notificationBadge" class="badge bg-danger" style="margin-left:5px;font-size:smaller;display: none;">
-											0
-										</span>
-									</a>
-								</li>
+												<i class="las la-bell menu-icon"></i>
+												<span> @SharedResource.GetString("notifications", currentCulture.Name) </span>
+												<span id="notificationBadge" class="badge bg-danger" style="margin-left:5px;font-size:smaller;display: none;">
+													0
+												</span>
+											</a>
+										</li>
 
-								<li class="nav-item">
-									<a class="nav-link" href="/Panel/Reports/OrdersMarket/" role="button">
-										<i class="las la-store-alt menu-icon"></i>
-										<span>  @SharedResource.GetString("marketorders", currentCulture.Name) </span>
-									</a>
-								</li>
+										<li class="nav-item">
+											<a class="nav-link" href="/Panel/Reports/OrdersMarket/" role="button">
+												<i class="las la-store-alt menu-icon"></i>
+												<span>  @SharedResource.GetString("marketorders", currentCulture.Name) </span>
+											</a>
+										</li>
 
-								<li class="nav-item">
-									<a class="nav-link" href="/Panel/Reports/Orders/" role="button">
-										<i class="las la-boxes menu-icon"></i>
-										<span>  @SharedResource.GetString("stockorders", currentCulture.Name) </span>
-									</a>
-								</li>
+										<li class="nav-item">
+											<a class="nav-link" href="/Panel/Reports/Orders/" role="button">
+												<i class="las la-boxes menu-icon"></i>
+												<span>  @SharedResource.GetString("stockorders", currentCulture.Name) </span>
+											</a>
+										</li>
 
 								@if (isDealer)
 								{
-									<li class="nav-item">
-										<a class="nav-link" href="/Panel/Reports/SalesSummary/" role="button">
-											<i class="las la-chart-bar menu-icon"></i>
-											<span>  Kar & Zarar Raporları </span>
-										</a>
-									</li>
+												<li class="nav-item">
+													<a class="nav-link" href="/Panel/Reports/SalesSummary/" role="button">
+														<i class="las la-chart-bar menu-icon"></i>
+														<span>  Kar & Zarar Raporları </span>
+													</a>
+												</li>
 
-									<li class="nav-item">
-										<a class="nav-link" href="/Panel/Products/List/" role="button">
-											<i class="las la-box menu-icon"></i>
-											<span> @SharedResource.GetString("productscentralwarehouse", currentCulture.Name)  </span>
-										</a>
-									</li>
+												<li class="nav-item">
+													<a class="nav-link" href="/Panel/Products/List/" role="button">
+														<i class="las la-box menu-icon"></i>
+														<span> @SharedResource.GetString("productscentralwarehouse", currentCulture.Name)  </span>
+													</a>
+												</li>
 
-									<li class="nav-item">
-										<a class="nav-link" href="/Panel/Store/MyProductsOfStore/" role="button">
-											<i class="las la-warehouse menu-icon"></i>
-											<span> @SharedResource.GetString("myproductsinstock", currentCulture.Name)  </span>
-										</a>
-									</li>
+												<li class="nav-item">
+													<a class="nav-link" href="/Panel/Store/MyProductsOfStore/" role="button">
+														<i class="las la-warehouse menu-icon"></i>
+														<span> @SharedResource.GetString("myproductsinstock", currentCulture.Name)  </span>
+													</a>
+												</li>
 
-									<li class="nav-item">
-										<a class="nav-link" href="/Panel/Store/Subscriptions/" role="button">
-											<i class="las la-pen-nib menu-icon"></i>
-											<span> @SharedResource.GetString("mysubsinfo", currentCulture.Name)  </span>
-										</a>
-									</li>
+												<li class="nav-item">
+													<a class="nav-link" href="/Panel/Store/Subscriptions/" role="button">
+														<i class="las la-pen-nib menu-icon"></i>
+														<span> @SharedResource.GetString("mysubsinfo", currentCulture.Name)  </span>
+													</a>
+												</li>
 
-									<li class="nav-item">
-										<a class="nav-link" href="/Panel/Basket/" role="button">
-											<i class="las la-shopping-bag menu-icon"></i>
-											<span> @SharedResource.GetString("basket", currentCulture.Name)  </span>
-											<span id="basketItemCount" class="badge bg-danger" style="margin-left:5px; font-size:smaller; display:none;">0</span>
-										</a>
-									</li>
+												<li class="nav-item">
+													<a class="nav-link" href="/Panel/Basket/" role="button">
+														<i class="las la-shopping-bag menu-icon"></i>
+														<span> @SharedResource.GetString("basket", currentCulture.Name)  </span>
+														<span id="basketItemCount" class="badge bg-danger" style="margin-left:5px; font-size:smaller; display:none;">0</span>
+													</a>
+												</li>
 
-									<li class="nav-item">
-										<a class="nav-link" href="/Panel/Home/Privacy/" role="button">
-											<i class="las la-lock menu-icon"></i>
-											<span> @SharedResource.GetString("privacy", currentCulture.Name)  </span>
-										</a>
-									</li>
+												<li class="nav-item">
+													<a class="nav-link" href="/Panel/Home/Privacy/" role="button">
+														<i class="las la-lock menu-icon"></i>
+														<span> @SharedResource.GetString("privacy", currentCulture.Name)  </span>
+													</a>
+												</li>
 								}
 
 								@if (isSuperAdmin)
 								{
-									<li class="nav-item">
-										<a class="nav-link" href="/Panel/Products/" role="button">
-											<i class="las la-box menu-icon"></i>
-											<span> @SharedResource.GetString("products", currentCulture.Name)  </span>
-										</a>
-									</li>
-									<li class="nav-item">
-										<a class="nav-link" href="/Panel/Store/" role="button">
-											<i class="las la-store menu-icon"></i>
-											<span> @SharedResource.GetString("stores", currentCulture.Name) </span>
-										</a>
-									</li>
+												<li class="nav-item">
+													<a class="nav-link" href="/Panel/Products/" role="button">
+														<i class="las la-box menu-icon"></i>
+														<span> @SharedResource.GetString("products", currentCulture.Name)  </span>
+													</a>
+												</li>
+												<li class="nav-item">
+													<a class="nav-link" href="/Panel/Store/" role="button">
+														<i class="las la-store menu-icon"></i>
+														<span> @SharedResource.GetString("stores", currentCulture.Name) </span>
+													</a>
+												</li>
 
-									<li class="nav-item">
-										<a class="nav-link" href="/Panel/Modules/" role="button">
-											<i class="las la-project-diagram menu-icon"></i>
-											<span> @SharedResource.GetString("modules", currentCulture.Name) </span>
-										</a>
-									</li>
+												<li class="nav-item">
+													<a class="nav-link" href="/Panel/Modules/" role="button">
+														<i class="las la-project-diagram menu-icon"></i>
+														<span> @SharedResource.GetString("modules", currentCulture.Name) </span>
+													</a>
+												</li>
 
-									<li class="nav-item">
-										<a class="nav-link" href="/Panel/Coupons/" role="button">
-											<i class="las la-newspaper menu-icon"></i>
-											<span> @SharedResource.GetString("coupons", currentCulture.Name) </span>
-										</a>
-									</li>
+												<li class="nav-item">
+													<a class="nav-link" href="/Panel/Coupons/" role="button">
+														<i class="las la-newspaper menu-icon"></i>
+														<span> @SharedResource.GetString("coupons", currentCulture.Name) </span>
+													</a>
+												</li>
 
-									<li class="nav-item">
-										<a class="nav-link" href="/Panel/Campaigns/" role="button">
-											<i class="las la-images menu-icon"></i>
-											<span> Kampanyalar  </span>
-										</a>
-									</li>
+												<li class="nav-item">
+													<a class="nav-link" href="/Panel/Campaigns/Announcements/" role="button">
+																	<i class="las la-bullhorn menu-icon"></i>
+														<span> @SharedResource.GetString("announcements", currentCulture.Name)  </span>
+													</a>
+												</li>
 
-									<li class="nav-item">
-										<a class="nav-link" href="/Panel/Brands/" role="button">
-											<i class="las la-globe menu-icon"></i>
-											<span> @SharedResource.GetString("brands", currentCulture.Name) </span>
-										</a>
-									</li>
-									<li class="nav-item">
-										<a class="nav-link" href="/Panel/Category/" role="button">
-											<i class="las la-th-list menu-icon"></i>
-											<span> @SharedResource.GetString("categories", currentCulture.Name) </span>
-										</a>
-									</li>
-									<li class="nav-item">
-										<a class="nav-link" href="/Panel/Admin/CreateUser/" role="button">
-											<i class="las la-user-plus menu-icon"></i>
-											<span> @SharedResource.GetString("createuser", currentCulture.Name) </span>
-										</a>
-									</li>
+												<li class="nav-item">
+													<a class="nav-link" href="/Panel/Campaigns/" role="button">
+														<i class="las la-images menu-icon"></i>
+														<span> @SharedResource.GetString("campaigns", currentCulture.Name)  </span>
+													</a>
+												</li>
 
-									<li class="nav-item">
-										<a class="nav-link" href="/Panel/Admin/UsersOfAdmin/" role="button">
-											<i class="las la-users menu-icon"></i>
-											<span> @SharedResource.GetString("users", currentCulture.Name) </span>
-										</a>
-									</li>
+												<li class="nav-item">
+													<a class="nav-link" href="/Panel/Brands/" role="button">
+														<i class="las la-globe menu-icon"></i>
+														<span> @SharedResource.GetString("brands", currentCulture.Name) </span>
+													</a>
+												</li>
 
-									<li class="nav-item">
-										<a class="nav-link" href="/Panel/Admin/Page/" role="button">
-											<i class="las la-shield-alt menu-icon"></i>
-											<span> @SharedResource.GetString("authority", currentCulture.Name) </span>
-										</a>
-									</li>
+												<li class="nav-item">
+													<a class="nav-link" href="/Panel/Category/" role="button">
+														<i class="las la-th-list menu-icon"></i>
+														<span> @SharedResource.GetString("categories", currentCulture.Name) </span>
+													</a>
+												</li>
 
-									<li class="nav-item">
-										<a class="nav-link" href="/Panel/Admin/WebSiteSettings/" role="button">
-											<i class="las la-tv menu-icon"></i>
-											<span> @SharedResource.GetString("display", currentCulture.Name) </span>
-										</a>
-									</li>
+												<li class="nav-item">
+													<a class="nav-link" href="/Panel/Admin/CreateUser/" role="button">
+														<i class="las la-user-plus menu-icon"></i>
+														<span> @SharedResource.GetString("createuser", currentCulture.Name) </span>
+													</a>
+												</li>
 
-									<li class="nav-item">
-										<a class="nav-link" href="/Panel/Home/ResourceKeys/" role="button">
-											<i class="las la-book-open menu-icon"></i>
-											<span> @SharedResource.GetString("keymanagement", currentCulture.Name)   </span>
-										</a>
-									</li>
+												<li class="nav-item">
+													<a class="nav-link" href="/Panel/Admin/UsersOfAdmin/" role="button">
+														<i class="las la-users menu-icon"></i>
+														<span> @SharedResource.GetString("users", currentCulture.Name) </span>
+													</a>
+												</li>
+
+												<li class="nav-item">
+													<a class="nav-link" href="/Panel/Admin/Page/" role="button">
+														<i class="las la-shield-alt menu-icon"></i>
+														<span> @SharedResource.GetString("authority", currentCulture.Name) </span>
+													</a>
+												</li>
+
+												<li class="nav-item">
+													<a class="nav-link" href="/Panel/Admin/WebSiteSettings/" role="button">
+														<i class="las la-tv menu-icon"></i>
+														<span> @SharedResource.GetString("display", currentCulture.Name) </span>
+													</a>
+												</li>
+
+												<li class="nav-item">
+													<a class="nav-link" href="/Panel/Home/ResourceKeys/" role="button">
+														<i class="las la-book-open menu-icon"></i>
+														<span> @SharedResource.GetString("keymanagement", currentCulture.Name)   </span>
+													</a>
+												</li>
 
 									@*      <li class="nav-item">
                         <a class="nav-link" href="/Admin/Settings/" role="button">
@@ -539,23 +548,23 @@
                         </a>
                         </li> *@
 
-									<li class="nav-item">
-										<a class="nav-link" href="/Panel/Ticket/Market/" role="button">
-											<i class="las la-file-invoice menu-icon"></i>
-											<span> @SharedResource.GetString("ticketsmarket", currentCulture.Name) </span>
-										</a>
-									</li>
+												<li class="nav-item">
+													<a class="nav-link" href="/Panel/Ticket/Market/" role="button">
+														<i class="las la-file-invoice menu-icon"></i>
+														<span> @SharedResource.GetString("ticketsmarket", currentCulture.Name) </span>
+													</a>
+												</li>
 
 								}
 
-								<li class="nav-item">
-									<a class="nav-link" href="/Panel/Ticket/" role="button">
-										<i class="las la-file-invoice menu-icon"></i>
-										<span> @SharedResource.GetString("tickets", currentCulture.Name) </span>
-									</a>
-								</li>
+										<li class="nav-item">
+											<a class="nav-link" href="/Panel/Ticket/" role="button">
+												<i class="las la-file-invoice menu-icon"></i>
+												<span> @SharedResource.GetString("tickets", currentCulture.Name) </span>
+											</a>
+										</li>
 
-							</ul>
+									</ul>
 						}
 					}
 
@@ -690,7 +699,7 @@
 			function setLogoBasedOnMenuWidth() {
 				const menuWidth = window.getComputedStyle(startbar).width;
 				const widthValue = parseInt(menuWidth, 10);
-				                      
+
 				if (widthValue <= 100) {
 					logo.width = 45;
 					logo.height = 30;

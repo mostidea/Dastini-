@@ -1,0 +1,93 @@
+﻿@model IEnumerable<Announcement>
+
+@{
+	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
+}
+
+<div class="modal fade" id="announcementModal" tabindex="-1" aria-labelledby="assignModuleModalLabel" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header bg-info">
+				<h5 class="modal-title" id="assignModuleModalLabel">Duyuru  </h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+
+			<div class="modal-body">
+				<input type="hidden" id="announcementId" />
+				<textarea class="form-control rounded-3" id="announcementText" rows="4" placeholder="Duyuru içeriği..."></textarea>
+			</div>
+
+			<div class="modal-footer">
+				<button type="button" id="btnSaveAnnouncement" class="btn btn-info btn-sm">
+					<i class="las la-save me-1"></i> Kaydet
+				</button>
+			</div>
+
+		</div>
+	</div>
+</div>
+
+<div class="card shadow-lg rounded-4">
+	<div class="card-header   d-flex justify-content-between align-items-center">
+		<h5 class="card-title ">
+			<i style="font-size:large" class="las la-bullhorn"></i>
+			@SharedResource.GetString("announcements", currentCulture.Name)
+		</h5>
+	</div>
+
+	<div class="card-body">
+
+		<div class="card shadow-lg rounded-4 p-3">
+
+			<div class="col-md-6">
+				<button id="btnAddNew" class="btn btn-info btn-sm">
+					<i class="las la-plus"></i> Yeni Duyuru Ekle
+				</button>
+			</div>
+			<br />
+
+			@if (Model != null && Model.Any())
+			{
+				<div class="table-responsive mt-2">
+					<table class="table dataTable" id="datatable_2">
+						<thead>
+							<tr>
+								<th> @SharedResource.GetString("description", currentCulture.Name) </th>
+								<th> @SharedResource.GetString("date", currentCulture.Name)  </th>
+								<th> @SharedResource.GetString("operations", currentCulture.Name) </th>
+							</tr>
+						</thead>
+						<tbody>
+							@foreach (var item in Model)
+							{
+								<tr>
+									<td>
+										<input type="text" id="input-desc-@item.Id" class="form-control form-control-sm" value="@item.Description" />
+									</td>
+									<td> @item.CreatedDate </td>
+									<td>
+										<button class="btn btn-sm btn-success" onclick="updateAnnouncementInline('@item.Id')">
+											<i class="las la-save"></i> @SharedResource.GetString("save", currentCulture.Name)
+										</button>
+
+										<button class="btn btn-sm btn-danger" onclick="deleteNotification('@item.Id')">
+											<i class="las la-times"></i> @SharedResource.GetString("delete", currentCulture.Name)
+										</button>
+									</td>
+								</tr>
+							}
+						</tbody>
+					</table>
+				</div>
+			}
+			else
+			{
+				<div class="text-warning">  @SharedResource.GetString("datanotfound", currentCulture.Name)  </div>
+			}
+		</div>
+	</div>
+</div>
+
+@section Scripts {
+	<script src="~/js/campaign/announcements.js"></script>
+}

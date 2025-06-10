@@ -778,4 +778,25 @@
   <data name="marketorders" xml:space="preserve">
     <value>Market Siparişleri</value>
   </data>
+  <data name="newcampaigns" xml:space="preserve">
+    <value>Yeni Kampanyalar</value>
+  </data>
+  <data name="bestsellers" xml:space="preserve">
+    <value>Çok Satanlar</value>
+  </data>
+  <data name="interestyou" xml:space="preserve">
+    <value>İlginizi Çekebilecek Ürünler</value>
+  </data>
+  <data name="address" xml:space="preserve">
+    <value>Adres</value>
+  </data>
+  <data name="examine" xml:space="preserve">
+    <value>İncele</value>
+  </data>
+  <data name="announcements" xml:space="preserve">
+    <value>Duyurular</value>
+  </data>
+  <data name="campaigns" xml:space="preserve">
+    <value>Kampanyalar</value>
+  </data>
 </root>

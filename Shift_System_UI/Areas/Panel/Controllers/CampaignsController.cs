@@ -17,6 +17,46 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       _UnitOfWork = unitOfWork;
     }
 
+
+
+    [HttpGet]
+    public async Task<IActionResult> Announcements()
+    {
+      var _data = await _UnitOfWork.Repository<Announcement>().Entities.ToListAsync();
+      return View(_data);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> AddAnnouncement(string description)
+    {
+      var newItem = new Announcement { Description = description, };
+      await _UnitOfWork.Repository<Announcement>().AddAsync(newItem);
+      await _UnitOfWork.Save(new CancellationToken());
+      return Json(new { success = true });
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> UpdateAnnouncement(Guid id, string description)
+    {
+      var entity = await _UnitOfWork.Repository<Announcement>().GetByIdAsync(id);
+      if (entity == null) return Json(new { success = false });
+      entity.Description = description;
+      await _UnitOfWork.Save(new CancellationToken());
+      return Json(new { success = true });
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> DeleteAnnouncement(Guid id)
+    {
+      var entity = await _UnitOfWork.Repository<Announcement>().GetByIdAsync(id);
+      if (entity == null) return Json(new { success = false });
+      await _UnitOfWork.Repository<Announcement>().DeleteAsync(entity);
+      await _UnitOfWork.Save(new CancellationToken());
+      return Json(new { success = true });
+    }
+
+
+
     [HttpGet]
     public async Task<IActionResult> Index()
     {
