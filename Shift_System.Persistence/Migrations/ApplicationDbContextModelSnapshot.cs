@@ -1868,8 +1868,8 @@ namespace Shift_System.Persistence.Migrations
                     b.Property<bool?>("Status")
                         .HasColumnType("bit");
 
-                    b.Property<string>("Subject")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int?>("Subject")
+                        .HasColumnType("int");
 
                     b.Property<string>("TicketNumber")
                         .HasColumnType("nvarchar(max)");

@@ -801,4 +801,7 @@
   <data name="help" xml:space="preserve">
     <value>Yardım</value>
   </data>
+  <data name="announcement" xml:space="preserve">
+    <value>Duyuru</value>
+  </data>
 </root>

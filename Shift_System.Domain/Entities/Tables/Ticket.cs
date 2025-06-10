@@ -17,7 +17,7 @@ namespace Shift_System.Domain.Entities.Tables
 
         public bool UserApproved { get; set; }
         public string? FilePath { get; set; }
-        public string? Subject { get; set; }
+        public int? Subject { get; set; }
         public string? TicketNumber { get; set; }
 
 

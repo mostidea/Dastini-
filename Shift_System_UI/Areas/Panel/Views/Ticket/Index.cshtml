@@ -5,13 +5,11 @@
 	var currentCulture = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.Culture ?? new CultureInfo("tr-TR");
 	var user = await UserManager.GetUserAsync(User);
 	List<string> roles = new List<string>();
-	bool isSuperAdmin = false;
 	bool isDealer = false;
 	if (user != null)
 	{
 		roles = (await UserManager.GetRolesAsync(user)).ToList();
 		isDealer = roles.Contains("Dealer");
-		isSuperAdmin = roles.Contains("SuperAdmin");
 	}
 }
 
@@ -49,8 +47,8 @@
 							@foreach (var ticket in Model)
 							{
 								<tr>
-									<td class="text-primary">
-										<a href="/Panel/Ticket/Details?id=@ticket.Id"> @ticket.TicketNumber </a>
+									<td>
+										<a style="color:blue" href="/Panel/Ticket/Details?id=@ticket.Id"> @ticket.TicketNumber </a>
 									</td>
 									<td>@ticket.Subject</td>
 									<td>@ticket.CreatedDate.ToString("dd.MM.yyyy HH:mm")</td>
@@ -80,7 +78,7 @@
 
 <!-- Ticket Oluşturma Modalı -->
 <div class="modal fade" id="addTicketModal" tabindex="-1" aria-labelledby="addTicketModalLabel" aria-hidden="true">
-	<div class="modal-dialog">
+	<div class="modal-dialog modal-dialog-centered">
 		<div class="modal-content">
 			<div class="modal-header bg-info">
 				<h5 class="modal-title" id="addTicketModalLabel"> @SharedResource.GetString("ticketcreate", currentCulture.Name) </h5>

@@ -33,7 +33,6 @@ namespace Shift_System.Application.Interfaces
     {
       string filePath = null;
 
-      // 📌 Dosya Yolu: Shift_System_UI/wwwroot/uploads/tickets
       string uploadsFolderPath = Path.Combine(Directory.GetParent(Directory.GetCurrentDirectory()).FullName, "Shift_System_UI", "wwwroot", "Uploads", "Tickets");
 
       if (!Directory.Exists(uploadsFolderPath))
@@ -60,7 +59,6 @@ namespace Shift_System.Application.Interfaces
         Description = ticketDto.Description,
         UserId = userId,
         OperationTypeId = Guid.Parse(StaticValueHelpers.NewTicketOperationTypeId),
-        CreatedDate = DateTime.Now,
         FilePath = filePath,
         UserApproved = false,
         TicketNumber = ticketNumber

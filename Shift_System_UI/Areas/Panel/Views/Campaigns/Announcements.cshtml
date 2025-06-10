@@ -5,21 +5,21 @@
 }
 
 <div class="modal fade" id="announcementModal" tabindex="-1" aria-labelledby="assignModuleModalLabel" aria-hidden="true">
-	<div class="modal-dialog">
+	<div class="modal-dialog modal-dialog-centered" >
 		<div class="modal-content">
 			<div class="modal-header bg-info">
-				<h5 class="modal-title" id="assignModuleModalLabel">Duyuru  </h5>
+				<h5 class="modal-title" id="assignModuleModalLabel"> @SharedResource.GetString("announcement", currentCulture.Name)  </h5>
 				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			</div>
 
 			<div class="modal-body">
 				<input type="hidden" id="announcementId" />
-				<textarea class="form-control rounded-3" id="announcementText" rows="4" placeholder="Duyuru içeriği..."></textarea>
+				<textarea class="form-control rounded-3" id="announcementText" rows="2" placeholder="Duyuru içeriği..."></textarea>
 			</div>
 
 			<div class="modal-footer">
 				<button type="button" id="btnSaveAnnouncement" class="btn btn-info btn-sm">
-					<i class="las la-save me-1"></i> Kaydet
+					<i class="las la-save me-1"></i> @SharedResource.GetString("save", currentCulture.Name)
 				</button>
 			</div>
 
@@ -45,6 +45,7 @@
 				</button>
 			</div>
 			<br />
+			<p> Duyurular, Dastini Markette en üstte kayan yazı olarak gösterilecektir!  </p>
 
 			@if (Model != null && Model.Any())
 			{
@@ -52,7 +53,7 @@
 					<table class="table dataTable" id="datatable_2">
 						<thead>
 							<tr>
-								<th> @SharedResource.GetString("description", currentCulture.Name) </th>
+								<th> @SharedResource.GetString("detail", currentCulture.Name) </th>
 								<th> @SharedResource.GetString("date", currentCulture.Name)  </th>
 								<th> @SharedResource.GetString("operations", currentCulture.Name) </th>
 							</tr>
@@ -62,11 +63,11 @@
 							{
 								<tr>
 									<td>
-										<input type="text" id="input-desc-@item.Id" class="form-control form-control-sm" value="@item.Description" />
+										<textarea id="input-desc-@item.Id" class="form-control form-control-sm" rows="2">@item.Description</textarea>
 									</td>
 									<td> @item.CreatedDate </td>
 									<td>
-										<button class="btn btn-sm btn-success" onclick="updateAnnouncementInline('@item.Id')">
+										<button class="btn btn-sm btn-info" onclick="updateAnnouncementInline('@item.Id')">
 											<i class="las la-save"></i> @SharedResource.GetString("save", currentCulture.Name)
 										</button>
 
