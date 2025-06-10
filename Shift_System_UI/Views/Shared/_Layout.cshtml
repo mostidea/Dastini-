@@ -164,7 +164,6 @@
 			</div>
 		</div>
 
-		<br />
 		<div class="top-nav top-header sticky-header sticky-header-3">
 			<div class="container-fluid-lg">
 				<div class="row">
@@ -275,7 +274,7 @@
 
 										@* 	<li>
 											<a href="" class="header-icon">
-												<small class="badge-number">2</small>
+												<small class="badge-number">2</small> 
 												<i class="iconly-Swap icli"></i>
 											</a>
 										</li> *@
@@ -375,11 +374,11 @@
 												<i class="iconly-Discovery icli"></i>   @SharedResource.GetString("products", currentCulture.Name)
 											</a>
 										</li>
-										<li class="nav-item">
+								@* 		<li class="nav-item">
 											<a class="nav-link @(currentController == "Campaigns" && currentAction == "Index" ? "active" : "")" href="/Campaigns/">
 												<i class="iconly-Discount icli"></i>  @SharedResource.GetString("newcampaigns", currentCulture.Name)
 											</a>
-										</li>
+										</li> *@
 										<li class="nav-item">
 											<a class="nav-link @(currentController == "Home" && currentAction == "Privacy" ? "active" : "")" href="/Home/Privacy/">
 												<i class="iconly-Shield-Done icli"></i>  @SharedResource.GetString("privacy", currentCulture.Name)
@@ -395,11 +394,11 @@
 												<i class="iconly-Call icli"></i> @SharedResource.GetString("contact", currentCulture.Name)
 											</a>
 										</li>
-										<li class="nav-item">
+									@* 	<li class="nav-item">
 											<a class="nav-link @(currentController == "Home" && currentAction == "Help" ? "active" : "")" href="/Home/Help/">
 												<i class="iconly-Info-Circle icli"></i> @SharedResource.GetString("help", currentCulture.Name)
 											</a>
-										</li>
+										</li> *@
 									</ul>
 
 								</div>
