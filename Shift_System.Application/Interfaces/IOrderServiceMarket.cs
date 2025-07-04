@@ -74,10 +74,33 @@ namespace Shift_System.Application.Interfaces
 
       var nearestStoreId = await FindNearestStore(latitude, longitude);
 
+      var campaignList = await _UnitOfWork.Repository<Campaign>().Entities.ToListAsync();
+      foreach (var item in basket)
+      {
+        var variant = await _UnitOfWork.Repository<ProductVariant>().Entities.Include(v => v.Product).FirstOrDefaultAsync(v => v.Id == item.ProductVariantId);
+
+        if (variant != null)
+        {
+          var product = variant.Product;
+          var productDiscount = product.Discount ?? 0;
+          var campaignDiscount = campaignList.FirstOrDefault(c => c.SubCategoryId == product.SubCategoryId || c.BrandId == product.BrandId)?.DiscountRate ?? 0;
+
+          var totalDiscount = productDiscount + campaignDiscount;
+          var originalPrice = Convert.ToDecimal(variant.Price);
+          var discountedPrice = originalPrice * (1 - (decimal)totalDiscount / 100);
+
+          item.OriginalPrice = originalPrice;
+          item.DiscountedPrice = Math.Round(discountedPrice, 2);
+          item.TotalDiscountRate = totalDiscount;
+          item.Price = item.DiscountedPrice;
+        }
+      }
+
       bool isStockAvailable = true;
       foreach (var item in basket)
       {
-        var stock = await _UnitOfWork.Repository<ProductStockOfStore>().Entities.Where(ps => ps.StoreId == nearestStoreId && ps.ProductId == item.ProductId && ps.ProductVariantId == item.ProductVariantId).Select(ps => ps.Quantity).FirstOrDefaultAsync();
+        var stock = await _UnitOfWork.Repository<ProductStockOfStore>().Entities.Where(ps => ps.StoreId == nearestStoreId && ps.ProductId == item.ProductId && ps.ProductVariantId == item.ProductVariantId)
+            .Select(ps => ps.Quantity).FirstOrDefaultAsync();
 
         if (stock < item.Quantity)
         {
@@ -101,7 +124,7 @@ namespace Shift_System.Application.Interfaces
         PhoneNumber = isUserLoggedIn ? null : phone,
         Latitude = latitude,
         Longitude = longitude,
-        TotalPrice = basket.Sum(item => item.Price * item.Quantity),
+        TotalPrice = basket.Sum(item => item.DiscountedPrice * item.Quantity),
         StoreId = isStockAvailable ? nearestStoreId : null,
         Description = isStockAvailable ? null : "Yetersiz stoktan dolayı iptal edildi",
         OperationTypeId = Guid.Parse(StaticValueHelpers.OrderWaitingOperationTypeId)
@@ -117,7 +140,7 @@ namespace Shift_System.Application.Interfaces
           ProductId = item.ProductId,
           ProductVariantId = item.ProductVariantId,
           Quantity = item.Quantity,
-          UnitPrice = item.Price
+          UnitPrice = item.DiscountedPrice
         };
         await _UnitOfWork.Repository<OrderDetailMarket>().AddAsync(detail);
       }
@@ -136,7 +159,6 @@ namespace Shift_System.Application.Interfaces
         }
       }
 
-      // 📢 Bildirim: Mağaza atanmışsa ve kullanıcı varsa
       if (order.StoreId != null)
       {
         var storeOwnerId = await _UnitOfWork.Repository<Store>().Entities.Where(x => x.Id == order.StoreId).Select(x => x.UserId).FirstOrDefaultAsync();
@@ -166,8 +188,8 @@ namespace Shift_System.Application.Interfaces
       }
 
       _HttpContextAccessor.HttpContext.Session.Remove(BasketMarketSessionKey);
-      return (true, isStockAvailable ? "Siparişiniz başarıyla oluşturuldu!" : "Siparişiniz yetersiz stok nedeniyle iptal edildi!", order.OrderNumber
-      );
+
+      return (true, isStockAvailable ? "Siparişiniz başarıyla oluşturuldu!" : "Siparişiniz yetersiz stok nedeniyle iptal edildi!", order.OrderNumber);
     }
 
     private async Task<Guid?> FindNearestStore(double? latitude, double? longitude)
