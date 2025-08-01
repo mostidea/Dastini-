@@ -167,30 +167,30 @@ $(document).ready(function () {
 
 
   ////////////////       SignalR ile BİLDİRİM ALIMI BAŞLANGIÇ        //////////////// 
-  //const connection = new signalR.HubConnectionBuilder().withUrl("/notificationHub").build();
+  const connection = new signalR.HubConnectionBuilder().withUrl("/notificationHub").build();
 
-  //connection.on("ReceiveNotification", function (message) {
-  //  //console.log("Yeni bildirim alındı:", message);
+  connection.on("ReceiveNotification", function (message) {
+    console.log("Yeni bildirim alındı:", message);
 
-  //  const notificationDiv = $(".notification");
-  //  notificationDiv.html(`
-  //          <div style="font-size:medium;" class="alert alert-warning shadow-sm border-theme-white-2 blink" role="alert">
-  //              <div class="d-inline-flex justify-content-center align-items-center thumb-md bg-warning rounded-circle mx-auto me-1">
-  //                  <i class="las la-bell align-self-center mb-0 text-white"></i>
-  //              </div>
-  //              <strong>Yeni Bildirim!</strong> <br /> <br /> ${message}
-  //          </div>
-  //      `);
+    const notificationDiv = $(".notification");
+    notificationDiv.html(`
+            <div style="font-size:medium;" class="alert alert-warning shadow-sm border-theme-white-2 blink" role="alert">
+                <div class="d-inline-flex justify-content-center align-items-center thumb-md bg-warning rounded-circle mx-auto me-1">
+                    <i class="las la-bell align-self-center mb-0 text-white"></i>
+                </div>
+                <strong>Yeni Bildirim!</strong> <br /> <br /> ${message}
+            </div>
+        `);
 
-  //  setTimeout(() => {
-  //    notificationDiv.find(".blink").removeClass("blink");
-  //  }, 5000);
+    setTimeout(() => {
+      notificationDiv.find(".blink").removeClass("blink");
+    }, 5000);
 
-  //  updateNotificationCount();
-  //});
+    updateNotificationCount();
+  });
 
-  //connection.start().then(() => console.log("SignalR bağlantısı kuruldu."))
-  //  .catch(err => console.error("SignalR bağlantı hatası:", err.toString()));
+  connection.start().then(() => console.log("SignalR bağlantısı kuruldu."))
+    .catch(err => console.error("SignalR bağlantı hatası:", err.toString()));
   ////////////////       SignalR İLE BİLDİRİM ALMA BİTİŞ //////////////// 
 
 

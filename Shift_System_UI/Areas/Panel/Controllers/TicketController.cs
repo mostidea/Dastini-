@@ -171,7 +171,5 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       return Json(new { success = true, message = "Ticket başarıyla kapatıldı ve kullanıcıya e-posta gönderildi." });
     }
 
-
-
   }
 }

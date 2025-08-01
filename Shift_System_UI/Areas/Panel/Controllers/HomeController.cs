@@ -129,6 +129,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
     [HttpGet]
     public async Task<IActionResult> ViewDetail(Guid operationTypeId, Guid dataId, Guid notifId)
     {
+      var _findTicket = await _DbContext.Tickets.FindAsync(dataId);
       var _findType = await _DbContext.OperationTypes.FindAsync(operationTypeId);
       var _findNotifi = await _DbContext.Notifications.FindAsync(notifId);
       _findNotifi.Status = true;
@@ -139,7 +140,7 @@ namespace Shift_System_UI.Areas.Panel.Controllers
       }
       else if (_findType.Name == "Talep Yanıtlandı" || _findType.Name == "Yeni Talep")
       {
-        return Redirect("/Panel/Ticket/Details/" + _findNotifi.DataId);
+        return Redirect("/Panel/Ticket/Details/" + _findTicket.TicketNumber);
       }
       return Redirect("");
     }
