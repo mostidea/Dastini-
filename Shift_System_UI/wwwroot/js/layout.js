@@ -162,37 +162,40 @@ $(document).ready(function () {
   // ✅ Sayfa yüklendiğinde bildirimi güncelle
   updateNotificationCount();
 
-  // ✅ SignalR Bağlantısı Kuruluyor
-  const connection = new signalR.HubConnectionBuilder()
-    .withUrl("/notificationHub").build();
 
-  // ✅ Bildirim alındığında çalışacak event
-  connection.on("ReceiveNotification", function (message) {
-    console.log("Yeni bildirim alındı:", message);
 
-    // ✅ Bildirimi ekrana yazdır
-    const notificationDiv = $(".notification");
-    notificationDiv.html(`
-            <div style="font-size:medium;" class="alert alert-warning shadow-sm border-theme-white-2 blink" role="alert">
-                <div class="d-inline-flex justify-content-center align-items-center thumb-md bg-warning rounded-circle mx-auto me-1">
-                    <i class="las la-bell align-self-center mb-0 text-white"></i>
-                </div>
-                <strong>Yeni Bildirim!</strong> <br /> <br /> ${message}
-            </div>
-        `);
 
-    // ✅ 5 saniye sonra yanıp sönme efektini kaldır
-    setTimeout(() => {
-      notificationDiv.find(".blink").removeClass("blink");
-    }, 5000);
 
-    // ✅ Bildirim sayısını güncelle
-    updateNotificationCount();
-  });
+  ////////////////       SignalR ile BİLDİRİM ALIMI BAŞLANGIÇ        //////////////// 
+  //const connection = new signalR.HubConnectionBuilder().withUrl("/notificationHub").build();
 
-  // ✅ SignalR bağlantısını başlat
-  connection.start().then(() => console.log("SignalR bağlantısı kuruldu."))
-    .catch(err => console.error("SignalR bağlantı hatası:", err.toString()));
+  //connection.on("ReceiveNotification", function (message) {
+  //  //console.log("Yeni bildirim alındı:", message);
+
+  //  const notificationDiv = $(".notification");
+  //  notificationDiv.html(`
+  //          <div style="font-size:medium;" class="alert alert-warning shadow-sm border-theme-white-2 blink" role="alert">
+  //              <div class="d-inline-flex justify-content-center align-items-center thumb-md bg-warning rounded-circle mx-auto me-1">
+  //                  <i class="las la-bell align-self-center mb-0 text-white"></i>
+  //              </div>
+  //              <strong>Yeni Bildirim!</strong> <br /> <br /> ${message}
+  //          </div>
+  //      `);
+
+  //  setTimeout(() => {
+  //    notificationDiv.find(".blink").removeClass("blink");
+  //  }, 5000);
+
+  //  updateNotificationCount();
+  //});
+
+  //connection.start().then(() => console.log("SignalR bağlantısı kuruldu."))
+  //  .catch(err => console.error("SignalR bağlantı hatası:", err.toString()));
+  ////////////////       SignalR İLE BİLDİRİM ALMA BİTİŞ //////////////// 
+
+
+
+
 });
 
 
@@ -228,66 +231,3 @@ document.querySelectorAll('.language-change').forEach(item => {
   });
 });
 
-
-
-
-
-
-//$(document).ready(function () {
-
-//    //const connection = new signalR.HubConnectionBuilder()
-//    //    .withUrl("/notificationHub")
-//    //    .build();
-
-//    //connection.on("ReceiveNotification", function (message) {
-//    //    //Swal.fire(message, "", "warning"); // Kullanıcıya bildirimi göster
-//    //    Swal.fire("Yeni Bildirim!", message, "warning").then(() => { window.location.reload(); });
-//    //});
-
-//    //connection.start()
-//    //    .then(() => console.log("SignalR bağlantısı kuruldu."))
-//    //    .catch(err => console.error("SignalR bağlantı hatası:", err.toString()));
-//    /////////////////////////
-
-//    //// Sayfa yüklendiğinde AJAX isteği yap
-//    //$.ajax({
-//    //    type: "GET",
-//    //    url: "/Auth/ApiConnectionStatus", // API metoduna istek
-//    //    success: function (response) {
-//    //        if (response.success) {
-//    //            // JWT Token mevcutsa, menü öğesini "Bağlanıldı" olarak değiştir ve check ikonu ekle
-//    //            $("#apiBtn")
-//    //                .html('<i class="las la-check"></i><p>Servis Bağlantısı : Bağlı</p>')
-//    //                .removeAttr('href') // Bağlantıyı kaldır
-//    //                .css('cursor', 'default') // Farenin üzerine gelince göstergeyi değiştir
-//    //                .off('click'); // Tıklama olayını kaldır
-//    //        } else {
-//    //            // JWT Token yoksa, menü öğesi "Servise Bağlan" olarak kalır
-//    //            $("#apiBtn")
-//    //                .html('<i class="las la-link"></i><p>Servise Bağlan</p><span class="badge badge-secondary">1</span>')
-//    //                .attr('href', '#') // Bağlantıyı tekrar ekle
-//    //                .css('cursor', 'pointer'); // Farenin üzerine gelince göstergeyi değiştir
-//    //        }
-//    //    },
-//    //    error: function () {
-//    //        // AJAX hatası durumunda menü öğesi "Servise Bağlan" olarak kalır
-//    //        $("#apiBtn")
-//    //            .html('<i class="las la-link"></i><p>Servise Bağlan</p><span class="badge badge-secondary">1</span>')
-//    //            .attr('href', '#') // Bağlantıyı tekrar ekle
-//    //            .css('cursor', 'pointer'); // Farenin üzerine gelince göstergeyi değiştir
-//    //    }
-//    //});
-//    //$(".changeSideBarColor").on("click", function () {
-//    //    if ($(this).attr("data-color") == "default") {
-//    //        $(".sidebar").removeAttr("data-background-color");
-//    //    } else {
-//    //        $(".sidebar").attr("data-background-color", $(this).attr("data-color"));
-//    //    }
-//    //    $(this).parent().find(".changeSideBarColor").removeClass("selected");
-//    //    $(this).addClass("selected");
-//    //    layoutsColors();
-//    //    getCheckmark();
-//    //});
-//});
-//document.addEventListener("DOMContentLoaded", function () {
-//});
