@@ -145,8 +145,7 @@ namespace Shift_System.Application.Interfaces
       await _unitOfWork.Repository<Notification>().AddAsync(_notifiDto);
       await _unitOfWork.Save(new CancellationToken());
 
-      // 🔹 Anlık bildirim gönder
-      await _HubContext.Clients.User(storeOwnerId).SendAsync("ReceiveNotification", _MessageCompare);
+      //await _HubContext.Clients.User(storeOwnerId).SendAsync("ReceiveNotification", _MessageCompare);
 
       return await Result<Guid>.SuccessAsync(_findOrder.Id, Messages.OrderConfirmed);
     }
@@ -335,7 +334,7 @@ namespace Shift_System.Application.Interfaces
       await _unitOfWork.Repository<Notification>().AddAsync(_dtoNotifi);
       await _unitOfWork.Save(new CancellationToken());
 
-      await _HubContext.Clients.User(storeOwnerId).SendAsync("ReceiveNotification", _messageCompare);
+      //await _HubContext.Clients.User(storeOwnerId).SendAsync("ReceiveNotification", _messageCompare);
       await _unitOfWork.Save(new CancellationToken());
 
       return await Result<Guid>.SuccessAsync(id, Messages.OrderRejected);

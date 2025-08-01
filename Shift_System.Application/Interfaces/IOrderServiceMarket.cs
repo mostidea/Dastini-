@@ -174,7 +174,7 @@ namespace Shift_System.Application.Interfaces
             OperationTypeId = Guid.Parse(StaticValueHelpers.NewMarketOrderOperationTypeId),
           };
           await _UnitOfWork.Repository<Notification>().AddAsync(notifi);
-          await _HubContext.Clients.User(storeOwnerId).SendAsync("ReceiveNotification", _message);
+          //await _HubContext.Clients.User(storeOwnerId).SendAsync("ReceiveNotification", _message);
         }
       }
 
