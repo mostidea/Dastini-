@@ -14,6 +14,11 @@ using Shift_System_UI.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.Configure<SecurityStampValidatorOptions>(options =>
+{
+  options.ValidationInterval = TimeSpan.Zero;
+});
+
 builder.Services.AddHttpClient<IPaymentService, PapelPaymentService>();
 builder.Services.AddScoped<IDHLCargoService, DHLCargoService>();
 builder.Services.AddScoped<IYurticiCargoService, YurticiCargoService>();
